@@ -149,6 +149,22 @@ function initHeaderControls() {
   const searchClose = document.getElementById("search-close");
   const searchClear = document.getElementById("search-clear");
   const homeLink = document.getElementById("home-brand-link");
+  const mobileMenuToggle = document.getElementById("mobile-menu-toggle");
+  const mobileMenuPanel = document.getElementById("mobile-menu-panel");
+
+  const closeMobileMenu = () => {
+    if (!mobileMenuToggle || !mobileMenuPanel) return;
+    mobileMenuPanel.classList.add("hidden");
+    mobileMenuToggle.setAttribute("aria-expanded", "false");
+    mobileMenuToggle.setAttribute("aria-label", "Mở menu điều hướng");
+  };
+
+  const openMobileMenu = () => {
+    if (!mobileMenuToggle || !mobileMenuPanel) return;
+    mobileMenuPanel.classList.remove("hidden");
+    mobileMenuToggle.setAttribute("aria-expanded", "true");
+    mobileMenuToggle.setAttribute("aria-label", "Đóng menu điều hướng");
+  };
 
   const closeSearch = () => {
     if (!searchModal || !searchToggle) return;
@@ -173,6 +189,7 @@ function initHeaderControls() {
     renderProducts();
     switchView("home");
     closeSearch();
+    closeMobileMenu();
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
@@ -185,6 +202,7 @@ function initHeaderControls() {
 
   if (searchToggle && searchModal && searchInput) {
     searchToggle.addEventListener("click", () => {
+      closeMobileMenu();
       searchModal.classList.remove("hidden");
       searchModal.classList.add("flex");
       searchToggle.setAttribute("aria-expanded", "true");
@@ -224,6 +242,61 @@ function initHeaderControls() {
       switchView("phones");
     });
   });
+
+  if (mobileMenuToggle && mobileMenuPanel) {
+    mobileMenuToggle.addEventListener("click", () => {
+      const isOpen = mobileMenuToggle.getAttribute("aria-expanded") === "true";
+      if (isOpen) closeMobileMenu();
+      else openMobileMenu();
+    });
+
+    document.addEventListener("click", (event) => {
+      if (
+        mobileMenuToggle.getAttribute("aria-expanded") === "true" &&
+        !mobileMenuPanel.contains(event.target) &&
+        !mobileMenuToggle.contains(event.target)
+      ) {
+        closeMobileMenu();
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (
+        event.key === "Escape" &&
+        mobileMenuToggle.getAttribute("aria-expanded") === "true"
+      ) {
+        closeMobileMenu();
+        mobileMenuToggle.focus();
+      }
+    });
+
+    document.querySelectorAll("[data-mobile-view-link]").forEach((link) => {
+      link.addEventListener("click", (event) => {
+        event.preventDefault();
+        if (link.dataset.mobileViewLink === "home") resetHomeView();
+        else switchView("phones", true);
+        closeMobileMenu();
+      });
+    });
+
+    document.querySelectorAll("[data-mobile-brand-link]").forEach((link) => {
+      link.addEventListener("click", () => {
+        selectedBrand = link.dataset.mobileBrandLink;
+        renderBrandButtons();
+        renderProducts();
+        switchView("phones", true);
+        closeMobileMenu();
+      });
+    });
+
+    document.querySelectorAll("[data-mobile-page-link]").forEach((link) => {
+      link.addEventListener("click", (event) => {
+        event.preventDefault();
+        switchView("blank", false, link.dataset.mobilePageLink);
+        closeMobileMenu();
+      });
+    });
+  }
 
   document.querySelectorAll("[data-view-link]").forEach((link) => {
     link.addEventListener("click", (event) => {

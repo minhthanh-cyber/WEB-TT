@@ -383,6 +383,143 @@ html.dark #detail-modal:not(.hidden) .modal-star {
   display: block;
 }
 
+.mobile-menu-panel {
+  -webkit-backdrop-filter: blur(20px) saturate(135%);
+  backdrop-filter: blur(20px) saturate(135%);
+  animation: mobileMenuReveal 0.22s ease-out both;
+}
+
+.mobile-menu-link,
+.mobile-menu-group > summary,
+.mobile-menu-nested > summary {
+  min-height: 44px;
+}
+
+.mobile-menu-link {
+  display: flex;
+  align-items: center;
+  padding: 0.7rem 0.85rem;
+  border-radius: 0.75rem;
+  transition: background-color 0.2s ease;
+}
+
+.mobile-menu-link:hover,
+.mobile-menu-group > summary:hover,
+.mobile-menu-nested > summary:hover {
+  background: rgba(241, 245, 249, 0.9);
+}
+
+html.dark .mobile-menu-link:hover,
+html.dark .mobile-menu-group > summary:hover,
+html.dark .mobile-menu-nested > summary:hover {
+  background: rgba(30, 58, 138, 0.35);
+}
+
+.mobile-menu-group > summary,
+.mobile-menu-nested > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.7rem 0.85rem;
+  border-radius: 0.75rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.mobile-menu-group > summary::-webkit-details-marker,
+.mobile-menu-nested > summary::-webkit-details-marker {
+  display: none;
+}
+
+.mobile-menu-group > summary svg,
+.mobile-menu-nested > summary svg {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  transition: transform 0.2s ease;
+}
+
+.mobile-menu-group[open] > summary svg,
+.mobile-menu-nested[open] > summary svg {
+  transform: rotate(180deg);
+}
+
+.mobile-menu-submenu {
+  padding: 0.15rem 0.45rem 0.45rem 1.35rem;
+}
+
+.mobile-menu-submenu > a,
+.mobile-menu-nested > div > a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.55rem 0.75rem;
+  border-radius: 0.75rem;
+  color: #475569;
+  transition: background-color 0.2s ease;
+}
+
+html.dark .mobile-menu-submenu > a,
+html.dark .mobile-menu-nested > div > a {
+  color: #e2e8f0;
+}
+
+.mobile-menu-submenu > a:hover,
+.mobile-menu-nested > div > a:hover {
+  background: rgba(241, 245, 249, 0.9);
+}
+
+html.dark .mobile-menu-submenu > a:hover,
+html.dark .mobile-menu-nested > div > a:hover {
+  background: rgba(30, 58, 138, 0.35);
+}
+
+.mobile-menu-nested {
+  border-radius: 0.75rem;
+}
+
+.mobile-menu-nested > summary {
+  font-size: 0.875rem;
+}
+
+.mobile-menu-nested > div {
+  padding-left: 0.75rem;
+}
+
+#mobile-menu-toggle[aria-expanded="true"] .mobile-menu-line-top {
+  transform: translateY(5px) rotate(45deg);
+  transform-origin: center;
+}
+
+#mobile-menu-toggle[aria-expanded="true"] .mobile-menu-line-middle {
+  opacity: 0;
+}
+
+#mobile-menu-toggle[aria-expanded="true"] .mobile-menu-line-bottom {
+  transform: translateY(-5px) rotate(-45deg);
+  transform-origin: center;
+}
+
+.mobile-menu-line {
+  transition:
+    transform 0.2s ease,
+    opacity 0.2s ease;
+}
+
+@keyframes mobileMenuReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 #filter-panel {
   isolation: isolate;
   -webkit-backdrop-filter: blur(12px);
@@ -523,6 +660,10 @@ html.dark #filter-panel .filter-mist-three {
 
   .modal-petal,
   .modal-star {
+    animation: none;
+  }
+
+  .mobile-menu-panel {
     animation: none;
   }
 }
