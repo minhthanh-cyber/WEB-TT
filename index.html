@@ -339,16 +339,14 @@
       </div>
     </header>
 
-    <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-6">
+    <main class="relative z-10 w-full">
       <section
         id="home-hero-section"
-        class="relative overflow-hidden rounded-[28px] min-h-[520px] sm:min-h-[620px] bg-white/75 dark:bg-slate-950/75 border border-zinc-200/80 dark:border-blue-500/25 backdrop-blur-md shadow-sm"
+        class="relative w-full overflow-hidden rounded-none min-h-[600px] md:h-[calc(100dvh-4.5rem)] bg-white/75 dark:bg-slate-950/75 backdrop-blur-md"
         aria-label="Sản phẩm nổi bật Thanh Wind"
       >
         <div id="hero-slides" class="absolute inset-0"></div>
-        <div
-          class="absolute inset-0 bg-gradient-to-tr from-black/75 via-black/25 to-transparent"
-        ></div>
+        <div class="hero-overlay absolute inset-0"></div>
         <div
           class="hero-content relative z-10 min-h-[520px] sm:min-h-[620px] flex items-end p-6 sm:p-10"
         >
@@ -399,7 +397,10 @@
         </div>
       </section>
 
-      <div id="phones-section" class="hidden">
+      <div
+        id="phones-section"
+        class="hidden max-w-7xl mx-auto px-4 sm:px-6 py-6"
+      >
         <!-- 2. Tiêu đề danh mục phong cách One UI -->
         <section class="mb-6">
           <div class="flex flex-wrap items-baseline justify-between gap-2">

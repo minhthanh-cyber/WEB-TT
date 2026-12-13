@@ -261,6 +261,7 @@ function getHeroSlides() {
   return [
     {
       image: "assets/images/banner/Xiaomi 18 Pro series.jpg",
+      mobilePosition: "center 30%",
       badge: "Flagship Mới",
       title: "Xiaomi 18 Pro Series",
       description:
@@ -269,6 +270,7 @@ function getHeroSlides() {
     },
     {
       image: "assets/images/banner/xiaomi-17-ultra-backround.webp",
+      mobilePosition: "72% 35%",
       badge: "Camera Leica 1\"",
       title: "Xiaomi 17 Ultra 5G",
       description:
@@ -277,6 +279,7 @@ function getHeroSlides() {
     },
     {
       image: "assets/images/banner/OPPO Find X10 series.jpg",
+      mobilePosition: "68% 32%",
       badge: "Hasselblad Camera",
       title: "OPPO Find X10 Series",
       description:
@@ -285,6 +288,7 @@ function getHeroSlides() {
     },
     {
       image: "assets/images/banner/Vivo X500 series.jpg",
+      mobilePosition: "66% 34%",
       badge: "Ống kính ZEISS",
       title: "vivo X500 Series",
       description:
@@ -293,6 +297,7 @@ function getHeroSlides() {
     },
     {
       image: "assets/images/banner/HyperOS 4.jpg",
+      mobilePosition: "58% 32%",
       badge: "Hệ điều hành mới",
       title: "Xiaomi HyperOS 4",
       description:
@@ -353,7 +358,7 @@ function renderHero() {
     .map(
       (slide, index) => `
         <div class="hero-slide ${index === heroIndex ? "active" : ""}">
-          <img src="${slide.image}" alt="${slide.title}" />
+          <img src="${slide.image}" alt="${slide.title}" style="--mobile-pos: ${slide.mobilePosition}" />
         </div>
       `,
     )
