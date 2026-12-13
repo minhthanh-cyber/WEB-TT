@@ -92,6 +92,149 @@ h3,
   animation: modalPop 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
+.modal-glass-panel {
+  isolation: isolate;
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  backdrop-filter: blur(22px) saturate(140%);
+  box-shadow:
+    0 24px 70px rgba(15, 23, 42, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.72);
+}
+
+.modal-glass-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.03;
+  background-image:
+    repeating-radial-gradient(circle at 20% 30%, #0f172a 0 0.45px, transparent 0.6px 3px),
+    repeating-radial-gradient(circle at 70% 60%, #ffffff 0 0.35px, transparent 0.55px 4px);
+  background-size: 8px 8px, 11px 11px;
+  mix-blend-mode: soft-light;
+}
+
+html.dark .modal-glass-panel {
+  background: rgba(15, 23, 42, 0.78);
+  border-color: rgba(148, 163, 184, 0.22);
+  box-shadow:
+    0 24px 70px rgba(2, 6, 23, 0.58),
+    inset 0 1px 0 rgba(226, 232, 240, 0.12);
+}
+
+.modal-decor-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.modal-petals,
+.modal-stars {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+}
+
+html:not(.dark) .modal-petals,
+html.dark .modal-stars {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-petal {
+  position: absolute;
+  top: var(--petal-top);
+  left: -18%;
+  width: var(--petal-size);
+  height: var(--petal-size);
+  opacity: var(--petal-opacity);
+  transform: rotate(var(--petal-rotation));
+  background: var(--petal-color);
+  clip-path: polygon(
+    50% 0%,
+    67% 32%,
+    100% 38%,
+    76% 63%,
+    82% 100%,
+    50% 80%,
+    18% 100%,
+    24% 63%,
+    0% 38%,
+    33% 32%
+  );
+  filter: drop-shadow(0 2px 5px rgba(244, 114, 182, 0.22));
+  animation: sakuraDrift var(--petal-duration) linear var(--petal-delay) infinite;
+  animation-play-state: paused;
+  will-change: transform, opacity;
+}
+
+html:not(.dark) #detail-modal:not(.hidden) .modal-petal {
+  animation-play-state: running;
+}
+
+.modal-star {
+  position: absolute;
+  top: var(--star-top);
+  left: var(--star-left);
+  width: var(--star-size);
+  height: var(--star-size);
+  border-radius: 9999px;
+  opacity: 0.15;
+  background: var(--star-color);
+  box-shadow: 0 0 8px 2px var(--star-glow);
+  transform: scale(0.75);
+  animation: modalStarTwinkle var(--star-duration) ease-in-out var(--star-delay) infinite;
+  animation-play-state: paused;
+  will-change: transform, opacity;
+}
+
+.modal-star:nth-child(4n) {
+  border-radius: 0;
+  clip-path: polygon(50% 0%, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0% 50%, 39% 39%);
+}
+
+html.dark #detail-modal:not(.hidden) .modal-star {
+  animation-play-state: running;
+}
+
+@keyframes sakuraDrift {
+  0% {
+    opacity: 0;
+    transform: translate3d(-12%, 2%, 0) rotate(var(--petal-rotation));
+  }
+  10% {
+    opacity: var(--petal-opacity);
+  }
+  45% {
+    transform: translate3d(58vw, -11%, 0) rotate(calc(var(--petal-rotation) + 170deg));
+  }
+  82% {
+    opacity: var(--petal-opacity);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(118vw, 8%, 0) rotate(calc(var(--petal-rotation) + 340deg));
+  }
+}
+
+@keyframes modalStarTwinkle {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: scale(0.75);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.15);
+  }
+}
+
 #main-nav [data-nav-view].active,
 [data-nav-view].active {
   color: #2563eb;
@@ -375,6 +518,11 @@ html.dark #filter-panel .filter-mist-three {
   }
 
   .filter-mist {
+    animation: none;
+  }
+
+  .modal-petal,
+  .modal-star {
     animation: none;
   }
 }

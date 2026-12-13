@@ -788,6 +788,63 @@ function initModalEvents() {
   const closeBottomBtn = document.getElementById("close-modal-bottom");
   if (!modal) return;
 
+  const petals = modal.querySelectorAll(".modal-petal");
+  const petalColors = ["#fbcfe8", "#f9a8d4", "#f472b6"];
+  petals.forEach((petal, index) => {
+    petal.style.setProperty("--petal-top", `${(index * 7 + 8) % 82}%`);
+    petal.style.setProperty(
+      "--petal-size",
+      `${(Math.random() * 10 + 12).toFixed(1)}px`,
+    );
+    petal.style.setProperty(
+      "--petal-opacity",
+      (Math.random() * 0.3 + 0.35).toFixed(2),
+    );
+    petal.style.setProperty(
+      "--petal-duration",
+      `${(Math.random() * 7 + 13).toFixed(1)}s`,
+    );
+    petal.style.setProperty(
+      "--petal-delay",
+      `${(Math.random() * -20).toFixed(1)}s`,
+    );
+    petal.style.setProperty(
+      "--petal-rotation",
+      `${Math.floor(Math.random() * 80 - 40)}deg`,
+    );
+    petal.style.setProperty(
+      "--petal-color",
+      petalColors[index % petalColors.length],
+    );
+  });
+
+  const stars = modal.querySelectorAll(".modal-star");
+  const starColors = ["#ffffff", "#bae6fd", "#e0f2fe"];
+  stars.forEach((star, index) => {
+    star.style.setProperty("--star-top", `${(index * 37) % 94}%`);
+    star.style.setProperty("--star-left", `${(index * 61) % 96}%`);
+    star.style.setProperty(
+      "--star-size",
+      `${(Math.random() * 1.5 + 1.5).toFixed(1)}px`,
+    );
+    star.style.setProperty(
+      "--star-color",
+      starColors[index % starColors.length],
+    );
+    star.style.setProperty(
+      "--star-glow",
+      index % 3 === 0 ? "rgba(186, 230, 253, 0.7)" : "rgba(255, 255, 255, 0.55)",
+    );
+    star.style.setProperty(
+      "--star-duration",
+      `${(Math.random() * 2.4 + 1.8).toFixed(1)}s`,
+    );
+    star.style.setProperty(
+      "--star-delay",
+      `${(Math.random() * -4).toFixed(1)}s`,
+    );
+  });
+
   const closeModal = () => {
     modal.classList.add("hidden");
     modal.classList.remove("flex");

@@ -573,44 +573,102 @@
     <!-- 5. Cửa sổ xem thông số kỹ thuật chi tiết (Modal) -->
     <div
       id="detail-modal"
-      class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
+      class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-[10px]"
     >
       <div
-        class="animate-modal w-full max-w-lg rounded-[28px] p-6 bg-white dark:bg-slate-950/75 border border-zinc-200 dark:border-blue-500/25 backdrop-blur-md shadow-2xl"
+        id="detail-modal-panel"
+        class="animate-modal modal-glass-panel relative overflow-hidden w-full max-w-lg max-h-[90dvh] rounded-[28px] p-6 shadow-2xl"
       >
-        <div
-          class="flex items-start justify-between gap-4 pb-4 border-b border-zinc-100 dark:border-blue-500/20"
-        >
-          <div>
-            <span
-              id="modal-brand"
-              class="text-xs font-bold uppercase tracking-wider text-blue-600"
-              >HÃNG</span
-            >
-            <h2 id="modal-name" class="text-2xl font-extrabold mt-0.5">
-              Tên sản phẩm
-            </h2>
+        <div class="modal-decor-layer" aria-hidden="true">
+          <div class="modal-petals">
+            <span class="modal-petal modal-petal-1"></span>
+            <span class="modal-petal modal-petal-2"></span>
+            <span class="modal-petal modal-petal-3"></span>
+            <span class="modal-petal modal-petal-4"></span>
+            <span class="modal-petal modal-petal-5"></span>
+            <span class="modal-petal modal-petal-6"></span>
+            <span class="modal-petal modal-petal-7"></span>
+            <span class="modal-petal modal-petal-8"></span>
+            <span class="modal-petal modal-petal-9"></span>
+            <span class="modal-petal modal-petal-10"></span>
+            <span class="modal-petal modal-petal-11"></span>
+            <span class="modal-petal modal-petal-12"></span>
+            <span class="modal-petal modal-petal-13"></span>
+            <span class="modal-petal modal-petal-14"></span>
           </div>
-          <button
-            id="close-modal"
-            type="button"
-            class="w-9 h-9 rounded-full bg-zinc-100 dark:bg-slate-900/80 hover:bg-zinc-200 dark:hover:bg-blue-950/80 font-bold active:scale-90 transition"
+          <div class="modal-stars">
+            <span class="modal-star modal-star-1"></span>
+            <span class="modal-star modal-star-2"></span>
+            <span class="modal-star modal-star-3"></span>
+            <span class="modal-star modal-star-4"></span>
+            <span class="modal-star modal-star-5"></span>
+            <span class="modal-star modal-star-6"></span>
+            <span class="modal-star modal-star-7"></span>
+            <span class="modal-star modal-star-8"></span>
+            <span class="modal-star modal-star-9"></span>
+            <span class="modal-star modal-star-10"></span>
+            <span class="modal-star modal-star-11"></span>
+            <span class="modal-star modal-star-12"></span>
+            <span class="modal-star modal-star-13"></span>
+            <span class="modal-star modal-star-14"></span>
+            <span class="modal-star modal-star-15"></span>
+            <span class="modal-star modal-star-16"></span>
+            <span class="modal-star modal-star-17"></span>
+            <span class="modal-star modal-star-18"></span>
+            <span class="modal-star modal-star-19"></span>
+            <span class="modal-star modal-star-20"></span>
+            <span class="modal-star modal-star-21"></span>
+            <span class="modal-star modal-star-22"></span>
+            <span class="modal-star modal-star-23"></span>
+            <span class="modal-star modal-star-24"></span>
+            <span class="modal-star modal-star-25"></span>
+            <span class="modal-star modal-star-26"></span>
+            <span class="modal-star modal-star-27"></span>
+            <span class="modal-star modal-star-28"></span>
+            <span class="modal-star modal-star-29"></span>
+            <span class="modal-star modal-star-30"></span>
+            <span class="modal-star modal-star-31"></span>
+            <span class="modal-star modal-star-32"></span>
+          </div>
+        </div>
+
+        <div
+          class="modal-content relative z-10 overflow-y-auto max-h-[calc(90dvh-3rem)] pr-1"
+        >
+          <div
+            class="flex items-start justify-between gap-4 pb-4 border-b border-zinc-100/80 dark:border-blue-500/20"
           >
-            ✕
+            <div>
+              <span
+                id="modal-brand"
+                class="text-xs font-bold uppercase tracking-wider text-blue-600"
+                >HÃNG</span
+              >
+              <h2 id="modal-name" class="text-2xl font-extrabold mt-0.5">
+                Tên sản phẩm
+              </h2>
+            </div>
+            <button
+              id="close-modal"
+              type="button"
+              class="w-9 h-9 rounded-full bg-zinc-100/80 dark:bg-slate-900/80 hover:bg-zinc-200 dark:hover:bg-blue-950/80 font-bold active:scale-90 transition"
+            >
+              ✕
+            </button>
+          </div>
+
+          <div id="modal-body" class="py-5 space-y-3 text-sm">
+            <!-- Thông số chi tiết đổ vào đây -->
+          </div>
+
+          <button
+            id="close-modal-bottom"
+            type="button"
+            class="w-full py-3 rounded-2xl font-bold bg-blue-600 hover:bg-blue-500 text-white active:scale-[0.98] transition"
+          >
+            Đóng bảng thông số
           </button>
         </div>
-
-        <div id="modal-body" class="py-5 space-y-3 text-sm">
-          <!-- Thông số chi tiết đổ vào đây -->
-        </div>
-
-        <button
-          id="close-modal-bottom"
-          type="button"
-          class="w-full py-3 rounded-2xl font-bold bg-blue-600 hover:bg-blue-500 text-white active:scale-[0.98] transition"
-        >
-          Đóng bảng thông số
-        </button>
       </div>
     </div>
 
