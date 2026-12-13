@@ -567,55 +567,6 @@ function getFilteredProducts() {
   return list;
 }
 
-function updateSelectedBrandBanner(filteredCount) {
-  const grid = document.getElementById("product-grid");
-  if (!grid) return;
-
-  let banner = document.getElementById("selected-brand-banner");
-  if (!banner) {
-    banner = document.createElement("div");
-    banner.id = "selected-brand-banner";
-    grid.parentNode.insertBefore(banner, grid);
-  }
-
-  if (selectedBrand === "ALL") {
-    banner.className = "hidden";
-    banner.innerHTML = "";
-    return;
-  }
-
-  const displayBrand = getBrandDisplayName(selectedBrand);
-  banner.className =
-    "mb-4 px-4 py-3 rounded-2xl bg-white/90 dark:bg-slate-950/75 border border-blue-200 dark:border-blue-500/30 backdrop-blur-md flex items-center justify-between";
-  banner.innerHTML = `
-    <div class="flex items-center gap-2.5 text-black dark:text-white">
-      <span class="w-8 h-8 rounded-xl bg-blue-600 text-white flex items-center justify-center shadow-sm overflow-hidden">
-        ${getBrandLogo(selectedBrand)}
-      </span>
-      <div>
-        <h3 class="font-bold text-sm sm:text-base leading-tight">Điện thoại ${displayBrand}</h3>
-        <p class="text-xs text-slate-600 dark:text-slate-300">Đang hiển thị ${filteredCount} mẫu máy chính hãng</p>
-      </div>
-    </div>
-    <button
-      type="button"
-      id="reset-brand-btn"
-      class="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline cursor-pointer"
-    >
-      Xem tất cả hãng
-    </button>
-  `;
-
-  const resetBtn = document.getElementById("reset-brand-btn");
-  if (resetBtn) {
-    resetBtn.addEventListener("click", () => {
-      selectedBrand = "ALL";
-      renderBrandButtons();
-      renderProducts();
-    });
-  }
-}
-
 function renderProducts() {
   const grid = document.getElementById("product-grid");
   if (!grid) return;
@@ -626,8 +577,6 @@ function renderProducts() {
   if (countBadge) {
     countBadge.textContent = `${filtered.length} sản phẩm`;
   }
-
-  updateSelectedBrandBanner(filtered.length);
 
   if (filtered.length === 0) {
     grid.innerHTML = `
