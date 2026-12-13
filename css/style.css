@@ -29,10 +29,12 @@
 
 html {
   font-size: 18px;
+  overflow-x: hidden;
 }
 
 body {
   font-family: var(--font-sf-pro);
+  overflow-x: hidden;
 }
 
 h1,
@@ -240,5 +242,140 @@ h3,
   .hero-slide.active img,
   #hero-progress.running {
     animation: none;
+  }
+}
+
+/* Responsive mobile: safe area, 19.5:9 and 16:9 */
+header {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+footer {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+#back-to-top {
+  margin-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media (max-width: 480px) and (min-height: 780px) {
+  main {
+    padding-top: 1rem;
+    padding-bottom: 1.25rem;
+  }
+
+  #home-hero-section {
+    height: 52svh;
+    height: 52dvh;
+    min-height: 420px;
+    max-height: 560px;
+  }
+
+  #home-hero-section .hero-content {
+    min-height: 100%;
+    padding: 1.5rem;
+  }
+
+  #home-hero-section #hero-title {
+    font-size: clamp(1.75rem, 8vw, 2.25rem);
+  }
+
+  #home-hero-section #hero-description {
+    max-width: 92%;
+    font-size: 0.875rem;
+  }
+
+  #home-hero-section #hero-cta {
+    margin-top: 1rem;
+  }
+
+  #phones-section > section:first-child {
+    margin-bottom: 1rem;
+  }
+
+  #phones-section > section:nth-of-type(2) {
+    padding: 0.875rem;
+    margin-bottom: 1rem;
+  }
+}
+
+@media (max-width: 480px) and (max-height: 700px) {
+  main {
+    padding-top: 0.75rem;
+    padding-bottom: 1rem;
+  }
+
+  #home-hero-section {
+    height: 320px;
+    min-height: 320px;
+    max-height: 320px;
+  }
+
+  #home-hero-section .hero-content {
+    min-height: 100%;
+    padding: 1.25rem;
+  }
+
+  #home-hero-section #hero-title {
+    margin-top: 0.65rem;
+    font-size: 1.75rem;
+    line-height: 1.08;
+  }
+
+  #home-hero-section #hero-description {
+    margin-top: 0.55rem;
+    max-width: 92%;
+    font-size: 0.78rem;
+    line-height: 1.35;
+  }
+
+  #home-hero-section #hero-cta {
+    margin-top: 0.75rem;
+    padding: 0.65rem 1rem;
+  }
+
+  #phones-section > section:first-child,
+  #phones-section > section:nth-of-type(2) {
+    margin-bottom: 0.75rem;
+  }
+
+  #phones-section > section:nth-of-type(2) {
+    padding: 0.75rem;
+  }
+
+  #product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  #product-grid article {
+    padding: 0.75rem;
+  }
+
+  #product-grid article h3 {
+    font-size: 0.875rem;
+    line-height: 1.25;
+  }
+
+  #product-grid article .aspect-square {
+    padding: 0.35rem;
+  }
+
+  #product-grid article [class*="text-[11px]"],
+  #product-grid article [class*="text-[10px]"] {
+    font-size: 0.625rem;
+  }
+
+  #product-grid article .text-lg {
+    font-size: 1rem;
+  }
+
+  #product-grid article .text-xs {
+    font-size: 0.6875rem;
+  }
+
+  #product-grid article .px-2\.5 {
+    padding-left: 0.45rem;
+    padding-right: 0.45rem;
   }
 }

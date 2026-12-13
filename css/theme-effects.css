@@ -106,8 +106,8 @@ html[data-theme-effects="light"] .breeze-leaf {
   position: absolute;
   left: -10%;
   right: -10%;
-  bottom: -13vh;
-  height: 34vh;
+  bottom: -13dvh;
+  height: 34dvh;
   border-radius: 50% 50% 0 0 / 26% 26% 0 0;
   background:
     radial-gradient(
@@ -207,7 +207,7 @@ html[data-theme-effects="dark"] .shooting-star {
     opacity: var(--leaf-opacity);
   }
   45% {
-    transform: translate3d(54vw, 9vh, 0)
+    transform: translate3d(54vw, 9dvh, 0)
       rotate(calc(var(--leaf-rotation) + 150deg));
   }
   78% {
@@ -215,7 +215,7 @@ html[data-theme-effects="dark"] .shooting-star {
   }
   100% {
     opacity: 0;
-    transform: translate3d(118vw, -5vh, 0)
+    transform: translate3d(118vw, -5dvh, 0)
       rotate(calc(var(--leaf-rotation) + 340deg));
   }
 }
@@ -236,7 +236,7 @@ html[data-theme-effects="dark"] .shooting-star {
 @keyframes meteorFall {
   0% {
     opacity: 0;
-    transform: translate3d(0, -12vh, 0) rotate(-30deg);
+    transform: translate3d(0, -12dvh, 0) rotate(-30deg);
   }
   8% {
     opacity: 1;
@@ -247,7 +247,7 @@ html[data-theme-effects="dark"] .shooting-star {
   72%,
   100% {
     opacity: 0;
-    transform: translate3d(-70vw, 55vh, 0) rotate(-30deg);
+    transform: translate3d(-70vw, 55dvh, 0) rotate(-30deg);
   }
 }
 
