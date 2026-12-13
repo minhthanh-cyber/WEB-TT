@@ -1,0 +1,761 @@
+<!doctype html>
+<html lang="vi" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Thanh Wind - Danh mục Công nghệ</title>
+    <link rel="icon" type="image/png" href="assets/images/logo.png" />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['"SF Pro Display"', "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+
+    <!-- Liên kết tệp CSS hiệu ứng trong thư mục con -->
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/theme-effects.css" />
+  </head>
+
+  <body
+    class="min-h-screen bg-slate-50 text-zinc-950 dark:bg-[#020617] dark:text-white transition-colors duration-300"
+  >
+    <div id="breeze-landscape" aria-hidden="true">
+      <div class="breeze-leaves"></div>
+      <div class="dreamy-meadow"></div>
+    </div>
+
+    <!-- Lớp nền và hiệu ứng vũ trụ chỉ bật khi có class "dark" -->
+    <div id="cosmic-sky" aria-hidden="true"></div>
+    <div id="space-fx" aria-hidden="true"></div>
+
+    <!-- 1. Thanh Header tối giản kính mờ -->
+    <header
+      class="sticky top-0 z-40 border-b border-zinc-200/80 dark:border-blue-500/25 bg-white/80 dark:bg-slate-950/75 backdrop-blur-md transition-colors duration-300"
+    >
+      <div
+        class="relative max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center gap-4"
+      >
+        <a
+          id="home-brand-link"
+          href="#"
+          aria-label="Về trang chủ Thanh Wind"
+          class="shrink-0"
+        >
+          <img
+            src="assets/images/logo.png"
+            alt="Thanh Wind"
+            class="w-9 h-9 rounded-xl object-contain shadow-sm"
+          />
+        </a>
+
+        <nav
+          aria-label="Điều hướng chính"
+          class="hidden lg:flex items-center gap-1 ml-auto text-sm font-semibold text-zinc-600 dark:text-zinc-200"
+        >
+          <a
+            href="#"
+            data-view-link="home"
+            data-nav-view="home"
+            class="px-3 py-2 rounded-xl hover:bg-zinc-100 dark:hover:bg-blue-950/80 transition-colors"
+            >Trang chủ</a
+          >
+          <a
+            href="#phones-section"
+            data-view-link="phones"
+            data-nav-view="phones"
+            class="px-3 py-2 rounded-xl hover:bg-zinc-100 dark:hover:bg-blue-950/80 transition-colors"
+            >Điện thoại</a
+          >
+          <div class="relative group">
+            <button
+              type="button"
+              data-page-link="Tin tức công nghệ"
+              data-nav-page="news"
+              class="flex items-center gap-1 px-3 py-2 rounded-xl hover:bg-zinc-100 dark:hover:bg-blue-950/80 transition-colors"
+            >
+              Tin tức
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                class="w-3.5 h-3.5"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </button>
+            <div
+              class="invisible opacity-0 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 absolute left-0 top-full pt-2 transition-all"
+            >
+              <div
+                class="w-52 p-2 rounded-2xl bg-white/95 dark:bg-slate-950/95 border border-zinc-200 dark:border-blue-500/25 shadow-xl backdrop-blur-md"
+              >
+                <a
+                  href="#blank-page-section"
+                  data-page-link="Tin tức công nghệ"
+                  class="block px-3 py-2 rounded-xl hover:bg-zinc-100 dark:hover:bg-blue-950/80"
+                  >Tin tức công nghệ</a
+                >
+                <a
+                  href="#blank-page-section"
+                  data-page-link="Tất cả tin tức"
+                  class="block px-3 py-2 rounded-xl hover:bg-zinc-100 dark:hover:bg-blue-950/80"
+                  >Tất cả tin tức</a
+                >
+              </div>
+            </div>
+          </div>
+
+          <div class="relative group">
+            <button
+              type="button"
+              class="flex items-center gap-1 px-3 py-2 rounded-xl hover:bg-zinc-100 dark:hover:bg-blue-950/80 transition-colors"
+            >
+              Cộng đồng
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                class="w-3.5 h-3.5"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </button>
+            <div
+              class="invisible opacity-0 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 absolute left-0 top-full pt-2 transition-all"
+            >
+              <div
+                class="w-48 p-2 rounded-2xl bg-white/95 dark:bg-slate-950/95 border border-zinc-200 dark:border-blue-500/25 shadow-xl backdrop-blur-md"
+              >
+                <a
+                  href="#phones-section"
+                  data-brand-link="Apple"
+                  class="block px-3 py-2 rounded-xl hover:bg-zinc-100 dark:hover:bg-blue-950/80"
+                  >iPhone</a
+                >
+                <a
+                  href="#phones-section"
+                  data-brand-link="Samsung"
+                  class="block px-3 py-2 rounded-xl hover:bg-zinc-100 dark:hover:bg-blue-950/80"
+                  >Samsung</a
+                >
+                <a
+                  href="#phones-section"
+                  data-brand-link="Xiaomi"
+                  class="block px-3 py-2 rounded-xl hover:bg-zinc-100 dark:hover:bg-blue-950/80"
+                  >Xiaomi</a
+                >
+                <a
+                  href="#phones-section"
+                  data-brand-link="vivo"
+                  class="block px-3 py-2 rounded-xl hover:bg-zinc-100 dark:hover:bg-blue-950/80"
+                  >Vivo</a
+                >
+                <a
+                  href="#phones-section"
+                  data-brand-link="OPPO"
+                  class="block px-3 py-2 rounded-xl hover:bg-zinc-100 dark:hover:bg-blue-950/80"
+                  >OPPO</a
+                >
+                <a
+                  href="https://www.facebook.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="block px-3 py-2 rounded-xl text-blue-600 dark:text-blue-400 hover:bg-zinc-100 dark:hover:bg-blue-950/80"
+                  >Fanpage</a
+                >
+              </div>
+            </div>
+          </div>
+
+          <div class="relative group">
+            <button
+              type="button"
+              data-page-link="Khác"
+              data-nav-page="other"
+              class="flex items-center gap-1 px-3 py-2 rounded-xl hover:bg-zinc-100 dark:hover:bg-blue-950/80 transition-colors"
+            >
+              Khác
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                class="w-3.5 h-3.5"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </button>
+            <div
+              class="invisible opacity-0 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 absolute left-0 top-full pt-2 transition-all"
+            >
+              <div
+                class="w-52 p-2 rounded-2xl bg-white/95 dark:bg-slate-950/95 border border-zinc-200 dark:border-blue-500/25 shadow-xl backdrop-blur-md"
+              >
+                <details class="rounded-xl">
+                  <summary
+                    class="cursor-pointer list-none flex items-center justify-between gap-2 px-3 py-2 rounded-xl hover:bg-zinc-100 dark:hover:bg-blue-950/80"
+                  >
+                    <a
+                      href="#blank-page-section"
+                      data-page-link="Đội ngũ vận hành"
+                      >Đội ngũ vận hành</a
+                    >
+                    <span aria-hidden="true">▾</span>
+                  </summary>
+                  <div class="pl-3 pb-1 text-xs">
+                    <a
+                      href="#blank-page-section"
+                      data-page-link="Giới thiệu đội ngũ"
+                      class="block px-3 py-2 rounded-lg hover:bg-zinc-100 dark:hover:bg-blue-950/80"
+                      >Giới thiệu đội ngũ</a
+                    >
+                    <a
+                      href="#blank-page-section"
+                      data-page-link="Cơ cấu vận hành"
+                      class="block px-3 py-2 rounded-lg hover:bg-zinc-100 dark:hover:bg-blue-950/80"
+                      >Cơ cấu vận hành</a
+                    >
+                  </div>
+                </details>
+                <details class="rounded-xl">
+                  <summary
+                    class="cursor-pointer list-none flex items-center justify-between gap-2 px-3 py-2 rounded-xl hover:bg-zinc-100 dark:hover:bg-blue-950/80"
+                  >
+                    <a href="#blank-page-section" data-page-link="Về chúng tôi"
+                      >Về chúng tôi</a
+                    >
+                    <span aria-hidden="true">▾</span>
+                  </summary>
+                  <div class="pl-3 pb-1 text-xs">
+                    <a
+                      href="#blank-page-section"
+                      data-page-link="Sứ mệnh"
+                      class="block px-3 py-2 rounded-lg hover:bg-zinc-100 dark:hover:bg-blue-950/80"
+                      >Sứ mệnh</a
+                    >
+                    <a
+                      href="#blank-page-section"
+                      data-page-link="Lịch sử"
+                      class="block px-3 py-2 rounded-lg hover:bg-zinc-100 dark:hover:bg-blue-950/80"
+                      >Lịch sử</a
+                    >
+                  </div>
+                </details>
+                <details class="rounded-xl">
+                  <summary
+                    class="cursor-pointer list-none flex items-center justify-between gap-2 px-3 py-2 rounded-xl hover:bg-zinc-100 dark:hover:bg-blue-950/80"
+                  >
+                    <a href="#blank-page-section" data-page-link="Góp ý"
+                      >Góp ý</a
+                    >
+                    <span aria-hidden="true">▾</span>
+                  </summary>
+                  <div class="pl-3 pb-1 text-xs">
+                    <a
+                      href="#blank-page-section"
+                      data-page-link="Gửi góp ý"
+                      class="block px-3 py-2 rounded-lg hover:bg-zinc-100 dark:hover:bg-blue-950/80"
+                      >Gửi góp ý</a
+                    >
+                    <a
+                      href="#blank-page-section"
+                      data-page-link="Câu hỏi thường gặp"
+                      class="block px-3 py-2 rounded-lg hover:bg-zinc-100 dark:hover:bg-blue-950/80"
+                      >Câu hỏi thường gặp</a
+                    >
+                  </div>
+                </details>
+              </div>
+            </div>
+          </div>
+        </nav>
+
+        <div class="ml-auto lg:ml-0 flex items-center gap-2">
+          <button
+            id="theme-toggle"
+            type="button"
+            aria-label="Chuyển giao diện sáng hoặc tối"
+            class="w-10 h-10 inline-flex items-center justify-center rounded-xl bg-zinc-100 dark:bg-slate-950/75 hover:bg-zinc-200 dark:hover:bg-blue-950/80 active:scale-95 transition-all duration-200"
+          ></button>
+          <button
+            id="account-toggle"
+            type="button"
+            aria-label="Tài khoản"
+            class="w-10 h-10 inline-flex items-center justify-center rounded-xl bg-zinc-100 dark:bg-slate-950/75 hover:bg-zinc-200 dark:hover:bg-blue-950/80 active:scale-95 transition-all duration-200"
+          >
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              class="w-5 h-5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            >
+              <circle cx="12" cy="8" r="4"></circle>
+              <path d="M4 21a8 8 0 0 1 16 0"></path>
+            </svg>
+          </button>
+          <button
+            id="search-toggle"
+            type="button"
+            aria-label="Mở tìm kiếm"
+            aria-expanded="false"
+            aria-controls="search-modal"
+            class="w-10 h-10 inline-flex items-center justify-center rounded-xl bg-zinc-100 dark:bg-slate-950/75 hover:bg-zinc-200 dark:hover:bg-blue-950/80 active:scale-95 transition-all duration-200"
+          >
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              class="w-5 h-5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            >
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="m20 20-4-4"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-6">
+      <section
+        id="home-hero-section"
+        class="relative overflow-hidden rounded-[28px] min-h-[520px] sm:min-h-[620px] bg-white/75 dark:bg-slate-950/75 border border-zinc-200/80 dark:border-blue-500/25 backdrop-blur-md shadow-sm"
+        aria-label="Sản phẩm nổi bật Thanh Wind"
+      >
+        <div id="hero-slides" class="absolute inset-0"></div>
+        <div
+          class="absolute inset-0 bg-gradient-to-tr from-black/75 via-black/25 to-transparent"
+        ></div>
+        <div
+          class="relative z-10 min-h-[520px] sm:min-h-[620px] flex items-end p-6 sm:p-10"
+        >
+          <div class="max-w-xl text-white">
+            <span
+              id="hero-badge"
+              class="inline-flex px-3 py-1 rounded-full text-xs font-bold bg-blue-600"
+            ></span>
+            <h1
+              id="hero-title"
+              class="mt-4 text-3xl sm:text-5xl font-extrabold leading-tight"
+            ></h1>
+            <p
+              id="hero-description"
+              class="mt-3 text-sm sm:text-base text-white/80"
+            ></p>
+            <button
+              id="hero-cta"
+              type="button"
+              class="mt-6 px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold transition-all active:scale-95"
+            >
+              Khám phá ngay →
+            </button>
+          </div>
+        </div>
+        <button
+          id="hero-prev"
+          type="button"
+          aria-label="Slide trước"
+          class="absolute z-20 left-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/20 hover:bg-white/30 text-white backdrop-blur-md border border-white/30 text-xl transition"
+        >
+          ←
+        </button>
+        <button
+          id="hero-next"
+          type="button"
+          aria-label="Slide tiếp theo"
+          class="absolute z-20 right-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/20 hover:bg-white/30 text-white backdrop-blur-md border border-white/30 text-xl transition"
+        >
+          →
+        </button>
+        <div
+          id="hero-dots"
+          class="absolute z-20 left-1/2 bottom-5 -translate-x-1/2 flex items-center gap-2"
+        ></div>
+        <div class="absolute z-20 left-0 bottom-0 h-1 w-full bg-white/20">
+          <div id="hero-progress" class="h-full bg-blue-500"></div>
+        </div>
+      </section>
+
+      <div id="phones-section" class="hidden">
+        <!-- 2. Tiêu đề danh mục phong cách One UI -->
+        <section class="mb-6">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+              Điện thoại di động
+              <span
+                id="product-count"
+                class="ml-2 text-sm font-semibold px-2.5 py-0.5 rounded-full bg-blue-600 text-white"
+                >0 sản phẩm</span
+              >
+            </h1>
+            <p class="text-xs sm:text-sm text-zinc-500 dark:text-white">
+              Chọn dung lượng ngay trên thẻ để cập nhật giá tức thì
+            </p>
+          </div>
+        </section>
+
+        <!-- 3. Thanh lọc Hãng sản xuất & Bộ lọc nhanh -->
+        <section
+          class="rounded-[24px] p-4 mb-6 bg-white dark:bg-slate-950/75 border border-zinc-200/80 dark:border-blue-500/25 backdrop-blur-md shadow-sm space-y-3"
+        >
+          <!-- Dải nút chọn hãng (Brand Chips) -->
+          <div
+            id="brand-filters"
+            class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"
+          >
+            <!-- Các nút hãng được tạo từ js/app.js -->
+          </div>
+
+          <!-- Lọc theo khoảng giá & Sắp xếp -->
+          <div
+            class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-zinc-100 dark:border-blue-500/20"
+          >
+            <div class="flex items-center gap-2 text-xs sm:text-sm">
+              <span class="text-zinc-500 dark:text-white font-medium"
+                >Mức giá:</span
+              >
+              <select
+                id="price-filter"
+                class="px-3 py-1.5 rounded-xl bg-zinc-100 dark:bg-slate-900/80 font-medium outline-none cursor-pointer"
+              >
+                <option value="ALL">Tất cả mức giá</option>
+                <option value="UNDER_15">Dưới 15 triệu</option>
+                <option value="15_TO_30">Từ 15 - 30 triệu</option>
+                <option value="ABOVE_30">Trên 30 triệu</option>
+              </select>
+            </div>
+
+            <div class="flex items-center gap-2 text-xs sm:text-sm">
+              <span class="text-zinc-500 dark:text-white font-medium"
+                >Sắp xếp:</span
+              >
+              <select
+                id="sort-select"
+                class="px-3 py-1.5 rounded-xl bg-zinc-100 dark:bg-slate-900/80 font-medium outline-none cursor-pointer"
+              >
+                <option value="DEFAULT">Nổi bật nhất</option>
+                <option value="PRICE_ASC">Giá thấp → cao</option>
+                <option value="PRICE_DESC">Giá cao → thấp</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Lưới thẻ sản phẩm -->
+        <div
+          id="brand-heading"
+          class="hidden items-center gap-2 mb-4 px-1 text-lg font-bold"
+        ></div>
+        <section
+          id="product-grid"
+          class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5"
+        >
+          <!-- JavaScript sẽ tự động tạo các thẻ sản phẩm tại đây -->
+        </section>
+      </div>
+
+      <section
+        id="blank-page-section"
+        class="hidden rounded-[28px] p-6 sm:p-10 bg-white/75 dark:bg-slate-950/75 border border-zinc-200/80 dark:border-blue-500/25 backdrop-blur-md shadow-sm"
+      >
+        <button
+          id="blank-page-back"
+          type="button"
+          class="mb-6 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-100 dark:bg-slate-900 hover:bg-zinc-200 dark:hover:bg-blue-950/80 font-semibold text-sm transition"
+        >
+          ← Quay lại Trang chủ
+        </button>
+        <h1
+          id="blank-page-title"
+          class="text-3xl sm:text-4xl font-extrabold tracking-tight"
+        ></h1>
+        <div
+          class="mt-6 min-h-[360px] rounded-[24px] border border-dashed border-zinc-300 dark:border-blue-500/30 bg-zinc-50/70 dark:bg-slate-900/50 p-6"
+        >
+          <div
+            class="my-12 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white/70 dark:bg-slate-950/60 p-6 shadow-sm"
+          >
+            <p class="text-sm text-left text-zinc-500 dark:text-zinc-400">
+              Trang đang được cập nhật. Vui lòng quay lại sau.
+            </p>
+          </div>
+          <!-- Nội dung trang trống: thêm bài viết, thông tin hoặc biểu mẫu tại đây. -->
+        </div>
+      </section>
+    </main>
+
+    <div
+      id="search-modal"
+      class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="search-modal-title"
+    >
+      <div
+        class="animate-modal w-full max-w-xl rounded-[28px] p-5 bg-white dark:bg-slate-950/95 border border-zinc-200 dark:border-blue-500/25 shadow-2xl"
+      >
+        <div class="flex items-center justify-between gap-3 mb-4">
+          <h2 id="search-modal-title" class="font-extrabold text-lg">
+            Tìm kiếm sản phẩm
+          </h2>
+          <button
+            id="search-close"
+            type="button"
+            aria-label="Đóng tìm kiếm"
+            class="w-9 h-9 inline-flex items-center justify-center rounded-full bg-zinc-100 dark:bg-slate-900 hover:bg-zinc-200 dark:hover:bg-blue-950/80 font-bold transition"
+          >
+            ✕
+          </button>
+        </div>
+        <div class="relative">
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            class="absolute left-3.5 top-3 w-5 h-5 text-zinc-400"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          >
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m20 20-4-4"></path>
+          </svg>
+          <input
+            id="search-input"
+            type="search"
+            placeholder="Tìm điện thoại, hãng hoặc thông số..."
+            class="w-full pl-11 pr-11 py-3 rounded-xl text-sm bg-zinc-100 dark:bg-slate-900 border border-transparent focus:border-blue-600 dark:focus:border-blue-500 outline-none transition-all duration-200"
+          />
+          <button
+            id="search-clear"
+            type="button"
+            aria-label="Xóa từ khóa tìm kiếm"
+            class="absolute right-3 top-2.5 w-7 h-7 inline-flex items-center justify-center rounded-full text-zinc-500 hover:bg-zinc-200 dark:hover:bg-blue-950/80 transition"
+          >
+            ✕
+          </button>
+        </div>
+        <p class="mt-3 text-xs text-zinc-500 dark:text-zinc-300">
+          Kết quả được lọc trực tiếp trên danh sách sản phẩm.
+        </p>
+      </div>
+    </div>
+
+    <!-- 5. Cửa sổ xem thông số kỹ thuật chi tiết (Modal) -->
+    <div
+      id="detail-modal"
+      class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
+    >
+      <div
+        class="animate-modal w-full max-w-lg rounded-[28px] p-6 bg-white dark:bg-slate-950/75 border border-zinc-200 dark:border-blue-500/25 backdrop-blur-md shadow-2xl"
+      >
+        <div
+          class="flex items-start justify-between gap-4 pb-4 border-b border-zinc-100 dark:border-blue-500/20"
+        >
+          <div>
+            <span
+              id="modal-brand"
+              class="text-xs font-bold uppercase tracking-wider text-blue-600"
+              >HÃNG</span
+            >
+            <h2 id="modal-name" class="text-2xl font-extrabold mt-0.5">
+              Tên sản phẩm
+            </h2>
+          </div>
+          <button
+            id="close-modal"
+            type="button"
+            class="w-9 h-9 rounded-full bg-zinc-100 dark:bg-slate-900/80 hover:bg-zinc-200 dark:hover:bg-blue-950/80 font-bold active:scale-90 transition"
+          >
+            ✕
+          </button>
+        </div>
+
+        <div id="modal-body" class="py-5 space-y-3 text-sm">
+          <!-- Thông số chi tiết đổ vào đây -->
+        </div>
+
+        <button
+          id="close-modal-bottom"
+          type="button"
+          class="w-full py-3 rounded-2xl font-bold bg-blue-600 hover:bg-blue-500 text-white active:scale-[0.98] transition"
+        >
+          Đóng bảng thông số
+        </button>
+      </div>
+    </div>
+
+    <footer
+      class="relative z-10 border-t border-zinc-200/80 dark:border-blue-500/20 bg-white/75 dark:bg-slate-950/75 backdrop-blur-md"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 sm:gap-12">
+          <div>
+            <div class="flex items-center gap-3">
+              <div
+                class="w-12 h-12 rounded-xl bg-white dark:bg-slate-900 border border-zinc-200 dark:border-blue-500/25 p-1.5 shadow-sm"
+              >
+                <img
+                  src="assets/images/logo.png"
+                  alt="Thanh Wind"
+                  class="w-full h-full object-contain"
+                />
+              </div>
+              <h2 class="text-xl font-extrabold tracking-wide">THANH WIND</h2>
+            </div>
+            <p
+              class="mt-4 max-w-md text-sm leading-relaxed text-zinc-600 dark:text-zinc-300"
+            >
+              Thanh Wind mang đến thông tin công nghệ, điện thoại nổi bật và
+              trải nghiệm lựa chọn sản phẩm trực quan, dễ dàng.
+            </p>
+          </div>
+
+          <div class="sm:text-right">
+            <h2 class="text-sm font-extrabold tracking-widest">KẾT NỐI</h2>
+            <p class="mt-2 text-sm text-zinc-600 dark:text-zinc-300">
+              Theo dõi các kênh chính thức của Thanh Wind.
+            </p>
+            <div class="mt-4 flex sm:justify-end gap-3">
+              <!-- Thay href="#" bằng đường dẫn Facebook chính thức. -->
+              <a
+                href="#"
+                data-page-link="Facebook Thanh Wind"
+                aria-label="Facebook"
+                class="footer-social-link w-10 h-10 inline-flex items-center justify-center rounded-full bg-zinc-100 dark:bg-slate-900 border border-zinc-200 dark:border-blue-500/25 hover:bg-blue-600 hover:text-white hover:border-blue-600"
+              >
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  class="w-5 h-5"
+                  fill="currentColor"
+                >
+                  <path
+                    d="M14 8h3V4h-3c-3.3 0-5 2-5 5v3H6v4h3v5h4v-5h3l1-4h-4V9c0-.7.3-1 1-1Z"
+                  ></path>
+                </svg>
+              </a>
+              <!-- Thay href="#" bằng đường dẫn TikTok chính thức. -->
+              <a
+                href="#"
+                data-page-link="TikTok Thanh Wind"
+                aria-label="TikTok"
+                class="footer-social-link w-10 h-10 inline-flex items-center justify-center rounded-full bg-zinc-100 dark:bg-slate-900 border border-zinc-200 dark:border-blue-500/25 hover:bg-blue-600 hover:text-white hover:border-blue-600"
+              >
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  class="w-5 h-5"
+                  fill="currentColor"
+                >
+                  <path
+                    d="M16.7 5.1c-.8-.8-1.3-1.9-1.3-3.1h-3v13.2a2.8 2.8 0 1 1-2.4-2.8V9.3a5.8 5.8 0 1 0 5.4 5.8V8.7a7.7 7.7 0 0 0 4.6 1.5V7.2a4.7 4.7 0 0 1-3.3-2.1Z"
+                  ></path>
+                </svg>
+              </a>
+              <!-- Thay href="#" bằng đường dẫn YouTube chính thức. -->
+              <a
+                href="#"
+                data-page-link="YouTube Thanh Wind"
+                aria-label="YouTube"
+                class="footer-social-link w-10 h-10 inline-flex items-center justify-center rounded-full bg-zinc-100 dark:bg-slate-900 border border-zinc-200 dark:border-blue-500/25 hover:bg-blue-600 hover:text-white hover:border-blue-600"
+              >
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  class="w-5 h-5"
+                  fill="currentColor"
+                >
+                  <path
+                    d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 23.5 12 31 31 0 0 0 23 7.2ZM9.8 15.2V8.8l6 3.2-6 3.2Z"
+                  ></path>
+                </svg>
+              </a>
+              <!-- Thay href="#" bằng địa chỉ email liên hệ. -->
+              <a
+                href="#"
+                data-page-link="Email Thanh Wind"
+                aria-label="Email"
+                class="footer-social-link w-10 h-10 inline-flex items-center justify-center rounded-full bg-zinc-100 dark:bg-slate-900 border border-zinc-200 dark:border-blue-500/25 hover:bg-blue-600 hover:text-white hover:border-blue-600"
+              >
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  class="w-5 h-5"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                  <path d="m3 7 9 6 9-6"></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="mt-10 pt-6 border-t border-zinc-200/80 dark:border-blue-500/20 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs"
+        >
+          <p class="text-zinc-500 dark:text-zinc-400">
+            © 2026 Thanh Wind. All rights reserved.
+          </p>
+          <div
+            class="flex flex-wrap items-center justify-center gap-4 sm:gap-6"
+          >
+            <a
+              href="#privacy"
+              data-page-link="Chính sách bảo mật"
+              class="font-semibold tracking-wide hover:text-blue-600 transition"
+              >CHÍNH SÁCH BẢO MẬT</a
+            >
+            <a
+              href="#terms"
+              data-page-link="Điều khoản sử dụng"
+              class="font-semibold tracking-wide hover:text-blue-600 transition"
+              >ĐIỀU KHOẢN SỬ DỤNG</a
+            >
+            <a
+              href="#cookies"
+              data-page-link="Chính sách cookie"
+              class="font-semibold tracking-wide hover:text-blue-600 transition"
+              >CHÍNH SÁCH COOKIE</a
+            >
+            <button
+              id="back-to-top"
+              type="button"
+              aria-label="Cuộn lên đầu trang"
+              class="w-9 h-9 inline-flex items-center justify-center rounded-full bg-blue-600 text-white hover:bg-blue-500 transition"
+            >
+              ↑
+            </button>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Liên kết tệp JavaScript xử lý dữ liệu -->
+    <script src="js/theme-effects.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,932 @@
+[
+  {
+    "id": "iphone-18-pro-max",
+    "name": "iPhone 18 Pro Max",
+    "brand": "Apple",
+    "badge": "Mới 2026",
+    "image": "assets/images/phones/apple/iphone-18-pro-max.jpg",
+    "highlights": ["6.9\" Super Retina XDR", "Chip A20 Pro"],
+    "rating": 4.9,
+    "sold": "138,8k",
+    "variants": [
+      {
+        "storage": "256GB",
+        "price": 41490000,
+        "oldPrice": 41990000,
+        "discount": "-1%"
+      },
+      {
+        "storage": "512GB",
+        "price": 47490000,
+        "oldPrice": 48990000,
+        "discount": "-3%"
+      },
+      {
+        "storage": "1TB",
+        "price": 53490000,
+        "oldPrice": 55490000,
+        "discount": "-4%"
+      }
+    ],
+    "specs": {
+      "screen": "6.9 inch, LTPO Super Retina XDR OLED, 120Hz",
+      "camera": "Chính 48MP + Góc rộng 48MP + Tele 5x 48MP",
+      "chip": "Apple A20 Pro 6 nhân",
+      "battery": "Sạc nhanh, MagSafe và sạc không dây Qi2"
+    }
+  },
+  {
+    "id": "iphone-17-pro",
+    "brand": "Apple",
+    "name": "iPhone 17 Pro",
+    "badge": "Chip A19 Pro",
+    "image": "assets/images/phones/apple/iphone-17-pro.jpg",
+    "highlights": ["6.3\" Super Retina XDR 120Hz", "Chip A19 Pro · 12GB RAM"],
+    "variants": [
+      {
+        "storage": "256GB",
+        "price": 30990000,
+        "oldPrice": 34999000,
+        "discount": "-11%"
+      },
+      {
+        "storage": "512GB",
+        "price": 38490000,
+        "oldPrice": 41499000,
+        "discount": "-7%"
+      }
+    ],
+    "rating": 4.9,
+    "sold": "4,8k",
+    "specs": {
+      "screen": "6.3 inch, LTPO Super Retina XDR OLED, 1206 × 2622, 120Hz, 3000 nits, Ceramic Shield 2",
+      "camera": "Sau: 48MP Chính + 48MP Tele + 48MP Góc siêu rộng | Trước: 18MP Center Stage",
+      "chip": "Apple A19 Pro (3 nm), RAM 12GB, iOS 26, Apple Intelligence",
+      "battery": "3.988 mAh, sạc nhanh 25W, khung nhôm nguyên khối tản nhiệt buồng hơi, IP68"
+    }
+  },
+  {
+    "id": "iphone-17e",
+    "brand": "Apple",
+    "name": "iPhone 17e",
+    "badge": "Mới 2026",
+    "image": "assets/images/phones/apple/iphone-17e.jpg",
+    "highlights": ["6.1\" Super Retina XDR OLED", "Chip A19 · Khởi điểm 256GB"],
+    "variants": [
+      {
+        "storage": "256GB",
+        "price": 21990000,
+        "oldPrice": 21999000,
+        "discount": ""
+      },
+      {
+        "storage": "512GB",
+        "price": 26990000,
+        "oldPrice": 28490000,
+        "discount": "-5%"
+      }
+    ],
+    "rating": 4.8,
+    "sold": "3,1k",
+    "specs": {
+      "screen": "6.1 inch, Super Retina XDR OLED, 1170 × 2532, 1200 nits HDR, Ceramic Shield 2",
+      "camera": "Sau: 48MP Fusion (Zoom 2x) | Trước: 12MP, quay 4K Dolby Vision 60fps",
+      "chip": "Apple A19, RAM 8GB, modem C1X, iOS 26, Apple Intelligence",
+      "battery": "4.005 mAh, sạc USB-C & MagSafe 15W, chuẩn kháng nước IP68"
+    }
+  },
+  {
+    "id": "iphone-18-pro",
+    "name": "iPhone 18 Pro",
+    "brand": "Apple",
+    "badge": "Trả góp 0%",
+    "image": "assets/images/phones/apple/iphone-18-pro.jpg",
+    "highlights": ["6.3\" ProMotion 120Hz", "Chip A20 Pro"],
+    "rating": 4.9,
+    "sold": "10,5k",
+    "variants": [
+      {
+        "storage": "256GB",
+        "price": 38990000,
+        "oldPrice": 39990000,
+        "discount": "-3%"
+      },
+      {
+        "storage": "512GB",
+        "price": 44990000,
+        "oldPrice": 46490000,
+        "discount": "-3%"
+      }
+    ],
+    "specs": {
+      "screen": "6.3 inch, LTPO Super Retina XDR OLED, 120Hz",
+      "camera": "Chính 48MP + Góc rộng 48MP + Tele 5x 48MP",
+      "chip": "Apple A20 Pro 6 nhân",
+      "battery": "Sạc nhanh, MagSafe và sạc không dây Qi2"
+    }
+  },
+  {
+    "id": "iphone-duo",
+    "name": "iPhone Duo",
+    "brand": "Apple",
+    "badge": "Màn hình gập",
+    "image": "assets/images/phones/apple/iphone-duo.jpg",
+    "highlights": ["Trong 7.6\" & Ngoài 5.4\"", "Super Retina XDR"],
+    "rating": 5.0,
+    "sold": "3,7k",
+    "variants": [
+      {
+        "storage": "256GB",
+        "price": 64990000,
+        "oldPrice": 66990000,
+        "discount": "-3%"
+      },
+      {
+        "storage": "512GB",
+        "price": 70990000,
+        "oldPrice": 72990000,
+        "discount": "-3%"
+      }
+    ],
+    "specs": {
+      "screen": "Trong 7.6 inch & ngoài 5.4 inch, Super Retina XDR OLED",
+      "camera": "Hệ thống camera kép 48MP",
+      "chip": "Apple A20 Pro 6 nhân",
+      "battery": "Pin bền bỉ, sạc nhanh và MagSafe"
+    }
+  },
+  {
+    "id": "iphone-air",
+    "name": "iPhone Air",
+    "brand": "Apple",
+    "badge": "Siêu mỏng nhẹ",
+    "image": "assets/images/phones/apple/iphone-air.jpg",
+    "highlights": ["6.5\" Super Retina XDR", "Thiết kế siêu mỏng"],
+    "rating": 4.9,
+    "sold": "15,7k",
+    "variants": [
+      {
+        "storage": "256GB",
+        "price": 22990000,
+        "oldPrice": 34990000,
+        "discount": "-34%"
+      },
+      {
+        "storage": "512GB",
+        "price": 28990000,
+        "oldPrice": 39990000,
+        "discount": "-28%"
+      }
+    ],
+    "specs": {
+      "screen": "6.5 inch, Super Retina XDR OLED, 120Hz",
+      "camera": "Camera chính 48MP",
+      "chip": "Apple A20 6 nhân",
+      "battery": "Sạc nhanh, MagSafe và sạc không dây"
+    }
+  },
+  {
+    "id": "iphone-17-pro-max",
+    "name": "iPhone 17 Pro Max",
+    "brand": "Apple",
+    "badge": "Bán chạy",
+    "image": "assets/images/phones/apple/iphone-17-pro-max.jpg",
+    "highlights": ["6.9\" ProMotion 120Hz", "Chip A19 Pro"],
+    "rating": 4.9,
+    "sold": "442,2k",
+    "variants": [
+      {
+        "storage": "256GB",
+        "price": 33990000,
+        "oldPrice": 37990000,
+        "discount": "-10%"
+      },
+      {
+        "storage": "512GB",
+        "price": 39990000,
+        "oldPrice": 43990000,
+        "discount": "-9%"
+      }
+    ],
+    "specs": {
+      "screen": "6.9 inch, LTPO Super Retina XDR OLED, 120Hz",
+      "camera": "Chính 48MP + Góc rộng 48MP + Tele 5x 48MP",
+      "chip": "Apple A19 Pro 6 nhân",
+      "battery": "Sạc nhanh 40W, MagSafe và sạc không dây"
+    }
+  },
+  {
+    "id": "iphone-17",
+    "name": "iPhone 17",
+    "brand": "Apple",
+    "badge": "Trả góp 0%",
+    "image": "assets/images/phones/apple/iphone-17.jpg",
+    "highlights": ["6.3\" OLED 120Hz", "Chip A19"],
+    "rating": 4.9,
+    "sold": "69,9k",
+    "variants": [
+      {
+        "storage": "256GB",
+        "price": 28990000,
+        "oldPrice": 30990000,
+        "discount": "-6%"
+      },
+      {
+        "storage": "512GB",
+        "price": 34990000,
+        "oldPrice": 36990000,
+        "discount": "-5%"
+      }
+    ],
+    "specs": {
+      "screen": "6.3 inch, Super Retina XDR OLED, 120Hz",
+      "camera": "Chính 48MP + Góc rộng 12MP",
+      "chip": "Apple A19 6 nhân",
+      "battery": "Sạc nhanh, MagSafe và sạc không dây"
+    }
+  },
+  {
+    "id": "samsung-s26-ultra",
+    "name": "Samsung Galaxy S26 Ultra 5G",
+    "brand": "Samsung",
+    "badge": "Galaxy AI",
+    "image": "assets/images/phones/samsung/samsung-galaxy-s26-ultra.avif",
+    "highlights": ["6.9\" QHD+ 120Hz", "Camera 200MP + S Pen"],
+    "rating": 4.9,
+    "sold": "29,8k",
+    "variants": [
+      {
+        "storage": "256GB",
+        "price": 31490000,
+        "oldPrice": 40990000,
+        "discount": "-23%"
+      },
+      {
+        "storage": "512GB",
+        "price": 34990000,
+        "oldPrice": 44490000,
+        "discount": "-21%"
+      },
+      {
+        "storage": "1TB",
+        "price": 45490000,
+        "oldPrice": 51990000,
+        "discount": "-13%"
+      }
+    ],
+    "specs": {
+      "screen": "6.9 inch, Dynamic AMOLED 2X QHD+, 120Hz",
+      "camera": "Chính 200MP + Siêu rộng 50MP + Tele 50MP & 10MP",
+      "chip": "Snapdragon 8 Elite for Galaxy",
+      "battery": "5.000 mAh, Sạc nhanh 45W"
+    }
+  },
+  {
+    "id": "samsung-galaxy-s26",
+    "brand": "Samsung",
+    "name": "Samsung Galaxy S26 5G",
+    "badge": "Mới 2026",
+    "image": "assets/images/phones/samsung/samsung-galaxy-s26.avif",
+    "highlights": ["6.3\" Dynamic AMOLED 2X", "Exynos 2600 (2nm)"],
+    "variants": [
+      {
+        "storage": "256GB",
+        "price": 22390000,
+        "oldPrice": 29990000,
+        "discount": "-25%"
+      },
+      {
+        "storage": "512GB",
+        "price": 25490000,
+        "oldPrice": 31990000,
+        "discount": "-20%"
+      }
+    ],
+    "rating": 4.9,
+    "sold": "5,4k",
+    "specs": {
+      "screen": "6.3 inch, Dynamic AMOLED 2X, FHD+ (1080 × 2340), 1-120 Hz, 2600 nits, Victus 2",
+      "camera": "Sau: Chính 50 MP (OIS) + Siêu rộng 12 MP + Tele 10 MP (Zoom 3x) | Trước: 12 MP AF",
+      "chip": "Samsung Exynos 2600 (2 nm), RAM 12 GB",
+      "battery": "4.300 mAh, sạc nhanh có dây 25W, sạc không dây 15W"
+    }
+  },
+  {
+    "id": "samsung-z-fold8",
+    "name": "Samsung Galaxy Z Fold8",
+    "brand": "Samsung",
+    "badge": "Gập cao cấp",
+    "image": "assets/images/phones/samsung/samsung-galaxy-z-fold-8.avif",
+    "highlights": ["Màn hình gập QXGA+", "Snapdragon 8 Elite Gen 5"],
+    "rating": 4.9,
+    "sold": "7,6k",
+    "variants": [
+      {
+        "storage": "256GB",
+        "price": 39990000,
+        "oldPrice": 46990000,
+        "discount": "-14%"
+      },
+      {
+        "storage": "512GB",
+        "price": 43990000,
+        "oldPrice": 50990000,
+        "discount": "-14%"
+      }
+    ],
+    "specs": {
+      "screen": "Trong 8 inch QXGA+ & ngoài 6.5 inch, Dynamic AMOLED 2X 120Hz",
+      "camera": "Chính 200MP + Siêu rộng 12MP + Tele 10MP",
+      "chip": "Snapdragon 8 Elite Gen 5",
+      "battery": "4.800 mAh, Sạc nhanh 25W"
+    }
+  },
+  {
+    "id": "samsung-z-flip8",
+    "name": "Samsung Galaxy Z Flip8",
+    "brand": "Samsung",
+    "badge": "Gập thời trang",
+    "image": "assets/images/phones/samsung/samsung-galaxy-z-flip-8.avif",
+    "highlights": ["Thiết kế gập nhỏ gọn", "Galaxy AI"],
+    "rating": 5.0,
+    "sold": "1,4k",
+    "variants": [
+      {
+        "storage": "256GB",
+        "price": 26240000,
+        "oldPrice": 31990000,
+        "discount": "-17%"
+      },
+      {
+        "storage": "512GB",
+        "price": 29990000,
+        "oldPrice": 35990000,
+        "discount": "-17%"
+      }
+    ],
+    "specs": {
+      "screen": "Trong 6.9 inch & ngoài 4 inch, Dynamic AMOLED 2X 120Hz",
+      "camera": "Chính 50MP + Siêu rộng 12MP",
+      "chip": "Snapdragon 8 Elite for Galaxy",
+      "battery": "4.200 mAh, Sạc nhanh 25W"
+    }
+  },
+  {
+    "id": "samsung-s26-fe",
+    "name": "Samsung Galaxy S26 FE 5G",
+    "brand": "Samsung",
+    "badge": "Trả góp 0%",
+    "image": "assets/images/phones/samsung/samsung-galaxy-s26-fe.avif",
+    "highlights": ["6.7\" Full HD+ 120Hz", "Galaxy AI"],
+    "rating": 4.9,
+    "sold": "12,6k",
+    "variants": [
+      {
+        "storage": "128GB",
+        "price": 18990000,
+        "oldPrice": 20990000,
+        "discount": "-10%"
+      },
+      {
+        "storage": "256GB",
+        "price": 20350000,
+        "oldPrice": 21990000,
+        "discount": "-7%"
+      }
+    ],
+    "specs": {
+      "screen": "6.7 inch, Dynamic AMOLED 2X Full HD+, 120Hz",
+      "camera": "Chính 50MP OIS + Siêu rộng 12MP + Tele 8MP",
+      "chip": "Exynos 2600 8 nhân",
+      "battery": "5.000 mAh, Sạc nhanh 45W"
+    }
+  },
+  {
+    "id": "xiaomi-18-pro-max",
+    "name": "Xiaomi 18 Pro Max 5G",
+    "brand": "Xiaomi",
+    "badge": "Ống kính Leica",
+    "image": "assets/images/phones/xiaomi/xiaomi-18-pro-max.webp",
+    "highlights": ["Camera Leica thế hệ mới", "Sạc siêu nhanh"],
+    "rating": 5.0,
+    "sold": "1,2k",
+    "variants": [
+      {
+        "storage": "256GB",
+        "price": 39110000,
+        "oldPrice": 43990000,
+        "discount": "-11%"
+      },
+      {
+        "storage": "512GB",
+        "price": 42990000,
+        "oldPrice": 47990000,
+        "discount": "-10%"
+      }
+    ],
+    "specs": {
+      "screen": "6.82 inch, LTPO AMOLED 2K, 120Hz",
+      "camera": "Leica 1-inch 200MP + Siêu rộng 50MP + Tele 200MP",
+      "chip": "Snapdragon 8 Elite Gen 5",
+      "battery": "6.500 mAh, Sạc nhanh 100W"
+    }
+  },
+  {
+    "id": "xiaomi-18-pro",
+    "name": "Xiaomi 18 Pro 5G",
+    "brand": "Xiaomi",
+    "badge": "Ống kính Leica",
+    "image": "assets/images/phones/xiaomi/xiaomi-18-pro.webp",
+    "highlights": ["Hiệu năng đầu bảng", "Camera Leica"],
+    "rating": 5.0,
+    "sold": "950",
+    "variants": [
+      {
+        "storage": "256GB",
+        "price": 35190000,
+        "oldPrice": 39990000,
+        "discount": "-12%"
+      },
+      {
+        "storage": "512GB",
+        "price": 38990000,
+        "oldPrice": 43990000,
+        "discount": "-11%"
+      }
+    ],
+    "specs": {
+      "screen": "6.73 inch, LTPO AMOLED 2K, 120Hz",
+      "camera": "Leica 1-inch 200MP + Siêu rộng 50MP + Tele 100MP",
+      "chip": "Snapdragon 8 Elite Gen 5",
+      "battery": "6.200 mAh, Sạc nhanh 100W"
+    }
+  },
+  {
+    "id": "xiaomi-17t-pro",
+    "name": "Xiaomi 17T Pro 5G",
+    "brand": "Xiaomi",
+    "badge": "Màn hình 144Hz",
+    "image": "assets/images/phones/xiaomi/xiaomi-17t-pro.jpg",
+    "highlights": ["6.83\" 1.5K 144Hz", "Camera Leica"],
+    "rating": 4.9,
+    "sold": "8,0k",
+    "variants": [
+      {
+        "storage": "256GB",
+        "price": 17390000,
+        "oldPrice": 23990000,
+        "discount": "-27%"
+      },
+      {
+        "storage": "512GB",
+        "price": 19490000,
+        "oldPrice": 25990000,
+        "discount": "-25%"
+      }
+    ],
+    "specs": {
+      "screen": "6.83 inch, AMOLED 1.5K, 144Hz",
+      "camera": "Leica 50MP OIS + Siêu rộng 50MP + Tele 50MP",
+      "chip": "Dimensity 9400+",
+      "battery": "5.500 mAh, Sạc nhanh 120W"
+    }
+  },
+  {
+    "id": "xiaomi-17",
+    "brand": "Xiaomi",
+    "name": "Xiaomi 17 5G",
+    "badge": "Mới 2026",
+    "image": "assets/images/phones/xiaomi/xiaomi-17.jpg",
+    "highlights": ["6.3\" 1.5K OLED 3500 nits", "Snapdragon 8 Elite Gen 5"],
+    "variants": [
+      {
+        "storage": "256GB",
+        "price": 21490000,
+        "oldPrice": 26990000,
+        "discount": "-20%"
+      },
+      {
+        "storage": "512GB",
+        "price": 23490000,
+        "oldPrice": 28990000,
+        "discount": "-19%"
+      }
+    ],
+    "rating": 4.9,
+    "sold": "3,8k",
+    "specs": {
+      "screen": "6.3 inch, 1.5K OLED, tần số quét 120Hz, độ sáng tối đa 3.500 nits",
+      "camera": "Hệ thống camera Leica chuyên nghiệp (Chính 50MP + Siêu rộng + Tele)",
+      "chip": "Qualcomm Snapdragon 8 Elite Gen 5, RAM 12GB",
+      "battery": "Pin dung lượng lớn công nghệ Silicon-Carbon, sạc nhanh HyperCharge"
+    }
+  },
+  {
+    "id": "xiaomi-17t",
+    "brand": "Xiaomi",
+    "name": "Xiaomi 17T 5G",
+    "badge": "Camera Leica",
+    "image": "assets/images/phones/xiaomi/xiaomi-17t.jpg",
+    "highlights": ["Dimensity 8500 Ultra", "Camera Leica 50MP"],
+    "variants": [
+      {
+        "storage": "512GB",
+        "price": 15790000,
+        "oldPrice": 19790000,
+        "discount": "-20%"
+      }
+    ],
+    "rating": 4.8,
+    "sold": "4,2k",
+    "specs": {
+      "screen": "AMOLED tần số quét cao, hiển thị sắc nét",
+      "camera": "Camera Leica 50MP hỗ trợ nhiều bộ lọc màu nghệ thuật",
+      "chip": "MediaTek Dimensity 8500 Ultra, RAM 12GB",
+      "battery": "Pin lớn dùng cả ngày, sạc nhanh có dây công suất cao"
+    }
+  },
+  {
+    "id": "xiaomi-17-ultra",
+    "brand": "Xiaomi",
+    "name": "Xiaomi 17 Ultra 5G",
+    "badge": "Flagship Leica 1\"",
+    "image": "assets/images/phones/xiaomi/xiaomi-17-ultra.jpg",
+    "highlights": ["6.9\" LTPO AMOLED 120Hz", "Leica 1\" + Tele 200MP"],
+    "variants": [
+      {
+        "storage": "512GB",
+        "price": 24990000,
+        "oldPrice": 29990000,
+        "discount": "-17%"
+      }
+    ],
+    "rating": 5.0,
+    "sold": "2,6k",
+    "specs": {
+      "screen": "6.9 inch, LTPO AMOLED (1200 × 2608), 1-120Hz, 3.500 nits, Dragon Crystal Glass 3.0",
+      "camera": "Sau: Leica 1-inch 50MP + Tele 200MP + Siêu rộng 50MP | Trước: 50MP",
+      "chip": "Snapdragon 8 Elite Gen 5 (3nm), RAM 12GB, HyperOS 3",
+      "battery": "6.800 mAh, sạc nhanh có dây 90W, sạc không dây 50W"
+    }
+  },
+  {
+    "id": "redmi-note-17-pro",
+    "name": "Xiaomi Redmi Note 17 Pro 5G",
+    "brand": "Xiaomi",
+    "badge": "Bán chạy",
+    "image": "assets/images/phones/xiaomi/xiaomi-redmi-note-17-pro.jpg",
+    "highlights": ["6.83\" 1.5K", "Camera OIS sắc nét"],
+    "rating": 4.9,
+    "sold": "30,8k",
+    "variants": [
+      {
+        "storage": "128GB",
+        "price": 9020000,
+        "oldPrice": 10990000,
+        "discount": "-17%"
+      },
+      {
+        "storage": "256GB",
+        "price": 10290000,
+        "oldPrice": 11990000,
+        "discount": "-14%"
+      }
+    ],
+    "specs": {
+      "screen": "6.83 inch, AMOLED 1.5K, 120Hz",
+      "camera": "Chính 200MP OIS + Siêu rộng 8MP + Macro 2MP",
+      "chip": "Snapdragon 7s Gen 4",
+      "battery": "5.500 mAh, Sạc nhanh 67W"
+    }
+  },
+  {
+    "id": "oppo-find-x10-pro-max",
+    "name": "OPPO Find X10 Pro Max 5G",
+    "brand": "OPPO",
+    "badge": "Camera Hasselblad",
+    "image": "assets/images/phones/oppo/oppo-find-x10-pro-max.webp",
+    "highlights": ["RAM 16GB / 512GB", "Màn hình 144Hz"],
+    "rating": 4.9,
+    "sold": "820",
+    "variants": [
+      {
+        "storage": "512GB",
+        "price": 45990000,
+        "oldPrice": 49990000,
+        "discount": "-8%"
+      }
+    ],
+    "specs": {
+      "screen": "6.82 inch, LTPO AMOLED 2K, 144Hz",
+      "camera": "Hasselblad 200MP + Siêu rộng 50MP + Tele 200MP",
+      "chip": "Snapdragon 8 Elite Gen 5",
+      "battery": "6.000 mAh, Sạc nhanh SUPERVOOC 100W"
+    }
+  },
+  {
+    "id": "oppo-find-x10",
+    "name": "OPPO Find X10 5G",
+    "brand": "OPPO",
+    "badge": "Camera Hasselblad",
+    "image": "assets/images/phones/oppo/oppo-find-x10.webp",
+    "highlights": ["Khung viền Titan", "Màn hình 144Hz"],
+    "rating": 4.9,
+    "sold": "1,5k",
+    "variants": [
+      {
+        "storage": "256GB",
+        "price": 33490000,
+        "oldPrice": 36990000,
+        "discount": "-9%"
+      },
+      {
+        "storage": "512GB",
+        "price": 36190000,
+        "oldPrice": 39990000,
+        "discount": "-9%"
+      }
+    ],
+    "specs": {
+      "screen": "6.78 inch, LTPO AMOLED 2K, 144Hz",
+      "camera": "Hasselblad 200MP + Siêu rộng 50MP + Tele 50MP",
+      "chip": "Snapdragon 8 Elite Gen 5",
+      "battery": "5.800 mAh, Sạc nhanh SUPERVOOC 100W"
+    }
+  },
+  {
+    "id": "oppo-a7-pro",
+    "name": "OPPO A7 Pro 5G",
+    "brand": "OPPO",
+    "badge": "Trả góp 0%",
+    "image": "assets/images/phones/oppo/oppo-a7-pro.webp",
+    "highlights": ["Kháng nước bụi bền bỉ", "Pin lớn sạc nhanh"],
+    "rating": 5.0,
+    "sold": "14,0k",
+    "variants": [
+      {
+        "storage": "128GB",
+        "price": 11990000,
+        "oldPrice": 13290000,
+        "discount": "-10%"
+      },
+      {
+        "storage": "256GB",
+        "price": 13200000,
+        "oldPrice": 14490000,
+        "discount": "-8%"
+      }
+    ],
+    "specs": {
+      "screen": "6.7 inch, AMOLED Full HD+, 120Hz",
+      "camera": "Chính 50MP OIS + Góc rộng 8MP",
+      "chip": "Dimensity 7300 Energy",
+      "battery": "6.000 mAh, Sạc nhanh SUPERVOOC 80W"
+    }
+  },
+  {
+    "id": "vivo-x500-pro-max",
+    "name": "vivo X500 Pro Max 5G",
+    "brand": "vivo",
+    "badge": "Ống kính ZEISS",
+    "image": "assets/images/phones/vivo/vivo-x500-pro-max.png",
+    "highlights": ["6.85\" 2K 144Hz", "Camera ZEISS cao cấp"],
+    "rating": 5.0,
+    "sold": "640",
+    "variants": [
+      {
+        "storage": "512GB",
+        "price": 42990000,
+        "oldPrice": 49990000,
+        "discount": "-14%"
+      }
+    ],
+    "specs": {
+      "screen": "6.85 inch, LTPO AMOLED 2K, 144Hz",
+      "camera": "ZEISS 200MP + Siêu rộng 50MP + Tele 200MP",
+      "chip": "Snapdragon 8 Elite Gen 5",
+      "battery": "6.500 mAh, Sạc nhanh 100W"
+    }
+  },
+  {
+    "id": "vivo-x500",
+    "name": "vivo X500 5G",
+    "brand": "vivo",
+    "badge": "Ống kính ZEISS",
+    "image": "assets/images/phones/vivo/vivo-x500.png",
+    "highlights": ["6.59\" 1.5K 144Hz", "Chân dung ZEISS"],
+    "rating": 5.0,
+    "sold": "890",
+    "variants": [
+      {
+        "storage": "256GB",
+        "price": 30290000,
+        "oldPrice": 34990000,
+        "discount": "-13%"
+      }
+    ],
+    "specs": {
+      "screen": "6.59 inch, AMOLED 1.5K, 144Hz",
+      "camera": "ZEISS 50MP OIS + Siêu rộng 50MP + Tele 50MP",
+      "chip": "Dimensity 9400+",
+      "battery": "5.800 mAh, Sạc nhanh 90W"
+    }
+  },
+  {
+    "id": "vivo-v80",
+    "name": "vivo V80",
+    "brand": "vivo",
+    "badge": "Vòng sáng Aura",
+    "image": "assets/images/phones/vivo/vivo-v80.webp",
+    "highlights": ["Thiết kế mỏng nhẹ", "Camera chân dung AI"],
+    "rating": 5.0,
+    "sold": "1,8k",
+    "variants": [
+      {
+        "storage": "128GB",
+        "price": 21110000,
+        "oldPrice": 23990000,
+        "discount": "-12%"
+      },
+      {
+        "storage": "256GB",
+        "price": 22990000,
+        "oldPrice": 25990000,
+        "discount": "-12%"
+      }
+    ],
+    "specs": {
+      "screen": "6.78 inch, AMOLED 1.5K, 120Hz",
+      "camera": "ZEISS 50MP OIS + Siêu rộng 8MP",
+      "chip": "Dimensity 9300+",
+      "battery": "5.500 mAh, Sạc nhanh 80W"
+    }
+  },
+  {
+    "id": "honor-600-pro",
+    "name": "HONOR 600 Pro",
+    "brand": "HONOR",
+    "badge": "Camera AI",
+    "image": "assets/images/phones/honor/honor-600-pro.jpg",
+    "highlights": ["6.57\" OLED sắc nét", "RAM 12GB / 256GB"],
+    "rating": 4.9,
+    "sold": "1,1k",
+    "variants": [
+      {
+        "storage": "256GB",
+        "price": 20990000,
+        "oldPrice": 25990000,
+        "discount": "-19%"
+      },
+      {
+        "storage": "512GB",
+        "price": 22490000,
+        "oldPrice": 27490000,
+        "discount": "-18%"
+      }
+    ],
+    "specs": {
+      "screen": "6.57 inch, OLED 1.5K, 120Hz",
+      "camera": "Chính 200MP OIS + Siêu rộng 50MP + Tele 12MP",
+      "chip": "Snapdragon 8s Gen 4",
+      "battery": "5.300 mAh, Sạc siêu nhanh 100W"
+    }
+  },
+  {
+    "id": "honor-x9d",
+    "name": "HONOR X9d 5G",
+    "brand": "HONOR",
+    "badge": "Siêu bền IP69K",
+    "image": "assets/images/phones/honor/honor-x9d.jpg",
+    "highlights": ["6.79\" OLED 1.5K 120Hz", "Chống rơi vỡ 2.5m"],
+    "rating": 4.9,
+    "sold": "15,2k",
+    "variants": [
+      {
+        "storage": "256GB",
+        "price": 12720000,
+        "oldPrice": 13490000,
+        "discount": "-5%"
+      }
+    ],
+    "specs": {
+      "screen": "6.79 inch, OLED 1.5K, 120Hz",
+      "camera": "Chính 108MP OIS + Siêu rộng 5MP",
+      "chip": "Snapdragon 6 Gen 4",
+      "battery": "8.300 mAh, Sạc nhanh 66W"
+    }
+  },
+  {
+    "id": "honor-600-pro-molly",
+    "name": "HONOR 600 Pro Molly",
+    "brand": "HONOR",
+    "badge": "Trả góp 0%",
+    "image": "assets/images/phones/honor/honor-600-pro-molly.jpg",
+    "highlights": ["6.6\" 1.5K", "RAM 8GB / 256GB"],
+    "rating": 4.9,
+    "sold": "8,4k",
+    "variants": [
+      {
+        "storage": "256GB",
+        "price": 9270000,
+        "oldPrice": 10990000,
+        "discount": "-15%"
+      }
+    ],
+    "specs": {
+      "screen": "6.6 inch, OLED 1.5K, 120Hz",
+      "camera": "Chính 108MP OIS + Siêu rộng 8MP",
+      "chip": "Dimensity 7300",
+      "battery": "5.300 mAh, Sạc nhanh 66W"
+    }
+  },
+  {
+    "id": "pixel-10-pro-xl",
+    "name": "Google Pixel 10 Pro XL",
+    "brand": "Google",
+    "badge": "Gemini AI",
+    "image": "assets/images/phones/google/pixel-10-pro-xl.png",
+    "highlights": ["6.8\" LTPO OLED 120Hz", "Chip Google Tensor G5"],
+    "rating": 4.9,
+    "sold": "1,4k",
+    "variants": [
+      {
+        "storage": "256GB",
+        "price": 24990000,
+        "oldPrice": 27990000,
+        "discount": "-11%"
+      },
+      {
+        "storage": "512GB",
+        "price": 28990000,
+        "oldPrice": 31990000,
+        "discount": "-9%"
+      }
+    ],
+    "specs": {
+      "screen": "6.8 inch, LTPO OLED Super Actua, 120Hz",
+      "camera": "Chính 50MP + Siêu rộng 48MP + Tele 48MP",
+      "chip": "Google Tensor G5",
+      "battery": "5.200 mAh, Sạc nhanh 45W"
+    }
+  },
+  {
+    "id": "pura-80-ultra",
+    "name": "Huawei Pura 80 Ultra",
+    "brand": "Huawei",
+    "badge": "Camera 1-inch",
+    "image": "assets/images/phones/huawei/pura-80-ultra.png",
+    "highlights": ["6.8\" LTPO 120Hz", "Tele kép 3.7x & 9.4x"],
+    "rating": 4.9,
+    "sold": "920",
+    "variants": [
+      {
+        "storage": "512GB",
+        "price": 32990000,
+        "oldPrice": 36990000,
+        "discount": "-11%"
+      },
+      {
+        "storage": "1TB",
+        "price": 37990000,
+        "oldPrice": 41990000,
+        "discount": "-10%"
+      }
+    ],
+    "specs": {
+      "screen": "6.8 inch, LTPO OLED, 120Hz",
+      "camera": "1-inch 50MP + Siêu rộng 40MP + Tele kép 50MP",
+      "chip": "Kirin 9020",
+      "battery": "5.700 mAh, Sạc siêu nhanh 100W"
+    }
+  },
+  {
+    "id": "xperia-1-vii",
+    "name": "Sony Xperia 1 VII",
+    "brand": "Sony",
+    "badge": "Ống kính ZEISS",
+    "image": "assets/images/phones/sony/xperia-1-vii.png",
+    "highlights": ["6.5\" OLED BRAVIA 120Hz", "Cảm biến Exmor T"],
+    "rating": 4.8,
+    "sold": "680",
+    "variants": [
+      {
+        "storage": "256GB",
+        "price": 31990000,
+        "oldPrice": 34990000,
+        "discount": "-9%"
+      },
+      {
+        "storage": "512GB",
+        "price": 34990000,
+        "oldPrice": 37990000,
+        "discount": "-8%"
+      }
+    ],
+    "specs": {
+      "screen": "6.5 inch, OLED BRAVIA 4K, 120Hz",
+      "camera": "Chính 48MP Exmor T + Siêu rộng 12MP + Tele 12MP",
+      "chip": "Snapdragon 8 Elite",
+      "battery": "5.000 mAh, Sạc nhanh 30W"
+    }
+  }
+]

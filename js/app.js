@@ -1,0 +1,919 @@
+// ============================================================
+// THANH WIND - DỮ LIỆU & LOGIC HIỂN THỊ DANH MỤC ĐIỆN THOẠI
+// ============================================================
+
+let allProducts = [];
+let selectedBrand = "ALL";
+let selectedPrice = "ALL";
+let selectedSort = "featured";
+let searchQuery = "";
+const selectedVariantIndex = {};
+let currentView = "home";
+let currentBlankTitle = "";
+let heroSlides = [];
+let heroIndex = 0;
+let heroTimer = null;
+
+// 5 hãng được giữ lại theo đúng thứ tự yêu cầu
+const ALLOWED_BRANDS = ["Apple", "Samsung", "Xiaomi", "vivo", "OPPO"];
+
+// Chuẩn hóa tên hãng (hỗ trợ cả "iPhone" lẫn "Apple" về chung nhóm Apple/iPhone)
+function normalizeBrand(brand) {
+  const b = String(brand || "")
+    .trim()
+    .toLowerCase();
+  if (b === "apple" || b === "iphone") return "Apple";
+  if (b === "samsung") return "Samsung";
+  if (b === "xiaomi") return "Xiaomi";
+  if (b === "vivo") return "vivo";
+  if (b === "oppo") return "OPPO";
+  return "";
+}
+
+// Ảnh dự phòng nếu tệp ảnh chưa tồn tại
+const fallbackPhoneSvg =
+  "data:image/svg+xml;utf8," +
+  encodeURIComponent(`
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="none">
+    <rect width="240" height="240" rx="24" fill="#f8fafc"/>
+    <rect x="76" y="28" width="88" height="184" rx="18" fill="#1e293b" stroke="#3b82f6" stroke-width="2"/>
+    <circle cx="102" cy="54" r="8" fill="#0f172a" stroke="#60a5fa" stroke-width="1.5"/>
+    <circle cx="102" cy="76" r="8" fill="#0f172a" stroke="#60a5fa" stroke-width="1.5"/>
+    <circle cx="122" cy="65" r="8" fill="#0f172a" stroke="#60a5fa" stroke-width="1.5"/>
+    <text x="120" y="135" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="10">Chưa có ảnh</text>
+  </svg>
+`);
+
+// Logo 5 hãng giữ lại (nhỏ gọn đều hàng, bỏ chữ & số thừa bên ngoài nút hãng)
+const BRAND_LOGO_IMAGES = {
+  Apple: "assets/brands/apple-iphone.png",
+  Samsung: "assets/brands/samsung.png",
+  Xiaomi: "assets/brands/xiaomi.png",
+  vivo: "assets/brands/vivo.png",
+  OPPO: "assets/brands/oppo.png",
+};
+
+const BRAND_FALLBACK_SVGS = {
+  ALL: `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>`,
+  Apple: `<svg class="h-4 w-auto max-w-[48px] shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.33c.67-.81 1.12-1.94 1-3.08-.96.04-2.13.64-2.82 1.45-.61.7-.15 1.86-1.02 2.97 1.07.08 2.17-.53 2.84-1.34"/></svg>`,
+  Samsung: `<svg class="h-3.5 w-auto max-w-[54px] shrink-0" viewBox="0 0 72 20" fill="none"><text x="36" y="14" text-anchor="middle" fill="currentColor" font-size="10" font-weight="800" letter-spacing="1.2">SAMSUNG</text></svg>`,
+  Xiaomi: `<svg class="h-4 w-auto max-w-[48px] shrink-0" viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="2" width="20" height="20" rx="5" fill="currentColor" fill-opacity="0.16"/><path d="M6.5 16V9.8c0-1 .8-1.8 1.8-1.8h4.4c1 0 1.8.8 1.8 1.8V16h-2v-5.7c0-.3-.2-.5-.5-.5H8.8c-.3 0-.5.2-.5.5V16H6.5zm3.2-4.2h1.6V16H9.7v-4.2zM16 8h2v8h-2V8z"/></svg>`,
+  vivo: `<svg class="h-3.5 w-auto max-w-[44px] shrink-0" viewBox="0 0 48 20" fill="none"><text x="24" y="14" text-anchor="middle" fill="currentColor" font-size="12" font-weight="800">vivo</text></svg>`,
+  OPPO: `<svg class="h-3.5 w-auto max-w-[48px] shrink-0" viewBox="0 0 56 20" fill="none"><text x="28" y="14" text-anchor="middle" fill="currentColor" font-size="11" font-weight="800" letter-spacing="1.2">OPPO</text></svg>`,
+};
+
+const BRAND_LOGOS = Object.fromEntries(
+  Object.keys(BRAND_FALLBACK_SVGS).map((key) => {
+    if (key === "ALL" || !BRAND_LOGO_IMAGES[key]) {
+      return [key, BRAND_FALLBACK_SVGS[key]];
+    }
+    const imgSrc = BRAND_LOGO_IMAGES[key];
+    const fallbackSvg = BRAND_FALLBACK_SVGS[key].replace(/"/g, "&quot;");
+    const html = `<span class="brand-logo-fill inline-flex items-center justify-center h-5 max-w-[54px] overflow-hidden shrink-0"><img src="${imgSrc}" alt="${key}" loading="lazy" class="h-[15px] w-auto max-w-[52px] object-contain block" onerror="this.parentElement.outerHTML='${fallbackSvg}'" /></span>`;
+    return [key, html];
+  }),
+);
+
+function getBrandLogo(brand) {
+  if (!brand) return BRAND_LOGOS.ALL;
+  if (String(brand).trim().toUpperCase() === "ALL") return BRAND_LOGOS.ALL;
+  const norm = normalizeBrand(brand);
+  return norm && BRAND_LOGOS[norm] ? BRAND_LOGOS[norm] : BRAND_LOGOS.ALL;
+}
+
+function getBrandDisplayName(brand) {
+  const norm = normalizeBrand(brand);
+  if (norm === "Apple") return "iPhone";
+  return norm || brand;
+}
+
+function formatPrice(price) {
+  return Number(price).toLocaleString("vi-VN") + "đ";
+}
+
+function statusMessage(message) {
+  return `
+    <div class="my-12 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white/70 dark:bg-slate-950/60 p-6 shadow-sm">
+      <p class="text-sm text-left text-zinc-500 dark:text-zinc-400">${message}</p>
+    </div>
+  `;
+}
+
+// ============================================================
+// 1. GIAO DIỆN SÁNG / TỐI & HIỆU ỨNG NỀN THEO THEME
+// ============================================================
+const sunIconSvg = `
+  <svg class="w-4 h-4 text-blue-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="4"/>
+    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+  </svg>
+`;
+
+const moonIconSvg = `
+  <svg class="w-4 h-4 text-blue-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+  </svg>
+`;
+
+function updateThemeButton() {
+  const btn = document.getElementById("theme-toggle");
+  if (!btn) return;
+  const isDark = document.documentElement.classList.contains("dark");
+  btn.innerHTML = isDark ? moonIconSvg : sunIconSvg;
+}
+
+function initTheme() {
+  const savedTheme = localStorage.getItem("theme");
+  if (savedTheme === "light") {
+    document.documentElement.classList.remove("dark");
+  } else {
+    document.documentElement.classList.add("dark");
+  }
+  updateThemeButton();
+
+  const btn = document.getElementById("theme-toggle");
+  if (btn) {
+    btn.addEventListener("click", () => {
+      document.documentElement.classList.toggle("dark");
+      const isDark = document.documentElement.classList.contains("dark");
+      localStorage.setItem("theme", isDark ? "dark" : "light");
+      updateThemeButton();
+    });
+  }
+}
+
+function initHeaderControls() {
+  const searchToggle = document.getElementById("search-toggle");
+  const searchModal = document.getElementById("search-modal");
+  const searchInput = document.getElementById("search-input");
+  const searchClose = document.getElementById("search-close");
+  const searchClear = document.getElementById("search-clear");
+  const homeLink = document.getElementById("home-brand-link");
+
+  const closeSearch = () => {
+    if (!searchModal || !searchToggle) return;
+    searchModal.classList.add("hidden");
+    searchModal.classList.remove("flex");
+    searchToggle.setAttribute("aria-expanded", "false");
+  };
+
+  const resetHomeView = () => {
+    selectedBrand = "ALL";
+    selectedPrice = "ALL";
+    selectedSort = "featured";
+    searchQuery = "";
+
+    if (searchInput) searchInput.value = "";
+    const priceFilter = document.getElementById("price-filter");
+    const sortFilter = document.getElementById("sort-select");
+    if (priceFilter) priceFilter.value = "ALL";
+    if (sortFilter) sortFilter.value = "DEFAULT";
+
+    renderBrandButtons();
+    renderProducts();
+    switchView("home");
+    closeSearch();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  if (homeLink) {
+    homeLink.addEventListener("click", (event) => {
+      event.preventDefault();
+      resetHomeView();
+    });
+  }
+
+  if (searchToggle && searchModal && searchInput) {
+    searchToggle.addEventListener("click", () => {
+      searchModal.classList.remove("hidden");
+      searchModal.classList.add("flex");
+      searchToggle.setAttribute("aria-expanded", "true");
+      searchInput.focus();
+    });
+
+    searchModal.addEventListener("click", (event) => {
+      if (event.target === searchModal) closeSearch();
+    });
+
+    if (searchClose) searchClose.addEventListener("click", closeSearch);
+    if (searchClear) {
+      searchClear.addEventListener("click", () => {
+        searchInput.value = "";
+        searchQuery = "";
+        renderProducts();
+        searchInput.focus();
+      });
+    }
+
+    document.addEventListener("keydown", (event) => {
+      if (
+        event.key === "Escape" &&
+        !searchModal.classList.contains("hidden")
+      ) {
+        closeSearch();
+        searchToggle.focus();
+      }
+    });
+  }
+
+  document.querySelectorAll("[data-brand-link]").forEach((link) => {
+    link.addEventListener("click", () => {
+      selectedBrand = link.dataset.brandLink;
+      renderBrandButtons();
+      renderProducts();
+      switchView("phones");
+    });
+  });
+
+  document.querySelectorAll("[data-view-link]").forEach((link) => {
+    link.addEventListener("click", (event) => {
+      event.preventDefault();
+      const view = link.dataset.viewLink;
+      if (view === "home") {
+        resetHomeView();
+      } else {
+        switchView("phones", true);
+      }
+    });
+  });
+
+  document.querySelectorAll("[data-page-link]").forEach((link) => {
+    link.addEventListener("click", (event) => {
+      event.preventDefault();
+      switchView("blank", false, link.dataset.pageLink);
+    });
+  });
+
+  const blankBack = document.getElementById("blank-page-back");
+  if (blankBack) {
+    blankBack.addEventListener("click", () => resetHomeView());
+  }
+
+  const backToTop = document.getElementById("back-to-top");
+  if (backToTop) {
+    backToTop.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+}
+
+function getHeroSlides() {
+  return [
+    {
+      image: "assets/images/banner/Xiaomi 18 Pro series.jpg",
+      badge: "Flagship Mới",
+      title: "Xiaomi 18 Pro Series",
+      description:
+        "Cụm camera Leica thế hệ mới, hiệu năng đỉnh cao và trải nghiệm flagship toàn diện.",
+      brand: "Xiaomi",
+    },
+    {
+      image: "assets/images/banner/xiaomi-17-ultra-backround.webp",
+      badge: "Camera Leica 1\"",
+      title: "Xiaomi 17 Ultra 5G",
+      description:
+        "Cảm biến Leica 1-inch cùng ống kính Tele 200MP cho từng khung hình sắc nét.",
+      brand: "Xiaomi",
+    },
+    {
+      image: "assets/images/banner/OPPO Find X10 series.jpg",
+      badge: "Hasselblad Camera",
+      title: "OPPO Find X10 Series",
+      description:
+        "Thiết kế sang trọng và nhiếp ảnh chân dung Hasselblad đậm chất nghệ thuật.",
+      brand: "OPPO",
+    },
+    {
+      image: "assets/images/banner/Vivo X500 series.jpg",
+      badge: "Ống kính ZEISS",
+      title: "vivo X500 Series",
+      description:
+        "Màn hình 1.5K 144Hz và chân dung chuẩn ZEISS cho trải nghiệm sống động.",
+      brand: "vivo",
+    },
+    {
+      image: "assets/images/banner/HyperOS 4.jpg",
+      badge: "Hệ điều hành mới",
+      title: "Xiaomi HyperOS 4",
+      description:
+        "Giao diện mượt mà, kết nối thông minh và tối ưu AI cho mọi thiết bị.",
+      brand: "Xiaomi",
+    },
+  ];
+}
+
+function restartHeroTimer() {
+  if (heroTimer) window.clearInterval(heroTimer);
+  if (currentView !== "home" || heroSlides.length < 2) return;
+  heroTimer = window.setInterval(() => {
+    showHeroSlide((heroIndex + 1) % heroSlides.length);
+  }, 12000);
+}
+
+function resetHeroProgress() {
+  const progress = document.getElementById("hero-progress");
+  if (!progress) return;
+  progress.classList.remove("running");
+  void progress.offsetWidth;
+  if (currentView === "home" && heroSlides.length > 1) {
+    progress.classList.add("running");
+  }
+}
+
+function showHeroSlide(index) {
+  if (heroSlides.length === 0) return;
+  heroIndex = (index + heroSlides.length) % heroSlides.length;
+  const slide = heroSlides[heroIndex];
+  const title = document.getElementById("hero-title");
+  const badge = document.getElementById("hero-badge");
+  const description = document.getElementById("hero-description");
+  const slides = document.querySelectorAll(".hero-slide");
+  const dots = document.querySelectorAll(".hero-dot");
+
+  if (title) title.textContent = slide.title;
+  if (badge) badge.textContent = slide.badge;
+  if (description) description.textContent = slide.description;
+  slides.forEach((element, slideIndex) => {
+    element.classList.toggle("active", slideIndex === heroIndex);
+  });
+  dots.forEach((element, dotIndex) => {
+    element.classList.toggle("active", dotIndex === heroIndex);
+  });
+  resetHeroProgress();
+  restartHeroTimer();
+}
+
+function renderHero() {
+  const container = document.getElementById("hero-slides");
+  const dots = document.getElementById("hero-dots");
+  heroSlides = getHeroSlides();
+  if (!container || heroSlides.length === 0) return;
+
+  container.innerHTML = heroSlides
+    .map(
+      (slide, index) => `
+        <div class="hero-slide ${index === heroIndex ? "active" : ""}">
+          <img src="${slide.image}" alt="${slide.title}" />
+        </div>
+      `,
+    )
+    .join("");
+  if (dots) {
+    dots.innerHTML = heroSlides
+      .map(
+        (_, index) =>
+          `<button type="button" class="hero-dot ${index === heroIndex ? "active" : ""}" data-slide="${index}" aria-label="Chuyển tới slide ${index + 1}"></button>`,
+      )
+      .join("");
+    dots.querySelectorAll("[data-slide]").forEach((dot) => {
+      dot.addEventListener("click", () => showHeroSlide(Number(dot.dataset.slide)));
+    });
+  }
+
+  const prev = document.getElementById("hero-prev");
+  const next = document.getElementById("hero-next");
+  const cta = document.getElementById("hero-cta");
+  if (prev) prev.onclick = () => showHeroSlide(heroIndex - 1);
+  if (next) next.onclick = () => showHeroSlide(heroIndex + 1);
+  if (cta) {
+    cta.onclick = () => {
+      if (heroSlides[heroIndex]?.brand) {
+        selectedBrand = heroSlides[heroIndex].brand;
+        renderBrandButtons();
+        renderProducts();
+      }
+      switchView("phones", true);
+    };
+  }
+  showHeroSlide(heroIndex);
+}
+
+function updateViewNavigation() {
+  document.querySelectorAll("[data-nav-view]").forEach((link) => {
+    link.classList.toggle("active", link.dataset.navView === currentView);
+  });
+  document.querySelectorAll("[data-nav-page]").forEach((link) => {
+    const pageGroup =
+      currentView === "blank"
+        ? ["Tin tức công nghệ", "Tất cả tin tức"].includes(currentBlankTitle)
+          ? "news"
+          : "other"
+        : "";
+    link.classList.toggle("active", link.dataset.navPage === pageGroup);
+  });
+}
+
+function switchView(view, scrollToPhones = false, blankTitle = "") {
+  currentView = ["phones", "blank"].includes(view) ? view : "home";
+  if (currentView === "blank") currentBlankTitle = blankTitle || "Trang nội dung";
+  const hero = document.getElementById("home-hero-section");
+  const phones = document.getElementById("phones-section");
+  const blankPage = document.getElementById("blank-page-section");
+  const blankTitleElement = document.getElementById("blank-page-title");
+  if (hero) hero.classList.toggle("hidden", currentView !== "home");
+  if (phones) phones.classList.toggle("hidden", currentView !== "phones");
+  if (blankPage) blankPage.classList.toggle("hidden", currentView !== "blank");
+  if (blankTitleElement && currentView === "blank") {
+    blankTitleElement.textContent = currentBlankTitle;
+  }
+  updateViewNavigation();
+
+  if (currentView === "home") {
+    renderHero();
+    restartHeroTimer();
+  } else {
+    if (heroTimer) window.clearInterval(heroTimer);
+    heroTimer = null;
+    if (scrollToPhones && phones) {
+      phones?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    if (currentView === "blank" && blankPage) {
+      blankPage.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+}
+
+// ============================================================
+// 2. THANH LỌC 5 HÃNG: IPHONE, SAMSUNG, XIAOMI, VIVO, OPPO
+// ============================================================
+function renderBrandButtons() {
+  let container =
+    document.getElementById("brand-filters") ||
+    document.getElementById("brand-filter-container");
+
+  if (!container) {
+    const priceSelect = document.getElementById("price-filter");
+    if (priceSelect && priceSelect.closest("section")) {
+      container = priceSelect.closest("section").querySelector("div");
+    }
+  }
+  if (!container) return;
+
+  const allItem = {
+    value: "ALL",
+    label: "Tất cả hãng",
+    count: allProducts.length,
+  };
+  const brandItems = ALLOWED_BRANDS.map((b) => ({
+    value: b,
+    label: b === "Apple" ? "iPhone" : b,
+    count: allProducts.filter((p) => normalizeBrand(p.brand) === b).length,
+  }));
+
+  container.className = "flex flex-wrap items-center gap-2";
+
+  const allBtnHtml = (() => {
+    const isActive = selectedBrand === "ALL";
+    const activeClasses = isActive
+      ? "bg-blue-600 text-white border-blue-600 shadow-md shadow-blue-600/25"
+      : "bg-slate-100 text-black border-slate-200 hover:bg-blue-50 hover:border-blue-300 dark:bg-slate-900/80 dark:text-white dark:border-blue-500/25 dark:hover:border-blue-400";
+
+    return `
+      <button
+        type="button"
+        data-brand="${allItem.value}"
+        title="${allItem.label} (${allItem.count})"
+        class="brand-btn h-9 inline-flex items-center gap-1.5 px-3.5 rounded-full text-xs sm:text-sm font-semibold border transition-all duration-200 cursor-pointer shrink-0 ${activeClasses}"
+      >
+        ${getBrandLogo(allItem.value)}
+        <span>${allItem.label}</span>
+        <span class="text-[11px] opacity-75">(${allItem.count})</span>
+      </button>
+    `;
+  })();
+
+  const brandBtnsHtml = brandItems
+    .map((item) => {
+      const isActive = normalizeBrand(selectedBrand) === item.value;
+      const activeClasses = isActive
+        ? "bg-blue-600 text-white border-blue-600 shadow-md shadow-blue-600/25"
+        : "bg-slate-100 text-black border-slate-200 hover:bg-blue-50 hover:border-blue-300 dark:bg-slate-900/80 dark:text-white dark:border-blue-500/25 dark:hover:border-blue-400";
+
+      return `
+        <button
+          type="button"
+          data-brand="${item.value}"
+          aria-label="${item.label}"
+          title="${item.label} (${item.count})"
+          class="brand-btn h-9 min-w-[60px] max-w-[76px] inline-flex items-center justify-center px-2.5 rounded-full text-xs font-semibold border transition-all duration-200 cursor-pointer shrink-0 overflow-hidden ${activeClasses}"
+        >
+          ${getBrandLogo(item.value)}
+        </button>
+      `;
+    })
+    .join("");
+
+  container.innerHTML = allBtnHtml + brandBtnsHtml;
+
+  container.querySelectorAll(".brand-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      selectedBrand = btn.dataset.brand;
+      renderBrandButtons();
+      renderProducts();
+    });
+  });
+}
+
+// ============================================================
+// 3. LỌC, SẮP XẾP & HIỂN THỊ LƯỚI SẢN PHẨM
+// ============================================================
+function getFilteredProducts() {
+  let list = [...allProducts];
+
+  if (selectedBrand !== "ALL") {
+    const target = normalizeBrand(selectedBrand);
+    list = list.filter((p) => normalizeBrand(p.brand) === target);
+  }
+
+  if (searchQuery.trim() !== "") {
+    const q = searchQuery.trim().toLowerCase();
+    list = list.filter(
+      (p) =>
+        p.name.toLowerCase().includes(q) ||
+        p.brand.toLowerCase().includes(q) ||
+        getBrandDisplayName(p.brand).toLowerCase().includes(q) ||
+        (p.highlights && p.highlights.some((h) => h.toLowerCase().includes(q))),
+    );
+  }
+
+  if (selectedPrice !== "ALL") {
+    list = list.filter((p) => {
+      const basePrice = p.variants?.[0]?.price || 0;
+      if (selectedPrice === "UNDER_15") return basePrice < 15000000;
+      if (selectedPrice === "15_TO_30")
+        return basePrice >= 15000000 && basePrice <= 30000000;
+      if (selectedPrice === "ABOVE_30") return basePrice > 30000000;
+      return true;
+    });
+  }
+
+  if (selectedSort === "price-asc" || selectedSort === "PRICE_ASC") {
+    list.sort(
+      (a, b) => (a.variants?.[0]?.price || 0) - (b.variants?.[0]?.price || 0),
+    );
+  } else if (selectedSort === "price-desc" || selectedSort === "PRICE_DESC") {
+    list.sort(
+      (a, b) => (b.variants?.[0]?.price || 0) - (a.variants?.[0]?.price || 0),
+    );
+  } else if (selectedSort === "rating") {
+    list.sort((a, b) => (b.rating || 0) - (a.rating || 0));
+  }
+
+  return list;
+}
+
+function updateSelectedBrandBanner(filteredCount) {
+  const grid = document.getElementById("product-grid");
+  if (!grid) return;
+
+  let banner = document.getElementById("selected-brand-banner");
+  if (!banner) {
+    banner = document.createElement("div");
+    banner.id = "selected-brand-banner";
+    grid.parentNode.insertBefore(banner, grid);
+  }
+
+  if (selectedBrand === "ALL") {
+    banner.className = "hidden";
+    banner.innerHTML = "";
+    return;
+  }
+
+  const displayBrand = getBrandDisplayName(selectedBrand);
+  banner.className =
+    "mb-4 px-4 py-3 rounded-2xl bg-white/90 dark:bg-slate-950/75 border border-blue-200 dark:border-blue-500/30 backdrop-blur-md flex items-center justify-between";
+  banner.innerHTML = `
+    <div class="flex items-center gap-2.5 text-black dark:text-white">
+      <span class="w-8 h-8 rounded-xl bg-blue-600 text-white flex items-center justify-center shadow-sm overflow-hidden">
+        ${getBrandLogo(selectedBrand)}
+      </span>
+      <div>
+        <h3 class="font-bold text-sm sm:text-base leading-tight">Điện thoại ${displayBrand}</h3>
+        <p class="text-xs text-slate-600 dark:text-slate-300">Đang hiển thị ${filteredCount} mẫu máy chính hãng</p>
+      </div>
+    </div>
+    <button
+      type="button"
+      id="reset-brand-btn"
+      class="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline cursor-pointer"
+    >
+      Xem tất cả hãng
+    </button>
+  `;
+
+  const resetBtn = document.getElementById("reset-brand-btn");
+  if (resetBtn) {
+    resetBtn.addEventListener("click", () => {
+      selectedBrand = "ALL";
+      renderBrandButtons();
+      renderProducts();
+    });
+  }
+}
+
+function renderProducts() {
+  const grid = document.getElementById("product-grid");
+  if (!grid) return;
+
+  const filtered = getFilteredProducts();
+
+  const countBadge = document.getElementById("product-count");
+  if (countBadge) {
+    countBadge.textContent = `${filtered.length} sản phẩm`;
+  }
+
+  updateSelectedBrandBanner(filtered.length);
+
+  if (filtered.length === 0) {
+    grid.innerHTML = `
+      <div class="col-span-full">
+        ${statusMessage("Danh mục đang được cập nhật. Vui lòng quay lại sau.")}
+      </div>
+    `;
+    return;
+  }
+
+  grid.innerHTML = filtered
+    .map((product, index) => {
+      const activeIdx = selectedVariantIndex[product.id] || 0;
+      const currentVariant =
+        product.variants?.[activeIdx] || product.variants?.[0] || {};
+      const displayBrand = getBrandDisplayName(product.brand);
+
+      return `
+        <article
+          style="animation-delay: ${index * 65}ms"
+          class="animate-card opacity-0 group rounded-3xl p-4 bg-white border border-slate-200/90 hover:border-blue-400 dark:bg-slate-950/75 dark:border-blue-500/25 dark:hover:border-blue-400/60 backdrop-blur-md shadow-sm hover:shadow-xl hover:shadow-blue-950/10 hover:-translate-y-1.5 active:scale-[0.98] transition-all duration-300 flex flex-col justify-between"
+        >
+          <div>
+            <!-- Nhãn nổi bật & Logo hãng -->
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-blue-50 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300">
+                ${product.badge || "Chính hãng"}
+              </span>
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-bold text-slate-700 dark:text-blue-200">
+                ${getBrandLogo(product.brand)}
+                <span>${displayBrand}</span>
+              </span>
+            </div>
+
+            <!-- Khung ô vuông 1:1 hiển thị vừa vặn toàn bộ ảnh sản phẩm -->
+            <div
+              onclick="openDetailModal('${product.id}')"
+              class="aspect-square w-full rounded-2xl bg-white border border-slate-100 dark:border-blue-500/20 flex items-center justify-center p-2.5 overflow-hidden cursor-pointer"
+            >
+              <img
+                src="${product.image}"
+                alt="${product.name}"
+                loading="lazy"
+                onerror="this.onerror=null; this.src='${fallbackPhoneSvg}';"
+                class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
+              />
+            </div>
+
+            <!-- 2 Điểm nhấn thông số -->
+            <div class="flex flex-wrap gap-1.5 mt-3">
+              ${(product.highlights || [])
+                .map(
+                  (tag) => `
+                  <span class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-100 text-slate-800 dark:bg-slate-900 dark:text-slate-200 border border-slate-200/70 dark:border-blue-500/20">
+                    ${tag}
+                  </span>
+                `,
+                )
+                .join("")}
+            </div>
+
+            <!-- Tên điện thoại -->
+            <h3
+              onclick="openDetailModal('${product.id}')"
+              class="mt-2.5 font-extrabold text-base text-black dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors line-clamp-1 cursor-pointer"
+              title="${product.name}"
+            >
+              ${product.name}
+            </h3>
+
+            <!-- Nút chọn dung lượng bộ nhớ -->
+            <div class="flex flex-wrap gap-1.5 mt-2.5">
+              ${(product.variants || [])
+                .map((v, idx) => {
+                  const isSelected = idx === activeIdx;
+                  const vClass = isSelected
+                    ? "bg-blue-600 text-white border-blue-600 shadow-sm"
+                    : "bg-slate-100 text-black border-slate-200 hover:border-blue-400 dark:bg-slate-900 dark:text-white dark:border-blue-500/25";
+                  return `
+                    <button
+                      type="button"
+                      onclick="selectVariant('${product.id}', ${idx})"
+                      class="px-2.5 py-1 rounded-lg text-xs font-bold border transition-all duration-200 active:scale-90 cursor-pointer ${vClass}"
+                    >
+                      ${v.storage}
+                    </button>
+                  `;
+                })
+                .join("")}
+            </div>
+          </div>
+
+          <!-- Giá bán & Đánh giá -->
+          <div class="mt-4 pt-3 border-t border-slate-100 dark:border-blue-500/15">
+            <div class="text-lg font-extrabold text-red-600 dark:text-rose-400 leading-tight">
+              ${formatPrice(currentVariant.price || 0)}
+            </div>
+            <div class="flex items-center gap-2 mt-0.5 min-h-[20px]">
+              ${
+                currentVariant.oldPrice
+                  ? `<span class="text-xs text-slate-400 line-through">${formatPrice(currentVariant.oldPrice)}</span>`
+                  : ""
+              }
+              ${
+                currentVariant.discount
+                  ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-rose-500/15 text-rose-600 dark:text-rose-300">${currentVariant.discount}</span>`
+                  : ""
+              }
+            </div>
+
+            <div class="flex items-center justify-between mt-3 text-xs">
+              <span class="font-semibold text-amber-500">
+                ★ ${product.rating || 4.9}
+                <span class="text-slate-500 dark:text-slate-400 font-normal">(${product.sold || "1,0k"})</span>
+              </span>
+              <button
+                type="button"
+                onclick="openDetailModal('${product.id}')"
+                class="font-bold text-blue-600 dark:text-blue-400 hover:underline cursor-pointer"
+              >
+                Thông số →
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+    })
+    .join("");
+}
+
+window.selectVariant = function (productId, variantIdx) {
+  selectedVariantIndex[productId] = variantIdx;
+  renderProducts();
+};
+
+// ============================================================
+// 4. CỬA SỔ XEM THÔNG SỐ KỸ THUẬT CHI TIẾT (MODAL)
+// ============================================================
+window.openDetailModal = function (productId) {
+  const product = allProducts.find((p) => p.id === productId);
+  const modal = document.getElementById("detail-modal");
+  if (!product || !modal) return;
+
+  const activeIdx = selectedVariantIndex[product.id] || 0;
+  const currentVariant =
+    product.variants?.[activeIdx] || product.variants?.[0] || {};
+  const specs = product.specs || {};
+  const displayBrand = getBrandDisplayName(product.brand);
+
+  const modalBrand = document.getElementById("modal-brand");
+  const modalName = document.getElementById("modal-name");
+  const modalBody = document.getElementById("modal-body");
+
+  if (modalBrand) {
+    modalBrand.innerHTML = `<span class="inline-flex items-center gap-1.5">${getBrandLogo(product.brand)} ${displayBrand}</span>`;
+  }
+  if (modalName) {
+    modalName.textContent = product.name;
+  }
+  if (modalBody) {
+    modalBody.innerHTML = `
+      <div class="flex flex-col sm:flex-row items-center gap-4 p-3 rounded-2xl bg-slate-50 dark:bg-slate-900/90 border border-slate-200/80 dark:border-blue-500/20">
+        <div class="w-28 h-28 rounded-xl bg-white p-2 flex items-center justify-center shrink-0">
+          <img src="${product.image}" alt="${product.name}" onerror="this.onerror=null; this.src='${fallbackPhoneSvg}';" class="w-full h-full object-contain" />
+        </div>
+        <div class="text-center sm:text-left">
+          <span class="inline-block px-2.5 py-0.5 rounded-md text-xs font-bold bg-blue-600 text-white mb-1.5">
+            Phiên bản ${currentVariant.storage || ""}
+          </span>
+          <div class="text-2xl font-extrabold text-red-600 dark:text-rose-400">
+            ${formatPrice(currentVariant.price || 0)}
+          </div>
+          ${
+            currentVariant.oldPrice
+              ? `<div class="text-xs text-slate-400 line-through mt-0.5">${formatPrice(currentVariant.oldPrice)}</div>`
+              : ""
+          }
+        </div>
+      </div>
+
+      <div class="space-y-2.5 text-black dark:text-white">
+        <div class="flex justify-between gap-4 py-2 border-b border-slate-100 dark:border-blue-500/15">
+          <span class="text-slate-500 dark:text-slate-400 shrink-0">Màn hình</span>
+          <span class="font-semibold text-right">${specs.screen || "Đang cập nhật"}</span>
+        </div>
+        <div class="flex justify-between gap-4 py-2 border-b border-slate-100 dark:border-blue-500/15">
+          <span class="text-slate-500 dark:text-slate-400 shrink-0">Camera</span>
+          <span class="font-semibold text-right">${specs.camera || "Đang cập nhật"}</span>
+        </div>
+        <div class="flex justify-between gap-4 py-2 border-b border-slate-100 dark:border-blue-500/15">
+          <span class="text-slate-500 dark:text-slate-400 shrink-0">Vi xử lý</span>
+          <span class="font-semibold text-right">${specs.chip || "Đang cập nhật"}</span>
+        </div>
+        <div class="flex justify-between gap-4 py-2">
+          <span class="text-slate-500 dark:text-slate-400 shrink-0">Pin & Sạc</span>
+          <span class="font-semibold text-right">${specs.battery || "Đang cập nhật"}</span>
+        </div>
+      </div>
+    `;
+  }
+
+  modal.classList.remove("hidden");
+  modal.classList.add("flex");
+};
+
+function initModalEvents() {
+  const modal = document.getElementById("detail-modal");
+  const closeBtn = document.getElementById("close-modal");
+  const closeBottomBtn = document.getElementById("close-modal-bottom");
+  if (!modal) return;
+
+  const closeModal = () => {
+    modal.classList.add("hidden");
+    modal.classList.remove("flex");
+  };
+
+  if (closeBtn) closeBtn.addEventListener("click", closeModal);
+  if (closeBottomBtn) closeBottomBtn.addEventListener("click", closeModal);
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) closeModal();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !modal.classList.contains("hidden")) {
+      closeModal();
+    }
+  });
+}
+
+// ============================================================
+// 5. KHỞI TẠO ỨNG DỤNG
+// ============================================================
+async function initApp() {
+  initTheme();
+  initHeaderControls();
+  switchView("home");
+  initModalEvents();
+
+  const searchInput = document.getElementById("search-input");
+  if (searchInput) {
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      if (searchQuery.trim()) switchView("phones");
+      renderProducts();
+    });
+  }
+
+  const priceFilter = document.getElementById("price-filter");
+  if (priceFilter) {
+    priceFilter.addEventListener("change", (e) => {
+      selectedPrice = e.target.value;
+      renderProducts();
+    });
+  }
+
+  const sortFilter =
+    document.getElementById("sort-filter") ||
+    document.getElementById("sort-select");
+  if (sortFilter) {
+    sortFilter.addEventListener("change", (e) => {
+      selectedSort = e.target.value;
+      renderProducts();
+    });
+  }
+
+  try {
+    const res = await fetch(`data/products.json?v=${Date.now()}`);
+    if (!res.ok) throw new Error("Không thể tải data/products.json");
+    const rawProducts = await res.json();
+
+    // Chỉ giữ lại sản phẩm thuộc 5 hãng: iPhone (Apple), Samsung, Xiaomi, vivo, OPPO
+    // Không xóa mất bất kỳ sản phẩm mới nào thuộc 5 hãng này trong data/products.json
+    allProducts = Array.isArray(rawProducts)
+      ? rawProducts.filter((p) =>
+          ALLOWED_BRANDS.includes(normalizeBrand(p.brand)),
+        )
+      : [];
+
+    renderBrandButtons();
+    renderProducts();
+    switchView("home");
+  } catch (err) {
+    console.error(err);
+    const grid = document.getElementById("product-grid");
+    if (grid) {
+      grid.innerHTML = `
+        <div class="col-span-full">
+          ${statusMessage("Danh mục đang được cập nhật. Vui lòng quay lại sau.")}
+        </div>
+      `;
+    }
+  }
+}
+
+document.addEventListener("DOMContentLoaded", initApp);

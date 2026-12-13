@@ -1,0 +1,265 @@
+/* LOCKED THEME EFFECTS - DO NOT OVERWRITE */
+
+#breeze-landscape,
+#cosmic-sky,
+#space-fx {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.35s ease,
+    visibility 0.35s ease;
+}
+
+#breeze-landscape {
+  z-index: 0;
+  opacity: 1;
+  visibility: visible;
+  background:
+    radial-gradient(
+      circle at 18% 15%,
+      rgba(255, 255, 255, 0.95),
+      transparent 32%
+    ),
+    linear-gradient(180deg, #f8fafc 0%, #eef8f3 58%, #e3f2ea 100%);
+}
+
+#cosmic-sky {
+  z-index: 0;
+  background:
+    radial-gradient(
+      circle at 18% 22%,
+      rgba(37, 99, 235, 0.18),
+      transparent 32%
+    ),
+    radial-gradient(
+      circle at 82% 68%,
+      rgba(59, 130, 246, 0.14),
+      transparent 28%
+    ),
+    linear-gradient(145deg, #020617 0%, #06132d 52%, #0b1e46 100%);
+}
+
+#space-fx {
+  z-index: 1;
+}
+
+html[data-theme-effects="light"] #breeze-landscape,
+html[data-theme-effects="dark"] #cosmic-sky,
+html[data-theme-effects="dark"] #space-fx {
+  opacity: 1;
+  visibility: visible;
+}
+
+html.dark #breeze-landscape {
+  opacity: 0;
+  visibility: hidden;
+}
+
+html.dark #cosmic-sky,
+html.dark #space-fx {
+  opacity: 1;
+  visibility: visible;
+}
+
+.breeze-leaf {
+  position: absolute;
+  top: var(--leaf-top);
+  left: -12vw;
+  width: var(--leaf-size);
+  height: calc(var(--leaf-size) * 0.62);
+  border-radius: 100% 0 100% 0;
+  background: linear-gradient(
+    135deg,
+    var(--leaf-light),
+    var(--leaf-main) 58%,
+    var(--leaf-dark)
+  );
+  box-shadow: 0 4px 10px rgba(22, 163, 74, 0.18);
+  opacity: 0;
+  transform: rotate(var(--leaf-rotation));
+  animation: breezeDrift var(--leaf-duration) linear var(--leaf-delay) infinite;
+  animation-play-state: paused;
+  will-change: transform, opacity;
+}
+
+.breeze-leaf::after {
+  content: "";
+  position: absolute;
+  left: 12%;
+  top: 48%;
+  width: 76%;
+  height: 1px;
+  background: rgba(21, 128, 61, 0.42);
+  transform: rotate(-22deg);
+  transform-origin: left center;
+}
+
+html[data-theme-effects="light"] .breeze-leaf {
+  animation-play-state: running;
+}
+
+.dreamy-meadow {
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  bottom: -13vh;
+  height: 34vh;
+  border-radius: 50% 50% 0 0 / 26% 26% 0 0;
+  background:
+    radial-gradient(
+      ellipse at 20% 22%,
+      rgba(255, 255, 255, 0.72),
+      transparent 31%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(187, 247, 208, 0.48),
+      rgba(134, 239, 172, 0.72)
+    );
+  filter: blur(10px);
+  box-shadow:
+    0 -18px 55px rgba(134, 239, 172, 0.24),
+    inset 0 18px 45px rgba(255, 255, 255, 0.42);
+}
+
+.dreamy-meadow::before,
+.dreamy-meadow::after {
+  content: "";
+  position: absolute;
+  bottom: 10%;
+  width: 42%;
+  height: 45%;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.22);
+  filter: blur(18px);
+}
+
+.dreamy-meadow::before {
+  left: 5%;
+  transform: rotate(-8deg);
+}
+
+.dreamy-meadow::after {
+  right: 8%;
+  transform: rotate(10deg);
+}
+
+.cosmic-star {
+  position: absolute;
+  width: var(--star-size);
+  height: var(--star-size);
+  border-radius: 9999px;
+  background: var(--star-color);
+  box-shadow: 0 0 calc(var(--star-size) * 3) var(--star-color);
+  animation: twinkle var(--duration) ease-in-out var(--delay) infinite alternate;
+  animation-play-state: paused;
+  will-change: transform, opacity;
+}
+
+.shooting-star {
+  position: absolute;
+  top: var(--top);
+  left: var(--left);
+  width: 115px;
+  height: 2px;
+  opacity: 0;
+  transform: rotate(-30deg);
+  transform-origin: right center;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(147, 197, 253, 0.45),
+    rgba(255, 255, 255, 0.95)
+  );
+  filter: drop-shadow(0 0 5px rgba(147, 197, 253, 0.8));
+  animation: meteorFall var(--fall-duration) linear var(--fall-delay) infinite;
+  animation-play-state: paused;
+  will-change: transform, opacity;
+}
+
+.shooting-star::after {
+  content: "";
+  position: absolute;
+  right: -2px;
+  top: -2px;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: white;
+  box-shadow: 0 0 9px 2px rgba(191, 219, 254, 0.9);
+}
+
+html[data-theme-effects="dark"] .cosmic-star,
+html[data-theme-effects="dark"] .shooting-star {
+  animation-play-state: running;
+}
+
+@keyframes breezeDrift {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(var(--leaf-rotation));
+  }
+  8% {
+    opacity: var(--leaf-opacity);
+  }
+  45% {
+    transform: translate3d(54vw, 9vh, 0)
+      rotate(calc(var(--leaf-rotation) + 150deg));
+  }
+  78% {
+    opacity: var(--leaf-opacity);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(118vw, -5vh, 0)
+      rotate(calc(var(--leaf-rotation) + 340deg));
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  20% {
+    opacity: 0.18;
+    transform: scale(0.65);
+  }
+  70%,
+  100% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes meteorFall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -12vh, 0) rotate(-30deg);
+  }
+  8% {
+    opacity: 1;
+  }
+  55% {
+    opacity: 0.9;
+  }
+  72%,
+  100% {
+    opacity: 0;
+    transform: translate3d(-70vw, 55vh, 0) rotate(-30deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .breeze-leaf,
+  .cosmic-star,
+  .shooting-star {
+    animation: none;
+  }
+
+  .breeze-leaf,
+  .cosmic-star {
+    opacity: 0.65;
+  }
+}

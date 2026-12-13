@@ -1,0 +1,244 @@
+@font-face {
+  font-family: "SF Pro Display";
+  src: url("../assets/fonts/SF-Pro-Display-Regular.otf") format("opentype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "SF Pro Display";
+  src: url("../assets/fonts/SF-Pro-Display-Bold.otf") format("opentype");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "SF Pro Display Heavy";
+  src: url("../assets/fonts/SF-Pro-Display-Heavy.otf") format("opentype");
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+}
+
+:root {
+  --font-sf-pro: "SF Pro Display", sans-serif;
+  --font-sf-pro-heavy: "SF Pro Display Heavy", "SF Pro Display", sans-serif;
+}
+
+html {
+  font-size: 18px;
+}
+
+body {
+  font-family: var(--font-sf-pro);
+}
+
+h1,
+h2,
+h3,
+.font-bold,
+.font-extrabold,
+.highlight,
+#hero-cta,
+#theme-toggle,
+#account-toggle,
+#search-toggle,
+#back-to-top {
+  font-family: var(--font-sf-pro);
+}
+
+#hero-badge,
+#product-count,
+#modal-brand,
+.brand-btn,
+.footer-social-link {
+  font-family: var(--font-sf-pro-heavy);
+}
+
+/* Hiệu ứng thẻ sản phẩm trượt lên mượt mà */
+@keyframes cardReveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-card {
+  animation: cardReveal 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+/* Hiệu ứng mở bảng thông số chi tiết (One UI Bottom Sheet / Modal) */
+@keyframes modalPop {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-modal {
+  animation: modalPop 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+#main-nav [data-nav-view].active,
+[data-nav-view].active {
+  color: #2563eb;
+  background: rgba(37, 99, 235, 0.1);
+}
+
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.7s ease, visibility 0.7s ease;
+}
+
+.hero-slide.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.hero-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1);
+}
+
+.hero-slide.active img {
+  animation: heroKenBurns 12s ease-out forwards;
+}
+
+.hero-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.45);
+  transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+.hero-dot.active {
+  width: 24px;
+  background: #3b82f6;
+}
+
+#hero-progress {
+  width: 0;
+}
+
+#hero-progress.running {
+  animation: heroProgress 12s linear forwards;
+}
+
+@keyframes heroKenBurns {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.08);
+  }
+}
+
+@keyframes heroProgress {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+#search-modal:not(.hidden) {
+  display: flex;
+}
+
+#blank-page-section:not(.hidden) {
+  animation: blankPageReveal 0.28s ease-out both;
+}
+
+.footer-social-link {
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.footer-social-link:hover {
+  transform: translateY(-2px);
+}
+
+@keyframes blankPageReveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Ẩn thanh cuộn ngang cho dải nút lọc hãng trên điện thoại */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Nút lọc hãng nhỏ gọn, đều hàng với "Tất cả hãng" và ép logo nằm gọn khung */
+#brand-filters .brand-btn {
+  height: 36px;
+  max-height: 36px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+#brand-filters .brand-logo-fill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 20px;
+  max-width: 54px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+#brand-filters .brand-logo-fill img,
+#brand-filters .brand-btn svg {
+  height: 15px;
+  max-height: 15px;
+  max-width: 52px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-card,
+  .animate-modal {
+    animation: none;
+  }
+
+  .animate-card {
+    opacity: 1;
+  }
+
+  .hero-slide.active img,
+  #hero-progress.running {
+    animation: none;
+  }
+}
