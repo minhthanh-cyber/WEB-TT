@@ -1883,8 +1883,9 @@ function renderProducts() {
 
       return `
         <article
+          data-product-id="${escapeHtml(String(product.id))}"
           style="animation-delay: ${index * 65}ms"
-          class="animate-card opacity-0 group rounded-3xl p-4 bg-white border border-slate-200/90 hover:border-blue-400 dark:bg-slate-950/75 dark:border-blue-500/25 dark:hover:border-blue-400/60 backdrop-blur-md shadow-sm hover:shadow-xl hover:shadow-blue-950/10 hover:-translate-y-1.5 active:scale-[0.98] transition-all duration-300 flex flex-col justify-between"
+          class="product-card animate-card opacity-0 group cursor-pointer rounded-3xl p-4 bg-white border border-slate-200/90 hover:border-blue-400 dark:bg-slate-950/75 dark:border-blue-500/25 dark:hover:border-blue-400/60 backdrop-blur-md shadow-sm hover:shadow-xl hover:shadow-blue-950/10 hover:-translate-y-1.5 active:scale-[0.98] transition-all duration-300 flex flex-col justify-between"
         >
           <div>
             <!-- Nhãn nổi bật & Logo hãng -->
@@ -1902,7 +1903,6 @@ function renderProducts() {
 
             <!-- Khung ô vuông 1:1 hiển thị vừa vặn toàn bộ ảnh sản phẩm -->
             <div
-              onclick="openDetailModal('${product.id}')"
               class="aspect-square w-full rounded-2xl bg-white border border-slate-100 dark:border-blue-500/20 flex items-center justify-center p-2.5 overflow-hidden cursor-pointer"
             >
               <img
@@ -1929,7 +1929,6 @@ function renderProducts() {
 
             <!-- Tên điện thoại -->
             <h3
-              onclick="openDetailModal('${product.id}')"
               class="mt-2.5 font-extrabold text-base text-black dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors line-clamp-1 cursor-pointer"
               title="${product.name}"
             >
@@ -2009,6 +2008,18 @@ function renderProducts() {
       `;
     })
     .join("");
+
+  grid.querySelectorAll("article[data-product-id]").forEach((card) => {
+    card.addEventListener("click", (event) => {
+      if (
+        event.target instanceof Element &&
+        event.target.closest("button, a, input, select")
+      ) {
+        return;
+      }
+      window.openDetailModal(card.dataset.productId);
+    });
+  });
 }
 
 window.selectVariant = function (productId, variantIdx) {
@@ -2023,6 +2034,8 @@ window.openDetailModal = function (productId) {
   const product = allProducts.find((p) => p.id === productId);
   const modal = document.getElementById("detail-modal");
   if (!product || !modal) return;
+  const resetScroll =
+    modal.classList.contains("hidden") || currentDetailProductId !== product.id;
   closeTransientLayers("detail");
   currentDetailProductId = product.id;
 
@@ -2042,6 +2055,7 @@ window.openDetailModal = function (productId) {
   const modalBrand = document.getElementById("modal-brand");
   const modalName = document.getElementById("modal-name");
   const modalBody = document.getElementById("modal-body");
+  const modalScrollContent = document.getElementById("modal-scroll-content");
 
   if (modalBrand) {
     modalBrand.innerHTML = `<span class="inline-flex items-center gap-1.5">${getBrandLogo(product.brand)} ${displayBrand}</span>`;
@@ -2051,8 +2065,8 @@ window.openDetailModal = function (productId) {
   }
   if (modalBody) {
     modalBody.innerHTML = `
-      <div class="flex flex-col sm:flex-row items-center gap-4 p-3 rounded-2xl bg-slate-50/80 dark:bg-slate-900/70 border border-slate-200/80 dark:border-blue-500/20">
-        <div class="modal-product-image-wrap relative w-32 h-32 shrink-0">
+      <div class="flex items-center gap-3 sm:gap-4 p-2.5 sm:p-3 rounded-2xl bg-slate-50/80 dark:bg-slate-900/70 border border-slate-200/80 dark:border-blue-500/20">
+        <div class="modal-product-image-wrap relative w-20 h-20 sm:w-32 sm:h-32 shrink-0">
           <div
             class="modal-product-glow"
             style="--product-glow: ${selectedColor ? getColorRgba(selectedColor.hex, 0.38) : "transparent"}"
@@ -2062,11 +2076,11 @@ window.openDetailModal = function (productId) {
             <img src="${product.image}" alt="${product.name}" onerror="this.onerror=null; this.src='${fallbackPhoneSvg}';" class="w-full h-full object-contain" />
           </div>
         </div>
-        <div class="text-center sm:text-left">
-          <span class="inline-block px-2.5 py-0.5 rounded-md text-xs font-bold bg-blue-600 text-white mb-1.5">
+        <div class="min-w-0 flex-1 text-left">
+          <span class="inline-block px-2.5 py-0.5 rounded-md text-[10px] sm:text-xs font-bold bg-blue-600 text-white mb-1.5">
             ${t("modal.version")} ${currentVariant.storage || ""}
           </span>
-          <div class="text-2xl font-extrabold text-red-600 dark:text-rose-400">
+          <div class="text-lg sm:text-2xl font-extrabold text-red-600 dark:text-rose-400">
             ${formatPriceByLang(currentVariant.price || 0)}
           </div>
           ${
@@ -2078,12 +2092,12 @@ window.openDetailModal = function (productId) {
             productColors.length
               ? `
                 <div class="mt-2">
-                  <p class="text-xs font-medium text-slate-600 dark:text-slate-300">
+                  <p class="text-[11px] sm:text-xs font-medium text-slate-600 dark:text-slate-300">
                     ${t("modal.color")}
                     <span id="modal-selected-color" class="font-bold text-slate-900 dark:text-white">${escapeHtml(translateProductColorName(selectedColor.name))}</span>
                   </p>
                   <div
-                    class="modal-color-options mt-2 flex flex-wrap items-center justify-center sm:justify-start gap-2.5"
+                    class="modal-color-options mt-1.5 flex flex-wrap items-center gap-2"
                     role="group"
                     aria-label="${t("modal.chooseColor")}"
                   >
@@ -2123,6 +2137,7 @@ window.openDetailModal = function (productId) {
   modal.classList.remove("hidden");
   modal.classList.add("flex");
   setDetailModalScrollLock(true);
+  if (resetScroll && modalScrollContent) modalScrollContent.scrollTop = 0;
 };
 
 window.selectProductColor = function (productId, colorIndex) {

@@ -638,11 +638,11 @@
     <div
       id="detail-modal"
       data-pause-background-effects
-      class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-[10px]"
+      class="fixed inset-0 z-[70] hidden h-[100dvh] items-end justify-center p-2 sm:items-center sm:p-4 bg-black/60 backdrop-blur-[10px]"
     >
       <div
         id="detail-modal-panel"
-        class="animate-modal modal-glass-panel relative overflow-hidden w-full max-w-3xl max-h-[90dvh] rounded-[28px] p-6 shadow-2xl"
+        class="animate-modal modal-glass-panel relative flex w-full max-w-3xl max-h-[88dvh] sm:max-h-[90vh] flex-col overflow-hidden rounded-[28px] p-4 sm:p-6 shadow-2xl"
       >
         <div class="modal-decor-layer" aria-hidden="true">
           <div class="modal-petals">
@@ -698,36 +698,39 @@
         </div>
 
         <div
-          class="modal-content relative z-10 overflow-y-auto max-h-[calc(90dvh-3rem)] pr-1"
+          class="modal-header relative z-10 flex shrink-0 items-start justify-between gap-4 pb-3 sm:pb-4 border-b border-zinc-100/80 dark:border-blue-500/20"
         >
-          <div
-            class="flex items-start justify-between gap-4 pb-4 border-b border-zinc-100/80 dark:border-blue-500/20"
-          >
-            <div>
-              <span
-                id="modal-brand"
-                class="text-xs font-bold uppercase tracking-wider text-blue-600"
-                >HÃNG</span
-              >
-              <h2 id="modal-name" class="text-2xl font-extrabold mt-0.5">
-                Tên sản phẩm
-              </h2>
-            </div>
-            <button
-              id="close-modal"
-              type="button"
-              aria-label="Đóng bảng thông số"
-              data-i18n-aria-label="modal.close"
-              class="w-9 h-9 rounded-full bg-zinc-100/80 dark:bg-slate-900/80 hover:bg-zinc-200 dark:hover:bg-blue-950/80 font-bold active:scale-90 transition"
+          <div class="min-w-0">
+            <span
+              id="modal-brand"
+              class="text-xs font-bold uppercase tracking-wider text-blue-600"
+              >HÃNG</span
             >
-              ✕
-            </button>
+            <h2 id="modal-name" class="text-xl sm:text-2xl font-extrabold mt-0.5">
+              Tên sản phẩm
+            </h2>
           </div>
+          <button
+            id="close-modal"
+            type="button"
+            aria-label="Đóng bảng thông số"
+            data-i18n-aria-label="modal.close"
+            class="w-9 h-9 shrink-0 rounded-full bg-zinc-100/80 dark:bg-slate-900/80 hover:bg-zinc-200 dark:hover:bg-blue-950/80 font-bold active:scale-90 transition"
+          >
+            ✕
+          </button>
+        </div>
 
-          <div id="modal-body" class="py-5 space-y-3 text-sm">
+        <div
+          id="modal-scroll-content"
+          class="modal-scroll-content relative z-10 min-h-0 flex-1 overflow-y-auto overscroll-contain py-3 sm:py-5 pr-1"
+        >
+          <div id="modal-body" class="space-y-3 text-sm">
             <!-- Thông số chi tiết đổ vào đây -->
           </div>
+        </div>
 
+        <div class="modal-footer relative z-10 shrink-0 pt-3 border-t border-zinc-100/80 dark:border-blue-500/20">
           <button
             id="close-modal-bottom"
             type="button"

@@ -199,6 +199,10 @@ h3,
   display: flex;
   min-height: 13px;
   align-items: center;
+}
+
+.product-card {
+  touch-action: manipulation;
   gap: 5px;
 }
 
@@ -306,6 +310,15 @@ html.dark .modal-color-swatch.is-active {
   box-shadow:
     0 24px 70px rgba(15, 23, 42, 0.22),
     inset 0 1px 0 rgba(255, 255, 255, 0.72);
+}
+
+.modal-scroll-content {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+.modal-footer {
+  padding-bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
 }
 
 .modal-glass-panel::before {
