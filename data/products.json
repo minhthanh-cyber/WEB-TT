@@ -2525,266 +2525,1539 @@
     ]
   },
   {
-    "id": "oppo-find-x10-pro-max",
-    "name": "OPPO Find X10 Pro Max 5G",
+    "id": "oppo-find-n6",
+    "name": "OPPO Find N6",
     "brand": "OPPO",
-    "badge": "Camera Hasselblad",
-    "image": "assets/images/phones/oppo/oppo-find-x10-pro-max.webp",
+    "series": "OPPO Find N",
+    "badge": "Ch?nh h?ng",
+    "image": "assets/images/phones/oppo/oppo-find-n6-xam-thumb-1-2.jpg",
     "highlights": [
-      "RAM 16GB / 512GB",
-      "Màn hình 144Hz"
+      "M?n ch?nh g?p 8.12\" & ph? 6.62\" LTPO AMOLED 120Hz",
+      "Camera Hasselblad 200MP + 50MP + 50MP"
     ],
-    "rating": 4.9,
-    "sold": "820",
     "variants": [
       {
         "storage": "512GB",
-        "price": 45990000,
+        "price": 46990000,
         "oldPrice": 49990000,
-        "discount": "-8%"
+        "discount": "-6%"
+      },
+      {
+        "storage": "1TB",
+        "price": 52990000,
+        "discount": ""
       }
     ],
     "specs": {
-      "screen": "6.82 inch, LTPO AMOLED 2K, 144Hz",
-      "camera": "Hasselblad 200MP + Siêu rộng 50MP + Tele 200MP",
+      "screen": "M?n ch?nh g?p 8.12\" & ph? 6.62\" LTPO AMOLED 120Hz",
+      "camera": "Camera Hasselblad 200MP + 50MP + 50MP",
       "chip": "Snapdragon 8 Elite Gen 5",
-      "battery": "6.000 mAh, Sạc nhanh SUPERVOOC 100W"
+      "battery": "Pin 6000mAh, s?c nhanh 80W"
     },
     "colors": [
       {
-        "name": "Hồng Cát",
-        "hex": "#E8B4A4"
+        "name": "X?m Titan",
+        "hex": "#777A80"
       },
       {
-        "name": "Đen Thiên Thạch",
-        "hex": "#1F2937"
-      },
-      {
-        "name": "Bạc Ánh Kim",
-        "hex": "#D1D5DB"
-      }
-    ]
-  },
-  {
-    "id": "oppo-find-x10",
-    "name": "OPPO Find X10 5G",
-    "brand": "OPPO",
-    "badge": "Camera Hasselblad",
-    "image": "assets/images/phones/oppo/oppo-find-x10.webp",
-    "highlights": [
-      "Khung viền Titan",
-      "Màn hình 144Hz"
-    ],
-    "rating": 4.9,
-    "sold": "1,5k",
-    "variants": [
-      {
-        "storage": "256GB",
-        "price": 33490000,
-        "oldPrice": 36990000,
-        "discount": "-9%"
-      },
-      {
-        "storage": "512GB",
-        "price": 36190000,
-        "oldPrice": 39990000,
-        "discount": "-9%"
-      }
-    ],
-    "specs": {
-      "screen": "6.78 inch, LTPO AMOLED 2K, 144Hz",
-      "camera": "Hasselblad 200MP + Siêu rộng 50MP + Tele 50MP",
-      "chip": "Snapdragon 8 Elite Gen 5",
-      "battery": "5.800 mAh, Sạc nhanh SUPERVOOC 100W"
-    },
-    "colors": [
-      {
-        "name": "Xanh Bạc Hà",
-        "hex": "#86B7A5"
-      },
-      {
-        "name": "Đen Thiên Thạch",
-        "hex": "#1F2937"
-      },
-      {
-        "name": "Trắng Ngọc Trai",
+        "name": "Tr?ng",
         "hex": "#F8FAFC"
       }
     ]
   },
   {
-    "id": "oppo-a7-pro",
+    "id": "oppo-find-n3-flip",
+    "name": "OPPO Find N3 Flip",
+    "brand": "OPPO",
+    "series": "OPPO Find N",
+    "badge": "Ch?nh h?ng",
+    "image": "assets/images/phones/oppo/oppo-n3-flip-den-thumbai.jpg",
+    "highlights": [
+      "M?n ch?nh g?p 6.8\" & ph? 3.26\" AMOLED 120Hz",
+      "Camera Hasselblad 50MP + 48MP + 32MP"
+    ],
+    "variants": [
+      {
+        "storage": "256GB",
+        "price": 22990000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "M?n ch?nh g?p 6.8\" & ph? 3.26\" AMOLED 120Hz",
+      "camera": "Camera Hasselblad 50MP + 48MP + 32MP",
+      "chip": "Dimensity 9200",
+      "battery": "Pin 4300mAh, s?c 44W"
+    },
+    "colors": [
+      {
+        "name": "?en",
+        "hex": "#202124"
+      },
+      {
+        "name": "V?ng",
+        "hex": "#E8D19A"
+      },
+      {
+        "name": "H?ng",
+        "hex": "#E7B8C0"
+      }
+    ]
+  },
+  {
+    "id": "oppo-find-x10-pro-max",
+    "name": "OPPO Find X10 Pro Max",
+    "brand": "OPPO",
+    "series": "OPPO Find X",
+    "badge": "Camera Hasselblad",
+    "image": "assets/images/phones/oppo/oppo-find-x10-pro-max-trang-thumbai144708.jpg",
+    "highlights": [
+      "6.78\" AMOLED ProXDR 144Hz",
+      "H? th?ng 3 camera Hasselblad 200MP"
+    ],
+    "variants": [
+      {
+        "storage": "512GB",
+        "price": 49990000,
+        "oldPrice": 54990000,
+        "discount": "-9%"
+      },
+      {
+        "storage": "1TB",
+        "price": 55990000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "6.78\" AMOLED ProXDR 144Hz",
+      "camera": "H? th?ng 3 camera Hasselblad 200MP",
+      "chip": "Dimensity 9600 Pro (2nm)",
+      "battery": "Pin 8000mAh, s?c 80W & kh?ng d?y 50W"
+    },
+    "colors": [
+      {
+        "name": "Tr?ng",
+        "hex": "#F8FAFC"
+      },
+      {
+        "name": "X?m Titan",
+        "hex": "#777A80"
+      }
+    ],
+    "rating": 4.9,
+    "sold": "820"
+  },
+  {
+    "id": "oppo-find-x10",
+    "name": "OPPO Find X10",
+    "brand": "OPPO",
+    "series": "OPPO Find X",
+    "badge": "Camera Hasselblad",
+    "image": "assets/images/phones/oppo/oppo-find-x10-titan-thumbai143856.jpg",
+    "highlights": [
+      "6.59\" AMOLED 144Hz",
+      "Camera Hasselblad 200MP + 200MP + 50MP"
+    ],
+    "variants": [
+      {
+        "storage": "256GB",
+        "price": 34990000,
+        "oldPrice": 37990000,
+        "discount": "-8%"
+      },
+      {
+        "storage": "512GB",
+        "price": 39990000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "6.59\" AMOLED 144Hz",
+      "camera": "Camera Hasselblad 200MP + 200MP + 50MP",
+      "chip": "Dimensity 9600M (3nm)",
+      "battery": "Pin 8000mAh, s?c 80W"
+    },
+    "colors": [
+      {
+        "name": "X?m Titan",
+        "hex": "#777A80"
+      },
+      {
+        "name": "Xanh Nh?t",
+        "hex": "#A8D4D4"
+      },
+      {
+        "name": "Cam Nh?t",
+        "hex": "#F0B48F"
+      }
+    ],
+    "rating": 4.9,
+    "sold": "1,5k"
+  },
+  {
+    "id": "oppo-find-x9-ultra",
+    "name": "OPPO Find X9 Ultra",
+    "brand": "OPPO",
+    "series": "OPPO Find X",
+    "badge": "Ch?nh h?ng",
+    "image": "assets/images/phones/oppo/oppo-find-x9-ultra-cam-thumb-600x600091457.jpg",
+    "highlights": [
+      "6.82\" LTPO AMOLED 2K 120Hz",
+      "Camera Hasselblad 200MP + Tele k?p"
+    ],
+    "variants": [
+      {
+        "storage": "512GB",
+        "price": 37990000,
+        "oldPrice": 41990000,
+        "discount": "-10%"
+      },
+      {
+        "storage": "1TB",
+        "price": 42990000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "6.82\" LTPO AMOLED 2K 120Hz",
+      "camera": "Camera Hasselblad 200MP + Tele k?p",
+      "chip": "Snapdragon 8 Elite Gen 5",
+      "battery": "Pin 7000mAh, s?c 80W"
+    },
+    "colors": [
+      {
+        "name": "Cam Sa M?c",
+        "hex": "#C77A43"
+      },
+      {
+        "name": "?en",
+        "hex": "#202124"
+      },
+      {
+        "name": "Tr?ng",
+        "hex": "#F8FAFC"
+      }
+    ]
+  },
+  {
+    "id": "oppo-find-x9s",
+    "name": "OPPO Find X9s",
+    "brand": "OPPO",
+    "series": "OPPO Find X",
+    "badge": "Ch?nh h?ng",
+    "image": "assets/images/phones/oppo/oppo-find-x9s-xam-thumb-1.jpg",
+    "highlights": [
+      "6.59\" AMOLED 1.5K 120Hz",
+      "Camera Hasselblad 50MP OIS"
+    ],
+    "variants": [
+      {
+        "storage": "256GB",
+        "price": 24990000,
+        "oldPrice": 27990000,
+        "discount": "-11%"
+      },
+      {
+        "storage": "512GB",
+        "price": 27990000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "6.59\" AMOLED 1.5K 120Hz",
+      "camera": "Camera Hasselblad 50MP OIS",
+      "chip": "Dimensity 9500",
+      "battery": "Pin 6500mAh, s?c 80W"
+    },
+    "colors": [
+      {
+        "name": "X?m",
+        "hex": "#777A80"
+      },
+      {
+        "name": "?en",
+        "hex": "#202124"
+      },
+      {
+        "name": "Xanh",
+        "hex": "#5D9DB1"
+      }
+    ]
+  },
+  {
+    "id": "oppo-reno16-pro-5g",
+    "name": "OPPO Reno16 Pro 5G",
+    "brand": "OPPO",
+    "series": "OPPO Reno",
+    "badge": "Ch?nh h?ng",
+    "image": "assets/images/phones/oppo/oppo-reno16-pro-den-thumb170257.jpg",
+    "highlights": [
+      "6.78\" AMOLED 1.5K 120Hz",
+      "Camera 200MP + 50MP + 50MP OIS"
+    ],
+    "variants": [
+      {
+        "storage": "256GB",
+        "price": 22390000,
+        "oldPrice": 24990000,
+        "discount": "-10%"
+      },
+      {
+        "storage": "512GB",
+        "price": 24990000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "6.78\" AMOLED 1.5K 120Hz",
+      "camera": "Camera 200MP + 50MP + 50MP OIS",
+      "chip": "Dimensity 9500s (3nm)",
+      "battery": "Pin 7000mAh, s?c 80W"
+    },
+    "colors": [
+      {
+        "name": "?en",
+        "hex": "#202124"
+      },
+      {
+        "name": "T?m",
+        "hex": "#8972AA"
+      },
+      {
+        "name": "Tr?ng",
+        "hex": "#F8FAFC"
+      }
+    ]
+  },
+  {
+    "id": "oppo-reno16-5g",
+    "name": "OPPO Reno16 5G",
+    "brand": "OPPO",
+    "series": "OPPO Reno",
+    "badge": "Ch?nh h?ng",
+    "image": "assets/images/phones/oppo/oppo-reno16-tim-nhat-thumb170354.jpg",
+    "highlights": [
+      "6.32\" AMOLED 1.5K 120Hz",
+      "3 camera sau 50MP zoom quang 3.5x"
+    ],
+    "variants": [
+      {
+        "storage": "256GB",
+        "price": 15950000,
+        "oldPrice": 18990000,
+        "discount": "-16%"
+      },
+      {
+        "storage": "512GB",
+        "price": 17990000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "6.32\" AMOLED 1.5K 120Hz",
+      "camera": "3 camera sau 50MP zoom quang 3.5x",
+      "chip": "Snapdragon 7 Gen 4 (4nm)",
+      "battery": "Pin 6700mAh, s?c 80W"
+    },
+    "colors": [
+      {
+        "name": "T?m Nh?t",
+        "hex": "#C9B6DE"
+      },
+      {
+        "name": "Tr?ng",
+        "hex": "#F8FAFC"
+      }
+    ]
+  },
+  {
+    "id": "oppo-reno16-f-5g",
+    "name": "OPPO Reno16 F 5G",
+    "brand": "OPPO",
+    "series": "OPPO Reno",
+    "badge": "Ch?nh h?ng",
+    "image": "assets/images/phones/oppo/oppo-reno16f-trang-thumb170131.jpg",
+    "highlights": [
+      "6.57\" AMOLED 120Hz IP69K",
+      "Camera 50MP + Selfie 50MP g?c r?ng"
+    ],
+    "variants": [
+      {
+        "storage": "256GB",
+        "price": 11490000,
+        "oldPrice": 12490000,
+        "discount": "-8%"
+      }
+    ],
+    "specs": {
+      "screen": "6.57\" AMOLED 120Hz IP69K",
+      "camera": "Camera 50MP + Selfie 50MP g?c r?ng",
+      "chip": "Dimensity 7300-Energy",
+      "battery": "Pin 7000mAh, s?c 80W"
+    },
+    "colors": [
+      {
+        "name": "Tr?ng",
+        "hex": "#F8FAFC"
+      },
+      {
+        "name": "Xanh",
+        "hex": "#5D9DB1"
+      },
+      {
+        "name": "T?m",
+        "hex": "#8972AA"
+      }
+    ]
+  },
+  {
+    "id": "oppo-reno15-pro-5g",
+    "name": "OPPO Reno15 Pro 5G",
+    "brand": "OPPO",
+    "series": "OPPO Reno",
+    "badge": "Ch?nh h?ng",
+    "image": "assets/images/phones/oppo/oppo-reno15-pro-5g-xanh-duong-thumbn163445.jpg",
+    "highlights": [
+      "6.83\" AMOLED 1.5K 120Hz",
+      "Camera 50MP OIS + Tele 50MP"
+    ],
+    "variants": [
+      {
+        "storage": "256GB",
+        "price": 18990000,
+        "oldPrice": 20990000,
+        "discount": "-10%"
+      },
+      {
+        "storage": "512GB",
+        "price": 20990000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "6.83\" AMOLED 1.5K 120Hz",
+      "camera": "Camera 50MP OIS + Tele 50MP",
+      "chip": "Dimensity 8450",
+      "battery": "Pin 6500mAh, s?c 80W"
+    },
+    "colors": [
+      {
+        "name": "Xanh D??ng",
+        "hex": "#4C89B8"
+      },
+      {
+        "name": "?en",
+        "hex": "#202124"
+      },
+      {
+        "name": "Tr?ng",
+        "hex": "#F8FAFC"
+      }
+    ]
+  },
+  {
+    "id": "oppo-reno15-5g",
+    "name": "OPPO Reno15 5G",
+    "brand": "OPPO",
+    "series": "OPPO Reno",
+    "badge": "Ch?nh h?ng",
+    "image": "assets/images/phones/oppo/oppo-reno15-5g-trang-thumbn163311.jpg",
+    "highlights": [
+      "6.59\" AMOLED 1.5K 120Hz",
+      "Camera 50MP OIS"
+    ],
+    "variants": [
+      {
+        "storage": "256GB",
+        "price": 14990000,
+        "oldPrice": 16490000,
+        "discount": "-9%"
+      },
+      {
+        "storage": "512GB",
+        "price": 16490000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "6.59\" AMOLED 1.5K 120Hz",
+      "camera": "Camera 50MP OIS",
+      "chip": "Dimensity 8400",
+      "battery": "Pin 6000mAh, s?c 80W"
+    },
+    "colors": [
+      {
+        "name": "Tr?ng",
+        "hex": "#F8FAFC"
+      },
+      {
+        "name": "Xanh",
+        "hex": "#5D9DB1"
+      },
+      {
+        "name": "?en",
+        "hex": "#202124"
+      }
+    ]
+  },
+  {
+    "id": "oppo-reno13-5g",
+    "name": "OPPO Reno13 5G",
+    "brand": "OPPO",
+    "series": "OPPO Reno",
+    "badge": "Ch?nh h?ng",
+    "image": "assets/images/phones/oppo/oppo-reno13-blue-thumbnew.jpg",
+    "highlights": [
+      "6.59\" AMOLED 1.5K 120Hz IP69",
+      "Dimensity 8350"
+    ],
+    "variants": [
+      {
+        "storage": "256GB",
+        "price": 12990000,
+        "oldPrice": 14990000,
+        "discount": "-13%"
+      },
+      {
+        "storage": "512GB",
+        "price": 14490000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "6.59\" AMOLED 1.5K 120Hz IP69",
+      "camera": "Camera 50MP OIS",
+      "chip": "Dimensity 8350",
+      "battery": "Pin 5600mAh, s?c 80W"
+    },
+    "colors": [
+      {
+        "name": "Xanh D??ng",
+        "hex": "#4C89B8"
+      },
+      {
+        "name": "Tr?ng",
+        "hex": "#F8FAFC"
+      }
+    ]
+  },
+  {
+    "id": "oppo-a7-pro-5g",
     "name": "OPPO A7 Pro 5G",
     "brand": "OPPO",
-    "badge": "Trả góp 0%",
-    "image": "assets/images/phones/oppo/oppo-a7-pro.webp",
+    "series": "OPPO A",
+    "badge": "Tr? g?p 0%",
+    "image": "assets/images/phones/oppo/oppo-a7-pro-5g-xanh-thumb093504.jpg",
     "highlights": [
-      "Kháng nước bụi bền bỉ",
-      "Pin lớn sạc nhanh"
+      "6.57\" AMOLED 120Hz IP69K",
+      "Dimensity 6360 Max (6nm)"
     ],
-    "rating": 5,
-    "sold": "14,0k",
     "variants": [
       {
         "storage": "128GB",
-        "price": 11990000,
-        "oldPrice": 13290000,
+        "price": 12140000,
+        "oldPrice": 13490000,
         "discount": "-10%"
       },
       {
         "storage": "256GB",
-        "price": 13200000,
-        "oldPrice": 14490000,
+        "price": 14490000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "6.57\" AMOLED 120Hz IP69K",
+      "camera": "Camera 50MP + Selfie 50MP",
+      "chip": "Dimensity 6360 Max (6nm)",
+      "battery": "Pin 8000mAh, s?c 45W"
+    },
+    "colors": [
+      {
+        "name": "Xanh",
+        "hex": "#5D9DB1"
+      },
+      {
+        "name": "?en",
+        "hex": "#202124"
+      },
+      {
+        "name": "T?m",
+        "hex": "#8972AA"
+      }
+    ]
+  },
+  {
+    "id": "oppo-a6-pro-5g",
+    "name": "OPPO A6 Pro 5G",
+    "brand": "OPPO",
+    "series": "OPPO A",
+    "badge": "Ch?nh h?ng",
+    "image": "assets/images/phones/oppo/oppo-a6-pro-5g-pink-thumbai132224.jpg",
+    "highlights": [
+      "6.57\" AMOLED 120Hz IP69",
+      "Dimensity 6300 5G"
+    ],
+    "variants": [
+      {
+        "storage": "256GB",
+        "price": 9990000,
+        "oldPrice": 10990000,
+        "discount": "-9%"
+      }
+    ],
+    "specs": {
+      "screen": "6.57\" AMOLED 120Hz IP69",
+      "camera": "Camera 50MP",
+      "chip": "Dimensity 6300 5G",
+      "battery": "Pin 6500mAh, s?c 80W"
+    },
+    "colors": [
+      {
+        "name": "H?ng",
+        "hex": "#E7B8C0"
+      },
+      {
+        "name": "Titan",
+        "hex": "#85888E"
+      },
+      {
+        "name": "Xanh",
+        "hex": "#5D9DB1"
+      }
+    ]
+  },
+  {
+    "id": "oppo-a6-pro-4g",
+    "name": "OPPO A6 Pro",
+    "brand": "OPPO",
+    "series": "OPPO A",
+    "badge": "Ch?nh h?ng",
+    "image": "assets/images/phones/oppo/oppo-a6-pro-4g-titan-thumbai135759.jpg",
+    "highlights": [
+      "6.57\" AMOLED 120Hz IP69",
+      "Helio G100"
+    ],
+    "variants": [
+      {
+        "storage": "128GB",
+        "price": 8490000,
+        "discount": ""
+      },
+      {
+        "storage": "256GB",
+        "price": 8990000,
+        "oldPrice": 9990000,
+        "discount": "-10%"
+      }
+    ],
+    "specs": {
+      "screen": "6.57\" AMOLED 120Hz IP69",
+      "camera": "Camera 50MP",
+      "chip": "Helio G100",
+      "battery": "Pin 7000mAh, s?c 80W"
+    },
+    "colors": [
+      {
+        "name": "Titan",
+        "hex": "#85888E"
+      },
+      {
+        "name": "Xanh",
+        "hex": "#5D9DB1"
+      },
+      {
+        "name": "H?ng",
+        "hex": "#E7B8C0"
+      }
+    ]
+  },
+  {
+    "id": "oppo-a6",
+    "name": "OPPO A6",
+    "brand": "OPPO",
+    "series": "OPPO A",
+    "badge": "Ch?nh h?ng",
+    "image": "assets/images/phones/oppo/oppo-a6-green-thumb.jpg",
+    "highlights": [
+      "6.75\" HD+ 120Hz",
+      "Snapdragon 685"
+    ],
+    "variants": [
+      {
+        "storage": "128GB",
+        "price": 8990000,
+        "oldPrice": 9990000,
+        "discount": "-10%"
+      },
+      {
+        "storage": "256GB",
+        "price": 9690000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "6.75\" HD+ 120Hz",
+      "camera": "Camera 50MP",
+      "chip": "Snapdragon 685",
+      "battery": "Pin 6000mAh, s?c 45W"
+    },
+    "colors": [
+      {
+        "name": "Xanh L?",
+        "hex": "#5D9474"
+      },
+      {
+        "name": "?en",
+        "hex": "#202124"
+      }
+    ]
+  },
+  {
+    "id": "oppo-a6t-pro",
+    "name": "OPPO A6t Pro",
+    "brand": "OPPO",
+    "series": "OPPO A",
+    "badge": "Ch?nh h?ng",
+    "image": "assets/images/phones/oppo/oppo-a6t-pro-tim-thumbai135347.jpg",
+    "highlights": [
+      "6.75\" HD+ 120Hz",
+      "Dimensity 6300"
+    ],
+    "variants": [
+      {
+        "storage": "128GB",
+        "price": 10990000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "6.75\" HD+ 120Hz",
+      "camera": "Camera 50MP AI",
+      "chip": "Dimensity 6300",
+      "battery": "Pin 6500mAh, s?c 45W"
+    },
+    "colors": [
+      {
+        "name": "T?m",
+        "hex": "#8972AA"
+      },
+      {
+        "name": "Xanh",
+        "hex": "#5D9DB1"
+      }
+    ]
+  },
+  {
+    "id": "oppo-a6t",
+    "name": "OPPO A6t",
+    "brand": "OPPO",
+    "series": "OPPO A",
+    "badge": "Ch?nh h?ng",
+    "image": "assets/images/phones/oppo/oppo-a6t-tim-thumb.jpg",
+    "highlights": [
+      "6.75\" HD+ 120Hz",
+      "Helio G85"
+    ],
+    "variants": [
+      {
+        "storage": "128GB",
+        "price": 5990000,
+        "oldPrice": 6490000,
         "discount": "-8%"
       }
     ],
     "specs": {
-      "screen": "6.7 inch, AMOLED Full HD+, 120Hz",
-      "camera": "Chính 50MP OIS + Góc rộng 8MP",
-      "chip": "Dimensity 7300 Energy",
-      "battery": "6.000 mAh, Sạc nhanh SUPERVOOC 80W"
+      "screen": "6.75\" HD+ 120Hz",
+      "camera": "Camera 50MP AI",
+      "chip": "Helio G85",
+      "battery": "Pin 5500mAh, s?c 33W"
     },
     "colors": [
       {
-        "name": "Xanh Bầu Trời",
-        "hex": "#A7C7E7"
+        "name": "T?m",
+        "hex": "#8972AA"
       },
       {
-        "name": "Đen Thiên Thạch",
-        "hex": "#1F2937"
+        "name": "?en",
+        "hex": "#202124"
+      }
+    ]
+  },
+  {
+    "id": "oppo-a6c",
+    "name": "OPPO A6c",
+    "brand": "OPPO",
+    "series": "OPPO A",
+    "badge": "Ch?nh h?ng",
+    "image": "assets/images/phones/oppo/oppo-a6c-tim-thumbai133833.jpg",
+    "highlights": [
+      "6.75\" HD+ 90Hz",
+      "Unisoc T612"
+    ],
+    "variants": [
+      {
+        "storage": "64GB",
+        "price": 4690000,
+        "oldPrice": 4990000,
+        "discount": "-6%"
       },
       {
-        "name": "Trắng Ngọc Trai",
-        "hex": "#F8FAFC"
+        "storage": "128GB",
+        "price": 5290000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "6.75\" HD+ 90Hz",
+      "camera": "Camera 50MP AI",
+      "chip": "Unisoc T612",
+      "battery": "Pin 5100mAh, s?c 45W"
+    },
+    "colors": [
+      {
+        "name": "T?m",
+        "hex": "#8972AA"
+      },
+      {
+        "name": "Xanh",
+        "hex": "#5D9DB1"
+      }
+    ]
+  },
+  {
+    "id": "oppo-a6x",
+    "name": "OPPO A6x",
+    "brand": "OPPO",
+    "series": "OPPO A",
+    "badge": "Ch?nh h?ng",
+    "image": "assets/images/phones/oppo/oppo-a6x-titan-tim-thumb.jpg",
+    "highlights": [
+      "6.75\" HD+ 120Hz",
+      "Dimensity 6300"
+    ],
+    "variants": [
+      {
+        "storage": "128GB",
+        "price": 7490000,
+        "oldPrice": 7990000,
+        "discount": "-6%"
+      },
+      {
+        "storage": "256GB",
+        "price": 8290000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "6.75\" HD+ 120Hz",
+      "camera": "Camera 50MP AI",
+      "chip": "Dimensity 6300",
+      "battery": "Pin 6000mAh, s?c 45W"
+    },
+    "colors": [
+      {
+        "name": "T?m Titan",
+        "hex": "#8972AA"
+      },
+      {
+        "name": "Xanh",
+        "hex": "#5D9DB1"
       }
     ]
   },
   {
     "id": "vivo-x500-pro-max",
-    "name": "vivo X500 Pro Max 5G",
-    "brand": "vivo",
+    "name": "Vivo X500 Pro Max 5G",
+    "brand": "Vivo",
+    "series": "Vivo X",
     "badge": "Ống kính ZEISS",
-    "image": "assets/images/phones/vivo/vivo-x500-pro-max.png",
+    "image": "assets/images/phones/vivo/vivo-x500-pro-max-cam-thumb162025.jpg",
     "highlights": [
-      "6.85\" 2K 144Hz",
-      "Camera ZEISS cao cấp"
+      "6.85\" AMOLED 2K 144Hz",
+      "Camera ZEISS 50MP + Tele APO 200MP"
     ],
     "rating": 5,
     "sold": "640",
     "variants": [
       {
         "storage": "512GB",
-        "price": 42990000,
+        "price": 43990000,
         "oldPrice": 49990000,
-        "discount": "-14%"
+        "discount": "-12%"
+      },
+      {
+        "storage": "1TB",
+        "price": 49990000,
+        "discount": ""
       }
     ],
     "specs": {
-      "screen": "6.85 inch, LTPO AMOLED 2K, 144Hz",
-      "camera": "ZEISS 200MP + Siêu rộng 50MP + Tele 200MP",
-      "chip": "Snapdragon 8 Elite Gen 5",
-      "battery": "6.500 mAh, Sạc nhanh 100W"
+      "screen": "6.85\" AMOLED 2K 144Hz",
+      "camera": "Camera ZEISS 50MP + Tele APO 200MP",
+      "chip": "Dimensity 9600 Pro (2nm)",
+      "battery": "Pin 8000mAh, sạc 90W"
     },
     "colors": [
       {
-        "name": "Xanh Thiên Thanh",
-        "hex": "#7DD3FC"
+        "name": "Cam",
+        "hex": "#E68148"
       },
       {
-        "name": "Đen Thiên Thạch",
-        "hex": "#1F2937"
+        "name": "Xám",
+        "hex": "#777A80"
       },
       {
-        "name": "Bạc Ánh Kim",
-        "hex": "#D1D5DB"
+        "name": "Trắng",
+        "hex": "#F8FAFC"
+      },
+      {
+        "name": "Đen",
+        "hex": "#202124"
       }
     ]
   },
   {
     "id": "vivo-x500",
-    "name": "vivo X500 5G",
-    "brand": "vivo",
+    "name": "Vivo X500 5G",
+    "brand": "Vivo",
+    "series": "Vivo X",
     "badge": "Ống kính ZEISS",
-    "image": "assets/images/phones/vivo/vivo-x500.png",
+    "image": "assets/images/phones/vivo/vivo-x500-trang-thumb160202.jpg",
     "highlights": [
-      "6.59\" 1.5K 144Hz",
-      "Chân dung ZEISS"
+      "6.59\" AMOLED 1.5K 120Hz",
+      "Camera ZEISS 50MP OIS + Tele 50MP"
     ],
     "rating": 5,
     "sold": "890",
     "variants": [
       {
         "storage": "256GB",
-        "price": 30290000,
+        "price": 30990000,
         "oldPrice": 34990000,
-        "discount": "-13%"
+        "discount": "-11%"
+      },
+      {
+        "storage": "512GB",
+        "price": 33990000,
+        "discount": ""
       }
     ],
     "specs": {
-      "screen": "6.59 inch, AMOLED 1.5K, 144Hz",
-      "camera": "ZEISS 50MP OIS + Siêu rộng 50MP + Tele 50MP",
-      "chip": "Dimensity 9400+",
-      "battery": "5.800 mAh, Sạc nhanh 90W"
+      "screen": "6.59\" AMOLED 1.5K 120Hz",
+      "camera": "Camera ZEISS 50MP OIS + Tele 50MP",
+      "chip": "Dimensity 9600",
+      "battery": "Pin 7000mAh, sạc 90W"
     },
     "colors": [
       {
-        "name": "Bạc Ánh Kim",
+        "name": "Trắng",
+        "hex": "#F8FAFC"
+      },
+      {
+        "name": "Xám",
+        "hex": "#777A80"
+      },
+      {
+        "name": "Đen",
+        "hex": "#202124"
+      }
+    ]
+  },
+  {
+    "id": "vivo-x300-ultra",
+    "name": "Vivo X300 Ultra",
+    "brand": "Vivo",
+    "series": "Vivo X",
+    "badge": "Ống kính ZEISS",
+    "image": "assets/images/phones/vivo/vivo-x300-ultra-den-thumb.jpg",
+    "highlights": [
+      "6.82\" LTPO AMOLED 2K 120Hz",
+      "Camera ZEISS 200MP + 50MP + 50MP"
+    ],
+    "variants": [
+      {
+        "storage": "512GB",
+        "price": 37990000,
+        "oldPrice": 49990000,
+        "discount": "-24%"
+      },
+      {
+        "storage": "1TB",
+        "price": 43990000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "6.82\" LTPO AMOLED 2K 120Hz",
+      "camera": "Camera ZEISS 200MP + 50MP + 50MP",
+      "chip": "Snapdragon 8 Elite Gen 5",
+      "battery": "Pin 6500mAh, sạc 90W"
+    },
+    "colors": [
+      {
+        "name": "Đen",
+        "hex": "#202124"
+      },
+      {
+        "name": "Bạc",
         "hex": "#D1D5DB"
+      }
+    ]
+  },
+  {
+    "id": "vivo-x300-pro-5g",
+    "name": "Vivo X300 Pro 5G",
+    "brand": "Vivo",
+    "series": "Vivo X",
+    "badge": "Ống kính ZEISS",
+    "image": "assets/images/phones/vivo/vivo-x300-pro-nau-thumb.jpg",
+    "highlights": [
+      "6.78\" LTPO AMOLED 1.5K 120Hz",
+      "Camera ZEISS 50MP + Tele 200MP"
+    ],
+    "variants": [
+      {
+        "storage": "512GB",
+        "price": 29990000,
+        "oldPrice": 34990000,
+        "discount": "-14%"
+      }
+    ],
+    "specs": {
+      "screen": "6.78\" LTPO AMOLED 1.5K 120Hz",
+      "camera": "Camera ZEISS 50MP + Tele 200MP",
+      "chip": "Dimensity 9500",
+      "battery": "Pin 6500mAh, sạc 90W"
+    },
+    "colors": [
+      {
+        "name": "Nâu",
+        "hex": "#94735A"
       },
       {
-        "name": "Đen Thiên Thạch",
-        "hex": "#1F2937"
+        "name": "Đen",
+        "hex": "#202124"
       },
       {
-        "name": "Xanh Thiên Thanh",
-        "hex": "#7DD3FC"
+        "name": "Xanh",
+        "hex": "#5D9DB1"
       }
     ]
   },
   {
     "id": "vivo-v80",
-    "name": "vivo V80",
-    "brand": "vivo",
+    "name": "Vivo V80 5G",
+    "brand": "Vivo",
+    "series": "Vivo V",
     "badge": "Vòng sáng Aura",
-    "image": "assets/images/phones/vivo/vivo-v80.webp",
+    "image": "assets/images/phones/vivo/vivo-v80-xanh-tim-thumbai170957.jpg",
     "highlights": [
-      "Thiết kế mỏng nhẹ",
-      "Camera chân dung AI"
+      "6.78\" AMOLED 144Hz",
+      "Camera ZEISS 50MP OIS"
     ],
     "rating": 5,
     "sold": "1,8k",
     "variants": [
       {
         "storage": "128GB",
-        "price": 21110000,
+        "price": 21590000,
         "oldPrice": 23990000,
-        "discount": "-12%"
+        "discount": "-10%"
       },
       {
         "storage": "256GB",
         "price": 22990000,
-        "oldPrice": 25990000,
-        "discount": "-12%"
+        "discount": ""
       }
     ],
     "specs": {
-      "screen": "6.78 inch, AMOLED 1.5K, 120Hz",
-      "camera": "ZEISS 50MP OIS + Siêu rộng 8MP",
-      "chip": "Dimensity 9300+",
-      "battery": "5.500 mAh, Sạc nhanh 80W"
+      "screen": "6.78\" AMOLED 144Hz",
+      "camera": "Camera ZEISS 50MP OIS",
+      "chip": "Snapdragon 7 Gen 4",
+      "battery": "Pin 7200mAh, sạc 90W"
     },
     "colors": [
       {
-        "name": "Hồng Phấn",
-        "hex": "#FBCFE8"
+        "name": "Xanh Tím",
+        "hex": "#7776B8"
       },
       {
-        "name": "Trắng Ngọc Trai",
+        "name": "Đen",
+        "hex": "#202124"
+      },
+      {
+        "name": "Trắng",
         "hex": "#F8FAFC"
+      }
+    ]
+  },
+  {
+    "id": "vivo-v80-fe",
+    "name": "Vivo V80 FE",
+    "brand": "Vivo",
+    "series": "Vivo V",
+    "badge": "Chính hãng",
+    "image": "assets/images/phones/vivo/vivo-v80-fe-vang-hong-thumbai171034.jpg",
+    "highlights": [
+      "6.77\" AMOLED 120Hz",
+      "Camera ZEISS 50MP OIS"
+    ],
+    "variants": [
+      {
+        "storage": "128GB",
+        "price": 17090000,
+        "oldPrice": 18990000,
+        "discount": "-10%"
       },
       {
-        "name": "Đen Thiên Thạch",
-        "hex": "#1F2937"
+        "storage": "256GB",
+        "price": 18490000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "6.77\" AMOLED 120Hz",
+      "camera": "Camera ZEISS 50MP OIS",
+      "chip": "Dimensity 7360",
+      "battery": "Pin 6500mAh, sạc 80W"
+    },
+    "colors": [
+      {
+        "name": "Vàng Hồng",
+        "hex": "#D7A77D"
+      },
+      {
+        "name": "Đỏ",
+        "hex": "#BB3C3C"
+      },
+      {
+        "name": "Xanh",
+        "hex": "#5D9DB1"
+      }
+    ]
+  },
+  {
+    "id": "vivo-v80-lite-5g",
+    "name": "Vivo V80 Lite 5G",
+    "brand": "Vivo",
+    "series": "Vivo V",
+    "badge": "Chính hãng",
+    "image": "assets/images/phones/vivo/vivo-v80-lite-black-thumbn.jpg",
+    "highlights": [
+      "6.83\" AMOLED 120Hz",
+      "Camera 50MP + Selfie 32MP"
+    ],
+    "variants": [
+      {
+        "storage": "128GB",
+        "price": 11790000,
+        "oldPrice": 12990000,
+        "discount": "-9%"
+      },
+      {
+        "storage": "256GB",
+        "price": 12990000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "6.83\" AMOLED 120Hz",
+      "camera": "Camera 50MP + Selfie 32MP",
+      "chip": "Dimensity 7300e (6nm)",
+      "battery": "Pin 10.000mAh, sạc 44W"
+    },
+    "colors": [
+      {
+        "name": "Đen",
+        "hex": "#202124"
+      },
+      {
+        "name": "Tím",
+        "hex": "#8972AA"
+      }
+    ]
+  },
+  {
+    "id": "vivo-v70-5g",
+    "name": "Vivo V70 5G",
+    "brand": "Vivo",
+    "series": "Vivo V",
+    "badge": "Chính hãng",
+    "image": "assets/images/phones/vivo/vivo-v70-8gb-256gb-vang-thumb.jpg",
+    "highlights": [
+      "6.59\" AMOLED 1.5K 120Hz",
+      "Camera ZEISS 50MP OIS"
+    ],
+    "variants": [
+      {
+        "storage": "256GB",
+        "price": 17290000,
+        "oldPrice": 17990000,
+        "discount": "-4%"
+      },
+      {
+        "storage": "512GB",
+        "price": 18990000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "6.59\" AMOLED 1.5K 120Hz",
+      "camera": "Camera ZEISS 50MP OIS",
+      "chip": "Snapdragon 7 Gen 3",
+      "battery": "Pin 6500mAh, sạc 90W"
+    },
+    "colors": [
+      {
+        "name": "Vàng",
+        "hex": "#D6B66C"
+      },
+      {
+        "name": "Đen",
+        "hex": "#202124"
+      }
+    ]
+  },
+  {
+    "id": "vivo-v70-fe-5g",
+    "name": "Vivo V70 FE 5G",
+    "brand": "Vivo",
+    "series": "Vivo V",
+    "badge": "Chính hãng",
+    "image": "assets/images/phones/vivo/vivo-v70-fe-8gb-256gb-bac-thumb.jpg",
+    "highlights": [
+      "6.83\" AMOLED 1.5K 120Hz",
+      "Camera 50MP OIS"
+    ],
+    "variants": [
+      {
+        "storage": "256GB",
+        "price": 13490000,
+        "oldPrice": 13990000,
+        "discount": "-4%"
+      }
+    ],
+    "specs": {
+      "screen": "6.83\" AMOLED 1.5K 120Hz",
+      "camera": "Camera 50MP OIS",
+      "chip": "Dimensity 7300",
+      "battery": "Pin 6500mAh, sạc 80W"
+    },
+    "colors": [
+      {
+        "name": "Bạc",
+        "hex": "#D1D5DB"
+      },
+      {
+        "name": "Xanh",
+        "hex": "#5D9DB1"
+      }
+    ]
+  },
+  {
+    "id": "vivo-v60-5g",
+    "name": "Vivo V60 5G",
+    "brand": "Vivo",
+    "series": "Vivo V",
+    "badge": "Ống kính ZEISS",
+    "image": "assets/images/phones/vivo/vivo-v60-5g-tim-thumb.jpg",
+    "highlights": [
+      "6.77\" Full HD+ AMOLED 120Hz",
+      "Camera ZEISS 50MP OIS"
+    ],
+    "variants": [
+      {
+        "storage": "256GB",
+        "price": 14690000,
+        "oldPrice": 15990000,
+        "discount": "-8%"
+      },
+      {
+        "storage": "512GB",
+        "price": 16490000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "6.77\" Full HD+ AMOLED 120Hz",
+      "camera": "Camera ZEISS 50MP OIS",
+      "chip": "Snapdragon 7 Gen 3",
+      "battery": "Pin 6000mAh, sạc 80W"
+    },
+    "colors": [
+      {
+        "name": "Tím",
+        "hex": "#8972AA"
+      },
+      {
+        "name": "Xanh",
+        "hex": "#5D9DB1"
+      }
+    ]
+  },
+  {
+    "id": "vivo-v60-lite-5g",
+    "name": "Vivo V60 Lite 5G",
+    "brand": "Vivo",
+    "series": "Vivo V",
+    "badge": "Chính hãng",
+    "image": "assets/images/phones/vivo/vivo-v60-lite-pink-thumbai.jpg",
+    "highlights": [
+      "6.77\" Full HD+ AMOLED 120Hz",
+      "Camera 50MP"
+    ],
+    "variants": [
+      {
+        "storage": "256GB",
+        "price": 9740000,
+        "oldPrice": 10490000,
+        "discount": "-7%"
+      },
+      {
+        "storage": "512GB",
+        "price": 10990000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "6.77\" Full HD+ AMOLED 120Hz",
+      "camera": "Camera 50MP",
+      "chip": "Dimensity 7300",
+      "battery": "Pin 6500mAh, sạc 80W"
+    },
+    "colors": [
+      {
+        "name": "Hồng",
+        "hex": "#E7B8C0"
+      },
+      {
+        "name": "Đen",
+        "hex": "#202124"
+      }
+    ]
+  },
+  {
+    "id": "vivo-y39-5g",
+    "name": "Vivo Y39 5G",
+    "brand": "Vivo",
+    "series": "Vivo Y",
+    "badge": "Chính hãng",
+    "image": "assets/images/phones/vivo/vivo-y39-5g-xanh-thumb.jpg",
+    "highlights": [
+      "6.68\" HD+ 120Hz",
+      "Snapdragon 4 Gen 2 5G"
+    ],
+    "variants": [
+      {
+        "storage": "128GB",
+        "price": 6860000,
+        "oldPrice": 7360000,
+        "discount": "-7%"
+      },
+      {
+        "storage": "256GB",
+        "price": 7590000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "6.68\" HD+ 120Hz",
+      "camera": "Camera 50MP",
+      "chip": "Snapdragon 4 Gen 2 5G",
+      "battery": "Pin 6500mAh, sạc 44W"
+    },
+    "colors": [
+      {
+        "name": "Xanh",
+        "hex": "#5D9DB1"
+      },
+      {
+        "name": "Tím",
+        "hex": "#8972AA"
+      }
+    ]
+  },
+  {
+    "id": "vivo-y32-5g",
+    "name": "Vivo Y32 5G",
+    "brand": "Vivo",
+    "series": "Vivo Y",
+    "badge": "Chính hãng",
+    "image": "assets/images/phones/vivo/vivo-y32-den-thumb-600x600132019.jpg",
+    "highlights": [
+      "6.87\" HD+ 120Hz IP69",
+      "Snapdragon 4 Gen 2 (4nm)"
+    ],
+    "variants": [
+      {
+        "storage": "128GB",
+        "price": 7100000,
+        "oldPrice": 7690000,
+        "discount": "-8%"
+      }
+    ],
+    "specs": {
+      "screen": "6.87\" HD+ 120Hz IP69",
+      "camera": "Camera 50MP",
+      "chip": "Snapdragon 4 Gen 2 (4nm)",
+      "battery": "Pin 8000mAh, sạc 44W"
+    },
+    "colors": [
+      {
+        "name": "Đen",
+        "hex": "#202124"
+      },
+      {
+        "name": "Vàng",
+        "hex": "#D6B66C"
+      }
+    ]
+  },
+  {
+    "id": "vivo-y32",
+    "name": "Vivo Y32",
+    "brand": "Vivo",
+    "series": "Vivo Y",
+    "badge": "Chính hãng",
+    "image": "assets/images/phones/vivo/vivo-y32-do-thumb-600x600132017.jpg",
+    "highlights": [
+      "6.87\" HD+ 120Hz IP69",
+      "Unisoc T7300 (6nm)"
+    ],
+    "variants": [
+      {
+        "storage": "128GB",
+        "price": 6300000,
+        "oldPrice": 6990000,
+        "discount": "-10%"
+      }
+    ],
+    "specs": {
+      "screen": "6.87\" HD+ 120Hz IP69",
+      "camera": "Camera 50MP",
+      "chip": "Unisoc T7300 (6nm)",
+      "battery": "Pin 8000mAh, sạc 44W"
+    },
+    "colors": [
+      {
+        "name": "Đỏ",
+        "hex": "#BB3C3C"
+      },
+      {
+        "name": "Vàng",
+        "hex": "#D6B66C"
+      }
+    ]
+  },
+  {
+    "id": "vivo-y11d",
+    "name": "Vivo Y11d",
+    "brand": "Vivo",
+    "series": "Vivo Y",
+    "badge": "Chính hãng",
+    "image": "assets/images/phones/vivo/vivo-y11d-den-thumb.jpg",
+    "highlights": [
+      "6.74\" HD+ 90Hz",
+      "Helio G85"
+    ],
+    "variants": [
+      {
+        "storage": "128GB",
+        "price": 7190000,
+        "oldPrice": 7990000,
+        "discount": "-10%"
+      }
+    ],
+    "specs": {
+      "screen": "6.74\" HD+ 90Hz",
+      "camera": "Camera 50MP",
+      "chip": "Helio G85",
+      "battery": "Pin 6000mAh, sạc 44W"
+    },
+    "colors": [
+      {
+        "name": "Đen",
+        "hex": "#202124"
+      },
+      {
+        "name": "Xanh",
+        "hex": "#5D9DB1"
+      }
+    ]
+  },
+  {
+    "id": "vivo-y05",
+    "name": "Vivo Y05",
+    "brand": "Vivo",
+    "series": "Vivo Y",
+    "badge": "Chính hãng",
+    "image": "assets/images/phones/vivo/vivo-y05-xanh-den-thumb.jpg",
+    "highlights": [
+      "6.74\" HD+ 90Hz",
+      "Unisoc T612"
+    ],
+    "variants": [
+      {
+        "storage": "64GB",
+        "price": 4990000,
+        "discount": ""
+      },
+      {
+        "storage": "128GB",
+        "price": 5490000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "6.74\" HD+ 90Hz",
+      "camera": "Camera 50MP",
+      "chip": "Unisoc T612",
+      "battery": "Pin 5500mAh, sạc 15W"
+    },
+    "colors": [
+      {
+        "name": "Xanh Đen",
+        "hex": "#334155"
+      },
+      {
+        "name": "Bạc",
+        "hex": "#D1D5DB"
+      }
+    ]
+  },
+  {
+    "id": "vivo-y05e",
+    "name": "Vivo Y05e",
+    "brand": "Vivo",
+    "series": "Vivo Y",
+    "badge": "Chính hãng",
+    "image": "assets/images/phones/vivo/vivo-y05e-den-thumb.jpg",
+    "highlights": [
+      "6.74\" HD+ 90Hz",
+      "Camera 13MP AI"
+    ],
+    "variants": [
+      {
+        "storage": "64GB",
+        "price": 4260000,
+        "oldPrice": 4490000,
+        "discount": "-5%"
+      }
+    ],
+    "specs": {
+      "screen": "6.74\" HD+ 90Hz",
+      "camera": "Camera 13MP AI",
+      "chip": "Unisoc T612",
+      "battery": "Pin 5500mAh, sạc 15W"
+    },
+    "colors": [
+      {
+        "name": "Đen",
+        "hex": "#202124"
+      },
+      {
+        "name": "Xanh",
+        "hex": "#5D9DB1"
       }
     ]
   },

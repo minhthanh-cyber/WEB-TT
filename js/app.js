@@ -8,6 +8,8 @@ let allProducts = [];
 let selectedBrand = "ALL";
 let selectedSamsungSeries = "all";
 let selectedXiaomiSeries = "all";
+let selectedOppoSeries = "all";
+let selectedVivoSeries = "all";
 let selectedSort = "featured";
 let searchQuery = "";
 const selectedVariantIndex = {};
@@ -70,18 +72,18 @@ const TRANSLATIONS = {
     "hero.sectionLabel": "Sản phẩm nổi bật Thanh Wind",
     "hero.explore": "Khám phá ngay",
     "hero.gotoSlide": "Chuyển tới slide {number}",
-    "hero.badge.xiaomi18": "Flagship Xiaomi",
-    "hero.description.xiaomi18": "Thiết kế cao cấp, cụm camera nổi bật và trải nghiệm flagship thế hệ mới.",
+    "hero.badge.xiaomi18": "Xiaomi cao cấp",
+    "hero.description.xiaomi18": "Thiết kế cao cấp, cụm camera nổi bật và trải nghiệm đỉnh cao thế hệ mới.",
     "hero.badge.iphoneDuo": "Thiết kế gập thế hệ mới",
     "hero.description.iphoneDuo": "Khám phá thiết kế màn hình gập và trải nghiệm iPhone Duo.",
-    "hero.badge.oppo": "Diện mạo flagship",
+    "hero.badge.oppo": "Diện mạo cao cấp",
     "hero.description.oppo": "Khám phá dòng OPPO Find X10 với thiết kế nổi bật và trải nghiệm cao cấp.",
     "hero.badge.oppoX9s": "Thiết kế nổi bật",
     "hero.description.oppoX9s": "Khám phá diện mạo mới của dòng OPPO Find X9s.",
     "hero.badge.vivo": "Nhiếp ảnh ZEISS",
-    "hero.description.vivo": "Khám phá Vivo X500 Series với thiết kế camera lấy cảm hứng từ máy ảnh.",
+    "hero.description.vivo": "Khám phá dòng Vivo X500 với thiết kế camera lấy cảm hứng từ máy ảnh.",
     "phones.title": "Điện thoại di động",
-    "phones.notice": "Đây là trang truyền thông sử dụng để cập nhật mức giá thị trường tại Việt Nam, không phải trang buôn bán! Trân trọng cảm ơn.",
+    "phones.notice": "Đây là trang thông tin dùng để cập nhật giá thị trường tại Việt Nam, không phải trang bán hàng. Trân trọng cảm ơn quý khách.",
     "filters.allBrands": "Tất cả Model",
     "filters.samsungSeriesGroup": "Lọc dòng Samsung",
     "filters.samsungSeriesAll": "Tất cả Samsung",
@@ -90,6 +92,10 @@ const TRANSLATIONS = {
     "filters.samsungSeriesFold": "Galaxy Fold",
     "filters.xiaomiSeriesGroup": "Lọc dòng Xiaomi",
     "filters.xiaomiSeriesAll": "Tất cả",
+    "filters.oppoSeriesGroup": "Lọc dòng OPPO",
+    "filters.oppoSeriesAll": "Tất cả",
+    "filters.vivoSeriesGroup": "Lọc dòng Vivo",
+    "filters.vivoSeriesAll": "Tất cả",
     "filters.sort": "Sắp xếp:",
     "filters.featured": "Nổi bật nhất",
     "filters.priceLowHigh": "Giá thấp → cao",
@@ -113,7 +119,7 @@ const TRANSLATIONS = {
     "modal.battery": "Pin & Sạc",
     "modal.brand": "Hãng",
     "product.official": "Chính hãng",
-    "product.specs": "Thông số →",
+    "product.specs": "Thông số kỹ thuật →",
     "product.colors": "Các màu sắc",
     "footer.about": "Thanh Wind mang đến thông tin công nghệ, điện thoại nổi bật và trải nghiệm lựa chọn sản phẩm trực quan, dễ dàng.",
     "footer.connect": "KẾT NỐI",
@@ -180,7 +186,7 @@ const TRANSLATIONS = {
     "hero.badge.vivo": "ZEISS Imaging",
     "hero.description.vivo": "Discover the Vivo X500 Series and its camera-inspired design.",
     "phones.title": "Mobile Phones",
-    "phones.notice": "This is an informational media page used to update market prices in Vietnam, not an e-commerce store! Thank you very much.",
+    "phones.notice": "This is an informational page for sharing market prices in Vietnam, not an online store. Thank you for your understanding.",
     "filters.allBrands": "All Models",
     "filters.samsungSeriesGroup": "Filter Samsung series",
     "filters.samsungSeriesAll": "All Samsung",
@@ -189,6 +195,10 @@ const TRANSLATIONS = {
     "filters.samsungSeriesFold": "Galaxy Fold",
     "filters.xiaomiSeriesGroup": "Filter Xiaomi lineup",
     "filters.xiaomiSeriesAll": "All",
+    "filters.oppoSeriesGroup": "Filter OPPO lineup",
+    "filters.oppoSeriesAll": "All",
+    "filters.vivoSeriesGroup": "Filter Vivo lineup",
+    "filters.vivoSeriesAll": "All",
     "filters.sort": "Sort by:",
     "filters.featured": "Featured",
     "filters.priceLowHigh": "Price: low to high",
@@ -202,8 +212,8 @@ const TRANSLATIONS = {
     "news.readArticle": "Read article",
     "news.close": "Close article",
     "news.modalLabel": "News article",
-    "modal.close": "Close Specifications",
-    "modal.version": "Edition",
+    "modal.close": "Close",
+    "modal.version": "Version",
     "modal.color": "Color:",
     "modal.chooseColor": "Choose a product color",
     "modal.screen": "Display",
@@ -277,9 +287,9 @@ const TRANSLATIONS = {
     "hero.badge.oppoX9s": "独特设计",
     "hero.description.oppoX9s": "了解 OPPO Find X9s 系列焕新的外观设计。",
     "hero.badge.vivo": "蔡司影像",
-    "hero.description.vivo": "探索 Vivo X500 Series 的相机灵感设计。",
+    "hero.description.vivo": "探索 Vivo X500 系列的相机灵感设计。",
     "phones.title": "智能手机",
-    "phones.notice": "本页面为用于更新越南市场参考价格的资讯展示平台，非商业销售网站！衷心感谢。",
+    "phones.notice": "本页面用于展示越南市场参考价格，并非电商销售网站。感谢您的理解与支持。",
     "filters.allBrands": "全部机型",
     "filters.samsungSeriesGroup": "筛选三星系列",
     "filters.samsungSeriesAll": "全部三星",
@@ -288,8 +298,12 @@ const TRANSLATIONS = {
     "filters.samsungSeriesFold": "Galaxy Fold",
     "filters.xiaomiSeriesGroup": "筛选小米系列",
     "filters.xiaomiSeriesAll": "全部",
+    "filters.oppoSeriesGroup": "筛选 OPPO 系列",
+    "filters.oppoSeriesAll": "全部",
+    "filters.vivoSeriesGroup": "筛选 vivo 系列",
+    "filters.vivoSeriesAll": "全部",
     "filters.sort": "排序：",
-    "filters.featured": "热门推荐",
+    "filters.featured": "综合推荐",
     "filters.priceLowHigh": "价格从低到高",
     "filters.priceHighLow": "价格从高到低",
     "status.updating": "页面正在更新，请稍后再来。",
@@ -301,7 +315,7 @@ const TRANSLATIONS = {
     "news.readArticle": "阅读文章",
     "news.close": "关闭文章",
     "news.modalLabel": "新闻文章",
-    "modal.close": "关闭参数表",
+    "modal.close": "关闭",
     "modal.version": "版本",
     "modal.color": "颜色：",
     "modal.chooseColor": "选择产品颜色",
@@ -311,7 +325,7 @@ const TRANSLATIONS = {
     "modal.battery": "电池与充电",
     "modal.brand": "品牌",
     "product.official": "正品",
-    "product.specs": "产品参数 →",
+    "product.specs": "参数配置 →",
     "product.colors": "可选颜色",
     "footer.about": "Thanh Wind 为您带来科技资讯、热门手机，以及直观便捷的产品选购体验。",
     "footer.connect": "关注我们",
@@ -323,7 +337,7 @@ const TRANSLATIONS = {
     "footer.copyright": "© 2026 Thanh Wind。保留所有权利。",
     "footer.privacy": "隐私政策",
     "footer.terms": "使用条款",
-    "footer.cookies": "Cookie 政策",
+    "footer.cookies": "网站数据使用政策",
     "footer.backToTop": "返回顶部",
   },
 };
@@ -357,9 +371,9 @@ const NEWS_ARTICLES = [
       zh: "iOS 27.3 RC 为 iPhone Duo、Safari 和健康带来哪些升级？",
     },
     summary: {
-      vi: "Apple tung bản iOS 27.3 RC bổ sung 4 nâng cấp lớn cho iPhone Duo (mở khóa khuôn mặt, Tầm với màn hình ngoài, khóa khi gập), Safari thêm tab dọc, chế độ tối thích ứng cùng cải tiến Sức Khỏe và Siri AI tiếng Việt.",
+      vi: "Apple tung bản iOS 27.3 RC bổ sung 4 nâng cấp lớn cho iPhone Duo (mở khóa khuôn mặt, Tầm với màn hình ngoài, khóa khi gập), Safari thêm tab dọc, chế độ tối thích ứng cùng cải tiến Sức khỏe và Siri AI tiếng Việt.",
       en: "Apple's iOS 27.3 RC adds four major iPhone Duo upgrades (Face ID unlock, external-display Reachability, fold-to-lock, and multitasking), vertical tabs and adaptive dark mode in Safari, plus Health refinements and Vietnamese-language Siri AI.",
-      zh: "Apple 发布 iOS 27.3 RC，为 iPhone Duo 带来四项重要升级（面容解锁、外屏轻触、合盖锁定和多任务优化）；Safari 新增垂直标签页与自适应深色模式，健康应用和越南语 Siri AI 也有所改进。",
+      zh: "Apple 发布 iOS 27.3 RC，为 iPhone Duo 带来四项重要升级（面容解锁、将单手操作功能扩展至外屏、合盖锁定和多任务优化）；Safari 新增垂直标签页与自适应深色模式，健康应用和越南语 Siri 智能助手也有所改进。",
     },
     images: {
       iphoneDuo: "assets/images/news/ios-27-3-rc-co-gi-moi-tc-1.jpg",
@@ -374,12 +388,12 @@ const NEWS_ARTICLES = [
     content: {
       vi: {
         intro:
-          "Apple vừa phát hành iOS 27.3 Release Candidate (RC), bản phát hành ứng viên thường xuất hiện ngay trước khi phiên bản chính thức được phân phối. Bản cập nhật tập trung vào trải nghiệm iPhone Duo, Safari, Sức Khỏe và Siri AI tiếng Việt.",
+          "Apple vừa phát hành iOS 27.3 RC (bản ứng viên phát hành), thường xuất hiện ngay trước phiên bản chính thức. Bản cập nhật tập trung vào trải nghiệm iPhone Duo, Safari, Sức khỏe và Siri AI tiếng Việt.",
         sections: [
           {
             heading: "1. iPhone Duo nhận 4 tính năng mới",
             paragraphs: [
-              "iOS 27.3 RC bổ sung mở khóa bằng khuôn mặt ngay trên màn hình phụ, đưa tính năng Tầm với lên màn hình ngoài và tự động khóa thiết bị khi gập máy.",
+              "iOS 27.3 RC bổ sung mở khóa bằng khuôn mặt ngay trên màn hình phụ, mở rộng tính năng Tầm với ra màn hình ngoài và tự động khóa thiết bị khi gập máy.",
               "Khả năng đa nhiệm cũng được tối ưu để chuyển đổi giữa ứng dụng và cửa sổ linh hoạt hơn trên màn hình gập.",
             ],
             image: "iphoneDuo",
@@ -393,9 +407,9 @@ const NEWS_ARTICLES = [
             image: "safari",
           },
           {
-            heading: "3. Ứng dụng Sức Khỏe được làm mới",
+            heading: "3. Ứng dụng Sức khỏe được làm mới",
             paragraphs: [
-              "Ứng dụng Sức Khỏe có giao diện trực quan hơn, giúp người dùng xem nhanh các nhóm dữ liệu và tiến trình theo dõi.",
+              "Ứng dụng Sức khỏe có giao diện trực quan hơn, giúp người dùng xem nhanh các nhóm dữ liệu và tiến trình theo dõi.",
               "Bản cập nhật cũng bổ sung các chỉ số theo dõi thông minh để việc quan sát thói quen sức khỏe hằng ngày rõ ràng hơn.",
             ],
             image: "health",
@@ -425,8 +439,8 @@ const NEWS_ARTICLES = [
                 image: "updateSettings",
               },
               {
-                heading: "Bước 2: Chọn Bản cập nhật Beta",
-                text: "Mở mục Bản cập nhật Beta và kích hoạt hồ sơ iOS 27 Beta/RC cho thiết bị.",
+                heading: "Bước 2: Chọn Bản cập nhật beta",
+                text: "Mở mục Bản cập nhật beta và kích hoạt hồ sơ iOS 27 beta/RC cho thiết bị.",
                 image: "updateBeta",
               },
               {
@@ -440,12 +454,12 @@ const NEWS_ARTICLES = [
       },
       en: {
         intro:
-          "Apple has released iOS 27.3 Release Candidate (RC), a candidate build that typically arrives shortly before the public release. The update focuses on iPhone Duo, Safari, Health, and Vietnamese-language Siri AI.",
+          "Apple has released iOS 27.3 Release Candidate (RC), a pre-release build that typically arrives shortly before the public version. The update focuses on iPhone Duo, Safari, Health, and Vietnamese-language Siri AI.",
         sections: [
           {
             heading: "1. Four new features for iPhone Duo",
             paragraphs: [
-              "iOS 27.3 RC adds face-unlock support on the cover display, brings Reachability to the external screen, and automatically locks the device when it is folded.",
+              "iOS 27.3 RC adds Face ID on the cover display, extends Reachability to the external screen, and automatically locks the device when it is folded.",
               "Multitasking is also optimized to make switching between apps and windows more flexible on the foldable display.",
             ],
             image: "iphoneDuo",
@@ -506,12 +520,12 @@ const NEWS_ARTICLES = [
       },
       zh: {
         intro:
-          "Apple 已发布 iOS 27.3 Release Candidate（RC）。候选版本通常会在正式版推出前发布。本次更新重点涵盖 iPhone Duo、Safari、健康应用以及越南语 Siri AI。",
+          "Apple 已发布 iOS 27.3 候选发布版（RC），通常会在正式版推出前发布。本次更新重点涵盖 iPhone Duo、Safari、健康应用以及越南语 Siri 智能助手。",
         sections: [
           {
             heading: "1. iPhone Duo 新增四项功能",
             paragraphs: [
-              "iOS 27.3 RC 支持在外屏使用面容解锁，将轻触功能扩展到外屏，并可在合上设备时自动锁定。",
+              "iOS 27.3 RC 支持在外屏使用面容解锁，将单手操作功能扩展到外屏，并可在合上设备时自动锁定。",
               "多任务处理也经过优化，在折叠屏上切换应用和窗口更加灵活。",
             ],
             image: "iphoneDuo",
@@ -533,9 +547,9 @@ const NEWS_ARTICLES = [
             image: "health",
           },
           {
-            heading: "4. 越南语 Siri AI 与日历应用升级",
+            heading: "4. 越南语 Siri 智能助手与日历应用升级",
             paragraphs: [
-              "越南语 Siri AI 增强了上下文理解能力，处理日常请求时的回答更加自然。",
+              "越南语 Siri 智能助手增强了上下文理解能力，处理日常请求时的回答更加自然。",
               "日历应用也经过调整，查看日程、管理事件和跟进预约更加方便。",
             ],
             image: "siri",
@@ -557,8 +571,8 @@ const NEWS_ARTICLES = [
                 image: "updateSettings",
               },
               {
-                heading: "步骤 2：选择 Beta 版更新",
-                text: "打开“Beta 版更新”，并为设备启用 iOS 27 Beta/RC 配置。",
+                heading: "步骤 2：选择测试版更新",
+                text: "打开“测试版更新”，并为设备启用 iOS 27 测试版/候选发布版配置。",
                 image: "updateBeta",
               },
               {
@@ -655,11 +669,97 @@ const PRODUCT_COLOR_TRANSLATIONS = {
   },
 };
 
+const PRODUCT_COLOR_OVERRIDES = {
+  "?? Burgundy": { vi: "Đỏ Burgundy", en: "Burgundy Red", zh: "勃艮第红" },
+  "?? Velvet": { vi: "Đỏ Velvet", en: "Velvet Red", zh: "天鹅绒红" },
+  "??": { vi: "Đỏ", en: "Red", zh: "红色" },
+  "B?ng Thanh": { vi: "Băng Thanh", en: "Ice Blue", zh: "冰蓝色" },
+  "B?c": { vi: "Bạc", en: "Silver", zh: "银色" },
+  "?en": { vi: "Đen", en: "Black", zh: "黑色" },
+  "?en Kh?ng Gian": {
+    vi: "Đen Không Gian",
+    en: "Space Black",
+    zh: "深空黑",
+  },
+  Cam: { vi: "Cam", en: "Orange", zh: "橙色" },
+  "Cam Nh?t": { vi: "Cam Nhạt", en: "Light Orange", zh: "浅橙色" },
+  "Cam Sa M?c": { vi: "Cam Sa Mạc", en: "Desert Orange", zh: "沙漠橙" },
+  "Cam V? Tr?": { vi: "Cam Vũ Trụ", en: "Cosmic Orange", zh: "宇宙橙" },
+  "H?ng": { vi: "Hồng", en: "Pink", zh: "粉色" },
+  "H?ng Nh?t": { vi: "Hồng Nhạt", en: "Light Pink", zh: "浅粉色" },
+  Hồng: { vi: "Hồng", en: "Pink", zh: "粉色" },
+  Kem: { vi: "Kem", en: "Cream", zh: "奶油色" },
+  Nâu: { vi: "Nâu", en: "Brown", zh: "棕色" },
+  "T?m": { vi: "Tím", en: "Purple", zh: "紫色" },
+  "T?m Nh?t": { vi: "Tím Nhạt", en: "Light Purple", zh: "浅紫色" },
+  "T?m O?i H??ng": {
+    vi: "Tím Oải Hương",
+    en: "Lavender",
+    zh: "薰衣草紫",
+  },
+  "T?m Titan": { vi: "Tím Titan", en: "Titanium Purple", zh: "钛紫色" },
+  Tím: { vi: "Tím", en: "Purple", zh: "紫色" },
+  Titan: { vi: "Titan", en: "Titanium", zh: "钛色" },
+  "Tr?i ??m": { vi: "Trời Đêm", en: "Midnight", zh: "夜空色" },
+  "Tr?ng": { vi: "Trắng", en: "White", zh: "白色" },
+  "Tr?ng M?y": { vi: "Trắng Mây", en: "Cloud White", zh: "云白色" },
+  "Tr?ng Tinh Kh?i": {
+    vi: "Trắng Tinh Khôi",
+    en: "Pure White",
+    zh: "纯白色",
+  },
+  "Tr?ng V?n M?y": {
+    vi: "Trắng Vân Mây",
+    en: "Marble White",
+    zh: "云纹白",
+  },
+  "V?ng": { vi: "Vàng", en: "Gold", zh: "金色" },
+  "V?ng ?en": { vi: "Vàng Đen", en: "Black and Gold", zh: "黑金色" },
+  "V?ng Nh?t": { vi: "Vàng Nhạt", en: "Light Gold", zh: "浅金色" },
+  Vàng: { vi: "Vàng", en: "Gold", zh: "金色" },
+  "Vàng Hồng": { vi: "Vàng Hồng", en: "Rose Gold", zh: "玫瑰金" },
+  "X?m": { vi: "Xám", en: "Gray", zh: "灰色" },
+  "X?m Titan": { vi: "Xám Titan", en: "Titanium Gray", zh: "钛灰色" },
+  Xám: { vi: "Xám", en: "Gray", zh: "灰色" },
+  Xanh: { vi: "Xanh", en: "Blue", zh: "蓝色" },
+  "Xanh ??m": { vi: "Xanh Đậm", en: "Deep Blue", zh: "深蓝色" },
+  "Xanh B?ng": { vi: "Xanh Băng", en: "Ice Blue", zh: "冰蓝色" },
+  "Xanh D??ng": { vi: "Xanh Dương", en: "Blue", zh: "蓝色" },
+  "Xanh Da Tr?i": { vi: "Xanh Da Trời", en: "Sky Blue", zh: "天蓝色" },
+  "Xanh L?": { vi: "Xanh Lá", en: "Green", zh: "绿色" },
+  "Xanh L? X? Th?m": {
+    vi: "Xanh Lá Xô Thơm",
+    en: "Sage Green",
+    zh: "鼠尾草绿",
+  },
+  "Xanh L?u Ly": { vi: "Xanh Lưu Ly", en: "Lapis Blue", zh: "青金石蓝" },
+  "Xanh Lam Kh?i": { vi: "Xanh Lam Khói", en: "Smoky Blue", zh: "烟蓝色" },
+  "Xanh M?ng K?t": { vi: "Xanh Mòng Két", en: "Teal", zh: "蓝绿色" },
+  "Xanh Navy": { vi: "Xanh Navy", en: "Navy Blue", zh: "藏青色" },
+  "Xanh Ng?c": { vi: "Xanh Ngọc", en: "Jade Green", zh: "玉绿色" },
+  "Xanh Nh?t": { vi: "Xanh Nhạt", en: "Light Blue", zh: "浅蓝色" },
+  "Xanh Thi?n H?": { vi: "Xanh Thiên Hà", en: "Galaxy Blue", zh: "银河蓝" },
+  "Xanh Titan": { vi: "Xanh Titan", en: "Titanium Blue", zh: "钛蓝色" },
+  "Xanh Tím": { vi: "Xanh Tím", en: "Blue Violet", zh: "蓝紫色" },
+  "Xanh dương": { vi: "Xanh dương", en: "Blue", zh: "蓝色" },
+  "Xanh lá": { vi: "Xanh lá", en: "Green", zh: "绿色" },
+  "Xanh Đen": { vi: "Xanh Đen", en: "Blue Black", zh: "蓝黑色" },
+  "Xanh đen": { vi: "Xanh đen", en: "Blue Black", zh: "蓝黑色" },
+  Đỏ: { vi: "Đỏ", en: "Red", zh: "红色" },
+};
+
 const PRODUCT_BADGE_TRANSLATIONS = {
+  vi: {
+    "Ch?nh h?ng": "Chính hãng",
+    "Tr? g?p 0%": "Trả góp 0%",
+  },
   en: {
     "Mới 2026": "New for 2026",
+    "Chính hãng": "Official",
+    "Ch?nh h?ng": "Official",
     "Chip A19 Pro": "A19 Pro Chip",
     "Trả góp 0%": "0% Financing",
+    "Tr? g?p 0%": "0% Financing",
     "Màn hình gập": "Foldable Display",
     "Siêu mỏng nhẹ": "Ultra-thin & Lightweight",
     "Bán chạy": "Best Seller",
@@ -680,8 +780,11 @@ const PRODUCT_BADGE_TRANSLATIONS = {
   },
   zh: {
     "Mới 2026": "2026 新品",
+    "Chính hãng": "官方正品",
+    "Ch?nh h?ng": "官方正品",
     "Chip A19 Pro": "A19 Pro 芯片",
     "Trả góp 0%": "0% 分期",
+    "Tr? g?p 0%": "0% 分期",
     "Màn hình gập": "折叠屏",
     "Siêu mỏng nhẹ": "超薄轻巧",
     "Bán chạy": "热销",
@@ -716,14 +819,23 @@ const PRODUCT_TERM_TRANSLATIONS = {
     "màn hình gập": "foldable display",
     "hệ thống camera": "camera system",
     "camera chính": "main camera",
+    "camera ch?nh": "main camera",
+    "selfie": "front-facing camera",
+    "h? th?ng 3 camera": "triple-camera system",
     "camera Leica": "Leica camera",
     "camera chân dung AI": "AI portrait camera",
     "camera kép": "dual camera",
+    "camera k?p": "dual camera",
     "cụm camera": "camera module",
+    "c?m 3 camera": "triple-camera system",
     "góc siêu rộng": "ultra-wide",
     "siêu rộng": "ultra-wide",
     "góc rộng": "wide-angle",
     "tele kép": "dual telephoto",
+    "tele k?p": "dual telephoto",
+    "k?p": "dual",
+    "zoom quang": "optical zoom",
+    "ti?m v?ng": "periscope telephoto",
     "tần số quét": "refresh rate",
     "độ sáng tối đa": "peak brightness",
     "hiển thị sắc nét": "crisp display",
@@ -738,6 +850,26 @@ const PRODUCT_TERM_TRANSLATIONS = {
     "silicon-carbon": "Silicon-Carbon",
     "sạc siêu nhanh": "ultra-fast charging",
     "sạc nhanh": "fast charging",
+    "s?c nhanh": "fast charging",
+    "s?c": "charging",
+    "kh?ng d?y": "wireless",
+    "??n": "up to",
+    "pin ??i ??n": "dual battery lasting up to",
+    "??i": "dual",
+    "gi? xem video": "hours of video playback",
+    "kh?u ?? t?y ch?nh": "adjustable aperture",
+    "m?n ch?nh g?p": "main foldable display",
+    "m?n ch?nh": "main display",
+    "m?n trong g?p": "inner foldable display",
+    "m?n trong": "inner display",
+    "m?n ngo?i": "outer display",
+    "m?n h?nh ph? AI": "AI auxiliary display",
+    "m?n h?nh": "display",
+    "ph?": "secondary",
+    "si?u m?ng": "ultra-thin",
+    "g?c r?ng": "wide-angle",
+    "thi?t k? si?u m?ng": "ultra-thin design",
+    "h? th?ng": "system",
     "khung viền": "frame",
     "cảm biến": "sensor",
     "ống kính": "lens",
@@ -780,14 +912,23 @@ const PRODUCT_TERM_TRANSLATIONS = {
     "màn hình gập": "折叠屏",
     "hệ thống camera": "影像系统",
     "camera chính": "主摄",
+    "camera ch?nh": "主摄",
+    "selfie": "前置摄像头",
+    "h? th?ng 3 camera": "三摄系统",
     "camera Leica": "徕卡相机",
     "camera chân dung AI": "AI 人像相机",
     "camera kép": "双摄",
+    "camera k?p": "双摄",
     "cụm camera": "摄像头模组",
+    "c?m 3 camera": "三摄系统",
     "góc siêu rộng": "超广角",
     "siêu rộng": "超广角",
     "góc rộng": "广角",
     "tele kép": "双长焦",
+    "tele k?p": "双长焦",
+    "k?p": "双摄",
+    "zoom quang": "光学变焦",
+    "ti?m v?ng": "潜望式长焦",
     "tần số quét": "刷新率",
     "độ sáng tối đa": "峰值亮度",
     "hiển thị sắc nét": "显示清晰",
@@ -802,6 +943,26 @@ const PRODUCT_TERM_TRANSLATIONS = {
     "silicon-carbon": "硅碳",
     "sạc siêu nhanh": "超级快充",
     "sạc nhanh": "快充",
+    "s?c nhanh": "快充",
+    "s?c": "充电",
+    "kh?ng d?y": "无线",
+    "??n": "可达",
+    "pin ??i ??n": "双电池续航最长",
+    "??i": "双",
+    "gi? xem video": "小时视频播放",
+    "kh?u ?? t?y ch?nh": "可调光圈",
+    "m?n ch?nh g?p": "折叠主屏",
+    "m?n ch?nh": "主屏",
+    "m?n trong g?p": "折叠内屏",
+    "m?n trong": "内屏",
+    "m?n ngo?i": "外屏",
+    "m?n h?nh ph? AI": "AI副屏",
+    "m?n h?nh": "屏幕",
+    "ph?": "副屏",
+    "si?u m?ng": "超薄",
+    "g?c r?ng": "广角",
+    "thi?t k? si?u m?ng": "超薄设计",
+    "h? th?ng": "系统",
     "khung viền": "边框",
     "cảm biến": "传感器",
     "ống kính": "镜头",
@@ -841,8 +1002,10 @@ const SORTED_PRODUCT_TERMS = Object.fromEntries(
 );
 
 function translateProductText(value) {
-  const text = String(value ?? "");
-  if (currentLanguage === "vi") return text;
+  const text = String(value ?? "").replace(/\s+\?\s+/g, " + ");
+  if (currentLanguage === "vi") {
+    return PRODUCT_BADGE_TRANSLATIONS.vi?.[text] || text;
+  }
 
   const badgeTranslation = PRODUCT_BADGE_TRANSLATIONS[currentLanguage]?.[text];
   if (badgeTranslation) return badgeTranslation;
@@ -862,6 +1025,8 @@ function translateProductText(value) {
 }
 
 function translateProductColorName(name) {
+  const override = PRODUCT_COLOR_OVERRIDES[name]?.[currentLanguage];
+  if (override) return override;
   if (currentLanguage === "vi") return name;
   return PRODUCT_COLOR_TRANSLATIONS[currentLanguage]?.[name] || name;
 }
@@ -2441,6 +2606,12 @@ function renderBrandButtons() {
   if (normalizeBrand(selectedBrand) !== "Xiaomi") {
     selectedXiaomiSeries = "all";
   }
+  if (normalizeBrand(selectedBrand) !== "OPPO") {
+    selectedOppoSeries = "all";
+  }
+  if (normalizeBrand(selectedBrand) !== "vivo") {
+    selectedVivoSeries = "all";
+  }
 
   const allItem = {
     value: "ALL",
@@ -2499,6 +2670,8 @@ function renderBrandButtons() {
   container.innerHTML = allBtnHtml + brandBtnsHtml;
   renderSamsungSeriesButtons();
   renderXiaomiSeriesButtons();
+  renderOppoSeriesButtons();
+  renderVivoSeriesButtons();
 
   container.querySelectorAll(".brand-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -2622,6 +2795,119 @@ function renderXiaomiSeriesButtons() {
   });
 }
 
+function renderOppoSeriesButtons() {
+  const productGrid = document.getElementById("product-grid");
+  let container = document.getElementById("oppo-series-filters");
+
+  if (normalizeBrand(selectedBrand) !== "OPPO") {
+    container?.remove();
+    return;
+  }
+
+  if (!productGrid) return;
+
+  if (!container) {
+    container = document.createElement("div");
+    container.id = "oppo-series-filters";
+    container.className = "flex flex-wrap items-center gap-2";
+    container.setAttribute("role", "group");
+  }
+  container.setAttribute("aria-label", t("filters.oppoSeriesGroup"));
+
+  const seriesOptions = [
+    { value: "all", label: t("filters.oppoSeriesAll") },
+    { value: "OPPO Find N", label: "OPPO Find N" },
+    { value: "OPPO Find X", label: "OPPO Find X" },
+    { value: "OPPO Reno", label: "OPPO Reno" },
+    { value: "OPPO A", label: "OPPO A" },
+  ];
+  const baseClasses =
+    "inline-flex min-h-8 items-center justify-center rounded-full border px-3 py-1 text-xs font-semibold transition-colors";
+  const activeClasses =
+    "border-blue-600 bg-blue-600 text-white shadow-sm";
+  const inactiveClasses =
+    "border-slate-200 bg-white/70 text-slate-700 hover:border-blue-300 hover:bg-blue-50 dark:border-blue-500/25 dark:bg-slate-900/70 dark:text-slate-200 dark:hover:border-blue-400";
+
+  container.innerHTML = seriesOptions
+    .map(({ value, label }) => {
+      const isActive = selectedOppoSeries === value;
+      return `
+        <button
+          type="button"
+          data-oppo-series="${escapeHtml(value)}"
+          aria-pressed="${isActive}"
+          class="${baseClasses} ${isActive ? activeClasses : inactiveClasses}"
+        >${escapeHtml(label)}</button>
+      `;
+    })
+    .join("");
+
+  productGrid.parentNode.insertBefore(container, productGrid);
+  container.querySelectorAll("[data-oppo-series]").forEach((button) => {
+    button.addEventListener("click", () => {
+      selectedOppoSeries = button.dataset.oppoSeries;
+      renderOppoSeriesButtons();
+      renderProducts();
+    });
+  });
+}
+
+function renderVivoSeriesButtons() {
+  const productGrid = document.getElementById("product-grid");
+  let container = document.getElementById("vivo-series-filters");
+
+  if (normalizeBrand(selectedBrand) !== "vivo") {
+    container?.remove();
+    return;
+  }
+
+  if (!productGrid) return;
+
+  if (!container) {
+    container = document.createElement("div");
+    container.id = "vivo-series-filters";
+    container.className = "flex flex-wrap items-center gap-2";
+    container.setAttribute("role", "group");
+  }
+  container.setAttribute("aria-label", t("filters.vivoSeriesGroup"));
+
+  const seriesOptions = [
+    { value: "all", label: t("filters.vivoSeriesAll") },
+    { value: "Vivo X", label: "Vivo X" },
+    { value: "Vivo V", label: "Vivo V" },
+    { value: "Vivo Y", label: "Vivo Y" },
+  ];
+  const baseClasses =
+    "inline-flex min-h-8 items-center justify-center rounded-full border px-3 py-1 text-xs font-semibold transition-colors";
+  const activeClasses =
+    "border-blue-600 bg-blue-600 text-white shadow-sm";
+  const inactiveClasses =
+    "border-slate-200 bg-white/70 text-slate-700 hover:border-blue-300 hover:bg-blue-50 dark:border-blue-500/25 dark:bg-slate-900/70 dark:text-slate-200 dark:hover:border-blue-400";
+
+  container.innerHTML = seriesOptions
+    .map(({ value, label }) => {
+      const isActive = selectedVivoSeries === value;
+      return `
+        <button
+          type="button"
+          data-vivo-series="${escapeHtml(value)}"
+          aria-pressed="${isActive}"
+          class="${baseClasses} ${isActive ? activeClasses : inactiveClasses}"
+        >${escapeHtml(label)}</button>
+      `;
+    })
+    .join("");
+
+  productGrid.parentNode.insertBefore(container, productGrid);
+  container.querySelectorAll("[data-vivo-series]").forEach((button) => {
+    button.addEventListener("click", () => {
+      selectedVivoSeries = button.dataset.vivoSeries;
+      renderVivoSeriesButtons();
+      renderProducts();
+    });
+  });
+}
+
 // ============================================================
 // 3. LỌC, SẮP XẾP & HIỂN THỊ LƯỚI SẢN PHẨM
 // ============================================================
@@ -2645,6 +2931,20 @@ function getFilteredProducts() {
     selectedXiaomiSeries !== "all"
   ) {
     list = list.filter((p) => p.series === selectedXiaomiSeries);
+  }
+
+  if (
+    normalizeBrand(selectedBrand) === "OPPO" &&
+    selectedOppoSeries !== "all"
+  ) {
+    list = list.filter((p) => p.series === selectedOppoSeries);
+  }
+
+  if (
+    normalizeBrand(selectedBrand) === "vivo" &&
+    selectedVivoSeries !== "all"
+  ) {
+    list = list.filter((p) => p.series === selectedVivoSeries);
   }
 
   if (searchQuery.trim() !== "") {
