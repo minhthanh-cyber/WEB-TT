@@ -13,6 +13,8 @@ const selectedColorIndex = {};
 let currentView = "home";
 let currentBlankTitle = "";
 let currentDetailProductId = null;
+let activeNewsArticleId = null;
+let newsModalTrigger = null;
 let viewTransitionElement = null;
 let viewTransitionHandler = null;
 let currentLanguage = "vi";
@@ -84,6 +86,13 @@ const TRANSLATIONS = {
     "filters.priceHighLow": "Giá cao → thấp",
     "status.updating": "Trang đang được cập nhật. Vui lòng quay lại sau.",
     "search.noResults": "Danh mục đang được cập nhật. Vui lòng quay lại sau.",
+    "news.category": "Danh mục",
+    "news.latest": "Mới nhất",
+    "news.published": "Ngày đăng",
+    "news.source": "Nguồn",
+    "news.readArticle": "Đọc bài viết",
+    "news.close": "Đóng bài viết",
+    "news.modalLabel": "Bài viết tin tức",
     "modal.close": "Đóng bảng thông số",
     "modal.version": "Phiên bản",
     "modal.color": "Màu sắc:",
@@ -168,6 +177,13 @@ const TRANSLATIONS = {
     "filters.priceHighLow": "Price: high to low",
     "status.updating": "This page is being updated. Please check back later.",
     "search.noResults": "This category is being updated. Please check back later.",
+    "news.category": "Category",
+    "news.latest": "Latest",
+    "news.published": "Published",
+    "news.source": "Source",
+    "news.readArticle": "Read article",
+    "news.close": "Close article",
+    "news.modalLabel": "News article",
     "modal.close": "Close Specifications",
     "modal.version": "Edition",
     "modal.color": "Color:",
@@ -252,6 +268,13 @@ const TRANSLATIONS = {
     "filters.priceHighLow": "价格从高到低",
     "status.updating": "页面正在更新，请稍后再来。",
     "search.noResults": "该分类正在更新，请稍后再来。",
+    "news.category": "类别",
+    "news.latest": "最新",
+    "news.published": "发布日期",
+    "news.source": "来源",
+    "news.readArticle": "阅读文章",
+    "news.close": "关闭文章",
+    "news.modalLabel": "新闻文章",
     "modal.close": "关闭参数表",
     "modal.version": "版本",
     "modal.color": "颜色：",
@@ -289,6 +312,241 @@ const PAGE_TITLE_KEYS = {
   "Điều khoản sử dụng": "footer.terms",
   "Chính sách cookie": "footer.cookies",
 };
+
+const NEWS_ARTICLES = [
+  {
+    id: "ios-27-3-rc",
+    thumbnail:
+      "assets/images/news/ios-27-3-rc-co-gi-moi-tz-thumbnail-techconghe.jpg",
+    date: "14/12/2026",
+    source: "TopZone • TekZone",
+    category: {
+      vi: "iOS & Thủ thuật",
+      en: "iOS & Tips",
+      zh: "iOS 与技巧",
+    },
+    title: {
+      vi: "iOS 27.3 RC nâng cấp iPhone Duo, Safari và Sức Khỏe thế nào?",
+      en: "What does iOS 27.3 RC bring to iPhone Duo, Safari, and Health?",
+      zh: "iOS 27.3 RC 为 iPhone Duo、Safari 和健康带来哪些升级？",
+    },
+    summary: {
+      vi: "Apple tung bản iOS 27.3 RC bổ sung 4 nâng cấp lớn cho iPhone Duo (mở khóa khuôn mặt, Tầm với màn hình ngoài, khóa khi gập), Safari thêm tab dọc, chế độ tối thích ứng cùng cải tiến Sức Khỏe và Siri AI tiếng Việt.",
+      en: "Apple's iOS 27.3 RC adds four major iPhone Duo upgrades (Face ID unlock, external-display Reachability, fold-to-lock, and multitasking), vertical tabs and adaptive dark mode in Safari, plus Health refinements and Vietnamese-language Siri AI.",
+      zh: "Apple 发布 iOS 27.3 RC，为 iPhone Duo 带来四项重要升级（面容解锁、外屏轻触、合盖锁定和多任务优化）；Safari 新增垂直标签页与自适应深色模式，健康应用和越南语 Siri AI 也有所改进。",
+    },
+    images: {
+      iphoneDuo: "assets/images/news/ios-27-3-rc-co-gi-moi-tc-1.jpg",
+      safari: "assets/images/news/ios-27-3-rc-co-gi-moi-tc-2.jpg",
+      health: "assets/images/news/ios-27-3-rc-co-gi-moi-tc-3.jpg",
+      siri: "assets/images/news/ios-27-3-rc-co-gi-moi-tc-4.jpg",
+      compatibility: "assets/images/news/ios-27-3-rc-co-gi-moi-tc-5.jpg",
+      updateSettings: "assets/images/news/ios-27-3-beta-3-cap-nhat-6.jpg",
+      updateBeta: "assets/images/news/ios-27-3-beta-3-cap-nhat-7.jpg",
+      updateNow: "assets/images/news/ios-27-3-beta-3-cap-nhat-8.jpg",
+    },
+    content: {
+      vi: {
+        intro:
+          "Apple vừa phát hành iOS 27.3 Release Candidate (RC), bản phát hành ứng viên thường xuất hiện ngay trước khi phiên bản chính thức được phân phối. Bản cập nhật tập trung vào trải nghiệm iPhone Duo, Safari, Sức Khỏe và Siri AI tiếng Việt.",
+        sections: [
+          {
+            heading: "1. iPhone Duo nhận 4 tính năng mới",
+            paragraphs: [
+              "iOS 27.3 RC bổ sung mở khóa bằng khuôn mặt ngay trên màn hình phụ, đưa tính năng Tầm với lên màn hình ngoài và tự động khóa thiết bị khi gập máy.",
+              "Khả năng đa nhiệm cũng được tối ưu để chuyển đổi giữa ứng dụng và cửa sổ linh hoạt hơn trên màn hình gập.",
+            ],
+            image: "iphoneDuo",
+          },
+          {
+            heading: "2. Safari có tab dọc và chế độ tối thích ứng",
+            paragraphs: [
+              "Thanh tab dọc mới giúp quản lý nhiều trang đang mở thuận tiện hơn, đặc biệt khi danh sách tab dài.",
+              "Chế độ tối thích ứng có thể điều chỉnh cách hiển thị theo nội dung trang web, giúp trải nghiệm đọc đồng nhất hơn trong môi trường thiếu sáng.",
+            ],
+            image: "safari",
+          },
+          {
+            heading: "3. Ứng dụng Sức Khỏe được làm mới",
+            paragraphs: [
+              "Ứng dụng Sức Khỏe có giao diện trực quan hơn, giúp người dùng xem nhanh các nhóm dữ liệu và tiến trình theo dõi.",
+              "Bản cập nhật cũng bổ sung các chỉ số theo dõi thông minh để việc quan sát thói quen sức khỏe hằng ngày rõ ràng hơn.",
+            ],
+            image: "health",
+          },
+          {
+            heading: "4. Siri AI tiếng Việt và ứng dụng Lịch",
+            paragraphs: [
+              "Siri AI tiếng Việt được cải thiện khả năng hiểu ngữ cảnh và phản hồi tự nhiên hơn trong các yêu cầu thường ngày.",
+              "Ứng dụng Lịch cũng được tinh chỉnh để việc xem lịch trình, quản lý sự kiện và theo dõi các cuộc hẹn thuận tiện hơn.",
+            ],
+            image: "siri",
+          },
+          {
+            heading: "5. Hiệu năng, bảo mật và thiết bị tương thích",
+            paragraphs: [
+              "iOS 27.3 RC tập trung tối ưu độ ổn định, hiệu năng và sửa các lỗi bảo mật trước khi phát hành rộng rãi.",
+              "Danh sách dự kiến gồm các dòng iPhone 13, 14, 15, 16, 17 và 18, iPhone SE (thế hệ 3) cùng iPhone Duo. Khả năng cài đặt và một số tính năng có thể khác theo thiết bị hoặc khu vực; hãy kiểm tra mục Cập nhật phần mềm để xác nhận.",
+            ],
+            image: "compatibility",
+          },
+          {
+            heading: "6. Cách cập nhật iOS 27.3 RC trên iPhone",
+            steps: [
+              {
+                heading: "Bước 1: Mở Cập nhật phần mềm",
+                text: "Vào Cài đặt > Cài đặt chung > Cập nhật phần mềm để kiểm tra các bản cập nhật khả dụng.",
+                image: "updateSettings",
+              },
+              {
+                heading: "Bước 2: Chọn Bản cập nhật Beta",
+                text: "Mở mục Bản cập nhật Beta và kích hoạt hồ sơ iOS 27 Beta/RC cho thiết bị.",
+                image: "updateBeta",
+              },
+              {
+                heading: "Bước 3: Bắt đầu cài đặt",
+                text: "Nhấn Cập nhật bây giờ hoặc Cập nhật đêm nay, sau đó chờ iPhone tải về và hoàn tất cài đặt.",
+                image: "updateNow",
+              },
+            ],
+          },
+        ],
+      },
+      en: {
+        intro:
+          "Apple has released iOS 27.3 Release Candidate (RC), a candidate build that typically arrives shortly before the public release. The update focuses on iPhone Duo, Safari, Health, and Vietnamese-language Siri AI.",
+        sections: [
+          {
+            heading: "1. Four new features for iPhone Duo",
+            paragraphs: [
+              "iOS 27.3 RC adds face-unlock support on the cover display, brings Reachability to the external screen, and automatically locks the device when it is folded.",
+              "Multitasking is also optimized to make switching between apps and windows more flexible on the foldable display.",
+            ],
+            image: "iphoneDuo",
+          },
+          {
+            heading: "2. Safari adds Vertical Tabs and adaptive dark mode",
+            paragraphs: [
+              "The new vertical tab bar makes it easier to manage open pages, especially when working with a long list of tabs.",
+              "Adaptive dark mode can adjust page presentation to website content for a more consistent reading experience in low light.",
+            ],
+            image: "safari",
+          },
+          {
+            heading: "3. A refreshed Health app",
+            paragraphs: [
+              "The Health app gets a clearer interface that helps users scan data categories and tracking progress at a glance.",
+              "The update also adds smart tracking metrics to make daily health patterns easier to follow.",
+            ],
+            image: "health",
+          },
+          {
+            heading: "4. Vietnamese Siri AI and Calendar updates",
+            paragraphs: [
+              "Vietnamese-language Siri AI is improved to understand context and respond more naturally to everyday requests.",
+              "Calendar is also refined to make schedules, events, and appointments easier to review and manage.",
+            ],
+            image: "siri",
+          },
+          {
+            heading: "5. Performance, security, and compatible iPhones",
+            paragraphs: [
+              "iOS 27.3 RC focuses on stability and performance improvements and fixes security issues ahead of wider release.",
+              "The expected list includes the iPhone 13, 14, 15, 16, 17, and 18 families, iPhone SE (3rd generation), and iPhone Duo. Availability and some features may vary by device or region; check Software Update to confirm eligibility.",
+            ],
+            image: "compatibility",
+          },
+          {
+            heading: "6. How to install iOS 27.3 RC on iPhone",
+            steps: [
+              {
+                heading: "Step 1: Open Software Update",
+                text: "Go to Settings > General > Software Update to check for available updates.",
+                image: "updateSettings",
+              },
+              {
+                heading: "Step 2: Select Beta Updates",
+                text: "Open Beta Updates and activate the iOS 27 Beta/RC profile for your device.",
+                image: "updateBeta",
+              },
+              {
+                heading: "Step 3: Start the installation",
+                text: "Tap Update Now or Update Tonight, then wait for iPhone to download and finish installing the update.",
+                image: "updateNow",
+              },
+            ],
+          },
+        ],
+      },
+      zh: {
+        intro:
+          "Apple 已发布 iOS 27.3 Release Candidate（RC）。候选版本通常会在正式版推出前发布。本次更新重点涵盖 iPhone Duo、Safari、健康应用以及越南语 Siri AI。",
+        sections: [
+          {
+            heading: "1. iPhone Duo 新增四项功能",
+            paragraphs: [
+              "iOS 27.3 RC 支持在外屏使用面容解锁，将轻触功能扩展到外屏，并可在合上设备时自动锁定。",
+              "多任务处理也经过优化，在折叠屏上切换应用和窗口更加灵活。",
+            ],
+            image: "iphoneDuo",
+          },
+          {
+            heading: "2. Safari 新增垂直标签页和自适应深色模式",
+            paragraphs: [
+              "新的垂直标签栏便于管理已打开的网页，尤其适合同时打开多个标签页的情况。",
+              "自适应深色模式可根据网页内容调整显示效果，让暗光环境下的阅读体验更加一致。",
+            ],
+            image: "safari",
+          },
+          {
+            heading: "3. 健康应用界面焕新",
+            paragraphs: [
+              "健康应用采用更直观的界面，用户可以更快查看数据类别和追踪进度。",
+              "更新还加入智能追踪指标，让日常健康趋势更容易查看。",
+            ],
+            image: "health",
+          },
+          {
+            heading: "4. 越南语 Siri AI 与日历应用升级",
+            paragraphs: [
+              "越南语 Siri AI 增强了上下文理解能力，处理日常请求时的回答更加自然。",
+              "日历应用也经过调整，查看日程、管理事件和跟进预约更加方便。",
+            ],
+            image: "siri",
+          },
+          {
+            heading: "5. 性能、安全性与兼容 iPhone",
+            paragraphs: [
+              "iOS 27.3 RC 着重提升稳定性和性能，并在正式推送前修复安全问题。",
+              "预计支持 iPhone 13、14、15、16、17 和 18 系列、第三代 iPhone SE 以及 iPhone Duo。实际可用性及部分功能可能因设备或地区而异，请前往“软件更新”确认设备是否符合条件。",
+            ],
+            image: "compatibility",
+          },
+          {
+            heading: "6. 在 iPhone 上安装 iOS 27.3 RC 的步骤",
+            steps: [
+              {
+                heading: "步骤 1：打开软件更新",
+                text: "前往“设置”>“通用”>“软件更新”，检查可用更新。",
+                image: "updateSettings",
+              },
+              {
+                heading: "步骤 2：选择 Beta 版更新",
+                text: "打开“Beta 版更新”，并为设备启用 iOS 27 Beta/RC 配置。",
+                image: "updateBeta",
+              },
+              {
+                heading: "步骤 3：开始安装",
+                text: "轻点“立即更新”或“今晚更新”，然后等待 iPhone 下载并完成安装。",
+                image: "updateNow",
+              },
+            ],
+          },
+        ],
+      },
+    },
+  },
+];
 
 const PRODUCT_COLOR_TRANSLATIONS = {
   en: {
@@ -588,6 +846,236 @@ function t(key, values = {}) {
   return message.replace(/\{(\w+)\}/g, (_, name) => values[name] ?? "");
 }
 
+function syncBackgroundEffectsPause() {
+  const modalOpen = Array.from(
+    document.querySelectorAll("[data-pause-background-effects]"),
+  ).some((modal) => !modal.classList.contains("hidden"));
+  document.documentElement.classList.toggle(
+    "effects-paused",
+    document.hidden || modalOpen,
+  );
+}
+
+function renderNewsImage(article, imageKey, alt) {
+  const imagePath = article.images[imageKey];
+  return `<img src="${escapeHtml(imagePath)}" alt="${escapeHtml(alt)}" loading="lazy" class="w-full rounded-xl my-3 object-contain" />`;
+}
+
+function renderNewsArticleContent(article) {
+  const content = article.content[currentLanguage] || article.content.vi;
+  return `
+    <p class="mb-6 text-base leading-relaxed text-zinc-700 dark:text-zinc-300">${escapeHtml(content.intro)}</p>
+    ${content.sections
+      .map((section) => {
+        const paragraphs = (section.paragraphs || [])
+          .map(
+            (paragraph) =>
+              `<p class="mt-3 leading-relaxed text-zinc-700 dark:text-zinc-300">${escapeHtml(paragraph)}</p>`,
+          )
+          .join("");
+
+        if (section.steps) {
+          return `
+            <section class="mt-8">
+              <h3 class="text-xl font-extrabold">${escapeHtml(section.heading)}</h3>
+              <div class="mt-4 space-y-6">
+                ${section.steps
+                  .map(
+                    (step) => `
+                      <div>
+                        <h4 class="font-bold">${escapeHtml(step.heading)}</h4>
+                        <p class="mt-2 leading-relaxed text-zinc-700 dark:text-zinc-300">${escapeHtml(step.text)}</p>
+                        ${renderNewsImage(article, step.image, step.heading)}
+                      </div>
+                    `,
+                  )
+                  .join("")}
+              </div>
+            </section>
+          `;
+        }
+
+        return `
+          <section class="mt-8">
+            <h3 class="text-xl font-extrabold">${escapeHtml(section.heading)}</h3>
+            ${paragraphs}
+            ${renderNewsImage(article, section.image, section.heading)}
+          </section>
+        `;
+      })
+      .join("")}
+  `;
+}
+
+function ensureNewsModal() {
+  let modal = document.getElementById("news-modal");
+  if (modal) return modal;
+
+  modal = document.createElement("div");
+  modal.id = "news-modal";
+  modal.setAttribute("data-pause-background-effects", "");
+  modal.className =
+    "fixed inset-0 z-[80] hidden items-center justify-center bg-black/70 p-2 backdrop-blur-sm sm:p-4";
+  modal.setAttribute("role", "dialog");
+  modal.setAttribute("aria-modal", "true");
+  modal.setAttribute("aria-labelledby", "news-modal-title");
+  modal.innerHTML = `
+    <div class="animate-modal modal-glass-panel relative flex max-h-[92dvh] w-full max-w-4xl flex-col overflow-hidden rounded-[28px] p-4 shadow-2xl sm:p-6">
+      <header class="relative z-10 flex shrink-0 items-start justify-between gap-4 border-b border-zinc-100/80 pb-3 dark:border-blue-500/20 sm:pb-4">
+        <div class="min-w-0">
+          <p id="news-modal-category" class="text-xs font-bold tracking-wide text-blue-600"></p>
+          <h2 id="news-modal-title" class="mt-1 text-xl font-extrabold sm:text-2xl"></h2>
+        </div>
+        <button type="button" data-news-close class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-zinc-100/80 font-bold hover:bg-zinc-200 dark:bg-slate-900/80 dark:hover:bg-blue-950/80" aria-label="${escapeHtml(t("news.close"))}">
+          ✕
+        </button>
+      </header>
+      <div id="news-modal-content" class="relative z-10 min-h-0 flex-1 overflow-y-auto overscroll-contain py-4 pr-1 sm:py-5"></div>
+    </div>
+  `;
+  document.body.appendChild(modal);
+  document.addEventListener("visibilitychange", syncBackgroundEffectsPause);
+  new MutationObserver(() => {
+    if (!modal.classList.contains("hidden")) syncBackgroundEffectsPause();
+  }).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["class"],
+  });
+
+  modal.querySelector("[data-news-close]")?.addEventListener("click", () => {
+    closeNewsModal();
+  });
+  modal.addEventListener("click", (event) => {
+    if (event.target === modal) closeNewsModal();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !modal.classList.contains("hidden")) {
+      closeNewsModal();
+    }
+  });
+
+  return modal;
+}
+
+function renderNewsModalContent(articleId) {
+  const article = NEWS_ARTICLES.find((item) => item.id === articleId);
+  const modal = document.getElementById("news-modal");
+  if (!article || !modal) return;
+
+  const content = article.content[currentLanguage] || article.content.vi;
+  const category = article.category[currentLanguage] || article.category.vi;
+  const title = article.title[currentLanguage] || article.title.vi;
+  const categoryElement = modal.querySelector("#news-modal-category");
+  const titleElement = modal.querySelector("#news-modal-title");
+  const body = modal.querySelector("#news-modal-content");
+  const closeButton = modal.querySelector("[data-news-close]");
+
+  if (categoryElement) categoryElement.textContent = category;
+  if (titleElement) titleElement.textContent = title;
+  if (closeButton) closeButton.setAttribute("aria-label", t("news.close"));
+  if (body) {
+    body.innerHTML = `
+      <div class="mb-6 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-zinc-500 dark:text-zinc-400">
+        <span>${t("news.published")}: <time datetime="2026-12-14">${escapeHtml(article.date)}</time></span>
+        <span>${t("news.source")}: ${escapeHtml(article.source)}</span>
+      </div>
+      ${renderNewsArticleContent(article)}
+    `;
+    body.scrollTop = 0;
+  }
+}
+
+function closeNewsModal(restoreFocus = true) {
+  const modal = document.getElementById("news-modal");
+  if (!modal) return;
+
+  modal.classList.add("hidden");
+  modal.classList.remove("flex");
+  activeNewsArticleId = null;
+  if (document.getElementById("detail-modal")?.classList.contains("hidden")) {
+    setDetailModalScrollLock(false);
+  }
+  syncBackgroundEffectsPause();
+
+  if (restoreFocus && newsModalTrigger?.isConnected) {
+    newsModalTrigger.focus();
+  }
+  newsModalTrigger = null;
+}
+
+function openNewsModal(articleId, trigger = null) {
+  const article = NEWS_ARTICLES.find((item) => item.id === articleId);
+  if (!article) return;
+
+  const modal = ensureNewsModal();
+  closeTransientLayers("news");
+  activeNewsArticleId = articleId;
+  newsModalTrigger = trigger;
+  renderNewsModalContent(articleId);
+  modal.classList.remove("hidden");
+  modal.classList.add("flex");
+  setDetailModalScrollLock(true);
+  syncBackgroundEffectsPause();
+  modal.querySelector("[data-news-close]")?.focus();
+}
+
+function renderNewsPage() {
+  const blankPage = document.getElementById("blank-page-section");
+  const content = blankPage?.querySelector(".mt-6");
+  if (!blankPage || !content) return;
+
+  const placeholder = content.querySelector(".my-12");
+  let newsList = content.querySelector("#news-list");
+  if (!newsList) {
+    newsList = document.createElement("div");
+    newsList.id = "news-list";
+    newsList.className = "grid grid-cols-1 gap-5 lg:grid-cols-2";
+    content.appendChild(newsList);
+  }
+
+  const isNewsPage = currentView === "blank" && currentBlankTitle === "Tin tức";
+  placeholder?.classList.toggle("hidden", isNewsPage);
+  newsList.classList.toggle("hidden", !isNewsPage);
+  if (!isNewsPage) {
+    closeNewsModal(false);
+    return;
+  }
+
+  newsList.innerHTML = NEWS_ARTICLES.map((article) => {
+    const category = article.category[currentLanguage] || article.category.vi;
+    const title = article.title[currentLanguage] || article.title.vi;
+    const summary = article.summary[currentLanguage] || article.summary.vi;
+    return `
+      <article class="overflow-hidden rounded-2xl border border-zinc-200/80 bg-white/80 shadow-sm transition hover:-translate-y-1 hover:shadow-lg dark:border-blue-500/25 dark:bg-slate-950/75">
+        <button type="button" data-news-open="${escapeHtml(article.id)}" aria-label="${escapeHtml(t("news.readArticle"))}: ${escapeHtml(title)}" class="block w-full text-left">
+          <img src="${escapeHtml(article.thumbnail)}" alt="${escapeHtml(title)}" loading="lazy" class="aspect-[16/9] w-full object-cover" />
+          <div class="p-5">
+            <div class="flex flex-wrap gap-2">
+              <span class="inline-flex rounded-full bg-amber-500/10 px-3 py-1 text-xs font-bold text-amber-700 dark:bg-amber-400/15 dark:text-amber-300">${escapeHtml(t("news.latest"))}</span>
+              <span class="inline-flex rounded-full bg-blue-600/10 px-3 py-1 text-xs font-bold text-blue-700 dark:bg-blue-400/15 dark:text-blue-300">${escapeHtml(category)}</span>
+            </div>
+            <h2 class="mt-3 text-xl font-extrabold leading-snug">${escapeHtml(title)}</h2>
+            <p class="mt-2 line-clamp-3 text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">${escapeHtml(summary)}</p>
+            <div class="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-500 dark:text-zinc-400">
+              <span>${t("news.published")}: <time datetime="2026-12-14">${escapeHtml(article.date)}</time></span>
+              <span>${t("news.source")}: ${escapeHtml(article.source)}</span>
+            </div>
+            <span class="mt-4 inline-flex font-bold text-blue-600 dark:text-blue-400">${escapeHtml(t("news.readArticle"))} →</span>
+          </div>
+        </button>
+      </article>
+    `;
+  }).join("");
+
+  newsList.querySelectorAll("[data-news-open]").forEach((button) => {
+    button.addEventListener("click", () => {
+      openNewsModal(button.dataset.newsOpen, button);
+    });
+  });
+
+  if (activeNewsArticleId) renderNewsModalContent(activeNewsArticleId);
+}
+
 function setDetailModalScrollLock(locked) {
   const root = document.documentElement;
   if (locked) {
@@ -639,12 +1127,23 @@ function closeTransientLayers(except = "") {
       .forEach((button) => button.setAttribute("aria-expanded", "false"));
   }
 
+  const newsModal = document.getElementById("news-modal");
+  if (except !== "news") {
+    newsModal?.classList.add("hidden");
+    newsModal?.classList.remove("flex");
+    activeNewsArticleId = null;
+    newsModalTrigger = null;
+  }
+
   const detailModal = document.getElementById("detail-modal");
   if (except !== "detail") {
     detailModal?.classList.add("hidden");
     detailModal?.classList.remove("flex");
-    setDetailModalScrollLock(false);
+    if (!newsModal || newsModal.classList.contains("hidden")) {
+      setDetailModalScrollLock(false);
+    }
   }
+  syncBackgroundEffectsPause();
 }
 
 function applyTranslations() {
@@ -713,6 +1212,7 @@ function setLanguage(language) {
   renderBrandButtons();
   renderProducts();
   renderHero();
+  renderNewsPage();
   if (
     currentDetailProductId &&
     !document.getElementById("detail-modal")?.classList.contains("hidden")
@@ -1674,6 +2174,7 @@ function switchView(
     );
   }
   updateViewNavigation();
+  renderNewsPage();
 
   if (viewChanged) {
     if (viewTransitionElement && viewTransitionHandler) {
