@@ -2401,16 +2401,16 @@ function renderProducts() {
               </span>
             </div>
 
-            <!-- Khung ô vuông 1:1 hiển thị vừa vặn toàn bộ ảnh sản phẩm -->
+            <!-- Khung ảnh sản phẩm responsive -->
             <div
-              class="aspect-square w-full rounded-2xl bg-white border border-slate-100 dark:border-blue-500/20 flex items-center justify-center p-2.5 overflow-hidden cursor-pointer"
+              class="product-card-image-wrap w-full rounded-2xl bg-white border border-slate-100 dark:border-blue-500/20 flex items-center justify-center cursor-pointer"
             >
               <img
                 src="${product.image}"
                 alt="${product.name}"
                 loading="lazy"
                 onerror="this.onerror=null; this.src='${fallbackPhoneSvg}';"
-                class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
+                class="product-card-image"
               />
             </div>
 
