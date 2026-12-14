@@ -91,6 +91,60 @@ function formatPrice(price) {
   return Number(price).toLocaleString("vi-VN") + "đ";
 }
 
+const SPEC_ICONS = {
+  screen: `
+    <svg viewBox="0 0 36 36" aria-hidden="true">
+      <rect x="9" y="4" width="18" height="28" rx="4" fill="#e2e8f0" class="spec-icon-fill"></rect>
+      <rect x="11.5" y="7" width="13" height="20" rx="2" fill="none" stroke="currentColor" stroke-width="2"></rect>
+      <circle cx="18" cy="5.8" r="1" fill="currentColor"></circle>
+      <path d="M15.5 30h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+    </svg>
+  `,
+  camera: `
+    <svg viewBox="0 0 36 36" aria-hidden="true">
+      <rect x="5" y="7" width="26" height="22" rx="5" fill="#dbeafe" class="spec-icon-fill"></rect>
+      <rect x="8" y="10" width="20" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"></rect>
+      <circle cx="14" cy="18" r="4" fill="none" stroke="currentColor" stroke-width="2"></circle>
+      <circle cx="23" cy="18" r="4" fill="none" stroke="currentColor" stroke-width="2"></circle>
+      <circle cx="25" cy="12.5" r="1.2" fill="currentColor"></circle>
+    </svg>
+  `,
+  chip: `
+    <svg viewBox="0 0 36 36" aria-hidden="true">
+      <rect x="9" y="9" width="18" height="18" rx="4" fill="#e2e8f0" class="spec-icon-fill"></rect>
+      <rect x="13" y="13" width="10" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"></rect>
+      <path d="M13 5v4M18 5v4M23 5v4M13 27v4M18 27v4M23 27v4M5 13h4M5 18h4M5 23h4M27 13h4M27 18h4M27 23h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+    </svg>
+  `,
+  battery: `
+    <svg viewBox="0 0 36 36" aria-hidden="true">
+      <rect x="4" y="10" width="26" height="16" rx="4" fill="#dbeafe" class="spec-icon-fill"></rect>
+      <path d="M30 15h3v6h-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path>
+      <rect x="7" y="13" width="20" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"></rect>
+      <path d="m18.5 13-4 7h4l-1 3 5-8h-4l1-2Z" fill="currentColor"></path>
+    </svg>
+  `,
+};
+
+function splitSpecLines(value) {
+  return String(value || "Đang cập nhật")
+    .split(/\s*(?:[,+])\s*/)
+    .filter(Boolean);
+}
+
+function renderSpecColumn(iconKey, label, value) {
+  const lines = splitSpecLines(value);
+  return `
+    <div class="spec-column flex flex-col items-start text-left">
+      <span class="spec-icon">${SPEC_ICONS[iconKey]}</span>
+      <span class="mt-3 text-xs font-semibold text-slate-500 dark:text-slate-400">${label}</span>
+      <div class="mt-1.5 space-y-1 text-sm font-semibold leading-snug text-slate-900 dark:text-slate-100">
+        ${lines.map((line) => `<p>${line}</p>`).join("")}
+      </div>
+    </div>
+  `;
+}
+
 function statusMessage(message) {
   return `
     <div class="my-12 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white/70 dark:bg-slate-950/60 p-6 shadow-sm">
@@ -811,7 +865,7 @@ window.openDetailModal = function (productId) {
   }
   if (modalBody) {
     modalBody.innerHTML = `
-      <div class="flex flex-col sm:flex-row items-center gap-4 p-3 rounded-2xl bg-slate-50 dark:bg-slate-900/90 border border-slate-200/80 dark:border-blue-500/20">
+      <div class="flex flex-col sm:flex-row items-center gap-4 p-3 rounded-2xl bg-slate-50/80 dark:bg-slate-900/70 border border-slate-200/80 dark:border-blue-500/20">
         <div class="w-28 h-28 rounded-xl bg-white p-2 flex items-center justify-center shrink-0">
           <img src="${product.image}" alt="${product.name}" onerror="this.onerror=null; this.src='${fallbackPhoneSvg}';" class="w-full h-full object-contain" />
         </div>
@@ -830,23 +884,11 @@ window.openDetailModal = function (productId) {
         </div>
       </div>
 
-      <div class="space-y-2.5 text-black dark:text-white">
-        <div class="flex justify-between gap-4 py-2 border-b border-slate-100 dark:border-blue-500/15">
-          <span class="text-slate-500 dark:text-slate-400 shrink-0">Màn hình</span>
-          <span class="font-semibold text-right">${specs.screen || "Đang cập nhật"}</span>
-        </div>
-        <div class="flex justify-between gap-4 py-2 border-b border-slate-100 dark:border-blue-500/15">
-          <span class="text-slate-500 dark:text-slate-400 shrink-0">Camera</span>
-          <span class="font-semibold text-right">${specs.camera || "Đang cập nhật"}</span>
-        </div>
-        <div class="flex justify-between gap-4 py-2 border-b border-slate-100 dark:border-blue-500/15">
-          <span class="text-slate-500 dark:text-slate-400 shrink-0">Vi xử lý</span>
-          <span class="font-semibold text-right">${specs.chip || "Đang cập nhật"}</span>
-        </div>
-        <div class="flex justify-between gap-4 py-2">
-          <span class="text-slate-500 dark:text-slate-400 shrink-0">Pin & Sạc</span>
-          <span class="font-semibold text-right">${specs.battery || "Đang cập nhật"}</span>
-        </div>
+      <div class="modal-spec-grid grid grid-cols-2 sm:grid-cols-4 gap-3.5 sm:gap-5 text-black dark:text-white">
+        ${renderSpecColumn("screen", "Màn hình", specs.screen)}
+        ${renderSpecColumn("camera", "Camera", specs.camera)}
+        ${renderSpecColumn("chip", "Vi xử lý", specs.chip)}
+        ${renderSpecColumn("battery", "Pin & Sạc", specs.battery)}
       </div>
     `;
   }
