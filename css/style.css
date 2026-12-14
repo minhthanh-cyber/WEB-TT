@@ -478,7 +478,7 @@ html.dark #detail-modal:not(.hidden) .modal-star {
   }
 }
 
-/* Ẩn thanh cuộn ngang cho dải nút lọc hãng trên điện thoại */
+/* Ẩn thanh cuộn ngang cho các dải cuộn trên điện thoại */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
@@ -487,12 +487,33 @@ html.dark #detail-modal:not(.hidden) .modal-star {
   scrollbar-width: none;
 }
 
-/* Nút lọc hãng nhỏ gọn, đều hàng với "Tất cả hãng" và ép logo nằm gọn khung */
+/* Nút hãng trải đều theo lưới và giữ logo căn giữa trong mọi trạng thái */
 #brand-filters .brand-btn {
-  height: 36px;
-  max-height: 36px;
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  max-height: 44px;
   overflow: hidden;
   white-space: nowrap;
+}
+
+#brand-filters .brand-all-btn {
+  flex-direction: column;
+  gap: 1px;
+}
+
+#brand-filters .brand-all-copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  font-size: 10px;
+  line-height: 1;
+}
+
+#brand-filters .brand-all-count {
+  font-size: 9px;
+  opacity: 0.75;
 }
 
 #brand-filters .brand-logo-fill {
@@ -513,6 +534,17 @@ html.dark #detail-modal:not(.hidden) .modal-star {
   width: auto;
   object-fit: contain;
   display: block;
+}
+
+@media (min-width: 768px) {
+  #brand-filters .brand-all-btn {
+    flex-direction: row;
+    gap: 0.25rem;
+  }
+
+  #brand-filters .brand-all-copy {
+    font-size: 11px;
+  }
 }
 
 .mobile-menu-panel {

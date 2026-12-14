@@ -604,22 +604,24 @@
             <!-- Dải nút chọn hãng (Brand Chips) -->
             <div
               id="brand-filters"
-              class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"
+              class="grid w-full grid-cols-3 gap-2 md:grid-cols-6 md:gap-2.5"
             >
               <!-- Các nút hãng được tạo từ js/app.js -->
             </div>
 
             <!-- Lọc theo khoảng giá & Sắp xếp -->
             <div
-              class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-zinc-100/80 dark:border-blue-500/20"
+              class="grid w-full grid-cols-2 gap-3 md:gap-5 pt-3 border-t border-zinc-100/80 dark:border-blue-500/20"
             >
-              <div class="flex items-center gap-2 text-xs sm:text-sm">
+              <div
+                class="min-w-0 flex flex-col gap-1.5 text-xs sm:text-sm md:flex-row md:items-center md:gap-3"
+              >
                 <span class="text-zinc-500 dark:text-white font-medium"
                   >Mức giá:</span
                 >
                 <select
                   id="price-filter"
-                  class="px-3 py-1.5 rounded-xl bg-zinc-100/90 dark:bg-slate-900/80 font-medium outline-none cursor-pointer"
+                  class="min-w-0 w-full flex-1 px-3 py-2 rounded-xl bg-zinc-100/90 dark:bg-slate-900/80 font-medium outline-none cursor-pointer"
                 >
                   <option value="ALL">Tất cả mức giá</option>
                   <option value="UNDER_15">Dưới 15 triệu</option>
@@ -628,13 +630,15 @@
                 </select>
               </div>
 
-              <div class="flex items-center gap-2 text-xs sm:text-sm">
+              <div
+                class="min-w-0 flex flex-col gap-1.5 text-xs sm:text-sm md:flex-row md:items-center md:gap-3"
+              >
                 <span class="text-zinc-500 dark:text-white font-medium"
                   >Sắp xếp:</span
                 >
                 <select
                   id="sort-select"
-                  class="px-3 py-1.5 rounded-xl bg-zinc-100/90 dark:bg-slate-900/80 font-medium outline-none cursor-pointer"
+                  class="min-w-0 w-full flex-1 px-3 py-2 rounded-xl bg-zinc-100/90 dark:bg-slate-900/80 font-medium outline-none cursor-pointer"
                 >
                   <option value="DEFAULT">Nổi bật nhất</option>
                   <option value="PRICE_ASC">Giá thấp → cao</option>

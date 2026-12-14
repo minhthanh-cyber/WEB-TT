@@ -629,7 +629,7 @@ function renderBrandButtons() {
     count: allProducts.filter((p) => normalizeBrand(p.brand) === b).length,
   }));
 
-  container.className = "flex flex-wrap items-center gap-2";
+  container.className = "grid w-full grid-cols-3 gap-2 md:grid-cols-6 md:gap-2.5";
 
   const allBtnHtml = (() => {
     const isActive = selectedBrand === "ALL";
@@ -642,11 +642,13 @@ function renderBrandButtons() {
         type="button"
         data-brand="${allItem.value}"
         title="${allItem.label} (${allItem.count})"
-        class="brand-btn h-9 inline-flex items-center gap-1.5 px-3.5 rounded-full text-xs sm:text-sm font-semibold border transition-all duration-200 cursor-pointer shrink-0 ${activeClasses}"
+        class="brand-btn brand-all-btn w-full min-w-0 h-11 inline-flex items-center justify-center gap-1 px-1 rounded-xl text-xs font-semibold border transition-all duration-200 cursor-pointer ${activeClasses}"
       >
         ${getBrandLogo(allItem.value)}
-        <span>${allItem.label}</span>
-        <span class="text-[11px] opacity-75">(${allItem.count})</span>
+        <span class="brand-all-copy">
+          <span>${allItem.label}</span>
+          <span class="brand-all-count">(${allItem.count})</span>
+        </span>
       </button>
     `;
   })();
@@ -664,7 +666,7 @@ function renderBrandButtons() {
           data-brand="${item.value}"
           aria-label="${item.label}"
           title="${item.label} (${item.count})"
-          class="brand-btn h-9 min-w-[60px] max-w-[76px] inline-flex items-center justify-center px-2.5 rounded-full text-xs font-semibold border transition-all duration-200 cursor-pointer shrink-0 overflow-hidden ${activeClasses}"
+          class="brand-btn w-full min-w-0 h-11 inline-flex items-center justify-center px-2 rounded-xl text-xs font-semibold border transition-all duration-200 cursor-pointer overflow-hidden ${activeClasses}"
         >
           ${getBrandLogo(item.value)}
         </button>
