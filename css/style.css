@@ -1049,20 +1049,47 @@ footer {
 @media (max-width: 767px) {
   #home-hero-section {
     width: 100%;
+    height: calc(100dvh - 4rem - 1px - env(safe-area-inset-top, 0px));
+    min-height: 540px;
+    max-height: none;
     border-radius: 0;
   }
 
-  .hero-slide img {
-    object-position: var(--mobile-pos, center 30%);
+  .hero-slides .hero-slide {
+    isolation: isolate;
+  }
+
+  .hero-slides .hero-slide::before {
+    position: absolute;
+    z-index: 0;
+    inset: -24px;
+    content: "";
+    background-image: var(--hero-image);
+    background-position: center;
+    background-size: cover;
+    filter: blur(24px) brightness(0.65);
+    transform: translate3d(0, 0, 0) scale(1.15);
+  }
+
+  .hero-slides .hero-slide img {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 64%;
+    object-fit: contain;
+    object-position: center 22%;
+    mix-blend-mode: multiply;
+    transform: translate3d(0, 0, 0);
+    animation: none;
   }
 
   .hero-overlay {
     background: linear-gradient(
       to top,
-      rgba(2, 6, 23, 0.86) 0%,
-      rgba(2, 6, 23, 0.58) 28%,
-      rgba(2, 6, 23, 0.16) 48%,
-      transparent 68%
+      rgba(2, 6, 23, 0.9) 0%,
+      rgba(2, 6, 23, 0.72) 20%,
+      rgba(2, 6, 23, 0.28) 42%,
+      transparent 58%
     );
   }
 
