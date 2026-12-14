@@ -207,8 +207,8 @@ h3,
 }
 
 .product-card-image-wrap {
-  height: 265px;
-  padding: 6px;
+  height: 225px;
+  padding: 16px;
   overflow: hidden;
 }
 
@@ -216,19 +216,20 @@ h3,
   width: 100%;
   height: 100%;
   object-fit: contain;
-  transform: scale(1.12);
+  transform: scale(1);
   transition: transform 0.3s ease;
 }
 
 @media (max-width: 767.98px) {
   .product-card-image-wrap {
-    height: 210px;
+    height: 185px;
+    padding: 12px;
   }
 }
 
 @media (min-width: 768px) and (hover: hover) {
   .product-card:hover .product-card-image {
-    transform: scale(1.17);
+    transform: scale(1.04);
   }
 }
 
