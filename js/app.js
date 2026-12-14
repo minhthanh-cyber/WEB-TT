@@ -46,6 +46,11 @@ const TRANSLATIONS = {
     "theme.lightState": "Chế độ: Giao diện sáng",
     "theme.darkState": "Chế độ: Giao diện tối",
     "theme.systemState": "Chế độ: Theo thiết bị",
+    "theme.menuLabel": "Chọn giao diện",
+    "theme.menuToggle": "Mở menu giao diện",
+    "theme.option.light": "Giao diện sáng",
+    "theme.option.dark": "Giao diện tối",
+    "theme.option.system": "Theo thiết bị",
     "language.toggle": "Đổi ngôn ngữ",
     "language.label": "Ngôn ngữ",
     "language.menuLabel": "Chọn ngôn ngữ",
@@ -125,6 +130,11 @@ const TRANSLATIONS = {
     "theme.lightState": "Theme: Light mode",
     "theme.darkState": "Theme: Dark mode",
     "theme.systemState": "Theme: Follow device",
+    "theme.menuLabel": "Choose appearance",
+    "theme.menuToggle": "Open appearance menu",
+    "theme.option.light": "Light appearance",
+    "theme.option.dark": "Dark appearance",
+    "theme.option.system": "Follow device",
     "language.toggle": "Change language",
     "language.label": "Language",
     "language.menuLabel": "Choose a language",
@@ -204,6 +214,11 @@ const TRANSLATIONS = {
     "theme.lightState": "主题：浅色模式",
     "theme.darkState": "主题：深色模式",
     "theme.systemState": "主题：跟随系统",
+    "theme.menuLabel": "选择外观",
+    "theme.menuToggle": "打开外观菜单",
+    "theme.option.light": "浅色模式",
+    "theme.option.dark": "深色模式",
+    "theme.option.system": "跟随设备",
     "language.toggle": "切换语言",
     "language.label": "语言",
     "language.menuLabel": "选择语言",
@@ -987,23 +1002,73 @@ const sunsetIconSvg = `
   </svg>
 `;
 
+function updateThemeMenu() {
+  const menu = document.getElementById("theme-menu");
+  if (!menu) return;
+
+  menu.setAttribute("aria-label", t("theme.menuLabel"));
+  menu.querySelectorAll("[data-theme-preference]").forEach((option) => {
+    const preference = option.dataset.themePreference;
+    const label = t(`theme.option.${preference}`);
+    const labelElement = option.querySelector("[data-theme-label]");
+    const isSelected = preference === themePreference;
+
+    if (labelElement) labelElement.textContent = label;
+    option.setAttribute("aria-label", label);
+    option.setAttribute("aria-checked", String(isSelected));
+    option.style.backgroundColor = isSelected
+      ? document.documentElement.classList.contains("dark")
+        ? "rgba(59, 130, 246, 0.2)"
+        : "rgba(37, 99, 235, 0.1)"
+      : "";
+  });
+
+  const menuToggle = document.getElementById("theme-menu-toggle");
+  if (menuToggle) {
+    menuToggle.setAttribute("aria-label", t("theme.menuToggle"));
+  }
+
+  const isOpen = !menu.classList.contains("hidden");
+  document
+    .getElementById("theme-toggle-btn")
+    ?.setAttribute("aria-expanded", String(isOpen));
+  menuToggle?.setAttribute("aria-expanded", String(isOpen));
+}
+
+function setThemeMenuOpen(isOpen) {
+  const menu = document.getElementById("theme-menu");
+  if (!menu) return;
+
+  menu.classList.toggle("hidden", !isOpen);
+  const expanded = String(isOpen);
+  document
+    .getElementById("theme-toggle-btn")
+    ?.setAttribute("aria-expanded", expanded);
+  document
+    .getElementById("theme-menu-toggle")
+    ?.setAttribute("aria-expanded", expanded);
+}
+
 function updateThemeButton() {
   const btn = document.getElementById("theme-toggle-btn");
-  if (!btn) return;
-
-  const icon = {
-    light: sunIconSvg,
-    dark: moonIconSvg,
-    system: sunsetIconSvg,
-  }[themePreference];
-  const stateKey = {
-    light: "theme.lightState",
-    dark: "theme.darkState",
-    system: "theme.systemState",
-  }[themePreference];
-  btn.innerHTML = icon;
-  btn.setAttribute("aria-label", t(stateKey));
-  btn.setAttribute("title", t(stateKey));
+  if (btn) {
+    const icon = {
+      light: sunIconSvg,
+      dark: moonIconSvg,
+      system: sunsetIconSvg,
+    }[themePreference];
+    const stateKey = {
+      light: "theme.lightState",
+      dark: "theme.darkState",
+      system: "theme.systemState",
+    }[themePreference];
+    btn.innerHTML = icon;
+    btn.setAttribute("aria-label", t(stateKey));
+    btn.setAttribute("title", t(stateKey));
+    btn.setAttribute("aria-haspopup", "menu");
+    btn.setAttribute("aria-controls", "theme-menu");
+  }
+  updateThemeMenu();
 }
 
 function applyThemePreference() {
@@ -1012,17 +1077,6 @@ function applyThemePreference() {
     (themePreference === "system" && Boolean(systemThemeMedia?.matches));
   document.documentElement.classList.toggle("dark", isDark);
   updateThemeButton();
-}
-
-function cycleThemePreference() {
-  themePreference =
-    {
-      light: "dark",
-      dark: "system",
-      system: "light",
-    }[themePreference] || "system";
-  localStorage.setItem("theme", themePreference);
-  applyThemePreference();
 }
 
 function initTheme() {
@@ -1044,9 +1098,51 @@ function initTheme() {
 
   applyThemePreference();
   const themeButton = document.getElementById("theme-toggle-btn");
+  const themeMenu = document.getElementById("theme-menu");
+  const menuToggle = document.getElementById("theme-menu-toggle");
+  if (!themeMenu) return;
+
+  const syncExpandedState = () => {
+    const expanded = String(!themeMenu.classList.contains("hidden"));
+    themeButton?.setAttribute("aria-expanded", expanded);
+    menuToggle?.setAttribute("aria-expanded", expanded);
+  };
+  new MutationObserver(syncExpandedState).observe(themeMenu, {
+    attributes: true,
+    attributeFilter: ["class"],
+  });
+  syncExpandedState();
+  updateThemeMenu();
+
   if (themeButton) {
-    themeButton.addEventListener("click", cycleThemePreference);
+    themeButton.addEventListener("click", (event) => {
+      event.stopPropagation();
+      setThemeMenuOpen(themeMenu.classList.contains("hidden"));
+    });
   }
+
+  themeMenu.querySelectorAll("[data-theme-preference]").forEach((option) => {
+    option.addEventListener("click", (event) => {
+      event.stopPropagation();
+      const preference = option.dataset.themePreference;
+      if (!["light", "dark", "system"].includes(preference)) return;
+
+      themePreference = preference;
+      localStorage.setItem("theme", preference);
+      applyThemePreference();
+      setThemeMenuOpen(false);
+    });
+  });
+
+  document.addEventListener("click", (event) => {
+    if (
+      !themeMenu.contains(event.target) &&
+      !themeButton?.contains(event.target) &&
+      !menuToggle?.contains(event.target)
+    ) {
+      setThemeMenuOpen(false);
+    }
+  });
 }
 
 function initHeaderControls() {
@@ -1937,8 +2033,6 @@ window.openDetailModal = function (productId) {
   const product = allProducts.find((p) => p.id === productId);
   const modal = document.getElementById("detail-modal");
   if (!product || !modal) return;
-  const resetScroll =
-    modal.classList.contains("hidden") || currentDetailProductId !== product.id;
   closeTransientLayers("detail");
   currentDetailProductId = product.id;
 
@@ -2035,12 +2129,20 @@ window.openDetailModal = function (productId) {
         ${renderSpecColumn("battery", t("modal.battery"), specs.battery)}
       </div>
     `;
+
+    const modalProductImage = modalBody.querySelector(
+      ".modal-product-image-wrap img",
+    );
+    if (modalProductImage) {
+      modalProductImage.src = product.image;
+      modalProductImage.alt = product.name;
+    }
   }
 
   modal.classList.remove("hidden");
   modal.classList.add("flex");
   setDetailModalScrollLock(true);
-  if (resetScroll && modalScrollContent) modalScrollContent.scrollTop = 0;
+  if (modalScrollContent) modalScrollContent.scrollTop = 0;
 };
 
 window.selectProductColor = function (productId, colorIndex) {

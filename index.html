@@ -106,13 +106,103 @@
         </nav>
 
         <div class="header-tools ml-auto md:ml-0 flex items-center gap-2">
-          <button
-            id="theme-toggle-btn"
-            type="button"
-            aria-label="Chuyển giao diện sáng hoặc tối"
-            data-i18n-aria-label="theme.toggle"
-            class="w-10 h-10 inline-flex items-center justify-center rounded-xl bg-zinc-100 dark:bg-slate-950/75 hover:bg-zinc-200 dark:hover:bg-blue-950/80 active:scale-95 transition-all duration-200"
-          ></button>
+          <div class="relative inline-flex items-center gap-0.5">
+            <button
+              id="theme-toggle-btn"
+              type="button"
+              aria-label="Chuyển giao diện sáng hoặc tối"
+              data-i18n-aria-label="theme.toggle"
+              class="w-10 h-10 inline-flex items-center justify-center rounded-xl bg-zinc-100 dark:bg-slate-950/75 hover:bg-zinc-200 dark:hover:bg-blue-950/80 active:scale-95 transition-all duration-200"
+            ></button>
+            <button
+              id="theme-menu-toggle"
+              type="button"
+              aria-label="Mở menu giao diện"
+              aria-expanded="false"
+              aria-controls="theme-menu"
+              class="w-6 h-10 inline-flex items-center justify-center rounded-lg text-zinc-500 hover:bg-zinc-200 dark:text-zinc-300 dark:hover:bg-blue-950/80"
+            >
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 20 20"
+                class="w-4 h-4"
+                fill="currentColor"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.168l3.71-3.938a.75.75 0 1 1 1.09 1.032l-4.25 4.5a.75.75 0 0 1-1.09 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z"
+                  clip-rule="evenodd"
+                />
+              </svg>
+            </button>
+            <div
+              id="theme-menu"
+              class="hidden absolute right-0 top-full z-[80] mt-2 w-48 rounded-2xl border border-zinc-200/80 bg-white/95 p-1.5 shadow-xl dark:border-blue-500/25 dark:bg-slate-950/95"
+              role="menu"
+              aria-label="Chọn giao diện"
+            >
+              <button
+                type="button"
+                data-theme-preference="light"
+                role="menuitemradio"
+                class="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-semibold hover:bg-zinc-100 dark:hover:bg-slate-900"
+              >
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  class="h-5 w-5 shrink-0 text-amber-500"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                >
+                  <circle cx="12" cy="12" r="4" />
+                  <path
+                    d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
+                  />
+                </svg>
+                <span data-theme-label="light">Giao diện sáng</span>
+              </button>
+              <button
+                type="button"
+                data-theme-preference="dark"
+                role="menuitemradio"
+                class="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-semibold hover:bg-zinc-100 dark:hover:bg-slate-900"
+              >
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  class="h-5 w-5 shrink-0 text-blue-500"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                >
+                  <path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5Z" />
+                </svg>
+                <span data-theme-label="dark">Giao diện tối</span>
+              </button>
+              <button
+                type="button"
+                data-theme-preference="system"
+                role="menuitemradio"
+                class="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-semibold hover:bg-zinc-100 dark:hover:bg-slate-900"
+              >
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  class="h-5 w-5 shrink-0 text-orange-500"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                >
+                  <path d="M3 17h18M5 17a7 7 0 0 1 14 0M12 3v3M5.64 6.64l2.12 2.12m8.48 0 2.12-2.12" />
+                </svg>
+                <span data-theme-label="system">Theo thiết bị</span>
+              </button>
+            </div>
+          </div>
           <div class="header-language-control relative">
             <button
               id="lang-toggle-btn"
@@ -811,32 +901,146 @@
     <script src="js/app.js"></script>
     <script>
       (() => {
-        const container = document.getElementById("brand-filters");
-        if (!container) return;
+        const themeMenu = document.getElementById("theme-menu");
+        const themeMenuToggle = document.getElementById("theme-menu-toggle");
+        const themeOptions = themeMenu?.querySelectorAll(
+          "[data-theme-preference]",
+        );
+        const translations = {
+          vi: {
+            light: "Giao diện sáng",
+            dark: "Giao diện tối",
+            system: "Theo thiết bị",
+            menu: "Chọn giao diện",
+            toggle: "Mở menu giao diện",
+          },
+          en: {
+            light: "Light appearance",
+            dark: "Dark appearance",
+            system: "Follow device",
+            menu: "Choose appearance",
+            toggle: "Open appearance menu",
+          },
+          zh: {
+            light: "浅色模式",
+            dark: "深色模式",
+            system: "跟随设备",
+            menu: "选择外观",
+            toggle: "打开外观菜单",
+          },
+        };
 
-        const normalizeAllModelsButton = () => {
-          const button = container.querySelector(".brand-all-btn");
-          if (!button) return;
-
-          const label = button.querySelector('[data-i18n="filters.allBrands"]');
-          if (label && label.textContent !== "Tất cả Model") {
-            label.textContent = "Tất cả Model";
-          }
-
-          const count = button.querySelector(".brand-all-count");
-          if (count) count.remove();
-
-          if (button.title !== "Tất cả Model") {
-            button.title = "Tất cả Model";
+        const localizeThemeMenu = () => {
+          const language = document.documentElement.lang.startsWith("zh")
+            ? "zh"
+            : document.documentElement.lang.startsWith("en")
+              ? "en"
+              : "vi";
+          const labels = translations[language];
+          themeOptions?.forEach((option) => {
+            const preference = option.dataset.themePreference;
+            const label = option.querySelector("[data-theme-label]");
+            if (label) label.textContent = labels[preference];
+            option.setAttribute(
+              "aria-label",
+              labels[preference],
+            );
+          });
+          if (themeMenu) themeMenu.setAttribute("aria-label", labels.menu);
+          if (themeMenuToggle) {
+            themeMenuToggle.setAttribute("aria-label", labels.toggle);
           }
         };
 
-        normalizeAllModelsButton();
-        new MutationObserver(normalizeAllModelsButton).observe(container, {
-          childList: true,
-          subtree: true,
-          characterData: true,
-        });
+        const syncThemeMenuSelection = () => {
+          const preference = localStorage.getItem("theme") || "system";
+          themeOptions?.forEach((option) => {
+            option.setAttribute(
+              "aria-checked",
+              String(option.dataset.themePreference === preference),
+            );
+          });
+        };
+
+        const closeThemeMenu = () => {
+          themeMenu?.classList.add("hidden");
+          themeMenuToggle?.setAttribute("aria-expanded", "false");
+        };
+
+        if (themeMenu && themeMenuToggle && themeOptions) {
+          localizeThemeMenu();
+          syncThemeMenuSelection();
+
+          themeMenuToggle.addEventListener("click", () => {
+            const isOpening = themeMenu.classList.contains("hidden");
+            themeMenu.classList.toggle("hidden", !isOpening);
+            themeMenuToggle.setAttribute("aria-expanded", String(isOpening));
+          });
+
+          themeOptions.forEach((option) => {
+            option.addEventListener("click", () => {
+              const preference = option.dataset.themePreference;
+              if (!["light", "dark", "system"].includes(preference)) return;
+              themePreference = preference;
+              localStorage.setItem("theme", preference);
+              applyThemePreference();
+              syncThemeMenuSelection();
+              closeThemeMenu();
+              themeMenuToggle.focus();
+            });
+          });
+
+          document.addEventListener("click", (event) => {
+            if (!themeMenu.contains(event.target) && !themeMenuToggle.contains(event.target)) {
+              closeThemeMenu();
+            }
+          });
+
+          document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape" && !themeMenu.classList.contains("hidden")) {
+              closeThemeMenu();
+              themeMenuToggle.focus();
+            }
+          });
+
+          new MutationObserver(localizeThemeMenu).observe(
+            document.documentElement,
+            { attributes: true, attributeFilter: ["lang"] },
+          );
+        }
+
+        const productGrid = document.getElementById("product-grid");
+        if (productGrid) {
+          const sizeProductImages = (root) => {
+            const images = root.matches?.(
+              'img[class~="group-hover:scale-105"]',
+            )
+              ? [root]
+              : root.querySelectorAll(
+                  'img[class~="group-hover:scale-105"]',
+                );
+            images.forEach((image) => {
+              image.classList.remove("w-full", "h-full");
+              image.classList.add(
+                "w-20",
+                "h-20",
+                "sm:w-28",
+                "sm:h-28",
+                "object-contain",
+                "shrink-0",
+              );
+            });
+          };
+
+          sizeProductImages(productGrid);
+          new MutationObserver((mutations) => {
+            mutations.forEach((mutation) => {
+              mutation.addedNodes.forEach((node) => {
+                if (node instanceof Element) sizeProductImages(node);
+              });
+            });
+          }).observe(productGrid, { childList: true, subtree: true });
+        }
       })();
     </script>
   </body>
