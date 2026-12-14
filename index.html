@@ -353,18 +353,7 @@
           <div class="flex flex-wrap items-baseline justify-between gap-2">
             <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
               <span data-i18n="phones.title">Điện thoại di động</span>
-              <span
-                id="product-count"
-                data-i18n-count="products.count"
-                class="ml-2 text-sm font-semibold px-2.5 py-0.5 rounded-full bg-blue-600 text-white"
-                >0 sản phẩm</span
-              >
             </h1>
-            <p class="text-xs sm:text-sm text-zinc-500 dark:text-white">
-              <span data-i18n="phones.hint"
-                >Chọn dung lượng ngay trên thẻ để cập nhật giá tức thì</span
-              >
-            </p>
           </div>
         </section>
 
@@ -373,12 +362,6 @@
           id="filter-panel"
           class="relative overflow-hidden rounded-[24px] p-4 mb-6 bg-white/80 dark:bg-slate-950/75 border border-zinc-200/80 dark:border-blue-500/25 shadow-sm"
         >
-          <div class="filter-mist-layer" aria-hidden="true">
-            <span class="filter-mist filter-mist-one"></span>
-            <span class="filter-mist filter-mist-two"></span>
-            <span class="filter-mist filter-mist-three"></span>
-          </div>
-
           <div class="filter-content relative z-10 space-y-3">
             <!-- Dải nút chọn hãng (Brand Chips) -->
             <div
@@ -388,50 +371,10 @@
               <!-- Các nút hãng được tạo từ js/app.js -->
             </div>
 
-            <!-- Lọc theo khoảng giá & Sắp xếp -->
+            <!-- Sắp xếp -->
             <div
-              class="grid w-full grid-cols-2 gap-3 md:gap-5 pt-3 border-t border-zinc-100/80 dark:border-blue-500/20"
+              class="grid w-full grid-cols-1 gap-3 md:gap-5 pt-3 border-t border-zinc-100/80 dark:border-blue-500/20"
             >
-              <div
-                class="min-w-0 flex flex-col gap-1.5 text-xs sm:text-sm md:flex-row md:items-center md:gap-3"
-              >
-                <span
-                  class="text-zinc-500 dark:text-white font-medium"
-                  data-i18n="filters.price"
-                  >Mức giá:</span
-                >
-                <select
-                  id="price-filter"
-                  class="min-w-0 w-full flex-1 px-3 py-2 rounded-xl bg-zinc-100/90 dark:bg-slate-900/80 font-medium outline-none cursor-pointer"
-                >
-                  <option value="ALL" data-i18n="filters.allPrices">
-                    Tất cả mức giá
-                  </option>
-                  <option
-                    value="UNDER_15"
-                    data-i18n="filters.under15"
-                    data-price-max="15000000"
-                  >
-                    Dưới 15 triệu
-                  </option>
-                  <option
-                    value="15_TO_30"
-                    data-i18n="filters.from15To30"
-                    data-price-min="15000000"
-                    data-price-max="30000000"
-                  >
-                    Từ 15 - 30 triệu
-                  </option>
-                  <option
-                    value="ABOVE_30"
-                    data-i18n="filters.over30"
-                    data-price-min="30000000"
-                  >
-                    Trên 30 triệu
-                  </option>
-                </select>
-              </div>
-
               <div
                 class="min-w-0 flex flex-col gap-1.5 text-xs sm:text-sm md:flex-row md:items-center md:gap-3"
               >
@@ -644,59 +587,6 @@
         id="detail-modal-panel"
         class="animate-modal modal-glass-panel relative flex w-full max-w-3xl max-h-[88dvh] sm:max-h-[90vh] flex-col overflow-hidden rounded-[28px] p-4 sm:p-6 shadow-2xl"
       >
-        <div class="modal-decor-layer" aria-hidden="true">
-          <div class="modal-petals">
-            <span class="modal-petal modal-petal-1"></span>
-            <span class="modal-petal modal-petal-2"></span>
-            <span class="modal-petal modal-petal-3"></span>
-            <span class="modal-petal modal-petal-4"></span>
-            <span class="modal-petal modal-petal-5"></span>
-            <span class="modal-petal modal-petal-6"></span>
-            <span class="modal-petal modal-petal-7"></span>
-            <span class="modal-petal modal-petal-8"></span>
-            <span class="modal-petal modal-petal-9"></span>
-            <span class="modal-petal modal-petal-10"></span>
-            <span class="modal-petal modal-petal-11"></span>
-            <span class="modal-petal modal-petal-12"></span>
-            <span class="modal-petal modal-petal-13"></span>
-            <span class="modal-petal modal-petal-14"></span>
-          </div>
-          <div class="modal-stars">
-            <span class="modal-star modal-star-1"></span>
-            <span class="modal-star modal-star-2"></span>
-            <span class="modal-star modal-star-3"></span>
-            <span class="modal-star modal-star-4"></span>
-            <span class="modal-star modal-star-5"></span>
-            <span class="modal-star modal-star-6"></span>
-            <span class="modal-star modal-star-7"></span>
-            <span class="modal-star modal-star-8"></span>
-            <span class="modal-star modal-star-9"></span>
-            <span class="modal-star modal-star-10"></span>
-            <span class="modal-star modal-star-11"></span>
-            <span class="modal-star modal-star-12"></span>
-            <span class="modal-star modal-star-13"></span>
-            <span class="modal-star modal-star-14"></span>
-            <span class="modal-star modal-star-15"></span>
-            <span class="modal-star modal-star-16"></span>
-            <span class="modal-star modal-star-17"></span>
-            <span class="modal-star modal-star-18"></span>
-            <span class="modal-star modal-star-19"></span>
-            <span class="modal-star modal-star-20"></span>
-            <span class="modal-star modal-star-21"></span>
-            <span class="modal-star modal-star-22"></span>
-            <span class="modal-star modal-star-23"></span>
-            <span class="modal-star modal-star-24"></span>
-            <span class="modal-star modal-star-25"></span>
-            <span class="modal-star modal-star-26"></span>
-            <span class="modal-star modal-star-27"></span>
-            <span class="modal-star modal-star-28"></span>
-            <span class="modal-star modal-star-29"></span>
-            <span class="modal-star modal-star-30"></span>
-            <span class="modal-star modal-star-31"></span>
-            <span class="modal-star modal-star-32"></span>
-          </div>
-        </div>
-
         <div
           class="modal-header relative z-10 flex shrink-0 items-start justify-between gap-4 pb-3 sm:pb-4 border-b border-zinc-100/80 dark:border-blue-500/20"
         >
@@ -706,7 +596,10 @@
               class="text-xs font-bold uppercase tracking-wider text-blue-600"
               >HÃNG</span
             >
-            <h2 id="modal-name" class="text-xl sm:text-2xl font-extrabold mt-0.5">
+            <h2
+              id="modal-name"
+              class="text-xl sm:text-2xl font-extrabold mt-0.5"
+            >
               Tên sản phẩm
             </h2>
           </div>
@@ -730,7 +623,9 @@
           </div>
         </div>
 
-        <div class="modal-footer relative z-10 shrink-0 pt-3 border-t border-zinc-100/80 dark:border-blue-500/20">
+        <div
+          class="modal-footer relative z-10 shrink-0 pt-3 border-t border-zinc-100/80 dark:border-blue-500/20"
+        >
           <button
             id="close-modal-bottom"
             type="button"
@@ -914,5 +809,35 @@
     <!-- Liên kết tệp JavaScript xử lý dữ liệu -->
     <script src="js/theme-effects.js"></script>
     <script src="js/app.js"></script>
+    <script>
+      (() => {
+        const container = document.getElementById("brand-filters");
+        if (!container) return;
+
+        const normalizeAllModelsButton = () => {
+          const button = container.querySelector(".brand-all-btn");
+          if (!button) return;
+
+          const label = button.querySelector('[data-i18n="filters.allBrands"]');
+          if (label && label.textContent !== "Tất cả Model") {
+            label.textContent = "Tất cả Model";
+          }
+
+          const count = button.querySelector(".brand-all-count");
+          if (count) count.remove();
+
+          if (button.title !== "Tất cả Model") {
+            button.title = "Tất cả Model";
+          }
+        };
+
+        normalizeAllModelsButton();
+        new MutationObserver(normalizeAllModelsButton).observe(container, {
+          childList: true,
+          subtree: true,
+          characterData: true,
+        });
+      })();
+    </script>
   </body>
 </html>

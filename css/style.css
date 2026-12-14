@@ -383,116 +383,6 @@ html.dark .modal-glass-panel {
     inset 0 1px 0 rgba(226, 232, 240, 0.12);
 }
 
-.modal-decor-layer {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  overflow: hidden;
-}
-
-.modal-petals,
-.modal-stars {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  visibility: hidden;
-}
-
-html:not(.dark) .modal-petals,
-html.dark .modal-stars {
-  opacity: 1;
-  visibility: visible;
-}
-
-.modal-petal {
-  position: absolute;
-  top: var(--petal-top);
-  left: -18%;
-  width: var(--petal-size);
-  height: var(--petal-size);
-  opacity: var(--petal-opacity);
-  transform: rotate(var(--petal-rotation));
-  background: var(--petal-color);
-  clip-path: polygon(
-    50% 0%,
-    67% 32%,
-    100% 38%,
-    76% 63%,
-    82% 100%,
-    50% 80%,
-    18% 100%,
-    24% 63%,
-    0% 38%,
-    33% 32%
-  );
-  filter: drop-shadow(0 2px 5px rgba(244, 114, 182, 0.22));
-  animation: sakuraDrift var(--petal-duration) linear var(--petal-delay) infinite;
-  animation-play-state: paused;
-  will-change: transform, opacity;
-}
-
-html:not(.dark) #detail-modal:not(.hidden) .modal-petal {
-  animation-play-state: running;
-}
-
-.modal-star {
-  position: absolute;
-  top: var(--star-top);
-  left: var(--star-left);
-  width: var(--star-size);
-  height: var(--star-size);
-  border-radius: 9999px;
-  opacity: 0.15;
-  background: var(--star-color);
-  box-shadow: 0 0 8px 2px var(--star-glow);
-  transform: scale(0.75);
-  animation: modalStarTwinkle var(--star-duration) ease-in-out var(--star-delay) infinite;
-  animation-play-state: paused;
-  will-change: transform, opacity;
-}
-
-.modal-star:nth-child(4n) {
-  border-radius: 0;
-  clip-path: polygon(50% 0%, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0% 50%, 39% 39%);
-}
-
-html.dark #detail-modal:not(.hidden) .modal-star {
-  animation-play-state: running;
-}
-
-@keyframes sakuraDrift {
-  0% {
-    opacity: 0;
-    transform: translate3d(-12%, 2%, 0) rotate(var(--petal-rotation));
-  }
-  10% {
-    opacity: var(--petal-opacity);
-  }
-  45% {
-    transform: translate3d(58vw, -11%, 0) rotate(calc(var(--petal-rotation) + 170deg));
-  }
-  82% {
-    opacity: var(--petal-opacity);
-  }
-  100% {
-    opacity: 0;
-    transform: translate3d(118vw, 8%, 0) rotate(calc(var(--petal-rotation) + 340deg));
-  }
-}
-
-@keyframes modalStarTwinkle {
-  0%,
-  100% {
-    opacity: 0.15;
-    transform: scale(0.75);
-  }
-  50% {
-    opacity: 0.95;
-    transform: scale(1.15);
-  }
-}
-
 #main-nav [data-nav-view].active,
 [data-nav-view].active {
   color: #2563eb;
@@ -632,8 +522,8 @@ body.detail-modal-open {
 #brand-filters .brand-btn {
   width: 100%;
   min-width: 0;
-  height: 44px;
-  max-height: 44px;
+  height: 40px;
+  max-height: 40px;
   overflow: hidden;
   white-space: nowrap;
 }
@@ -661,17 +551,17 @@ body.detail-modal-open {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 20px;
-  max-width: 54px;
+  height: 26px;
+  max-width: 68px;
   overflow: hidden;
   flex-shrink: 0;
 }
 
 #brand-filters .brand-logo-fill img,
 #brand-filters .brand-btn svg {
-  height: 15px;
-  max-height: 15px;
-  max-width: 52px;
+  height: 26px;
+  max-height: 26px;
+  max-width: 68px;
   width: auto;
   object-fit: contain;
   display: block;
@@ -812,122 +702,29 @@ html.dark .mobile-language-options button.is-current {
 
 #filter-panel {
   isolation: isolate;
+  padding: 10px 12px;
+  margin-bottom: 16px;
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
 }
 
-.filter-mist-layer {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  overflow: hidden;
+#filter-panel .filter-content {
+  gap: 8px;
 }
 
-.filter-mist {
-  position: absolute;
-  width: 42%;
-  height: 72%;
-  border-radius: 9999px;
-  filter: blur(30px);
-  opacity: 0.9;
-  will-change: transform;
-  backface-visibility: hidden;
-  transform: translate3d(-32%, 0, 0) scale(1);
+#filter-panel .filter-content > :not([hidden]) ~ :not([hidden]) {
+  margin-top: 8px;
 }
 
-.filter-mist-one {
-  top: -26%;
-  left: -12%;
-  background: radial-gradient(
-    ellipse at center,
-    rgba(134, 239, 172, 0.3) 0%,
-    rgba(167, 243, 208, 0.22) 48%,
-    transparent 76%
-  );
-  animation: filterMistOne 14s ease-in-out infinite;
+#filter-panel .filter-content > div:last-child {
+  padding-top: 8px;
 }
 
-.filter-mist-two {
-  top: 18%;
-  left: 22%;
-  background: radial-gradient(
-    ellipse at center,
-    rgba(125, 211, 252, 0.32) 0%,
-    rgba(186, 230, 253, 0.24) 52%,
-    transparent 78%
-  );
-  animation: filterMistTwo 19s ease-in-out infinite;
-}
-
-.filter-mist-three {
-  right: -14%;
-  bottom: -38%;
-  background: radial-gradient(
-    ellipse at center,
-    rgba(153, 246, 228, 0.22) 0%,
-    rgba(125, 211, 252, 0.18) 50%,
-    transparent 78%
-  );
-  filter: blur(36px);
-  animation: filterMistThree 25s ease-in-out infinite;
-}
-
-html.dark #filter-panel .filter-mist-one {
-  background: radial-gradient(
-    ellipse at center,
-    rgba(255, 255, 255, 0.11) 0%,
-    rgba(241, 245, 249, 0.07) 52%,
-    transparent 78%
-  );
-}
-
-html.dark #filter-panel .filter-mist-two {
-  background: radial-gradient(
-    ellipse at center,
-    rgba(56, 189, 248, 0.2) 0%,
-    rgba(125, 211, 252, 0.14) 52%,
-    transparent 78%
-  );
-}
-
-html.dark #filter-panel .filter-mist-three {
-  background: radial-gradient(
-    ellipse at center,
-    rgba(147, 197, 253, 0.13) 0%,
-    rgba(56, 189, 248, 0.1) 52%,
-    transparent 78%
-  );
-}
-
-@keyframes filterMistOne {
-  0%,
-  100% {
-    transform: translate3d(-28%, 4%, 0) scale(0.92);
-  }
-  50% {
-    transform: translate3d(72%, -8%, 0) scale(1.12);
-  }
-}
-
-@keyframes filterMistTwo {
-  0%,
-  100% {
-    transform: translate3d(-50%, 8%, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(82%, -12%, 0) scale(1.16);
-  }
-}
-
-@keyframes filterMistThree {
-  0%,
-  100% {
-    transform: translate3d(36%, 10%, 0) scale(0.96);
-  }
-  50% {
-    transform: translate3d(-92%, -18%, 0) scale(1.14);
-  }
+#sort-select {
+  height: 36px;
+  min-height: 36px;
+  padding-top: 6px;
+  padding-bottom: 6px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -946,15 +743,6 @@ html.dark #filter-panel .filter-mist-three {
     animation: none;
   }
 
-  .filter-mist {
-    animation: none;
-  }
-
-  .modal-petal,
-  .modal-star {
-    animation: none;
-  }
-
   .mobile-menu-panel {
     animation: none;
   }
@@ -962,10 +750,7 @@ html.dark #filter-panel .filter-mist-three {
 
 html.effects-paused .breeze-leaf,
 html.effects-paused .cosmic-star,
-html.effects-paused .shooting-star,
-html.effects-paused .filter-mist,
-html.effects-paused .modal-petal,
-html.effects-paused .modal-star {
+html.effects-paused .shooting-star {
   animation-play-state: paused !important;
 }
 
@@ -1168,5 +953,33 @@ footer {
 
   #hero-dots {
     bottom: 1rem;
+  }
+}
+
+@media (max-width: 767px) {
+  #filter-panel {
+    padding: 10px 12px;
+    margin-bottom: 16px;
+  }
+
+  #filter-panel .filter-content {
+    gap: 8px;
+  }
+
+  #brand-filters .brand-btn {
+    height: 40px;
+    max-height: 40px;
+  }
+
+  #brand-filters .brand-logo-fill,
+  #brand-filters .brand-logo-fill img,
+  #brand-filters .brand-btn svg {
+    height: 26px;
+    max-height: 26px;
+  }
+
+  #sort-select {
+    height: 36px;
+    min-height: 36px;
   }
 }

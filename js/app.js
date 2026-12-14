@@ -6,7 +6,6 @@ const EXCHANGE_RATES = { USD: 26088, CNY: 3906 };
 
 let allProducts = [];
 let selectedBrand = "ALL";
-let selectedPrice = "ALL";
 let selectedSort = "featured";
 let searchQuery = "";
 const selectedVariantIndex = {};
@@ -73,17 +72,7 @@ const TRANSLATIONS = {
     "hero.badge.vivo": "Nhiếp ảnh ZEISS",
     "hero.description.vivo": "Khám phá Vivo X500 Series với thiết kế camera lấy cảm hứng từ máy ảnh.",
     "phones.title": "Điện thoại di động",
-    "phones.hint": "Chọn dung lượng ngay trên thẻ để cập nhật giá tức thì",
-    "products.count": "{count} sản phẩm",
-    "filters.allBrands": "Tất cả hãng",
-    "filters.price": "Mức giá:",
-    "filters.allPrices": "Tất cả mức giá",
-    "filters.under15": "Dưới 15 triệu",
-    "filters.from15To30": "Từ 15 - 30 triệu",
-    "filters.over30": "Trên 30 triệu",
-    "filters.convertedUnder": "Dưới {price}",
-    "filters.convertedRange": "Từ {minimum} đến {maximum}",
-    "filters.convertedOver": "Trên {price}",
+    "filters.allBrands": "Tất cả Model",
     "filters.sort": "Sắp xếp:",
     "filters.featured": "Nổi bật nhất",
     "filters.priceLowHigh": "Giá thấp → cao",
@@ -162,17 +151,7 @@ const TRANSLATIONS = {
     "hero.badge.vivo": "ZEISS Imaging",
     "hero.description.vivo": "Discover the Vivo X500 Series and its camera-inspired design.",
     "phones.title": "Mobile Phones",
-    "phones.hint": "Choose storage on a card to update its price instantly",
-    "products.count": "{count} products",
-    "filters.allBrands": "All Brands",
-    "filters.price": "Price:",
-    "filters.allPrices": "All prices",
-    "filters.under15": "Under 15 million VND",
-    "filters.from15To30": "15–30 million VND",
-    "filters.over30": "Over 30 million VND",
-    "filters.convertedUnder": "Under {price}",
-    "filters.convertedRange": "{minimum}–{maximum}",
-    "filters.convertedOver": "Over {price}",
+    "filters.allBrands": "All Models",
     "filters.sort": "Sort by:",
     "filters.featured": "Featured",
     "filters.priceLowHigh": "Price: low to high",
@@ -251,17 +230,7 @@ const TRANSLATIONS = {
     "hero.badge.vivo": "蔡司影像",
     "hero.description.vivo": "探索 Vivo X500 Series 的相机灵感设计。",
     "phones.title": "智能手机",
-    "phones.hint": "在商品卡片上选择存储容量，即时更新价格",
-    "products.count": "{count} 款产品",
-    "filters.allBrands": "全部品牌",
-    "filters.price": "价格：",
-    "filters.allPrices": "全部价格",
-    "filters.under15": "低于 1500 万越南盾",
-    "filters.from15To30": "1500–3000 万越南盾",
-    "filters.over30": "高于 3000 万越南盾",
-    "filters.convertedUnder": "低于 {price}",
-    "filters.convertedRange": "{minimum}–{maximum}",
-    "filters.convertedOver": "高于 {price}",
+    "filters.allBrands": "全部机型",
     "filters.sort": "排序：",
     "filters.featured": "热门推荐",
     "filters.priceLowHigh": "价格从低到高",
@@ -692,7 +661,6 @@ function applyTranslations() {
       count: allProducts.length,
     });
   });
-  updatePriceFilterLabels();
   updateThemeButton();
 
   const langButton = document.getElementById("lang-toggle-btn");
@@ -893,44 +861,6 @@ function formatPriceByLang(price) {
       : { rate: EXCHANGE_RATES.CNY, symbol: "¥" };
   const convertedAmount = Math.round(vndAmount / currency.rate);
   return `${currency.symbol}${new Intl.NumberFormat("en-US").format(convertedAmount)}`;
-}
-
-function updatePriceFilterLabels() {
-  const select = document.getElementById("price-filter");
-  if (!select || currentLanguage === "vi") return;
-
-  const underOption = select.querySelector('option[value="UNDER_15"]');
-  const rangeOption = select.querySelector('option[value="15_TO_30"]');
-  const overOption = select.querySelector('option[value="ABOVE_30"]');
-  if (!underOption || !rangeOption || !overOption) return;
-
-  const lowerThreshold = Number(rangeOption.dataset.priceMin);
-  const upperThreshold = Number(rangeOption.dataset.priceMax);
-  const labels = [
-    [
-      underOption,
-      t("filters.convertedUnder", {
-        price: formatPriceByLang(Number(underOption.dataset.priceMax)),
-      }),
-    ],
-    [
-      rangeOption,
-      t("filters.convertedRange", {
-        minimum: formatPriceByLang(lowerThreshold),
-        maximum: formatPriceByLang(upperThreshold),
-      }),
-    ],
-    [
-      overOption,
-      t("filters.convertedOver", {
-        price: formatPriceByLang(Number(overOption.dataset.priceMin)),
-      }),
-    ],
-  ];
-
-  labels.forEach(([option, label]) => {
-    option.textContent = label;
-  });
 }
 
 function escapeHtml(value) {
@@ -1207,14 +1137,11 @@ function initHeaderControls() {
       searchDebounceTimer = null;
     }
     selectedBrand = "ALL";
-    selectedPrice = "ALL";
     selectedSort = "featured";
     searchQuery = "";
 
     if (searchInput) searchInput.value = "";
-    const priceFilter = document.getElementById("price-filter");
     const sortFilter = document.getElementById("sort-select");
-    if (priceFilter) priceFilter.value = "ALL";
     if (sortFilter) sortFilter.value = "DEFAULT";
 
     renderBrandButtons();
@@ -1731,18 +1658,11 @@ function renderBrandButtons() {
     document.getElementById("brand-filters") ||
     document.getElementById("brand-filter-container");
 
-  if (!container) {
-    const priceSelect = document.getElementById("price-filter");
-    if (priceSelect && priceSelect.closest("section")) {
-      container = priceSelect.closest("section").querySelector("div");
-    }
-  }
   if (!container) return;
 
   const allItem = {
     value: "ALL",
     label: t("filters.allBrands"),
-    count: allProducts.length,
   };
   const brandItems = ALLOWED_BRANDS.map((b) => ({
     value: b,
@@ -1762,13 +1682,12 @@ function renderBrandButtons() {
       <button
         type="button"
         data-brand="${allItem.value}"
-        title="${allItem.label} (${allItem.count})"
+        title="${allItem.label}"
         class="brand-btn brand-all-btn w-full min-w-0 h-11 inline-flex items-center justify-center gap-1 px-1 rounded-xl text-xs font-semibold border transition-all duration-200 cursor-pointer ${activeClasses}"
       >
         ${getBrandLogo(allItem.value)}
         <span class="brand-all-copy">
           <span data-i18n="filters.allBrands">${allItem.label}</span>
-          <span class="brand-all-count">(${allItem.count})</span>
         </span>
       </button>
     `;
@@ -1828,17 +1747,6 @@ function getFilteredProducts() {
     );
   }
 
-  if (selectedPrice !== "ALL") {
-    list = list.filter((p) => {
-      const basePrice = p.variants?.[0]?.price || 0;
-      if (selectedPrice === "UNDER_15") return basePrice < 15000000;
-      if (selectedPrice === "15_TO_30")
-        return basePrice >= 15000000 && basePrice <= 30000000;
-      if (selectedPrice === "ABOVE_30") return basePrice > 30000000;
-      return true;
-    });
-  }
-
   if (selectedSort === "price-asc" || selectedSort === "PRICE_ASC") {
     list.sort(
       (a, b) => (a.variants?.[0]?.price || 0) - (b.variants?.[0]?.price || 0),
@@ -1859,11 +1767,6 @@ function renderProducts() {
   if (!grid) return;
 
   const filtered = getFilteredProducts();
-
-  const countBadge = document.getElementById("product-count");
-  if (countBadge) {
-    countBadge.textContent = t("products.count", { count: filtered.length });
-  }
 
   if (filtered.length === 0) {
     grid.innerHTML = `
@@ -2280,14 +2183,6 @@ async function initApp() {
         searchDebounceTimer = null;
         renderProducts();
       }, 200);
-    });
-  }
-
-  const priceFilter = document.getElementById("price-filter");
-  if (priceFilter) {
-    priceFilter.addEventListener("change", (e) => {
-      selectedPrice = e.target.value;
-      renderProducts();
     });
   }
 
