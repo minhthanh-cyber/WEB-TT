@@ -37,7 +37,13 @@ body {
   overflow-x: hidden;
 }
 
-.header-tools > #theme-toggle {
+button,
+a,
+select {
+  touch-action: manipulation;
+}
+
+.header-tools > #theme-toggle-btn {
   order: 1;
 }
 
@@ -95,12 +101,12 @@ html.dark .lang-menu button.is-current {
 }
 
 @media (max-width: 767.98px) {
-  .header-tools > #theme-toggle,
-  .header-tools > .header-language-control {
+  .header-tools > .header-language-control,
+  .header-tools > #account-toggle {
     display: none;
   }
 
-  .header-tools > #account-toggle {
+  .header-tools > #theme-toggle-btn {
     order: 1;
   }
 
@@ -130,7 +136,7 @@ h3,
 .font-extrabold,
 .highlight,
 #hero-cta,
-#theme-toggle,
+#theme-toggle-btn,
 #account-toggle,
 #search-toggle,
 #back-to-top {
@@ -477,7 +483,13 @@ html.dark #detail-modal:not(.hidden) .modal-star {
   height: 100%;
   object-fit: cover;
   object-position: center;
-  transform: scale(1);
+  transform: translate3d(0, 0, 0) scale(1);
+  backface-visibility: hidden;
+  will-change: transform;
+}
+
+#home-hero-section {
+  touch-action: pan-y;
 }
 
 .hero-overlay {
@@ -491,7 +503,7 @@ html.dark #detail-modal:not(.hidden) .modal-star {
 }
 
 .hero-slide.active img {
-  animation: heroKenBurns 12s ease-out forwards;
+  animation: heroKenBurns 4s ease-out forwards;
 }
 
 .hero-dot {
@@ -512,15 +524,15 @@ html.dark #detail-modal:not(.hidden) .modal-star {
 }
 
 #hero-progress.running {
-  animation: heroProgress 12s linear forwards;
+  animation: heroProgress 4s linear forwards;
 }
 
 @keyframes heroKenBurns {
   from {
-    transform: scale(1);
+    transform: translate3d(0, 0, 0) scale(1);
   }
   to {
-    transform: scale(1.08);
+    transform: translate3d(0, 0, 0) scale(1.08);
   }
 }
 
@@ -664,7 +676,7 @@ html.dark .mobile-menu-link:hover {
   border-top: 1px solid rgba(148, 163, 184, 0.25);
 }
 
-.mobile-menu-theme-toggle,
+.mobile-menu-account-toggle,
 .mobile-menu-language-row {
   display: flex;
   width: 100%;
@@ -677,7 +689,7 @@ html.dark .mobile-menu-link:hover {
   font-weight: 600;
 }
 
-.mobile-menu-theme-toggle {
+.mobile-menu-account-toggle {
   justify-content: flex-start;
   text-align: left;
   transition:
@@ -685,12 +697,12 @@ html.dark .mobile-menu-link:hover {
     color 0.2s ease;
 }
 
-.mobile-menu-theme-toggle:hover,
+.mobile-menu-account-toggle:hover,
 .mobile-language-options button:hover {
   background: rgba(241, 245, 249, 0.9);
 }
 
-html.dark .mobile-menu-theme-toggle:hover,
+html.dark .mobile-menu-account-toggle:hover,
 html.dark .mobile-language-options button:hover {
   background: rgba(30, 58, 138, 0.35);
 }
@@ -777,6 +789,7 @@ html.dark .mobile-language-options button.is-current {
   filter: blur(30px);
   opacity: 0.9;
   will-change: transform;
+  backface-visibility: hidden;
   transform: translate3d(-32%, 0, 0) scale(1);
 }
 

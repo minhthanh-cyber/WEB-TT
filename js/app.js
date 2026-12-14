@@ -15,9 +15,12 @@ let currentView = "home";
 let currentBlankTitle = "";
 let currentDetailProductId = null;
 let currentLanguage = "vi";
+let themePreference = "system";
+let systemThemeMedia = null;
 let heroSlides = [];
 let heroIndex = 0;
 let heroTimer = null;
+const HERO_AUTOPLAY_MS = 4000;
 
 const TRANSLATIONS = {
   vi: {
@@ -40,10 +43,13 @@ const TRANSLATIONS = {
     "theme.toggle": "Chuyển giao diện sáng hoặc tối",
     "theme.lightState": "Chế độ: Giao diện sáng",
     "theme.darkState": "Chế độ: Giao diện tối",
+    "theme.systemState": "Chế độ: Theo thiết bị",
     "language.toggle": "Đổi ngôn ngữ",
     "language.label": "Ngôn ngữ",
     "language.menuLabel": "Chọn ngôn ngữ",
-    "account.label": "Tài khoản",
+    "account.label": "Đăng nhập",
+    "account.updating": "Tính năng tài khoản đang được cập nhật.",
+    "account.close": "Đóng",
     "search.open": "Mở tìm kiếm",
     "search.close": "Đóng tìm kiếm",
     "search.clear": "Xóa từ khóa tìm kiếm",
@@ -52,8 +58,6 @@ const TRANSLATIONS = {
     "search.hint": "Kết quả được lọc trực tiếp trên danh sách sản phẩm.",
     "hero.sectionLabel": "Sản phẩm nổi bật Thanh Wind",
     "hero.explore": "Khám phá ngay",
-    "hero.previous": "Slide trước",
-    "hero.next": "Slide tiếp theo",
     "hero.gotoSlide": "Chuyển tới slide {number}",
     "hero.badge.xiaomi18": "Flagship mới",
     "hero.description.xiaomi18": "Cụm camera Leica thế hệ mới, hiệu năng đỉnh cao và trải nghiệm flagship toàn diện.",
@@ -128,10 +132,13 @@ const TRANSLATIONS = {
     "theme.toggle": "Toggle light or dark mode",
     "theme.lightState": "Theme: Light mode",
     "theme.darkState": "Theme: Dark mode",
+    "theme.systemState": "Theme: Follow device",
     "language.toggle": "Change language",
     "language.label": "Language",
     "language.menuLabel": "Choose a language",
-    "account.label": "Account",
+    "account.label": "Login",
+    "account.updating": "Account features are being updated.",
+    "account.close": "Close",
     "search.open": "Open search",
     "search.close": "Close search",
     "search.clear": "Clear search",
@@ -140,8 +147,6 @@ const TRANSLATIONS = {
     "search.hint": "Results are filtered directly in the product list.",
     "hero.sectionLabel": "Featured Thanh Wind products",
     "hero.explore": "Explore Now",
-    "hero.previous": "Previous slide",
-    "hero.next": "Next slide",
     "hero.gotoSlide": "Go to slide {number}",
     "hero.badge.xiaomi18": "New Flagship",
     "hero.description.xiaomi18": "Next-generation Leica cameras, top-tier performance, and a complete flagship experience.",
@@ -216,10 +221,13 @@ const TRANSLATIONS = {
     "theme.toggle": "切换浅色或深色模式",
     "theme.lightState": "主题：浅色模式",
     "theme.darkState": "主题：深色模式",
+    "theme.systemState": "主题：跟随系统",
     "language.toggle": "切换语言",
     "language.label": "语言",
     "language.menuLabel": "选择语言",
-    "account.label": "账户",
+    "account.label": "登录",
+    "account.updating": "账户功能正在更新中。",
+    "account.close": "关闭",
     "search.open": "打开搜索",
     "search.close": "关闭搜索",
     "search.clear": "清除搜索内容",
@@ -228,8 +236,6 @@ const TRANSLATIONS = {
     "search.hint": "搜索结果会直接在产品列表中筛选。",
     "hero.sectionLabel": "Thanh Wind 热门产品",
     "hero.explore": "立即探索",
-    "hero.previous": "上一张幻灯片",
-    "hero.next": "下一张幻灯片",
     "hero.gotoSlide": "跳转到第 {number} 张幻灯片",
     "hero.badge.xiaomi18": "全新旗舰",
     "hero.description.xiaomi18": "新一代徕卡影像、顶级性能，带来全面的旗舰体验。",
@@ -964,52 +970,86 @@ function statusMessage(message) {
 // 1. GIAO DIỆN SÁNG / TỐI & HIỆU ỨNG NỀN THEO THEME
 // ============================================================
 const sunIconSvg = `
-  <svg class="w-4 h-4 text-blue-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <svg aria-hidden="true" class="w-5 h-5 text-amber-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
     <circle cx="12" cy="12" r="4"/>
     <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
   </svg>
 `;
 
 const moonIconSvg = `
-  <svg class="w-4 h-4 text-blue-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <svg aria-hidden="true" class="w-5 h-5 text-blue-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
     <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
   </svg>
 `;
 
-function updateThemeButton() {
-  const btn = document.getElementById("theme-toggle");
-  const isDark = document.documentElement.classList.contains("dark");
-  const icon = isDark ? moonIconSvg : sunIconSvg;
-  if (btn) btn.innerHTML = icon;
+const sunsetIconSvg = `
+  <svg aria-hidden="true" class="w-5 h-5 text-orange-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 17h18"/>
+    <path d="M5 17a7 7 0 0 1 14 0"/>
+    <path d="M12 3v3M5.64 6.64l2.12 2.12M18.36 6.64l-2.12 2.12"/>
+  </svg>
+`;
 
-  const mobileButton = document.getElementById("mobile-theme-toggle");
-  if (mobileButton) {
-    const stateKey = isDark ? "theme.darkState" : "theme.lightState";
-    mobileButton.innerHTML = `${icon}<span>${t(stateKey)}</span>`;
-    mobileButton.setAttribute("aria-label", t(stateKey));
-  }
+function updateThemeButton() {
+  const btn = document.getElementById("theme-toggle-btn");
+  if (!btn) return;
+
+  const icon = {
+    light: sunIconSvg,
+    dark: moonIconSvg,
+    system: sunsetIconSvg,
+  }[themePreference];
+  const stateKey = {
+    light: "theme.lightState",
+    dark: "theme.darkState",
+    system: "theme.systemState",
+  }[themePreference];
+  btn.innerHTML = icon;
+  btn.setAttribute("aria-label", t(stateKey));
+  btn.setAttribute("title", t(stateKey));
+}
+
+function applyThemePreference() {
+  const isDark =
+    themePreference === "dark" ||
+    (themePreference === "system" && Boolean(systemThemeMedia?.matches));
+  document.documentElement.classList.toggle("dark", isDark);
+  updateThemeButton();
+}
+
+function cycleThemePreference() {
+  themePreference =
+    {
+      light: "dark",
+      dark: "system",
+      system: "light",
+    }[themePreference] || "system";
+  localStorage.setItem("theme", themePreference);
+  applyThemePreference();
 }
 
 function initTheme() {
   const savedTheme = localStorage.getItem("theme");
-  if (savedTheme === "light") {
-    document.documentElement.classList.remove("dark");
-  } else {
-    document.documentElement.classList.add("dark");
-  }
-  updateThemeButton();
+  themePreference = ["light", "dark", "system"].includes(savedTheme)
+    ? savedTheme
+    : "system";
+  localStorage.setItem("theme", themePreference);
 
-  const toggleTheme = () => {
-    document.documentElement.classList.toggle("dark");
-    const isDark = document.documentElement.classList.contains("dark");
-    localStorage.setItem("theme", isDark ? "dark" : "light");
-    updateThemeButton();
+  systemThemeMedia = window.matchMedia("(prefers-color-scheme: dark)");
+  const handleSystemThemeChange = () => {
+    if (themePreference === "system") applyThemePreference();
   };
+  if (systemThemeMedia.addEventListener) {
+    systemThemeMedia.addEventListener("change", handleSystemThemeChange);
+  } else {
+    systemThemeMedia.addListener(handleSystemThemeChange);
+  }
 
-  const desktopButton = document.getElementById("theme-toggle");
-  const mobileButton = document.getElementById("mobile-theme-toggle");
-  if (desktopButton) desktopButton.addEventListener("click", toggleTheme);
-  if (mobileButton) mobileButton.addEventListener("click", toggleTheme);
+  applyThemePreference();
+  const themeButton = document.getElementById("theme-toggle-btn");
+  if (themeButton) {
+    themeButton.addEventListener("click", cycleThemePreference);
+  }
 }
 
 function initHeaderControls() {
@@ -1021,6 +1061,12 @@ function initHeaderControls() {
   const homeLink = document.getElementById("home-brand-link");
   const mobileMenuToggle = document.getElementById("mobile-menu-toggle");
   const mobileMenuPanel = document.getElementById("mobile-menu-panel");
+  const accountModal = document.getElementById("account-modal");
+  const accountModalClose = document.getElementById("account-modal-close");
+  const accountModalDone = document.getElementById("account-modal-done");
+  const accountButtons = document.querySelectorAll(
+    "#account-toggle, #mobile-account-toggle",
+  );
 
   const closeMobileMenu = () => {
     if (!mobileMenuToggle || !mobileMenuPanel) return;
@@ -1035,6 +1081,50 @@ function initHeaderControls() {
     mobileMenuToggle.setAttribute("aria-expanded", "true");
     mobileMenuToggle.setAttribute("aria-label", t("nav.closeMenu"));
   };
+
+  const closeAccountModal = () => {
+    if (!accountModal) return;
+    accountModal.classList.add("hidden");
+    accountModal.classList.remove("flex");
+    accountButtons.forEach((button) =>
+      button.setAttribute("aria-expanded", "false"),
+    );
+  };
+
+  const openAccountModal = () => {
+    if (!accountModal) return;
+    closeMobileMenu();
+    accountModal.classList.remove("hidden");
+    accountModal.classList.add("flex");
+    accountButtons.forEach((button) =>
+      button.setAttribute("aria-expanded", "true"),
+    );
+    accountModalClose?.focus();
+  };
+
+  accountButtons.forEach((button) => {
+    button.addEventListener("click", openAccountModal);
+  });
+  if (accountModalClose) {
+    accountModalClose.addEventListener("click", closeAccountModal);
+  }
+  if (accountModalDone) {
+    accountModalDone.addEventListener("click", closeAccountModal);
+  }
+  if (accountModal) {
+    accountModal.addEventListener("click", (event) => {
+      if (event.target === accountModal) closeAccountModal();
+    });
+  }
+  document.addEventListener("keydown", (event) => {
+    if (
+      event.key === "Escape" &&
+      accountModal &&
+      !accountModal.classList.contains("hidden")
+    ) {
+      closeAccountModal();
+    }
+  });
 
   const closeSearch = () => {
     if (!searchModal || !searchToggle) return;
@@ -1250,7 +1340,7 @@ function restartHeroTimer() {
   if (currentView !== "home" || heroSlides.length < 2) return;
   heroTimer = window.setInterval(() => {
     showHeroSlide((heroIndex + 1) % heroSlides.length);
-  }, 12000);
+  }, HERO_AUTOPLAY_MS);
 }
 
 function resetHeroProgress() {
@@ -1319,11 +1409,7 @@ function renderHero() {
     });
   }
 
-  const prev = document.getElementById("hero-prev");
-  const next = document.getElementById("hero-next");
   const cta = document.getElementById("hero-cta");
-  if (prev) prev.onclick = () => showHeroSlide(heroIndex - 1);
-  if (next) next.onclick = () => showHeroSlide(heroIndex + 1);
   if (cta) {
     cta.onclick = () => {
       if (heroSlides[heroIndex]?.brand) {
@@ -1335,6 +1421,43 @@ function renderHero() {
     };
   }
   showHeroSlide(heroIndex);
+}
+
+function initHeroSwipe() {
+  const hero = document.getElementById("home-hero-section");
+  if (!hero) return;
+
+  let touchStart = null;
+  hero.addEventListener(
+    "pointerdown",
+    (event) => {
+      if (event.pointerType !== "touch") return;
+      touchStart = { x: event.clientX, y: event.clientY };
+    },
+    { passive: true },
+  );
+  hero.addEventListener(
+    "pointerup",
+    (event) => {
+      if (event.pointerType !== "touch" || !touchStart) return;
+      const deltaX = event.clientX - touchStart.x;
+      const deltaY = event.clientY - touchStart.y;
+      touchStart = null;
+      if (Math.abs(deltaX) < 48 || Math.abs(deltaX) <= Math.abs(deltaY)) return;
+      showHeroSlide(
+        (heroIndex + (deltaX < 0 ? 1 : -1) + heroSlides.length) %
+          heroSlides.length,
+      );
+    },
+    { passive: true },
+  );
+  hero.addEventListener(
+    "pointercancel",
+    () => {
+      touchStart = null;
+    },
+    { passive: true },
+  );
 }
 
 function updateViewNavigation() {
@@ -1902,6 +2025,7 @@ async function initApp() {
   initTheme();
   initHeaderControls();
   switchView("home");
+  initHeroSwipe();
   initModalEvents();
 
   const searchInput = document.getElementById("search-input");
