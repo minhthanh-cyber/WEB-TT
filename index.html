@@ -746,13 +746,26 @@
                   <option value="ALL" data-i18n="filters.allPrices">
                     Tất cả mức giá
                   </option>
-                  <option value="UNDER_15" data-i18n="filters.under15">
+                  <option
+                    value="UNDER_15"
+                    data-i18n="filters.under15"
+                    data-price-max="15000000"
+                  >
                     Dưới 15 triệu
                   </option>
-                  <option value="15_TO_30" data-i18n="filters.from15To30">
+                  <option
+                    value="15_TO_30"
+                    data-i18n="filters.from15To30"
+                    data-price-min="15000000"
+                    data-price-max="30000000"
+                  >
                     Từ 15 - 30 triệu
                   </option>
-                  <option value="ABOVE_30" data-i18n="filters.over30">
+                  <option
+                    value="ABOVE_30"
+                    data-i18n="filters.over30"
+                    data-price-min="30000000"
+                  >
                     Trên 30 triệu
                   </option>
                 </select>

@@ -2,6 +2,8 @@
 // THANH WIND - DỮ LIỆU & LOGIC HIỂN THỊ DANH MỤC ĐIỆN THOẠI
 // ============================================================
 
+const EXCHANGE_RATES = { USD: 26088, CNY: 3906 };
+
 let allProducts = [];
 let selectedBrand = "ALL";
 let selectedPrice = "ALL";
@@ -82,6 +84,9 @@ const TRANSLATIONS = {
     "filters.under15": "Dưới 15 triệu",
     "filters.from15To30": "Từ 15 - 30 triệu",
     "filters.over30": "Trên 30 triệu",
+    "filters.convertedUnder": "Dưới {price}",
+    "filters.convertedRange": "Từ {minimum} đến {maximum}",
+    "filters.convertedOver": "Trên {price}",
     "filters.sort": "Sắp xếp:",
     "filters.featured": "Nổi bật nhất",
     "filters.priceLowHigh": "Giá thấp → cao",
@@ -177,6 +182,9 @@ const TRANSLATIONS = {
     "filters.under15": "Under 15 million VND",
     "filters.from15To30": "15–30 million VND",
     "filters.over30": "Over 30 million VND",
+    "filters.convertedUnder": "Under {price}",
+    "filters.convertedRange": "{minimum}–{maximum}",
+    "filters.convertedOver": "Over {price}",
     "filters.sort": "Sort by:",
     "filters.featured": "Featured",
     "filters.priceLowHigh": "Price: low to high",
@@ -272,6 +280,9 @@ const TRANSLATIONS = {
     "filters.under15": "低于 1500 万越南盾",
     "filters.from15To30": "1500–3000 万越南盾",
     "filters.over30": "高于 3000 万越南盾",
+    "filters.convertedUnder": "低于 {price}",
+    "filters.convertedRange": "{minimum}–{maximum}",
+    "filters.convertedOver": "高于 {price}",
     "filters.sort": "排序：",
     "filters.featured": "热门推荐",
     "filters.priceLowHigh": "价格从低到高",
@@ -654,6 +665,7 @@ function applyTranslations() {
       count: allProducts.length,
     });
   });
+  updatePriceFilterLabels();
 
   const langButton = document.getElementById("lang-toggle-btn");
   if (langButton) {
@@ -827,8 +839,65 @@ function getBrandDisplayName(brand) {
   return norm || brand;
 }
 
-function formatPrice(price) {
-  return Number(price).toLocaleString("vi-VN") + "đ";
+function formatPriceByLang(price) {
+  const digits = String(price ?? "").replace(/[^\d]/g, "");
+  if (!digits) throw new TypeError(`Invalid product price: ${price}`);
+
+  const vndAmount = Number(digits);
+  if (!Number.isSafeInteger(vndAmount)) {
+    throw new RangeError(
+      `Product price is outside the safe integer range: ${price}`,
+    );
+  }
+
+  if (currentLanguage === "vi") {
+    return `${new Intl.NumberFormat("vi-VN").format(vndAmount)}₫`;
+  }
+
+  const currency =
+    currentLanguage === "en"
+      ? { rate: EXCHANGE_RATES.USD, symbol: "$" }
+      : { rate: EXCHANGE_RATES.CNY, symbol: "¥" };
+  const convertedAmount = Math.round(vndAmount / currency.rate);
+  return `${currency.symbol}${new Intl.NumberFormat("en-US").format(convertedAmount)}`;
+}
+
+function updatePriceFilterLabels() {
+  const select = document.getElementById("price-filter");
+  if (!select || currentLanguage === "vi") return;
+
+  const underOption = select.querySelector('option[value="UNDER_15"]');
+  const rangeOption = select.querySelector('option[value="15_TO_30"]');
+  const overOption = select.querySelector('option[value="ABOVE_30"]');
+  if (!underOption || !rangeOption || !overOption) return;
+
+  const lowerThreshold = Number(rangeOption.dataset.priceMin);
+  const upperThreshold = Number(rangeOption.dataset.priceMax);
+  const labels = [
+    [
+      underOption,
+      t("filters.convertedUnder", {
+        price: formatPriceByLang(Number(underOption.dataset.priceMax)),
+      }),
+    ],
+    [
+      rangeOption,
+      t("filters.convertedRange", {
+        minimum: formatPriceByLang(lowerThreshold),
+        maximum: formatPriceByLang(upperThreshold),
+      }),
+    ],
+    [
+      overOption,
+      t("filters.convertedOver", {
+        price: formatPriceByLang(Number(overOption.dataset.priceMin)),
+      }),
+    ],
+  ];
+
+  labels.forEach(([option, label]) => {
+    option.textContent = label;
+  });
 }
 
 function escapeHtml(value) {
@@ -1599,12 +1668,12 @@ function renderProducts() {
           <!-- Giá bán & Đánh giá -->
           <div class="mt-4 pt-3 border-t border-slate-100 dark:border-blue-500/15">
             <div class="text-lg font-extrabold text-red-600 dark:text-rose-400 leading-tight">
-              ${formatPrice(currentVariant.price || 0)}
+              ${formatPriceByLang(currentVariant.price || 0)}
             </div>
             <div class="flex items-center gap-2 mt-0.5 min-h-[20px]">
               ${
                 currentVariant.oldPrice
-                  ? `<span class="text-xs text-slate-400 line-through">${formatPrice(currentVariant.oldPrice)}</span>`
+                  ? `<span class="text-xs text-slate-400 line-through">${formatPriceByLang(currentVariant.oldPrice)}</span>`
                   : ""
               }
               ${
@@ -1689,11 +1758,11 @@ window.openDetailModal = function (productId) {
             ${t("modal.version")} ${currentVariant.storage || ""}
           </span>
           <div class="text-2xl font-extrabold text-red-600 dark:text-rose-400">
-            ${formatPrice(currentVariant.price || 0)}
+            ${formatPriceByLang(currentVariant.price || 0)}
           </div>
           ${
             currentVariant.oldPrice
-              ? `<div class="text-xs text-slate-400 line-through mt-0.5">${formatPrice(currentVariant.oldPrice)}</div>`
+              ? `<div class="text-xs text-slate-400 line-through mt-0.5">${formatPriceByLang(currentVariant.oldPrice)}</div>`
               : ""
           }
           ${
