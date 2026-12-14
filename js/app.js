@@ -6,6 +6,7 @@ const EXCHANGE_RATES = { USD: 26088, CNY: 3906 };
 
 let allProducts = [];
 let selectedBrand = "ALL";
+let selectedSamsungSeries = "all";
 let selectedSort = "featured";
 let searchQuery = "";
 const selectedVariantIndex = {};
@@ -80,6 +81,11 @@ const TRANSLATIONS = {
     "hero.description.vivo": "Khám phá Vivo X500 Series với thiết kế camera lấy cảm hứng từ máy ảnh.",
     "phones.title": "Điện thoại di động",
     "filters.allBrands": "Tất cả Model",
+    "filters.samsungSeriesGroup": "Lọc dòng Samsung",
+    "filters.samsungSeriesAll": "Tất cả Samsung",
+    "filters.samsungSeriesS": "Galaxy S",
+    "filters.samsungSeriesA": "Galaxy A",
+    "filters.samsungSeriesFold": "Galaxy Fold",
     "filters.sort": "Sắp xếp:",
     "filters.featured": "Nổi bật nhất",
     "filters.priceLowHigh": "Giá thấp → cao",
@@ -171,6 +177,11 @@ const TRANSLATIONS = {
     "hero.description.vivo": "Discover the Vivo X500 Series and its camera-inspired design.",
     "phones.title": "Mobile Phones",
     "filters.allBrands": "All Models",
+    "filters.samsungSeriesGroup": "Filter Samsung series",
+    "filters.samsungSeriesAll": "All Samsung",
+    "filters.samsungSeriesS": "Galaxy S",
+    "filters.samsungSeriesA": "Galaxy A",
+    "filters.samsungSeriesFold": "Galaxy Fold",
     "filters.sort": "Sort by:",
     "filters.featured": "Featured",
     "filters.priceLowHigh": "Price: low to high",
@@ -262,6 +273,11 @@ const TRANSLATIONS = {
     "hero.description.vivo": "探索 Vivo X500 Series 的相机灵感设计。",
     "phones.title": "智能手机",
     "filters.allBrands": "全部机型",
+    "filters.samsungSeriesGroup": "筛选三星系列",
+    "filters.samsungSeriesAll": "全部三星",
+    "filters.samsungSeriesS": "Galaxy S",
+    "filters.samsungSeriesA": "Galaxy A",
+    "filters.samsungSeriesFold": "Galaxy Fold",
     "filters.sort": "排序：",
     "filters.featured": "热门推荐",
     "filters.priceLowHigh": "价格从低到高",
@@ -2256,6 +2272,9 @@ function renderBrandButtons() {
     document.getElementById("brand-filter-container");
 
   if (!container) return;
+  if (normalizeBrand(selectedBrand) !== "Samsung") {
+    selectedSamsungSeries = "all";
+  }
 
   const allItem = {
     value: "ALL",
@@ -2312,11 +2331,68 @@ function renderBrandButtons() {
     .join("");
 
   container.innerHTML = allBtnHtml + brandBtnsHtml;
+  renderSamsungSeriesButtons();
 
   container.querySelectorAll(".brand-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       selectedBrand = btn.dataset.brand;
       renderBrandButtons();
+      renderProducts();
+    });
+  });
+}
+
+function renderSamsungSeriesButtons() {
+  const productGrid = document.getElementById("product-grid");
+  let container = document.getElementById("samsung-series-filters");
+
+  if (normalizeBrand(selectedBrand) !== "Samsung") {
+    container?.remove();
+    return;
+  }
+
+  if (!productGrid) return;
+
+  if (!container) {
+    container = document.createElement("div");
+    container.id = "samsung-series-filters";
+    container.className = "flex flex-wrap items-center gap-2";
+    container.setAttribute("role", "group");
+  }
+  container.setAttribute("aria-label", t("filters.samsungSeriesGroup"));
+
+  const seriesOptions = [
+    { value: "all", label: t("filters.samsungSeriesAll") },
+    { value: "Galaxy S", label: t("filters.samsungSeriesS") },
+    { value: "Galaxy A", label: t("filters.samsungSeriesA") },
+    { value: "Galaxy Fold", label: t("filters.samsungSeriesFold") },
+  ];
+  const baseClasses =
+    "inline-flex min-h-8 items-center justify-center rounded-full border px-3 py-1 text-xs font-semibold transition-colors";
+  const activeClasses =
+    "border-blue-600 bg-blue-600 text-white shadow-sm";
+  const inactiveClasses =
+    "border-slate-200 bg-white/70 text-slate-700 hover:border-blue-300 hover:bg-blue-50 dark:border-blue-500/25 dark:bg-slate-900/70 dark:text-slate-200 dark:hover:border-blue-400";
+
+  container.innerHTML = seriesOptions
+    .map(({ value, label }) => {
+      const isActive = selectedSamsungSeries === value;
+      return `
+        <button
+          type="button"
+          data-samsung-series="${escapeHtml(value)}"
+          aria-pressed="${isActive}"
+          class="${baseClasses} ${isActive ? activeClasses : inactiveClasses}"
+        >${escapeHtml(label)}</button>
+      `;
+    })
+    .join("");
+
+  productGrid.parentNode.insertBefore(container, productGrid);
+  container.querySelectorAll("[data-samsung-series]").forEach((button) => {
+    button.addEventListener("click", () => {
+      selectedSamsungSeries = button.dataset.samsungSeries;
+      renderSamsungSeriesButtons();
       renderProducts();
     });
   });
@@ -2331,6 +2407,13 @@ function getFilteredProducts() {
   if (selectedBrand !== "ALL") {
     const target = normalizeBrand(selectedBrand);
     list = list.filter((p) => normalizeBrand(p.brand) === target);
+  }
+
+  if (
+    normalizeBrand(selectedBrand) === "Samsung" &&
+    selectedSamsungSeries !== "all"
+  ) {
+    list = list.filter((p) => p.series === selectedSamsungSeries);
   }
 
   if (searchQuery.trim() !== "") {

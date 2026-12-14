@@ -406,255 +406,868 @@
     ]
   },
   {
-    "id": "samsung-s26-ultra",
-    "name": "Samsung Galaxy S26 Ultra 5G",
+    "id": "samsung-galaxy-s26-ultra",
+    "name": "Samsung Galaxy S26 Ultra",
     "brand": "Samsung",
+    "series": "Galaxy S",
     "badge": "Galaxy AI",
-    "image": "assets/images/phones/samsung/samsung-galaxy-s26-ultra.avif",
+    "image": "assets/images/phones/samsung/samsung-galaxy-s26-ultra-12gb-256gb-tim-thumb.jpg",
     "highlights": [
-      "6.9\" QHD+ 120Hz",
-      "Camera 200MP + S Pen"
+      "6.9\" QHD+ Dynamic AMOLED 2X 120Hz",
+      "Snapdragon 8 Elite Gen 5 (3nm)"
     ],
     "rating": 4.9,
     "sold": "29,8k",
     "variants": [
       {
         "storage": "256GB",
-        "price": 31490000,
+        "price": 32990000,
         "oldPrice": 40990000,
-        "discount": "-23%"
+        "discount": "-20%"
       },
       {
         "storage": "512GB",
         "price": 34990000,
-        "oldPrice": 44490000,
-        "discount": "-21%"
+        "discount": ""
       },
       {
         "storage": "1TB",
         "price": 45490000,
-        "oldPrice": 51990000,
-        "discount": "-13%"
+        "discount": ""
       }
     ],
     "specs": {
-      "screen": "6.9 inch, Dynamic AMOLED 2X QHD+, 120Hz",
-      "camera": "Chính 200MP + Siêu rộng 50MP + Tele 50MP & 10MP",
-      "chip": "Snapdragon 8 Elite for Galaxy",
-      "battery": "5.000 mAh, Sạc nhanh 45W"
+      "screen": "6.9\" QHD+ Dynamic AMOLED 2X 120Hz",
+      "camera": "200MP + Tele 50MP 5x",
+      "chip": "Snapdragon 8 Elite Gen 5 (3nm)",
+      "battery": "5000mAh, sạc 60W"
     },
     "colors": [
       {
-        "name": "Đen Titan",
-        "hex": "#1F2937"
+        "name": "Tím",
+        "hex": "#7655A5"
+      }
+    ]
+  },
+  {
+    "id": "samsung-galaxy-s26-plus",
+    "name": "Samsung Galaxy S26 Plus",
+    "brand": "Samsung",
+    "series": "Galaxy S",
+    "badge": "Chính hãng",
+    "image": "assets/images/phones/samsung/samsung-galaxy-s26-plus-12gb-256gb-xanh-duong-thumb.jpg",
+    "highlights": [
+      "6.7\" QHD+ Dynamic AMOLED 2X 120Hz",
+      "Exynos 2600 (2nm)"
+    ],
+    "variants": [
+      {
+        "storage": "256GB",
+        "price": 26990000,
+        "oldPrice": 33990000,
+        "discount": "-21%"
       },
       {
-        "name": "Xám Titan",
-        "hex": "#6B7280"
-      },
+        "storage": "512GB",
+        "price": 29490000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "6.7\" QHD+ Dynamic AMOLED 2X 120Hz",
+      "camera": "50MP + 12MP + 10MP",
+      "chip": "Exynos 2600 (2nm)",
+      "battery": "4900mAh, sạc 45W"
+    },
+    "colors": [
       {
-        "name": "Xanh Băng",
-        "hex": "#BBD6E8"
-      },
-      {
-        "name": "Bạc Ánh Trăng",
-        "hex": "#D1D5DB"
+        "name": "Xanh dương",
+        "hex": "#4C79AA"
       }
     ]
   },
   {
     "id": "samsung-galaxy-s26",
     "brand": "Samsung",
-    "name": "Samsung Galaxy S26 5G",
+    "series": "Galaxy S",
+    "name": "Samsung Galaxy S26",
     "badge": "Mới 2026",
-    "image": "assets/images/phones/samsung/samsung-galaxy-s26.avif",
+    "image": "assets/images/phones/samsung/samsung-galaxy-s26-12gb-256gb-xanh-thumb.jpg",
     "highlights": [
-      "6.3\" Dynamic AMOLED 2X",
+      "6.3\" FHD+ Dynamic AMOLED 2X 120Hz",
       "Exynos 2600 (2nm)"
     ],
+    "rating": 4.9,
+    "sold": "5,4k",
     "variants": [
       {
         "storage": "256GB",
-        "price": 22390000,
+        "price": 22990000,
         "oldPrice": 29990000,
-        "discount": "-25%"
+        "discount": "-23%"
       },
       {
         "storage": "512GB",
         "price": 25490000,
-        "oldPrice": 31990000,
-        "discount": "-20%"
+        "discount": ""
       }
     ],
-    "rating": 4.9,
-    "sold": "5,4k",
     "specs": {
-      "screen": "6.3 inch, Dynamic AMOLED 2X, FHD+ (1080 × 2340), 1-120 Hz, 2600 nits, Victus 2",
-      "camera": "Sau: Chính 50 MP (OIS) + Siêu rộng 12 MP + Tele 10 MP (Zoom 3x) | Trước: 12 MP AF",
-      "chip": "Samsung Exynos 2600 (2 nm), RAM 12 GB",
-      "battery": "4.300 mAh, sạc nhanh có dây 25W, sạc không dây 15W"
+      "screen": "6.3\" FHD+ Dynamic AMOLED 2X 120Hz",
+      "camera": "50MP + 12MP + 10MP",
+      "chip": "Exynos 2600 (2nm)",
+      "battery": "4300mAh, sạc 25W"
     },
     "colors": [
       {
-        "name": "Xanh Băng",
-        "hex": "#BBD6E8"
-      },
-      {
-        "name": "Đen Titan",
-        "hex": "#1F2937"
-      },
-      {
-        "name": "Bạc Ánh Trăng",
-        "hex": "#D1D5DB"
-      },
-      {
-        "name": "Tím Oải Hương",
-        "hex": "#C4B5FD"
+        "name": "Xanh",
+        "hex": "#5686A8"
       }
     ]
   },
   {
-    "id": "samsung-z-fold8",
-    "name": "Samsung Galaxy Z Fold8",
+    "id": "samsung-galaxy-s26-fe-5g",
+    "name": "Samsung Galaxy S26 FE 5G",
     "brand": "Samsung",
-    "badge": "Gập cao cấp",
-    "image": "assets/images/phones/samsung/samsung-galaxy-z-fold-8.avif",
+    "series": "Galaxy S",
+    "badge": "Chính hãng",
+    "image": "assets/images/phones/samsung/samsung-galaxy-s26-fe-5g-blue-thumb.jpg",
     "highlights": [
-      "Màn hình gập QXGA+",
-      "Snapdragon 8 Elite Gen 5"
+      "6.7\" FHD+ Dynamic AMOLED 2X 120Hz",
+      "Exynos 2500"
     ],
-    "rating": 4.9,
-    "sold": "7,6k",
+    "variants": [
+      {
+        "storage": "128GB",
+        "price": 18990000,
+        "discount": ""
+      },
+      {
+        "storage": "256GB",
+        "price": 20790000,
+        "oldPrice": 21990000,
+        "discount": "-5%"
+      }
+    ],
+    "specs": {
+      "screen": "6.7\" FHD+ Dynamic AMOLED 2X 120Hz",
+      "camera": "50MP OIS",
+      "chip": "Exynos 2500",
+      "battery": "4900mAh"
+    },
+    "colors": [
+      {
+        "name": "Xanh dương",
+        "hex": "#5D7E9F"
+      }
+    ]
+  },
+  {
+    "id": "samsung-galaxy-s25-ultra",
+    "name": "Samsung Galaxy S25 Ultra",
+    "brand": "Samsung",
+    "series": "Galaxy S",
+    "badge": "Chính hãng",
+    "image": "assets/images/phones/samsung/samsung-galaxy-s25-ultra-blue-thumbai.jpg",
+    "highlights": [
+      "6.9\" QHD+ Dynamic AMOLED 2X 120Hz",
+      "Snapdragon 8 Elite (3nm)"
+    ],
     "variants": [
       {
         "storage": "256GB",
-        "price": 39990000,
+        "price": 26660000,
+        "oldPrice": 33380000,
+        "discount": "-20%"
+      },
+      {
+        "storage": "512GB",
+        "price": 30490000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "6.9\" QHD+ Dynamic AMOLED 2X 120Hz",
+      "camera": "200MP",
+      "chip": "Snapdragon 8 Elite (3nm)",
+      "battery": "5000mAh, sạc 45W"
+    },
+    "colors": [
+      {
+        "name": "Xanh Titan",
+        "hex": "#6D849B"
+      }
+    ]
+  },
+  {
+    "id": "samsung-galaxy-s25",
+    "name": "Samsung Galaxy S25",
+    "brand": "Samsung",
+    "series": "Galaxy S",
+    "badge": "Chính hãng",
+    "image": "assets/images/phones/samsung/samsung-galaxy-s25-blue-thumbai.jpg",
+    "highlights": [
+      "6.2\" FHD+ Dynamic AMOLED 2X 120Hz",
+      "Snapdragon 8 Elite (3nm)"
+    ],
+    "variants": [
+      {
+        "storage": "256GB",
+        "price": 19180000,
+        "oldPrice": 22580000,
+        "discount": "-15%"
+      },
+      {
+        "storage": "512GB",
+        "price": 22290000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "6.2\" FHD+ Dynamic AMOLED 2X 120Hz",
+      "camera": "50MP",
+      "chip": "Snapdragon 8 Elite (3nm)",
+      "battery": "4000mAh"
+    },
+    "colors": [
+      {
+        "name": "Xanh",
+        "hex": "#395C8A"
+      }
+    ]
+  },
+  {
+    "id": "samsung-galaxy-s25-fe-5g",
+    "name": "Samsung Galaxy S25 FE 5G",
+    "brand": "Samsung",
+    "series": "Galaxy S",
+    "badge": "Chính hãng",
+    "image": "assets/images/phones/samsung/samsung-galaxy-s25-fe-black-thumbai.jpg",
+    "highlights": [
+      "6.7\" FHD+ Dynamic AMOLED 2X",
+      "Exynos 2400e"
+    ],
+    "variants": [
+      {
+        "storage": "128GB",
+        "price": 13230000,
+        "oldPrice": 16690000,
+        "discount": "-21%"
+      },
+      {
+        "storage": "256GB",
+        "price": 16490000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "6.7\" FHD+ Dynamic AMOLED 2X",
+      "camera": "50MP",
+      "chip": "Exynos 2400e",
+      "battery": "4700mAh"
+    },
+    "colors": [
+      {
+        "name": "Đen",
+        "hex": "#242424"
+      }
+    ]
+  },
+  {
+    "id": "samsung-galaxy-z-fold8-ultra-5g",
+    "name": "Samsung Galaxy Z Fold8 Ultra 5G",
+    "brand": "Samsung",
+    "series": "Galaxy Fold",
+    "badge": "Chính hãng",
+    "image": "assets/images/phones/samsung/samsung-galaxy-z-fold8-ultra-xam-thumb.jpg",
+    "highlights": [
+      "Chính 8.0\" & Phụ 6.5\" Dynamic AMOLED 2X",
+      "Snapdragon 8 Elite Gen 5 (3nm)"
+    ],
+    "variants": [
+      {
+        "storage": "256GB",
+        "price": 47550000,
+        "oldPrice": 52990000,
+        "discount": "-10%"
+      },
+      {
+        "storage": "512GB",
+        "price": 58990000,
+        "discount": ""
+      },
+      {
+        "storage": "1TB",
+        "price": 61990000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "Chính 8.0\" & Phụ 6.5\" Dynamic AMOLED 2X",
+      "camera": "200MP",
+      "chip": "Snapdragon 8 Elite Gen 5 (3nm)",
+      "battery": "5000mAh, sạc 45W"
+    },
+    "colors": [
+      {
+        "name": "Xám",
+        "hex": "#6D7074"
+      }
+    ]
+  },
+  {
+    "id": "samsung-galaxy-z-fold8-5g",
+    "name": "Samsung Galaxy Z Fold8 5G",
+    "brand": "Samsung",
+    "series": "Galaxy Fold",
+    "badge": "Chính hãng",
+    "image": "assets/images/phones/samsung/samsung-galaxy-z-fold8-xam-thumb.jpg",
+    "highlights": [
+      "Chính 7.6\" & Phụ 5.5\" Dynamic AMOLED 2X",
+      "Snapdragon 8 Elite Gen 5"
+    ],
+    "variants": [
+      {
+        "storage": "256GB",
+        "price": 40490000,
         "oldPrice": 46990000,
         "discount": "-14%"
       },
       {
         "storage": "512GB",
-        "price": 43990000,
-        "oldPrice": 50990000,
-        "discount": "-14%"
+        "price": 46490000,
+        "discount": ""
       }
     ],
     "specs": {
-      "screen": "Trong 8 inch QXGA+ & ngoài 6.5 inch, Dynamic AMOLED 2X 120Hz",
-      "camera": "Chính 200MP + Siêu rộng 12MP + Tele 10MP",
+      "screen": "Chính 7.6\" & Phụ 5.5\" Dynamic AMOLED 2X",
+      "camera": "50MP OIS",
       "chip": "Snapdragon 8 Elite Gen 5",
-      "battery": "4.800 mAh, Sạc nhanh 25W"
+      "battery": "4400mAh"
     },
     "colors": [
       {
-        "name": "Đen Titan",
-        "hex": "#1F2937"
-      },
-      {
-        "name": "Xám Titan",
-        "hex": "#6B7280"
-      },
-      {
-        "name": "Xanh Băng",
-        "hex": "#BBD6E8"
+        "name": "Xám",
+        "hex": "#707276"
       }
     ]
   },
   {
-    "id": "samsung-z-flip8",
-    "name": "Samsung Galaxy Z Flip8",
+    "id": "samsung-galaxy-z-fold7-5g",
     "brand": "Samsung",
-    "badge": "Gập thời trang",
-    "image": "assets/images/phones/samsung/samsung-galaxy-z-flip-8.avif",
+    "series": "Galaxy Fold",
+    "name": "Samsung Galaxy Z Fold7 5G",
+    "badge": "Chính hãng",
+    "image": "assets/images/phones/samsung/samsung-galaxy-z-fold7-xanh-navy-thumb.jpg",
     "highlights": [
-      "Thiết kế gập nhỏ gọn",
-      "Galaxy AI"
+      "Chính 8.0\" & Phụ 6.5\" Dynamic AMOLED 2X",
+      "Snapdragon 8 Elite"
+    ],
+    "variants": [
+      {
+        "storage": "256GB",
+        "price": 34990000,
+        "oldPrice": 46990000,
+        "discount": "-26%"
+      },
+      {
+        "storage": "512GB",
+        "price": 38990000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "Chính 8.0\" & Phụ 6.5\" Dynamic AMOLED 2X",
+      "camera": "200MP",
+      "chip": "Snapdragon 8 Elite",
+      "battery": "4400mAh"
+    },
+    "colors": [
+      {
+        "name": "Xanh Navy",
+        "hex": "#233B5B"
+      }
+    ]
+  },
+  {
+    "id": "samsung-galaxy-z-flip8-5g",
+    "name": "Samsung Galaxy Z Flip8 5G",
+    "brand": "Samsung",
+    "series": "Galaxy Fold",
+    "badge": "Chính hãng",
+    "image": "assets/images/phones/samsung/samsung-galaxy-z-flip8-kem-thumb.jpg",
+    "highlights": [
+      "Chính 6.9\" & Phụ 4.1\" Dynamic AMOLED 2X",
+      "Exynos 2600 (2nm)"
     ],
     "rating": 5,
     "sold": "1,4k",
     "variants": [
       {
         "storage": "256GB",
-        "price": 26240000,
+        "price": 26990000,
         "oldPrice": 31990000,
-        "discount": "-17%"
+        "discount": "-16%"
       },
       {
         "storage": "512GB",
-        "price": 29990000,
-        "oldPrice": 35990000,
-        "discount": "-17%"
+        "price": 37990000,
+        "discount": ""
       }
     ],
     "specs": {
-      "screen": "Trong 6.9 inch & ngoài 4 inch, Dynamic AMOLED 2X 120Hz",
-      "camera": "Chính 50MP + Siêu rộng 12MP",
-      "chip": "Snapdragon 8 Elite for Galaxy",
-      "battery": "4.200 mAh, Sạc nhanh 25W"
+      "screen": "Chính 6.9\" & Phụ 4.1\" Dynamic AMOLED 2X",
+      "camera": "50MP + 12MP",
+      "chip": "Exynos 2600 (2nm)",
+      "battery": "4300mAh"
     },
     "colors": [
       {
-        "name": "Xanh Mint",
-        "hex": "#A7F3D0"
-      },
-      {
-        "name": "Tím Oải Hương",
-        "hex": "#C4B5FD"
-      },
-      {
-        "name": "Bạc Ánh Trăng",
-        "hex": "#D1D5DB"
-      },
-      {
-        "name": "Đen Titan",
-        "hex": "#1F2937"
+        "name": "Kem",
+        "hex": "#DED4C2"
       }
     ]
   },
   {
-    "id": "samsung-s26-fe",
-    "name": "Samsung Galaxy S26 FE 5G",
+    "id": "samsung-galaxy-z-flip7-5g",
+    "name": "Samsung Galaxy Z Flip7 5G",
     "brand": "Samsung",
-    "badge": "Trả góp 0%",
-    "image": "assets/images/phones/samsung/samsung-galaxy-s26-fe.avif",
+    "series": "Galaxy Fold",
+    "badge": "Chính hãng",
+    "image": "assets/images/phones/samsung/samsung-galaxy-z-flip7-red-thumb.jpg",
     "highlights": [
-      "6.7\" Full HD+ 120Hz",
-      "Galaxy AI"
+      "Chính 6.9\" & Phụ 4.1\" Super AMOLED",
+      "Exynos 2500 (3nm)"
     ],
-    "rating": 4.9,
-    "sold": "12,6k",
+    "variants": [
+      {
+        "storage": "256GB",
+        "price": 22990000,
+        "oldPrice": 28990000,
+        "discount": "-21%"
+      },
+      {
+        "storage": "512GB",
+        "price": 25990000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "Chính 6.9\" & Phụ 4.1\" Super AMOLED",
+      "camera": "50MP",
+      "chip": "Exynos 2500 (3nm)",
+      "battery": "4300mAh"
+    },
+    "colors": [
+      {
+        "name": "Đỏ",
+        "hex": "#A24346"
+      }
+    ]
+  },
+  {
+    "id": "samsung-galaxy-z-flip7-fe-5g",
+    "name": "Samsung Galaxy Z Flip7 FE 5G",
+    "brand": "Samsung",
+    "series": "Galaxy Fold",
+    "badge": "Chính hãng",
+    "image": "assets/images/phones/samsung/samsung-galaxy-z-flip7-fe-white-thumb.jpg",
+    "highlights": [
+      "Chính 6.7\" & Phụ 3.4\" AMOLED 120Hz",
+      "Exynos 2400"
+    ],
     "variants": [
       {
         "storage": "128GB",
-        "price": 18990000,
-        "oldPrice": 20990000,
+        "price": 17990000,
+        "oldPrice": 21990000,
+        "discount": "-18%"
+      },
+      {
+        "storage": "256GB",
+        "price": 19990000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "Chính 6.7\" & Phụ 3.4\" AMOLED 120Hz",
+      "camera": "50MP",
+      "chip": "Exynos 2400",
+      "battery": "4000mAh"
+    },
+    "colors": [
+      {
+        "name": "Trắng",
+        "hex": "#F1F0EC"
+      }
+    ]
+  },
+  {
+    "id": "samsung-galaxy-a57-5g",
+    "name": "Samsung Galaxy A57 5G",
+    "brand": "Samsung",
+    "series": "Galaxy A",
+    "badge": "Chính hãng",
+    "image": "assets/images/phones/samsung/samsung-galaxy-a57-5g-tim-thumb220734.jpg",
+    "highlights": [
+      "6.7\" Super AMOLED Plus 120Hz",
+      "Exynos 1680 (4nm)"
+    ],
+    "variants": [
+      {
+        "storage": "128GB",
+        "price": 11760000,
+        "oldPrice": 13490000,
+        "discount": "-13%"
+      },
+      {
+        "storage": "256GB",
+        "price": 15290000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "6.7\" Super AMOLED Plus 120Hz",
+      "camera": "50MP OIS",
+      "chip": "Exynos 1680 (4nm)",
+      "battery": "5000mAh, sạc 45W"
+    },
+    "colors": [
+      {
+        "name": "Tím",
+        "hex": "#8872A8"
+      }
+    ]
+  },
+  {
+    "id": "samsung-galaxy-a37-5g",
+    "name": "Samsung Galaxy A37 5G",
+    "brand": "Samsung",
+    "series": "Galaxy A",
+    "badge": "Chính hãng",
+    "image": "assets/images/phones/samsung/samsung-galaxy-a37-5g-trang-thumb215219.jpg",
+    "highlights": [
+      "6.7\" Super AMOLED 120Hz",
+      "Exynos 1480"
+    ],
+    "variants": [
+      {
+        "storage": "128GB",
+        "price": 10790000,
+        "oldPrice": 11490000,
+        "discount": "-6%"
+      },
+      {
+        "storage": "256GB",
+        "price": 13690000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "6.7\" Super AMOLED 120Hz",
+      "camera": "50MP OIS",
+      "chip": "Exynos 1480",
+      "battery": "5000mAh, sạc 45W"
+    },
+    "colors": [
+      {
+        "name": "Trắng",
+        "hex": "#F1F1EF"
+      }
+    ]
+  },
+  {
+    "id": "samsung-galaxy-a27",
+    "name": "Samsung Galaxy A27",
+    "brand": "Samsung",
+    "series": "Galaxy A",
+    "badge": "Chính hãng",
+    "image": "assets/images/phones/samsung/samsung-galaxy-a27-den-thumb000716.jpg",
+    "highlights": [
+      "6.7\" FHD+ Super AMOLED 120Hz",
+      "Exynos 1380+"
+    ],
+    "variants": [
+      {
+        "storage": "128GB",
+        "price": 8580000,
+        "oldPrice": 9090000,
+        "discount": "-6%"
+      },
+      {
+        "storage": "256GB",
+        "price": 9490000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "6.7\" FHD+ Super AMOLED 120Hz",
+      "camera": "50MP OIS",
+      "chip": "Exynos 1380+",
+      "battery": "5000mAh"
+    },
+    "colors": [
+      {
+        "name": "Đen",
+        "hex": "#222222"
+      }
+    ]
+  },
+  {
+    "id": "samsung-galaxy-a26-5g",
+    "name": "Samsung Galaxy A26 5G",
+    "brand": "Samsung",
+    "series": "Galaxy A",
+    "badge": "Chính hãng",
+    "image": "assets/images/phones/samsung/samsung-galaxy-a26-5g-black-thumbn.jpg",
+    "highlights": [
+      "6.7\" FHD+ Super AMOLED 120Hz",
+      "Exynos 1380"
+    ],
+    "variants": [
+      {
+        "storage": "128GB",
+        "price": 6590000,
+        "discount": ""
+      },
+      {
+        "storage": "256GB",
+        "price": 7400000,
+        "oldPrice": 8390000,
+        "discount": "-12%"
+      }
+    ],
+    "specs": {
+      "screen": "6.7\" FHD+ Super AMOLED 120Hz",
+      "camera": "50MP OIS",
+      "chip": "Exynos 1380",
+      "battery": "5000mAh"
+    },
+    "colors": [
+      {
+        "name": "Đen",
+        "hex": "#252525"
+      }
+    ]
+  },
+  {
+    "id": "samsung-galaxy-a18",
+    "name": "Samsung Galaxy A18",
+    "brand": "Samsung",
+    "series": "Galaxy A",
+    "badge": "Chính hãng",
+    "image": "assets/images/phones/samsung/samsung-galaxy-a18-black-thumb104405.jpg",
+    "highlights": [
+      "6.7\" FHD+ Super AMOLED 90Hz",
+      "Helio G100 Ultra"
+    ],
+    "variants": [
+      {
+        "storage": "128GB",
+        "price": 6590000,
+        "discount": ""
+      },
+      {
+        "storage": "256GB",
+        "price": 8290000,
+        "oldPrice": 8490000,
+        "discount": "-2%"
+      }
+    ],
+    "specs": {
+      "screen": "6.7\" FHD+ Super AMOLED 90Hz",
+      "camera": "50MP",
+      "chip": "Helio G100 Ultra",
+      "battery": "5000mAh"
+    },
+    "colors": [
+      {
+        "name": "Đen",
+        "hex": "#242424"
+      }
+    ]
+  },
+  {
+    "id": "samsung-galaxy-a17-5g",
+    "name": "Samsung Galaxy A17 5G",
+    "brand": "Samsung",
+    "series": "Galaxy A",
+    "badge": "Chính hãng",
+    "image": "assets/images/phones/samsung/galaxy-a17-5g-blue-thumbai.jpg",
+    "highlights": [
+      "6.7\" FHD+ Super AMOLED 90Hz",
+      "Exynos 1330 5G"
+    ],
+    "variants": [
+      {
+        "storage": "128GB",
+        "price": 7380000,
+        "oldPrice": 8790000,
+        "discount": "-16%"
+      },
+      {
+        "storage": "256GB",
+        "price": 8190000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "6.7\" FHD+ Super AMOLED 90Hz",
+      "camera": "50MP OIS",
+      "chip": "Exynos 1330 5G",
+      "battery": "5000mAh"
+    },
+    "colors": [
+      {
+        "name": "Xanh dương",
+        "hex": "#527FA6"
+      }
+    ]
+  },
+  {
+    "id": "samsung-galaxy-a17-lte",
+    "name": "Samsung Galaxy A17 LTE",
+    "brand": "Samsung",
+    "series": "Galaxy A",
+    "badge": "Chính hãng",
+    "image": "assets/images/phones/samsung/samsung-galaxy-a17-lte-den-thumb.jpg",
+    "highlights": [
+      "6.7\" FHD+ Super AMOLED 90Hz",
+      "Helio G99"
+    ],
+    "variants": [
+      {
+        "storage": "128GB",
+        "price": 5120000,
+        "oldPrice": 5690000,
         "discount": "-10%"
       },
       {
         "storage": "256GB",
-        "price": 20350000,
-        "oldPrice": 21990000,
-        "discount": "-7%"
+        "price": 5890000,
+        "discount": ""
       }
     ],
     "specs": {
-      "screen": "6.7 inch, Dynamic AMOLED 2X Full HD+, 120Hz",
-      "camera": "Chính 50MP OIS + Siêu rộng 12MP + Tele 8MP",
-      "chip": "Exynos 2600 8 nhân",
-      "battery": "5.000 mAh, Sạc nhanh 45W"
+      "screen": "6.7\" FHD+ Super AMOLED 90Hz",
+      "camera": "50MP",
+      "chip": "Helio G99",
+      "battery": "5000mAh"
     },
     "colors": [
       {
-        "name": "Xanh Mint",
-        "hex": "#A7F3D0"
+        "name": "Đen",
+        "hex": "#252525"
+      }
+    ]
+  },
+  {
+    "id": "samsung-galaxy-a08",
+    "name": "Samsung Galaxy A08",
+    "brand": "Samsung",
+    "series": "Galaxy A",
+    "badge": "Chính hãng",
+    "image": "assets/images/phones/samsung/samsung-galaxy-a08-xanh-den-thumbn103601.jpg",
+    "highlights": [
+      "6.7\" HD+ PLS LCD 90Hz",
+      "Helio G99+"
+    ],
+    "variants": [
+      {
+        "storage": "64GB",
+        "price": 4790000,
+        "discount": ""
       },
       {
-        "name": "Đen Titan",
-        "hex": "#1F2937"
+        "storage": "128GB",
+        "price": 5590000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "6.7\" HD+ PLS LCD 90Hz",
+      "camera": "50MP",
+      "chip": "Helio G99+",
+      "battery": "5000mAh"
+    },
+    "colors": [
+      {
+        "name": "Xanh đen",
+        "hex": "#34515B"
+      }
+    ]
+  },
+  {
+    "id": "samsung-galaxy-a07s",
+    "name": "Samsung Galaxy A07s",
+    "brand": "Samsung",
+    "series": "Galaxy A",
+    "badge": "Chính hãng",
+    "image": "assets/images/phones/samsung/samsung-galaxy-a07s-xanh-la-thumbn141334.jpg",
+    "highlights": [
+      "6.7\" HD+ PLS LCD 90Hz",
+      "Helio G99+"
+    ],
+    "variants": [
+      {
+        "storage": "64GB",
+        "price": 3770000,
+        "oldPrice": 4190000,
+        "discount": "-10%"
       },
       {
-        "name": "Bạc Ánh Trăng",
-        "hex": "#D1D5DB"
+        "storage": "128GB",
+        "price": 4290000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "6.7\" HD+ PLS LCD 90Hz",
+      "camera": "50MP",
+      "chip": "Helio G99+",
+      "battery": "5000mAh"
+    },
+    "colors": [
+      {
+        "name": "Xanh lá",
+        "hex": "#82A98D"
+      }
+    ]
+  },
+  {
+    "id": "samsung-galaxy-a07",
+    "name": "Samsung Galaxy A07",
+    "brand": "Samsung",
+    "series": "Galaxy A",
+    "badge": "Chính hãng",
+    "image": "assets/images/phones/samsung/samsung-galaxy-a07-black-thumbnew.jpg",
+    "highlights": [
+      "6.7\" HD+ PLS LCD 90Hz",
+      "Helio G99"
+    ],
+    "variants": [
+      {
+        "storage": "64GB",
+        "price": 3390000,
+        "oldPrice": 3890000,
+        "discount": "-13%"
+      },
+      {
+        "storage": "128GB",
+        "price": 3990000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "6.7\" HD+ PLS LCD 90Hz",
+      "camera": "50MP",
+      "chip": "Helio G99",
+      "battery": "5000mAh"
+    },
+    "colors": [
+      {
+        "name": "Đen",
+        "hex": "#252525"
       }
     ]
   },

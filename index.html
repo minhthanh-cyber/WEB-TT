@@ -178,7 +178,9 @@
                   stroke-width="2"
                   stroke-linecap="round"
                 >
-                  <path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5Z" />
+                  <path
+                    d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5Z"
+                  />
                 </svg>
                 <span data-theme-label="dark">Giao diện tối</span>
               </button>
@@ -197,7 +199,9 @@
                   stroke-width="2"
                   stroke-linecap="round"
                 >
-                  <path d="M3 17h18M5 17a7 7 0 0 1 14 0M12 3v3M5.64 6.64l2.12 2.12m8.48 0 2.12-2.12" />
+                  <path
+                    d="M3 17h18M5 17a7 7 0 0 1 14 0M12 3v3M5.64 6.64l2.12 2.12m8.48 0 2.12-2.12"
+                  />
                 </svg>
                 <span data-theme-label="system">Theo thiết bị</span>
               </button>
@@ -941,10 +945,7 @@
             const preference = option.dataset.themePreference;
             const label = option.querySelector("[data-theme-label]");
             if (label) label.textContent = labels[preference];
-            option.setAttribute(
-              "aria-label",
-              labels[preference],
-            );
+            option.setAttribute("aria-label", labels[preference]);
           });
           if (themeMenu) themeMenu.setAttribute("aria-label", labels.menu);
           if (themeMenuToggle) {
@@ -991,13 +992,19 @@
           });
 
           document.addEventListener("click", (event) => {
-            if (!themeMenu.contains(event.target) && !themeMenuToggle.contains(event.target)) {
+            if (
+              !themeMenu.contains(event.target) &&
+              !themeMenuToggle.contains(event.target)
+            ) {
               closeThemeMenu();
             }
           });
 
           document.addEventListener("keydown", (event) => {
-            if (event.key === "Escape" && !themeMenu.classList.contains("hidden")) {
+            if (
+              event.key === "Escape" &&
+              !themeMenu.classList.contains("hidden")
+            ) {
               closeThemeMenu();
               themeMenuToggle.focus();
             }
@@ -1012,13 +1019,9 @@
         const productGrid = document.getElementById("product-grid");
         if (productGrid) {
           const sizeProductImages = (root) => {
-            const images = root.matches?.(
-              'img[class~="group-hover:scale-105"]',
-            )
+            const images = root.matches?.('img[class~="group-hover:scale-105"]')
               ? [root]
-              : root.querySelectorAll(
-                  'img[class~="group-hover:scale-105"]',
-                );
+              : root.querySelectorAll('img[class~="group-hover:scale-105"]');
             images.forEach((image) => {
               image.classList.remove("w-full", "h-full");
               image.classList.add(
