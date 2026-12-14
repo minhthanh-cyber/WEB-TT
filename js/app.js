@@ -11,9 +11,741 @@ const selectedVariantIndex = {};
 const selectedColorIndex = {};
 let currentView = "home";
 let currentBlankTitle = "";
+let currentDetailProductId = null;
+let currentLanguage = "vi";
 let heroSlides = [];
 let heroIndex = 0;
 let heroTimer = null;
+
+const TRANSLATIONS = {
+  vi: {
+    "brand.homeLabel": "Về trang chủ Thanh Wind",
+    "site.title": "Thanh Wind - Danh mục Công nghệ",
+    "nav.mainLabel": "Điều hướng chính",
+    "nav.home": "Trang chủ",
+    "nav.phones": "Điện thoại",
+    "nav.news": "Tin tức",
+    "nav.community": "Cộng đồng",
+    "nav.more": "Khác",
+    "nav.techNews": "Tin tức công nghệ",
+    "nav.allNews": "Tất cả tin tức",
+    "nav.fanpage": "Fanpage",
+    "nav.openMenu": "Mở menu điều hướng",
+    "nav.closeMenu": "Đóng menu điều hướng",
+    "nav.mobileMenuLabel": "Menu điều hướng trên điện thoại",
+    "nav.backHome": "← Quay lại Trang chủ",
+    "brands.iphone": "iPhone",
+    "brands.samsung": "Samsung",
+    "brands.xiaomi": "Xiaomi",
+    "brands.vivo": "vivo",
+    "brands.oppo": "OPPO",
+    "pages.operations": "Đội ngũ vận hành",
+    "pages.teamIntro": "Giới thiệu đội ngũ",
+    "pages.organization": "Cơ cấu vận hành",
+    "pages.about": "Về chúng tôi",
+    "pages.mission": "Sứ mệnh",
+    "pages.history": "Lịch sử",
+    "pages.feedback": "Góp ý",
+    "pages.sendFeedback": "Gửi góp ý",
+    "pages.faq": "Câu hỏi thường gặp",
+    "theme.toggle": "Chuyển giao diện sáng hoặc tối",
+    "language.toggle": "Đổi ngôn ngữ",
+    "language.menuLabel": "Chọn ngôn ngữ",
+    "account.label": "Tài khoản",
+    "search.open": "Mở tìm kiếm",
+    "search.close": "Đóng tìm kiếm",
+    "search.clear": "Xóa từ khóa tìm kiếm",
+    "search.title": "Tìm kiếm sản phẩm",
+    "search.placeholder": "Tìm điện thoại, hãng hoặc thông số...",
+    "search.hint": "Kết quả được lọc trực tiếp trên danh sách sản phẩm.",
+    "hero.sectionLabel": "Sản phẩm nổi bật Thanh Wind",
+    "hero.explore": "Khám phá ngay",
+    "hero.previous": "Slide trước",
+    "hero.next": "Slide tiếp theo",
+    "hero.gotoSlide": "Chuyển tới slide {number}",
+    "hero.badge.xiaomi18": "Flagship mới",
+    "hero.description.xiaomi18": "Cụm camera Leica thế hệ mới, hiệu năng đỉnh cao và trải nghiệm flagship toàn diện.",
+    "hero.badge.xiaomi17": "Camera Leica 1 inch",
+    "hero.description.xiaomi17": "Cảm biến Leica 1 inch cùng ống kính Tele 200MP cho từng khung hình sắc nét.",
+    "hero.badge.oppo": "Camera Hasselblad",
+    "hero.description.oppo": "Thiết kế sang trọng và nhiếp ảnh chân dung Hasselblad đậm chất nghệ thuật.",
+    "hero.badge.vivo": "Ống kính ZEISS",
+    "hero.description.vivo": "Màn hình 1.5K 144Hz và chân dung chuẩn ZEISS cho trải nghiệm sống động.",
+    "hero.badge.hyperos": "Hệ điều hành mới",
+    "hero.description.hyperos": "Giao diện mượt mà, kết nối thông minh và tối ưu AI cho mọi thiết bị.",
+    "phones.title": "Điện thoại di động",
+    "phones.hint": "Chọn dung lượng ngay trên thẻ để cập nhật giá tức thì",
+    "products.count": "{count} sản phẩm",
+    "filters.allBrands": "Tất cả hãng",
+    "filters.price": "Mức giá:",
+    "filters.allPrices": "Tất cả mức giá",
+    "filters.under15": "Dưới 15 triệu",
+    "filters.from15To30": "Từ 15 - 30 triệu",
+    "filters.over30": "Trên 30 triệu",
+    "filters.sort": "Sắp xếp:",
+    "filters.featured": "Nổi bật nhất",
+    "filters.priceLowHigh": "Giá thấp → cao",
+    "filters.priceHighLow": "Giá cao → thấp",
+    "status.updating": "Trang đang được cập nhật. Vui lòng quay lại sau.",
+    "search.noResults": "Danh mục đang được cập nhật. Vui lòng quay lại sau.",
+    "modal.close": "Đóng bảng thông số",
+    "modal.version": "Phiên bản",
+    "modal.color": "Màu sắc:",
+    "modal.chooseColor": "Chọn màu sản phẩm",
+    "modal.screen": "Màn hình",
+    "modal.camera": "Camera",
+    "modal.chip": "Vi xử lý",
+    "modal.battery": "Pin & Sạc",
+    "modal.brand": "Hãng",
+    "product.official": "Chính hãng",
+    "product.specs": "Thông số →",
+    "product.colors": "Các màu sắc",
+    "footer.about": "Thanh Wind mang đến thông tin công nghệ, điện thoại nổi bật và trải nghiệm lựa chọn sản phẩm trực quan, dễ dàng.",
+    "footer.connect": "KẾT NỐI",
+    "footer.follow": "Theo dõi các kênh chính thức của Thanh Wind.",
+    "footer.facebook": "Facebook",
+    "footer.tiktok": "TikTok",
+    "footer.youtube": "YouTube",
+    "footer.email": "Email",
+    "footer.copyright": "© 2026 Thanh Wind. Đã đăng ký bản quyền.",
+    "footer.privacy": "CHÍNH SÁCH BẢO MẬT",
+    "footer.terms": "ĐIỀU KHOẢN SỬ DỤNG",
+    "footer.cookies": "CHÍNH SÁCH COOKIE",
+    "footer.backToTop": "Cuộn lên đầu trang",
+  },
+  en: {
+    "brand.homeLabel": "Go to Thanh Wind home",
+    "site.title": "Thanh Wind - Technology Catalog",
+    "nav.mainLabel": "Main navigation",
+    "nav.home": "Home",
+    "nav.phones": "Phones",
+    "nav.news": "News",
+    "nav.community": "Community",
+    "nav.more": "More",
+    "nav.techNews": "Technology News",
+    "nav.allNews": "All News",
+    "nav.fanpage": "Fan Page",
+    "nav.openMenu": "Open navigation menu",
+    "nav.closeMenu": "Close navigation menu",
+    "nav.mobileMenuLabel": "Mobile navigation menu",
+    "nav.backHome": "← Back to Home",
+    "brands.iphone": "iPhone",
+    "brands.samsung": "Samsung",
+    "brands.xiaomi": "Xiaomi",
+    "brands.vivo": "vivo",
+    "brands.oppo": "OPPO",
+    "pages.operations": "Operations Team",
+    "pages.teamIntro": "Meet the Team",
+    "pages.organization": "Organization Structure",
+    "pages.about": "About Us",
+    "pages.mission": "Our Mission",
+    "pages.history": "Our History",
+    "pages.feedback": "Feedback",
+    "pages.sendFeedback": "Send Feedback",
+    "pages.faq": "Frequently Asked Questions",
+    "theme.toggle": "Toggle light or dark mode",
+    "language.toggle": "Change language",
+    "language.menuLabel": "Choose a language",
+    "account.label": "Account",
+    "search.open": "Open search",
+    "search.close": "Close search",
+    "search.clear": "Clear search",
+    "search.title": "Search products",
+    "search.placeholder": "Search phones, brands, or specifications...",
+    "search.hint": "Results are filtered directly in the product list.",
+    "hero.sectionLabel": "Featured Thanh Wind products",
+    "hero.explore": "Explore Now",
+    "hero.previous": "Previous slide",
+    "hero.next": "Next slide",
+    "hero.gotoSlide": "Go to slide {number}",
+    "hero.badge.xiaomi18": "New Flagship",
+    "hero.description.xiaomi18": "Next-generation Leica cameras, top-tier performance, and a complete flagship experience.",
+    "hero.badge.xiaomi17": "1-inch Leica Camera",
+    "hero.description.xiaomi17": "A 1-inch Leica sensor and 200MP telephoto lens capture every frame in stunning detail.",
+    "hero.badge.oppo": "Hasselblad Camera",
+    "hero.description.oppo": "A refined design and artistic Hasselblad portrait photography.",
+    "hero.badge.vivo": "ZEISS Optics",
+    "hero.description.vivo": "A 1.5K 144Hz display and ZEISS portraits for a vivid experience.",
+    "hero.badge.hyperos": "New Operating System",
+    "hero.description.hyperos": "A smooth interface, smart connectivity, and AI optimization for every device.",
+    "phones.title": "Mobile Phones",
+    "phones.hint": "Choose storage on a card to update its price instantly",
+    "products.count": "{count} products",
+    "filters.allBrands": "All Brands",
+    "filters.price": "Price:",
+    "filters.allPrices": "All prices",
+    "filters.under15": "Under 15 million VND",
+    "filters.from15To30": "15–30 million VND",
+    "filters.over30": "Over 30 million VND",
+    "filters.sort": "Sort by:",
+    "filters.featured": "Featured",
+    "filters.priceLowHigh": "Price: low to high",
+    "filters.priceHighLow": "Price: high to low",
+    "status.updating": "This page is being updated. Please check back later.",
+    "search.noResults": "This category is being updated. Please check back later.",
+    "modal.close": "Close Specifications",
+    "modal.version": "Edition",
+    "modal.color": "Color:",
+    "modal.chooseColor": "Choose a product color",
+    "modal.screen": "Display",
+    "modal.camera": "Camera",
+    "modal.chip": "Processor",
+    "modal.battery": "Battery & Charging",
+    "modal.brand": "Brand",
+    "product.official": "Official",
+    "product.specs": "Specifications →",
+    "product.colors": "Available colors",
+    "footer.about": "Thanh Wind brings you technology news, standout phones, and an intuitive, easy product discovery experience.",
+    "footer.connect": "CONNECT",
+    "footer.follow": "Follow Thanh Wind's official channels.",
+    "footer.facebook": "Facebook",
+    "footer.tiktok": "TikTok",
+    "footer.youtube": "YouTube",
+    "footer.email": "Email",
+    "footer.copyright": "© 2026 Thanh Wind. All rights reserved.",
+    "footer.privacy": "PRIVACY POLICY",
+    "footer.terms": "TERMS OF USE",
+    "footer.cookies": "COOKIE POLICY",
+    "footer.backToTop": "Back to top",
+  },
+  zh: {
+    "brand.homeLabel": "返回 Thanh Wind 首页",
+    "site.title": "Thanh Wind - 科技产品目录",
+    "nav.mainLabel": "主导航",
+    "nav.home": "首页",
+    "nav.phones": "手机",
+    "nav.news": "资讯",
+    "nav.community": "社区",
+    "nav.more": "更多",
+    "nav.techNews": "科技资讯",
+    "nav.allNews": "全部资讯",
+    "nav.fanpage": "官方主页",
+    "nav.openMenu": "打开导航菜单",
+    "nav.closeMenu": "关闭导航菜单",
+    "nav.mobileMenuLabel": "移动端导航菜单",
+    "nav.backHome": "← 返回首页",
+    "brands.iphone": "iPhone",
+    "brands.samsung": "三星",
+    "brands.xiaomi": "小米",
+    "brands.vivo": "vivo",
+    "brands.oppo": "OPPO",
+    "pages.operations": "运营团队",
+    "pages.teamIntro": "团队介绍",
+    "pages.organization": "运营架构",
+    "pages.about": "关于我们",
+    "pages.mission": "我们的使命",
+    "pages.history": "发展历程",
+    "pages.feedback": "意见反馈",
+    "pages.sendFeedback": "提交反馈",
+    "pages.faq": "常见问题",
+    "theme.toggle": "切换浅色或深色模式",
+    "language.toggle": "切换语言",
+    "language.menuLabel": "选择语言",
+    "account.label": "账户",
+    "search.open": "打开搜索",
+    "search.close": "关闭搜索",
+    "search.clear": "清除搜索内容",
+    "search.title": "搜索产品",
+    "search.placeholder": "搜索手机、品牌或参数...",
+    "search.hint": "搜索结果会直接在产品列表中筛选。",
+    "hero.sectionLabel": "Thanh Wind 热门产品",
+    "hero.explore": "立即探索",
+    "hero.previous": "上一张幻灯片",
+    "hero.next": "下一张幻灯片",
+    "hero.gotoSlide": "跳转到第 {number} 张幻灯片",
+    "hero.badge.xiaomi18": "全新旗舰",
+    "hero.description.xiaomi18": "新一代徕卡影像、顶级性能，带来全面的旗舰体验。",
+    "hero.badge.xiaomi17": "1 英寸徕卡相机",
+    "hero.description.xiaomi17": "1 英寸徕卡传感器搭配 2 亿像素长焦镜头，定格清晰画面。",
+    "hero.badge.oppo": "哈苏影像",
+    "hero.description.oppo": "优雅设计与富有艺术感的哈苏人像摄影。",
+    "hero.badge.vivo": "蔡司光学",
+    "hero.description.vivo": "1.5K 144Hz 屏幕与蔡司人像，带来鲜活体验。",
+    "hero.badge.hyperos": "全新操作系统",
+    "hero.description.hyperos": "流畅界面、智能互联与 AI 优化，适配每一台设备。",
+    "phones.title": "智能手机",
+    "phones.hint": "在商品卡片上选择存储容量，即时更新价格",
+    "products.count": "{count} 款产品",
+    "filters.allBrands": "全部品牌",
+    "filters.price": "价格：",
+    "filters.allPrices": "全部价格",
+    "filters.under15": "低于 1500 万越南盾",
+    "filters.from15To30": "1500–3000 万越南盾",
+    "filters.over30": "高于 3000 万越南盾",
+    "filters.sort": "排序：",
+    "filters.featured": "热门推荐",
+    "filters.priceLowHigh": "价格从低到高",
+    "filters.priceHighLow": "价格从高到低",
+    "status.updating": "页面正在更新，请稍后再来。",
+    "search.noResults": "该分类正在更新，请稍后再来。",
+    "modal.close": "关闭参数表",
+    "modal.version": "版本",
+    "modal.color": "颜色：",
+    "modal.chooseColor": "选择产品颜色",
+    "modal.screen": "屏幕",
+    "modal.camera": "影像",
+    "modal.chip": "处理器",
+    "modal.battery": "电池与充电",
+    "modal.brand": "品牌",
+    "product.official": "正品",
+    "product.specs": "产品参数 →",
+    "product.colors": "可选颜色",
+    "footer.about": "Thanh Wind 为您带来科技资讯、热门手机，以及直观便捷的产品选购体验。",
+    "footer.connect": "关注我们",
+    "footer.follow": "关注 Thanh Wind 官方社交平台。",
+    "footer.facebook": "Facebook",
+    "footer.tiktok": "TikTok",
+    "footer.youtube": "YouTube",
+    "footer.email": "电子邮件",
+    "footer.copyright": "© 2026 Thanh Wind。保留所有权利。",
+    "footer.privacy": "隐私政策",
+    "footer.terms": "使用条款",
+    "footer.cookies": "Cookie 政策",
+    "footer.backToTop": "返回顶部",
+  },
+};
+
+const PAGE_TITLE_KEYS = {
+  "Tin tức công nghệ": "nav.techNews",
+  "Tất cả tin tức": "nav.allNews",
+  "Khác": "nav.more",
+  "Đội ngũ vận hành": "pages.operations",
+  "Giới thiệu đội ngũ": "pages.teamIntro",
+  "Cơ cấu vận hành": "pages.organization",
+  "Về chúng tôi": "pages.about",
+  "Sứ mệnh": "pages.mission",
+  "Lịch sử": "pages.history",
+  "Góp ý": "pages.feedback",
+  "Gửi góp ý": "pages.sendFeedback",
+  "Câu hỏi thường gặp": "pages.faq",
+  "Facebook Thanh Wind": "footer.facebook",
+  "TikTok Thanh Wind": "footer.tiktok",
+  "YouTube Thanh Wind": "footer.youtube",
+  "Email Thanh Wind": "footer.email",
+  "Chính sách bảo mật": "footer.privacy",
+  "Điều khoản sử dụng": "footer.terms",
+  "Chính sách cookie": "footer.cookies",
+};
+
+const PRODUCT_COLOR_TRANSLATIONS = {
+  en: {
+    "Titan Tự Nhiên": "Natural Titanium",
+    "Đỏ Ánh Kim": "Metallic Red",
+    "Đen Không Gian": "Space Black",
+    "Bạc Ánh Sao": "Starlight Silver",
+    "Cam Vũ Trụ": "Cosmic Orange",
+    "Xanh Đậm": "Deep Blue",
+    "Bạc": "Silver",
+    "Hồng Phai": "Soft Pink",
+    "Đen": "Black",
+    "Trắng": "White",
+    "Trắng Mây": "Cloud White",
+    "Vàng Nhạt": "Light Gold",
+    "Xanh Da Trời": "Sky Blue",
+    "Xanh Lá Xô Thơm": "Sage Green",
+    "Xanh Lam Khói": "Smoky Blue",
+    "Tím Oải Hương": "Lavender",
+    "Đen Titan": "Titanium Black",
+    "Xám Titan": "Titanium Gray",
+    "Xanh Băng": "Ice Blue",
+    "Bạc Ánh Trăng": "Moonlight Silver",
+    "Xanh Mint": "Mint Green",
+    "Đen Đá": "Stone Black",
+    "Trắng Sứ": "Porcelain White",
+    "Xanh Lục Bảo": "Emerald Green",
+    "Xanh Ánh Sao": "Starlight Green",
+    "Hồng Cát": "Sand Pink",
+    "Đen Thiên Thạch": "Meteorite Black",
+    "Bạc Ánh Kim": "Metallic Silver",
+    "Xanh Bạc Hà": "Mint Green",
+    "Trắng Ngọc Trai": "Pearl White",
+    "Xanh Bầu Trời": "Sky Blue",
+    "Xanh Thiên Thanh": "Azure Blue",
+    "Hồng Phấn": "Powder Pink",
+    "Xanh Biển Sâu": "Deep Ocean Blue",
+    "Xanh Obsidian": "Obsidian Blue",
+    "Bạc Tuyết": "Snow Silver",
+    "Trắng Phấn": "Chalk White",
+  },
+  zh: {
+    "Titan Tự Nhiên": "原色钛金属",
+    "Đỏ Ánh Kim": "金属红",
+    "Đen Không Gian": "深空黑",
+    "Bạc Ánh Sao": "星光银",
+    "Cam Vũ Trụ": "宇宙橙",
+    "Xanh Đậm": "深蓝色",
+    "Bạc": "银色",
+    "Hồng Phai": "淡粉色",
+    "Đen": "黑色",
+    "Trắng": "白色",
+    "Trắng Mây": "云白色",
+    "Vàng Nhạt": "浅金色",
+    "Xanh Da Trời": "天蓝色",
+    "Xanh Lá Xô Thơm": "鼠尾草绿",
+    "Xanh Lam Khói": "烟蓝色",
+    "Tím Oải Hương": "薰衣草紫",
+    "Đen Titan": "钛黑色",
+    "Xám Titan": "钛灰色",
+    "Xanh Băng": "冰蓝色",
+    "Bạc Ánh Trăng": "月光银",
+    "Xanh Mint": "薄荷绿",
+    "Đen Đá": "岩石黑",
+    "Trắng Sứ": "瓷白色",
+    "Xanh Lục Bảo": "翡翠绿",
+    "Xanh Ánh Sao": "星光绿",
+    "Hồng Cát": "沙粉色",
+    "Đen Thiên Thạch": "陨石黑",
+    "Bạc Ánh Kim": "金属银",
+    "Xanh Bạc Hà": "薄荷绿",
+    "Trắng Ngọc Trai": "珍珠白",
+    "Xanh Bầu Trời": "天空蓝",
+    "Xanh Thiên Thanh": "天青色",
+    "Hồng Phấn": "粉色",
+    "Xanh Biển Sâu": "深海蓝",
+    "Xanh Obsidian": "黑曜蓝",
+    "Bạc Tuyết": "雪银色",
+    "Trắng Phấn": "粉笔白",
+  },
+};
+
+const PRODUCT_BADGE_TRANSLATIONS = {
+  en: {
+    "Mới 2026": "New for 2026",
+    "Chip A19 Pro": "A19 Pro Chip",
+    "Trả góp 0%": "0% Financing",
+    "Màn hình gập": "Foldable Display",
+    "Siêu mỏng nhẹ": "Ultra-thin & Lightweight",
+    "Bán chạy": "Best Seller",
+    "Galaxy AI": "Galaxy AI",
+    "Gập cao cấp": "Premium Foldable",
+    "Gập thời trang": "Fashionable Foldable",
+    "Ống kính Leica": "Leica Lens",
+    "Màn hình 144Hz": "144Hz Display",
+    "Camera Leica": "Leica Camera",
+    "Flagship Leica 1\"": "Leica 1-inch Flagship",
+    "Camera Hasselblad": "Hasselblad Camera",
+    "Ống kính ZEISS": "ZEISS Optics",
+    "Vòng sáng Aura": "Aura Light Ring",
+    "Camera AI": "AI Camera",
+    "Siêu bền IP69K": "IP69K-Rated Durability",
+    "Gemini AI": "Gemini AI",
+    "Camera 1-inch": "1-inch Camera",
+  },
+  zh: {
+    "Mới 2026": "2026 新品",
+    "Chip A19 Pro": "A19 Pro 芯片",
+    "Trả góp 0%": "0% 分期",
+    "Màn hình gập": "折叠屏",
+    "Siêu mỏng nhẹ": "超薄轻巧",
+    "Bán chạy": "热销",
+    "Galaxy AI": "Galaxy AI",
+    "Gập cao cấp": "高端折叠屏",
+    "Gập thời trang": "时尚折叠屏",
+    "Ống kính Leica": "徕卡镜头",
+    "Màn hình 144Hz": "144Hz 屏幕",
+    "Camera Leica": "徕卡相机",
+    "Flagship Leica 1\"": "徕卡 1 英寸旗舰",
+    "Camera Hasselblad": "哈苏相机",
+    "Ống kính ZEISS": "蔡司镜头",
+    "Vòng sáng Aura": "Aura 环形补光灯",
+    "Camera AI": "AI 相机",
+    "Siêu bền IP69K": "IP69K 超强防护",
+    "Gemini AI": "Gemini AI",
+    "Camera 1-inch": "1 英寸相机",
+  },
+};
+
+const PRODUCT_TERM_TRANSLATIONS = {
+  en: {
+    "tản nhiệt buồng hơi": "vapor chamber cooling",
+    "khung nhôm nguyên khối": "unibody aluminum frame",
+    "pin dung lượng lớn": "large-capacity battery",
+    "pin lớn dùng cả ngày": "all-day battery",
+    "camera ois sắc nét": "sharp OIS camera",
+    "nhiều bộ lọc màu nghệ thuật": "a range of artistic color filters",
+    "sạc nhanh có dây": "wired fast charging",
+    "sạc không dây": "wireless charging",
+    "sạc USB-C": "USB-C charging",
+    "màn hình gập": "foldable display",
+    "hệ thống camera": "camera system",
+    "camera chính": "main camera",
+    "camera Leica": "Leica camera",
+    "camera chân dung AI": "AI portrait camera",
+    "camera kép": "dual camera",
+    "cụm camera": "camera module",
+    "góc siêu rộng": "ultra-wide",
+    "siêu rộng": "ultra-wide",
+    "góc rộng": "wide-angle",
+    "tele kép": "dual telephoto",
+    "tần số quét": "refresh rate",
+    "độ sáng tối đa": "peak brightness",
+    "hiển thị sắc nét": "crisp display",
+    "kháng nước bụi": "dust and water resistance",
+    "chống rơi vỡ": "drop resistance",
+    "hiệu năng đầu bảng": "top-tier performance",
+    "khởi điểm": "starting at",
+    "thiết kế siêu mỏng": "ultra-thin design",
+    "thiết kế mỏng nhẹ": "slim and lightweight design",
+    "trải nghiệm sống động": "vivid experience",
+    "chuẩn kháng nước": "water-resistance rating",
+    "silicon-carbon": "Silicon-Carbon",
+    "sạc siêu nhanh": "ultra-fast charging",
+    "sạc nhanh": "fast charging",
+    "khung viền": "frame",
+    "cảm biến": "sensor",
+    "ống kính": "lens",
+    "thế hệ mới": "next-generation",
+    "công nghệ": "technology",
+    "thiết kế": "design",
+    "hiệu năng": "performance",
+    "chân dung": "portrait",
+    "độ sáng": "brightness",
+    "màn hình": "display",
+    "camera": "camera",
+    "chip": "chip",
+    "pin lớn": "large battery",
+    "pin": "battery",
+    "kháng nước": "water resistance",
+    "bền bỉ": "durable",
+    "sắc nét": "sharp",
+    "mỏng nhẹ": "slim and lightweight",
+    "trong": "inner",
+    "ngoài": "outer",
+    "sạc": "charging",
+    "quay": "video recording",
+    "sau:": "Rear:",
+    "trước:": "Front:",
+    "chính": "main",
+    "tele": "telephoto",
+    "và": "and",
+    "hỗ trợ": "supports",
+  },
+  zh: {
+    "tản nhiệt buồng hơi": "VC液冷散热",
+    "khung nhôm nguyên khối": "一体式铝金属机身",
+    "pin dung lượng lớn": "大容量电池",
+    "pin lớn dùng cả ngày": "全天续航",
+    "camera ois sắc nét": "清晰 OIS 相机",
+    "nhiều bộ lọc màu nghệ thuật": "多种艺术风格滤镜",
+    "sạc nhanh có dây": "有线快充",
+    "sạc không dây": "无线充电",
+    "sạc USB-C": "USB-C 充电",
+    "màn hình gập": "折叠屏",
+    "hệ thống camera": "影像系统",
+    "camera chính": "主摄",
+    "camera Leica": "徕卡相机",
+    "camera chân dung AI": "AI 人像相机",
+    "camera kép": "双摄",
+    "cụm camera": "摄像头模组",
+    "góc siêu rộng": "超广角",
+    "siêu rộng": "超广角",
+    "góc rộng": "广角",
+    "tele kép": "双长焦",
+    "tần số quét": "刷新率",
+    "độ sáng tối đa": "峰值亮度",
+    "hiển thị sắc nét": "显示清晰",
+    "kháng nước bụi": "防尘防水",
+    "chống rơi vỡ": "抗摔",
+    "hiệu năng đầu bảng": "顶级性能",
+    "khởi điểm": "起步",
+    "thiết kế siêu mỏng": "超薄设计",
+    "thiết kế mỏng nhẹ": "轻薄设计",
+    "trải nghiệm sống động": "鲜活体验",
+    "chuẩn kháng nước": "防水等级",
+    "silicon-carbon": "硅碳",
+    "sạc siêu nhanh": "超级快充",
+    "sạc nhanh": "快充",
+    "khung viền": "边框",
+    "cảm biến": "传感器",
+    "ống kính": "镜头",
+    "thế hệ mới": "新一代",
+    "công nghệ": "技术",
+    "thiết kế": "设计",
+    "hiệu năng": "性能",
+    "chân dung": "人像",
+    "độ sáng": "亮度",
+    "màn hình": "屏幕",
+    "camera": "相机",
+    "chip": "芯片",
+    "pin lớn": "大电池",
+    "pin": "电池",
+    "kháng nước": "防水",
+    "bền bỉ": "耐用",
+    "sắc nét": "清晰",
+    "mỏng nhẹ": "轻薄",
+    "trong": "内屏",
+    "ngoài": "外屏",
+    "sạc": "充电",
+    "quay": "视频录制",
+    "sau:": "后置：",
+    "trước:": "前置：",
+    "chính": "主摄",
+    "tele": "长焦",
+    "và": "和",
+    "hỗ trợ": "支持",
+  },
+};
+
+const SORTED_PRODUCT_TERMS = Object.fromEntries(
+  Object.entries(PRODUCT_TERM_TRANSLATIONS).map(([language, terms]) => [
+    language,
+    Object.entries(terms).sort(([a], [b]) => b.length - a.length),
+  ]),
+);
+
+function translateProductText(value) {
+  const text = String(value ?? "");
+  if (currentLanguage === "vi") return text;
+
+  const badgeTranslation = PRODUCT_BADGE_TRANSLATIONS[currentLanguage]?.[text];
+  if (badgeTranslation) return badgeTranslation;
+
+  const terms = SORTED_PRODUCT_TERMS[currentLanguage] || [];
+  return terms.reduce(
+    (translated, [source, target]) =>
+      translated.replace(
+        new RegExp(
+          `(^|[^\\p{L}\\p{N}])${source.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?=$|[^\\p{L}\\p{N}])`,
+          "giu",
+        ),
+        (_, prefix) => `${prefix}${target}`,
+      ),
+    text,
+  );
+}
+
+function translateProductColorName(name) {
+  if (currentLanguage === "vi") return name;
+  return PRODUCT_COLOR_TRANSLATIONS[currentLanguage]?.[name] || name;
+}
+
+function t(key, values = {}) {
+  const message =
+    TRANSLATIONS[currentLanguage]?.[key] || TRANSLATIONS.vi[key] || key;
+  return message.replace(/\{(\w+)\}/g, (_, name) => values[name] ?? "");
+}
+
+function applyTranslations() {
+  document.querySelectorAll("[data-i18n]").forEach((element) => {
+    element.textContent = t(element.dataset.i18n);
+  });
+  document.querySelectorAll("[data-i18n-placeholder]").forEach((element) => {
+    element.setAttribute(
+      "placeholder",
+      t(element.dataset.i18nPlaceholder),
+    );
+  });
+  document.querySelectorAll("[data-i18n-aria-label]").forEach((element) => {
+    element.setAttribute(
+      "aria-label",
+      t(element.dataset.i18nAriaLabel),
+    );
+  });
+  const mobileMenuToggle = document.getElementById("mobile-menu-toggle");
+  if (mobileMenuToggle) {
+    const isOpen = mobileMenuToggle.getAttribute("aria-expanded") === "true";
+    mobileMenuToggle.setAttribute(
+      "aria-label",
+      t(isOpen ? "nav.closeMenu" : "nav.openMenu"),
+    );
+  }
+  document.querySelectorAll("[data-i18n-count]").forEach((element) => {
+    element.textContent = t(element.dataset.i18nCount, {
+      count: allProducts.length,
+    });
+  });
+
+  const langButton = document.getElementById("lang-toggle-btn");
+  if (langButton) {
+    langButton.textContent = {
+      vi: "VN",
+      en: "EN",
+      zh: "CN",
+    }[currentLanguage];
+  }
+  document.querySelectorAll("[data-language-choice]").forEach((option) => {
+    const isCurrent = option.dataset.languageChoice === currentLanguage;
+    option.classList.toggle("is-current", isCurrent);
+    option.setAttribute("aria-current", isCurrent ? "true" : "false");
+  });
+  const blankTitle = document.getElementById("blank-page-title");
+  if (blankTitle && currentView === "blank") {
+    blankTitle.textContent = t(
+      PAGE_TITLE_KEYS[currentBlankTitle] || "nav.more",
+    );
+  }
+}
+
+function setLanguage(language) {
+  currentLanguage = Object.prototype.hasOwnProperty.call(
+    TRANSLATIONS,
+    language,
+  )
+    ? language
+    : "vi";
+  document.documentElement.lang =
+    currentLanguage === "zh" ? "zh-CN" : currentLanguage;
+  localStorage.setItem("site_lang", currentLanguage);
+  applyTranslations();
+  renderBrandButtons();
+  renderProducts();
+  renderHero();
+  if (
+    currentDetailProductId &&
+    !document.getElementById("detail-modal")?.classList.contains("hidden")
+  ) {
+    openDetailModal(currentDetailProductId);
+  }
+}
+
+function initLanguageControl() {
+  const toggle = document.getElementById("lang-toggle-btn");
+  const menu = document.getElementById("lang-menu");
+  if (!toggle || !menu) return;
+
+  const storedLanguage = localStorage.getItem("site_lang");
+  currentLanguage = Object.prototype.hasOwnProperty.call(
+    TRANSLATIONS,
+    storedLanguage,
+  )
+    ? storedLanguage
+    : "vi";
+  localStorage.setItem("site_lang", currentLanguage);
+  document.documentElement.lang =
+    currentLanguage === "zh" ? "zh-CN" : currentLanguage;
+  applyTranslations();
+
+  const closeMenu = () => {
+    menu.classList.add("hidden");
+    toggle.setAttribute("aria-expanded", "false");
+  };
+
+  toggle.addEventListener("click", () => {
+    const isOpen = toggle.getAttribute("aria-expanded") === "true";
+    menu.classList.toggle("hidden", isOpen);
+    toggle.setAttribute("aria-expanded", String(!isOpen));
+  });
+
+  menu.querySelectorAll("[data-language-choice]").forEach((option) => {
+    option.addEventListener("click", () => {
+      setLanguage(option.dataset.languageChoice);
+      closeMenu();
+    });
+  });
+
+  document.addEventListener("click", (event) => {
+    if (!menu.contains(event.target) && !toggle.contains(event.target)) {
+      closeMenu();
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !menu.classList.contains("hidden")) {
+      closeMenu();
+      toggle.focus();
+    }
+  });
+}
 
 // 5 hãng được giữ lại theo đúng thứ tự yêu cầu
 const ALLOWED_BRANDS = ["Apple", "Samsung", "Xiaomi", "vivo", "OPPO"];
@@ -84,7 +816,14 @@ function getBrandLogo(brand) {
 
 function getBrandDisplayName(brand) {
   const norm = normalizeBrand(brand);
-  if (norm === "Apple") return "iPhone";
+  const translationKey = {
+    Apple: "brands.iphone",
+    Samsung: "brands.samsung",
+    Xiaomi: "brands.xiaomi",
+    vivo: "brands.vivo",
+    OPPO: "brands.oppo",
+  }[norm];
+  if (translationKey) return t(translationKey);
   return norm || brand;
 }
 
@@ -170,13 +909,15 @@ function splitSpecLines(value) {
 }
 
 function renderSpecColumn(iconKey, label, value) {
-  const lines = splitSpecLines(value);
+  const lines = splitSpecLines(value || t("status.updating"));
   return `
     <div class="spec-column flex flex-col items-start text-left">
       <span class="spec-icon">${SPEC_ICONS[iconKey]}</span>
       <span class="mt-3 text-xs font-semibold text-slate-500 dark:text-slate-400">${label}</span>
       <div class="mt-1.5 space-y-1 text-sm font-semibold leading-snug text-slate-900 dark:text-slate-100">
-        ${lines.map((line) => `<p>${line}</p>`).join("")}
+        ${lines
+          .map((line) => `<p>${escapeHtml(translateProductText(line))}</p>`)
+          .join("")}
       </div>
     </div>
   `;
@@ -247,14 +988,14 @@ function initHeaderControls() {
     if (!mobileMenuToggle || !mobileMenuPanel) return;
     mobileMenuPanel.classList.add("hidden");
     mobileMenuToggle.setAttribute("aria-expanded", "false");
-    mobileMenuToggle.setAttribute("aria-label", "Mở menu điều hướng");
+    mobileMenuToggle.setAttribute("aria-label", t("nav.openMenu"));
   };
 
   const openMobileMenu = () => {
     if (!mobileMenuToggle || !mobileMenuPanel) return;
     mobileMenuPanel.classList.remove("hidden");
     mobileMenuToggle.setAttribute("aria-expanded", "true");
-    mobileMenuToggle.setAttribute("aria-label", "Đóng menu điều hướng");
+    mobileMenuToggle.setAttribute("aria-label", t("nav.closeMenu"));
   };
 
   const closeSearch = () => {
@@ -426,46 +1167,41 @@ function getHeroSlides() {
     {
       image: "assets/images/banner/Xiaomi 18 Pro series.jpg",
       mobilePosition: "center 30%",
-      badge: "Flagship Mới",
+      badgeKey: "hero.badge.xiaomi18",
       title: "Xiaomi 18 Pro Series",
-      description:
-        "Cụm camera Leica thế hệ mới, hiệu năng đỉnh cao và trải nghiệm flagship toàn diện.",
+      descriptionKey: "hero.description.xiaomi18",
       brand: "Xiaomi",
     },
     {
       image: "assets/images/banner/xiaomi-17-ultra-backround.webp",
       mobilePosition: "72% 35%",
-      badge: "Camera Leica 1\"",
+      badgeKey: "hero.badge.xiaomi17",
       title: "Xiaomi 17 Ultra 5G",
-      description:
-        "Cảm biến Leica 1-inch cùng ống kính Tele 200MP cho từng khung hình sắc nét.",
+      descriptionKey: "hero.description.xiaomi17",
       brand: "Xiaomi",
     },
     {
       image: "assets/images/banner/OPPO Find X10 series.jpg",
       mobilePosition: "68% 32%",
-      badge: "Hasselblad Camera",
+      badgeKey: "hero.badge.oppo",
       title: "OPPO Find X10 Series",
-      description:
-        "Thiết kế sang trọng và nhiếp ảnh chân dung Hasselblad đậm chất nghệ thuật.",
+      descriptionKey: "hero.description.oppo",
       brand: "OPPO",
     },
     {
       image: "assets/images/banner/Vivo X500 series.jpg",
       mobilePosition: "66% 34%",
-      badge: "Ống kính ZEISS",
+      badgeKey: "hero.badge.vivo",
       title: "vivo X500 Series",
-      description:
-        "Màn hình 1.5K 144Hz và chân dung chuẩn ZEISS cho trải nghiệm sống động.",
+      descriptionKey: "hero.description.vivo",
       brand: "vivo",
     },
     {
       image: "assets/images/banner/HyperOS 4.jpg",
       mobilePosition: "58% 32%",
-      badge: "Hệ điều hành mới",
+      badgeKey: "hero.badge.hyperos",
       title: "Xiaomi HyperOS 4",
-      description:
-        "Giao diện mượt mà, kết nối thông minh và tối ưu AI cho mọi thiết bị.",
+      descriptionKey: "hero.description.hyperos",
       brand: "Xiaomi",
     },
   ];
@@ -500,8 +1236,14 @@ function showHeroSlide(index) {
   const dots = document.querySelectorAll(".hero-dot");
 
   if (title) title.textContent = slide.title;
-  if (badge) badge.textContent = slide.badge;
-  if (description) description.textContent = slide.description;
+  if (badge) {
+    badge.dataset.i18n = slide.badgeKey;
+    badge.textContent = t(slide.badgeKey);
+  }
+  if (description) {
+    description.dataset.i18n = slide.descriptionKey;
+    description.textContent = t(slide.descriptionKey);
+  }
   slides.forEach((element, slideIndex) => {
     element.classList.toggle("active", slideIndex === heroIndex);
   });
@@ -531,7 +1273,7 @@ function renderHero() {
     dots.innerHTML = heroSlides
       .map(
         (_, index) =>
-          `<button type="button" class="hero-dot ${index === heroIndex ? "active" : ""}" data-slide="${index}" aria-label="Chuyển tới slide ${index + 1}"></button>`,
+          `<button type="button" class="hero-dot ${index === heroIndex ? "active" : ""}" data-slide="${index}" aria-label="${t("hero.gotoSlide", { number: index + 1 })}"></button>`,
       )
       .join("");
     dots.querySelectorAll("[data-slide]").forEach((dot) => {
@@ -583,7 +1325,9 @@ function switchView(view, scrollToPhones = false, blankTitle = "") {
   if (phones) phones.classList.toggle("hidden", currentView !== "phones");
   if (blankPage) blankPage.classList.toggle("hidden", currentView !== "blank");
   if (blankTitleElement && currentView === "blank") {
-    blankTitleElement.textContent = currentBlankTitle;
+    blankTitleElement.textContent = t(
+      PAGE_TITLE_KEYS[currentBlankTitle] || "nav.more",
+    );
   }
   updateViewNavigation();
 
@@ -620,12 +1364,12 @@ function renderBrandButtons() {
 
   const allItem = {
     value: "ALL",
-    label: "Tất cả hãng",
+    label: t("filters.allBrands"),
     count: allProducts.length,
   };
   const brandItems = ALLOWED_BRANDS.map((b) => ({
     value: b,
-    label: b === "Apple" ? "iPhone" : b,
+    label: t(`brands.${b === "Apple" ? "iphone" : b.toLowerCase()}`),
     count: allProducts.filter((p) => normalizeBrand(p.brand) === b).length,
   }));
 
@@ -646,7 +1390,7 @@ function renderBrandButtons() {
       >
         ${getBrandLogo(allItem.value)}
         <span class="brand-all-copy">
-          <span>${allItem.label}</span>
+          <span data-i18n="filters.allBrands">${allItem.label}</span>
           <span class="brand-all-count">(${allItem.count})</span>
         </span>
       </button>
@@ -741,13 +1485,13 @@ function renderProducts() {
 
   const countBadge = document.getElementById("product-count");
   if (countBadge) {
-    countBadge.textContent = `${filtered.length} sản phẩm`;
+    countBadge.textContent = t("products.count", { count: filtered.length });
   }
 
   if (filtered.length === 0) {
     grid.innerHTML = `
       <div class="col-span-full">
-        ${statusMessage("Danh mục đang được cập nhật. Vui lòng quay lại sau.")}
+        ${statusMessage(t("search.noResults"))}
       </div>
     `;
     return;
@@ -769,7 +1513,9 @@ function renderProducts() {
             <!-- Nhãn nổi bật & Logo hãng -->
             <div class="flex items-center justify-between gap-2 mb-3">
               <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-blue-50 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300">
-                ${product.badge || "Chính hãng"}
+                ${escapeHtml(
+                  translateProductText(product.badge || t("product.official")),
+                )}
               </span>
               <span class="inline-flex items-center gap-1.5 text-[11px] font-bold text-slate-700 dark:text-blue-200">
                 ${getBrandLogo(product.brand)}
@@ -797,7 +1543,7 @@ function renderProducts() {
                 .map(
                   (tag) => `
                   <span class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-100 text-slate-800 dark:bg-slate-900 dark:text-slate-200 border border-slate-200/70 dark:border-blue-500/20">
-                    ${tag}
+                    ${escapeHtml(translateProductText(tag))}
                   </span>
                 `,
                 )
@@ -813,15 +1559,15 @@ function renderProducts() {
               ${product.name}
             </h3>
 
-            <div class="product-color-swatches mt-2" aria-label="Các màu sắc">
+            <div class="product-color-swatches mt-2" aria-label="${t("product.colors")}">
               ${getProductColors(product)
                 .map(
                   (color) => `
                     <span
                       class="product-color-swatch"
                       style="--swatch-color: ${color.hex}"
-                      title="${escapeHtml(color.name)}"
-                      aria-label="${escapeHtml(color.name)}"
+                      title="${escapeHtml(translateProductColorName(color.name))}"
+                      aria-label="${escapeHtml(translateProductColorName(color.name))}"
                     ></span>
                   `,
                 )
@@ -878,7 +1624,7 @@ function renderProducts() {
                 onclick="openDetailModal('${product.id}')"
                 class="font-bold text-blue-600 dark:text-blue-400 hover:underline cursor-pointer"
               >
-                Thông số →
+                ${t("product.specs")}
               </button>
             </div>
           </div>
@@ -900,6 +1646,7 @@ window.openDetailModal = function (productId) {
   const product = allProducts.find((p) => p.id === productId);
   const modal = document.getElementById("detail-modal");
   if (!product || !modal) return;
+  currentDetailProductId = product.id;
 
   const activeIdx = selectedVariantIndex[product.id] || 0;
   const currentVariant =
@@ -939,7 +1686,7 @@ window.openDetailModal = function (productId) {
         </div>
         <div class="text-center sm:text-left">
           <span class="inline-block px-2.5 py-0.5 rounded-md text-xs font-bold bg-blue-600 text-white mb-1.5">
-            Phiên bản ${currentVariant.storage || ""}
+            ${t("modal.version")} ${currentVariant.storage || ""}
           </span>
           <div class="text-2xl font-extrabold text-red-600 dark:text-rose-400">
             ${formatPrice(currentVariant.price || 0)}
@@ -954,13 +1701,13 @@ window.openDetailModal = function (productId) {
               ? `
                 <div class="mt-2">
                   <p class="text-xs font-medium text-slate-600 dark:text-slate-300">
-                    Màu sắc:
-                    <span id="modal-selected-color" class="font-bold text-slate-900 dark:text-white">${escapeHtml(selectedColor.name)}</span>
+                    ${t("modal.color")}
+                    <span id="modal-selected-color" class="font-bold text-slate-900 dark:text-white">${escapeHtml(translateProductColorName(selectedColor.name))}</span>
                   </p>
                   <div
                     class="modal-color-options mt-2 flex flex-wrap items-center justify-center sm:justify-start gap-2.5"
                     role="group"
-                    aria-label="Chọn màu sản phẩm"
+                    aria-label="${t("modal.chooseColor")}"
                   >
                     ${productColors
                       .map(
@@ -970,8 +1717,8 @@ window.openDetailModal = function (productId) {
                             class="modal-color-swatch${color.index === selectedColor.index ? " is-active" : ""}"
                             style="--swatch-color: ${color.hex}"
                             data-color-index="${color.index}"
-                            title="${escapeHtml(color.name)}"
-                            aria-label="${escapeHtml(color.name)}"
+                            title="${escapeHtml(translateProductColorName(color.name))}"
+                            aria-label="${escapeHtml(translateProductColorName(color.name))}"
                             aria-pressed="${color.index === selectedColor.index}"
                             onclick="selectProductColor('${product.id}', ${color.index})"
                           ></button>
@@ -987,10 +1734,10 @@ window.openDetailModal = function (productId) {
       </div>
 
       <div class="modal-spec-grid grid grid-cols-2 sm:grid-cols-4 gap-3.5 sm:gap-5 text-black dark:text-white">
-        ${renderSpecColumn("screen", "Màn hình", specs.screen)}
-        ${renderSpecColumn("camera", "Camera", specs.camera)}
-        ${renderSpecColumn("chip", "Vi xử lý", specs.chip)}
-        ${renderSpecColumn("battery", "Pin & Sạc", specs.battery)}
+        ${renderSpecColumn("screen", t("modal.screen"), specs.screen)}
+        ${renderSpecColumn("camera", t("modal.camera"), specs.camera)}
+        ${renderSpecColumn("chip", t("modal.chip"), specs.chip)}
+        ${renderSpecColumn("battery", t("modal.battery"), specs.battery)}
       </div>
     `;
   }
@@ -1011,7 +1758,11 @@ window.selectProductColor = function (productId, colorIndex) {
 
   selectedColorIndex[product.id] = selectedColor.index;
   const selectedColorLabel = modalBody.querySelector("#modal-selected-color");
-  if (selectedColorLabel) selectedColorLabel.textContent = selectedColor.name;
+  if (selectedColorLabel) {
+    selectedColorLabel.textContent = translateProductColorName(
+      selectedColor.name,
+    );
+  }
 
   const glow = modalBody.querySelector(".modal-product-glow");
   if (glow) {
@@ -1113,6 +1864,7 @@ function initModalEvents() {
 // 5. KHỞI TẠO ỨNG DỤNG
 // ============================================================
 async function initApp() {
+  initLanguageControl();
   initTheme();
   initHeaderControls();
   switchView("home");
@@ -1167,7 +1919,7 @@ async function initApp() {
     if (grid) {
       grid.innerHTML = `
         <div class="col-span-full">
-          ${statusMessage("Danh mục đang được cập nhật. Vui lòng quay lại sau.")}
+          ${statusMessage(t("status.updating"))}
         </div>
       `;
     }
