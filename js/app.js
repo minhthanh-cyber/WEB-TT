@@ -8,6 +8,7 @@ let selectedPrice = "ALL";
 let selectedSort = "featured";
 let searchQuery = "";
 const selectedVariantIndex = {};
+const selectedColorIndex = {};
 let currentView = "home";
 let currentBlankTitle = "";
 let heroSlides = [];
@@ -89,6 +90,42 @@ function getBrandDisplayName(brand) {
 
 function formatPrice(price) {
   return Number(price).toLocaleString("vi-VN") + "đ";
+}
+
+function escapeHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g, (character) => {
+    const entities = {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;",
+    };
+    return entities[character];
+  });
+}
+
+function getProductColors(product) {
+  return (Array.isArray(product.colors) ? product.colors : [])
+    .map((color, index) => {
+      const hex = String(color?.hex || "");
+      if (!/^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(hex) || !color?.name) {
+        return null;
+      }
+      return { ...color, hex, index };
+    })
+    .filter(Boolean);
+}
+
+function getColorRgba(hex, alpha) {
+  const normalizedHex =
+    hex.length === 4
+      ? `#${hex[1]}${hex[1]}${hex[2]}${hex[2]}${hex[3]}${hex[3]}`
+      : hex;
+  const red = parseInt(normalizedHex.slice(1, 3), 16);
+  const green = parseInt(normalizedHex.slice(3, 5), 16);
+  const blue = parseInt(normalizedHex.slice(5, 7), 16);
+  return `rgba(${red}, ${green}, ${blue}, ${alpha})`;
 }
 
 const SPEC_ICONS = {
@@ -774,6 +811,21 @@ function renderProducts() {
               ${product.name}
             </h3>
 
+            <div class="product-color-swatches mt-2" aria-label="Các màu sắc">
+              ${getProductColors(product)
+                .map(
+                  (color) => `
+                    <span
+                      class="product-color-swatch"
+                      style="--swatch-color: ${color.hex}"
+                      title="${escapeHtml(color.name)}"
+                      aria-label="${escapeHtml(color.name)}"
+                    ></span>
+                  `,
+                )
+                .join("")}
+            </div>
+
             <!-- Nút chọn dung lượng bộ nhớ -->
             <div class="flex flex-wrap gap-1.5 mt-2.5">
               ${(product.variants || [])
@@ -850,6 +902,13 @@ window.openDetailModal = function (productId) {
   const activeIdx = selectedVariantIndex[product.id] || 0;
   const currentVariant =
     product.variants?.[activeIdx] || product.variants?.[0] || {};
+  const productColors = getProductColors(product);
+  const selectedColor =
+    productColors.find(
+      (color) => color.index === selectedColorIndex[product.id],
+    ) ||
+    productColors[0];
+  if (selectedColor) selectedColorIndex[product.id] = selectedColor.index;
   const specs = product.specs || {};
   const displayBrand = getBrandDisplayName(product.brand);
 
@@ -866,8 +925,15 @@ window.openDetailModal = function (productId) {
   if (modalBody) {
     modalBody.innerHTML = `
       <div class="flex flex-col sm:flex-row items-center gap-4 p-3 rounded-2xl bg-slate-50/80 dark:bg-slate-900/70 border border-slate-200/80 dark:border-blue-500/20">
-        <div class="w-28 h-28 rounded-xl bg-white p-2 flex items-center justify-center shrink-0">
-          <img src="${product.image}" alt="${product.name}" onerror="this.onerror=null; this.src='${fallbackPhoneSvg}';" class="w-full h-full object-contain" />
+        <div class="modal-product-image-wrap relative w-32 h-32 shrink-0">
+          <div
+            class="modal-product-glow"
+            style="--product-glow: ${selectedColor ? getColorRgba(selectedColor.hex, 0.38) : "transparent"}"
+            aria-hidden="true"
+          ></div>
+          <div class="absolute inset-2 z-10 rounded-xl bg-white/90 p-2 flex items-center justify-center">
+            <img src="${product.image}" alt="${product.name}" onerror="this.onerror=null; this.src='${fallbackPhoneSvg}';" class="w-full h-full object-contain" />
+          </div>
         </div>
         <div class="text-center sm:text-left">
           <span class="inline-block px-2.5 py-0.5 rounded-md text-xs font-bold bg-blue-600 text-white mb-1.5">
@@ -879,6 +945,40 @@ window.openDetailModal = function (productId) {
           ${
             currentVariant.oldPrice
               ? `<div class="text-xs text-slate-400 line-through mt-0.5">${formatPrice(currentVariant.oldPrice)}</div>`
+              : ""
+          }
+          ${
+            productColors.length
+              ? `
+                <div class="mt-2">
+                  <p class="text-xs font-medium text-slate-600 dark:text-slate-300">
+                    Màu sắc:
+                    <span id="modal-selected-color" class="font-bold text-slate-900 dark:text-white">${escapeHtml(selectedColor.name)}</span>
+                  </p>
+                  <div
+                    class="modal-color-options mt-2 flex flex-wrap items-center justify-center sm:justify-start gap-2.5"
+                    role="group"
+                    aria-label="Chọn màu sản phẩm"
+                  >
+                    ${productColors
+                      .map(
+                        (color) => `
+                          <button
+                            type="button"
+                            class="modal-color-swatch${color.index === selectedColor.index ? " is-active" : ""}"
+                            style="--swatch-color: ${color.hex}"
+                            data-color-index="${color.index}"
+                            title="${escapeHtml(color.name)}"
+                            aria-label="${escapeHtml(color.name)}"
+                            aria-pressed="${color.index === selectedColor.index}"
+                            onclick="selectProductColor('${product.id}', ${color.index})"
+                          ></button>
+                        `,
+                      )
+                      .join("")}
+                  </div>
+                </div>
+              `
               : ""
           }
         </div>
@@ -895,6 +995,36 @@ window.openDetailModal = function (productId) {
 
   modal.classList.remove("hidden");
   modal.classList.add("flex");
+};
+
+window.selectProductColor = function (productId, colorIndex) {
+  const product = allProducts.find((item) => item.id === productId);
+  if (!product) return;
+
+  const selectedColor = getProductColors(product).find(
+    (color) => color.index === colorIndex,
+  );
+  const modalBody = document.getElementById("modal-body");
+  if (!selectedColor || !modalBody) return;
+
+  selectedColorIndex[product.id] = selectedColor.index;
+  const selectedColorLabel = modalBody.querySelector("#modal-selected-color");
+  if (selectedColorLabel) selectedColorLabel.textContent = selectedColor.name;
+
+  const glow = modalBody.querySelector(".modal-product-glow");
+  if (glow) {
+    glow.style.setProperty(
+      "--product-glow",
+      getColorRgba(selectedColor.hex, 0.38),
+    );
+  }
+
+  modalBody.querySelectorAll(".modal-color-swatch").forEach((button) => {
+    const isSelected =
+      Number(button.dataset.colorIndex) === selectedColor.index;
+    button.classList.toggle("is-active", isSelected);
+    button.setAttribute("aria-pressed", String(isSelected));
+  });
 };
 
 function initModalEvents() {

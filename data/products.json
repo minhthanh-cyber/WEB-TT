@@ -5,7 +5,10 @@
     "brand": "Apple",
     "badge": "Mới 2026",
     "image": "assets/images/phones/apple/iphone-18-pro-max.jpg",
-    "highlights": ["6.9\" Super Retina XDR", "Chip A20 Pro"],
+    "highlights": [
+      "6.9\" Super Retina XDR",
+      "Chip A20 Pro"
+    ],
     "rating": 4.9,
     "sold": "138,8k",
     "variants": [
@@ -33,7 +36,25 @@
       "camera": "Chính 48MP + Góc rộng 48MP + Tele 5x 48MP",
       "chip": "Apple A20 Pro 6 nhân",
       "battery": "Sạc nhanh, MagSafe và sạc không dây Qi2"
-    }
+    },
+    "colors": [
+      {
+        "name": "Titan Tự Nhiên",
+        "hex": "#B6B0A6"
+      },
+      {
+        "name": "Đỏ Ánh Kim",
+        "hex": "#8B1E2B"
+      },
+      {
+        "name": "Đen Không Gian",
+        "hex": "#1C1C1E"
+      },
+      {
+        "name": "Bạc Ánh Sao",
+        "hex": "#E5E7EB"
+      }
+    ]
   },
   {
     "id": "iphone-17-pro",
@@ -41,7 +62,10 @@
     "name": "iPhone 17 Pro",
     "badge": "Chip A19 Pro",
     "image": "assets/images/phones/apple/iphone-17-pro.jpg",
-    "highlights": ["6.3\" Super Retina XDR 120Hz", "Chip A19 Pro · 12GB RAM"],
+    "highlights": [
+      "6.3\" Super Retina XDR 120Hz",
+      "Chip A19 Pro · 12GB RAM"
+    ],
     "variants": [
       {
         "storage": "256GB",
@@ -63,7 +87,21 @@
       "camera": "Sau: 48MP Chính + 48MP Tele + 48MP Góc siêu rộng | Trước: 18MP Center Stage",
       "chip": "Apple A19 Pro (3 nm), RAM 12GB, iOS 26, Apple Intelligence",
       "battery": "3.988 mAh, sạc nhanh 25W, khung nhôm nguyên khối tản nhiệt buồng hơi, IP68"
-    }
+    },
+    "colors": [
+      {
+        "name": "Cam Vũ Trụ",
+        "hex": "#D96B27"
+      },
+      {
+        "name": "Xanh Đậm",
+        "hex": "#1E3A5F"
+      },
+      {
+        "name": "Bạc",
+        "hex": "#E5E7EB"
+      }
+    ]
   },
   {
     "id": "iphone-17e",
@@ -71,7 +109,10 @@
     "name": "iPhone 17e",
     "badge": "Mới 2026",
     "image": "assets/images/phones/apple/iphone-17e.jpg",
-    "highlights": ["6.1\" Super Retina XDR OLED", "Chip A19 · Khởi điểm 256GB"],
+    "highlights": [
+      "6.1\" Super Retina XDR OLED",
+      "Chip A19 · Khởi điểm 256GB"
+    ],
     "variants": [
       {
         "storage": "256GB",
@@ -93,7 +134,21 @@
       "camera": "Sau: 48MP Fusion (Zoom 2x) | Trước: 12MP, quay 4K Dolby Vision 60fps",
       "chip": "Apple A19, RAM 8GB, modem C1X, iOS 26, Apple Intelligence",
       "battery": "4.005 mAh, sạc USB-C & MagSafe 15W, chuẩn kháng nước IP68"
-    }
+    },
+    "colors": [
+      {
+        "name": "Hồng Phai",
+        "hex": "#FBCFE8"
+      },
+      {
+        "name": "Đen",
+        "hex": "#1F2937"
+      },
+      {
+        "name": "Trắng",
+        "hex": "#F9FAFB"
+      }
+    ]
   },
   {
     "id": "iphone-18-pro",
@@ -101,7 +156,10 @@
     "brand": "Apple",
     "badge": "Trả góp 0%",
     "image": "assets/images/phones/apple/iphone-18-pro.jpg",
-    "highlights": ["6.3\" ProMotion 120Hz", "Chip A20 Pro"],
+    "highlights": [
+      "6.3\" ProMotion 120Hz",
+      "Chip A20 Pro"
+    ],
     "rating": 4.9,
     "sold": "10,5k",
     "variants": [
@@ -123,7 +181,25 @@
       "camera": "Chính 48MP + Góc rộng 48MP + Tele 5x 48MP",
       "chip": "Apple A20 Pro 6 nhân",
       "battery": "Sạc nhanh, MagSafe và sạc không dây Qi2"
-    }
+    },
+    "colors": [
+      {
+        "name": "Đỏ Ánh Kim",
+        "hex": "#8B1E2B"
+      },
+      {
+        "name": "Titan Tự Nhiên",
+        "hex": "#B6B0A6"
+      },
+      {
+        "name": "Đen Không Gian",
+        "hex": "#1C1C1E"
+      },
+      {
+        "name": "Bạc Ánh Sao",
+        "hex": "#E5E7EB"
+      }
+    ]
   },
   {
     "id": "iphone-duo",
@@ -131,8 +207,11 @@
     "brand": "Apple",
     "badge": "Màn hình gập",
     "image": "assets/images/phones/apple/iphone-duo.jpg",
-    "highlights": ["Trong 7.6\" & Ngoài 5.4\"", "Super Retina XDR"],
-    "rating": 5.0,
+    "highlights": [
+      "Trong 7.6\" & Ngoài 5.4\"",
+      "Super Retina XDR"
+    ],
+    "rating": 5,
     "sold": "3,7k",
     "variants": [
       {
@@ -153,7 +232,25 @@
       "camera": "Hệ thống camera kép 48MP",
       "chip": "Apple A20 Pro 6 nhân",
       "battery": "Pin bền bỉ, sạc nhanh và MagSafe"
-    }
+    },
+    "colors": [
+      {
+        "name": "Titan Tự Nhiên",
+        "hex": "#B6B0A6"
+      },
+      {
+        "name": "Đỏ Ánh Kim",
+        "hex": "#8B1E2B"
+      },
+      {
+        "name": "Đen Không Gian",
+        "hex": "#1C1C1E"
+      },
+      {
+        "name": "Bạc Ánh Sao",
+        "hex": "#E5E7EB"
+      }
+    ]
   },
   {
     "id": "iphone-air",
@@ -161,7 +258,10 @@
     "brand": "Apple",
     "badge": "Siêu mỏng nhẹ",
     "image": "assets/images/phones/apple/iphone-air.jpg",
-    "highlights": ["6.5\" Super Retina XDR", "Thiết kế siêu mỏng"],
+    "highlights": [
+      "6.5\" Super Retina XDR",
+      "Thiết kế siêu mỏng"
+    ],
     "rating": 4.9,
     "sold": "15,7k",
     "variants": [
@@ -183,7 +283,25 @@
       "camera": "Camera chính 48MP",
       "chip": "Apple A20 6 nhân",
       "battery": "Sạc nhanh, MagSafe và sạc không dây"
-    }
+    },
+    "colors": [
+      {
+        "name": "Trắng Mây",
+        "hex": "#F8FAFC"
+      },
+      {
+        "name": "Vàng Nhạt",
+        "hex": "#FDE68A"
+      },
+      {
+        "name": "Xanh Da Trời",
+        "hex": "#BAE6FD"
+      },
+      {
+        "name": "Đen Không Gian",
+        "hex": "#1E293B"
+      }
+    ]
   },
   {
     "id": "iphone-17-pro-max",
@@ -191,7 +309,10 @@
     "brand": "Apple",
     "badge": "Bán chạy",
     "image": "assets/images/phones/apple/iphone-17-pro-max.jpg",
-    "highlights": ["6.9\" ProMotion 120Hz", "Chip A19 Pro"],
+    "highlights": [
+      "6.9\" ProMotion 120Hz",
+      "Chip A19 Pro"
+    ],
     "rating": 4.9,
     "sold": "442,2k",
     "variants": [
@@ -213,7 +334,21 @@
       "camera": "Chính 48MP + Góc rộng 48MP + Tele 5x 48MP",
       "chip": "Apple A19 Pro 6 nhân",
       "battery": "Sạc nhanh 40W, MagSafe và sạc không dây"
-    }
+    },
+    "colors": [
+      {
+        "name": "Cam Vũ Trụ",
+        "hex": "#D96B27"
+      },
+      {
+        "name": "Xanh Đậm",
+        "hex": "#1E3A5F"
+      },
+      {
+        "name": "Bạc",
+        "hex": "#E5E7EB"
+      }
+    ]
   },
   {
     "id": "iphone-17",
@@ -221,7 +356,10 @@
     "brand": "Apple",
     "badge": "Trả góp 0%",
     "image": "assets/images/phones/apple/iphone-17.jpg",
-    "highlights": ["6.3\" OLED 120Hz", "Chip A19"],
+    "highlights": [
+      "6.3\" OLED 120Hz",
+      "Chip A19"
+    ],
     "rating": 4.9,
     "sold": "69,9k",
     "variants": [
@@ -243,7 +381,29 @@
       "camera": "Chính 48MP + Góc rộng 12MP",
       "chip": "Apple A19 6 nhân",
       "battery": "Sạc nhanh, MagSafe và sạc không dây"
-    }
+    },
+    "colors": [
+      {
+        "name": "Xanh Lá Xô Thơm",
+        "hex": "#9CAF88"
+      },
+      {
+        "name": "Đen",
+        "hex": "#1F2937"
+      },
+      {
+        "name": "Trắng",
+        "hex": "#F9FAFB"
+      },
+      {
+        "name": "Xanh Lam Khói",
+        "hex": "#7C98B3"
+      },
+      {
+        "name": "Tím Oải Hương",
+        "hex": "#C4B5FD"
+      }
+    ]
   },
   {
     "id": "samsung-s26-ultra",
@@ -251,7 +411,10 @@
     "brand": "Samsung",
     "badge": "Galaxy AI",
     "image": "assets/images/phones/samsung/samsung-galaxy-s26-ultra.avif",
-    "highlights": ["6.9\" QHD+ 120Hz", "Camera 200MP + S Pen"],
+    "highlights": [
+      "6.9\" QHD+ 120Hz",
+      "Camera 200MP + S Pen"
+    ],
     "rating": 4.9,
     "sold": "29,8k",
     "variants": [
@@ -279,7 +442,25 @@
       "camera": "Chính 200MP + Siêu rộng 50MP + Tele 50MP & 10MP",
       "chip": "Snapdragon 8 Elite for Galaxy",
       "battery": "5.000 mAh, Sạc nhanh 45W"
-    }
+    },
+    "colors": [
+      {
+        "name": "Đen Titan",
+        "hex": "#1F2937"
+      },
+      {
+        "name": "Xám Titan",
+        "hex": "#6B7280"
+      },
+      {
+        "name": "Xanh Băng",
+        "hex": "#BBD6E8"
+      },
+      {
+        "name": "Bạc Ánh Trăng",
+        "hex": "#D1D5DB"
+      }
+    ]
   },
   {
     "id": "samsung-galaxy-s26",
@@ -287,7 +468,10 @@
     "name": "Samsung Galaxy S26 5G",
     "badge": "Mới 2026",
     "image": "assets/images/phones/samsung/samsung-galaxy-s26.avif",
-    "highlights": ["6.3\" Dynamic AMOLED 2X", "Exynos 2600 (2nm)"],
+    "highlights": [
+      "6.3\" Dynamic AMOLED 2X",
+      "Exynos 2600 (2nm)"
+    ],
     "variants": [
       {
         "storage": "256GB",
@@ -309,7 +493,25 @@
       "camera": "Sau: Chính 50 MP (OIS) + Siêu rộng 12 MP + Tele 10 MP (Zoom 3x) | Trước: 12 MP AF",
       "chip": "Samsung Exynos 2600 (2 nm), RAM 12 GB",
       "battery": "4.300 mAh, sạc nhanh có dây 25W, sạc không dây 15W"
-    }
+    },
+    "colors": [
+      {
+        "name": "Xanh Băng",
+        "hex": "#BBD6E8"
+      },
+      {
+        "name": "Đen Titan",
+        "hex": "#1F2937"
+      },
+      {
+        "name": "Bạc Ánh Trăng",
+        "hex": "#D1D5DB"
+      },
+      {
+        "name": "Tím Oải Hương",
+        "hex": "#C4B5FD"
+      }
+    ]
   },
   {
     "id": "samsung-z-fold8",
@@ -317,7 +519,10 @@
     "brand": "Samsung",
     "badge": "Gập cao cấp",
     "image": "assets/images/phones/samsung/samsung-galaxy-z-fold-8.avif",
-    "highlights": ["Màn hình gập QXGA+", "Snapdragon 8 Elite Gen 5"],
+    "highlights": [
+      "Màn hình gập QXGA+",
+      "Snapdragon 8 Elite Gen 5"
+    ],
     "rating": 4.9,
     "sold": "7,6k",
     "variants": [
@@ -339,7 +544,21 @@
       "camera": "Chính 200MP + Siêu rộng 12MP + Tele 10MP",
       "chip": "Snapdragon 8 Elite Gen 5",
       "battery": "4.800 mAh, Sạc nhanh 25W"
-    }
+    },
+    "colors": [
+      {
+        "name": "Đen Titan",
+        "hex": "#1F2937"
+      },
+      {
+        "name": "Xám Titan",
+        "hex": "#6B7280"
+      },
+      {
+        "name": "Xanh Băng",
+        "hex": "#BBD6E8"
+      }
+    ]
   },
   {
     "id": "samsung-z-flip8",
@@ -347,8 +566,11 @@
     "brand": "Samsung",
     "badge": "Gập thời trang",
     "image": "assets/images/phones/samsung/samsung-galaxy-z-flip-8.avif",
-    "highlights": ["Thiết kế gập nhỏ gọn", "Galaxy AI"],
-    "rating": 5.0,
+    "highlights": [
+      "Thiết kế gập nhỏ gọn",
+      "Galaxy AI"
+    ],
+    "rating": 5,
     "sold": "1,4k",
     "variants": [
       {
@@ -369,7 +591,25 @@
       "camera": "Chính 50MP + Siêu rộng 12MP",
       "chip": "Snapdragon 8 Elite for Galaxy",
       "battery": "4.200 mAh, Sạc nhanh 25W"
-    }
+    },
+    "colors": [
+      {
+        "name": "Xanh Mint",
+        "hex": "#A7F3D0"
+      },
+      {
+        "name": "Tím Oải Hương",
+        "hex": "#C4B5FD"
+      },
+      {
+        "name": "Bạc Ánh Trăng",
+        "hex": "#D1D5DB"
+      },
+      {
+        "name": "Đen Titan",
+        "hex": "#1F2937"
+      }
+    ]
   },
   {
     "id": "samsung-s26-fe",
@@ -377,7 +617,10 @@
     "brand": "Samsung",
     "badge": "Trả góp 0%",
     "image": "assets/images/phones/samsung/samsung-galaxy-s26-fe.avif",
-    "highlights": ["6.7\" Full HD+ 120Hz", "Galaxy AI"],
+    "highlights": [
+      "6.7\" Full HD+ 120Hz",
+      "Galaxy AI"
+    ],
     "rating": 4.9,
     "sold": "12,6k",
     "variants": [
@@ -399,7 +642,21 @@
       "camera": "Chính 50MP OIS + Siêu rộng 12MP + Tele 8MP",
       "chip": "Exynos 2600 8 nhân",
       "battery": "5.000 mAh, Sạc nhanh 45W"
-    }
+    },
+    "colors": [
+      {
+        "name": "Xanh Mint",
+        "hex": "#A7F3D0"
+      },
+      {
+        "name": "Đen Titan",
+        "hex": "#1F2937"
+      },
+      {
+        "name": "Bạc Ánh Trăng",
+        "hex": "#D1D5DB"
+      }
+    ]
   },
   {
     "id": "xiaomi-18-pro-max",
@@ -407,8 +664,11 @@
     "brand": "Xiaomi",
     "badge": "Ống kính Leica",
     "image": "assets/images/phones/xiaomi/xiaomi-18-pro-max.webp",
-    "highlights": ["Camera Leica thế hệ mới", "Sạc siêu nhanh"],
-    "rating": 5.0,
+    "highlights": [
+      "Camera Leica thế hệ mới",
+      "Sạc siêu nhanh"
+    ],
+    "rating": 5,
     "sold": "1,2k",
     "variants": [
       {
@@ -429,7 +689,25 @@
       "camera": "Leica 1-inch 200MP + Siêu rộng 50MP + Tele 200MP",
       "chip": "Snapdragon 8 Elite Gen 5",
       "battery": "6.500 mAh, Sạc nhanh 100W"
-    }
+    },
+    "colors": [
+      {
+        "name": "Đỏ Ánh Kim",
+        "hex": "#991B1B"
+      },
+      {
+        "name": "Đen Đá",
+        "hex": "#18181B"
+      },
+      {
+        "name": "Trắng Sứ",
+        "hex": "#F8FAFC"
+      },
+      {
+        "name": "Xanh Lục Bảo",
+        "hex": "#1E4D3B"
+      }
+    ]
   },
   {
     "id": "xiaomi-18-pro",
@@ -437,8 +715,11 @@
     "brand": "Xiaomi",
     "badge": "Ống kính Leica",
     "image": "assets/images/phones/xiaomi/xiaomi-18-pro.webp",
-    "highlights": ["Hiệu năng đầu bảng", "Camera Leica"],
-    "rating": 5.0,
+    "highlights": [
+      "Hiệu năng đầu bảng",
+      "Camera Leica"
+    ],
+    "rating": 5,
     "sold": "950",
     "variants": [
       {
@@ -459,7 +740,25 @@
       "camera": "Leica 1-inch 200MP + Siêu rộng 50MP + Tele 100MP",
       "chip": "Snapdragon 8 Elite Gen 5",
       "battery": "6.200 mAh, Sạc nhanh 100W"
-    }
+    },
+    "colors": [
+      {
+        "name": "Đỏ Ánh Kim",
+        "hex": "#991B1B"
+      },
+      {
+        "name": "Đen Đá",
+        "hex": "#18181B"
+      },
+      {
+        "name": "Trắng Sứ",
+        "hex": "#F8FAFC"
+      },
+      {
+        "name": "Xanh Lục Bảo",
+        "hex": "#1E4D3B"
+      }
+    ]
   },
   {
     "id": "xiaomi-17t-pro",
@@ -467,7 +766,10 @@
     "brand": "Xiaomi",
     "badge": "Màn hình 144Hz",
     "image": "assets/images/phones/xiaomi/xiaomi-17t-pro.jpg",
-    "highlights": ["6.83\" 1.5K 144Hz", "Camera Leica"],
+    "highlights": [
+      "6.83\" 1.5K 144Hz",
+      "Camera Leica"
+    ],
     "rating": 4.9,
     "sold": "8,0k",
     "variants": [
@@ -489,7 +791,21 @@
       "camera": "Leica 50MP OIS + Siêu rộng 50MP + Tele 50MP",
       "chip": "Dimensity 9400+",
       "battery": "5.500 mAh, Sạc nhanh 120W"
-    }
+    },
+    "colors": [
+      {
+        "name": "Xanh Băng",
+        "hex": "#4F7088"
+      },
+      {
+        "name": "Đen Đá",
+        "hex": "#18181B"
+      },
+      {
+        "name": "Trắng Sứ",
+        "hex": "#F8FAFC"
+      }
+    ]
   },
   {
     "id": "xiaomi-17",
@@ -497,7 +813,10 @@
     "name": "Xiaomi 17 5G",
     "badge": "Mới 2026",
     "image": "assets/images/phones/xiaomi/xiaomi-17.jpg",
-    "highlights": ["6.3\" 1.5K OLED 3500 nits", "Snapdragon 8 Elite Gen 5"],
+    "highlights": [
+      "6.3\" 1.5K OLED 3500 nits",
+      "Snapdragon 8 Elite Gen 5"
+    ],
     "variants": [
       {
         "storage": "256GB",
@@ -519,7 +838,21 @@
       "camera": "Hệ thống camera Leica chuyên nghiệp (Chính 50MP + Siêu rộng + Tele)",
       "chip": "Qualcomm Snapdragon 8 Elite Gen 5, RAM 12GB",
       "battery": "Pin dung lượng lớn công nghệ Silicon-Carbon, sạc nhanh HyperCharge"
-    }
+    },
+    "colors": [
+      {
+        "name": "Xanh Lục Bảo",
+        "hex": "#1E4D3B"
+      },
+      {
+        "name": "Đen Đá",
+        "hex": "#18181B"
+      },
+      {
+        "name": "Trắng Sứ",
+        "hex": "#F8FAFC"
+      }
+    ]
   },
   {
     "id": "xiaomi-17t",
@@ -527,7 +860,10 @@
     "name": "Xiaomi 17T 5G",
     "badge": "Camera Leica",
     "image": "assets/images/phones/xiaomi/xiaomi-17t.jpg",
-    "highlights": ["Dimensity 8500 Ultra", "Camera Leica 50MP"],
+    "highlights": [
+      "Dimensity 8500 Ultra",
+      "Camera Leica 50MP"
+    ],
     "variants": [
       {
         "storage": "512GB",
@@ -543,7 +879,21 @@
       "camera": "Camera Leica 50MP hỗ trợ nhiều bộ lọc màu nghệ thuật",
       "chip": "MediaTek Dimensity 8500 Ultra, RAM 12GB",
       "battery": "Pin lớn dùng cả ngày, sạc nhanh có dây công suất cao"
-    }
+    },
+    "colors": [
+      {
+        "name": "Hồng Phai",
+        "hex": "#E8B4B8"
+      },
+      {
+        "name": "Đen Đá",
+        "hex": "#18181B"
+      },
+      {
+        "name": "Trắng Sứ",
+        "hex": "#F8FAFC"
+      }
+    ]
   },
   {
     "id": "xiaomi-17-ultra",
@@ -551,7 +901,10 @@
     "name": "Xiaomi 17 Ultra 5G",
     "badge": "Flagship Leica 1\"",
     "image": "assets/images/phones/xiaomi/xiaomi-17-ultra.jpg",
-    "highlights": ["6.9\" LTPO AMOLED 120Hz", "Leica 1\" + Tele 200MP"],
+    "highlights": [
+      "6.9\" LTPO AMOLED 120Hz",
+      "Leica 1\" + Tele 200MP"
+    ],
     "variants": [
       {
         "storage": "512GB",
@@ -560,14 +913,28 @@
         "discount": "-17%"
       }
     ],
-    "rating": 5.0,
+    "rating": 5,
     "sold": "2,6k",
     "specs": {
       "screen": "6.9 inch, LTPO AMOLED (1200 × 2608), 1-120Hz, 3.500 nits, Dragon Crystal Glass 3.0",
       "camera": "Sau: Leica 1-inch 50MP + Tele 200MP + Siêu rộng 50MP | Trước: 50MP",
       "chip": "Snapdragon 8 Elite Gen 5 (3nm), RAM 12GB, HyperOS 3",
       "battery": "6.800 mAh, sạc nhanh có dây 90W, sạc không dây 50W"
-    }
+    },
+    "colors": [
+      {
+        "name": "Xanh Ánh Sao",
+        "hex": "#1E4D3B"
+      },
+      {
+        "name": "Trắng",
+        "hex": "#F8FAFC"
+      },
+      {
+        "name": "Đen",
+        "hex": "#18181B"
+      }
+    ]
   },
   {
     "id": "redmi-note-17-pro",
@@ -575,7 +942,10 @@
     "brand": "Xiaomi",
     "badge": "Bán chạy",
     "image": "assets/images/phones/xiaomi/xiaomi-redmi-note-17-pro.jpg",
-    "highlights": ["6.83\" 1.5K", "Camera OIS sắc nét"],
+    "highlights": [
+      "6.83\" 1.5K",
+      "Camera OIS sắc nét"
+    ],
     "rating": 4.9,
     "sold": "30,8k",
     "variants": [
@@ -597,7 +967,21 @@
       "camera": "Chính 200MP OIS + Siêu rộng 8MP + Macro 2MP",
       "chip": "Snapdragon 7s Gen 4",
       "battery": "5.500 mAh, Sạc nhanh 67W"
-    }
+    },
+    "colors": [
+      {
+        "name": "Trắng Sứ",
+        "hex": "#F8FAFC"
+      },
+      {
+        "name": "Tím Oải Hương",
+        "hex": "#C4B5FD"
+      },
+      {
+        "name": "Đen Đá",
+        "hex": "#18181B"
+      }
+    ]
   },
   {
     "id": "oppo-find-x10-pro-max",
@@ -605,7 +989,10 @@
     "brand": "OPPO",
     "badge": "Camera Hasselblad",
     "image": "assets/images/phones/oppo/oppo-find-x10-pro-max.webp",
-    "highlights": ["RAM 16GB / 512GB", "Màn hình 144Hz"],
+    "highlights": [
+      "RAM 16GB / 512GB",
+      "Màn hình 144Hz"
+    ],
     "rating": 4.9,
     "sold": "820",
     "variants": [
@@ -621,7 +1008,21 @@
       "camera": "Hasselblad 200MP + Siêu rộng 50MP + Tele 200MP",
       "chip": "Snapdragon 8 Elite Gen 5",
       "battery": "6.000 mAh, Sạc nhanh SUPERVOOC 100W"
-    }
+    },
+    "colors": [
+      {
+        "name": "Hồng Cát",
+        "hex": "#E8B4A4"
+      },
+      {
+        "name": "Đen Thiên Thạch",
+        "hex": "#1F2937"
+      },
+      {
+        "name": "Bạc Ánh Kim",
+        "hex": "#D1D5DB"
+      }
+    ]
   },
   {
     "id": "oppo-find-x10",
@@ -629,7 +1030,10 @@
     "brand": "OPPO",
     "badge": "Camera Hasselblad",
     "image": "assets/images/phones/oppo/oppo-find-x10.webp",
-    "highlights": ["Khung viền Titan", "Màn hình 144Hz"],
+    "highlights": [
+      "Khung viền Titan",
+      "Màn hình 144Hz"
+    ],
     "rating": 4.9,
     "sold": "1,5k",
     "variants": [
@@ -651,7 +1055,21 @@
       "camera": "Hasselblad 200MP + Siêu rộng 50MP + Tele 50MP",
       "chip": "Snapdragon 8 Elite Gen 5",
       "battery": "5.800 mAh, Sạc nhanh SUPERVOOC 100W"
-    }
+    },
+    "colors": [
+      {
+        "name": "Xanh Bạc Hà",
+        "hex": "#86B7A5"
+      },
+      {
+        "name": "Đen Thiên Thạch",
+        "hex": "#1F2937"
+      },
+      {
+        "name": "Trắng Ngọc Trai",
+        "hex": "#F8FAFC"
+      }
+    ]
   },
   {
     "id": "oppo-a7-pro",
@@ -659,8 +1077,11 @@
     "brand": "OPPO",
     "badge": "Trả góp 0%",
     "image": "assets/images/phones/oppo/oppo-a7-pro.webp",
-    "highlights": ["Kháng nước bụi bền bỉ", "Pin lớn sạc nhanh"],
-    "rating": 5.0,
+    "highlights": [
+      "Kháng nước bụi bền bỉ",
+      "Pin lớn sạc nhanh"
+    ],
+    "rating": 5,
     "sold": "14,0k",
     "variants": [
       {
@@ -681,7 +1102,21 @@
       "camera": "Chính 50MP OIS + Góc rộng 8MP",
       "chip": "Dimensity 7300 Energy",
       "battery": "6.000 mAh, Sạc nhanh SUPERVOOC 80W"
-    }
+    },
+    "colors": [
+      {
+        "name": "Xanh Bầu Trời",
+        "hex": "#A7C7E7"
+      },
+      {
+        "name": "Đen Thiên Thạch",
+        "hex": "#1F2937"
+      },
+      {
+        "name": "Trắng Ngọc Trai",
+        "hex": "#F8FAFC"
+      }
+    ]
   },
   {
     "id": "vivo-x500-pro-max",
@@ -689,8 +1124,11 @@
     "brand": "vivo",
     "badge": "Ống kính ZEISS",
     "image": "assets/images/phones/vivo/vivo-x500-pro-max.png",
-    "highlights": ["6.85\" 2K 144Hz", "Camera ZEISS cao cấp"],
-    "rating": 5.0,
+    "highlights": [
+      "6.85\" 2K 144Hz",
+      "Camera ZEISS cao cấp"
+    ],
+    "rating": 5,
     "sold": "640",
     "variants": [
       {
@@ -705,7 +1143,21 @@
       "camera": "ZEISS 200MP + Siêu rộng 50MP + Tele 200MP",
       "chip": "Snapdragon 8 Elite Gen 5",
       "battery": "6.500 mAh, Sạc nhanh 100W"
-    }
+    },
+    "colors": [
+      {
+        "name": "Xanh Thiên Thanh",
+        "hex": "#7DD3FC"
+      },
+      {
+        "name": "Đen Thiên Thạch",
+        "hex": "#1F2937"
+      },
+      {
+        "name": "Bạc Ánh Kim",
+        "hex": "#D1D5DB"
+      }
+    ]
   },
   {
     "id": "vivo-x500",
@@ -713,8 +1165,11 @@
     "brand": "vivo",
     "badge": "Ống kính ZEISS",
     "image": "assets/images/phones/vivo/vivo-x500.png",
-    "highlights": ["6.59\" 1.5K 144Hz", "Chân dung ZEISS"],
-    "rating": 5.0,
+    "highlights": [
+      "6.59\" 1.5K 144Hz",
+      "Chân dung ZEISS"
+    ],
+    "rating": 5,
     "sold": "890",
     "variants": [
       {
@@ -729,7 +1184,21 @@
       "camera": "ZEISS 50MP OIS + Siêu rộng 50MP + Tele 50MP",
       "chip": "Dimensity 9400+",
       "battery": "5.800 mAh, Sạc nhanh 90W"
-    }
+    },
+    "colors": [
+      {
+        "name": "Bạc Ánh Kim",
+        "hex": "#D1D5DB"
+      },
+      {
+        "name": "Đen Thiên Thạch",
+        "hex": "#1F2937"
+      },
+      {
+        "name": "Xanh Thiên Thanh",
+        "hex": "#7DD3FC"
+      }
+    ]
   },
   {
     "id": "vivo-v80",
@@ -737,8 +1206,11 @@
     "brand": "vivo",
     "badge": "Vòng sáng Aura",
     "image": "assets/images/phones/vivo/vivo-v80.webp",
-    "highlights": ["Thiết kế mỏng nhẹ", "Camera chân dung AI"],
-    "rating": 5.0,
+    "highlights": [
+      "Thiết kế mỏng nhẹ",
+      "Camera chân dung AI"
+    ],
+    "rating": 5,
     "sold": "1,8k",
     "variants": [
       {
@@ -759,7 +1231,21 @@
       "camera": "ZEISS 50MP OIS + Siêu rộng 8MP",
       "chip": "Dimensity 9300+",
       "battery": "5.500 mAh, Sạc nhanh 80W"
-    }
+    },
+    "colors": [
+      {
+        "name": "Hồng Phấn",
+        "hex": "#FBCFE8"
+      },
+      {
+        "name": "Trắng Ngọc Trai",
+        "hex": "#F8FAFC"
+      },
+      {
+        "name": "Đen Thiên Thạch",
+        "hex": "#1F2937"
+      }
+    ]
   },
   {
     "id": "honor-600-pro",
@@ -767,7 +1253,10 @@
     "brand": "HONOR",
     "badge": "Camera AI",
     "image": "assets/images/phones/honor/honor-600-pro.jpg",
-    "highlights": ["6.57\" OLED sắc nét", "RAM 12GB / 256GB"],
+    "highlights": [
+      "6.57\" OLED sắc nét",
+      "RAM 12GB / 256GB"
+    ],
     "rating": 4.9,
     "sold": "1,1k",
     "variants": [
@@ -789,7 +1278,21 @@
       "camera": "Chính 200MP OIS + Siêu rộng 50MP + Tele 12MP",
       "chip": "Snapdragon 8s Gen 4",
       "battery": "5.300 mAh, Sạc siêu nhanh 100W"
-    }
+    },
+    "colors": [
+      {
+        "name": "Đen Thiên Thạch",
+        "hex": "#1F2937"
+      },
+      {
+        "name": "Trắng Ngọc Trai",
+        "hex": "#F8FAFC"
+      },
+      {
+        "name": "Xanh Biển Sâu",
+        "hex": "#1E3A5F"
+      }
+    ]
   },
   {
     "id": "honor-x9d",
@@ -797,7 +1300,10 @@
     "brand": "HONOR",
     "badge": "Siêu bền IP69K",
     "image": "assets/images/phones/honor/honor-x9d.jpg",
-    "highlights": ["6.79\" OLED 1.5K 120Hz", "Chống rơi vỡ 2.5m"],
+    "highlights": [
+      "6.79\" OLED 1.5K 120Hz",
+      "Chống rơi vỡ 2.5m"
+    ],
     "rating": 4.9,
     "sold": "15,2k",
     "variants": [
@@ -813,7 +1319,21 @@
       "camera": "Chính 108MP OIS + Siêu rộng 5MP",
       "chip": "Snapdragon 6 Gen 4",
       "battery": "8.300 mAh, Sạc nhanh 66W"
-    }
+    },
+    "colors": [
+      {
+        "name": "Xanh Bạc Hà",
+        "hex": "#86B7A5"
+      },
+      {
+        "name": "Đen Thiên Thạch",
+        "hex": "#1F2937"
+      },
+      {
+        "name": "Trắng Ngọc Trai",
+        "hex": "#F8FAFC"
+      }
+    ]
   },
   {
     "id": "honor-600-pro-molly",
@@ -821,7 +1341,10 @@
     "brand": "HONOR",
     "badge": "Trả góp 0%",
     "image": "assets/images/phones/honor/honor-600-pro-molly.jpg",
-    "highlights": ["6.6\" 1.5K", "RAM 8GB / 256GB"],
+    "highlights": [
+      "6.6\" 1.5K",
+      "RAM 8GB / 256GB"
+    ],
     "rating": 4.9,
     "sold": "8,4k",
     "variants": [
@@ -837,7 +1360,21 @@
       "camera": "Chính 108MP OIS + Siêu rộng 8MP",
       "chip": "Dimensity 7300",
       "battery": "5.300 mAh, Sạc nhanh 66W"
-    }
+    },
+    "colors": [
+      {
+        "name": "Hồng Phai",
+        "hex": "#FBCFE8"
+      },
+      {
+        "name": "Trắng Ngọc Trai",
+        "hex": "#F8FAFC"
+      },
+      {
+        "name": "Đen Thiên Thạch",
+        "hex": "#1F2937"
+      }
+    ]
   },
   {
     "id": "pixel-10-pro-xl",
@@ -845,7 +1382,10 @@
     "brand": "Google",
     "badge": "Gemini AI",
     "image": "assets/images/phones/google/pixel-10-pro-xl.png",
-    "highlights": ["6.8\" LTPO OLED 120Hz", "Chip Google Tensor G5"],
+    "highlights": [
+      "6.8\" LTPO OLED 120Hz",
+      "Chip Google Tensor G5"
+    ],
     "rating": 4.9,
     "sold": "1,4k",
     "variants": [
@@ -867,7 +1407,25 @@
       "camera": "Chính 50MP + Siêu rộng 48MP + Tele 48MP",
       "chip": "Google Tensor G5",
       "battery": "5.200 mAh, Sạc nhanh 45W"
-    }
+    },
+    "colors": [
+      {
+        "name": "Xanh Obsidian",
+        "hex": "#0F172A"
+      },
+      {
+        "name": "Bạc Tuyết",
+        "hex": "#E5E7EB"
+      },
+      {
+        "name": "Trắng Phấn",
+        "hex": "#F8FAFC"
+      },
+      {
+        "name": "Hồng Cát",
+        "hex": "#F4B6C2"
+      }
+    ]
   },
   {
     "id": "pura-80-ultra",
@@ -875,7 +1433,10 @@
     "brand": "Huawei",
     "badge": "Camera 1-inch",
     "image": "assets/images/phones/huawei/pura-80-ultra.png",
-    "highlights": ["6.8\" LTPO 120Hz", "Tele kép 3.7x & 9.4x"],
+    "highlights": [
+      "6.8\" LTPO 120Hz",
+      "Tele kép 3.7x & 9.4x"
+    ],
     "rating": 4.9,
     "sold": "920",
     "variants": [
@@ -897,7 +1458,21 @@
       "camera": "1-inch 50MP + Siêu rộng 40MP + Tele kép 50MP",
       "chip": "Kirin 9020",
       "battery": "5.700 mAh, Sạc siêu nhanh 100W"
-    }
+    },
+    "colors": [
+      {
+        "name": "Đen Thiên Thạch",
+        "hex": "#1F2937"
+      },
+      {
+        "name": "Trắng Ngọc Trai",
+        "hex": "#F8FAFC"
+      },
+      {
+        "name": "Bạc Ánh Kim",
+        "hex": "#D1D5DB"
+      }
+    ]
   },
   {
     "id": "xperia-1-vii",
@@ -905,7 +1480,10 @@
     "brand": "Sony",
     "badge": "Ống kính ZEISS",
     "image": "assets/images/phones/sony/xperia-1-vii.png",
-    "highlights": ["6.5\" OLED BRAVIA 120Hz", "Cảm biến Exmor T"],
+    "highlights": [
+      "6.5\" OLED BRAVIA 120Hz",
+      "Cảm biến Exmor T"
+    ],
     "rating": 4.8,
     "sold": "680",
     "variants": [
@@ -927,6 +1505,20 @@
       "camera": "Chính 48MP Exmor T + Siêu rộng 12MP + Tele 12MP",
       "chip": "Snapdragon 8 Elite",
       "battery": "5.000 mAh, Sạc nhanh 30W"
-    }
+    },
+    "colors": [
+      {
+        "name": "Đen",
+        "hex": "#18181B"
+      },
+      {
+        "name": "Bạc",
+        "hex": "#D1D5DB"
+      },
+      {
+        "name": "Xanh Băng",
+        "hex": "#BAE6FD"
+      }
+    ]
   }
 ]

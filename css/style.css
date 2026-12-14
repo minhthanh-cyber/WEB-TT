@@ -76,6 +76,98 @@ h3,
   will-change: transform, opacity;
 }
 
+@property --product-glow {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: transparent;
+}
+
+.product-color-swatches {
+  display: flex;
+  min-height: 13px;
+  align-items: center;
+  gap: 5px;
+}
+
+.product-color-swatch,
+.modal-color-swatch {
+  flex: 0 0 auto;
+  border: 1px solid rgba(100, 116, 139, 0.5);
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.42),
+      rgba(255, 255, 255, 0.04) 52%,
+      rgba(15, 23, 42, 0.16)
+    ),
+    var(--swatch-color);
+}
+
+.product-color-swatch {
+  width: 13px;
+  height: 13px;
+  border-radius: 9999px;
+}
+
+.modal-product-image-wrap {
+  isolation: isolate;
+}
+
+.modal-product-glow {
+  position: absolute;
+  z-index: 0;
+  inset: -18%;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    var(--product-glow) 0%,
+    transparent 72%
+  );
+  filter: blur(7px);
+  pointer-events: none;
+  transition: --product-glow 0.3s ease;
+}
+
+.modal-color-options {
+  min-height: 28px;
+}
+
+.modal-color-swatch {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border-radius: 9999px;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.modal-color-swatch:hover {
+  transform: scale(1.08);
+}
+
+.modal-color-swatch.is-active {
+  border-color: #2563eb;
+  box-shadow:
+    0 0 0 2px #fff,
+    0 0 0 4px #2563eb;
+}
+
+html.dark .product-color-swatch,
+html.dark .modal-color-swatch {
+  border-color: rgba(226, 232, 240, 0.65);
+}
+
+html.dark .modal-color-swatch.is-active {
+  border-color: #38bdf8;
+  box-shadow:
+    0 0 0 2px #0f172a,
+    0 0 0 4px #38bdf8;
+}
+
 /* Hiệu ứng mở bảng thông số chi tiết (One UI Bottom Sheet / Modal) */
 @keyframes modalPop {
   from {
