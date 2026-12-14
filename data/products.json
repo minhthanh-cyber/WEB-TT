@@ -1456,16 +1456,15 @@
   },
   {
     "id": "xiaomi-18-pro-max",
-    "name": "Xiaomi 18 Pro Max 5G",
+    "name": "Xiaomi 18 Pro Max",
     "brand": "Xiaomi",
+    "series": "Xiaomi",
     "badge": "Ống kính Leica",
-    "image": "assets/images/phones/xiaomi/xiaomi-18-pro-max.webp",
+    "image": "assets/images/phones/xiaomi/xiaomi-18-pro-max-do-thumbn222457.jpg",
     "highlights": [
-      "Camera Leica thế hệ mới",
-      "Sạc siêu nhanh"
+      "6.9\" LTPO AMOLED 120Hz + M?n h?nh ph? AI",
+      "Camera k?p Leica 200MP"
     ],
-    "rating": 5,
-    "sold": "1,2k",
     "variants": [
       {
         "storage": "256GB",
@@ -1475,48 +1474,49 @@
       },
       {
         "storage": "512GB",
-        "price": 42990000,
+        "price": 43030000,
         "oldPrice": 47990000,
         "discount": "-10%"
       }
     ],
     "specs": {
-      "screen": "6.82 inch, LTPO AMOLED 2K, 120Hz",
-      "camera": "Leica 1-inch 200MP + Siêu rộng 50MP + Tele 200MP",
-      "chip": "Snapdragon 8 Elite Gen 5",
-      "battery": "6.500 mAh, Sạc nhanh 100W"
+      "screen": "6.9\" LTPO AMOLED 120Hz + M?n h?nh ph? AI",
+      "camera": "Camera k?p Leica 200MP",
+      "chip": "Snapdragon 8 Elite Gen 5 (2nm)",
+      "battery": "Pin 7050mAh, s?c nhanh 100W"
     },
     "colors": [
       {
-        "name": "Đỏ Ánh Kim",
-        "hex": "#991B1B"
+        "name": "?? Velvet",
+        "hex": "#8E2436"
       },
       {
-        "name": "Đen Đá",
-        "hex": "#18181B"
+        "name": "Xanh Thi?n H?",
+        "hex": "#3477A5"
       },
       {
-        "name": "Trắng Sứ",
+        "name": "?en",
+        "hex": "#202124"
+      },
+      {
+        "name": "Tr?ng",
         "hex": "#F8FAFC"
-      },
-      {
-        "name": "Xanh Lục Bảo",
-        "hex": "#1E4D3B"
       }
-    ]
+    ],
+    "rating": 5,
+    "sold": "1,2k"
   },
   {
     "id": "xiaomi-18-pro",
-    "name": "Xiaomi 18 Pro 5G",
+    "name": "Xiaomi 18 Pro",
     "brand": "Xiaomi",
+    "series": "Xiaomi",
     "badge": "Ống kính Leica",
-    "image": "assets/images/phones/xiaomi/xiaomi-18-pro.webp",
+    "image": "assets/images/phones/xiaomi/xiaomi-18-pro-do-thumbn221745.jpg",
     "highlights": [
-      "Hiệu năng đầu bảng",
-      "Camera Leica"
+      "6.3\" LTPO AMOLED 120Hz + M?n h?nh ph? AI",
+      "Camera k?p Leica 200MP"
     ],
-    "rating": 5,
-    "sold": "950",
     "variants": [
       {
         "storage": "256GB",
@@ -1526,209 +1526,405 @@
       },
       {
         "storage": "512GB",
-        "price": 38990000,
-        "oldPrice": 43990000,
+        "price": 40090000,
+        "oldPrice": 44990000,
         "discount": "-11%"
       }
     ],
     "specs": {
-      "screen": "6.73 inch, LTPO AMOLED 2K, 120Hz",
-      "camera": "Leica 1-inch 200MP + Siêu rộng 50MP + Tele 100MP",
-      "chip": "Snapdragon 8 Elite Gen 5",
-      "battery": "6.200 mAh, Sạc nhanh 100W"
+      "screen": "6.3\" LTPO AMOLED 120Hz + M?n h?nh ph? AI",
+      "camera": "Camera k?p Leica 200MP",
+      "chip": "Snapdragon 8 Elite Gen 5 (2nm)",
+      "battery": "Pin 6000mAh, s?c nhanh 90W"
     },
     "colors": [
       {
-        "name": "Đỏ Ánh Kim",
-        "hex": "#991B1B"
+        "name": "?? Velvet",
+        "hex": "#8E2436"
       },
       {
-        "name": "Đen Đá",
-        "hex": "#18181B"
+        "name": "Xanh Thi?n H?",
+        "hex": "#3477A5"
       },
       {
-        "name": "Trắng Sứ",
+        "name": "?en",
+        "hex": "#202124"
+      },
+      {
+        "name": "Tr?ng",
         "hex": "#F8FAFC"
-      },
-      {
-        "name": "Xanh Lục Bảo",
-        "hex": "#1E4D3B"
       }
-    ]
+    ],
+    "rating": 5,
+    "sold": "950"
   },
   {
     "id": "xiaomi-17t-pro",
     "name": "Xiaomi 17T Pro 5G",
     "brand": "Xiaomi",
+    "series": "Xiaomi",
     "badge": "Màn hình 144Hz",
-    "image": "assets/images/phones/xiaomi/xiaomi-17t-pro.jpg",
+    "image": "assets/images/phones/xiaomi/xiaomi-17t-pro-5g-den-thumb.jpg",
     "highlights": [
-      "6.83\" 1.5K 144Hz",
-      "Camera Leica"
+      "6.83\" AMOLED 1.5K 144Hz",
+      "Camera Leica 50MP, zoom ti?m v?ng 5x"
     ],
-    "rating": 4.9,
-    "sold": "8,0k",
     "variants": [
       {
         "storage": "256GB",
-        "price": 17390000,
+        "price": 18590000,
         "oldPrice": 23990000,
-        "discount": "-27%"
+        "discount": "-22%"
       },
       {
         "storage": "512GB",
-        "price": 19490000,
-        "oldPrice": 25990000,
-        "discount": "-25%"
+        "price": 21290000,
+        "oldPrice": 24990000,
+        "discount": "-15%"
+      },
+      {
+        "storage": "1TB",
+        "price": 23250000,
+        "oldPrice": 26990000,
+        "discount": "-14%"
       }
     ],
     "specs": {
-      "screen": "6.83 inch, AMOLED 1.5K, 144Hz",
-      "camera": "Leica 50MP OIS + Siêu rộng 50MP + Tele 50MP",
-      "chip": "Dimensity 9400+",
-      "battery": "5.500 mAh, Sạc nhanh 120W"
+      "screen": "6.83\" AMOLED 1.5K 144Hz (3500 nits)",
+      "camera": "Camera Leica 50MP, zoom ti?m v?ng 5x",
+      "chip": "Dimensity 9500",
+      "battery": "Pin 7000mAh, s?c nhanh 100W"
     },
     "colors": [
       {
-        "name": "Xanh Băng",
-        "hex": "#4F7088"
+        "name": "?en",
+        "hex": "#202124"
       },
       {
-        "name": "Đen Đá",
-        "hex": "#18181B"
-      },
-      {
-        "name": "Trắng Sứ",
-        "hex": "#F8FAFC"
-      }
-    ]
-  },
-  {
-    "id": "xiaomi-17",
-    "brand": "Xiaomi",
-    "name": "Xiaomi 17 5G",
-    "badge": "Mới 2026",
-    "image": "assets/images/phones/xiaomi/xiaomi-17.jpg",
-    "highlights": [
-      "6.3\" 1.5K OLED 3500 nits",
-      "Snapdragon 8 Elite Gen 5"
-    ],
-    "variants": [
-      {
-        "storage": "256GB",
-        "price": 21490000,
-        "oldPrice": 26990000,
-        "discount": "-20%"
-      },
-      {
-        "storage": "512GB",
-        "price": 23490000,
-        "oldPrice": 28990000,
-        "discount": "-19%"
+        "name": "Xanh D??ng",
+        "hex": "#3977A5"
       }
     ],
     "rating": 4.9,
-    "sold": "3,8k",
-    "specs": {
-      "screen": "6.3 inch, 1.5K OLED, tần số quét 120Hz, độ sáng tối đa 3.500 nits",
-      "camera": "Hệ thống camera Leica chuyên nghiệp (Chính 50MP + Siêu rộng + Tele)",
-      "chip": "Qualcomm Snapdragon 8 Elite Gen 5, RAM 12GB",
-      "battery": "Pin dung lượng lớn công nghệ Silicon-Carbon, sạc nhanh HyperCharge"
-    },
-    "colors": [
-      {
-        "name": "Xanh Lục Bảo",
-        "hex": "#1E4D3B"
-      },
-      {
-        "name": "Đen Đá",
-        "hex": "#18181B"
-      },
-      {
-        "name": "Trắng Sứ",
-        "hex": "#F8FAFC"
-      }
-    ]
+    "sold": "8,0k"
   },
   {
     "id": "xiaomi-17t",
-    "brand": "Xiaomi",
     "name": "Xiaomi 17T 5G",
+    "brand": "Xiaomi",
+    "series": "Xiaomi",
     "badge": "Camera Leica",
-    "image": "assets/images/phones/xiaomi/xiaomi-17t.jpg",
+    "image": "assets/images/phones/xiaomi/xiaomi-17t-5g-tim-thumb.jpg",
     "highlights": [
-      "Dimensity 8500 Ultra",
-      "Camera Leica 50MP"
+      "6.59\" AMOLED 120Hz",
+      "Camera Leica 50MP, zoom ti?m v?ng 5x"
     ],
     "variants": [
       {
+        "storage": "256GB",
+        "price": 15580000,
+        "oldPrice": 20090000,
+        "discount": "-22%"
+      },
+      {
         "storage": "512GB",
-        "price": 15790000,
-        "oldPrice": 19790000,
+        "price": 17490000,
+        "oldPrice": 21990000,
         "discount": "-20%"
       }
     ],
-    "rating": 4.8,
-    "sold": "4,2k",
     "specs": {
-      "screen": "AMOLED tần số quét cao, hiển thị sắc nét",
-      "camera": "Camera Leica 50MP hỗ trợ nhiều bộ lọc màu nghệ thuật",
-      "chip": "MediaTek Dimensity 8500 Ultra, RAM 12GB",
-      "battery": "Pin lớn dùng cả ngày, sạc nhanh có dây công suất cao"
+      "screen": "6.59\" AMOLED 120Hz",
+      "camera": "Camera Leica 50MP, zoom ti?m v?ng 5x",
+      "chip": "Dimensity 8500 Ultra",
+      "battery": "Pin 6500mAh, s?c nhanh 67W"
     },
     "colors": [
       {
-        "name": "Hồng Phai",
-        "hex": "#E8B4B8"
+        "name": "T?m",
+        "hex": "#8768A9"
       },
       {
-        "name": "Đen Đá",
-        "hex": "#18181B"
+        "name": "?en",
+        "hex": "#202124"
       },
       {
-        "name": "Trắng Sứ",
-        "hex": "#F8FAFC"
+        "name": "Xanh D??ng",
+        "hex": "#3977A5"
+      }
+    ],
+    "rating": 4.8,
+    "sold": "4,2k"
+  },
+  {
+    "id": "redmi-17-5g",
+    "name": "Xiaomi Redmi 17 5G",
+    "brand": "Xiaomi",
+    "series": "REDMI",
+    "badge": "Ch?nh h?ng",
+    "image": "assets/images/phones/xiaomi/xiaomi-redmi-17-5g-black-thumb.jpg",
+    "highlights": [
+      "6.9\" HD+ 120Hz",
+      "Snapdragon 4s Gen 2 5G"
+    ],
+    "variants": [
+      {
+        "storage": "128GB",
+        "price": 5790000,
+        "oldPrice": 5990000,
+        "discount": "-3%"
+      },
+      {
+        "storage": "256GB",
+        "price": 6290000,
+        "oldPrice": 6490000,
+        "discount": "-3%"
+      }
+    ],
+    "specs": {
+      "screen": "6.9\" HD+ 120Hz",
+      "camera": "Camera ch?nh 50MP AI",
+      "chip": "Snapdragon 4s Gen 2 5G",
+      "battery": "Pin 6000mAh, s?c 33W"
+    },
+    "colors": [
+      {
+        "name": "?en",
+        "hex": "#202124"
+      },
+      {
+        "name": "Xanh L?",
+        "hex": "#5D9474"
+      },
+      {
+        "name": "B?c",
+        "hex": "#D5D9DE"
       }
     ]
   },
   {
-    "id": "xiaomi-17-ultra",
+    "id": "redmi-17",
+    "name": "Xiaomi Redmi 17",
     "brand": "Xiaomi",
-    "name": "Xiaomi 17 Ultra 5G",
-    "badge": "Flagship Leica 1\"",
-    "image": "assets/images/phones/xiaomi/xiaomi-17-ultra.jpg",
+    "series": "REDMI",
+    "badge": "Ch?nh h?ng",
+    "image": "assets/images/phones/xiaomi/xiaomi-redmi-17-green-thumb.jpg",
     "highlights": [
-      "6.9\" LTPO AMOLED 120Hz",
-      "Leica 1\" + Tele 200MP"
+      "6.9\" HD+ 120Hz",
+      "Helio G99 Ultra"
     ],
     "variants": [
       {
-        "storage": "512GB",
-        "price": 24990000,
-        "oldPrice": 29990000,
-        "discount": "-17%"
+        "storage": "128GB",
+        "price": 4990000,
+        "oldPrice": 5490000,
+        "discount": "-9%"
+      },
+      {
+        "storage": "256GB",
+        "price": 5590000,
+        "oldPrice": 5990000,
+        "discount": "-7%"
       }
     ],
-    "rating": 5,
-    "sold": "2,6k",
     "specs": {
-      "screen": "6.9 inch, LTPO AMOLED (1200 × 2608), 1-120Hz, 3.500 nits, Dragon Crystal Glass 3.0",
-      "camera": "Sau: Leica 1-inch 50MP + Tele 200MP + Siêu rộng 50MP | Trước: 50MP",
-      "chip": "Snapdragon 8 Elite Gen 5 (3nm), RAM 12GB, HyperOS 3",
-      "battery": "6.800 mAh, sạc nhanh có dây 90W, sạc không dây 50W"
+      "screen": "6.9\" HD+ 120Hz",
+      "camera": "Camera ch?nh 50MP",
+      "chip": "Helio G99 Ultra",
+      "battery": "Pin 6000mAh, s?c 33W"
     },
     "colors": [
       {
-        "name": "Xanh Ánh Sao",
-        "hex": "#1E4D3B"
+        "name": "Xanh L?",
+        "hex": "#5D9474"
       },
       {
-        "name": "Trắng",
-        "hex": "#F8FAFC"
+        "name": "?en",
+        "hex": "#202124"
       },
       {
-        "name": "Đen",
-        "hex": "#18181B"
+        "name": "Xanh D??ng",
+        "hex": "#3977A5"
+      }
+    ]
+  },
+  {
+    "id": "redmi-15-5g",
+    "name": "Xiaomi Redmi 15 5G",
+    "brand": "Xiaomi",
+    "series": "REDMI",
+    "badge": "Ch?nh h?ng",
+    "image": "assets/images/phones/xiaomi/xiaomi-redmi-15-5g-4gb-128gb-den-thumb.jpg",
+    "highlights": [
+      "6.9\" Full HD+ 120Hz",
+      "Snapdragon 6s Gen 3 5G"
+    ],
+    "variants": [
+      {
+        "storage": "128GB",
+        "price": 4690000,
+        "oldPrice": 5690000,
+        "discount": "-18%"
+      },
+      {
+        "storage": "256GB",
+        "price": 5390000,
+        "oldPrice": 6190000,
+        "discount": "-13%"
+      }
+    ],
+    "specs": {
+      "screen": "6.9\" Full HD+ 120Hz",
+      "camera": "Camera ch?nh 50MP",
+      "chip": "Snapdragon 6s Gen 3 5G",
+      "battery": "Pin 6000mAh, s?c 33W"
+    },
+    "colors": [
+      {
+        "name": "?en",
+        "hex": "#202124"
+      },
+      {
+        "name": "Xanh D??ng",
+        "hex": "#3977A5"
+      },
+      {
+        "name": "T?m",
+        "hex": "#8768A9"
+      }
+    ]
+  },
+  {
+    "id": "redmi-a7-pro",
+    "name": "Xiaomi Redmi A7 Pro",
+    "brand": "Xiaomi",
+    "series": "REDMI",
+    "badge": "Ch?nh h?ng",
+    "image": "assets/images/phones/xiaomi/xiaomi-redmi-a7-pro-den-thumb.jpg",
+    "highlights": [
+      "6.9\" HD+ 120Hz",
+      "Unisoc T7250"
+    ],
+    "variants": [
+      {
+        "storage": "64GB",
+        "price": 3740000,
+        "oldPrice": 4490000,
+        "discount": "-17%"
+      },
+      {
+        "storage": "128GB",
+        "price": 4290000,
+        "oldPrice": 4890000,
+        "discount": "-12%"
+      }
+    ],
+    "specs": {
+      "screen": "6.9\" HD+ 120Hz",
+      "camera": "Camera ch?nh 50MP AI",
+      "chip": "Unisoc T7250",
+      "battery": "Pin 6000mAh, s?c 18W"
+    },
+    "colors": [
+      {
+        "name": "?en",
+        "hex": "#202124"
+      },
+      {
+        "name": "Xanh D??ng",
+        "hex": "#3977A5"
+      },
+      {
+        "name": "Xanh L?",
+        "hex": "#5D9474"
+      }
+    ]
+  },
+  {
+    "id": "redmi-a7",
+    "name": "Xiaomi Redmi A7",
+    "brand": "Xiaomi",
+    "series": "REDMI",
+    "badge": "Ch?nh h?ng",
+    "image": "assets/images/phones/xiaomi/xiaomi-redmi-a7-3gb-64gb-den-thumb.jpg",
+    "highlights": [
+      "6.88\" HD+ 120Hz",
+      "Camera k?p 32MP AI"
+    ],
+    "variants": [
+      {
+        "storage": "64GB",
+        "price": 3490000,
+        "oldPrice": 4090000,
+        "discount": "-15%"
+      },
+      {
+        "storage": "128GB",
+        "price": 3890000,
+        "oldPrice": 4390000,
+        "discount": "-11%"
+      }
+    ],
+    "specs": {
+      "screen": "6.88\" HD+ 120Hz",
+      "camera": "Camera k?p 32MP AI",
+      "chip": "Unisoc T7250",
+      "battery": "Pin 5200mAh"
+    },
+    "colors": [
+      {
+        "name": "?en",
+        "hex": "#202124"
+      },
+      {
+        "name": "Xanh L?",
+        "hex": "#5D9474"
+      }
+    ]
+  },
+  {
+    "id": "redmi-note-17-pro-max",
+    "name": "Xiaomi Redmi Note 17 Pro Max",
+    "brand": "Xiaomi",
+    "series": "REDMI Note",
+    "badge": "Ch?nh h?ng",
+    "image": "assets/images/phones/xiaomi/xiaomi-redmi-note-17-pro-max-5g-black-thumb.jpg",
+    "highlights": [
+      "6.83\" AMOLED 1.5K 120Hz",
+      "Camera 50MP OIS + 8MP"
+    ],
+    "variants": [
+      {
+        "storage": "256GB",
+        "price": 14490000,
+        "oldPrice": 15990000,
+        "discount": "-9%"
+      },
+      {
+        "storage": "512GB",
+        "price": 15990000,
+        "oldPrice": 17490000,
+        "discount": "-9%"
+      }
+    ],
+    "specs": {
+      "screen": "6.83\" AMOLED 1.5K 120Hz (3500 nits)",
+      "camera": "Camera 50MP OIS + 8MP",
+      "chip": "Snapdragon 6 Gen 5 5G",
+      "battery": "Pin 10.000mAh, s?c 100W"
+    },
+    "colors": [
+      {
+        "name": "?en",
+        "hex": "#202124"
+      },
+      {
+        "name": "Tr?ng V?n M?y",
+        "hex": "#F1F1EE"
+      },
+      {
+        "name": "T?m",
+        "hex": "#8768A9"
       }
     ]
   },
@@ -1736,46 +1932,595 @@
     "id": "redmi-note-17-pro",
     "name": "Xiaomi Redmi Note 17 Pro 5G",
     "brand": "Xiaomi",
+    "series": "REDMI Note",
     "badge": "Bán chạy",
-    "image": "assets/images/phones/xiaomi/xiaomi-redmi-note-17-pro.jpg",
+    "image": "assets/images/phones/xiaomi/xiaomi-redmi-note-17-pro-5g-purple-thumb.jpg",
     "highlights": [
-      "6.83\" 1.5K",
-      "Camera OIS sắc nét"
+      "6.83\" AMOLED 1.5K 120Hz",
+      "Snapdragon 6s Gen 4 5G"
     ],
-    "rating": 4.9,
-    "sold": "30,8k",
     "variants": [
       {
         "storage": "128GB",
-        "price": 9020000,
+        "price": 9790000,
         "oldPrice": 10990000,
-        "discount": "-17%"
+        "discount": "-11%"
       },
       {
         "storage": "256GB",
-        "price": 10290000,
+        "price": 10790000,
         "oldPrice": 11990000,
-        "discount": "-14%"
+        "discount": "-10%"
       }
     ],
     "specs": {
-      "screen": "6.83 inch, AMOLED 1.5K, 120Hz",
-      "camera": "Chính 200MP OIS + Siêu rộng 8MP + Macro 2MP",
-      "chip": "Snapdragon 7s Gen 4",
-      "battery": "5.500 mAh, Sạc nhanh 67W"
+      "screen": "6.83\" AMOLED 1.5K 120Hz (3500 nits)",
+      "camera": "Camera 50MP OIS",
+      "chip": "Snapdragon 6s Gen 4 5G",
+      "battery": "Pin 8500mAh, s?c 67W"
     },
     "colors": [
       {
-        "name": "Trắng Sứ",
+        "name": "T?m",
+        "hex": "#8768A9"
+      },
+      {
+        "name": "?en",
+        "hex": "#202124"
+      },
+      {
+        "name": "Xanh Ng?c",
+        "hex": "#49A99A"
+      }
+    ],
+    "rating": 4.9,
+    "sold": "30,8k"
+  },
+  {
+    "id": "redmi-note-17-5g",
+    "name": "Xiaomi Redmi Note 17 5G",
+    "brand": "Xiaomi",
+    "series": "REDMI Note",
+    "badge": "Ch?nh h?ng",
+    "image": "assets/images/phones/xiaomi/xiaomi-redmi-note-17-5g-black-thumb.jpg",
+    "highlights": [
+      "6.99\" Full HD+ AMOLED 120Hz",
+      "Snapdragon 4 Gen 4 5G"
+    ],
+    "variants": [
+      {
+        "storage": "128GB",
+        "price": 8240000,
+        "oldPrice": 9490000,
+        "discount": "-13%"
+      },
+      {
+        "storage": "256GB",
+        "price": 8890000,
+        "oldPrice": 9990000,
+        "discount": "-11%"
+      }
+    ],
+    "specs": {
+      "screen": "6.99\" Full HD+ AMOLED 120Hz",
+      "camera": "Camera 50MP",
+      "chip": "Snapdragon 4 Gen 4 5G",
+      "battery": "Pin 7700mAh, s?c 45W"
+    },
+    "colors": [
+      {
+        "name": "?en",
+        "hex": "#202124"
+      },
+      {
+        "name": "Xanh D??ng",
+        "hex": "#3977A5"
+      },
+      {
+        "name": "Tr?ng",
         "hex": "#F8FAFC"
+      }
+    ]
+  },
+  {
+    "id": "redmi-note-17-4g",
+    "name": "Xiaomi Redmi Note 17 4G",
+    "brand": "Xiaomi",
+    "series": "REDMI Note",
+    "badge": "Ch?nh h?ng",
+    "image": "assets/images/phones/xiaomi/xiaomi-redmi-note-17-4g-black-thumb.jpg",
+    "highlights": [
+      "6.99\" Full HD+ AMOLED 120Hz",
+      "Snapdragon 6s Gen 2"
+    ],
+    "variants": [
+      {
+        "storage": "128GB",
+        "price": 6690000,
+        "oldPrice": 6990000,
+        "discount": "-4%"
       },
       {
-        "name": "Tím Oải Hương",
-        "hex": "#C4B5FD"
+        "storage": "256GB",
+        "price": 7390000,
+        "oldPrice": 7890000,
+        "discount": "-6%"
+      }
+    ],
+    "specs": {
+      "screen": "6.99\" Full HD+ AMOLED 120Hz",
+      "camera": "Camera 50MP",
+      "chip": "Snapdragon 6s Gen 2",
+      "battery": "Pin 7700mAh, s?c 33W"
+    },
+    "colors": [
+      {
+        "name": "?en",
+        "hex": "#202124"
       },
       {
-        "name": "Đen Đá",
-        "hex": "#18181B"
+        "name": "Xanh L?",
+        "hex": "#5D9474"
+      },
+      {
+        "name": "T?m",
+        "hex": "#8768A9"
+      }
+    ]
+  },
+  {
+    "id": "redmi-note-15-pro-plus-5g",
+    "name": "Xiaomi Redmi Note 15 Pro+ 5G",
+    "brand": "Xiaomi",
+    "series": "REDMI Note",
+    "badge": "Ch?nh h?ng",
+    "image": "assets/images/phones/xiaomi/xiaomi-redmi-note-15-pro-plus-5g-12gb-256gb-den-thumb.jpg",
+    "highlights": [
+      "6.83\" AMOLED 1.5K 120Hz",
+      "Snapdragon 7s Gen 4"
+    ],
+    "variants": [
+      {
+        "storage": "256GB",
+        "price": 10090000,
+        "oldPrice": 12990000,
+        "discount": "-22%"
+      },
+      {
+        "storage": "512GB",
+        "price": 11490000,
+        "oldPrice": 13990000,
+        "discount": "-18%"
+      }
+    ],
+    "specs": {
+      "screen": "6.83\" AMOLED 1.5K 120Hz",
+      "camera": "Camera 50MP OIS",
+      "chip": "Snapdragon 7s Gen 4",
+      "battery": "Pin 6580mAh, s?c 100W"
+    },
+    "colors": [
+      {
+        "name": "?en",
+        "hex": "#202124"
+      },
+      {
+        "name": "Xanh B?ng",
+        "hex": "#B9DCEB"
+      },
+      {
+        "name": "T?m",
+        "hex": "#8768A9"
+      }
+    ]
+  },
+  {
+    "id": "redmi-note-15-pro-5g",
+    "name": "Xiaomi Redmi Note 15 Pro 5G",
+    "brand": "Xiaomi",
+    "series": "REDMI Note",
+    "badge": "Ch?nh h?ng",
+    "image": "assets/images/phones/xiaomi/xiaomi-redmi-note-15-pro-5g-8gb-256gb-den-thumb.jpg",
+    "highlights": [
+      "6.83\" AMOLED 1.5K 120Hz",
+      "Camera 200MP OIS"
+    ],
+    "variants": [
+      {
+        "storage": "256GB",
+        "price": 8290000,
+        "oldPrice": 10490000,
+        "discount": "-21%"
+      },
+      {
+        "storage": "512GB",
+        "price": 9490000,
+        "oldPrice": 11490000,
+        "discount": "-17%"
+      }
+    ],
+    "specs": {
+      "screen": "6.83\" AMOLED 1.5K 120Hz",
+      "camera": "Camera 200MP OIS",
+      "chip": "Dimensity 7400-Ultra",
+      "battery": "Pin 6000mAh, s?c 45W"
+    },
+    "colors": [
+      {
+        "name": "?en",
+        "hex": "#202124"
+      },
+      {
+        "name": "Xanh L?",
+        "hex": "#5D9474"
+      },
+      {
+        "name": "T?m",
+        "hex": "#8768A9"
+      }
+    ]
+  },
+  {
+    "id": "redmi-note-15-pro",
+    "name": "Xiaomi Redmi Note 15 Pro",
+    "brand": "Xiaomi",
+    "series": "REDMI Note",
+    "badge": "Ch?nh h?ng",
+    "image": "assets/images/phones/xiaomi/xiaomi-redmi-note-15-pro-8gb-256gb-den-thumb.jpg",
+    "highlights": [
+      "6.77\" Full HD+ AMOLED 120Hz",
+      "Camera 200MP OIS"
+    ],
+    "variants": [
+      {
+        "storage": "256GB",
+        "price": 7090000,
+        "oldPrice": 8990000,
+        "discount": "-21%"
+      },
+      {
+        "storage": "512GB",
+        "price": 7990000,
+        "oldPrice": 9790000,
+        "discount": "-18%"
+      }
+    ],
+    "specs": {
+      "screen": "6.77\" Full HD+ AMOLED 120Hz",
+      "camera": "Camera 200MP OIS",
+      "chip": "Helio G100-Ultra",
+      "battery": "Pin 5520mAh, s?c 45W"
+    },
+    "colors": [
+      {
+        "name": "?en",
+        "hex": "#202124"
+      },
+      {
+        "name": "Xanh D??ng",
+        "hex": "#3977A5"
+      },
+      {
+        "name": "T?m",
+        "hex": "#8768A9"
+      }
+    ]
+  },
+  {
+    "id": "poco-f9-ultra-5g",
+    "name": "Xiaomi POCO F9 Ultra 5G",
+    "brand": "Xiaomi",
+    "series": "POCO",
+    "badge": "Ch?nh h?ng",
+    "image": "assets/images/phones/xiaomi/xiaomi-poco-f9-ultra-5g-do-thumb.jpg",
+    "highlights": [
+      "6.9\" AMOLED 1.5K 185Hz + Loa Bose 2.1",
+      "Snapdragon 8 Elite Gen 5 + VisionBoost D8"
+    ],
+    "variants": [
+      {
+        "storage": "256GB",
+        "price": 25390000,
+        "oldPrice": 29990000,
+        "discount": "-15%"
+      },
+      {
+        "storage": "512GB",
+        "price": 27350000,
+        "oldPrice": 31990000,
+        "discount": "-15%"
+      }
+    ],
+    "specs": {
+      "screen": "6.9\" AMOLED 1.5K 185Hz + Loa Bose 2.1",
+      "camera": "Camera 200MP + Tele 50MP 5x",
+      "chip": "Snapdragon 8 Elite Gen 5 + VisionBoost D8",
+      "battery": "Pin 8050mAh, s?c 100W"
+    },
+    "colors": [
+      {
+        "name": "??",
+        "hex": "#B72D32"
+      },
+      {
+        "name": "?en",
+        "hex": "#202124"
+      },
+      {
+        "name": "V?ng",
+        "hex": "#D6B44A"
+      }
+    ]
+  },
+  {
+    "id": "poco-x8-pro-5g",
+    "name": "Xiaomi POCO X8 Pro 5G",
+    "brand": "Xiaomi",
+    "series": "POCO",
+    "badge": "Ch?nh h?ng",
+    "image": "assets/images/phones/xiaomi/xiaomi-poco-x8-pro-8gb-256gb-den-thumb.jpg",
+    "highlights": [
+      "6.59\" AMOLED 1.5K 120Hz",
+      "Dimensity 8500 Ultra"
+    ],
+    "variants": [
+      {
+        "storage": "256GB",
+        "price": 11710000,
+        "oldPrice": 13990000,
+        "discount": "-16%"
+      },
+      {
+        "storage": "512GB",
+        "price": 13670000,
+        "oldPrice": 15990000,
+        "discount": "-15%"
+      }
+    ],
+    "specs": {
+      "screen": "6.59\" AMOLED 1.5K 120Hz",
+      "camera": "Camera 50MP OIS",
+      "chip": "Dimensity 8500 Ultra",
+      "battery": "Pin 6500mAh, s?c 100W"
+    },
+    "colors": [
+      {
+        "name": "?en",
+        "hex": "#202124"
+      },
+      {
+        "name": "V?ng",
+        "hex": "#D6B44A"
+      },
+      {
+        "name": "Xanh",
+        "hex": "#3977A5"
+      }
+    ]
+  },
+  {
+    "id": "poco-x8s-5g",
+    "name": "Xiaomi POCO X8s 5G",
+    "brand": "Xiaomi",
+    "series": "POCO",
+    "badge": "Ch?nh h?ng",
+    "image": "assets/images/phones/xiaomi/xiaomi-poco-x8s-den-thumb110418.png",
+    "highlights": [
+      "6.35\" AMOLED 1.5K 120Hz",
+      "Snapdragon 8s Gen 4"
+    ],
+    "variants": [
+      {
+        "storage": "256GB",
+        "price": 11730000,
+        "oldPrice": 12990000,
+        "discount": "-10%"
+      },
+      {
+        "storage": "512GB",
+        "price": 14180000,
+        "oldPrice": 15490000,
+        "discount": "-8%"
+      }
+    ],
+    "specs": {
+      "screen": "6.35\" AMOLED 1.5K 120Hz",
+      "camera": "Camera 50MP OIS",
+      "chip": "Snapdragon 8s Gen 4",
+      "battery": "Pin 6000mAh, s?c 90W"
+    },
+    "colors": [
+      {
+        "name": "?en",
+        "hex": "#202124"
+      },
+      {
+        "name": "B?c",
+        "hex": "#D5D9DE"
+      },
+      {
+        "name": "Xanh",
+        "hex": "#3977A5"
+      }
+    ]
+  },
+  {
+    "id": "poco-x7-pro-5g",
+    "name": "Xiaomi POCO X7 Pro 5G",
+    "brand": "Xiaomi",
+    "series": "POCO",
+    "badge": "Ch?nh h?ng",
+    "image": "assets/images/phones/xiaomi/xiaomi-poco-x7-pro-12-256gb-vang-thumb.jpg",
+    "highlights": [
+      "6.67\" AMOLED 1.5K 120Hz",
+      "Dimensity 8400-Ultra"
+    ],
+    "variants": [
+      {
+        "storage": "256GB",
+        "price": 9390000,
+        "oldPrice": 10490000,
+        "discount": "-11%"
+      },
+      {
+        "storage": "512GB",
+        "price": 11490000,
+        "oldPrice": 12490000,
+        "discount": "-8%"
+      }
+    ],
+    "specs": {
+      "screen": "6.67\" AMOLED 1.5K 120Hz",
+      "camera": "Camera 50MP OIS",
+      "chip": "Dimensity 8400-Ultra",
+      "battery": "Pin 6000mAh, s?c 90W"
+    },
+    "colors": [
+      {
+        "name": "V?ng ?en",
+        "hex": "#C6A64B"
+      },
+      {
+        "name": "?en",
+        "hex": "#202124"
+      },
+      {
+        "name": "Xanh L?",
+        "hex": "#5D9474"
+      }
+    ]
+  },
+  {
+    "id": "poco-m8-5g",
+    "name": "Xiaomi POCO M8 5G",
+    "brand": "Xiaomi",
+    "series": "POCO",
+    "badge": "Ch?nh h?ng",
+    "image": "assets/images/phones/xiaomi/xiaomi-poco-m8-8gb-512gb-xanh-thumb.jpg",
+    "highlights": [
+      "6.77\" Full HD+ AMOLED 120Hz",
+      "Dimensity 7300-Ultra"
+    ],
+    "variants": [
+      {
+        "storage": "256GB",
+        "price": 6290000,
+        "oldPrice": 7490000,
+        "discount": "-16%"
+      },
+      {
+        "storage": "512GB",
+        "price": 7010000,
+        "oldPrice": 8690000,
+        "discount": "-19%"
+      }
+    ],
+    "specs": {
+      "screen": "6.77\" Full HD+ AMOLED 120Hz",
+      "camera": "Camera 50MP OIS",
+      "chip": "Dimensity 7300-Ultra",
+      "battery": "Pin 5500mAh, s?c 45W"
+    },
+    "colors": [
+      {
+        "name": "Xanh D??ng",
+        "hex": "#3977A5"
+      },
+      {
+        "name": "?en",
+        "hex": "#202124"
+      },
+      {
+        "name": "B?c",
+        "hex": "#D5D9DE"
+      }
+    ]
+  },
+  {
+    "id": "poco-c95-pro",
+    "name": "Xiaomi POCO C95 Pro",
+    "brand": "Xiaomi",
+    "series": "POCO",
+    "badge": "Ch?nh h?ng",
+    "image": "assets/images/phones/xiaomi/xiaomi-poco-c95-pro-blue-thumb155713.jpg",
+    "highlights": [
+      "6.9\" Full HD+ 120Hz",
+      "Helio G100 Ultra"
+    ],
+    "variants": [
+      {
+        "storage": "128GB",
+        "price": 5960000,
+        "oldPrice": 6490000,
+        "discount": "-8%"
+      },
+      {
+        "storage": "256GB",
+        "price": 7130000,
+        "oldPrice": 7690000,
+        "discount": "-7%"
+      }
+    ],
+    "specs": {
+      "screen": "6.9\" Full HD+ 120Hz",
+      "camera": "Camera 50MP AI",
+      "chip": "Helio G100 Ultra",
+      "battery": "Pin 6500mAh, s?c 33W"
+    },
+    "colors": [
+      {
+        "name": "Xanh D??ng",
+        "hex": "#3977A5"
+      },
+      {
+        "name": "?en",
+        "hex": "#202124"
+      }
+    ]
+  },
+  {
+    "id": "poco-c71",
+    "name": "Xiaomi POCO C71",
+    "brand": "Xiaomi",
+    "series": "POCO",
+    "badge": "Ch?nh h?ng",
+    "image": "assets/images/phones/xiaomi/xiaomi-poco-c71-4gb-64gb-den-thumb.jpg",
+    "highlights": [
+      "6.88\" HD+ 120Hz",
+      "Camera k?p 32MP AI"
+    ],
+    "variants": [
+      {
+        "storage": "64GB",
+        "price": 3390000,
+        "oldPrice": 4390000,
+        "discount": "-23%"
+      },
+      {
+        "storage": "128GB",
+        "price": 3790000,
+        "oldPrice": 4690000,
+        "discount": "-19%"
+      }
+    ],
+    "specs": {
+      "screen": "6.88\" HD+ 120Hz",
+      "camera": "Camera k?p 32MP AI",
+      "chip": "Unisoc T7250",
+      "battery": "Pin 5200mAh"
+    },
+    "colors": [
+      {
+        "name": "?en",
+        "hex": "#202124"
+      },
+      {
+        "name": "Xanh D??ng",
+        "hex": "#3977A5"
+      },
+      {
+        "name": "V?ng",
+        "hex": "#D6B44A"
       }
     ]
   },

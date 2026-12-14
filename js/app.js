@@ -7,6 +7,7 @@ const EXCHANGE_RATES = { USD: 26088, CNY: 3906 };
 let allProducts = [];
 let selectedBrand = "ALL";
 let selectedSamsungSeries = "all";
+let selectedXiaomiSeries = "all";
 let selectedSort = "featured";
 let searchQuery = "";
 const selectedVariantIndex = {};
@@ -80,12 +81,15 @@ const TRANSLATIONS = {
     "hero.badge.vivo": "Nhiếp ảnh ZEISS",
     "hero.description.vivo": "Khám phá Vivo X500 Series với thiết kế camera lấy cảm hứng từ máy ảnh.",
     "phones.title": "Điện thoại di động",
+    "phones.notice": "Đây là trang truyền thông sử dụng để cập nhật mức giá thị trường tại Việt Nam, không phải trang buôn bán! Trân trọng cảm ơn.",
     "filters.allBrands": "Tất cả Model",
     "filters.samsungSeriesGroup": "Lọc dòng Samsung",
     "filters.samsungSeriesAll": "Tất cả Samsung",
     "filters.samsungSeriesS": "Galaxy S",
     "filters.samsungSeriesA": "Galaxy A",
     "filters.samsungSeriesFold": "Galaxy Fold",
+    "filters.xiaomiSeriesGroup": "Lọc dòng Xiaomi",
+    "filters.xiaomiSeriesAll": "Tất cả",
     "filters.sort": "Sắp xếp:",
     "filters.featured": "Nổi bật nhất",
     "filters.priceLowHigh": "Giá thấp → cao",
@@ -176,12 +180,15 @@ const TRANSLATIONS = {
     "hero.badge.vivo": "ZEISS Imaging",
     "hero.description.vivo": "Discover the Vivo X500 Series and its camera-inspired design.",
     "phones.title": "Mobile Phones",
+    "phones.notice": "This is an informational media page used to update market prices in Vietnam, not an e-commerce store! Thank you very much.",
     "filters.allBrands": "All Models",
     "filters.samsungSeriesGroup": "Filter Samsung series",
     "filters.samsungSeriesAll": "All Samsung",
     "filters.samsungSeriesS": "Galaxy S",
     "filters.samsungSeriesA": "Galaxy A",
     "filters.samsungSeriesFold": "Galaxy Fold",
+    "filters.xiaomiSeriesGroup": "Filter Xiaomi lineup",
+    "filters.xiaomiSeriesAll": "All",
     "filters.sort": "Sort by:",
     "filters.featured": "Featured",
     "filters.priceLowHigh": "Price: low to high",
@@ -272,12 +279,15 @@ const TRANSLATIONS = {
     "hero.badge.vivo": "蔡司影像",
     "hero.description.vivo": "探索 Vivo X500 Series 的相机灵感设计。",
     "phones.title": "智能手机",
+    "phones.notice": "本页面为用于更新越南市场参考价格的资讯展示平台，非商业销售网站！衷心感谢。",
     "filters.allBrands": "全部机型",
     "filters.samsungSeriesGroup": "筛选三星系列",
     "filters.samsungSeriesAll": "全部三星",
     "filters.samsungSeriesS": "Galaxy S",
     "filters.samsungSeriesA": "Galaxy A",
     "filters.samsungSeriesFold": "Galaxy Fold",
+    "filters.xiaomiSeriesGroup": "筛选小米系列",
+    "filters.xiaomiSeriesAll": "全部",
     "filters.sort": "排序：",
     "filters.featured": "热门推荐",
     "filters.priceLowHigh": "价格从低到高",
@@ -1191,6 +1201,10 @@ function applyTranslations() {
       count: allProducts.length,
     });
   });
+  const phonesNoticeText = document.querySelector(
+    "#phones-notice-modal p",
+  );
+  if (phonesNoticeText) phonesNoticeText.textContent = t("phones.notice");
   updateThemeButton();
 
   const langButton = document.getElementById("lang-toggle-btn");
@@ -1661,6 +1675,150 @@ function initTheme() {
   });
 }
 
+let phonesNoticeCloseTimer = null;
+let phonesNoticeReturnFocus = null;
+
+function openPhonesNoticeModal() {
+  const modal = document.getElementById("phones-notice-modal");
+  const panel = modal?.querySelector(".modal-glass-panel");
+  const message = modal?.querySelector("p");
+  const closeButton = document.getElementById("close-phones-notice-btn");
+  if (!modal || !panel || !message || !closeButton) {
+    console.error("Phones notice modal markup is incomplete.");
+    return;
+  }
+
+  if (phonesNoticeCloseTimer !== null) {
+    window.clearTimeout(phonesNoticeCloseTimer);
+    phonesNoticeCloseTimer = null;
+  }
+
+  if (
+    document.activeElement instanceof HTMLElement &&
+    !modal.contains(document.activeElement)
+  ) {
+    phonesNoticeReturnFocus = document.activeElement;
+  }
+
+  const duration = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches
+    ? 0
+    : 180;
+  message.textContent = t("phones.notice");
+  modal.classList.remove("hidden");
+  modal.classList.add("flex");
+  modal.setAttribute("aria-hidden", "false");
+  panel.classList.remove("animate-modal");
+  modal.style.transition = `opacity ${duration}ms ease`;
+  panel.style.transition = `opacity ${duration}ms ease, transform ${duration}ms ease`;
+  modal.style.opacity = "0";
+  panel.style.opacity = "0";
+  panel.style.transform = "scale(0.96)";
+
+  window.requestAnimationFrame(() => {
+    if (modal.classList.contains("hidden")) return;
+    modal.style.opacity = "1";
+    panel.style.opacity = "1";
+    panel.style.transform = "scale(1)";
+  });
+  closeButton.focus({ preventScroll: true });
+}
+
+function closePhonesNoticeModal() {
+  const modal = document.getElementById("phones-notice-modal");
+  const panel = modal?.querySelector(".modal-glass-panel");
+  if (
+    !modal ||
+    !panel ||
+    modal.classList.contains("hidden") ||
+    phonesNoticeCloseTimer !== null
+  ) {
+    return;
+  }
+
+  const duration = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches
+    ? 0
+    : 180;
+  modal.style.transition = `opacity ${duration}ms ease`;
+  panel.style.transition = `opacity ${duration}ms ease, transform ${duration}ms ease`;
+  modal.style.opacity = "0";
+  panel.style.opacity = "0";
+  panel.style.transform = "scale(0.96)";
+
+  phonesNoticeCloseTimer = window.setTimeout(() => {
+    modal.classList.add("hidden");
+    modal.classList.remove("flex");
+    modal.setAttribute("aria-hidden", "true");
+    modal.style.removeProperty("transition");
+    modal.style.removeProperty("opacity");
+    panel.style.removeProperty("transition");
+    panel.style.removeProperty("opacity");
+    panel.style.removeProperty("transform");
+    panel.classList.add("animate-modal");
+    phonesNoticeCloseTimer = null;
+
+    const returnFocusTarget =
+      phonesNoticeReturnFocus?.isConnected &&
+      phonesNoticeReturnFocus.getClientRects().length
+        ? phonesNoticeReturnFocus
+        : [
+            document.querySelector('[data-view-link="phones"]'),
+            document.getElementById("mobile-menu-toggle"),
+          ].find(
+            (element) =>
+              element instanceof HTMLElement &&
+              element.getClientRects().length > 0,
+          );
+    if (returnFocusTarget instanceof HTMLElement) {
+      returnFocusTarget.focus({ preventScroll: true });
+    }
+    phonesNoticeReturnFocus = null;
+  }, duration);
+}
+
+function initPhonesNoticeModal() {
+  const modal = document.getElementById("phones-notice-modal");
+  const closeButton = document.getElementById("close-phones-notice-btn");
+  if (!modal || !closeButton) {
+    console.error("Phones notice modal markup is missing.");
+    return;
+  }
+  modal.setAttribute(
+    "aria-hidden",
+    modal.classList.contains("hidden") ? "true" : "false",
+  );
+
+  document.addEventListener(
+    "click",
+    (event) => {
+      const target = event.target;
+      const clickedCloseButton =
+        target instanceof Element &&
+        target.closest("#close-phones-notice-btn");
+      if (clickedCloseButton || target === modal) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        closePhonesNoticeModal();
+      }
+    },
+    true,
+  );
+
+  document.addEventListener(
+    "keydown",
+    (event) => {
+      if (event.key !== "Escape" || modal.classList.contains("hidden")) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      closePhonesNoticeModal();
+    },
+    true,
+  );
+}
+
 function initHeaderControls() {
   const searchToggle = document.getElementById("search-toggle");
   const searchModal = document.getElementById("search-modal");
@@ -1676,6 +1834,7 @@ function initHeaderControls() {
   const accountButtons = document.querySelectorAll(
     "#account-toggle, #mobile-account-toggle",
   );
+  initPhonesNoticeModal();
 
   const closeMobileMenu = () => {
     if (!mobileMenuToggle || !mobileMenuPanel) return;
@@ -1848,9 +2007,11 @@ function initHeaderControls() {
       link.addEventListener("click", (event) => {
         event.preventDefault();
         closeTransientLayers();
-        if (link.dataset.mobileViewLink === "home") resetHomeView();
+        const view = link.dataset.mobileViewLink;
+        if (view === "home") resetHomeView();
         else switchView("phones", true);
         closeMobileMenu();
+        if (view === "phones") openPhonesNoticeModal();
       });
     });
 
@@ -1883,6 +2044,7 @@ function initHeaderControls() {
         resetHomeView();
       } else {
         switchView("phones", true);
+        if (view === "phones") openPhonesNoticeModal();
       }
     });
   });
@@ -2071,6 +2233,7 @@ function renderHero() {
         renderProducts();
       }
       switchView("phones", true);
+      openPhonesNoticeModal();
     };
   }
   showHeroSlide(heroIndex);
@@ -2275,6 +2438,9 @@ function renderBrandButtons() {
   if (normalizeBrand(selectedBrand) !== "Samsung") {
     selectedSamsungSeries = "all";
   }
+  if (normalizeBrand(selectedBrand) !== "Xiaomi") {
+    selectedXiaomiSeries = "all";
+  }
 
   const allItem = {
     value: "ALL",
@@ -2332,6 +2498,7 @@ function renderBrandButtons() {
 
   container.innerHTML = allBtnHtml + brandBtnsHtml;
   renderSamsungSeriesButtons();
+  renderXiaomiSeriesButtons();
 
   container.querySelectorAll(".brand-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -2398,6 +2565,63 @@ function renderSamsungSeriesButtons() {
   });
 }
 
+function renderXiaomiSeriesButtons() {
+  const productGrid = document.getElementById("product-grid");
+  let container = document.getElementById("xiaomi-series-filters");
+
+  if (normalizeBrand(selectedBrand) !== "Xiaomi") {
+    container?.remove();
+    return;
+  }
+
+  if (!productGrid) return;
+
+  if (!container) {
+    container = document.createElement("div");
+    container.id = "xiaomi-series-filters";
+    container.className = "flex flex-wrap items-center gap-2";
+    container.setAttribute("role", "group");
+  }
+  container.setAttribute("aria-label", t("filters.xiaomiSeriesGroup"));
+
+  const seriesOptions = [
+    { value: "all", label: t("filters.xiaomiSeriesAll") },
+    { value: "Xiaomi", label: "Xiaomi" },
+    { value: "REDMI", label: "REDMI" },
+    { value: "REDMI Note", label: "REDMI Note" },
+    { value: "POCO", label: "POCO" },
+  ];
+  const baseClasses =
+    "inline-flex min-h-8 items-center justify-center rounded-full border px-3 py-1 text-xs font-semibold transition-colors";
+  const activeClasses =
+    "border-blue-600 bg-blue-600 text-white shadow-sm";
+  const inactiveClasses =
+    "border-slate-200 bg-white/70 text-slate-700 hover:border-blue-300 hover:bg-blue-50 dark:border-blue-500/25 dark:bg-slate-900/70 dark:text-slate-200 dark:hover:border-blue-400";
+
+  container.innerHTML = seriesOptions
+    .map(({ value, label }) => {
+      const isActive = selectedXiaomiSeries === value;
+      return `
+        <button
+          type="button"
+          data-xiaomi-series="${escapeHtml(value)}"
+          aria-pressed="${isActive}"
+          class="${baseClasses} ${isActive ? activeClasses : inactiveClasses}"
+        >${escapeHtml(label)}</button>
+      `;
+    })
+    .join("");
+
+  productGrid.parentNode.insertBefore(container, productGrid);
+  container.querySelectorAll("[data-xiaomi-series]").forEach((button) => {
+    button.addEventListener("click", () => {
+      selectedXiaomiSeries = button.dataset.xiaomiSeries;
+      renderXiaomiSeriesButtons();
+      renderProducts();
+    });
+  });
+}
+
 // ============================================================
 // 3. LỌC, SẮP XẾP & HIỂN THỊ LƯỚI SẢN PHẨM
 // ============================================================
@@ -2414,6 +2638,13 @@ function getFilteredProducts() {
     selectedSamsungSeries !== "all"
   ) {
     list = list.filter((p) => p.series === selectedSamsungSeries);
+  }
+
+  if (
+    normalizeBrand(selectedBrand) === "Xiaomi" &&
+    selectedXiaomiSeries !== "all"
+  ) {
+    list = list.filter((p) => p.series === selectedXiaomiSeries);
   }
 
   if (searchQuery.trim() !== "") {
