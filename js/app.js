@@ -14,9 +14,12 @@ const selectedColorIndex = {};
 let currentView = "home";
 let currentBlankTitle = "";
 let currentDetailProductId = null;
+let viewTransitionElement = null;
+let viewTransitionHandler = null;
 let currentLanguage = "vi";
 let themePreference = "system";
 let systemThemeMedia = null;
+let searchDebounceTimer = null;
 let heroSlides = [];
 let heroIndex = 0;
 let heroTimer = null;
@@ -601,6 +604,65 @@ function t(key, values = {}) {
   return message.replace(/\{(\w+)\}/g, (_, name) => values[name] ?? "");
 }
 
+function setDetailModalScrollLock(locked) {
+  const root = document.documentElement;
+  if (locked) {
+    if (root.classList.contains("detail-modal-open")) return;
+    root.style.setProperty(
+      "--modal-scrollbar-width",
+      `${window.innerWidth - root.clientWidth}px`,
+    );
+    root.classList.add("detail-modal-open");
+    document.body.classList.add("detail-modal-open");
+    return;
+  }
+
+  root.classList.remove("detail-modal-open");
+  root.style.removeProperty("--modal-scrollbar-width");
+  document.body.classList.remove("detail-modal-open");
+}
+
+function closeTransientLayers(except = "") {
+  const languageMenu = document.getElementById("lang-menu");
+  const languageToggle = document.getElementById("lang-toggle-btn");
+  if (except !== "language") {
+    languageMenu?.classList.add("hidden");
+    languageToggle?.setAttribute("aria-expanded", "false");
+  }
+
+  const mobileMenu = document.getElementById("mobile-menu-panel");
+  const mobileMenuToggle = document.getElementById("mobile-menu-toggle");
+  if (except !== "mobile-menu") {
+    mobileMenu?.classList.add("hidden");
+    mobileMenuToggle?.setAttribute("aria-expanded", "false");
+    mobileMenuToggle?.setAttribute("aria-label", t("nav.openMenu"));
+  }
+
+  const searchModal = document.getElementById("search-modal");
+  const searchToggle = document.getElementById("search-toggle");
+  if (except !== "search") {
+    searchModal?.classList.add("hidden");
+    searchModal?.classList.remove("flex");
+    searchToggle?.setAttribute("aria-expanded", "false");
+  }
+
+  const accountModal = document.getElementById("account-modal");
+  if (except !== "account") {
+    accountModal?.classList.add("hidden");
+    accountModal?.classList.remove("flex");
+    document
+      .querySelectorAll("#account-toggle, #mobile-account-toggle")
+      .forEach((button) => button.setAttribute("aria-expanded", "false"));
+  }
+
+  const detailModal = document.getElementById("detail-modal");
+  if (except !== "detail") {
+    detailModal?.classList.add("hidden");
+    detailModal?.classList.remove("flex");
+    setDetailModalScrollLock(false);
+  }
+}
+
 function applyTranslations() {
   document.querySelectorAll("[data-i18n]").forEach((element) => {
     element.textContent = t(element.dataset.i18n);
@@ -700,8 +762,13 @@ function initLanguageControl() {
 
   toggle.addEventListener("click", () => {
     const isOpen = toggle.getAttribute("aria-expanded") === "true";
-    menu.classList.toggle("hidden", isOpen);
-    toggle.setAttribute("aria-expanded", String(!isOpen));
+    if (isOpen) {
+      closeMenu();
+    } else {
+      closeTransientLayers("language");
+      menu.classList.remove("hidden");
+      toggle.setAttribute("aria-expanded", "true");
+    }
   });
 
   document.querySelectorAll("[data-language-choice]").forEach((option) => {
@@ -1077,6 +1144,7 @@ function initHeaderControls() {
 
   const openMobileMenu = () => {
     if (!mobileMenuToggle || !mobileMenuPanel) return;
+    closeTransientLayers("mobile-menu");
     mobileMenuPanel.classList.remove("hidden");
     mobileMenuToggle.setAttribute("aria-expanded", "true");
     mobileMenuToggle.setAttribute("aria-label", t("nav.closeMenu"));
@@ -1093,7 +1161,7 @@ function initHeaderControls() {
 
   const openAccountModal = () => {
     if (!accountModal) return;
-    closeMobileMenu();
+    closeTransientLayers("account");
     accountModal.classList.remove("hidden");
     accountModal.classList.add("flex");
     accountButtons.forEach((button) =>
@@ -1134,6 +1202,10 @@ function initHeaderControls() {
   };
 
   const resetHomeView = () => {
+    if (searchDebounceTimer) {
+      window.clearTimeout(searchDebounceTimer);
+      searchDebounceTimer = null;
+    }
     selectedBrand = "ALL";
     selectedPrice = "ALL";
     selectedSort = "featured";
@@ -1147,10 +1219,8 @@ function initHeaderControls() {
 
     renderBrandButtons();
     renderProducts();
-    switchView("home");
-    closeSearch();
-    closeMobileMenu();
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    closeTransientLayers();
+    switchView("home", true);
   };
 
   if (homeLink) {
@@ -1162,7 +1232,7 @@ function initHeaderControls() {
 
   if (searchToggle && searchModal && searchInput) {
     searchToggle.addEventListener("click", () => {
-      closeMobileMenu();
+      closeTransientLayers("search");
       searchModal.classList.remove("hidden");
       searchModal.classList.add("flex");
       searchToggle.setAttribute("aria-expanded", "true");
@@ -1178,6 +1248,10 @@ function initHeaderControls() {
       searchClear.addEventListener("click", () => {
         searchInput.value = "";
         searchQuery = "";
+        if (searchDebounceTimer) {
+          window.clearTimeout(searchDebounceTimer);
+          searchDebounceTimer = null;
+        }
         renderProducts();
         searchInput.focus();
       });
@@ -1196,6 +1270,7 @@ function initHeaderControls() {
 
   document.querySelectorAll("[data-brand-link]").forEach((link) => {
     link.addEventListener("click", () => {
+      closeTransientLayers();
       selectedBrand = link.dataset.brandLink;
       renderBrandButtons();
       renderProducts();
@@ -1233,6 +1308,7 @@ function initHeaderControls() {
     document.querySelectorAll("[data-mobile-view-link]").forEach((link) => {
       link.addEventListener("click", (event) => {
         event.preventDefault();
+        closeTransientLayers();
         if (link.dataset.mobileViewLink === "home") resetHomeView();
         else switchView("phones", true);
         closeMobileMenu();
@@ -1252,6 +1328,7 @@ function initHeaderControls() {
     document.querySelectorAll("[data-mobile-page-link]").forEach((link) => {
       link.addEventListener("click", (event) => {
         event.preventDefault();
+        closeTransientLayers();
         switchView("blank", false, link.dataset.mobilePageLink);
         closeMobileMenu();
       });
@@ -1261,6 +1338,7 @@ function initHeaderControls() {
   document.querySelectorAll("[data-view-link]").forEach((link) => {
     link.addEventListener("click", (event) => {
       event.preventDefault();
+      closeTransientLayers();
       const view = link.dataset.viewLink;
       if (view === "home") {
         resetHomeView();
@@ -1273,6 +1351,7 @@ function initHeaderControls() {
   document.querySelectorAll("[data-page-link]").forEach((link) => {
     link.addEventListener("click", (event) => {
       event.preventDefault();
+      closeTransientLayers();
       switchView("blank", false, link.dataset.pageLink);
     });
   });
@@ -1288,6 +1367,46 @@ function initHeaderControls() {
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
   }
+
+  document.addEventListener("keydown", (event) => {
+    const target = event.target;
+    const isEditing =
+      target instanceof HTMLElement &&
+      (target.isContentEditable ||
+        target.matches("input, textarea, select") ||
+        target.closest('[contenteditable="true"]'));
+    if (
+      event.key !== "/" ||
+      event.altKey ||
+      event.ctrlKey ||
+      event.metaKey ||
+      isEditing ||
+      !searchModal ||
+      !searchToggle ||
+      !searchInput ||
+      !searchModal.classList.contains("hidden")
+    ) {
+      return;
+    }
+
+    event.preventDefault();
+    closeTransientLayers("search");
+    searchModal.classList.remove("hidden");
+    searchModal.classList.add("flex");
+    searchToggle.setAttribute("aria-expanded", "true");
+    searchInput.focus();
+  });
+
+  window.addEventListener("popstate", () => {
+    const route = readViewFromLocation();
+    closeTransientLayers();
+    switchView(
+      route.known ? route.view : "home",
+      true,
+      route.known ? route.blankTitle : "",
+      "none",
+    );
+  });
 }
 
 function getHeroSlides() {
@@ -1466,9 +1585,59 @@ function updateViewNavigation() {
   });
 }
 
-function switchView(view, scrollToPhones = false, blankTitle = "") {
+function readViewFromLocation() {
+  const state = window.history.state;
+  if (state && ["home", "phones", "blank"].includes(state.view)) {
+    return {
+      view: state.view,
+      blankTitle: state.view === "blank" ? state.blankTitle || "Tin tức" : "",
+      known: true,
+    };
+  }
+
+  if (["#phones", "#phones-section"].includes(window.location.hash)) {
+    return { view: "phones", blankTitle: "", known: true };
+  }
+  if (["#news", "#blank-page-section"].includes(window.location.hash)) {
+    return { view: "blank", blankTitle: "Tin tức", known: true };
+  }
+  if (window.location.hash.startsWith("#page/")) {
+    const encodedTitle = window.location.hash.slice("#page/".length);
+    const blankTitle = Object.keys(PAGE_TITLE_KEYS).find(
+      (title) => encodeURIComponent(title) === encodedTitle,
+    );
+    if (blankTitle) return { view: "blank", blankTitle, known: true };
+  }
+  if (["", "#", "#home"].includes(window.location.hash)) {
+    return { view: "home", blankTitle: "", known: true };
+  }
+  return { view: "home", blankTitle: "", known: false };
+}
+
+function getViewHash() {
+  if (currentView === "phones") return "#phones";
+  if (currentView === "blank") {
+    return currentBlankTitle === "Tin tức"
+      ? "#news"
+      : `#page/${encodeURIComponent(currentBlankTitle)}`;
+  }
+  return "#home";
+}
+
+function switchView(
+  view,
+  scrollToContent = false,
+  blankTitle = "",
+  historyMode = "push",
+) {
+  const previousView = currentView;
+  const previousBlankTitle = currentBlankTitle;
   currentView = ["phones", "blank"].includes(view) ? view : "home";
   if (currentView === "blank") currentBlankTitle = blankTitle || "Trang nội dung";
+  const viewChanged =
+    previousView !== currentView ||
+    (currentView === "blank" && previousBlankTitle !== currentBlankTitle);
+
   const hero = document.getElementById("home-hero-section");
   const phones = document.getElementById("phones-section");
   const blankPage = document.getElementById("blank-page-section");
@@ -1483,16 +1652,72 @@ function switchView(view, scrollToPhones = false, blankTitle = "") {
   }
   updateViewNavigation();
 
+  if (viewChanged) {
+    if (viewTransitionElement && viewTransitionHandler) {
+      viewTransitionElement.removeEventListener(
+        "animationend",
+        viewTransitionHandler,
+      );
+      viewTransitionElement.classList.remove("view-enter");
+      viewTransitionElement = null;
+      viewTransitionHandler = null;
+    }
+
+    const activeView = document.querySelector(
+      `[data-view-transition="${currentView}"]`,
+    );
+    if (
+      activeView &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      activeView.classList.remove("view-enter");
+      void activeView.offsetWidth;
+      viewTransitionElement = activeView;
+      viewTransitionHandler = (event) => {
+        if (event.target !== activeView || event.animationName !== "viewEnter") {
+          return;
+        }
+        activeView.classList.remove("view-enter");
+        activeView.removeEventListener("animationend", viewTransitionHandler);
+        viewTransitionElement = null;
+        viewTransitionHandler = null;
+      };
+      activeView.addEventListener("animationend", viewTransitionHandler);
+      activeView.classList.add("view-enter");
+    }
+  }
+
+  if (historyMode !== "none") {
+    const routeState = { view: currentView, blankTitle: currentBlankTitle };
+    const hash = getViewHash();
+    if (historyMode === "replace") {
+      window.history.replaceState(routeState, "", hash);
+    } else if (
+      window.location.hash !== hash ||
+      window.history.state?.view !== routeState.view ||
+      window.history.state?.blankTitle !== routeState.blankTitle
+    ) {
+      window.history.pushState(routeState, "", hash);
+    }
+  }
+
   if (currentView === "home") {
     renderHero();
     restartHeroTimer();
+    if (viewChanged || scrollToContent) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
   } else {
     if (heroTimer) window.clearInterval(heroTimer);
     heroTimer = null;
-    if (scrollToPhones && phones) {
+    if ((viewChanged || scrollToContent) && currentView === "phones" && phones) {
       phones?.scrollIntoView({ behavior: "smooth", block: "start" });
     }
-    if (currentView === "blank" && blankPage) {
+    if (
+      (viewChanged || scrollToContent) &&
+      currentView === "blank" &&
+      blankPage
+    ) {
       blankPage.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   }
@@ -1798,6 +2023,7 @@ window.openDetailModal = function (productId) {
   const product = allProducts.find((p) => p.id === productId);
   const modal = document.getElementById("detail-modal");
   if (!product || !modal) return;
+  closeTransientLayers("detail");
   currentDetailProductId = product.id;
 
   const activeIdx = selectedVariantIndex[product.id] || 0;
@@ -1896,6 +2122,7 @@ window.openDetailModal = function (productId) {
 
   modal.classList.remove("hidden");
   modal.classList.add("flex");
+  setDetailModalScrollLock(true);
 };
 
 window.selectProductColor = function (productId, colorIndex) {
@@ -1996,8 +2223,7 @@ function initModalEvents() {
   });
 
   const closeModal = () => {
-    modal.classList.add("hidden");
-    modal.classList.remove("flex");
+    closeTransientLayers();
   };
 
   if (closeBtn) closeBtn.addEventListener("click", closeModal);
@@ -2019,7 +2245,13 @@ async function initApp() {
   initLanguageControl();
   initTheme();
   initHeaderControls();
-  switchView("home");
+  const initialRoute = readViewFromLocation();
+  switchView(
+    initialRoute.view,
+    initialRoute.view !== "home",
+    initialRoute.blankTitle,
+    initialRoute.known ? "replace" : "none",
+  );
   initHeroSwipe();
   initModalEvents();
 
@@ -2028,7 +2260,11 @@ async function initApp() {
     searchInput.addEventListener("input", (e) => {
       searchQuery = e.target.value;
       if (searchQuery.trim()) switchView("phones");
-      renderProducts();
+      if (searchDebounceTimer) window.clearTimeout(searchDebounceTimer);
+      searchDebounceTimer = window.setTimeout(() => {
+        searchDebounceTimer = null;
+        renderProducts();
+      }, 200);
     });
   }
 
@@ -2065,7 +2301,7 @@ async function initApp() {
 
     renderBrandButtons();
     renderProducts();
-    switchView("home");
+    switchView(currentView, false, currentBlankTitle, "none");
   } catch (err) {
     console.error(err);
     const grid = document.getElementById("product-grid");

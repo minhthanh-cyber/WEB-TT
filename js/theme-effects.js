@@ -111,4 +111,25 @@
   });
 
   observer.observe(root, { attributes: true, attributeFilter: ["class"] });
+
+  const pauseEffectModals = Array.from(
+    document.querySelectorAll("[data-pause-background-effects]"),
+  );
+  const modalObserver = new MutationObserver(syncMotionState);
+
+  function syncMotionState() {
+    const modalOpen = pauseEffectModals.some(
+      (modal) => !modal.classList.contains("hidden"),
+    );
+    root.classList.toggle("effects-paused", document.hidden || modalOpen);
+  }
+
+  pauseEffectModals.forEach((modal) => {
+    modalObserver.observe(modal, {
+      attributes: true,
+      attributeFilter: ["class"],
+    });
+  });
+  document.addEventListener("visibilitychange", syncMotionState);
+  syncMotionState();
 })();

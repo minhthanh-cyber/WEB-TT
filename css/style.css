@@ -39,8 +39,29 @@ body {
 
 button,
 a,
-select {
+select,
+[role="button"] {
   touch-action: manipulation;
+}
+
+button:not(:disabled),
+select:not(:disabled),
+[role="button"] {
+  transition-property:
+    transform,
+    background-color,
+    color,
+    border-color,
+    box-shadow,
+    opacity;
+  transition-duration: 150ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+button:not(:disabled):active,
+select:not(:disabled):active,
+[role="button"]:active {
+  transform: scale(0.95);
 }
 
 .header-tools > #theme-toggle-btn {
@@ -549,8 +570,28 @@ html.dark #detail-modal:not(.hidden) .modal-star {
   display: flex;
 }
 
-#blank-page-section:not(.hidden) {
-  animation: blankPageReveal 0.28s ease-out both;
+html.detail-modal-open,
+body.detail-modal-open {
+  overflow: hidden;
+}
+
+body.detail-modal-open {
+  padding-right: var(--modal-scrollbar-width, 0px);
+}
+
+.view-enter {
+  animation: viewEnter 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes viewEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
 }
 
 .footer-social-link {
@@ -563,17 +604,6 @@ html.dark #detail-modal:not(.hidden) .modal-star {
 
 .footer-social-link:hover {
   transform: translateY(-2px);
-}
-
-@keyframes blankPageReveal {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
 }
 
 /* Ẩn thanh cuộn ngang cho các dải cuộn trên điện thoại */
@@ -889,7 +919,8 @@ html.dark #filter-panel .filter-mist-three {
 
 @media (prefers-reduced-motion: reduce) {
   .animate-card,
-  .animate-modal {
+  .animate-modal,
+  .view-enter {
     animation: none;
   }
 
@@ -914,6 +945,15 @@ html.dark #filter-panel .filter-mist-three {
   .mobile-menu-panel {
     animation: none;
   }
+}
+
+html.effects-paused .breeze-leaf,
+html.effects-paused .cosmic-star,
+html.effects-paused .shooting-star,
+html.effects-paused .filter-mist,
+html.effects-paused .modal-petal,
+html.effects-paused .modal-star {
+  animation-play-state: paused !important;
 }
 
 /* Responsive mobile: safe area, 19.5:9 and 16:9 */
