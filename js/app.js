@@ -27,11 +27,6 @@ const TRANSLATIONS = {
     "nav.home": "Trang chủ",
     "nav.phones": "Điện thoại",
     "nav.news": "Tin tức",
-    "nav.community": "Cộng đồng",
-    "nav.more": "Khác",
-    "nav.techNews": "Tin tức công nghệ",
-    "nav.allNews": "Tất cả tin tức",
-    "nav.fanpage": "Fanpage",
     "nav.openMenu": "Mở menu điều hướng",
     "nav.closeMenu": "Đóng menu điều hướng",
     "nav.mobileMenuLabel": "Menu điều hướng trên điện thoại",
@@ -41,17 +36,12 @@ const TRANSLATIONS = {
     "brands.xiaomi": "Xiaomi",
     "brands.vivo": "vivo",
     "brands.oppo": "OPPO",
-    "pages.operations": "Đội ngũ vận hành",
-    "pages.teamIntro": "Giới thiệu đội ngũ",
-    "pages.organization": "Cơ cấu vận hành",
-    "pages.about": "Về chúng tôi",
-    "pages.mission": "Sứ mệnh",
-    "pages.history": "Lịch sử",
-    "pages.feedback": "Góp ý",
-    "pages.sendFeedback": "Gửi góp ý",
-    "pages.faq": "Câu hỏi thường gặp",
+    "pages.generic": "Thông tin",
     "theme.toggle": "Chuyển giao diện sáng hoặc tối",
+    "theme.lightState": "Chế độ: Giao diện sáng",
+    "theme.darkState": "Chế độ: Giao diện tối",
     "language.toggle": "Đổi ngôn ngữ",
+    "language.label": "Ngôn ngữ",
     "language.menuLabel": "Chọn ngôn ngữ",
     "account.label": "Tài khoản",
     "search.open": "Mở tìm kiếm",
@@ -125,11 +115,6 @@ const TRANSLATIONS = {
     "nav.home": "Home",
     "nav.phones": "Phones",
     "nav.news": "News",
-    "nav.community": "Community",
-    "nav.more": "More",
-    "nav.techNews": "Technology News",
-    "nav.allNews": "All News",
-    "nav.fanpage": "Fan Page",
     "nav.openMenu": "Open navigation menu",
     "nav.closeMenu": "Close navigation menu",
     "nav.mobileMenuLabel": "Mobile navigation menu",
@@ -139,17 +124,12 @@ const TRANSLATIONS = {
     "brands.xiaomi": "Xiaomi",
     "brands.vivo": "vivo",
     "brands.oppo": "OPPO",
-    "pages.operations": "Operations Team",
-    "pages.teamIntro": "Meet the Team",
-    "pages.organization": "Organization Structure",
-    "pages.about": "About Us",
-    "pages.mission": "Our Mission",
-    "pages.history": "Our History",
-    "pages.feedback": "Feedback",
-    "pages.sendFeedback": "Send Feedback",
-    "pages.faq": "Frequently Asked Questions",
+    "pages.generic": "Information",
     "theme.toggle": "Toggle light or dark mode",
+    "theme.lightState": "Theme: Light mode",
+    "theme.darkState": "Theme: Dark mode",
     "language.toggle": "Change language",
+    "language.label": "Language",
     "language.menuLabel": "Choose a language",
     "account.label": "Account",
     "search.open": "Open search",
@@ -223,11 +203,6 @@ const TRANSLATIONS = {
     "nav.home": "首页",
     "nav.phones": "手机",
     "nav.news": "资讯",
-    "nav.community": "社区",
-    "nav.more": "更多",
-    "nav.techNews": "科技资讯",
-    "nav.allNews": "全部资讯",
-    "nav.fanpage": "官方主页",
     "nav.openMenu": "打开导航菜单",
     "nav.closeMenu": "关闭导航菜单",
     "nav.mobileMenuLabel": "移动端导航菜单",
@@ -237,17 +212,12 @@ const TRANSLATIONS = {
     "brands.xiaomi": "小米",
     "brands.vivo": "vivo",
     "brands.oppo": "OPPO",
-    "pages.operations": "运营团队",
-    "pages.teamIntro": "团队介绍",
-    "pages.organization": "运营架构",
-    "pages.about": "关于我们",
-    "pages.mission": "我们的使命",
-    "pages.history": "发展历程",
-    "pages.feedback": "意见反馈",
-    "pages.sendFeedback": "提交反馈",
-    "pages.faq": "常见问题",
+    "pages.generic": "信息",
     "theme.toggle": "切换浅色或深色模式",
+    "theme.lightState": "主题：浅色模式",
+    "theme.darkState": "主题：深色模式",
     "language.toggle": "切换语言",
+    "language.label": "语言",
     "language.menuLabel": "选择语言",
     "account.label": "账户",
     "search.open": "打开搜索",
@@ -317,18 +287,7 @@ const TRANSLATIONS = {
 };
 
 const PAGE_TITLE_KEYS = {
-  "Tin tức công nghệ": "nav.techNews",
-  "Tất cả tin tức": "nav.allNews",
-  "Khác": "nav.more",
-  "Đội ngũ vận hành": "pages.operations",
-  "Giới thiệu đội ngũ": "pages.teamIntro",
-  "Cơ cấu vận hành": "pages.organization",
-  "Về chúng tôi": "pages.about",
-  "Sứ mệnh": "pages.mission",
-  "Lịch sử": "pages.history",
-  "Góp ý": "pages.feedback",
-  "Gửi góp ý": "pages.sendFeedback",
-  "Câu hỏi thường gặp": "pages.faq",
+  "Tin tức": "nav.news",
   "Facebook Thanh Wind": "footer.facebook",
   "TikTok Thanh Wind": "footer.tiktok",
   "YouTube Thanh Wind": "footer.youtube",
@@ -666,6 +625,7 @@ function applyTranslations() {
     });
   });
   updatePriceFilterLabels();
+  updateThemeButton();
 
   const langButton = document.getElementById("lang-toggle-btn");
   if (langButton) {
@@ -683,7 +643,7 @@ function applyTranslations() {
   const blankTitle = document.getElementById("blank-page-title");
   if (blankTitle && currentView === "blank") {
     blankTitle.textContent = t(
-      PAGE_TITLE_KEYS[currentBlankTitle] || "nav.more",
+      PAGE_TITLE_KEYS[currentBlankTitle] || "pages.generic",
     );
   }
 }
@@ -738,7 +698,7 @@ function initLanguageControl() {
     toggle.setAttribute("aria-expanded", String(!isOpen));
   });
 
-  menu.querySelectorAll("[data-language-choice]").forEach((option) => {
+  document.querySelectorAll("[data-language-choice]").forEach((option) => {
     option.addEventListener("click", () => {
       setLanguage(option.dataset.languageChoice);
       closeMenu();
@@ -1018,9 +978,16 @@ const moonIconSvg = `
 
 function updateThemeButton() {
   const btn = document.getElementById("theme-toggle");
-  if (!btn) return;
   const isDark = document.documentElement.classList.contains("dark");
-  btn.innerHTML = isDark ? moonIconSvg : sunIconSvg;
+  const icon = isDark ? moonIconSvg : sunIconSvg;
+  if (btn) btn.innerHTML = icon;
+
+  const mobileButton = document.getElementById("mobile-theme-toggle");
+  if (mobileButton) {
+    const stateKey = isDark ? "theme.darkState" : "theme.lightState";
+    mobileButton.innerHTML = `${icon}<span>${t(stateKey)}</span>`;
+    mobileButton.setAttribute("aria-label", t(stateKey));
+  }
 }
 
 function initTheme() {
@@ -1032,15 +999,17 @@ function initTheme() {
   }
   updateThemeButton();
 
-  const btn = document.getElementById("theme-toggle");
-  if (btn) {
-    btn.addEventListener("click", () => {
-      document.documentElement.classList.toggle("dark");
-      const isDark = document.documentElement.classList.contains("dark");
-      localStorage.setItem("theme", isDark ? "dark" : "light");
-      updateThemeButton();
-    });
-  }
+  const toggleTheme = () => {
+    document.documentElement.classList.toggle("dark");
+    const isDark = document.documentElement.classList.contains("dark");
+    localStorage.setItem("theme", isDark ? "dark" : "light");
+    updateThemeButton();
+  };
+
+  const desktopButton = document.getElementById("theme-toggle");
+  const mobileButton = document.getElementById("mobile-theme-toggle");
+  if (desktopButton) desktopButton.addEventListener("click", toggleTheme);
+  if (mobileButton) mobileButton.addEventListener("click", toggleTheme);
 }
 
 function initHeaderControls() {
@@ -1374,11 +1343,7 @@ function updateViewNavigation() {
   });
   document.querySelectorAll("[data-nav-page]").forEach((link) => {
     const pageGroup =
-      currentView === "blank"
-        ? ["Tin tức công nghệ", "Tất cả tin tức"].includes(currentBlankTitle)
-          ? "news"
-          : "other"
-        : "";
+      currentView === "blank" && currentBlankTitle === "Tin tức" ? "news" : "";
     link.classList.toggle("active", link.dataset.navPage === pageGroup);
   });
 }
@@ -1395,7 +1360,7 @@ function switchView(view, scrollToPhones = false, blankTitle = "") {
   if (blankPage) blankPage.classList.toggle("hidden", currentView !== "blank");
   if (blankTitleElement && currentView === "blank") {
     blankTitleElement.textContent = t(
-      PAGE_TITLE_KEYS[currentBlankTitle] || "nav.more",
+      PAGE_TITLE_KEYS[currentBlankTitle] || "pages.generic",
     );
   }
   updateViewNavigation();

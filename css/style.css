@@ -95,20 +95,21 @@ html.dark .lang-menu button.is-current {
 }
 
 @media (max-width: 767.98px) {
+  .header-tools > #theme-toggle,
+  .header-tools > .header-language-control {
+    display: none;
+  }
+
   .header-tools > #account-toggle {
-    order: 2;
+    order: 1;
   }
 
   .header-tools > #search-toggle {
-    order: 3;
+    order: 2;
   }
 
   .header-tools > #mobile-menu-toggle {
-    order: 4;
-  }
-
-  .header-tools > .header-language-control {
-    order: 5;
+    order: 3;
   }
 }
 
@@ -633,18 +634,15 @@ html.dark #detail-modal:not(.hidden) .modal-star {
 }
 
 .mobile-menu-panel {
+  overflow-x: hidden;
+  padding-bottom: calc(0.5rem + env(safe-area-inset-bottom, 0px));
   -webkit-backdrop-filter: blur(20px) saturate(135%);
   backdrop-filter: blur(20px) saturate(135%);
   animation: mobileMenuReveal 0.22s ease-out both;
 }
 
-.mobile-menu-link,
-.mobile-menu-group > summary,
-.mobile-menu-nested > summary {
-  min-height: 44px;
-}
-
 .mobile-menu-link {
+  min-height: 44px;
   display: flex;
   align-items: center;
   padding: 0.7rem 0.85rem;
@@ -652,90 +650,78 @@ html.dark #detail-modal:not(.hidden) .modal-star {
   transition: background-color 0.2s ease;
 }
 
-.mobile-menu-link:hover,
-.mobile-menu-group > summary:hover,
-.mobile-menu-nested > summary:hover {
+.mobile-menu-link:hover {
   background: rgba(241, 245, 249, 0.9);
 }
 
-html.dark .mobile-menu-link:hover,
-html.dark .mobile-menu-group > summary:hover,
-html.dark .mobile-menu-nested > summary:hover {
+html.dark .mobile-menu-link:hover {
   background: rgba(30, 58, 138, 0.35);
 }
 
-.mobile-menu-group > summary,
-.mobile-menu-nested > summary {
+.mobile-menu-controls {
+  margin-top: 0.35rem;
+  padding-top: 0.35rem;
+  border-top: 1px solid rgba(148, 163, 184, 0.25);
+}
+
+.mobile-menu-theme-toggle,
+.mobile-menu-language-row {
   display: flex;
+  width: 100%;
+  min-height: 44px;
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  padding: 0.7rem 0.85rem;
+  padding: 0.45rem 0.85rem;
   border-radius: 0.75rem;
-  cursor: pointer;
-  list-style: none;
+  font-weight: 600;
 }
 
-.mobile-menu-group > summary::-webkit-details-marker,
-.mobile-menu-nested > summary::-webkit-details-marker {
-  display: none;
+.mobile-menu-theme-toggle {
+  justify-content: flex-start;
+  text-align: left;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
 }
 
-.mobile-menu-group > summary svg,
-.mobile-menu-nested > summary svg {
-  width: 1rem;
-  height: 1rem;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  transition: transform 0.2s ease;
-}
-
-.mobile-menu-group[open] > summary svg,
-.mobile-menu-nested[open] > summary svg {
-  transform: rotate(180deg);
-}
-
-.mobile-menu-submenu {
-  padding: 0.15rem 0.45rem 0.45rem 1.35rem;
-}
-
-.mobile-menu-submenu > a,
-.mobile-menu-nested > div > a {
-  display: flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0.55rem 0.75rem;
-  border-radius: 0.75rem;
-  color: #475569;
-  transition: background-color 0.2s ease;
-}
-
-html.dark .mobile-menu-submenu > a,
-html.dark .mobile-menu-nested > div > a {
-  color: #e2e8f0;
-}
-
-.mobile-menu-submenu > a:hover,
-.mobile-menu-nested > div > a:hover {
+.mobile-menu-theme-toggle:hover,
+.mobile-language-options button:hover {
   background: rgba(241, 245, 249, 0.9);
 }
 
-html.dark .mobile-menu-submenu > a:hover,
-html.dark .mobile-menu-nested > div > a:hover {
+html.dark .mobile-menu-theme-toggle:hover,
+html.dark .mobile-language-options button:hover {
   background: rgba(30, 58, 138, 0.35);
 }
 
-.mobile-menu-nested {
-  border-radius: 0.75rem;
+.mobile-language-options {
+  display: grid;
+  flex: 0 0 auto;
+  grid-template-columns: repeat(3, minmax(2.5rem, 1fr));
+  gap: 0.35rem;
 }
 
-.mobile-menu-nested > summary {
-  font-size: 0.875rem;
+.mobile-language-options button {
+  min-width: 2.5rem;
+  min-height: 2.5rem;
+  padding: 0 0.5rem;
+  border-radius: 0.7rem;
+  font-size: 0.8rem;
+  font-weight: 800;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
 }
 
-.mobile-menu-nested > div {
-  padding-left: 0.75rem;
+.mobile-language-options button.is-current {
+  background: #2563eb;
+  color: #fff;
+}
+
+html.dark .mobile-language-options button.is-current {
+  background: #2563eb;
+  color: #fff;
 }
 
 #mobile-menu-toggle[aria-expanded="true"] .mobile-menu-line-top {
