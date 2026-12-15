@@ -59,7 +59,7 @@
     },
     en: {
       nav: { main: "Main navigation", mobile: "Mobile navigation", menu: "Open menu", home: "Home", phones: "Phones", news: "News" },
-      theme: { toggle: "Toggle appearance", dark: "Switch to dark appearance", light: "Switch to light appearance" },
+      theme: { toggle: "Toggle appearance", dark: "Switch to dark mode", light: "Switch to light mode" },
       footer: {
         legal: "Legal documents",
         privacy: "Privacy Policy",
@@ -638,8 +638,10 @@
     const themeButton = document.querySelector("[data-legal-theme-toggle]");
     if (themeButton) {
       themeButton.innerHTML = isDark ? ICONS.sun : ICONS.moon;
-      themeButton.setAttribute("aria-label", isDark ? ui.theme.light : ui.theme.dark);
-      themeButton.title = isDark ? ui.theme.light : ui.theme.dark;
+      const label = isDark ? ui.theme.light : ui.theme.dark;
+      themeButton.setAttribute("aria-label", label);
+      themeButton.title = label;
+      themeButton.setAttribute("aria-pressed", String(isDark));
     }
     const languageButton = document.querySelector("[data-legal-language-toggle]");
     if (languageButton) languageButton.textContent = LANG_NAMES[language];

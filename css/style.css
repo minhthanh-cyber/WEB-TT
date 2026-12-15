@@ -754,12 +754,6 @@ html.dark .mobile-language-options button.is-current {
   padding-bottom: 6px;
 }
 
-#theme-menu {
-  right: 0;
-  -webkit-backdrop-filter: blur(20px) saturate(140%);
-  backdrop-filter: blur(20px) saturate(140%);
-}
-
 @media (prefers-reduced-motion: reduce) {
   .animate-card,
   .animate-modal,
@@ -1050,10 +1044,6 @@ footer {
   #sort-select {
     height: 34px;
     min-height: 34px;
-  }
-
-  #theme-menu {
-    max-width: calc(100vw - 1rem);
   }
 
   #detail-modal-panel {
