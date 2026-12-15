@@ -131,6 +131,7 @@ const TRANSLATIONS = {
     "footer.about": "Thanh Wind mang đến thông tin công nghệ, điện thoại nổi bật và trải nghiệm lựa chọn sản phẩm trực quan, dễ dàng.",
     "footer.connect": "KẾT NỐI",
     "footer.follow": "Theo dõi các kênh chính thức của Thanh Wind.",
+    "footer.contactEmail": "Email liên hệ:",
     "footer.facebook": "Facebook",
     "footer.tiktok": "TikTok",
     "footer.youtube": "YouTube",
@@ -238,6 +239,7 @@ const TRANSLATIONS = {
     "footer.about": "Thanh Wind brings you technology news, standout phones, and an intuitive, easy product discovery experience.",
     "footer.connect": "CONNECT",
     "footer.follow": "Follow Thanh Wind's official channels.",
+    "footer.contactEmail": "Contact email:",
     "footer.facebook": "Facebook",
     "footer.tiktok": "TikTok",
     "footer.youtube": "YouTube",
@@ -345,6 +347,7 @@ const TRANSLATIONS = {
     "footer.about": "Thanh Wind 为您带来科技资讯、热门手机，以及直观便捷的产品选购体验。",
     "footer.connect": "关注我们",
     "footer.follow": "关注 Thanh Wind 官方社交平台。",
+    "footer.contactEmail": "联系邮箱：",
     "footer.facebook": "Facebook",
     "footer.tiktok": "TikTok",
     "footer.youtube": "YouTube",
@@ -2855,7 +2858,7 @@ function renderHero() {
   container.innerHTML = heroSlides
     .map(
       (slide, index) => `
-        <div class="hero-slide ${index === heroIndex ? "active" : ""}" style="--hero-image: url('${slide.image}')">
+        <div class="hero-slide ${index === heroIndex ? "active" : ""}" style="--hero-image: url('${new URL(slide.image, document.baseURI).href}')">
           <img src="${slide.image}" alt="${slide.title}" />
         </div>
       `,

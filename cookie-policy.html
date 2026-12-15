@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="vi" class="dark" data-policy-page="cookies">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="Chính sách Cookie và quản lý lựa chọn lưu trữ của Thanh Wind Official." />
+    <script>
+      (() => {
+        let savedTheme = null;
+        let language = null;
+        try {
+          savedTheme = localStorage.getItem("theme");
+          language = localStorage.getItem("site_lang");
+        } catch (error) {
+          console.error("Unable to read saved appearance and language preferences.", error);
+        }
+        const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.classList.toggle(
+          "dark",
+          savedTheme === "dark" || (savedTheme !== "light" && prefersDark),
+        );
+        document.documentElement.lang =
+          language === "en" ? "en" : language === "zh" ? "zh-CN" : "vi";
+      })();
+    </script>
+    <title>Chính sách Cookie | Thanh Wind Official</title>
+    <link rel="icon" type="image/png" href="assets/images/logo.png" />
+    <link rel="stylesheet" href="css/liquid-glass.css" />
+    <link rel="stylesheet" href="css/legal-pages.css" />
+  </head>
+  <body>
+    <header class="lg-glass lg-glass--header legal-header">
+      <div class="legal-container legal-header-inner">
+        <a class="legal-brand" href="/" aria-label="Thanh Wind Official">
+          <img src="assets/images/logo.png" alt="" width="40" height="40" />
+          <span>THANH WIND <small>OFFICIAL</small></span>
+        </a>
+        <nav class="legal-desktop-nav" aria-label="Điều hướng chính" data-legal-aria="nav.main">
+          <a href="/" data-legal-i18n="nav.home">Trang chủ</a>
+          <a href="/#phones" data-legal-i18n="nav.phones">Điện thoại</a>
+          <a href="/#news" data-legal-i18n="nav.news">Tin tức</a>
+        </nav>
+        <div class="legal-header-controls">
+          <button class="lg-glass legal-icon-button" type="button" data-legal-theme-toggle aria-label="Chuyển giao diện" data-legal-aria="theme.toggle"></button>
+          <div class="legal-language">
+            <button class="lg-glass legal-icon-button legal-language-toggle" type="button" aria-expanded="false" aria-controls="legal-language-menu" data-legal-language-toggle>VN</button>
+            <div class="lg-glass legal-language-menu" id="legal-language-menu" role="menu" hidden>
+              <button type="button" role="menuitem" data-legal-language="vi">VN · Tiếng Việt</button>
+              <button type="button" role="menuitem" data-legal-language="en">EN · English</button>
+              <button type="button" role="menuitem" data-legal-language="zh">CN · 简体中文</button>
+            </div>
+          </div>
+          <button class="lg-glass legal-icon-button legal-mobile-toggle" type="button" aria-expanded="false" aria-controls="legal-mobile-nav" data-legal-mobile-toggle aria-label="Mở menu" data-legal-aria="nav.menu"></button>
+        </div>
+      </div>
+      <nav class="legal-mobile-nav legal-container" id="legal-mobile-nav" aria-label="Điều hướng di động" data-legal-aria="nav.mobile" hidden>
+        <a href="/" data-legal-i18n="nav.home">Trang chủ</a>
+        <a href="/#phones" data-legal-i18n="nav.phones">Điện thoại</a>
+        <a href="/#news" data-legal-i18n="nav.news">Tin tức</a>
+        <a href="/privacy-policy" data-legal-i18n="footer.privacy">Chính sách bảo mật</a>
+        <a href="/terms-of-use" data-legal-i18n="footer.terms">Điều khoản sử dụng</a>
+        <a href="/cookie-policy" data-legal-i18n="footer.cookies">Chính sách Cookie</a>
+      </nav>
+    </header>
+
+    <main class="legal-container" id="legal-page-root">
+      <noscript>Trang này cần JavaScript để hiển thị văn bản và tùy chọn ngôn ngữ. Liên hệ: thanhwindofficial@gmail.com</noscript>
+    </main>
+
+    <footer class="legal-footer">
+      <div class="legal-container legal-footer-inner">
+        <a class="legal-brand" href="/" aria-label="Thanh Wind Official">
+          <img src="assets/images/logo.png" alt="" width="36" height="36" />
+          <span>THANH WIND <small>OFFICIAL</small></span>
+        </a>
+        <p><span data-legal-i18n="footer.copyright">© 2026 Thanh Wind Official · Liên hệ:</span> <a href="mailto:thanhwindofficial@gmail.com">thanhwindofficial@gmail.com</a></p>
+        <nav aria-label="Tài liệu pháp lý" data-legal-aria="footer.legal">
+          <a href="/privacy-policy" data-legal-i18n="footer.privacy">Chính sách bảo mật</a>
+          <a href="/terms-of-use" data-legal-i18n="footer.terms">Điều khoản sử dụng</a>
+          <a href="/cookie-policy" data-legal-i18n="footer.cookies">Chính sách Cookie</a>
+        </nav>
+      </div>
+    </footer>
+
+    <div id="cookie-consent-root"></div>
+    <script src="js/liquid-glass.js" defer></script>
+    <script src="js/legal-pages.js" defer></script>
+  </body>
+</html>

@@ -806,6 +806,14 @@
                 >Theo dõi các kênh chính thức của Thanh Wind.</span
               >
             </p>
+            <p class="mt-3 text-sm text-zinc-600 dark:text-zinc-300">
+              <span data-i18n="footer.contactEmail">Email liên hệ:</span>
+              <a
+                href="mailto:thanhwindofficial@gmail.com"
+                class="font-semibold text-blue-600 hover:underline dark:text-blue-300"
+                >thanhwindofficial@gmail.com</a
+              >
+            </p>
             <div class="mt-4 flex sm:justify-end gap-3">
               <!-- Thay href="#" bằng đường dẫn Facebook chính thức. -->
               <a
@@ -866,8 +874,7 @@
               </a>
               <!-- Thay href="#" bằng địa chỉ email liên hệ. -->
               <a
-                href="#"
-                data-page-link="Email Thanh Wind"
+                href="mailto:thanhwindofficial@gmail.com"
                 aria-label="Email"
                 data-i18n-aria-label="footer.email"
                 class="footer-social-link w-10 h-10 inline-flex items-center justify-center rounded-full bg-zinc-100 dark:bg-slate-900 border border-zinc-200 dark:border-blue-500/25 hover:bg-blue-600 hover:text-white hover:border-blue-600"
@@ -901,22 +908,19 @@
             class="flex flex-wrap items-center justify-center gap-4 sm:gap-6"
           >
             <a
-              href="#privacy"
-              data-page-link="Chính sách bảo mật"
+              href="/privacy-policy"
               data-i18n="footer.privacy"
               class="font-semibold tracking-wide hover:text-blue-600 transition"
               >CHÍNH SÁCH BẢO MẬT</a
             >
             <a
-              href="#terms"
-              data-page-link="Điều khoản sử dụng"
+              href="/terms-of-use"
               data-i18n="footer.terms"
               class="font-semibold tracking-wide hover:text-blue-600 transition"
               >ĐIỀU KHOẢN SỬ DỤNG</a
             >
             <a
-              href="#cookies"
-              data-page-link="Chính sách cookie"
+              href="/cookie-policy"
               data-i18n="footer.cookies"
               class="font-semibold tracking-wide hover:text-blue-600 transition"
               >CHÍNH SÁCH COOKIE</a
@@ -939,6 +943,7 @@
     <script src="js/theme-effects.js"></script>
     <script src="js/liquid-glass.js"></script>
     <script src="js/app.js"></script>
+    <script src="js/legal-pages.js"></script>
     <script>
       (() => {
         const themeMenu = document.getElementById("theme-menu");
