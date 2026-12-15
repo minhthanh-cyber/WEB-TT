@@ -22,8 +22,7 @@ let newsModalTrigger = null;
 let viewTransitionElement = null;
 let viewTransitionHandler = null;
 let currentLanguage = "vi";
-let themePreference = "system";
-let systemThemeMedia = null;
+let themePreference = "light";
 let searchDebounceTimer = null;
 let searchCloseTimer = null;
 let searchProductIndex = [];
@@ -54,12 +53,10 @@ const TRANSLATIONS = {
     "theme.toggle": "Chuyển giao diện sáng hoặc tối",
     "theme.lightState": "Chế độ: Giao diện sáng",
     "theme.darkState": "Chế độ: Giao diện tối",
-    "theme.systemState": "Chế độ: Theo thiết bị",
     "theme.menuLabel": "Chọn giao diện",
     "theme.menuToggle": "Mở menu giao diện",
     "theme.option.light": "Giao diện sáng",
     "theme.option.dark": "Giao diện tối",
-    "theme.option.system": "Theo thiết bị",
     "language.toggle": "Đổi ngôn ngữ",
     "language.label": "Ngôn ngữ",
     "language.menuLabel": "Chọn ngôn ngữ",
@@ -162,12 +159,10 @@ const TRANSLATIONS = {
     "theme.toggle": "Toggle light or dark mode",
     "theme.lightState": "Theme: Light mode",
     "theme.darkState": "Theme: Dark mode",
-    "theme.systemState": "Theme: Follow device",
     "theme.menuLabel": "Choose appearance",
     "theme.menuToggle": "Open appearance menu",
     "theme.option.light": "Light appearance",
     "theme.option.dark": "Dark appearance",
-    "theme.option.system": "Follow device",
     "language.toggle": "Change language",
     "language.label": "Language",
     "language.menuLabel": "Choose a language",
@@ -270,12 +265,10 @@ const TRANSLATIONS = {
     "theme.toggle": "切换浅色或深色模式",
     "theme.lightState": "主题：浅色模式",
     "theme.darkState": "主题：深色模式",
-    "theme.systemState": "主题：跟随系统",
     "theme.menuLabel": "选择外观",
     "theme.menuToggle": "打开外观菜单",
     "theme.option.light": "浅色模式",
     "theme.option.dark": "深色模式",
-    "theme.option.system": "跟随设备",
     "language.toggle": "切换语言",
     "language.label": "语言",
     "language.menuLabel": "选择语言",
@@ -2001,14 +1994,6 @@ const moonIconSvg = `
   </svg>
 `;
 
-const sunsetIconSvg = `
-  <svg aria-hidden="true" class="w-5 h-5 text-orange-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M3 17h18"/>
-    <path d="M5 17a7 7 0 0 1 14 0"/>
-    <path d="M12 3v3M5.64 6.64l2.12 2.12M18.36 6.64l-2.12 2.12"/>
-  </svg>
-`;
-
 function updateThemeMenu() {
   const menu = document.getElementById("theme-menu");
   if (!menu) return;
@@ -2059,16 +2044,9 @@ function setThemeMenuOpen(isOpen) {
 function updateThemeButton() {
   const btn = document.getElementById("theme-toggle-btn");
   if (btn) {
-    const icon = {
-      light: sunIconSvg,
-      dark: moonIconSvg,
-      system: sunsetIconSvg,
-    }[themePreference];
-    const stateKey = {
-      light: "theme.lightState",
-      dark: "theme.darkState",
-      system: "theme.systemState",
-    }[themePreference];
+    const icon = themePreference === "dark" ? moonIconSvg : sunIconSvg;
+    const stateKey =
+      themePreference === "dark" ? "theme.darkState" : "theme.lightState";
     btn.innerHTML = icon;
     btn.setAttribute("aria-label", t(stateKey));
     btn.setAttribute("title", t(stateKey));
@@ -2079,28 +2057,23 @@ function updateThemeButton() {
 }
 
 function applyThemePreference() {
-  const isDark =
-    themePreference === "dark" ||
-    (themePreference === "system" && Boolean(systemThemeMedia?.matches));
+  const isDark = themePreference === "dark";
   document.documentElement.classList.toggle("dark", isDark);
   updateThemeButton();
 }
 
 function initTheme() {
-  const savedTheme = localStorage.getItem("theme");
-  themePreference = ["light", "dark", "system"].includes(savedTheme)
-    ? savedTheme
-    : "system";
-  localStorage.setItem("theme", themePreference);
-
-  systemThemeMedia = window.matchMedia("(prefers-color-scheme: dark)");
-  const handleSystemThemeChange = () => {
-    if (themePreference === "system") applyThemePreference();
-  };
-  if (systemThemeMedia.addEventListener) {
-    systemThemeMedia.addEventListener("change", handleSystemThemeChange);
-  } else {
-    systemThemeMedia.addListener(handleSystemThemeChange);
+  let savedTheme = null;
+  try {
+    savedTheme = localStorage.getItem("theme");
+  } catch (error) {
+    savedTheme = null;
+  }
+  themePreference = savedTheme === "dark" ? "dark" : "light";
+  try {
+    localStorage.setItem("theme", themePreference);
+  } catch (error) {
+    // Ignore storage write errors in restricted contexts
   }
 
   applyThemePreference();
@@ -2132,10 +2105,14 @@ function initTheme() {
     option.addEventListener("click", (event) => {
       event.stopPropagation();
       const preference = option.dataset.themePreference;
-      if (!["light", "dark", "system"].includes(preference)) return;
+      if (!["light", "dark"].includes(preference)) return;
 
       themePreference = preference;
-      localStorage.setItem("theme", preference);
+      try {
+        localStorage.setItem("theme", preference);
+      } catch (error) {
+        // Ignore storage write errors
+      }
       applyThemePreference();
       setThemeMenuOpen(false);
     });

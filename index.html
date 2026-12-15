@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="vi" class="dark">
+<html lang="vi">
   <head>
     <meta charset="UTF-8" />
     <meta
@@ -8,13 +8,23 @@
     />
     <script>
       (() => {
-        const savedTheme = localStorage.getItem("theme");
-        const prefersDark = window.matchMedia(
-          "(prefers-color-scheme: dark)",
-        ).matches;
+        let savedTheme = null;
+        try {
+          savedTheme = localStorage.getItem("theme");
+          if (
+            !savedTheme ||
+            savedTheme === "system" ||
+            (savedTheme !== "light" && savedTheme !== "dark")
+          ) {
+            savedTheme = "light";
+            localStorage.setItem("theme", "light");
+          }
+        } catch (error) {
+          savedTheme = "light";
+        }
         document.documentElement.classList.toggle(
           "dark",
-          savedTheme === "dark" || (savedTheme !== "light" && prefersDark),
+          savedTheme === "dark",
         );
       })();
     </script>
@@ -45,14 +55,18 @@
   <body
     class="min-h-screen bg-slate-50 text-zinc-950 dark:bg-[#020617] dark:text-white transition-colors duration-300"
   >
-    <div id="breeze-landscape" aria-hidden="true">
-      <div class="breeze-leaves"></div>
-      <div class="dreamy-meadow"></div>
+    <div id="xmas-backdrop" aria-hidden="true">
+      <div id="xmas-light-sky"></div>
+      <div id="xmas-dark-sky">
+        <div id="xmas-stars"></div>
+      </div>
     </div>
 
-    <!-- Lớp nền và hiệu ứng vũ trụ chỉ bật khi có class "dark" -->
-    <div id="cosmic-sky" aria-hidden="true"></div>
-    <div id="space-fx" aria-hidden="true"></div>
+    <!-- Hiệu ứng Giáng Sinh đồng bộ Sáng / Tối -->
+    <div id="xmas-night-actors" aria-hidden="true"></div>
+    <canvas id="xmas-snow-canvas" aria-hidden="true"></canvas>
+    <div id="xmas-snow-ground" aria-hidden="true"></div>
+    <div id="xmas-tree-wrap" aria-hidden="true"></div>
 
     <!-- 1. Thanh Header tối giản kính mờ -->
     <header
@@ -68,11 +82,74 @@
           data-i18n-aria-label="brand.homeLabel"
           class="shrink-0"
         >
-          <img
-            src="assets/images/logo.png"
-            alt="Thanh Wind"
-            class="w-9 h-9 rounded-xl object-contain shadow-sm"
-          />
+          <span class="tw-logo-hat-wrap">
+            <img
+              src="assets/images/logo.png"
+              alt="Thanh Wind"
+              class="w-9 h-9 rounded-xl object-contain shadow-sm"
+            />
+            <svg
+              class="tw-santa-hat"
+              viewBox="0 0 48 36"
+              fill="none"
+              aria-hidden="true"
+            >
+              <defs>
+                <linearGradient
+                  id="santa-hat-red-idx-h"
+                  x1="12"
+                  y1="4"
+                  x2="34"
+                  y2="28"
+                  gradientUnits="userSpaceOnUse"
+                >
+                  <stop offset="0%" stop-color="#ef4444" />
+                  <stop offset="55%" stop-color="#dc2626" />
+                  <stop offset="100%" stop-color="#991b1b" />
+                </linearGradient>
+                <linearGradient
+                  id="santa-hat-fur-idx-h"
+                  x1="6"
+                  y1="24"
+                  x2="36"
+                  y2="32"
+                  gradientUnits="userSpaceOnUse"
+                >
+                  <stop offset="0%" stop-color="#ffffff" />
+                  <stop offset="100%" stop-color="#e2e8f0" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M8 25 C10 11 21 3 32 7 C37 9 41 13 42 17 C38 15 35 16 34 25 Z"
+                fill="url(#santa-hat-red-idx-h)"
+              />
+              <path
+                d="M15 11 C20 7 27 6 32 9"
+                stroke="#fca5a5"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-opacity="0.55"
+              />
+              <rect
+                x="5"
+                y="23"
+                width="31"
+                height="8.5"
+                rx="4.25"
+                fill="url(#santa-hat-fur-idx-h)"
+                stroke="#cbd5e1"
+                stroke-width="0.7"
+              />
+              <circle
+                cx="42"
+                cy="18.5"
+                r="4.8"
+                fill="url(#santa-hat-fur-idx-h)"
+                stroke="#cbd5e1"
+                stroke-width="0.7"
+              />
+            </svg>
+          </span>
         </a>
 
         <nav
@@ -184,27 +261,6 @@
                   />
                 </svg>
                 <span data-theme-label="dark">Giao diện tối</span>
-              </button>
-              <button
-                type="button"
-                data-theme-preference="system"
-                role="menuitemradio"
-                class="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-semibold hover:bg-zinc-100 dark:hover:bg-slate-900"
-              >
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 24 24"
-                  class="h-5 w-5 shrink-0 text-orange-500"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                >
-                  <path
-                    d="M3 17h18M5 17a7 7 0 0 1 14 0M12 3v3M5.64 6.64l2.12 2.12m8.48 0 2.12-2.12"
-                  />
-                </svg>
-                <span data-theme-label="system">Theo thiết bị</span>
               </button>
             </div>
           </div>
@@ -773,13 +829,74 @@
           <div>
             <div class="flex items-center gap-3">
               <div
-                class="w-12 h-12 rounded-xl bg-white dark:bg-slate-900 border border-zinc-200 dark:border-blue-500/25 p-1.5 shadow-sm"
+                class="tw-logo-hat-wrap w-12 h-12 rounded-xl bg-white dark:bg-slate-900 border border-zinc-200 dark:border-blue-500/25 p-1.5 shadow-sm"
               >
                 <img
                   src="assets/images/logo.png"
                   alt="Thanh Wind"
                   class="w-full h-full object-contain"
                 />
+                <svg
+                  class="tw-santa-hat"
+                  viewBox="0 0 48 36"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <defs>
+                    <linearGradient
+                      id="santa-hat-red-idx-f"
+                      x1="12"
+                      y1="4"
+                      x2="34"
+                      y2="28"
+                      gradientUnits="userSpaceOnUse"
+                    >
+                      <stop offset="0%" stop-color="#ef4444" />
+                      <stop offset="55%" stop-color="#dc2626" />
+                      <stop offset="100%" stop-color="#991b1b" />
+                    </linearGradient>
+                    <linearGradient
+                      id="santa-hat-fur-idx-f"
+                      x1="6"
+                      y1="24"
+                      x2="36"
+                      y2="32"
+                      gradientUnits="userSpaceOnUse"
+                    >
+                      <stop offset="0%" stop-color="#ffffff" />
+                      <stop offset="100%" stop-color="#e2e8f0" />
+                    </linearGradient>
+                  </defs>
+                  <path
+                    d="M8 25 C10 11 21 3 32 7 C37 9 41 13 42 17 C38 15 35 16 34 25 Z"
+                    fill="url(#santa-hat-red-idx-f)"
+                  />
+                  <path
+                    d="M15 11 C20 7 27 6 32 9"
+                    stroke="#fca5a5"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-opacity="0.55"
+                  />
+                  <rect
+                    x="5"
+                    y="23"
+                    width="31"
+                    height="8.5"
+                    rx="4.25"
+                    fill="url(#santa-hat-fur-idx-f)"
+                    stroke="#cbd5e1"
+                    stroke-width="0.7"
+                  />
+                  <circle
+                    cx="42"
+                    cy="18.5"
+                    r="4.8"
+                    fill="url(#santa-hat-fur-idx-f)"
+                    stroke="#cbd5e1"
+                    stroke-width="0.7"
+                  />
+                </svg>
               </div>
               <h2 class="text-xl font-extrabold tracking-wide">THANH WIND</h2>
             </div>
@@ -953,21 +1070,18 @@
           vi: {
             light: "Giao diện sáng",
             dark: "Giao diện tối",
-            system: "Theo thiết bị",
             menu: "Chọn giao diện",
             toggle: "Mở menu giao diện",
           },
           en: {
             light: "Light appearance",
             dark: "Dark appearance",
-            system: "Follow device",
             menu: "Choose appearance",
             toggle: "Open appearance menu",
           },
           zh: {
             light: "浅色模式",
             dark: "深色模式",
-            system: "跟随设备",
             menu: "选择外观",
             toggle: "打开外观菜单",
           },
@@ -993,7 +1107,13 @@
         };
 
         const syncThemeMenuSelection = () => {
-          const preference = localStorage.getItem("theme") || "system";
+          let saved = null;
+          try {
+            saved = localStorage.getItem("theme");
+          } catch (error) {
+            saved = null;
+          }
+          const preference = saved === "dark" ? "dark" : "light";
           themeOptions?.forEach((option) => {
             option.setAttribute(
               "aria-checked",
@@ -1020,9 +1140,13 @@
           themeOptions.forEach((option) => {
             option.addEventListener("click", () => {
               const preference = option.dataset.themePreference;
-              if (!["light", "dark", "system"].includes(preference)) return;
+              if (!["light", "dark"].includes(preference)) return;
               themePreference = preference;
-              localStorage.setItem("theme", preference);
+              try {
+                localStorage.setItem("theme", preference);
+              } catch (error) {
+                // Ignore storage write errors
+              }
               applyThemePreference();
               syncThemeMenuSelection();
               closeThemeMenu();

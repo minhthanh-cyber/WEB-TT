@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="vi" class="dark" data-policy-page="privacy">
+<html lang="vi" data-policy-page="privacy">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -10,15 +10,15 @@
         let language = null;
         try {
           savedTheme = localStorage.getItem("theme");
+          if (!savedTheme || savedTheme === "system" || (savedTheme !== "light" && savedTheme !== "dark")) {
+            savedTheme = "light";
+            localStorage.setItem("theme", "light");
+          }
           language = localStorage.getItem("site_lang");
         } catch (error) {
           console.error("Unable to read saved appearance and language preferences.", error);
         }
-        const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-        document.documentElement.classList.toggle(
-          "dark",
-          savedTheme === "dark" || (savedTheme !== "light" && prefersDark),
-        );
+        document.documentElement.classList.toggle("dark", savedTheme === "dark");
         document.documentElement.lang =
           language === "en" ? "en" : language === "zh" ? "zh-CN" : "vi";
       })();
@@ -26,13 +26,33 @@
     <title>Chính sách bảo mật | Thanh Wind Official</title>
     <link rel="icon" type="image/png" href="assets/images/logo.png" />
     <link rel="stylesheet" href="css/liquid-glass.css" />
+    <link rel="stylesheet" href="css/theme-effects.css" />
     <link rel="stylesheet" href="css/legal-pages.css" />
   </head>
   <body>
     <header class="lg-glass lg-glass--header legal-header">
       <div class="legal-container legal-header-inner">
         <a class="legal-brand" href="./index.html" aria-label="Thanh Wind Official">
-          <img src="assets/images/logo.png" alt="" width="40" height="40" />
+          <span class="tw-logo-hat-wrap">
+            <img src="assets/images/logo.png" alt="" width="40" height="40" />
+            <svg class="tw-santa-hat" viewBox="0 0 48 36" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="santa-hat-red-prv-h" x1="12" y1="4" x2="34" y2="28" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#ef4444" />
+                  <stop offset="55%" stop-color="#dc2626" />
+                  <stop offset="100%" stop-color="#991b1b" />
+                </linearGradient>
+                <linearGradient id="santa-hat-fur-prv-h" x1="6" y1="24" x2="36" y2="32" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#ffffff" />
+                  <stop offset="100%" stop-color="#e2e8f0" />
+                </linearGradient>
+              </defs>
+              <path d="M8 25 C10 11 21 3 32 7 C37 9 41 13 42 17 C38 15 35 16 34 25 Z" fill="url(#santa-hat-red-prv-h)" />
+              <path d="M15 11 C20 7 27 6 32 9" stroke="#fca5a5" stroke-width="1.6" stroke-linecap="round" stroke-opacity="0.55" />
+              <rect x="5" y="23" width="31" height="8.5" rx="4.25" fill="url(#santa-hat-fur-prv-h)" stroke="#cbd5e1" stroke-width="0.7" />
+              <circle cx="42" cy="18.5" r="4.8" fill="url(#santa-hat-fur-prv-h)" stroke="#cbd5e1" stroke-width="0.7" />
+            </svg>
+          </span>
           <span>THANH WIND <small>OFFICIAL</small></span>
         </a>
         <nav class="legal-desktop-nav" aria-label="Điều hướng chính" data-legal-aria="nav.main">
@@ -70,7 +90,26 @@
     <footer class="legal-footer">
       <div class="legal-container legal-footer-inner">
         <a class="legal-brand" href="./index.html" aria-label="Thanh Wind Official">
-          <img src="assets/images/logo.png" alt="" width="36" height="36" />
+          <span class="tw-logo-hat-wrap">
+            <img src="assets/images/logo.png" alt="" width="36" height="36" />
+            <svg class="tw-santa-hat" viewBox="0 0 48 36" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="santa-hat-red-prv-f" x1="12" y1="4" x2="34" y2="28" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#ef4444" />
+                  <stop offset="55%" stop-color="#dc2626" />
+                  <stop offset="100%" stop-color="#991b1b" />
+                </linearGradient>
+                <linearGradient id="santa-hat-fur-prv-f" x1="6" y1="24" x2="36" y2="32" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#ffffff" />
+                  <stop offset="100%" stop-color="#e2e8f0" />
+                </linearGradient>
+              </defs>
+              <path d="M8 25 C10 11 21 3 32 7 C37 9 41 13 42 17 C38 15 35 16 34 25 Z" fill="url(#santa-hat-red-prv-f)" />
+              <path d="M15 11 C20 7 27 6 32 9" stroke="#fca5a5" stroke-width="1.6" stroke-linecap="round" stroke-opacity="0.55" />
+              <rect x="5" y="23" width="31" height="8.5" rx="4.25" fill="url(#santa-hat-fur-prv-f)" stroke="#cbd5e1" stroke-width="0.7" />
+              <circle cx="42" cy="18.5" r="4.8" fill="url(#santa-hat-fur-prv-f)" stroke="#cbd5e1" stroke-width="0.7" />
+            </svg>
+          </span>
           <span>THANH WIND <small>OFFICIAL</small></span>
         </a>
         <p><span data-legal-i18n="footer.copyright">© 2026 Thanh Wind Official · Liên hệ:</span> <a href="mailto:thanhwindofficial@gmail.com">thanhwindofficial@gmail.com</a></p>
@@ -83,6 +122,7 @@
     </footer>
 
     <div id="cookie-consent-root"></div>
+    <script src="js/theme-effects.js" defer></script>
     <script src="js/liquid-glass.js" defer></script>
     <script src="js/legal-pages.js" defer></script>
   </body>

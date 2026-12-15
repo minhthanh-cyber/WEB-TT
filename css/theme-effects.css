@@ -1,10 +1,132 @@
-/* LOCKED THEME EFFECTS - DO NOT OVERWRITE */
+/* CHRISTMAS THEME EFFECTS (LIGHT & DARK) */
 
-#breeze-landscape,
-#cosmic-sky,
-#space-fx {
+/* 1. Santa Hat on Logo */
+.tw-logo-hat-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+  flex-shrink: 0;
+}
+
+.tw-santa-hat {
+  position: absolute;
+  top: -11px;
+  left: -7px;
+  width: 24px;
+  height: auto;
+  transform: rotate(-16deg);
+  transform-origin: 65% 80%;
+  pointer-events: none;
+  z-index: 20;
+  filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.24));
+  user-select: none;
+}
+
+html.dark .tw-santa-hat {
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.55));
+}
+
+@media (min-width: 640px) {
+  .tw-santa-hat {
+    width: 30px;
+  }
+}
+
+/* 2. Fixed Backdrop Sky Layers (z-index: 0-1, behind page content z-10) */
+#xmas-backdrop,
+#xmas-light-sky,
+#xmas-dark-sky,
+#xmas-stars {
   position: fixed;
   inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+#xmas-backdrop {
+  z-index: 0;
+}
+
+#xmas-light-sky,
+#xmas-dark-sky {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.35s ease,
+    visibility 0.35s ease;
+}
+
+#xmas-light-sky {
+  z-index: 0;
+  background:
+    radial-gradient(
+      circle at 16% 12%,
+      rgba(255, 255, 255, 0.96),
+      transparent 38%
+    ),
+    radial-gradient(
+      circle at 84% 20%,
+      rgba(191, 219, 254, 0.42),
+      transparent 34%
+    ),
+    linear-gradient(180deg, #f8fbff 0%, #edf4fc 56%, #e1edf9 100%);
+}
+
+#xmas-dark-sky {
+  z-index: 0;
+  background:
+    radial-gradient(
+      circle at 20% 20%,
+      rgba(37, 99, 235, 0.18),
+      transparent 34%
+    ),
+    radial-gradient(
+      circle at 82% 68%,
+      rgba(56, 189, 248, 0.14),
+      transparent 30%
+    ),
+    linear-gradient(155deg, #020617 0%, #06132d 52%, #0b1e46 100%);
+}
+
+html:not(.dark) #xmas-light-sky {
+  opacity: 1;
+  visibility: visible;
+}
+
+html.dark #xmas-dark-sky {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Twinkling stars in Dark Mode */
+#xmas-stars {
+  z-index: 1;
+}
+
+.xmas-star {
+  position: absolute;
+  width: var(--star-size, 2px);
+  height: var(--star-size, 2px);
+  border-radius: 9999px;
+  background: var(--star-color, #ffffff);
+  box-shadow: 0 0 calc(var(--star-size, 2px) * 2.8) var(--star-color, #ffffff);
+  animation: xmasStarTwinkle var(--star-duration, 3s) ease-in-out
+    var(--star-delay, 0s) infinite alternate;
+  animation-play-state: paused;
+  will-change: transform, opacity;
+}
+
+html.dark .xmas-star {
+  animation-play-state: running;
+}
+
+/* 3. Foreground Non-Interactive Effect Layers (above page content z-10, below Header z-40 & popups z-45+) */
+#xmas-night-actors {
+  position: fixed;
+  inset: 0;
+  z-index: 13;
   pointer-events: none;
   overflow: hidden;
   opacity: 0;
@@ -14,174 +136,35 @@
     visibility 0.35s ease;
 }
 
-#breeze-landscape {
-  z-index: 0;
-  opacity: 1;
-  visibility: visible;
-  background:
-    radial-gradient(
-      circle at 18% 15%,
-      rgba(255, 255, 255, 0.95),
-      transparent 32%
-    ),
-    linear-gradient(180deg, #f8fafc 0%, #eef8f3 58%, #e3f2ea 100%);
-}
-
-#cosmic-sky {
-  z-index: 0;
-  background:
-    radial-gradient(
-      circle at 18% 22%,
-      rgba(37, 99, 235, 0.18),
-      transparent 32%
-    ),
-    radial-gradient(
-      circle at 82% 68%,
-      rgba(59, 130, 246, 0.14),
-      transparent 28%
-    ),
-    linear-gradient(145deg, #020617 0%, #06132d 52%, #0b1e46 100%);
-}
-
-#space-fx {
-  z-index: 1;
-}
-
-html[data-theme-effects="light"] #breeze-landscape,
-html[data-theme-effects="dark"] #cosmic-sky,
-html[data-theme-effects="dark"] #space-fx {
+html.dark #xmas-night-actors {
   opacity: 1;
   visibility: visible;
 }
 
-html.dark #breeze-landscape {
-  opacity: 0;
-  visibility: hidden;
-}
-
-html.dark #cosmic-sky,
-html.dark #space-fx {
-  opacity: 1;
-  visibility: visible;
-}
-
-.breeze-leaf {
+/* Shooting Stars */
+.xmas-shooting-star {
   position: absolute;
-  top: var(--leaf-top);
-  left: -12vw;
-  width: var(--leaf-size);
-  height: calc(var(--leaf-size) * 0.62);
-  border-radius: 100% 0 100% 0;
-  background: linear-gradient(
-    135deg,
-    var(--leaf-light),
-    var(--leaf-main) 58%,
-    var(--leaf-dark)
-  );
-  box-shadow: 0 4px 10px rgba(22, 163, 74, 0.18);
-  opacity: 0;
-  transform: rotate(var(--leaf-rotation));
-  animation: breezeDrift var(--leaf-duration) linear var(--leaf-delay) infinite;
-  animation-play-state: paused;
-  will-change: transform, opacity;
-}
-
-.breeze-leaf::after {
-  content: "";
-  position: absolute;
-  left: 12%;
-  top: 48%;
-  width: 76%;
-  height: 1px;
-  background: rgba(21, 128, 61, 0.42);
-  transform: rotate(-22deg);
-  transform-origin: left center;
-}
-
-html[data-theme-effects="light"] .breeze-leaf {
-  animation-play-state: running;
-}
-
-.dreamy-meadow {
-  position: absolute;
-  left: -10%;
-  right: -10%;
-  bottom: -13dvh;
-  height: 34dvh;
-  border-radius: 50% 50% 0 0 / 26% 26% 0 0;
-  background:
-    radial-gradient(
-      ellipse at 20% 22%,
-      rgba(255, 255, 255, 0.72),
-      transparent 31%
-    ),
-    linear-gradient(
-      180deg,
-      rgba(187, 247, 208, 0.48),
-      rgba(134, 239, 172, 0.72)
-    );
-  filter: blur(10px);
-  box-shadow:
-    0 -18px 55px rgba(134, 239, 172, 0.24),
-    inset 0 18px 45px rgba(255, 255, 255, 0.42);
-}
-
-.dreamy-meadow::before,
-.dreamy-meadow::after {
-  content: "";
-  position: absolute;
-  bottom: 10%;
-  width: 42%;
-  height: 45%;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.22);
-  filter: blur(18px);
-}
-
-.dreamy-meadow::before {
-  left: 5%;
-  transform: rotate(-8deg);
-}
-
-.dreamy-meadow::after {
-  right: 8%;
-  transform: rotate(10deg);
-}
-
-.cosmic-star {
-  position: absolute;
-  width: var(--star-size);
-  height: var(--star-size);
-  border-radius: 9999px;
-  background: var(--star-color);
-  box-shadow: 0 0 calc(var(--star-size) * 3) var(--star-color);
-  animation: twinkle var(--duration) ease-in-out var(--delay) infinite alternate;
-  animation-play-state: paused;
-  will-change: transform, opacity;
-}
-
-.shooting-star {
-  position: absolute;
-  top: var(--top);
-  left: var(--left);
-  width: 115px;
+  top: var(--top, 10%);
+  left: var(--left, 82%);
+  width: 96px;
   height: 2px;
   opacity: 0;
-  transform: rotate(-30deg);
+  transform: rotate(-28deg);
   transform-origin: right center;
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(147, 197, 253, 0.45),
-    rgba(255, 255, 255, 0.95)
+    rgba(147, 197, 253, 0.5),
+    rgba(255, 255, 255, 0.96)
   );
   filter: drop-shadow(0 0 5px rgba(147, 197, 253, 0.8));
-  animation: meteorFall var(--fall-duration) linear var(--fall-delay) infinite;
+  animation: xmasMeteorFall var(--fall-duration, 8.5s) linear
+    var(--fall-delay, 0s) infinite;
   animation-play-state: paused;
   will-change: transform, opacity;
 }
 
-.shooting-star::after {
+.xmas-shooting-star::after {
   content: "";
   position: absolute;
   right: -2px;
@@ -189,77 +172,291 @@ html[data-theme-effects="light"] .breeze-leaf {
   width: 6px;
   height: 6px;
   border-radius: 9999px;
-  background: white;
-  box-shadow: 0 0 9px 2px rgba(191, 219, 254, 0.9);
+  background: #ffffff;
+  box-shadow: 0 0 10px 2px rgba(191, 219, 254, 0.95);
 }
 
-html[data-theme-effects="dark"] .cosmic-star,
-html[data-theme-effects="dark"] .shooting-star {
+@media (min-width: 640px) {
+  .xmas-shooting-star {
+    width: 124px;
+  }
+}
+
+html.dark .xmas-shooting-star {
   animation-play-state: running;
 }
 
-@keyframes breezeDrift {
-  0% {
-    opacity: 0;
-    transform: translate3d(0, 0, 0) rotate(var(--leaf-rotation));
-  }
-  8% {
-    opacity: var(--leaf-opacity);
-  }
-  45% {
-    transform: translate3d(54vw, 9dvh, 0)
-      rotate(calc(var(--leaf-rotation) + 150deg));
-  }
-  78% {
-    opacity: var(--leaf-opacity);
-  }
-  100% {
-    opacity: 0;
-    transform: translate3d(118vw, -5dvh, 0)
-      rotate(calc(var(--leaf-rotation) + 340deg));
+/* Santa Claus & Reindeer Sleigh */
+.xmas-santa-flight {
+  position: fixed;
+  top: 72px;
+  left: 0;
+  width: 122px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(-240px, 0, 0);
+  animation: xmasSantaFly 24s linear 2s infinite;
+  animation-play-state: paused;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 4px 10px rgba(2, 6, 23, 0.65));
+}
+
+.xmas-santa-flight svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (min-width: 640px) {
+  .xmas-santa-flight {
+    top: 86px;
+    width: 205px;
   }
 }
 
-@keyframes twinkle {
+html.dark .xmas-santa-flight {
+  animation-play-state: running;
+}
+
+/* Snowfall Canvas */
+#xmas-snow-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 14;
+  pointer-events: none;
+}
+
+/* Bottom Wavy Snowdrift (Light Mode) */
+#xmas-snow-ground {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 15;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.35s ease,
+    visibility 0.35s ease;
+}
+
+html:not(.dark) #xmas-snow-ground {
+  opacity: 1;
+  visibility: visible;
+}
+
+.xmas-snow-ground-svg {
+  display: block;
+  width: 100%;
+  height: 24px;
+  filter: drop-shadow(0 -3px 8px rgba(148, 163, 184, 0.25));
+}
+
+.xmas-snow-safe-pad {
+  width: 100%;
+  height: env(safe-area-inset-bottom, 0px);
+  background: #ffffff;
+}
+
+@media (min-width: 640px) {
+  .xmas-snow-ground-svg {
+    height: 38px;
+  }
+}
+
+/* Corner SVG Christmas Tree */
+#xmas-tree-wrap {
+  position: fixed;
+  left: 8px;
+  bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+  z-index: 16;
+  width: 56px;
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 6px 12px rgba(15, 23, 42, 0.2));
+  transition:
+    bottom 0.35s ease,
+    filter 0.35s ease;
+}
+
+#xmas-tree-wrap svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+@media (min-width: 640px) {
+  #xmas-tree-wrap {
+    left: 16px;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    width: 88px;
+  }
+}
+
+@media (min-width: 1024px) {
+  #xmas-tree-wrap {
+    left: 24px;
+    bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+    width: 104px;
+  }
+}
+
+html.dark #xmas-tree-wrap {
+  bottom: calc(6px + env(safe-area-inset-bottom, 0px));
+  filter: drop-shadow(0 8px 18px rgba(2, 6, 23, 0.65));
+}
+
+/* Tree LED lights */
+.xmas-led {
+  opacity: 0.72;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: opacity 0.3s ease;
+}
+
+html.dark .xmas-led {
+  animation: xmasLedBlink 2.4s ease-in-out infinite;
+  animation-play-state: running;
+}
+
+html.dark .xmas-led--a {
+  animation-delay: 0s;
+}
+
+html.dark .xmas-led--b {
+  animation-delay: -0.8s;
+}
+
+html.dark .xmas-led--c {
+  animation-delay: -1.6s;
+}
+
+html.dark .xmas-led--gold {
+  color: #fde047;
+  filter: drop-shadow(0 0 4px rgba(253, 224, 71, 0.95));
+}
+
+html.dark .xmas-led--red {
+  color: #fb7185;
+  filter: drop-shadow(0 0 4px rgba(244, 63, 94, 0.95));
+}
+
+html.dark .xmas-led--teal {
+  color: #2dd4bf;
+  filter: drop-shadow(0 0 4px rgba(45, 212, 191, 0.95));
+}
+
+.xmas-tree-star {
+  transition: filter 0.35s ease;
+}
+
+html.dark .xmas-tree-star {
+  filter: drop-shadow(0 0 7px rgba(250, 204, 21, 0.9));
+}
+
+/* Animations */
+@keyframes xmasStarTwinkle {
   0%,
   20% {
-    opacity: 0.18;
-    transform: scale(0.65);
+    opacity: 0.22;
+    transform: scale(0.7);
   }
   70%,
   100% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+}
+
+@keyframes xmasMeteorFall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -10dvh, 0) rotate(-28deg);
+  }
+  3% {
+    opacity: 1;
+  }
+  16% {
+    opacity: 0.92;
+  }
+  22%,
+  100% {
+    opacity: 0;
+    transform: translate3d(-55vw, 44dvh, 0) rotate(-28deg);
+  }
+}
+
+@keyframes xmasSantaFly {
+  0% {
+    opacity: 0;
+    transform: translate3d(-240px, 10px, 0);
+  }
+  5% {
+    opacity: 0.95;
+  }
+  22% {
+    opacity: 0.98;
+    transform: translate3d(28vw, -8px, 0);
+  }
+  42% {
+    opacity: 0.98;
+    transform: translate3d(68vw, 6px, 0);
+  }
+  60% {
+    opacity: 0.92;
+    transform: translate3d(calc(100vw + 240px), -10px, 0);
+  }
+  64%,
+  100% {
+    opacity: 0;
+    transform: translate3d(calc(100vw + 240px), -10px, 0);
+  }
+}
+
+@keyframes xmasLedBlink {
+  0%,
+  100% {
+    opacity: 0.38;
+    transform: scale(0.88);
+  }
+  50% {
     opacity: 1;
     transform: scale(1.15);
   }
 }
 
-@keyframes meteorFall {
-  0% {
-    opacity: 0;
-    transform: translate3d(0, -12dvh, 0) rotate(-30deg);
-  }
-  8% {
-    opacity: 1;
-  }
-  55% {
-    opacity: 0.9;
-  }
-  72%,
-  100% {
-    opacity: 0;
-    transform: translate3d(-70vw, 55dvh, 0) rotate(-30deg);
-  }
+/* Pause animations when tab is hidden or modal pauses effects */
+html.effects-paused .xmas-star,
+html.effects-paused .xmas-shooting-star,
+html.effects-paused .xmas-santa-flight,
+html.effects-paused .xmas-led {
+  animation-play-state: paused !important;
 }
 
+/* Accessibility: Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
-  .breeze-leaf,
-  .cosmic-star,
-  .shooting-star {
-    animation: none;
+  .xmas-star,
+  .xmas-shooting-star,
+  .xmas-santa-flight,
+  .xmas-led {
+    animation: none !important;
   }
 
-  .breeze-leaf,
-  .cosmic-star {
+  .xmas-star {
     opacity: 0.65;
+  }
+
+  .xmas-shooting-star,
+  .xmas-santa-flight {
+    display: none !important;
+  }
+
+  html.dark .xmas-led {
+    opacity: 0.92;
   }
 }

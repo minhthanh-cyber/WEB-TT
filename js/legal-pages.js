@@ -844,8 +844,23 @@
     closeCookieModal();
   }
 
+  function normalizeThemePreference() {
+    let savedTheme = null;
+    try {
+      savedTheme = localStorage.getItem(THEME_KEY);
+      if (!savedTheme || savedTheme === "system" || (savedTheme !== "light" && savedTheme !== "dark")) {
+        savedTheme = "light";
+        localStorage.setItem(THEME_KEY, "light");
+      }
+    } catch (error) {
+      savedTheme = "light";
+    }
+    document.documentElement.classList.toggle("dark", savedTheme === "dark");
+  }
+
   function initialize() {
     if (!document.documentElement.dataset.policyPage) return;
+    normalizeThemePreference();
     language = getLanguage();
     renderPage();
     renderCookieConsent();
@@ -932,7 +947,8 @@
         renderCookieConsent();
       }
       if (event.key === THEME_KEY) {
-        document.documentElement.classList.toggle("dark", event.newValue === "dark");
+        const nextTheme = event.newValue === "dark" ? "dark" : "light";
+        document.documentElement.classList.toggle("dark", nextTheme === "dark");
         updateHeaderLabels();
       }
       if (event.key === CONSENT_KEY) renderCookieConsent();
