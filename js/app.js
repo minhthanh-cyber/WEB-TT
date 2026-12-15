@@ -2999,7 +2999,7 @@ function renderProducts() {
         <article
           data-product-id="${escapeHtml(String(product.id))}"
           style="animation-delay: ${index * 65}ms"
-          class="product-card animate-card opacity-0 group cursor-pointer rounded-3xl p-4 bg-white border border-slate-200/90 hover:border-blue-400 dark:bg-slate-950/75 dark:border-blue-500/25 dark:hover:border-blue-400/60 backdrop-blur-md shadow-sm hover:shadow-xl hover:shadow-blue-950/10 hover:-translate-y-1.5 active:scale-[0.98] transition-all duration-300 flex flex-col justify-between"
+          class="lg-glass lg-glass--card product-card animate-card opacity-0 group cursor-pointer p-4 hover:-translate-y-1.5 active:scale-[0.98] transition-all duration-300 flex flex-col justify-between"
         >
           <div>
             <!-- Nhãn nổi bật & Logo hãng -->

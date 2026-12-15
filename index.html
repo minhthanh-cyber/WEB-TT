@@ -38,6 +38,7 @@
 
     <!-- Liên kết tệp CSS hiệu ứng trong thư mục con -->
     <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/liquid-glass.css" />
     <link rel="stylesheet" href="css/theme-effects.css" />
   </head>
 
@@ -55,7 +56,7 @@
 
     <!-- 1. Thanh Header tối giản kính mờ -->
     <header
-      class="sticky top-0 z-40 border-b border-zinc-200/80 dark:border-blue-500/25 bg-white/80 dark:bg-slate-950/75 backdrop-blur-md transition-colors duration-300"
+      class="lg-glass lg-glass--header sticky top-0 z-40 transition-colors duration-300"
     >
       <div
         class="relative max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center gap-4"
@@ -83,7 +84,7 @@
             href="#"
             data-view-link="home"
             data-nav-view="home"
-            class="px-3 py-2 rounded-xl hover:bg-zinc-100 dark:hover:bg-blue-950/80 transition-colors"
+            class="lg-nav-link px-3 py-2"
             data-i18n="nav.home"
             >Trang chủ</a
           >
@@ -91,7 +92,7 @@
             href="#phones-section"
             data-view-link="phones"
             data-nav-view="phones"
-            class="px-3 py-2 rounded-xl hover:bg-zinc-100 dark:hover:bg-blue-950/80 transition-colors"
+            class="lg-nav-link px-3 py-2"
             data-i18n="nav.phones"
             >Điện thoại</a
           >
@@ -99,7 +100,7 @@
             href="#blank-page-section"
             data-page-link="Tin tức"
             data-nav-page="news"
-            class="px-3 py-2 rounded-xl hover:bg-zinc-100 dark:hover:bg-blue-950/80 transition-colors"
+            class="lg-nav-link px-3 py-2"
             data-i18n="nav.news"
             >Tin tức</a
           >
@@ -137,7 +138,7 @@
             </button>
             <div
               id="theme-menu"
-              class="hidden absolute right-0 top-full z-[80] mt-2 w-48 rounded-2xl border border-zinc-200/80 bg-white/95 p-1.5 shadow-xl dark:border-blue-500/25 dark:bg-slate-950/95"
+              class="lg-glass lg-glass--menu hidden absolute right-0 top-full z-[80] mt-2 w-48 p-1.5"
               role="menu"
               aria-label="Chọn giao diện"
             >
@@ -221,7 +222,7 @@
             </button>
             <div
               id="lang-menu"
-              class="lang-menu hidden absolute right-0 top-full mt-2 w-48 p-1.5 rounded-2xl bg-white/90 dark:bg-slate-950/90 border border-zinc-200/80 dark:border-blue-500/25 shadow-xl"
+              class="lg-glass lg-glass--menu lang-menu hidden absolute right-0 top-full mt-2 w-48 p-1.5"
               role="menu"
               aria-label="Chọn ngôn ngữ"
               data-i18n-aria-label="language.menuLabel"
@@ -320,7 +321,7 @@
 
     <div
       id="mobile-menu-panel"
-      class="mobile-menu-panel hidden md:hidden fixed left-3 right-3 top-[calc(4rem+env(safe-area-inset-top,0px)+0.5rem)] z-[45] max-h-[calc(100dvh-5.5rem-env(safe-area-inset-top,0px)-env(safe-area-inset-bottom,0px))] overflow-y-auto rounded-2xl border border-zinc-200/80 dark:border-blue-500/25 bg-white/90 dark:bg-slate-950/90 shadow-xl"
+      class="lg-glass lg-glass--panel lg-content mobile-menu-panel hidden md:hidden fixed left-3 right-3 top-[calc(4rem+env(safe-area-inset-top,0px)+0.5rem)] z-[45] max-h-[calc(100dvh-5.5rem-env(safe-area-inset-top,0px)-env(safe-area-inset-bottom,0px))] overflow-y-auto"
       role="navigation"
       aria-label="Menu điều hướng trên điện thoại"
       data-i18n-aria-label="nav.mobileMenuLabel"
@@ -422,7 +423,7 @@
             <button
               id="hero-cta"
               type="button"
-              class="mt-6 px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold transition-all active:scale-95"
+              class="lg-glass lg-glass--button mt-6 px-5 py-3 font-bold transition-all active:scale-95"
             >
               <span data-i18n="hero.explore">Khám phá ngay</span> →
             </button>
@@ -548,7 +549,7 @@
       aria-labelledby="search-modal-title"
     >
       <div
-        class="animate-modal w-full max-w-xl rounded-[28px] p-5 bg-white dark:bg-slate-950/95 border border-zinc-200 dark:border-blue-500/25 shadow-2xl"
+        class="lg-glass lg-glass--dialog animate-modal w-full max-w-xl p-5"
       >
         <div class="flex items-center justify-between gap-3 mb-4">
           <h2
@@ -902,6 +903,7 @@
 
     <!-- Liên kết tệp JavaScript xử lý dữ liệu -->
     <script src="js/theme-effects.js"></script>
+    <script src="js/liquid-glass.js"></script>
     <script src="js/app.js"></script>
     <script>
       (() => {
@@ -1055,7 +1057,7 @@
       aria-labelledby="phones-notice-title"
     >
       <div
-        class="animate-modal modal-glass-panel relative w-[92%] max-w-md rounded-2xl p-5 shadow-2xl sm:p-6"
+        class="lg-glass lg-glass--popup lg-content animate-modal modal-glass-panel relative w-[92%] max-w-md p-5 shadow-2xl sm:p-6"
       >
         <button
           id="close-phones-notice-btn"
