@@ -203,9 +203,9 @@
         {
           title: { vi: "Cookie và công nghệ theo dõi", en: "Cookies and tracking technologies", zh: "Cookie 与跟踪技术" },
           body: {
-            vi: ['Cookie hoặc bộ nhớ trình duyệt thiết yếu có thể được dùng để vận hành website. Cookie không thiết yếu chỉ được bật sau khi bạn đồng ý và có thể được thay đổi hoặc rút lại bất cứ lúc nào. Xem <a href="/cookie-policy">Chính sách Cookie</a> để biết cách quản lý lựa chọn.'],
-            en: ['Essential cookies or browser storage may be used to operate the website. Non-essential cookies are enabled only after you consent, and you may change or withdraw that choice at any time. See the <a href="/cookie-policy">Cookie Policy</a> for details.'],
-            zh: ['网站运行可能需要必要 Cookie 或浏览器存储。非必要 Cookie 仅在您同意后启用，您可随时更改或撤回选择。管理方式请参阅<a href="/cookie-policy">Cookie 政策</a>。'],
+            vi: ['Cookie hoặc bộ nhớ trình duyệt thiết yếu có thể được dùng để vận hành website. Cookie không thiết yếu chỉ được bật sau khi bạn đồng ý và có thể được thay đổi hoặc rút lại bất cứ lúc nào. Xem <a href="./cookie-policy.html">Chính sách Cookie</a> để biết cách quản lý lựa chọn.'],
+            en: ['Essential cookies or browser storage may be used to operate the website. Non-essential cookies are enabled only after you consent, and you may change or withdraw that choice at any time. See the <a href="./cookie-policy.html">Cookie Policy</a> for details.'],
+            zh: ['网站运行可能需要必要 Cookie 或浏览器存储。非必要 Cookie 仅在您同意后启用，您可随时更改或撤回选择。管理方式请参阅<a href="./cookie-policy.html">Cookie 政策</a>。'],
           },
         },
         {
@@ -508,9 +508,9 @@
     cookies: ["privacy", "terms"],
   };
   const ROUTES = {
-    privacy: "/privacy-policy",
-    terms: "/terms-of-use",
-    cookies: "/cookie-policy",
+    privacy: "./privacy-policy.html",
+    terms: "./terms-of-use.html",
+    cookies: "./cookie-policy.html",
   };
   const LANG_NAMES = { vi: "VN", en: "EN", zh: "CN" };
   let language = "vi";
@@ -597,7 +597,7 @@
           <p class="legal-kicker">${localize(policy.kicker)}</p>
           <h1>${localize(policy.title)}</h1>
           <p class="legal-hero-description">${localize(policy.description)}</p>
-          <a class="lg-glass lg-button" href="/">${ui.back}</a>
+          <a class="lg-glass lg-button" href="./index.html">${ui.back}</a>
           <div class="legal-summary-grid">${summary}</div>
         </section>
         <div class="legal-layout">
@@ -744,7 +744,7 @@
     const banner = consent ? "" : `
       <aside class="lg-glass cookie-banner" aria-label="${ui.cookieTitle}" data-cookie-banner>
         <div class="cookie-banner-inner">
-          <div class="cookie-banner-copy"><strong>${ui.cookieTitle}</strong><p>${ui.cookieBody} <a href="/cookie-policy">${UI[language].footer.cookies}</a></p></div>
+          <div class="cookie-banner-copy"><strong>${ui.cookieTitle}</strong><p>${ui.cookieBody} <a href="./cookie-policy.html">${UI[language].footer.cookies}</a></p></div>
           <div class="cookie-banner-actions">
             <button class="lg-glass lg-button" type="button" data-cookie-action="accept">${ui.acceptAll}</button>
             <button class="lg-glass lg-button" type="button" data-cookie-action="reject">${ui.rejectAll}</button>
