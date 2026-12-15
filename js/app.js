@@ -354,7 +354,585 @@ const PAGE_TITLE_KEYS = {
 
 const NEWS_ARTICLES = [
   {
+    id: "siri-ai-10-cach-dung-dang-thu",
+    isLatest: true,
+    thumbnail:
+      "assets/images/news/4/tinh-nang-dang-thu-voi-siri-ai-tz-1-1797301581672-497xgu639329235818253872.jpg",
+    introImage: "cover",
+    date: "15/12/2026",
+    source: "Thanh Wind Official • Tổng hợp từ TopZone",
+    category: {
+      vi: "Apple / iOS",
+      en: "Apple / iOS",
+      zh: "Apple / iOS",
+    },
+    title: {
+      vi: "Tính năng Siri AI hỗ trợ tiếng Việt với 10 cách dùng đáng thử",
+      en: "Vietnamese Siri AI: 10 Useful Features Worth Trying",
+      zh: "支持越南语的 Siri AI：10 个值得尝试的实用功能",
+    },
+    summary: {
+      vi: "Siri AI chính thức hỗ trợ tiếng Việt từ iOS 27.3, mở ra loạt tác vụ thông minh từ dọn hộp thư, tìm giờ trống trên Lịch, tra cứu dinh dưỡng món ăn đến tìm kiếm hình ảnh và hỏi đáp trực tiếp trên màn hình.",
+      en: "Siri AI officially supports Vietnamese starting with iOS 27.3, unlocking smart workflows from inbox cleanup, calendar scheduling, and meal nutrition lookup to visual search and on-screen Q&A.",
+      zh: "从 iOS 27.3 开始，Siri AI 正式支持越南语，解锁批量整理邮件、日历空闲时段建议、食物营养查询、视觉搜索以及屏幕内容直接问答等智慧体验。",
+    },
+    images: {
+      cover:
+        "assets/images/news/4/tinh-nang-dang-thu-voi-siri-ai-tz-1-1797301581672-497xgu639329235818253872.jpg",
+      calendar:
+        "assets/images/news/4/tinh-nang-dang-thu-voi-siri-ai-tz-2-1797301583483-thqki2639329235836302229.jpg",
+      nutrition:
+        "assets/images/news/4/tinh-nang-dang-thu-voi-siri-ai-tz-3-1797304759637-kwq2td639329267597326595.jpg",
+      readPage:
+        "assets/images/news/4/tinh-nang-dang-thu-voi-siri-ai-tz-4-1797303455773-mhxjpl639329254558940264.jpg",
+      poster:
+        "assets/images/news/4/tinh-nang-dang-thu-voi-siri-ai-tz-5-1797301630415-jq95t7639329236305944129.jpg",
+      ecosystem:
+        "assets/images/news/4/tinh-nang-dang-thu-voi-siri-ai-tz-6-1797301701894-2spfyo639329237020797144.jpg",
+      visualSearch:
+        "assets/images/news/4/tinh-nang-dang-thu-voi-siri-ai-tz-7-1797303460951-gmvckv639329254610418454.jpg",
+    },
+    content: {
+      vi: {
+        intro:
+          "Từ bản cập nhật iOS 27.3, Siri AI tích hợp Apple Intelligence đã hiểu và phản hồi tiếng Việt tự nhiên hơn hẳn thế hệ cũ. Dưới đây là 10 cách sử dụng thực tế giúp bạn khai thác tối đa trợ lý thông minh này trên iPhone, iPad và Mac.",
+        sections: [
+          {
+            heading: "1. Dọn hộp thư đến hàng loạt trong ứng dụng Mail",
+            paragraphs: [
+              "Khi liên kết tài khoản email vào ứng dụng Mail mặc định, bạn có thể ra lệnh cho Siri AI lọc, gom nhóm hoặc di chuyển tối đa 1.000 thư cùng lúc theo chủ đề công việc, học tập hoặc thư quảng cáo.",
+            ],
+          },
+          {
+            heading: "2. Chọn ảnh đẹp và tạo album nhanh trong Ảnh",
+            paragraphs: [
+              "Thay vì tự lướt hàng trăm tấm hình sau mỗi chuyến đi hoặc buổi tiệc, bạn chỉ cần nhờ Siri chọn những bức ảnh nổi bật nhất và gom tự động vào một album kỷ niệm mới.",
+            ],
+          },
+          {
+            heading: "3. Tìm khung giờ trống và dời lịch họp thông minh",
+            paragraphs: [
+              "Khi lịch làm việc bị chồng chéo, Siri AI có thể kiểm tra trực tiếp ứng dụng Lịch, tìm khung giờ rảnh tiếp theo và đề xuất dời cuộc hẹn phù hợp chỉ bằng một câu lệnh.",
+            ],
+            image: "calendar",
+          },
+          {
+            heading: "4. Quản lý tab Safari và hỏi đáp nội dung tài liệu",
+            paragraphs: [
+              "Siri có thể phân loại, đóng hoặc sắp xếp nhiều tab Safari cùng lúc. Đáng chú ý hơn, trợ lý đọc hiểu toàn bộ trang web hoặc tài liệu đang mở trên màn hình để trả lời ngay câu hỏi chi tiết của bạn.",
+            ],
+            image: "readPage",
+          },
+          {
+            heading: "5. Tra cứu dữ liệu giấc ngủ và ghi nhanh chỉ số sức khỏe",
+            paragraphs: [
+              "Bạn có thể hỏi nhanh điểm giấc ngủ trung bình, quãng đường chạy bộ dài nhất trong năm hoặc yêu cầu Siri ghi lại thời điểm uống thuốc, triệu chứng hằng ngày vào ứng dụng Sức Khỏe.",
+            ],
+          },
+          {
+            heading: "6. Nhận diện món ăn và tra cứu giá trị dinh dưỡng",
+            paragraphs: [
+              "Kết hợp Trí tuệ thị giác (Visual Intelligence), chỉ cần hướng camera hoặc chọn ảnh món ăn, hệ thống sẽ nhận diện tên món và hiển thị thông tin dinh dưỡng trực quan ngay trên màn hình.",
+            ],
+            image: "nutrition",
+          },
+          {
+            heading: "7. Quét áp phích sự kiện để thêm vào Lịch",
+            paragraphs: [
+              "Khi chụp hoặc xem tờ rơi, poster sự kiện trên iPhone và iPad, Siri AI tự động trích xuất ngày giờ, lịch trình chi tiết và hiện nút Thêm vào Lịch (Add to Calendar) nhanh chóng.",
+            ],
+            image: "poster",
+          },
+          {
+            heading: "8. Tìm kiếm hình ảnh sản phẩm trực quan từ màn hình",
+            paragraphs: [
+              "Khi bắt gặp món đồ ưng ý trên ảnh hoặc trình duyệt, bạn có thể khoanh chọn để tìm kiếm hình ảnh tương tự và đối chiếu giá trên các nền tảng mua sắm quen thuộc.",
+            ],
+            image: "visualSearch",
+          },
+          {
+            heading: "9. Soạn thảo, tóm tắt văn bản và lọc thông tin từ Spotlight",
+            paragraphs: [
+              "Từ thanh tìm kiếm Spotlight hoặc giao diện Hỏi Siri, người dùng có thể yêu cầu viết nháp email theo lịch rảnh, tóm tắt ghi chú dài hoặc trích xuất lịch hẹn từ tin nhắn, thư thoại.",
+            ],
+          },
+          {
+            heading: "10. Phối hợp đa ứng dụng & thiết bị Apple đồng bộ",
+            paragraphs: [
+              "Siri AI hoạt động xuyên suốt giữa iPhone, iPad, Mac và hệ thống Smart Home, cho phép thực hiện chuỗi thao tác nhiều bước chỉ trong một câu nói tiếng Việt tự nhiên.",
+              "Lưu ý: Để sử dụng Siri AI tiếng Việt, thiết bị cần thuộc dòng máy hỗ trợ Apple Intelligence (từ iPhone 15 Pro trở lên, iPad/Mac chip M-series) và đã nâng cấp lên iOS/iPadOS/macOS 27.3 trở lên.",
+            ],
+            image: "ecosystem",
+          },
+        ],
+      },
+      en: {
+        intro:
+          "Starting with iOS 27.3, Siri AI powered by Apple Intelligence understands and responds in Vietnamese much more naturally. Here are 10 practical ways to get the most out of this smarter assistant across iPhone, iPad, and Mac.",
+        sections: [
+          {
+            heading: "1. Bulk-clean your inbox in Apple Mail",
+            paragraphs: [
+              "Once your email account is connected to Mail, you can ask Siri AI to sort, group, or move up to 1,000 emails at once into folders for work, school, or newsletters.",
+            ],
+          },
+          {
+            heading: "2. Pick top photos and create albums automatically",
+            paragraphs: [
+              "Instead of scrolling through hundreds of shots after an event, ask Siri to select the best moments and organize them into a new memory album.",
+            ],
+          },
+          {
+            heading: "3. Find open slots and reschedule conflicting meetings",
+            paragraphs: [
+              "When meetings overlap, Siri AI checks your Calendar availability, identifies the next open slot, and proposes a clean reschedule in seconds.",
+            ],
+            image: "calendar",
+          },
+          {
+            heading: "4. Manage Safari tabs and ask about on-screen pages",
+            paragraphs: [
+              "Siri can group, move, or close multiple Safari tabs together and read the full web page or document on screen to answer specific questions.",
+            ],
+            image: "readPage",
+          },
+          {
+            heading: "5. Check sleep metrics and log health notes",
+            paragraphs: [
+              "Ask for your average sleep score or longest run of the year, or have Siri quickly log medication times and daily health notes in the Health app.",
+            ],
+          },
+          {
+            heading: "6. Recognize dishes and look up nutrition facts",
+            paragraphs: [
+              "With Visual Intelligence, pointing your camera or selecting a food photo lets you identify the dish and view clear nutritional insights on screen.",
+            ],
+            image: "nutrition",
+          },
+          {
+            heading: "7. Scan event posters and add them to Calendar",
+            paragraphs: [
+              "When viewing a flyer or event schedule on iPhone or iPad, Siri AI extracts dates and times automatically and surfaces an instant Add to Calendar action.",
+            ],
+            image: "poster",
+          },
+          {
+            heading: "8. Search visually for products directly from your screen",
+            paragraphs: [
+              "Spot an item you like in a photo or webpage and trigger visual search to find matching products across popular shopping platforms.",
+            ],
+            image: "visualSearch",
+          },
+          {
+            heading: "9. Draft text, summarize notes, and query via Spotlight",
+            paragraphs: [
+              "From Spotlight or Type to Siri, ask Siri to draft emails based on your free calendar slots, summarize long notes, or extract reminders from voicemails and messages.",
+            ],
+          },
+          {
+            heading: "10. Cross-app workflows across the Apple ecosystem",
+            paragraphs: [
+              "Siri AI works seamlessly across iPhone, iPad, Mac, and Smart Home accessories, handling multi-step requests from a single natural command.",
+              "Note: Vietnamese Siri AI requires an Apple Intelligence-compatible device (iPhone 15 Pro or newer, or Apple silicon iPad/Mac) running version 27.3 or later.",
+            ],
+            image: "ecosystem",
+          },
+        ],
+      },
+      zh: {
+        intro:
+          "自 iOS 27.3 起，结合 Apple Intelligence 的 Siri AI 正式支持越南语，语义理解和对话响应更加自然。以下是在 iPhone、iPad 和 Mac 上最值得体验的 10 种实用方式。",
+        sections: [
+          {
+            heading: "1. 在邮件应用中批量整理收件箱",
+            paragraphs: [
+              "将邮箱绑定到系统“邮件”应用后，可让 Siri AI 一次性分类、归档或移动多达 1,000 封邮件，轻松区分工作、学习与推广信息。",
+            ],
+          },
+          {
+            heading: "2. 自动挑选照片并生成相册",
+            paragraphs: [
+              "聚会或旅行结束后，无需手动翻找数百张照片，让 Siri 筛选出精彩瞬间并自动创建新的回忆相册。",
+            ],
+          },
+          {
+            heading: "3. 查找空闲时段并重新安排冲突日程",
+            paragraphs: [
+              "遇到会议时间重叠时，Siri AI 会查看“日历”中的空档，并快速给出新的会议时间建议。",
+            ],
+            image: "calendar",
+          },
+          {
+            heading: "4. 管理 Safari 标签页并针对页面内容提问",
+            paragraphs: [
+              "Siri 支持批量整理或关闭 Safari 标签页，还能读取当前网页或文档的完整内容，直接回答你的细节问题。",
+            ],
+            image: "readPage",
+          },
+          {
+            heading: "5. 查询睡眠数据并记录健康信息",
+            paragraphs: [
+              "随时询问平均睡眠评分、年度最长跑步记录，或让 Siri 快速在“健康”应用中记录服药时间与日常体征。",
+            ],
+          },
+          {
+            heading: "6. 识别餐食并查询营养成分",
+            paragraphs: [
+              "结合视觉智能，对准食物拍照或选取美食图片即可识别菜品并展示营养价值评估。",
+            ],
+            image: "nutrition",
+          },
+          {
+            heading: "7. 扫描活动海报并一键添加到日历",
+            paragraphs: [
+              "在 iPhone 或 iPad 上查看活动海报或日程表时，Siri AI 可自动识别日期与时间并提供“添加到日历”快捷按钮。",
+            ],
+            image: "poster",
+          },
+          {
+            heading: "8. 屏幕内直接进行商品视觉搜索",
+            paragraphs: [
+              "在图片或网页中看到心仪物品时，可直接使用图像搜索在常见购物平台查找同款商品。",
+            ],
+            image: "visualSearch",
+          },
+          {
+            heading: "9. 结合聚焦搜索撰写邮件、总结笔记",
+            paragraphs: [
+              "在聚焦搜索或文字输入 Siri 界面中，可根据日历空闲时间自动起草邮件、提炼长笔记重点，或从语音留言中提取待办提醒。",
+            ],
+          },
+          {
+            heading: "10. 跨应用与跨设备的 Apple 生态协同",
+            paragraphs: [
+              "Siri AI 贯通 iPhone、iPad、Mac 及智能家居设备，一条自然指令即可串联多项操作。",
+              "提示：体验越南语 Siri AI 需使用支持 Apple Intelligence 的机型（iPhone 15 Pro 及以上、搭载 M 系列芯片的 iPad/Mac）并升级至 27.3 及以上系统。",
+            ],
+            image: "ecosystem",
+          },
+        ],
+      },
+    },
+  },
+  {
+    id: "ios-27-3-ra-mat-co-gi-moi",
+    isLatest: true,
+    thumbnail:
+      "assets/images/news/3/ios-27-3-ra-mat-co-gi-moi-tz-1-1797301550321-xzof7p639329235506356975.jpg",
+    introImage: "siriCalendar",
+    date: "15/12/2026",
+    source: "Thanh Wind Official • Tổng hợp từ TopZone",
+    category: {
+      vi: "Apple / iOS",
+      en: "Apple / iOS",
+      zh: "Apple / iOS",
+    },
+    title: {
+      vi: "iOS 27.3 có gì mới: Siri AI tiếng Việt, Sức Khỏe và iPhone Duo",
+      en: "What's New in iOS 27.3: Vietnamese Siri AI, Health, and iPhone Duo",
+      zh: "iOS 27.3 有哪些新变化：越南语 Siri AI、健康与 iPhone Duo",
+    },
+    summary: {
+      vi: "iOS 27.3 mang đến bước tiến lớn cho Siri AI tiếng Việt, làm mới hoàn toàn ứng dụng Sức Khỏe với 3 tab thông minh, bổ sung Tab Dọc cho Safari cùng loạt tối ưu chuyên biệt cho iPhone Duo.",
+      en: "iOS 27.3 introduces Vietnamese Siri AI with deeper context awareness, a redesigned Health app with three smart tabs, Vertical Tabs in Safari, and dedicated enhancements for iPhone Duo.",
+      zh: "iOS 27.3 正式带来支持越南语的 Siri AI、全新改版的三大标签“健康”应用、Safari 垂直标签页以及针对 iPhone Duo 折叠屏的专属优化。",
+    },
+    images: {
+      siriCalendar:
+        "assets/images/news/3/ios-27-3-ra-mat-co-gi-moi-tz-1-1797301550321-xzof7p639329235506356975.jpg",
+      healthApp:
+        "assets/images/news/3/ios-27-3-ra-mat-co-gi-moi-tz-2-1797301552248-spabt1639329235525673226.jpg",
+      iphoneDuo:
+        "assets/images/news/3/ios-27-3-ra-mat-co-gi-moi-tz-3-1797301553797-iu5rf8639329235539660643.jpg",
+      safariEcosystem:
+        "assets/images/news/3/ios-27-3-ra-mat-co-gi-moi-tz-4-1797301555344-llir80639329235555300089.jpg",
+    },
+    content: {
+      vi: {
+        intro:
+          "iOS 27.3 đánh dấu bản nâng cấp giàu tính năng nhất trong chu kỳ iOS 27 khi kết hợp đồng thời Siri AI tiếng Việt, giao diện Sức Khỏe thế hệ mới, Safari Tab Dọc và khả năng tối ưu riêng cho dòng máy gập iPhone Duo.",
+        sections: [
+          {
+            heading: "1. Siri AI tiếng Việt hiểu ngữ cảnh và xử lý liên ứng dụng",
+            paragraphs: [
+              "Siri AI trên iOS 27.3 chính thức bổ sung tiếng Việt, hỗ trợ truy xuất ngữ cảnh giữa Lịch, Mail, Tin nhắn, Ghi chú và Safari để tự động sắp xếp lại lịch họp hoặc trả lời câu hỏi phức tạp.",
+              "Hệ thống cũng áp dụng hạn mức xử lý máy chủ linh hoạt hơn cho người dùng các gói iCloud+ dung lượng cao.",
+            ],
+            image: "siriCalendar",
+          },
+          {
+            heading: "2. Ứng dụng Sức Khỏe làm mới với 3 tab thông minh",
+            paragraphs: [
+              "Ứng dụng Sức Khỏe được tái thiết kế xoay quanh 3 khu vực: Insights (Thông tin chuyên sâu phân tích bằng AI), Longevity (theo dõi xu hướng dài hạn và Tuổi sức khỏe khi kết nối Apple Watch) và Browse (tra cứu danh mục y tế).",
+              "Các thẻ chỉ số giấc ngủ (Sleep Score) và mức độ sẵn sàng tập luyện (Readiness) được trình bày trực quan hơn ngay từ màn hình chính.",
+            ],
+            image: "healthApp",
+          },
+          {
+            heading: "3. Safari bổ sung Tab Dọc và Chế độ tối thích ứng",
+            paragraphs: [
+              "Trên cả iOS, iPadOS và macOS 27.3, Safari cho phép chuyển thanh tab sang dạng cột dọc gọn gàng, thuận tiện quản lý hàng chục trang web đang mở cùng lúc.",
+              "Chế độ tối thích ứng (Adaptive Dark Mode) giúp điều chỉnh tông nền các trang web sáng màu về giao diện dịu mắt hơn khi hệ thống bật Dark Mode.",
+            ],
+            image: "safariEcosystem",
+          },
+          {
+            heading: "4. Tối ưu cho iPhone Duo và Chế độ chờ StandBy",
+            paragraphs: [
+              "Người dùng iPhone Duo được bổ sung tùy chọn mở khóa nhanh bằng camera trước ngay trên màn hình ngoài, tính năng Tầm với (Reachability) cho màn hình phụ và cơ chế tự động khóa khi gập máy.",
+              "Ngoài ra, Chế độ chờ (StandBy) cũng có thêm các mặt đồng hồ mới và khả năng tùy biến widget linh hoạt hơn.",
+            ],
+            image: "iphoneDuo",
+          },
+        ],
+      },
+      en: {
+        intro:
+          "iOS 27.3 arrives as one of the richest updates in the iOS 27 cycle, uniting Vietnamese Siri AI, a redesigned Health app, Safari Vertical Tabs, and tailored improvements for iPhone Duo.",
+        sections: [
+          {
+            heading: "1. Vietnamese Siri AI with deeper cross-app context",
+            paragraphs: [
+              "iOS 27.3 officially brings Vietnamese language support to Siri AI, enabling cross-app actions across Calendar, Mail, Messages, Notes, and Safari to reschedule meetings or answer multi-part requests.",
+              "Apple also introduces tiered server request allowances with higher limits for larger iCloud+ storage plans.",
+            ],
+            image: "siriCalendar",
+          },
+          {
+            heading: "2. Redesigned Health app with three smart tabs",
+            paragraphs: [
+              "The Health app adopts a cleaner structure built around Insights (AI-assisted long-term trends), Longevity (long-term metrics and Health Age with Apple Watch), and Browse.",
+              "Sleep Score and Readiness cards are easier to scan at a glance on both iPhone and Apple Watch.",
+            ],
+            image: "healthApp",
+          },
+          {
+            heading: "3. Vertical Tabs and Adaptive Dark Mode in Safari",
+            paragraphs: [
+              "Safari adds an optional Vertical Tabs sidebar that makes navigating dozens of open tabs far cleaner across Apple devices.",
+              "Adaptive Dark Mode softens bright websites automatically whenever system Dark Mode is active.",
+            ],
+            image: "safariEcosystem",
+          },
+          {
+            heading: "4. Dedicated upgrades for iPhone Duo and StandBy",
+            paragraphs: [
+              "iPhone Duo gains front-camera cover-screen unlock, Reachability on the external display, and automatic lock when folded.",
+              "StandBy also receives additional clock styles and more flexible widget customization.",
+            ],
+            image: "iphoneDuo",
+          },
+        ],
+      },
+      zh: {
+        intro:
+          "iOS 27.3 是 iOS 27 周期中内容最丰富的版本之一，集成了越南语 Siri AI、全新设计的健康应用、Safari 垂直标签页以及专为 iPhone Duo 打造的折叠体验优化。",
+        sections: [
+          {
+            heading: "1. 越南语 Siri AI 上下文理解与跨应用协同",
+            paragraphs: [
+              "iOS 27.3 正式为 Siri AI 加入越南语支持，可在日历、邮件、信息、备忘录和 Safari 之间串联操作，快速调整会议日程或解答复杂问题。",
+              "系统同时为更高容量的 iCloud+ 订阅用户提供更充裕的云端请求配额。",
+            ],
+            image: "siriCalendar",
+          },
+          {
+            heading: "2. 健康应用全面改版，新增三大智能板块",
+            paragraphs: [
+              "新版健康应用围绕 Insights（AI 深度趋势洞察）、Longevity（配合 Apple Watch 追踪长期指标与健康年龄）和 Browse 重新设计。",
+              "睡眠评分（Sleep Score）与准备度（Readiness）卡片在 iPhone 与 Apple Watch 上一目了然。",
+            ],
+            image: "healthApp",
+          },
+          {
+            heading: "3. Safari 新增垂直标签页与自适应深色模式",
+            paragraphs: [
+              "Safari 带来可切换的左侧垂直标签栏，在同时浏览大量网页时管理更高效。",
+              "开启系统深色模式时，自适应深色模式会自动优化浅色网页的视觉呈现。",
+            ],
+            image: "safariEcosystem",
+          },
+          {
+            heading: "4. iPhone Duo 专属优化与待机显示升级",
+            paragraphs: [
+              "iPhone Duo 新增外屏前置摄像头快速解锁、外屏单手便捷访问（Reachability）以及合盖自动锁屏功能。",
+              "此外，待机显示（StandBy）也增加了更多时钟样式与组件自定义选项。",
+            ],
+            image: "iphoneDuo",
+          },
+        ],
+      },
+    },
+  },
+  {
+    id: "siri-ai-da-ho-tro-tieng-viet-27-3",
+    isLatest: true,
+    thumbnail:
+      "assets/images/news/2/79952cf02e64f4b5ad9164259de12f1e.jpg",
+    introImage: "cover",
+    date: "15/12/2026",
+    source: "Thanh Wind Official • Tổng hợp từ TopZone",
+    category: {
+      vi: "Apple / iOS",
+      en: "Apple / iOS",
+      zh: "Apple / iOS",
+    },
+    title: {
+      vi: "Siri AI đã hỗ trợ tiếng Việt từ bản cập nhật 27.3",
+      en: "Siri AI Officially Supports Vietnamese Starting in Update 27.3",
+      zh: "Siri AI 自 27.3 更新起正式支持越南语",
+    },
+    summary: {
+      vi: "Từ iOS 27.3, iPadOS 27.3 và macOS 27.3, người dùng Việt Nam đã có thể giao tiếp, soạn thảo, hỏi đáp nội dung màn hình và tra cứu trực quan cùng Siri AI hoàn toàn bằng tiếng Việt.",
+      en: "Starting with iOS 27.3, iPadOS 27.3, and macOS 27.3, users in Vietnam can converse, draft content, ask about on-screen material, and run visual lookups with Siri AI in natural Vietnamese.",
+      zh: "自 iOS 27.3、iPadOS 27.3 和 macOS 27.3 起，用户已可使用纯正自然的越南语与 Siri AI 进行对话、内容撰写、屏幕问答和视觉识别。",
+    },
+    images: {
+      cover:
+        "assets/images/news/2/79952cf02e64f4b5ad9164259de12f1e.jpg",
+      ipadQa:
+        "assets/images/news/2/siri-ai-tieng-viet-tz-1-1797303411236-v7inud639329254115041750.jpg",
+      composeEmail:
+        "assets/images/news/2/siri-ai-tieng-viet-tz-2-1797300986757-sh3xio639329229870077446.jpg",
+      writingAssist:
+        "assets/images/news/2/siri-ai-tieng-viet-tz-3-1797300988341-0kgcs0639329229885400009.jpg",
+      visualMenu:
+        "assets/images/news/2/siri-ai-tieng-viet-tz-4-1797300989916-sd98pv639329229901050097.jpg",
+      askSiriBar:
+        "assets/images/news/2/siri-ai-tieng-viet-tz-5-1797300991481-f534pw639329229916329028.jpg",
+    },
+    content: {
+      vi: {
+        intro:
+          "Sau giai đoạn Apple Intelligence hỗ trợ ngôn ngữ hệ thống, bản cập nhật 27.3 chính thức đánh dấu cột mốc Siri AI thế hệ mới giao tiếp mượt mà bằng tiếng Việt trên iPhone, iPad và máy Mac.",
+        sections: [
+          {
+            heading: "1. Giao diện mới và khả năng trả lời tiếng Việt tự nhiên",
+            paragraphs: [
+              "Trên iOS/iPadOS 27.3, Siri AI không còn trả lời rời rạc theo mẫu câu cố định mà hiểu trọn vẹn mạch hội thoại, phân tích tài liệu đang mở trên màn hình và trình bày câu trả lời tiếng Việt rõ ràng, có cấu trúc.",
+            ],
+            image: "ipadQa",
+          },
+          {
+            heading: "2. Kết nối ngữ cảnh cá nhân để soạn email và lịch trình",
+            paragraphs: [
+              "Siri AI có thể đọc hiểu dữ liệu Lịch, danh bạ và yêu cầu nhiều điều kiện trong một câu tiếng Việt — ví dụ liệt kê các khung giờ rảnh trong tháng để soạn sẵn email mời hẹn kèm gợi ý phù hợp.",
+            ],
+            image: "composeEmail",
+          },
+          {
+            heading: "3. Hỗ trợ viết lách và xử lý văn bản ngay trên mọi ứng dụng",
+            paragraphs: [
+              "Từ việc viết hướng dẫn công việc, chỉnh sửa văn phong cho đến tóm tắt nội dung dài, người dùng có thể gõ hoặc nói tiếng Việt trực tiếp qua khung Hỏi Siri trên iPad và Mac.",
+            ],
+            image: "writingAssist",
+          },
+          {
+            heading: "4. Nhận diện ngữ cảnh hình ảnh với bộ công cụ tiếng Việt",
+            paragraphs: [
+              "Khi chọn vùng ảnh hoặc đối tượng trên màn hình, menu tác vụ thông minh hiển thị đầy đủ các lựa chọn tiếng Việt như Hỏi Siri, Tìm kiếm hình ảnh và Tra cứu dinh dưỡng.",
+            ],
+            image: "visualMenu",
+          },
+          {
+            heading: "5. Thiết bị hỗ trợ và cách kích hoạt nhanh",
+            paragraphs: [
+              "Khung Hỏi Siri mới cho phép gõ lệnh tiếng Việt nhanh ở bất kỳ đâu và hiển thị kết quả tức thì mà không làm gián đoạn ứng dụng đang mở.",
+              "Tính năng hiện khả dụng trên các thiết bị hỗ trợ Apple Intelligence (iPhone 15 Pro series, iPhone 16/17/18 series, iPhone Air, iPhone Duo và iPad/Mac dùng chip Apple Silicon) sau khi cập nhật lên phiên bản 27.3 trong Cài đặt > Cài đặt chung > Cập nhật phần mềm.",
+            ],
+            image: "askSiriBar",
+          },
+        ],
+      },
+      en: {
+        intro:
+          "Following earlier Apple Intelligence language rollouts, the 27.3 update marks the official arrival of next-generation Siri AI in natural Vietnamese across iPhone, iPad, and Mac.",
+        sections: [
+          {
+            heading: "1. Refreshed interface with natural Vietnamese responses",
+            paragraphs: [
+              "In 27.3, Siri AI moves beyond rigid templates to maintain conversational context, analyze documents open on screen, and deliver structured Vietnamese answers.",
+            ],
+            image: "ipadQa",
+          },
+          {
+            heading: "2. Personal context awareness for emails and schedules",
+            paragraphs: [
+              "Siri AI understands multi-part Vietnamese prompts tied to your Calendar and contacts—such as checking free afternoon slots and drafting a complete email automatically.",
+            ],
+            image: "composeEmail",
+          },
+          {
+            heading: "3. Writing assistance across apps on iPad and Mac",
+            paragraphs: [
+              "Whether drafting guides, refining tone, or summarizing long text, users can type or speak in Vietnamese directly through the Ask Siri prompt.",
+            ],
+            image: "writingAssist",
+          },
+          {
+            heading: "4. Visual context actions localized in Vietnamese",
+            paragraphs: [
+              "Selecting an image or object on screen surfaces localized actions including Ask Siri, Visual Search, and Nutrition Lookup.",
+            ],
+            image: "visualMenu",
+          },
+          {
+            heading: "5. Compatible devices and how to enable",
+            paragraphs: [
+              "The floating Ask Siri bar lets you enter Vietnamese queries anywhere and view inline results without leaving your current app.",
+              "Vietnamese Siri AI is available on Apple Intelligence-supported devices (iPhone 15 Pro series, iPhone 16/17/18 series, iPhone Air, iPhone Duo, and Apple silicon iPads/Macs) updated to version 27.3 via Settings > General > Software Update.",
+            ],
+            image: "askSiriBar",
+          },
+        ],
+      },
+      zh: {
+        intro:
+          "在 Apple Intelligence 逐步支持多语言之后，27.3 更新正式让新一代 Siri AI 在 iPhone、iPad 和 Mac 上实现流畅自然的越南语交互。",
+        sections: [
+          {
+            heading: "1. 全新界面与自然流畅的越南语问答",
+            paragraphs: [
+              "在 27.3 版本中，Siri AI 突破传统固定句式，能够理解上下文并读取屏幕上打开的文档内容，以清晰结构化的越南语作答。",
+            ],
+            image: "ipadQa",
+          },
+          {
+            heading: "2. 结合个人日程与上下文自动撰写邮件",
+            paragraphs: [
+              "Siri AI 可理解包含多个条件的越南语指令，例如自动查询本月空闲时段并起草包含相关建议的完整邮件。",
+            ],
+            image: "composeEmail",
+          },
+          {
+            heading: "3. 跨应用的文本创作与辅助写作",
+            paragraphs: [
+              "无论是撰写工作指南、润色语气还是提炼摘要，用户都可在 iPad 和 Mac 上直接用越南语向 Siri 下达指令。",
+            ],
+            image: "writingAssist",
+          },
+          {
+            heading: "4. 本地化的屏幕图像智能识别菜单",
+            paragraphs: [
+              "圈选屏幕中的图片或物体时，可直接使用越南语本地化菜单中的“询问 Siri”“图像搜索”与“营养成分查询”等功能。",
+            ],
+            image: "visualMenu",
+          },
+          {
+            heading: "5. 支持机型与升级开启方式",
+            paragraphs: [
+              "全新的悬浮式“询问 Siri”输入框支持在任意界面快速输入越南语问题并即时展示结果，不打断当前应用操作。",
+              "该功能支持已升级至 27.3 系统的 Apple Intelligence 兼容设备（iPhone 15 Pro 系列、iPhone 16/17/18 系列、iPhone Air、iPhone Duo 及搭载 Apple 芯片的 iPad/Mac），可在“设置”>“通用”>“软件更新”中获取。",
+            ],
+            image: "askSiriBar",
+          },
+        ],
+      },
+    },
+  },
+  {
     id: "ios-27-3-rc",
+    isLatest: false,
     thumbnail:
       "assets/images/news/ios-27-3-rc-co-gi-moi-tz-thumbnail-techconghe.jpg",
     date: "14/12/2026",
@@ -1046,14 +1624,29 @@ function syncBackgroundEffectsPause() {
   );
 }
 
+function formatNewsIsoDate(dateStr) {
+  const parts = String(dateStr || "").split("/");
+  if (parts.length === 3) {
+    return `${parts[2]}-${parts[1].padStart(2, "0")}-${parts[0].padStart(2, "0")}`;
+  }
+  return "2026-12-15";
+}
+
 function renderNewsImage(article, imageKey, alt) {
-  const imagePath = article.images[imageKey];
-  return `<img src="${escapeHtml(imagePath)}" alt="${escapeHtml(alt)}" loading="lazy" class="w-full rounded-xl my-3 object-contain" />`;
+  const imagePath = article.images?.[imageKey];
+  if (!imagePath) return "";
+  return `<img src="${escapeHtml(imagePath)}" alt="${escapeHtml(alt)}" loading="lazy" class="w-full h-auto rounded-2xl my-4 object-cover border border-zinc-200/70 dark:border-blue-500/20 shadow-sm" />`;
 }
 
 function renderNewsArticleContent(article) {
   const content = article.content[currentLanguage] || article.content.vi;
+  const title = article.title[currentLanguage] || article.title.vi;
+  const coverImageHtml = article.introImage
+    ? renderNewsImage(article, article.introImage, title)
+    : "";
+
   return `
+    ${coverImageHtml}
     <p class="mb-6 text-base leading-relaxed text-zinc-700 dark:text-zinc-300">${escapeHtml(content.intro)}</p>
     ${content.sections
       .map((section) => {
@@ -1120,7 +1713,7 @@ function ensureNewsModal() {
           ✕
         </button>
       </header>
-      <div id="news-modal-content" class="relative z-10 min-h-0 flex-1 overflow-y-auto overscroll-contain py-4 pr-1 sm:py-5"></div>
+      <div id="news-modal-content" class="relative z-10 min-h-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain py-4 pr-1 sm:py-5"></div>
     </div>
   `;
   document.body.appendChild(modal);
@@ -1164,9 +1757,10 @@ function renderNewsModalContent(articleId) {
   if (titleElement) titleElement.textContent = title;
   if (closeButton) closeButton.setAttribute("aria-label", t("news.close"));
   if (body) {
+    const isoDate = formatNewsIsoDate(article.date);
     body.innerHTML = `
       <div class="mb-6 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-zinc-500 dark:text-zinc-400">
-        <span>${t("news.published")}: <time datetime="2026-12-14">${escapeHtml(article.date)}</time></span>
+        <span>${t("news.published")}: <time datetime="${escapeHtml(isoDate)}">${escapeHtml(article.date)}</time></span>
         <span>${t("news.source")}: ${escapeHtml(article.source)}</span>
       </div>
       ${renderNewsArticleContent(article)}
@@ -1235,19 +1829,23 @@ function renderNewsPage() {
     const category = article.category[currentLanguage] || article.category.vi;
     const title = article.title[currentLanguage] || article.title.vi;
     const summary = article.summary[currentLanguage] || article.summary.vi;
+    const isoDate = formatNewsIsoDate(article.date);
+    const latestBadge = article.isLatest
+      ? `<span class="inline-flex rounded-full bg-amber-500/10 px-3 py-1 text-xs font-bold text-amber-700 dark:bg-amber-400/15 dark:text-amber-300">${escapeHtml(t("news.latest"))}</span>`
+      : "";
     return `
       <article class="overflow-hidden rounded-2xl border border-zinc-200/80 bg-white/80 shadow-sm transition hover:-translate-y-1 hover:shadow-lg dark:border-blue-500/25 dark:bg-slate-950/75">
         <button type="button" data-news-open="${escapeHtml(article.id)}" aria-label="${escapeHtml(t("news.readArticle"))}: ${escapeHtml(title)}" class="block w-full text-left">
-          <img src="${escapeHtml(article.thumbnail)}" alt="${escapeHtml(title)}" loading="lazy" class="aspect-[16/9] w-full object-cover" />
+          <img src="${escapeHtml(article.thumbnail)}" alt="${escapeHtml(title)}" loading="lazy" class="w-full h-auto aspect-[16/9] rounded-2xl object-cover" />
           <div class="p-5">
             <div class="flex flex-wrap gap-2">
-              <span class="inline-flex rounded-full bg-amber-500/10 px-3 py-1 text-xs font-bold text-amber-700 dark:bg-amber-400/15 dark:text-amber-300">${escapeHtml(t("news.latest"))}</span>
+              ${latestBadge}
               <span class="inline-flex rounded-full bg-blue-600/10 px-3 py-1 text-xs font-bold text-blue-700 dark:bg-blue-400/15 dark:text-blue-300">${escapeHtml(category)}</span>
             </div>
             <h2 class="mt-3 text-xl font-extrabold leading-snug">${escapeHtml(title)}</h2>
             <p class="mt-2 line-clamp-3 text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">${escapeHtml(summary)}</p>
             <div class="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-500 dark:text-zinc-400">
-              <span>${t("news.published")}: <time datetime="2026-12-14">${escapeHtml(article.date)}</time></span>
+              <span>${t("news.published")}: <time datetime="${escapeHtml(isoDate)}">${escapeHtml(article.date)}</time></span>
               <span>${t("news.source")}: ${escapeHtml(article.source)}</span>
             </div>
             <span class="mt-4 inline-flex font-bold text-blue-600 dark:text-blue-400">${escapeHtml(t("news.readArticle"))} →</span>
