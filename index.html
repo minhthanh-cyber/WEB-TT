@@ -587,6 +587,11 @@
             type="search"
             placeholder="Tìm điện thoại, hãng hoặc thông số..."
             data-i18n-placeholder="search.placeholder"
+            role="combobox"
+            aria-autocomplete="list"
+            aria-expanded="false"
+            aria-controls="search-suggestion-results"
+            autocomplete="off"
             class="w-full pl-11 pr-11 py-3 rounded-xl text-sm bg-zinc-100 dark:bg-slate-900 border border-transparent focus:border-blue-600 dark:focus:border-blue-500 outline-none transition-all duration-200"
           />
           <button
@@ -599,12 +604,41 @@
             ✕
           </button>
         </div>
-        <p
-          class="mt-3 text-xs text-zinc-500 dark:text-zinc-300"
-          data-i18n="search.hint"
-        >
-          Kết quả được lọc trực tiếp trên danh sách sản phẩm.
-        </p>
+        <div id="search-suggestions" class="lg-search-suggestions mt-3">
+          <div
+            id="search-quick-brands"
+            class="lg-search-quick-brands"
+            role="group"
+            aria-label="Chọn hãng phổ biến"
+            data-i18n-aria-label="search.quickBrands"
+          ></div>
+          <div
+            id="search-suggestion-results"
+            class="lg-search-results hidden"
+            role="listbox"
+            aria-label="Sản phẩm gợi ý"
+            data-i18n-aria-label="search.suggestions"
+          ></div>
+          <p
+            id="search-suggestion-empty"
+            class="lg-search-empty hidden"
+            data-i18n="search.noSuggestions"
+          >
+            Không tìm thấy sản phẩm phù hợp.
+          </p>
+          <button
+            id="search-view-all"
+            type="button"
+            class="lg-glass lg-glass--search-action lg-search-view-all hidden"
+          ></button>
+          <p
+            id="search-hint"
+            class="mt-3 text-xs text-zinc-500 dark:text-zinc-300"
+            data-i18n="search.hint"
+          >
+            Kết quả được lọc trực tiếp trên danh sách sản phẩm.
+          </p>
+        </div>
       </div>
     </div>
 

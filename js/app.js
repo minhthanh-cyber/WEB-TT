@@ -25,6 +25,9 @@ let currentLanguage = "vi";
 let themePreference = "system";
 let systemThemeMedia = null;
 let searchDebounceTimer = null;
+let searchCloseTimer = null;
+let searchProductIndex = [];
+let activeSearchSuggestionIndex = -1;
 let heroSlides = [];
 let heroIndex = 0;
 let heroTimer = null;
@@ -69,6 +72,10 @@ const TRANSLATIONS = {
     "search.title": "Tìm kiếm sản phẩm",
     "search.placeholder": "Tìm điện thoại, hãng hoặc thông số...",
     "search.hint": "Kết quả được lọc trực tiếp trên danh sách sản phẩm.",
+    "search.quickBrands": "Chọn hãng phổ biến",
+    "search.suggestions": "Sản phẩm gợi ý",
+    "search.viewAll": "Xem tất cả {count} sản phẩm phù hợp",
+    "search.noSuggestions": "Không tìm thấy sản phẩm phù hợp.",
     "hero.sectionLabel": "Sản phẩm nổi bật Thanh Wind",
     "hero.explore": "Khám phá ngay",
     "hero.gotoSlide": "Chuyển tới slide {number}",
@@ -172,6 +179,10 @@ const TRANSLATIONS = {
     "search.title": "Search products",
     "search.placeholder": "Search phones, brands, or specifications...",
     "search.hint": "Results are filtered directly in the product list.",
+    "search.quickBrands": "Choose a popular brand",
+    "search.suggestions": "Suggested products",
+    "search.viewAll": "View all {count} matching products",
+    "search.noSuggestions": "No matching products found.",
     "hero.sectionLabel": "Featured Thanh Wind products",
     "hero.explore": "Explore Now",
     "hero.gotoSlide": "Go to slide {number}",
@@ -275,6 +286,10 @@ const TRANSLATIONS = {
     "search.title": "搜索产品",
     "search.placeholder": "搜索手机、品牌或参数...",
     "search.hint": "搜索结果会直接在产品列表中筛选。",
+    "search.quickBrands": "选择热门品牌",
+    "search.suggestions": "推荐产品",
+    "search.viewAll": "查看全部 {count} 个匹配产品",
+    "search.noSuggestions": "未找到匹配的产品。",
     "hero.sectionLabel": "Thanh Wind 热门产品",
     "hero.explore": "立即探索",
     "hero.gotoSlide": "跳转到第 {number} 张幻灯片",
@@ -1304,9 +1319,16 @@ function closeTransientLayers(except = "") {
   const searchModal = document.getElementById("search-modal");
   const searchToggle = document.getElementById("search-toggle");
   if (except !== "search") {
+    if (searchCloseTimer !== null) {
+      window.clearTimeout(searchCloseTimer);
+      searchCloseTimer = null;
+    }
+    const searchPanel = searchModal?.querySelector(".lg-glass--dialog");
+    searchModal?.classList.remove("is-closing");
     searchModal?.classList.add("hidden");
     searchModal?.classList.remove("flex");
     searchToggle?.setAttribute("aria-expanded", "false");
+    searchPanel?.classList.add("animate-modal");
   }
 
   const accountModal = document.getElementById("account-modal");
@@ -1406,6 +1428,9 @@ function setLanguage(language) {
   applyTranslations();
   renderBrandButtons();
   renderProducts();
+  renderSearchSuggestions(
+    document.getElementById("search-input")?.value || "",
+  );
   renderHero();
   renderNewsPage();
   if (
@@ -1583,6 +1608,290 @@ function escapeHtml(value) {
       "'": "&#39;",
     };
     return entities[character];
+  });
+}
+
+function normalizeSearchText(value) {
+  return String(value ?? "")
+    .normalize("NFD")
+    .replace(/\p{Diacritic}/gu, "")
+    .toLocaleLowerCase()
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function getBrandSearchAliases(brand) {
+  const normalizedBrand = normalizeBrand(brand);
+  const aliases = {
+    Apple: ["apple", "iphone"],
+    Samsung: ["samsung", "galaxy"],
+    Xiaomi: ["xiaomi"],
+    vivo: ["vivo"],
+    OPPO: ["oppo"],
+  }[normalizedBrand] || [];
+
+  return [...new Set(
+    [...aliases, getBrandDisplayName(brand)].map(normalizeSearchText),
+  )];
+}
+
+function createProductSearchEntry(product, card = null) {
+  const variants = Array.isArray(product.variants) ? product.variants : [];
+  const selectedVariant =
+    variants[selectedVariantIndex[product.id] || 0] || variants[0] || {};
+  const highlights = Array.isArray(product.highlights)
+    ? product.highlights
+    : [];
+  const specEntries =
+    product.specs && typeof product.specs === "object"
+      ? Object.entries(product.specs)
+      : [];
+  const specs = specEntries.map(([, value]) => String(value ?? ""));
+  const specSearchTerms = specEntries.flatMap(([key, value]) => [
+    key,
+    t(`modal.${key}`),
+    value,
+  ]);
+  const colorNames = Array.isArray(product.colors)
+    ? product.colors.map((color) => color?.name || "")
+    : [];
+  const brand = getBrandDisplayName(product.brand);
+  const aliases = getBrandSearchAliases(product.brand);
+  const storage = variants.map((variant) => String(variant.storage || ""));
+  const searchText = normalizeSearchText(
+    [
+      product.name,
+      product.brand,
+      brand,
+      product.series,
+      product.badge,
+      ...aliases,
+      ...storage,
+      ...highlights,
+      ...specSearchTerms,
+      ...colorNames,
+    ].join(" "),
+  );
+
+  return {
+    id: String(product.id),
+    product,
+    card,
+    name: String(product.name || ""),
+    brand,
+    image: String(product.image || fallbackPhoneSvg),
+    price: selectedVariant.price,
+    storage,
+    description: String(highlights[0] || specs[0] || ""),
+    normalizedName: normalizeSearchText(product.name),
+    aliases,
+    searchText,
+  };
+}
+
+function getProductSearchScore(entry, query) {
+  if (!query) return 0;
+  if (entry.normalizedName === query) return 1200;
+  if (entry.normalizedName.startsWith(query)) return 1000;
+  if (entry.aliases.includes(query)) return 900;
+  if (entry.normalizedName.includes(query)) return 750;
+  if (entry.searchText.includes(query)) return 600;
+
+  const terms = query.split(" ").filter(Boolean);
+  return terms.length > 1 &&
+    terms.every((term) => entry.searchText.includes(term))
+    ? 400
+    : -1;
+}
+
+function refreshSearchProductIndex() {
+  const cardsById = new Map(
+    Array.from(
+      document.querySelectorAll("#product-grid [data-product-id]"),
+    ).map((card) => [card.dataset.productId, card]),
+  );
+
+  searchProductIndex = allProducts.map((product) =>
+    createProductSearchEntry(
+      product,
+      cardsById.get(String(product.id)) || null,
+    ),
+  );
+}
+
+function renderSearchHighlight(value, query) {
+  const text = String(value ?? "");
+  const normalizedText = normalizeSearchText(text);
+  const normalizedQuery = normalizeSearchText(query);
+  const matchIndex = normalizedQuery
+    ? normalizedText.indexOf(normalizedQuery)
+    : -1;
+
+  if (matchIndex < 0) return escapeHtml(text);
+
+  const matchEnd = matchIndex + normalizedQuery.length;
+  return `${escapeHtml(text.slice(0, matchIndex))}<mark>${escapeHtml(
+    text.slice(matchIndex, matchEnd),
+  )}</mark>${escapeHtml(text.slice(matchEnd))}`;
+}
+
+function renderSearchSuggestions(query = "") {
+  const quickBrands = document.getElementById("search-quick-brands");
+  const results = document.getElementById("search-suggestion-results");
+  const emptyState = document.getElementById("search-suggestion-empty");
+  const viewAllButton = document.getElementById("search-view-all");
+  const hint = document.getElementById("search-hint");
+  const searchInput = document.getElementById("search-input");
+  if (!quickBrands || !results || !emptyState || !viewAllButton || !hint) {
+    return;
+  }
+
+  if (searchProductIndex.length !== allProducts.length) {
+    refreshSearchProductIndex();
+  }
+
+  const normalizedQuery = normalizeSearchText(query);
+  activeSearchSuggestionIndex = -1;
+  searchInput?.removeAttribute("aria-activedescendant");
+
+  if (!normalizedQuery) {
+    quickBrands.innerHTML = ALLOWED_BRANDS.map((brand) => {
+      const label =
+        normalizeBrand(brand) === "vivo"
+          ? "Vivo"
+          : getBrandDisplayName(brand);
+      return `
+        <button
+          type="button"
+          class="lg-glass lg-search-brand-chip"
+          data-search-quick-query="${escapeHtml(label)}"
+        >${escapeHtml(label)}</button>
+      `;
+    }).join("");
+    quickBrands.classList.remove("hidden");
+    results.classList.add("hidden");
+    results.innerHTML = "";
+    emptyState.classList.add("hidden");
+    viewAllButton.classList.add("hidden");
+    hint.classList.remove("hidden");
+    searchInput?.setAttribute("aria-expanded", "false");
+    updateSearchSuggestionViewport();
+    return;
+  }
+
+  const matches = searchProductIndex
+    .map((entry) => ({
+      entry,
+      score: getProductSearchScore(entry, normalizedQuery),
+    }))
+    .filter((match) => match.score >= 0)
+    .sort((a, b) => b.score - a.score);
+  const visibleMatches = matches.slice(0, 8);
+
+  quickBrands.classList.add("hidden");
+  hint.classList.add("hidden");
+  results.classList.toggle("hidden", visibleMatches.length === 0);
+  emptyState.classList.toggle("hidden", matches.length > 0);
+  viewAllButton.classList.toggle("hidden", matches.length === 0);
+  searchInput?.setAttribute(
+    "aria-expanded",
+    visibleMatches.length > 0 ? "true" : "false",
+  );
+
+  results.innerHTML = visibleMatches
+    .map(({ entry }, index) => {
+      const specText = entry.description
+        ? translateProductText(entry.description)
+        : entry.storage.join(" / ");
+      const price = entry.price ? formatPriceByLang(entry.price) : "";
+      const nameHighlightQuery = entry.normalizedName.includes(
+        normalizedQuery,
+      )
+        ? query
+        : entry.aliases.find((alias) =>
+            entry.normalizedName.includes(alias),
+          ) || query;
+
+      return `
+        <button
+          id="search-suggestion-${index}"
+          type="button"
+          role="option"
+          aria-selected="false"
+          tabindex="-1"
+          data-search-suggestion-id="${escapeHtml(entry.id)}"
+          class="lg-glass lg-glass--search-result lg-search-suggestion"
+        >
+          <img
+            src="${escapeHtml(entry.image)}"
+            alt=""
+            loading="lazy"
+            onerror="this.onerror=null;this.src='${escapeHtml(fallbackPhoneSvg)}'"
+            class="lg-search-suggestion-image"
+          />
+          <span class="lg-search-suggestion-copy">
+            <span class="lg-search-suggestion-name">${renderSearchHighlight(
+              entry.name,
+              nameHighlightQuery,
+            )}</span>
+            <span class="lg-search-suggestion-meta">
+              <span class="lg-search-suggestion-brand">${renderSearchHighlight(
+                entry.brand,
+                query,
+              )}</span>
+              <span class="lg-search-suggestion-price">${escapeHtml(price)}</span>
+            </span>
+            <span class="lg-search-suggestion-spec">${escapeHtml(
+              [entry.storage.join(" / "), specText].filter(Boolean).join(" · "),
+            )}</span>
+          </span>
+        </button>
+      `;
+    })
+    .join("");
+
+  viewAllButton.textContent = t("search.viewAll", {
+    count: matches.length,
+  });
+  updateSearchSuggestionViewport();
+}
+
+function updateSearchSuggestionViewport() {
+  const results = document.getElementById("search-suggestion-results");
+  const panel = document.querySelector("#search-modal .lg-glass--dialog");
+  const viewportHeight =
+    window.visualViewport?.height ?? window.innerHeight;
+  if (!results || !panel) return;
+
+  results.style.maxHeight = `min(320px, ${Math.max(
+    96,
+    Math.round(viewportHeight * 0.42),
+  )}px)`;
+  panel.style.maxHeight = `${Math.max(120, Math.round(viewportHeight - 32))}px`;
+}
+
+function setActiveSearchSuggestion(index) {
+  const searchInput = document.getElementById("search-input");
+  const suggestions = Array.from(
+    document.querySelectorAll(
+      "#search-suggestion-results [data-search-suggestion-id]",
+    ),
+  );
+  if (!searchInput || suggestions.length === 0) return;
+
+  activeSearchSuggestionIndex =
+    (index + suggestions.length) % suggestions.length;
+  suggestions.forEach((suggestion, suggestionIndex) => {
+    const isActive = suggestionIndex === activeSearchSuggestionIndex;
+    suggestion.classList.toggle("is-active", isActive);
+    suggestion.setAttribute("aria-selected", String(isActive));
+  });
+  searchInput.setAttribute(
+    "aria-activedescendant",
+    suggestions[activeSearchSuggestionIndex].id,
+  );
+  suggestions[activeSearchSuggestionIndex].scrollIntoView({
+    block: "nearest",
   });
 }
 
@@ -1990,6 +2299,9 @@ function initHeaderControls() {
   const searchInput = document.getElementById("search-input");
   const searchClose = document.getElementById("search-close");
   const searchClear = document.getElementById("search-clear");
+  const searchResults = document.getElementById("search-suggestion-results");
+  const searchViewAll = document.getElementById("search-view-all");
+  const searchQuickBrands = document.getElementById("search-quick-brands");
   const homeLink = document.getElementById("home-brand-link");
   const mobileMenuToggle = document.getElementById("mobile-menu-toggle");
   const mobileMenuPanel = document.getElementById("mobile-menu-panel");
@@ -2060,11 +2372,46 @@ function initHeaderControls() {
     }
   });
 
-  const closeSearch = () => {
-    if (!searchModal || !searchToggle) return;
-    searchModal.classList.add("hidden");
-    searchModal.classList.remove("flex");
-    searchToggle.setAttribute("aria-expanded", "false");
+  const closeSearch = (afterClose) => {
+    if (!searchModal || !searchToggle) {
+      afterClose?.();
+      return;
+    }
+
+    if (searchCloseTimer !== null) {
+      window.clearTimeout(searchCloseTimer);
+      searchCloseTimer = null;
+    }
+
+    if (searchModal.classList.contains("hidden")) {
+      afterClose?.();
+      return;
+    }
+
+    const panel = searchModal.querySelector(".lg-glass--dialog");
+    const finishClosing = () => {
+      searchModal.classList.add("hidden");
+      searchModal.classList.remove("flex", "is-closing");
+      searchToggle.setAttribute("aria-expanded", "false");
+      panel?.classList.add("animate-modal");
+      searchCloseTimer = null;
+      afterClose?.();
+    };
+    const duration = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches
+      ? 0
+      : 180;
+
+    if (duration === 0 || !panel) {
+      finishClosing();
+      return;
+    }
+
+    panel.classList.remove("animate-modal");
+    void panel.offsetWidth;
+    searchModal.classList.add("is-closing");
+    searchCloseTimer = window.setTimeout(finishClosing, duration);
   };
 
   const resetHomeView = () => {
@@ -2077,6 +2424,7 @@ function initHeaderControls() {
     searchQuery = "";
 
     if (searchInput) searchInput.value = "";
+    renderSearchSuggestions("");
     const sortFilter = document.getElementById("sort-select");
     if (sortFilter) sortFilter.value = "DEFAULT";
 
@@ -2084,6 +2432,76 @@ function initHeaderControls() {
     renderProducts();
     closeTransientLayers();
     switchView("home", true);
+  };
+
+  const resetSeriesFilters = () => {
+    selectedSamsungSeries = "all";
+    selectedXiaomiSeries = "all";
+    selectedOppoSeries = "all";
+    selectedVivoSeries = "all";
+  };
+
+  const selectSearchSuggestion = (productId) => {
+    const entry = searchProductIndex.find(
+      (item) => item.id === String(productId || ""),
+    );
+    if (!entry) {
+      console.error("Search suggestion no longer exists in the product index.");
+      return;
+    }
+
+    selectedBrand = normalizeBrand(entry.product.brand) || "ALL";
+    resetSeriesFilters();
+    searchQuery = "";
+    searchInput.value = "";
+    if (searchDebounceTimer !== null) {
+      window.clearTimeout(searchDebounceTimer);
+      searchDebounceTimer = null;
+    }
+    renderBrandButtons();
+    renderProducts();
+    switchView("phones");
+
+    closeSearch(() => {
+      const target = searchProductIndex.find(
+        (item) => item.id === entry.id,
+      )?.card;
+      if (!(target instanceof HTMLElement)) {
+        console.error(`Product card is missing for search result: ${entry.id}`);
+        return;
+      }
+
+      target.scrollIntoView({ behavior: "smooth", block: "center" });
+      target.focus({ preventScroll: true });
+      target.classList.remove("search-product-highlight");
+      void target.offsetWidth;
+      target.classList.add("search-product-highlight");
+      window.setTimeout(
+        () => target.classList.remove("search-product-highlight"),
+        1500,
+      );
+    });
+  };
+
+  const showAllSearchResults = () => {
+    const query = searchInput.value.trim();
+    if (!query) return;
+
+    selectedBrand = "ALL";
+    resetSeriesFilters();
+    searchQuery = query;
+    if (searchDebounceTimer !== null) {
+      window.clearTimeout(searchDebounceTimer);
+      searchDebounceTimer = null;
+    }
+    renderBrandButtons();
+    renderProducts();
+    switchView("phones");
+    closeSearch(() => {
+      document
+        .getElementById("phones-section")
+        ?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
   };
 
   if (homeLink) {
@@ -2099,14 +2517,44 @@ function initHeaderControls() {
       searchModal.classList.remove("hidden");
       searchModal.classList.add("flex");
       searchToggle.setAttribute("aria-expanded", "true");
+      const panel = searchModal.querySelector(".lg-glass--dialog");
+      panel?.classList.remove("animate-modal");
+      if (panel) {
+        void panel.offsetWidth;
+        panel.classList.add("animate-modal");
+      }
+      renderSearchSuggestions(searchInput.value);
+      updateSearchSuggestionViewport();
       searchInput.focus();
     });
 
     searchModal.addEventListener("click", (event) => {
+      const target = event.target instanceof Element ? event.target : null;
+      const quickBrand = target?.closest("[data-search-quick-query]");
+      if (quickBrand instanceof HTMLButtonElement) {
+        searchInput.value = quickBrand.dataset.searchQuickQuery || "";
+        searchInput.dispatchEvent(new Event("input", { bubbles: true }));
+        searchInput.focus();
+        return;
+      }
+
+      const suggestion = target?.closest("[data-search-suggestion-id]");
+      if (suggestion instanceof HTMLButtonElement) {
+        selectSearchSuggestion(suggestion.dataset.searchSuggestionId);
+        return;
+      }
+
+      if (target?.closest("#search-view-all")) {
+        showAllSearchResults();
+        return;
+      }
+
       if (event.target === searchModal) closeSearch();
     });
 
-    if (searchClose) searchClose.addEventListener("click", closeSearch);
+    if (searchClose) {
+      searchClose.addEventListener("click", () => closeSearch());
+    }
     if (searchClear) {
       searchClear.addEventListener("click", () => {
         searchInput.value = "";
@@ -2116,17 +2564,53 @@ function initHeaderControls() {
           searchDebounceTimer = null;
         }
         renderProducts();
+        renderSearchSuggestions("");
         searchInput.focus();
       });
     }
+
+    searchInput.addEventListener("keydown", (event) => {
+      const suggestions = searchResults?.querySelectorAll(
+        "[data-search-suggestion-id]",
+      );
+      if (!suggestions?.length) return;
+
+      if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+        event.preventDefault();
+        const direction = event.key === "ArrowDown" ? 1 : -1;
+        const nextIndex =
+          activeSearchSuggestionIndex < 0
+            ? direction > 0
+              ? 0
+              : suggestions.length - 1
+            : activeSearchSuggestionIndex + direction;
+        setActiveSearchSuggestion(nextIndex);
+      } else if (event.key === "Enter") {
+        if (activeSearchSuggestionIndex >= 0) {
+          event.preventDefault();
+          selectSearchSuggestion(
+            suggestions[activeSearchSuggestionIndex].dataset
+              .searchSuggestionId,
+          );
+        } else if (searchViewAll && !searchViewAll.classList.contains("hidden")) {
+          event.preventDefault();
+          showAllSearchResults();
+        }
+      }
+    });
+
+    const updateViewport = () => updateSearchSuggestionViewport();
+    window.addEventListener("resize", updateViewport, { passive: true });
+    window.visualViewport?.addEventListener("resize", updateViewport, {
+      passive: true,
+    });
 
     document.addEventListener("keydown", (event) => {
       if (
         event.key === "Escape" &&
         !searchModal.classList.contains("hidden")
       ) {
-        closeSearch();
-        searchToggle.focus();
+        closeSearch(() => searchToggle.focus());
       }
     });
   }
@@ -2948,13 +3432,13 @@ function getFilteredProducts() {
   }
 
   if (searchQuery.trim() !== "") {
-    const q = searchQuery.trim().toLowerCase();
+    const query = normalizeSearchText(searchQuery);
     list = list.filter(
-      (p) =>
-        p.name.toLowerCase().includes(q) ||
-        p.brand.toLowerCase().includes(q) ||
-        getBrandDisplayName(p.brand).toLowerCase().includes(q) ||
-        (p.highlights && p.highlights.some((h) => h.toLowerCase().includes(q))),
+      (product) =>
+        getProductSearchScore(
+          createProductSearchEntry(product),
+          query,
+        ) >= 0,
     );
   }
 
@@ -2985,6 +3469,7 @@ function renderProducts() {
         ${statusMessage(t("search.noResults"))}
       </div>
     `;
+    refreshSearchProductIndex();
     return;
   }
 
@@ -2998,6 +3483,7 @@ function renderProducts() {
       return `
         <article
           data-product-id="${escapeHtml(String(product.id))}"
+          tabindex="-1"
           style="animation-delay: ${index * 65}ms"
           class="lg-glass lg-glass--card product-card animate-card opacity-0 group cursor-pointer p-4 hover:-translate-y-1.5 active:scale-[0.98] transition-all duration-300 flex flex-col justify-between"
         >
@@ -3134,6 +3620,7 @@ function renderProducts() {
       window.openDetailModal(card.dataset.productId);
     });
   });
+  refreshSearchProductIndex();
 }
 
 window.selectVariant = function (productId, variantIdx) {
@@ -3394,6 +3881,7 @@ async function initApp() {
   if (searchInput) {
     searchInput.addEventListener("input", (e) => {
       searchQuery = e.target.value;
+      renderSearchSuggestions(searchQuery);
       if (searchQuery.trim()) switchView("phones");
       if (searchDebounceTimer) window.clearTimeout(searchDebounceTimer);
       searchDebounceTimer = window.setTimeout(() => {
@@ -3428,6 +3916,7 @@ async function initApp() {
 
     renderBrandButtons();
     renderProducts();
+    renderSearchSuggestions(searchInput?.value || "");
     switchView(currentView, false, currentBlankTitle, "none");
   } catch (err) {
     console.error(err);
