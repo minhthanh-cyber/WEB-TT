@@ -310,35 +310,93 @@
     </header>
 
     <div
+      id="mobile-menu-backdrop"
+      class="mobile-menu-backdrop fixed inset-0 z-[58] hidden md:hidden"
+      aria-hidden="true"
+    ></div>
+
+    <div
       id="mobile-menu-panel"
-      class="lg-glass lg-glass--panel lg-content mobile-menu-panel hidden md:hidden fixed left-3 right-3 top-[calc(4rem+env(safe-area-inset-top,0px)+0.5rem)] z-[45] max-h-[calc(100dvh-5.5rem-env(safe-area-inset-top,0px)-env(safe-area-inset-bottom,0px))] overflow-y-auto"
-      role="navigation"
+      data-pause-background-effects
+      class="mobile-menu-drawer modal-glass-panel hidden md:hidden fixed top-0 right-0 bottom-0 z-[59] flex flex-col overflow-hidden shadow-2xl"
+      role="dialog"
+      aria-modal="true"
       aria-label="Menu điều hướng trên điện thoại"
       data-i18n-aria-label="nav.mobileMenuLabel"
     >
-      <nav class="p-2 text-sm font-semibold">
-        <a
-          href="#"
-          data-mobile-view-link="home"
-          class="mobile-menu-link"
-          data-i18n="nav.home"
-          >Trang chủ</a
+      <div
+        class="mobile-drawer-header flex items-center justify-between gap-3 px-4 pt-[calc(0.85rem+env(safe-area-inset-top,0px))] pb-3.5 border-b border-slate-200/80 dark:border-blue-500/20"
+      >
+        <div class="flex items-center gap-2.5 min-w-0">
+          <img
+            src="assets/images/logo.png"
+            alt="Thanh Wind"
+            class="w-9 h-9 rounded-xl object-contain bg-white dark:bg-slate-900 p-1 border border-slate-200/80 dark:border-blue-500/25 shadow-sm shrink-0"
+          />
+          <div class="min-w-0">
+            <p
+              class="text-sm font-extrabold tracking-wide text-slate-900 dark:text-white truncate"
+            >
+              THANH WIND
+            </p>
+            <p
+              class="text-[11px] font-medium text-slate-500 dark:text-slate-400 truncate"
+              data-i18n="nav.drawerSubtitle"
+            >
+              Danh mục điện thoại
+            </p>
+          </div>
+        </div>
+        <button
+          id="mobile-menu-close"
+          type="button"
+          aria-label="Đóng menu điều hướng"
+          data-i18n-aria-label="nav.closeMenu"
+          class="mobile-drawer-close-btn w-11 h-11 min-w-[44px] min-h-[44px] shrink-0 inline-flex items-center justify-center rounded-full bg-slate-100/90 dark:bg-slate-900/85 hover:bg-slate-200 dark:hover:bg-blue-950/90 text-2xl font-bold leading-none text-slate-700 dark:text-slate-200 transition"
         >
-        <a
-          href="#phones-section"
-          data-mobile-view-link="phones"
-          class="mobile-menu-link"
-          data-i18n="nav.phones"
-          >Điện thoại</a
-        >
+          &times;
+        </button>
+      </div>
 
-        <a
-          href="#blank-page-section"
-          data-mobile-page-link="Tin tức"
-          class="mobile-menu-link"
-          data-i18n="nav.news"
-          >Tin tức</a
-        >
+      <nav
+        class="mobile-drawer-body flex-1 overflow-y-auto overscroll-contain px-3.5 py-3.5 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] text-sm font-semibold space-y-4"
+      >
+        <div class="space-y-1">
+          <a
+            href="#"
+            data-mobile-view-link="home"
+            class="mobile-menu-link"
+            data-i18n="nav.home"
+            >Trang chủ</a
+          >
+          <a
+            href="#phones-section"
+            data-mobile-view-link="phones"
+            class="mobile-menu-link"
+            data-i18n="nav.phones"
+            >Điện thoại</a
+          >
+          <a
+            href="#blank-page-section"
+            data-mobile-page-link="Tin tức"
+            class="mobile-menu-link"
+            data-i18n="nav.news"
+            >Tin tức</a
+          >
+        </div>
+
+        <div class="pt-3 border-t border-slate-200/75 dark:border-blue-500/20">
+          <p
+            class="px-2 mb-2 text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400"
+            data-i18n="nav.brandsHeading"
+          >
+            Hãng điện thoại
+          </p>
+          <div
+            id="mobile-menu-brands"
+            class="mobile-menu-brands-list space-y-1"
+          ></div>
+        </div>
 
         <div class="mobile-menu-controls">
           <button
@@ -431,7 +489,7 @@
       <div
         id="phones-section"
         data-view-transition="phones"
-        class="hidden max-w-7xl mx-auto px-4 sm:px-6 py-6"
+        class="max-w-7xl mx-auto px-4 sm:px-6 py-8"
       >
         <!-- 2. Tiêu đề danh mục phong cách One UI -->
         <section class="mb-6">
@@ -497,9 +555,44 @@
       </div>
 
       <section
+        id="home-news-section"
+        class="max-w-7xl mx-auto px-4 sm:px-6 pt-2 pb-12"
+        aria-labelledby="home-news-heading"
+      >
+        <div class="flex flex-wrap items-end justify-between gap-3 mb-6">
+          <div>
+            <span
+              class="inline-flex px-3 py-1 rounded-full text-xs font-bold bg-blue-600/10 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300"
+              data-i18n="news.badge"
+              >Tin công nghệ</span
+            >
+            <h2
+              id="home-news-heading"
+              class="mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white"
+              data-i18n="news.sectionTitle"
+            >
+              Tin tức nổi bật
+            </h2>
+          </div>
+          <a
+            href="#blank-page-section"
+            data-page-link="Tin tức"
+            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-bold text-blue-600 dark:text-blue-300 bg-blue-50/90 dark:bg-blue-950/60 hover:bg-blue-100 dark:hover:bg-blue-900/70 transition"
+          >
+            <span data-i18n="news.viewAll">Xem tất cả tin tức</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+        <div
+          id="home-news-grid"
+          class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"
+        ></div>
+      </section>
+
+      <section
         id="blank-page-section"
         data-view-transition="blank"
-        class="hidden rounded-[28px] p-6 sm:p-10 bg-white/75 dark:bg-slate-950/75 border border-zinc-200/80 dark:border-blue-500/25 backdrop-blur-md shadow-sm"
+        class="hidden max-w-7xl mx-auto mx-4 sm:mx-auto my-6 rounded-[28px] p-6 sm:p-10 bg-white/75 dark:bg-slate-950/75 border border-zinc-200/80 dark:border-blue-500/25 backdrop-blur-md shadow-sm"
       >
         <button
           id="blank-page-back"
@@ -533,99 +626,109 @@
     <div
       id="search-modal"
       data-pause-background-effects
-      class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
+      class="apple-search-backdrop fixed inset-0 z-[85] hidden flex-col justify-start"
       role="dialog"
       aria-modal="true"
       aria-labelledby="search-modal-title"
     >
-      <div class="lg-glass lg-glass--dialog animate-modal w-full max-w-xl p-5">
-        <div class="flex items-center justify-between gap-3 mb-4">
-          <h2
-            id="search-modal-title"
-            class="font-extrabold text-lg"
-            data-i18n="search.title"
-          >
-            Tìm kiếm sản phẩm
+      <div id="search-panel" class="apple-search-panel w-full">
+        <div
+          class="max-w-4xl mx-auto px-4 sm:px-8 pt-[calc(1rem+env(safe-area-inset-top,0px))] pb-6 sm:py-7"
+        >
+          <h2 id="search-modal-title" class="sr-only" data-i18n="search.title">
+            Tìm kiếm
           </h2>
-          <button
-            id="search-close"
-            type="button"
-            aria-label="Đóng tìm kiếm"
-            data-i18n-aria-label="search.close"
-            class="w-9 h-9 inline-flex items-center justify-center rounded-full bg-zinc-100 dark:bg-slate-900 hover:bg-zinc-200 dark:hover:bg-blue-950/80 font-bold transition"
-          >
-            ✕
-          </button>
-        </div>
-        <div class="relative">
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 24 24"
-            class="absolute left-3.5 top-3 w-5 h-5 text-zinc-400"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-          >
-            <circle cx="11" cy="11" r="7"></circle>
-            <path d="m20 20-4-4"></path>
-          </svg>
-          <input
-            id="search-input"
-            type="search"
-            placeholder="Tìm điện thoại, hãng hoặc thông số..."
-            data-i18n-placeholder="search.placeholder"
-            role="combobox"
-            aria-autocomplete="list"
-            aria-expanded="false"
-            aria-controls="search-suggestion-results"
-            autocomplete="off"
-            class="w-full pl-11 pr-11 py-3 rounded-xl text-sm bg-zinc-100 dark:bg-slate-900 border border-transparent focus:border-blue-600 dark:focus:border-blue-500 outline-none transition-all duration-200"
-          />
-          <button
-            id="search-clear"
-            type="button"
-            aria-label="Xóa từ khóa tìm kiếm"
-            data-i18n-aria-label="search.clear"
-            class="absolute right-3 top-2.5 w-7 h-7 inline-flex items-center justify-center rounded-full text-zinc-500 hover:bg-zinc-200 dark:hover:bg-blue-950/80 transition"
-          >
-            ✕
-          </button>
-        </div>
-        <div id="search-suggestions" class="lg-search-suggestions mt-3">
+
+          <div class="apple-search-bar flex items-center gap-3 sm:gap-4">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              class="w-6 h-6 sm:w-7 sm:h-7 shrink-0 text-slate-400 dark:text-slate-400"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.1"
+              stroke-linecap="round"
+            >
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="m20 20-4-4"></path>
+            </svg>
+
+            <input
+              id="search-input"
+              type="search"
+              placeholder="Tìm kiếm điện thoại, hãng sản xuất..."
+              data-i18n-placeholder="search.placeholder"
+              role="combobox"
+              aria-autocomplete="list"
+              aria-expanded="false"
+              aria-controls="search-suggestion-results"
+              autocomplete="off"
+              class="apple-search-input flex-1 min-w-0 bg-transparent text-lg sm:text-2xl font-semibold text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 outline-none"
+            />
+
+            <button
+              id="search-clear"
+              type="button"
+              aria-label="Xóa từ khóa tìm kiếm"
+              data-i18n-aria-label="search.clear"
+              class="hidden w-8 h-8 shrink-0 items-center justify-center rounded-full bg-slate-200/80 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700 text-sm font-bold transition"
+            >
+              &times;
+            </button>
+
+            <button
+              id="search-close"
+              type="button"
+              aria-label="Đóng tìm kiếm"
+              data-i18n-aria-label="search.close"
+              class="w-11 h-11 min-w-[44px] min-h-[44px] shrink-0 inline-flex items-center justify-center rounded-full bg-slate-100 dark:bg-slate-900/90 hover:bg-slate-200 dark:hover:bg-blue-950/90 text-2xl font-bold leading-none text-slate-700 dark:text-slate-200 transition"
+            >
+              &times;
+            </button>
+          </div>
+
           <div
-            id="search-quick-brands"
-            class="lg-search-quick-brands"
-            role="group"
-            aria-label="Chọn hãng phổ biến"
-            data-i18n-aria-label="search.quickBrands"
-          ></div>
-          <div
-            id="search-suggestion-results"
-            class="lg-search-results hidden"
-            role="listbox"
-            aria-label="Sản phẩm gợi ý"
-            data-i18n-aria-label="search.suggestions"
-          ></div>
-          <p
-            id="search-suggestion-empty"
-            class="lg-search-empty hidden"
-            data-i18n="search.noSuggestions"
+            id="search-suggestions"
+            class="apple-search-body mt-5 sm:mt-6 max-h-[68dvh] overflow-y-auto overscroll-contain pr-1"
           >
-            Không tìm thấy sản phẩm phù hợp.
-          </p>
-          <button
-            id="search-view-all"
-            type="button"
-            class="lg-glass lg-glass--search-action lg-search-view-all hidden"
-          ></button>
-          <p
-            id="search-hint"
-            class="mt-3 text-xs text-zinc-500 dark:text-zinc-300"
-            data-i18n="search.hint"
-          >
-            Kết quả được lọc trực tiếp trên danh sách sản phẩm.
-          </p>
+            <div id="search-quick-section">
+              <p
+                id="search-quick-heading"
+                class="apple-search-section-label"
+                data-i18n="search.quickLinks"
+              >
+                Liên kết nhanh
+              </p>
+              <div
+                id="search-quick-brands"
+                class="apple-search-quick-list mt-2"
+                role="group"
+                aria-labelledby="search-quick-heading"
+              ></div>
+            </div>
+
+            <div
+              id="search-suggestion-results"
+              class="apple-search-results hidden"
+              role="listbox"
+              aria-label="Sản phẩm gợi ý"
+              data-i18n-aria-label="search.suggestions"
+            ></div>
+
+            <p
+              id="search-suggestion-empty"
+              class="apple-search-empty hidden"
+              data-i18n="search.noSuggestions"
+            >
+              Không tìm thấy sản phẩm phù hợp.
+            </p>
+
+            <button
+              id="search-view-all"
+              type="button"
+              class="apple-search-view-all hidden"
+            ></button>
+          </div>
         </div>
       </div>
     </div>
@@ -694,7 +797,7 @@
       </div>
     </div>
 
-    <!-- 5. Cửa sổ xem thông số kỹ thuật chi tiết (Modal Tab ngang) -->
+    <!-- 5. Cửa sổ xem thông số kỹ thuật chi tiết (2 cột Trái - Phải) -->
     <div
       id="detail-modal"
       data-pause-background-effects
@@ -705,40 +808,35 @@
     >
       <div
         id="detail-modal-panel"
-        class="detail-modal-panel modal-glass-panel relative flex w-full max-w-3xl max-h-[88dvh] md:max-h-[85vh] flex-col overflow-hidden rounded-t-[28px] md:rounded-[28px] shadow-2xl"
+        class="detail-modal-panel modal-glass-panel relative flex w-full flex-col overflow-hidden rounded-t-[28px] md:rounded-[28px] shadow-2xl"
       >
-        <!-- Phần đầu cố định (Sticky Header) -->
+        <!-- Thanh tiêu đề mảnh ở trên -->
         <div
-          class="modal-header detail-modal-header relative z-20 shrink-0 px-4 pt-3.5 pb-3 sm:px-6 sm:pt-4 sm:pb-3.5 border-b border-zinc-200/75 dark:border-blue-500/20"
+          class="modal-header detail-modal-topbar relative z-20 shrink-0 flex items-center justify-between gap-3 px-4 py-3 sm:px-6 sm:py-3.5 border-b border-slate-200/80 dark:border-blue-500/20"
         >
-          <!-- Hàng trên: Tiêu đề "Thông số kỹ thuật" + nút đóng × -->
-          <div class="flex items-center justify-between gap-3">
-            <h2
-              id="detail-modal-title"
-              data-i18n="modal.title"
-              class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white"
-            >
-              Thông số kỹ thuật
-            </h2>
-            <button
-              id="close-modal"
-              type="button"
-              aria-label="Đóng bảng thông số"
-              data-i18n-aria-label="modal.close"
-              class="detail-modal-close-btn w-10 h-10 min-w-[40px] min-h-[40px] shrink-0 inline-flex items-center justify-center rounded-full bg-zinc-100/90 dark:bg-slate-900/85 hover:bg-zinc-200 dark:hover:bg-blue-950/90 text-xl font-bold leading-none text-slate-700 dark:text-slate-200 active:scale-90 transition"
-            >
-              &times;
-            </button>
-          </div>
-
-          <!-- Hàng dưới: Khung tóm tắt máy đang xem -->
-          <div
-            id="modal-product-summary"
-            class="mt-2.5 flex items-center gap-3 rounded-2xl bg-slate-100/85 dark:bg-slate-900/75 border border-slate-200/80 dark:border-blue-500/20 p-2.5 sm:p-3"
+          <h2
+            id="detail-modal-title"
+            data-i18n="modal.title"
+            class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white"
           >
-            <div
-              class="modal-product-image-wrap relative w-12 h-12 sm:w-14 sm:h-14 shrink-0 rounded-xl bg-white dark:bg-slate-800/90 border border-slate-200/70 dark:border-blue-500/20 p-1.5 flex items-center justify-center overflow-hidden shadow-sm"
-            >
+            Thông số kỹ thuật
+          </h2>
+          <button
+            id="close-modal"
+            type="button"
+            aria-label="Đóng bảng thông số"
+            data-i18n-aria-label="modal.close"
+            class="detail-modal-close-btn w-10 h-10 min-w-[40px] min-h-[40px] shrink-0 inline-flex items-center justify-center rounded-full bg-slate-100/90 dark:bg-slate-900/85 hover:bg-slate-200 dark:hover:bg-blue-950/90 text-2xl font-bold leading-none text-slate-700 dark:text-slate-200 active:scale-95 transition"
+          >
+            &times;
+          </button>
+        </div>
+
+        <!-- Khung nội dung 2 cột trên Desktop / 1 cột trên Mobile -->
+        <div id="detail-modal-layout" class="detail-modal-layout">
+          <!-- Cột trái (~40%, giữ cố định trên Desktop) -->
+          <aside id="modal-product-summary" class="detail-modal-left">
+            <div class="detail-modal-hero-card">
               <div
                 id="modal-product-glow"
                 class="modal-product-glow"
@@ -750,109 +848,72 @@
                 src=""
                 alt=""
                 loading="lazy"
-                class="relative z-10 w-full h-full object-contain"
+                class="detail-modal-hero-img"
               />
             </div>
-            <div class="min-w-0 flex-1">
-              <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5">
-                <span
-                  id="modal-brand"
-                  class="text-[11px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400"
-                  >HÃNG</span
-                >
-                <span
-                  id="modal-summary-storage"
-                  class="hidden px-2 py-0.5 rounded-md text-[10px] font-bold bg-blue-600 text-white"
-                ></span>
-                <span
-                  id="modal-summary-price"
-                  class="text-xs font-extrabold text-red-600 dark:text-rose-400"
-                ></span>
-              </div>
-              <p
-                id="modal-name"
-                class="truncate text-sm sm:text-base font-extrabold text-slate-900 dark:text-white leading-snug mt-0.5"
-              >
+
+            <div class="detail-modal-meta">
+              <!-- 1. Nhãn/logo hãng duy nhất (không lặp) -->
+              <div id="modal-brand" class="detail-modal-brand-single"></div>
+
+              <!-- 2. Tên sản phẩm cỡ lớn, in đậm -->
+              <h3 id="modal-name" class="detail-modal-product-name">
                 Tên sản phẩm
-              </p>
+              </h3>
+
+              <!-- 3. Cụm chọn Dung lượng -->
               <div
-                id="modal-summary-controls"
-                class="mt-1 flex flex-wrap items-center gap-2"
+                id="modal-storage-group"
+                class="detail-modal-option-group hidden"
+              ></div>
+
+              <!-- 4. Cụm chọn Màu sắc -->
+              <div
+                id="modal-color-group"
+                class="detail-modal-option-group hidden"
+              ></div>
+
+              <!-- 5. Giá tham khảo VNĐ nổi bật -->
+              <div class="detail-modal-price-box">
+                <div
+                  id="modal-summary-price"
+                  class="detail-modal-price-value"
+                ></div>
+                <div
+                  id="modal-old-price-row"
+                  class="detail-modal-old-price-row hidden"
+                ></div>
+                <p
+                  id="modal-price-note"
+                  data-i18n="modal.priceNote"
+                  class="detail-modal-price-note"
+                >
+                  Giá tham khảo tại Việt Nam
+                </p>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Cột phải (~60%, cuộn dọc độc lập mượt mà trên Desktop) -->
+          <div class="detail-modal-right">
+            <div id="modal-tabs-shell" class="detail-modal-tabs-shell">
+              <div
+                id="modal-tabs-track"
+                role="tablist"
+                aria-label="Nhóm thông số kỹ thuật"
+                data-i18n-aria-label="modal.tabsLabel"
+                class="detail-modal-tabs-track no-scrollbar"
               ></div>
             </div>
-          </div>
-        </div>
 
-        <!-- Thanh điều hướng 6 tab cuộn ngang (Sticky dưới Header) -->
-        <div
-          id="modal-tabs-shell"
-          class="detail-modal-tabs-shell relative z-20 shrink-0 border-b border-zinc-200/75 dark:border-blue-500/20"
-        >
-          <button
-            id="modal-tabs-prev"
-            type="button"
-            aria-label="Cuộn tab sang trái"
-            class="detail-modal-tab-arrow detail-modal-tab-arrow--left hidden"
-          >
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              class="w-4 h-4"
-              aria-hidden="true"
-            >
-              <path d="m15 18-6-6 6-6"></path>
-            </svg>
-          </button>
-          <div
-            id="modal-tabs-track"
-            role="tablist"
-            aria-label="Nhóm thông số kỹ thuật"
-            data-i18n-aria-label="modal.tabsLabel"
-            class="detail-modal-tabs-track no-scrollbar relative flex items-center gap-1 px-4 sm:px-6 overflow-x-auto"
-          >
             <div
-              id="modal-tab-indicator"
-              class="detail-modal-tab-indicator"
-              aria-hidden="true"
-            ></div>
-          </div>
-          <div
-            id="modal-tabs-fade-right"
-            class="detail-modal-tabs-fade-right pointer-events-none"
-            aria-hidden="true"
-          ></div>
-          <button
-            id="modal-tabs-next"
-            type="button"
-            aria-label="Cuộn tab sang phải"
-            class="detail-modal-tab-arrow detail-modal-tab-arrow--right hidden"
-          >
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              class="w-4 h-4"
-              aria-hidden="true"
+              id="modal-scroll-content"
+              class="modal-scroll-content detail-modal-scroll"
             >
-              <path d="m9 18 6-6-6-6"></path>
-            </svg>
-          </button>
-        </div>
-
-        <!-- Nội dung tab cuộn dọc mượt -->
-        <div
-          id="modal-scroll-content"
-          class="modal-scroll-content detail-modal-scroll relative z-10 min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-4 sm:px-6 sm:py-5"
-        >
-          <div id="modal-body" class="space-y-4 text-sm">
-            <!-- Bảng thông số của tab đang chọn đổ vào đây -->
+              <div id="modal-body" class="text-sm">
+                <!-- Bảng thông số 2 cột của tab đang chọn -->
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -1096,116 +1157,76 @@
     <script src="js/liquid-glass.js"></script>
     <script src="js/app.js"></script>
     <script src="js/legal-pages.js"></script>
-    <script>
-      (() => {
-        const productGrid = document.getElementById("product-grid");
-        if (productGrid) {
-          const sizeProductImages = (root) => {
-            const images = root.matches?.('img[class~="group-hover:scale-105"]')
-              ? [root]
-              : root.querySelectorAll('img[class~="group-hover:scale-105"]');
-            images.forEach((image) => {
-              image.classList.remove("w-full", "h-full");
-              image.classList.add(
-                "w-20",
-                "h-20",
-                "sm:w-28",
-                "sm:h-28",
-                "object-contain",
-                "shrink-0",
-              );
-            });
-          };
 
-          sizeProductImages(productGrid);
-          new MutationObserver((mutations) => {
-            mutations.forEach((mutation) => {
-              mutation.addedNodes.forEach((node) => {
-                if (node instanceof Element) sizeProductImages(node);
-              });
-            });
-          }).observe(productGrid, { childList: true, subtree: true });
-        }
-      })();
-    </script>
+    <!-- Popup Thông báo khi bấm vào tên / logo hãng điện thoại -->
     <div
       id="phones-notice-modal"
       data-pause-background-effects
-      class="fixed inset-0 z-[100] hidden items-center justify-center bg-slate-950/45 p-4 backdrop-blur-sm"
+      class="notice-modal-backdrop fixed inset-0 z-[100] hidden items-center justify-center bg-slate-950/55 p-4 backdrop-blur-md"
       role="dialog"
       aria-modal="true"
       aria-labelledby="phones-notice-title"
+      aria-describedby="phones-notice-text"
     >
       <div
-        class="lg-glass lg-glass--popup lg-content animate-modal modal-glass-panel relative w-[92%] max-w-md p-5 shadow-2xl sm:p-6"
+        class="notice-modal-panel modal-glass-panel relative w-[92%] max-w-md rounded-[26px] p-5 sm:p-6 shadow-2xl"
       >
         <button
           id="close-phones-notice-btn"
           type="button"
           aria-label="Đóng thông báo"
-          class="absolute right-2 top-2 z-20 inline-flex h-11 w-11 items-center justify-center rounded-full text-slate-500 transition hover:bg-slate-200/70 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:text-slate-300 dark:hover:bg-slate-800/80 dark:hover:text-white"
+          data-i18n-aria-label="phones.noticeClose"
+          class="absolute right-3 top-3 z-20 inline-flex h-10 w-10 min-w-[40px] min-h-[40px] items-center justify-center rounded-full bg-slate-100/90 dark:bg-slate-900/85 text-2xl font-bold leading-none text-slate-600 transition hover:bg-slate-200 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-blue-950/90 dark:hover:text-white"
         >
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 24 24"
-            class="h-5 w-5"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-          >
-            <path d="M18 6 6 18M6 6l12 12"></path>
-          </svg>
+          &times;
         </button>
-        <div class="relative z-10 flex items-start gap-3 pr-8">
+
+        <div class="relative z-10 flex flex-col items-center text-center pt-1">
           <span
-            class="mt-0.5 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blue-500/10 text-blue-700 dark:bg-blue-400/15 dark:text-blue-300"
+            class="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-blue-600/12 text-blue-600 dark:bg-blue-500/20 dark:text-blue-300 shadow-sm"
             aria-hidden="true"
           >
             <svg
               viewBox="0 0 24 24"
-              class="h-5 w-5"
+              class="h-6 w-6"
               fill="none"
               stroke="currentColor"
-              stroke-width="1.8"
+              stroke-width="1.9"
               stroke-linecap="round"
+              stroke-linejoin="round"
             >
               <circle cx="12" cy="12" r="9"></circle>
               <path d="M12 11v5M12 8h.01"></path>
             </svg>
           </span>
-          <div>
-            <h2
-              id="phones-notice-title"
-              class="text-base font-bold text-slate-900 dark:text-white"
-            >
-              Thông báo
-            </h2>
-            <p
-              class="mt-2 text-sm leading-relaxed text-slate-700 dark:text-slate-200"
-            >
-              Đây là trang truyền thông sử dụng để cập nhật mức giá thị trường
-              tại Việt Nam, không phải trang buôn bán! Trân trọng cảm ơn.
-            </p>
-          </div>
+
+          <h2
+            id="phones-notice-title"
+            data-i18n="phones.noticeTitle"
+            class="mt-3.5 text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white"
+          >
+            Thông báo
+          </h2>
+
+          <p
+            id="phones-notice-text"
+            data-i18n="phones.notice"
+            class="mt-2.5 text-sm sm:text-[15px] leading-relaxed text-slate-700 dark:text-slate-200"
+          >
+            Đây là trang thông tin dùng để cập nhật giá thị trường tại Việt Nam,
+            không phải trang bán hàng. Trân trọng cảm ơn quý khách.
+          </p>
+
+          <button
+            id="confirm-phones-notice-btn"
+            type="button"
+            data-i18n="phones.noticeConfirm"
+            class="mt-5 min-h-[44px] w-full rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-bold text-white shadow-md shadow-blue-600/20 transition hover:bg-blue-500 active:scale-[0.98]"
+          >
+            Đã hiểu
+          </button>
         </div>
       </div>
     </div>
-    <script>
-      (() => {
-        const noticeModal = document.getElementById("phones-notice-modal");
-        const closeButton = document.getElementById("close-phones-notice-btn");
-        if (!noticeModal || !closeButton) return;
-
-        const closeNotice = () => noticeModal.classList.add("hidden");
-        closeButton.addEventListener("click", closeNotice);
-        noticeModal.addEventListener("click", (event) => {
-          if (event.target === noticeModal) closeNotice();
-        });
-        document.addEventListener("keydown", (event) => {
-          if (event.key === "Escape") closeNotice();
-        });
-      })();
-    </script>
   </body>
 </html>

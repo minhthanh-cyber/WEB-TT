@@ -6,40 +6,40 @@
     "badge": "Mới 2026",
     "image": "assets/images/phones/apple/iphone-18-pro-max-do-thumb.jpg",
     "highlights": [
-      "6.9\" Super Retina XDR ProMotion 120Hz",
+      "6.9 inch Super Retina XDR ProMotion 120 Hz",
       "Chip Apple A20 Pro"
     ],
     "variants": [
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 41490000,
         "oldPrice": 41990000,
         "discount": "-1%"
       },
       {
-        "storage": "512GB",
+        "storage": "512 GB",
         "price": 47990000,
         "oldPrice": 48490000,
         "discount": "-1%"
       },
       {
-        "storage": "1TB",
+        "storage": "1 TB",
         "price": 58490000,
         "oldPrice": 61490000,
         "discount": "-5%"
       },
       {
-        "storage": "2TB",
+        "storage": "2 TB",
         "price": 77990000,
         "oldPrice": 80990000,
         "discount": "-4%"
       }
     ],
     "specs": {
-      "screen": "6.9\" Super Retina XDR ProMotion 120Hz",
-      "camera": "48MP Pro Fusion khẩu độ tùy chỉnh, zoom quang 8x",
-      "chip": "Apple A20 Pro (2nm)",
-      "battery": "Pin đến 43 giờ xem video, sạc nhanh 60W"
+      "screen": "6.9 inch Super Retina XDR ProMotion 120 Hz",
+      "camera": "48 MP Pro Fusion khẩu độ tùy chỉnh, zoom quang 8x",
+      "chip": "Apple A20 Pro (2 nm)",
+      "battery": "Pin đến 43 giờ xem video, sạc nhanh 60 W"
     },
     "colors": [
       {
@@ -69,38 +69,38 @@
     "badge": "Trả góp 0%",
     "image": "assets/images/phones/apple/iphone-18-pro-xanh-thumb.jpg",
     "highlights": [
-      "6.3\" Super Retina XDR ProMotion 120Hz",
+      "6.3 inch Super Retina XDR ProMotion 120 Hz",
       "Chip Apple A20 Pro"
     ],
     "variants": [
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 38990000,
         "discount": ""
       },
       {
-        "storage": "512GB",
+        "storage": "512 GB",
         "price": 45490000,
         "discount": ""
       },
       {
-        "storage": "1TB",
+        "storage": "1 TB",
         "price": 55490000,
         "oldPrice": 58490000,
         "discount": "-5%"
       },
       {
-        "storage": "2TB",
+        "storage": "2 TB",
         "price": 74990000,
         "oldPrice": 77990000,
         "discount": "-4%"
       }
     ],
     "specs": {
-      "screen": "6.3\" Super Retina XDR ProMotion 120Hz",
-      "camera": "48MP Pro Fusion khẩu độ tùy chỉnh, zoom quang 8x",
-      "chip": "Apple A20 Pro (2nm)",
-      "battery": "Pin đến 34 giờ xem video, sạc nhanh 60W"
+      "screen": "6.3 inch Super Retina XDR ProMotion 120 Hz",
+      "camera": "48 MP Pro Fusion khẩu độ tùy chỉnh, zoom quang 8x",
+      "chip": "Apple A20 Pro (2 nm)",
+      "battery": "Pin đến 34 giờ xem video, sạc nhanh 60 W"
     },
     "colors": [
       {
@@ -130,35 +130,35 @@
     "badge": "Màn hình gập",
     "image": "assets/images/phones/apple/iphone-duo-white-thumb.jpg",
     "highlights": [
-      "Màn trong 7.6\" & màn ngoài 5.4\"",
-      "Super Retina XDR 120Hz"
+      "Màn trong 7.6 inch & màn ngoài 5.4 inch",
+      "Super Retina XDR 120 Hz"
     ],
     "variants": [
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 64990000,
         "discount": ""
       },
       {
-        "storage": "512GB",
+        "storage": "512 GB",
         "price": 71490000,
         "discount": ""
       },
       {
-        "storage": "1TB",
+        "storage": "1 TB",
         "price": 84490000,
         "discount": ""
       },
       {
-        "storage": "2TB",
+        "storage": "2 TB",
         "price": 103990000,
         "discount": ""
       }
     ],
     "specs": {
-      "screen": "Màn trong gập 7.6\" & màn ngoài 5.4\" Super Retina XDR 120Hz",
-      "camera": "Camera kép 48MP Dual Fusion",
-      "chip": "Apple A20 Pro (2nm)",
+      "screen": "Màn trong gập 7.6 inch & màn ngoài 5.4 inch Super Retina XDR 120 Hz",
+      "camera": "Camera kép 48 MP Dual Fusion",
+      "chip": "Apple A20 Pro (2 nm)",
       "battery": "Pin đôi đến 44 giờ xem video"
     },
     "colors": [
@@ -181,32 +181,32 @@
     "badge": "Siêu mỏng nhẹ",
     "image": "assets/images/phones/apple/iphone-air-vang-thumb.jpg",
     "highlights": [
-      "6.5\" Super Retina XDR OLED 120Hz",
-      "Thiết kế siêu mỏng 5.64mm"
+      "6.5 inch Super Retina XDR OLED 120 Hz",
+      "Thiết kế siêu mỏng 5.64 mm"
     ],
     "variants": [
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 22990000,
         "oldPrice": 34990000,
         "discount": "-34%"
       },
       {
-        "storage": "512GB",
+        "storage": "512 GB",
         "price": 28990000,
         "oldPrice": 41490000,
         "discount": "-30%"
       },
       {
-        "storage": "1TB",
+        "storage": "1 TB",
         "price": 40990000,
         "oldPrice": 54490000,
         "discount": "-25%"
       }
     ],
     "specs": {
-      "screen": "6.5\" Super Retina XDR OLED ProMotion 120Hz, siêu mỏng 5.64mm",
-      "camera": "Camera chính 48MP Fusion",
+      "screen": "6.5 inch Super Retina XDR OLED ProMotion 120 Hz, siêu mỏng 5.64 mm",
+      "camera": "Camera chính 48 MP Fusion",
       "chip": "Apple A19 Pro",
       "battery": "Pin đến 27 giờ xem video",
       "os": "iOS 26 (hỗ trợ Apple Intelligence)",
@@ -221,9 +221,9 @@
       "screenTech": "LTPO Super Retina XDR OLED",
       "screenResolution": "1260 × 2736 pixels",
       "screenSize": "6.5 inch",
-      "refreshRate": "120Hz ProMotion",
+      "refreshRate": "120 Hz ProMotion",
       "screenGlass": "Ceramic Shield",
-      "batteryCapacity": "3.149 mAh (xem video đến 27 giờ)",
+      "batteryCapacity": "3149 mAh (xem video đến 27 giờ)",
       "chargingPort": "USB Type-C",
       "chargingTech": [
         "Sạc nhanh có dây",
@@ -262,37 +262,37 @@
     "badge": "Bán chạy",
     "image": "assets/images/phones/apple/iphone-17-pro-max-cam-thumb.jpg",
     "highlights": [
-      "6.9\" Super Retina XDR ProMotion 120Hz",
+      "6.9 inch Super Retina XDR ProMotion 120 Hz",
       "Chip Apple A19 Pro"
     ],
     "variants": [
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 33990000,
         "oldPrice": 37990000,
         "discount": "-11%"
       },
       {
-        "storage": "512GB",
+        "storage": "512 GB",
         "price": 41490000,
         "discount": ""
       },
       {
-        "storage": "1TB",
+        "storage": "1 TB",
         "price": 47990000,
         "discount": ""
       },
       {
-        "storage": "2TB",
+        "storage": "2 TB",
         "price": 60990000,
         "discount": ""
       }
     ],
     "specs": {
-      "screen": "6.9\" Super Retina XDR ProMotion 120Hz",
-      "camera": "Cụm 3 camera 48MP Pro Fusion, zoom quang 8x",
+      "screen": "6.9 inch Super Retina XDR ProMotion 120 Hz",
+      "camera": "Cụm 3 camera 48 MP Pro Fusion, zoom quang 8x",
       "chip": "Apple A19 Pro",
-      "battery": "Pin đến 39 giờ xem video, sạc nhanh 40W",
+      "battery": "Pin đến 39 giờ xem video, sạc nhanh 40 W",
       "os": "iOS 26 (hỗ trợ Apple Intelligence)",
       "chipset": "Apple A19 Pro (3 nm)",
       "cpu": "6 nhân",
@@ -309,13 +309,13 @@
       "screenTech": "LTPO Super Retina XDR OLED, lớp phủ chống chói, Always-On",
       "screenResolution": "1320 × 2868 pixels (~460 ppi)",
       "screenSize": "6.9 inch",
-      "refreshRate": "120Hz ProMotion",
+      "refreshRate": "120 Hz ProMotion",
       "maxBrightness": "3.000 nits (ngoài trời)",
       "screenGlass": "Ceramic Shield",
-      "batteryCapacity": "5.088 mAh (xem video đến 39 giờ)",
+      "batteryCapacity": "5088 mAh (xem video đến 39 giờ)",
       "chargingPort": "USB Type-C",
       "chargingTech": [
-        "Sạc nhanh 50% trong 20 phút (đến 40W)",
+        "Sạc nhanh 50% trong 20 phút (đến 40 W)",
         "Sạc không dây MagSafe & Qi2"
       ],
       "security": "Mở khóa khuôn mặt Face ID",
@@ -347,32 +347,32 @@
     "badge": "Chip A19 Pro",
     "image": "assets/images/phones/apple/iphone-17-pro-cam-thumb.jpg",
     "highlights": [
-      "6.3\" Super Retina XDR ProMotion 120Hz",
+      "6.3 inch Super Retina XDR ProMotion 120 Hz",
       "Chip Apple A19 Pro"
     ],
     "variants": [
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 31990000,
         "oldPrice": 34990000,
         "discount": "-9%"
       },
       {
-        "storage": "512GB",
+        "storage": "512 GB",
         "price": 38490000,
         "discount": ""
       },
       {
-        "storage": "1TB",
+        "storage": "1 TB",
         "price": 43990000,
         "discount": ""
       }
     ],
     "specs": {
-      "screen": "6.3\" Super Retina XDR ProMotion 120Hz",
-      "camera": "Cụm 3 camera 48MP Pro Fusion, zoom quang 8x",
+      "screen": "6.3 inch Super Retina XDR ProMotion 120 Hz",
+      "camera": "Cụm 3 camera 48 MP Pro Fusion, zoom quang 8x",
       "chip": "Apple A19 Pro",
-      "battery": "Pin đến 33 giờ xem video, sạc nhanh 40W",
+      "battery": "Pin đến 33 giờ xem video, sạc nhanh 40 W",
       "os": "iOS 26 (hỗ trợ Apple Intelligence)",
       "chipset": "Apple A19 Pro (3 nm)",
       "cpu": "6 nhân",
@@ -389,13 +389,13 @@
       "screenTech": "LTPO Super Retina XDR OLED, lớp phủ chống chói, Always-On",
       "screenResolution": "1206 × 2622 pixels (~460 ppi)",
       "screenSize": "6.3 inch",
-      "refreshRate": "120Hz ProMotion",
+      "refreshRate": "120 Hz ProMotion",
       "maxBrightness": "3.000 nits (ngoài trời)",
       "screenGlass": "Ceramic Shield",
-      "batteryCapacity": "4.252 mAh (xem video đến 33 giờ)",
+      "batteryCapacity": "4252 mAh (xem video đến 33 giờ)",
       "chargingPort": "USB Type-C",
       "chargingTech": [
-        "Sạc nhanh 50% trong 20 phút (đến 40W)",
+        "Sạc nhanh 50% trong 20 phút (đến 40 W)",
         "Sạc không dây MagSafe & Qi2"
       ],
       "security": "Mở khóa khuôn mặt Face ID",
@@ -427,25 +427,25 @@
     "badge": "Trả góp 0%",
     "image": "assets/images/phones/apple/iphone-17-trang-thumb-3.jpg",
     "highlights": [
-      "6.3\" Super Retina XDR ProMotion 120Hz",
+      "6.3 inch Super Retina XDR ProMotion 120 Hz",
       "Chip Apple A19"
     ],
     "variants": [
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 28990000,
         "discount": ""
       },
       {
-        "storage": "512GB",
+        "storage": "512 GB",
         "price": 33990000,
         "oldPrice": 35490000,
         "discount": "-4%"
       }
     ],
     "specs": {
-      "screen": "6.3\" Super Retina XDR ProMotion 120Hz",
-      "camera": "Camera kép 48MP Dual Fusion",
+      "screen": "6.3 inch Super Retina XDR ProMotion 120 Hz",
+      "camera": "Camera kép 48 MP Dual Fusion",
       "chip": "Apple A19",
       "battery": "Pin đến 30 giờ xem video",
       "os": "iOS 26 (hỗ trợ Apple Intelligence)",
@@ -463,13 +463,13 @@
       "screenTech": "LTPO Super Retina XDR OLED, Always-On Display",
       "screenResolution": "1206 × 2622 pixels (~460 ppi)",
       "screenSize": "6.3 inch",
-      "refreshRate": "120Hz ProMotion (1-120Hz)",
+      "refreshRate": "120 Hz ProMotion (1-120 Hz)",
       "maxBrightness": "3.000 nits (ngoài trời)",
       "screenGlass": "Ceramic Shield",
-      "batteryCapacity": "3.692 mAh (xem video đến 30 giờ)",
+      "batteryCapacity": "3692 mAh (xem video đến 30 giờ)",
       "chargingPort": "USB Type-C",
       "chargingTech": [
-        "Sạc nhanh 50% trong khoảng 20 phút (adapter 40W trở lên)",
+        "Sạc nhanh 50% trong khoảng 20 phút (adapter 40 W trở lên)",
         "Sạc không dây MagSafe & Qi2"
       ],
       "security": "Mở khóa khuôn mặt Face ID",
@@ -508,24 +508,24 @@
     "badge": "Mới 2026",
     "image": "assets/images/phones/apple/iphone-17e-256gb-hong-thumb.jpg",
     "highlights": [
-      "6.1\" Super Retina XDR OLED",
+      "6.1 inch Super Retina XDR OLED",
       "Chip A19 • Modem C1X"
     ],
     "variants": [
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 21990000,
         "discount": ""
       },
       {
-        "storage": "512GB",
+        "storage": "512 GB",
         "price": 26990000,
         "discount": ""
       }
     ],
     "specs": {
-      "screen": "6.1\" Super Retina XDR OLED",
-      "camera": "Camera chính 48MP Fusion, zoom quang 2x",
+      "screen": "6.1 inch Super Retina XDR OLED",
+      "camera": "Camera chính 48 MP Fusion, zoom quang 2x",
       "chip": "Apple A19 + Modem C1X",
       "battery": "Pin đến 26 giờ xem video",
       "os": "iOS 26 (hỗ trợ Apple Intelligence)",
@@ -540,13 +540,13 @@
       "screenTech": "Super Retina XDR OLED",
       "screenResolution": "1170 × 2532 pixels (~460 ppi)",
       "screenSize": "6.1 inch",
-      "refreshRate": "60Hz",
+      "refreshRate": "60 Hz",
       "maxBrightness": "1.200 nits",
       "screenGlass": "Ceramic Shield",
-      "batteryCapacity": "4.005 mAh (xem video đến 26 giờ)",
+      "batteryCapacity": "4005 mAh (xem video đến 26 giờ)",
       "chargingPort": "USB Type-C",
       "chargingTech": [
-        "Sạc nhanh có dây tối đa 30W",
+        "Sạc nhanh có dây tối đa 30 W",
         "Sạc không dây MagSafe"
       ],
       "security": "Mở khóa khuôn mặt Face ID",
@@ -577,29 +577,29 @@
     "badge": "Chính hãng",
     "image": "assets/images/phones/apple/iphone-16e-den-thumb.jpg",
     "highlights": [
-      "6.1\" Super Retina XDR OLED",
+      "6.1 inch Super Retina XDR OLED",
       "Chip Apple A18"
     ],
     "variants": [
       {
-        "storage": "128GB",
+        "storage": "128 GB",
         "price": 15990000,
         "discount": ""
       },
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 18990000,
         "discount": ""
       },
       {
-        "storage": "512GB",
+        "storage": "512 GB",
         "price": 24990000,
         "discount": ""
       }
     ],
     "specs": {
-      "screen": "6.1\" Super Retina XDR OLED",
-      "camera": "Camera chính 48MP Fusion",
+      "screen": "6.1 inch Super Retina XDR OLED",
+      "camera": "Camera chính 48 MP Fusion",
       "chip": "Apple A18",
       "battery": "Pin đến 26 giờ xem video",
       "os": "iOS 18 (hỗ trợ Apple Intelligence)",
@@ -614,10 +614,10 @@
       "screenTech": "Super Retina XDR OLED",
       "screenResolution": "1170 × 2532 pixels (~457 ppi)",
       "screenSize": "6.1 inch",
-      "refreshRate": "60Hz",
+      "refreshRate": "60 Hz",
       "maxBrightness": "1.200 nits",
       "screenGlass": "Ceramic Shield",
-      "batteryCapacity": "4.005 mAh (xem video đến 26 giờ)",
+      "batteryCapacity": "4005 mAh (xem video đến 26 giờ)",
       "chargingPort": "USB Type-C",
       "chargingTech": [
         "Sạc nhanh có dây",
@@ -645,29 +645,29 @@
     "badge": "Chính hãng",
     "image": "assets/images/phones/apple/iphone-16-white.png",
     "highlights": [
-      "6.1\" Super Retina XDR OLED",
+      "6.1 inch Super Retina XDR OLED",
       "Chip Apple A18 • Camera Control"
     ],
     "variants": [
       {
-        "storage": "128GB",
+        "storage": "128 GB",
         "price": 24990000,
         "discount": ""
       },
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 27990000,
         "discount": ""
       },
       {
-        "storage": "512GB",
+        "storage": "512 GB",
         "price": 33990000,
         "discount": ""
       }
     ],
     "specs": {
-      "screen": "6.1\" Super Retina XDR OLED",
-      "camera": "Camera kép 48MP Fusion + Camera Control",
+      "screen": "6.1 inch Super Retina XDR OLED",
+      "camera": "Camera kép 48 MP Fusion + Camera Control",
       "chip": "Apple A18",
       "battery": "Pin đến 22 giờ xem video",
       "os": "iOS 18 (hỗ trợ Apple Intelligence)",
@@ -685,10 +685,10 @@
       "screenTech": "Super Retina XDR OLED",
       "screenResolution": "1179 × 2556 pixels (~460 ppi)",
       "screenSize": "6.1 inch",
-      "refreshRate": "60Hz",
+      "refreshRate": "60 Hz",
       "maxBrightness": "2.000 nits (ngoài trời)",
       "screenGlass": "Ceramic Shield",
-      "batteryCapacity": "3.561 mAh (xem video đến 22 giờ)",
+      "batteryCapacity": "3561 mAh (xem video đến 22 giờ)",
       "chargingPort": "USB Type-C",
       "chargingTech": [
         "Sạc nhanh có dây",
@@ -730,24 +730,24 @@
     "badge": "Chính hãng",
     "image": "assets/images/phones/apple/iphone-15-hong-thumb-1.jpg",
     "highlights": [
-      "6.1\" Super Retina XDR OLED Dynamic Island",
-      "Camera chính 48MP"
+      "6.1 inch Super Retina XDR OLED Dynamic Island",
+      "Camera chính 48 MP"
     ],
     "variants": [
       {
-        "storage": "128GB",
+        "storage": "128 GB",
         "price": 21990000,
         "discount": ""
       },
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 24490000,
         "discount": ""
       }
     ],
     "specs": {
-      "screen": "6.1\" Super Retina XDR OLED Dynamic Island",
-      "camera": "Camera chính 48MP",
+      "screen": "6.1 inch Super Retina XDR OLED Dynamic Island",
+      "camera": "Camera chính 48 MP",
       "chip": "Apple A16 Bionic",
       "battery": "Pin đến 20 giờ xem video, USB-C",
       "os": "iOS 17 (hỗ trợ nâng cấp iOS mới)",
@@ -767,10 +767,10 @@
       "screenTech": "Super Retina XDR OLED",
       "screenResolution": "1179 × 2556 pixels (~460 ppi)",
       "screenSize": "6.1 inch",
-      "refreshRate": "60Hz",
+      "refreshRate": "60 Hz",
       "maxBrightness": "2.000 nits (ngoài trời)",
       "screenGlass": "Ceramic Shield",
-      "batteryCapacity": "3.349 mAh (xem video đến 20 giờ)",
+      "batteryCapacity": "3349 mAh (xem video đến 20 giờ)",
       "chargingPort": "USB Type-C (USB 2.0)",
       "chargingTech": [
         "Sạc nhanh có dây",
@@ -812,34 +812,34 @@
     "badge": "Galaxy AI",
     "image": "assets/images/phones/samsung/samsung-galaxy-s26-ultra-12gb-256gb-tim-thumb.jpg",
     "highlights": [
-      "6.9\" QHD+ Dynamic AMOLED 2X 120Hz",
-      "Snapdragon 8 Elite Gen 5 (3nm)"
+      "6.9 inch QHD+ Dynamic AMOLED 2X 120 Hz",
+      "Snapdragon 8 Elite Gen 5 (3 nm)"
     ],
     "rating": 4.9,
     "sold": "29,8k",
     "variants": [
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 32990000,
         "oldPrice": 40990000,
         "discount": "-20%"
       },
       {
-        "storage": "512GB",
+        "storage": "512 GB",
         "price": 34990000,
         "discount": ""
       },
       {
-        "storage": "1TB",
+        "storage": "1 TB",
         "price": 45490000,
         "discount": ""
       }
     ],
     "specs": {
-      "screen": "6.9\" QHD+ Dynamic AMOLED 2X 120Hz",
-      "camera": "200MP + Tele 50MP 5x",
-      "chip": "Snapdragon 8 Elite Gen 5 (3nm)",
-      "battery": "5000mAh, sạc 60W",
+      "screen": "6.9 inch QHD+ Dynamic AMOLED 2X 120 Hz",
+      "camera": "200 MP + Tele 50 MP 5x",
+      "chip": "Snapdragon 8 Elite Gen 5 (3 nm)",
+      "battery": "5000 mAh, sạc 60 W",
       "os": "Android 16, One UI",
       "chipset": "Qualcomm Snapdragon 8 Elite Gen 5 for Galaxy (3 nm)",
       "ram": "12 GB / 16 GB",
@@ -848,10 +848,10 @@
       "rearCamera": "Chính 200 MP + Góc siêu rộng + Tele kép (3x & 5x)",
       "screenTech": "QHD+ Dynamic AMOLED 2X, Privacy Display chống nhìn trộm",
       "screenSize": "6.9 inch",
-      "refreshRate": "120Hz",
-      "batteryCapacity": "5.000 mAh",
+      "refreshRate": "120 Hz",
+      "batteryCapacity": "5000 mAh",
       "chargingPort": "USB Type-C",
-      "chargingTech": "Sạc nhanh có dây 60W",
+      "chargingTech": "Sạc nhanh có dây 60 W",
       "specialFeatures": "Bút S Pen tích hợp, Galaxy AI",
       "network": "Hỗ trợ 5G"
     },
@@ -870,27 +870,27 @@
     "badge": "Chính hãng",
     "image": "assets/images/phones/samsung/samsung-galaxy-s26-plus-12gb-256gb-xanh-duong-thumb.jpg",
     "highlights": [
-      "6.7\" QHD+ Dynamic AMOLED 2X 120Hz",
-      "Exynos 2600 (2nm)"
+      "6.7 inch QHD+ Dynamic AMOLED 2X 120 Hz",
+      "Exynos 2600 (2 nm)"
     ],
     "variants": [
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 26990000,
         "oldPrice": 33990000,
         "discount": "-21%"
       },
       {
-        "storage": "512GB",
+        "storage": "512 GB",
         "price": 29490000,
         "discount": ""
       }
     ],
     "specs": {
-      "screen": "6.7\" QHD+ Dynamic AMOLED 2X 120Hz",
-      "camera": "50MP + 12MP + 10MP",
-      "chip": "Exynos 2600 (2nm)",
-      "battery": "4900mAh, sạc 45W",
+      "screen": "6.7 inch QHD+ Dynamic AMOLED 2X 120 Hz",
+      "camera": "50 MP + 12 MP + 10 MP",
+      "chip": "Exynos 2600 (2 nm)",
+      "battery": "4900 mAh, sạc 45 W",
       "os": "Android 16, One UI",
       "chipset": "Samsung Exynos 2600 (Quốc tế) / Snapdragon 8 Elite Gen 5 for Galaxy",
       "ram": "12 GB",
@@ -899,7 +899,7 @@
       "rearCamera": "Chính 50 MP + Góc siêu rộng + Tele",
       "screenTech": "Dynamic AMOLED 2X, QHD+",
       "screenSize": "6.7 inch",
-      "refreshRate": "120Hz",
+      "refreshRate": "120 Hz",
       "chargingPort": "USB Type-C",
       "network": "Hỗ trợ 5G"
     },
@@ -918,29 +918,29 @@
     "badge": "Mới 2026",
     "image": "assets/images/phones/samsung/samsung-galaxy-s26-12gb-256gb-xanh-thumb.jpg",
     "highlights": [
-      "6.3\" FHD+ Dynamic AMOLED 2X 120Hz",
-      "Exynos 2600 (2nm)"
+      "6.3 inch FHD+ Dynamic AMOLED 2X 120 Hz",
+      "Exynos 2600 (2 nm)"
     ],
     "rating": 4.9,
     "sold": "5,4k",
     "variants": [
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 22990000,
         "oldPrice": 29990000,
         "discount": "-23%"
       },
       {
-        "storage": "512GB",
+        "storage": "512 GB",
         "price": 25490000,
         "discount": ""
       }
     ],
     "specs": {
-      "screen": "6.3\" FHD+ Dynamic AMOLED 2X 120Hz",
-      "camera": "50MP + 12MP + 10MP",
-      "chip": "Exynos 2600 (2nm)",
-      "battery": "4300mAh, sạc 25W",
+      "screen": "6.3 inch FHD+ Dynamic AMOLED 2X 120 Hz",
+      "camera": "50 MP + 12 MP + 10 MP",
+      "chip": "Exynos 2600 (2 nm)",
+      "battery": "4300 mAh, sạc 25 W",
       "os": "Android 16, One UI",
       "chipset": "Samsung Exynos 2600 (Quốc tế) / Snapdragon 8 Elite Gen 5 for Galaxy",
       "ram": "12 GB",
@@ -949,7 +949,7 @@
       "rearCamera": "Chính 50 MP + Góc siêu rộng + Tele",
       "screenTech": "Dynamic AMOLED 2X, FHD+",
       "screenSize": "6.3 inch",
-      "refreshRate": "120Hz",
+      "refreshRate": "120 Hz",
       "chargingPort": "USB Type-C",
       "network": "Hỗ trợ 5G"
     },
@@ -968,27 +968,27 @@
     "badge": "Chính hãng",
     "image": "assets/images/phones/samsung/samsung-galaxy-s26-fe-5g-blue-thumb.jpg",
     "highlights": [
-      "6.7\" FHD+ Dynamic AMOLED 2X 120Hz",
+      "6.7 inch FHD+ Dynamic AMOLED 2X 120 Hz",
       "Exynos 2500"
     ],
     "variants": [
       {
-        "storage": "128GB",
+        "storage": "128 GB",
         "price": 18990000,
         "discount": ""
       },
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 20790000,
         "oldPrice": 21990000,
         "discount": "-5%"
       }
     ],
     "specs": {
-      "screen": "6.7\" FHD+ Dynamic AMOLED 2X 120Hz",
-      "camera": "50MP OIS",
+      "screen": "6.7 inch FHD+ Dynamic AMOLED 2X 120 Hz",
+      "camera": "50 MP OIS",
       "chip": "Exynos 2500",
-      "battery": "4900mAh",
+      "battery": "4900 mAh",
       "os": "Android 16, One UI",
       "chipset": "Samsung Exynos 2500",
       "ram": "8 GB",
@@ -996,7 +996,7 @@
       "sdCard": "Không hỗ trợ",
       "screenTech": "Dynamic AMOLED 2X, FHD+",
       "screenSize": "6.7 inch",
-      "refreshRate": "120Hz",
+      "refreshRate": "120 Hz",
       "chargingPort": "USB Type-C",
       "network": "Hỗ trợ 5G"
     },
@@ -1015,27 +1015,27 @@
     "badge": "Chính hãng",
     "image": "assets/images/phones/samsung/samsung-galaxy-s25-ultra-blue-thumbai.jpg",
     "highlights": [
-      "6.9\" QHD+ Dynamic AMOLED 2X 120Hz",
-      "Snapdragon 8 Elite (3nm)"
+      "6.9 inch QHD+ Dynamic AMOLED 2X 120 Hz",
+      "Snapdragon 8 Elite (3 nm)"
     ],
     "variants": [
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 26660000,
         "oldPrice": 33380000,
         "discount": "-20%"
       },
       {
-        "storage": "512GB",
+        "storage": "512 GB",
         "price": 30490000,
         "discount": ""
       }
     ],
     "specs": {
-      "screen": "6.9\" QHD+ Dynamic AMOLED 2X 120Hz",
-      "camera": "200MP",
-      "chip": "Snapdragon 8 Elite (3nm)",
-      "battery": "5000mAh, sạc 45W",
+      "screen": "6.9 inch QHD+ Dynamic AMOLED 2X 120 Hz",
+      "camera": "200 MP",
+      "chip": "Snapdragon 8 Elite (3 nm)",
+      "battery": "5000 mAh, sạc 45 W",
       "os": "Android 15, One UI",
       "chipset": "Qualcomm Snapdragon 8 Elite for Galaxy (3 nm)",
       "ram": "12 GB / 16 GB",
@@ -1044,10 +1044,10 @@
       "rearCamera": "Chính 200 MP + Góc siêu rộng 50 MP + Tele kép 5x",
       "screenTech": "Dynamic AMOLED 2X, QHD+",
       "screenSize": "6.9 inch",
-      "refreshRate": "120Hz",
-      "batteryCapacity": "5.000 mAh",
+      "refreshRate": "120 Hz",
+      "batteryCapacity": "5000 mAh",
       "chargingPort": "USB Type-C",
-      "chargingTech": "Sạc nhanh có dây 45W",
+      "chargingTech": "Sạc nhanh có dây 45 W",
       "specialFeatures": "Bút S Pen tích hợp, Galaxy AI",
       "waterResistance": "IP68",
       "dimensions": "162.8 × 77.6 × 8.2 mm",
@@ -1069,27 +1069,27 @@
     "badge": "Chính hãng",
     "image": "assets/images/phones/samsung/samsung-galaxy-s25-blue-thumbai.jpg",
     "highlights": [
-      "6.2\" FHD+ Dynamic AMOLED 2X 120Hz",
-      "Snapdragon 8 Elite (3nm)"
+      "6.2 inch FHD+ Dynamic AMOLED 2X 120 Hz",
+      "Snapdragon 8 Elite (3 nm)"
     ],
     "variants": [
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 19180000,
         "oldPrice": 22580000,
         "discount": "-15%"
       },
       {
-        "storage": "512GB",
+        "storage": "512 GB",
         "price": 22290000,
         "discount": ""
       }
     ],
     "specs": {
-      "screen": "6.2\" FHD+ Dynamic AMOLED 2X 120Hz",
-      "camera": "50MP",
-      "chip": "Snapdragon 8 Elite (3nm)",
-      "battery": "4000mAh",
+      "screen": "6.2 inch FHD+ Dynamic AMOLED 2X 120 Hz",
+      "camera": "50 MP",
+      "chip": "Snapdragon 8 Elite (3 nm)",
+      "battery": "4000 mAh",
       "os": "Android 15, One UI",
       "chipset": "Qualcomm Snapdragon 8 Elite for Galaxy (3 nm)",
       "ram": "12 GB",
@@ -1097,8 +1097,8 @@
       "sdCard": "Không hỗ trợ",
       "screenTech": "Dynamic AMOLED 2X",
       "screenSize": "6.2 inch",
-      "refreshRate": "120Hz",
-      "batteryCapacity": "4.000 mAh",
+      "refreshRate": "120 Hz",
+      "batteryCapacity": "4000 mAh",
       "chargingPort": "USB Type-C",
       "waterResistance": "IP68",
       "dimensions": "146.9 × 70.5 × 7.2 mm",
@@ -1120,27 +1120,27 @@
     "badge": "Chính hãng",
     "image": "assets/images/phones/samsung/samsung-galaxy-s25-fe-black-thumbai.jpg",
     "highlights": [
-      "6.7\" FHD+ Dynamic AMOLED 2X",
+      "6.7 inch FHD+ Dynamic AMOLED 2X",
       "Exynos 2400e"
     ],
     "variants": [
       {
-        "storage": "128GB",
+        "storage": "128 GB",
         "price": 13230000,
         "oldPrice": 16690000,
         "discount": "-21%"
       },
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 16490000,
         "discount": ""
       }
     ],
     "specs": {
-      "screen": "6.7\" FHD+ Dynamic AMOLED 2X",
-      "camera": "50MP",
+      "screen": "6.7 inch FHD+ Dynamic AMOLED 2X",
+      "camera": "50 MP",
       "chip": "Exynos 2400e",
-      "battery": "4700mAh",
+      "battery": "4700 mAh",
       "os": "Android 15, One UI",
       "chipset": "Samsung Exynos 2400 (4 nm)",
       "ram": "8 GB",
@@ -1148,8 +1148,8 @@
       "sdCard": "Không hỗ trợ",
       "screenTech": "Dynamic AMOLED 2X",
       "screenSize": "6.7 inch",
-      "refreshRate": "120Hz",
-      "batteryCapacity": "4.900 mAh",
+      "refreshRate": "120 Hz",
+      "batteryCapacity": "4900 mAh",
       "chargingPort": "USB Type-C",
       "waterResistance": "IP68",
       "dimensions": "161.3 × 76.6 × 7.4 mm",
@@ -1171,52 +1171,52 @@
     "badge": "Chính hãng",
     "image": "assets/images/phones/samsung/samsung-galaxy-z-fold8-ultra-xam-thumb.jpg",
     "highlights": [
-      "Chính 8.0\" & Phụ 6.5\" Dynamic AMOLED 2X",
-      "Snapdragon 8 Elite Gen 5 (3nm)"
+      "Chính 8.0 inch & Phụ 6.5 inch Dynamic AMOLED 2X",
+      "Snapdragon 8 Elite Gen 5 (3 nm)"
     ],
     "variants": [
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 47550000,
         "oldPrice": 52990000,
         "discount": "-10%"
       },
       {
-        "storage": "512GB",
+        "storage": "512 GB",
         "price": 58990000,
         "discount": ""
       },
       {
-        "storage": "1TB",
+        "storage": "1 TB",
         "price": 61990000,
         "discount": ""
       }
     ],
     "specs": {
-      "screen": "Chính 8.0\" & Phụ 6.5\" Dynamic AMOLED 2X",
-      "camera": "200MP",
-      "chip": "Snapdragon 8 Elite Gen 5 (3nm)",
-      "battery": "5000mAh, sạc 45W",
+      "screen": "Chính 8.0 inch & Phụ 6.5 inch Dynamic AMOLED 2X",
+      "camera": "200 MP",
+      "chip": "Snapdragon 8 Elite Gen 5 (3 nm)",
+      "battery": "5000 mAh, sạc 45 W",
       "screenSize": [
         "Màn chính: 8 inch",
         "Màn phụ: 6.5 inch"
       ],
       "screenTech": [
-        "Màn chính: Foldable Dynamic LTPO AMOLED 2X, 120Hz, HDR10+, 3.000 nits (tối đa)",
-        "Màn phụ: Dynamic LTPO AMOLED 2X, 120Hz, Corning Gorilla Glass Ceramic 3"
+        "Màn chính: Foldable Dynamic LTPO AMOLED 2X, 120 Hz, HDR10+, 3.000 nits (tối đa)",
+        "Màn phụ: Dynamic LTPO AMOLED 2X, 120 Hz, Corning Gorilla Glass Ceramic 3"
       ],
       "screenResolution": [
         "Màn chính: 2256 × 2504 pixels",
         "Màn phụ: 1080 × 2520 pixels"
       ],
       "rearCamera": [
-        "200 MP, f/1.7, 24mm (góc rộng), 1/1.3 inch, 0.6 µm, PDAF đa hướng, OIS",
-        "10 MP, f/2.4, 67mm (tele), 1/3.94 inch, 1.0 µm, PDAF, OIS, zoom quang 3x",
+        "200 MP, f/1.7, 24 mm (góc rộng), 1/1.3 inch, 0.6 µm, PDAF đa hướng, OIS",
+        "10 MP, f/2.4, 67 mm (tele), 1/3.94 inch, 1.0 µm, PDAF, OIS, zoom quang 3x",
         "50 MP, f/1.9, 120° (góc siêu rộng), 1/2.5 inch, 0.7 µm, PDAF đa hướng"
       ],
       "rearVideo": "8K@30fps, 4K@30/60/120fps, 1080p@30/60/120/240fps, 10-bit HDR, HDR10+, gyro-EIS, OIS",
-      "frontCamera": "10 MP, f/2.2, 18mm (góc siêu rộng), 1/3.0 inch, 1.12 µm",
-      "secondaryCamera": "10 MP, f/2.2, 24mm (góc rộng), 1/3.0 inch, 1.12 µm",
+      "frontCamera": "10 MP, f/2.2, 18 mm (góc siêu rộng), 1/3.0 inch, 1.12 µm",
+      "secondaryCamera": "10 MP, f/2.2, 24 mm (góc rộng), 1/3.0 inch, 1.12 µm",
       "frontVideo": "4K@30/60fps, 1080p@30/60fps, gyro-EIS",
       "os": "Android 17, tối đa 7 bản cập nhật Android lớn, One UI 9",
       "chipset": "Qualcomm Snapdragon 8 Elite Gen 5 (3 nm)",
@@ -1227,9 +1227,9 @@
       "batteryCapacity": "5000 mAh",
       "chargingPort": "USB Type-C 3.2, OTG",
       "chargingTech": [
-        "Có dây 45W",
-        "Không dây 20W (Qi2.2)",
-        "Sạc không dây ngược 4.5W"
+        "Có dây 45 W",
+        "Không dây 20 W (Qi2.2)",
+        "Sạc không dây ngược 4.5 W"
       ],
       "sensors": "Cảm biến vân tay (gắn bên hông), gia tốc kế, con quay hồi chuyển, cảm biến tiệm cận, la bàn, khí áp kế",
       "wifi": "Wi-Fi 802.11 a/b/g/n/ac/6e/7, tri-band, Wi-Fi Direct",
@@ -1261,27 +1261,27 @@
     "badge": "Chính hãng",
     "image": "assets/images/phones/samsung/samsung-galaxy-z-fold8-xam-thumb.jpg",
     "highlights": [
-      "Chính 7.6\" & Phụ 5.5\" Dynamic AMOLED 2X",
+      "Chính 7.6 inch & Phụ 5.5 inch Dynamic AMOLED 2X",
       "Snapdragon 8 Elite Gen 5"
     ],
     "variants": [
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 40490000,
         "oldPrice": 46990000,
         "discount": "-14%"
       },
       {
-        "storage": "512GB",
+        "storage": "512 GB",
         "price": 46490000,
         "discount": ""
       }
     ],
     "specs": {
-      "screen": "Chính 7.6\" & Phụ 5.5\" Dynamic AMOLED 2X",
-      "camera": "50MP OIS",
+      "screen": "Chính 7.6 inch & Phụ 5.5 inch Dynamic AMOLED 2X",
+      "camera": "50 MP OIS",
       "chip": "Snapdragon 8 Elite Gen 5",
-      "battery": "4400mAh",
+      "battery": "4400 mAh",
       "os": "Android 17, One UI",
       "chipset": "Qualcomm Snapdragon 8 Elite Gen 5 for Galaxy",
       "ram": "12 GB / 16 GB",
@@ -1293,10 +1293,10 @@
         "Màn phụ: 5.5 inch"
       ],
       "screenTech": "Dynamic AMOLED 2X",
-      "refreshRate": "120Hz",
-      "batteryCapacity": "4.800 mAh",
+      "refreshRate": "120 Hz",
+      "batteryCapacity": "4800 mAh",
       "chargingPort": "USB Type-C",
-      "chargingTech": "Sạc nhanh có dây 45W",
+      "chargingTech": "Sạc nhanh có dây 45 W",
       "designStyle": "Thiết kế màn hình gập ngang",
       "network": "Hỗ trợ 5G"
     },
@@ -1315,27 +1315,27 @@
     "badge": "Chính hãng",
     "image": "assets/images/phones/samsung/samsung-galaxy-z-fold7-xanh-navy-thumb.jpg",
     "highlights": [
-      "Chính 8.0\" & Phụ 6.5\" Dynamic AMOLED 2X",
+      "Chính 8.0 inch & Phụ 6.5 inch Dynamic AMOLED 2X",
       "Snapdragon 8 Elite"
     ],
     "variants": [
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 34990000,
         "oldPrice": 46990000,
         "discount": "-26%"
       },
       {
-        "storage": "512GB",
+        "storage": "512 GB",
         "price": 38990000,
         "discount": ""
       }
     ],
     "specs": {
-      "screen": "Chính 8.0\" & Phụ 6.5\" Dynamic AMOLED 2X",
-      "camera": "200MP",
+      "screen": "Chính 8.0 inch & Phụ 6.5 inch Dynamic AMOLED 2X",
+      "camera": "200 MP",
       "chip": "Snapdragon 8 Elite",
-      "battery": "4400mAh",
+      "battery": "4400 mAh",
       "os": "Android 16, One UI",
       "chipset": "Qualcomm Snapdragon 8 Elite for Galaxy (3 nm)",
       "ram": "12 GB / 16 GB",
@@ -1347,8 +1347,8 @@
         "Màn phụ: 6.5 inch"
       ],
       "screenTech": "Dynamic AMOLED 2X",
-      "refreshRate": "120Hz",
-      "batteryCapacity": "4.400 mAh",
+      "refreshRate": "120 Hz",
+      "batteryCapacity": "4400 mAh",
       "chargingPort": "USB Type-C",
       "designStyle": "Thiết kế màn hình gập ngang",
       "dimensions": [
@@ -1373,29 +1373,29 @@
     "badge": "Chính hãng",
     "image": "assets/images/phones/samsung/samsung-galaxy-z-flip8-kem-thumb.jpg",
     "highlights": [
-      "Chính 6.9\" & Phụ 4.1\" Dynamic AMOLED 2X",
-      "Exynos 2600 (2nm)"
+      "Chính 6.9 inch & Phụ 4.1 inch Dynamic AMOLED 2X",
+      "Exynos 2600 (2 nm)"
     ],
     "rating": 5,
     "sold": "1,4k",
     "variants": [
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 26990000,
         "oldPrice": 31990000,
         "discount": "-16%"
       },
       {
-        "storage": "512GB",
+        "storage": "512 GB",
         "price": 37990000,
         "discount": ""
       }
     ],
     "specs": {
-      "screen": "Chính 6.9\" & Phụ 4.1\" Dynamic AMOLED 2X",
-      "camera": "50MP + 12MP",
-      "chip": "Exynos 2600 (2nm)",
-      "battery": "4300mAh",
+      "screen": "Chính 6.9 inch & Phụ 4.1 inch Dynamic AMOLED 2X",
+      "camera": "50 MP + 12 MP",
+      "chip": "Exynos 2600 (2 nm)",
+      "battery": "4300 mAh",
       "os": "Android 17, One UI",
       "chipset": "Samsung Exynos 2600 (2 nm)",
       "ram": "12 GB",
@@ -1407,10 +1407,10 @@
         "Màn phụ: 4.1 inch"
       ],
       "screenTech": "Dynamic AMOLED 2X",
-      "refreshRate": "120Hz",
-      "batteryCapacity": "4.300 mAh",
+      "refreshRate": "120 Hz",
+      "batteryCapacity": "4300 mAh",
       "chargingPort": "USB Type-C",
-      "chargingTech": "Sạc nhanh có dây 25W",
+      "chargingTech": "Sạc nhanh có dây 25 W",
       "designStyle": "Thiết kế màn hình gập vỏ sò",
       "network": "Hỗ trợ 5G"
     },
@@ -1429,27 +1429,27 @@
     "badge": "Chính hãng",
     "image": "assets/images/phones/samsung/samsung-galaxy-z-flip7-red-thumb.jpg",
     "highlights": [
-      "Chính 6.9\" & Phụ 4.1\" Super AMOLED",
-      "Exynos 2500 (3nm)"
+      "Chính 6.9 inch & Phụ 4.1 inch Super AMOLED",
+      "Exynos 2500 (3 nm)"
     ],
     "variants": [
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 22990000,
         "oldPrice": 28990000,
         "discount": "-21%"
       },
       {
-        "storage": "512GB",
+        "storage": "512 GB",
         "price": 25990000,
         "discount": ""
       }
     ],
     "specs": {
-      "screen": "Chính 6.9\" & Phụ 4.1\" Super AMOLED",
-      "camera": "50MP",
-      "chip": "Exynos 2500 (3nm)",
-      "battery": "4300mAh",
+      "screen": "Chính 6.9 inch & Phụ 4.1 inch Super AMOLED",
+      "camera": "50 MP",
+      "chip": "Exynos 2500 (3 nm)",
+      "battery": "4300 mAh",
       "os": "Android 16, One UI",
       "chipset": "Samsung Exynos 2500 (3 nm)",
       "ram": "12 GB",
@@ -1461,8 +1461,8 @@
         "Màn phụ: 4.1 inch"
       ],
       "screenTech": "Super AMOLED",
-      "refreshRate": "120Hz",
-      "batteryCapacity": "4.300 mAh",
+      "refreshRate": "120 Hz",
+      "batteryCapacity": "4300 mAh",
       "chargingPort": "USB Type-C",
       "designStyle": "Thiết kế màn hình gập vỏ sò",
       "dimensions": [
@@ -1487,27 +1487,27 @@
     "badge": "Chính hãng",
     "image": "assets/images/phones/samsung/samsung-galaxy-z-flip7-fe-white-thumb.jpg",
     "highlights": [
-      "Chính 6.7\" & Phụ 3.4\" AMOLED 120Hz",
+      "Chính 6.7 inch & Phụ 3.4 inch AMOLED 120 Hz",
       "Exynos 2400"
     ],
     "variants": [
       {
-        "storage": "128GB",
+        "storage": "128 GB",
         "price": 17990000,
         "oldPrice": 21990000,
         "discount": "-18%"
       },
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 19990000,
         "discount": ""
       }
     ],
     "specs": {
-      "screen": "Chính 6.7\" & Phụ 3.4\" AMOLED 120Hz",
-      "camera": "50MP",
+      "screen": "Chính 6.7 inch & Phụ 3.4 inch AMOLED 120 Hz",
+      "camera": "50 MP",
       "chip": "Exynos 2400",
-      "battery": "4000mAh",
+      "battery": "4000 mAh",
       "os": "Android 16, One UI",
       "chipset": "Samsung Exynos 2400 (4 nm)",
       "ram": "8 GB",
@@ -1519,8 +1519,8 @@
         "Màn phụ: 3.4 inch"
       ],
       "screenTech": "AMOLED",
-      "refreshRate": "120Hz",
-      "batteryCapacity": "4.000 mAh",
+      "refreshRate": "120 Hz",
+      "batteryCapacity": "4000 mAh",
       "chargingPort": "USB Type-C",
       "designStyle": "Thiết kế màn hình gập vỏ sò",
       "dimensions": [
@@ -1545,27 +1545,27 @@
     "badge": "Chính hãng",
     "image": "assets/images/phones/samsung/samsung-galaxy-a57-5g-tim-thumb220734.jpg",
     "highlights": [
-      "6.7\" Super AMOLED Plus 120Hz",
-      "Exynos 1680 (4nm)"
+      "6.7 inch Super AMOLED Plus 120 Hz",
+      "Exynos 1680 (4 nm)"
     ],
     "variants": [
       {
-        "storage": "128GB",
+        "storage": "128 GB",
         "price": 11760000,
         "oldPrice": 13490000,
         "discount": "-13%"
       },
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 15290000,
         "discount": ""
       }
     ],
     "specs": {
-      "screen": "6.7\" Super AMOLED Plus 120Hz",
-      "camera": "50MP OIS",
-      "chip": "Exynos 1680 (4nm)",
-      "battery": "5000mAh, sạc 45W"
+      "screen": "6.7 inch Super AMOLED Plus 120 Hz",
+      "camera": "50 MP OIS",
+      "chip": "Exynos 1680 (4 nm)",
+      "battery": "5000 mAh, sạc 45 W"
     },
     "colors": [
       {
@@ -1582,27 +1582,27 @@
     "badge": "Chính hãng",
     "image": "assets/images/phones/samsung/samsung-galaxy-a37-5g-trang-thumb215219.jpg",
     "highlights": [
-      "6.7\" Super AMOLED 120Hz",
+      "6.7 inch Super AMOLED 120 Hz",
       "Exynos 1480"
     ],
     "variants": [
       {
-        "storage": "128GB",
+        "storage": "128 GB",
         "price": 10790000,
         "oldPrice": 11490000,
         "discount": "-6%"
       },
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 13690000,
         "discount": ""
       }
     ],
     "specs": {
-      "screen": "6.7\" Super AMOLED 120Hz",
-      "camera": "50MP OIS",
+      "screen": "6.7 inch Super AMOLED 120 Hz",
+      "camera": "50 MP OIS",
       "chip": "Exynos 1480",
-      "battery": "5000mAh, sạc 45W"
+      "battery": "5000 mAh, sạc 45 W"
     },
     "colors": [
       {
@@ -1619,27 +1619,27 @@
     "badge": "Chính hãng",
     "image": "assets/images/phones/samsung/samsung-galaxy-a27-den-thumb000716.jpg",
     "highlights": [
-      "6.7\" FHD+ Super AMOLED 120Hz",
+      "6.7 inch FHD+ Super AMOLED 120 Hz",
       "Exynos 1380+"
     ],
     "variants": [
       {
-        "storage": "128GB",
+        "storage": "128 GB",
         "price": 8580000,
         "oldPrice": 9090000,
         "discount": "-6%"
       },
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 9490000,
         "discount": ""
       }
     ],
     "specs": {
-      "screen": "6.7\" FHD+ Super AMOLED 120Hz",
-      "camera": "50MP OIS",
+      "screen": "6.7 inch FHD+ Super AMOLED 120 Hz",
+      "camera": "50 MP OIS",
       "chip": "Exynos 1380+",
-      "battery": "5000mAh"
+      "battery": "5000 mAh"
     },
     "colors": [
       {
@@ -1656,27 +1656,27 @@
     "badge": "Chính hãng",
     "image": "assets/images/phones/samsung/samsung-galaxy-a26-5g-black-thumbn.jpg",
     "highlights": [
-      "6.7\" FHD+ Super AMOLED 120Hz",
+      "6.7 inch FHD+ Super AMOLED 120 Hz",
       "Exynos 1380"
     ],
     "variants": [
       {
-        "storage": "128GB",
+        "storage": "128 GB",
         "price": 6590000,
         "discount": ""
       },
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 7400000,
         "oldPrice": 8390000,
         "discount": "-12%"
       }
     ],
     "specs": {
-      "screen": "6.7\" FHD+ Super AMOLED 120Hz",
-      "camera": "50MP OIS",
+      "screen": "6.7 inch FHD+ Super AMOLED 120 Hz",
+      "camera": "50 MP OIS",
       "chip": "Exynos 1380",
-      "battery": "5000mAh"
+      "battery": "5000 mAh"
     },
     "colors": [
       {
@@ -1693,27 +1693,27 @@
     "badge": "Chính hãng",
     "image": "assets/images/phones/samsung/samsung-galaxy-a18-black-thumb104405.jpg",
     "highlights": [
-      "6.7\" FHD+ Super AMOLED 90Hz",
+      "6.7 inch FHD+ Super AMOLED 90 Hz",
       "Helio G100 Ultra"
     ],
     "variants": [
       {
-        "storage": "128GB",
+        "storage": "128 GB",
         "price": 6590000,
         "discount": ""
       },
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 8290000,
         "oldPrice": 8490000,
         "discount": "-2%"
       }
     ],
     "specs": {
-      "screen": "6.7\" FHD+ Super AMOLED 90Hz",
-      "camera": "50MP",
+      "screen": "6.7 inch FHD+ Super AMOLED 90 Hz",
+      "camera": "50 MP",
       "chip": "Helio G100 Ultra",
-      "battery": "5000mAh"
+      "battery": "5000 mAh"
     },
     "colors": [
       {
@@ -1730,27 +1730,27 @@
     "badge": "Chính hãng",
     "image": "assets/images/phones/samsung/galaxy-a17-5g-blue-thumbai.jpg",
     "highlights": [
-      "6.7\" FHD+ Super AMOLED 90Hz",
+      "6.7 inch FHD+ Super AMOLED 90 Hz",
       "Exynos 1330 5G"
     ],
     "variants": [
       {
-        "storage": "128GB",
+        "storage": "128 GB",
         "price": 7380000,
         "oldPrice": 8790000,
         "discount": "-16%"
       },
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 8190000,
         "discount": ""
       }
     ],
     "specs": {
-      "screen": "6.7\" FHD+ Super AMOLED 90Hz",
-      "camera": "50MP OIS",
+      "screen": "6.7 inch FHD+ Super AMOLED 90 Hz",
+      "camera": "50 MP OIS",
       "chip": "Exynos 1330 5G",
-      "battery": "5000mAh"
+      "battery": "5000 mAh"
     },
     "colors": [
       {
@@ -1767,27 +1767,27 @@
     "badge": "Chính hãng",
     "image": "assets/images/phones/samsung/samsung-galaxy-a17-lte-den-thumb.jpg",
     "highlights": [
-      "6.7\" FHD+ Super AMOLED 90Hz",
+      "6.7 inch FHD+ Super AMOLED 90 Hz",
       "Helio G99"
     ],
     "variants": [
       {
-        "storage": "128GB",
+        "storage": "128 GB",
         "price": 5120000,
         "oldPrice": 5690000,
         "discount": "-10%"
       },
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 5890000,
         "discount": ""
       }
     ],
     "specs": {
-      "screen": "6.7\" FHD+ Super AMOLED 90Hz",
-      "camera": "50MP",
+      "screen": "6.7 inch FHD+ Super AMOLED 90 Hz",
+      "camera": "50 MP",
       "chip": "Helio G99",
-      "battery": "5000mAh"
+      "battery": "5000 mAh"
     },
     "colors": [
       {
@@ -1804,26 +1804,26 @@
     "badge": "Chính hãng",
     "image": "assets/images/phones/samsung/samsung-galaxy-a08-xanh-den-thumbn103601.jpg",
     "highlights": [
-      "6.7\" HD+ PLS LCD 90Hz",
+      "6.7 inch HD+ PLS LCD 90 Hz",
       "Helio G99+"
     ],
     "variants": [
       {
-        "storage": "64GB",
+        "storage": "64 GB",
         "price": 4790000,
         "discount": ""
       },
       {
-        "storage": "128GB",
+        "storage": "128 GB",
         "price": 5590000,
         "discount": ""
       }
     ],
     "specs": {
-      "screen": "6.7\" HD+ PLS LCD 90Hz",
-      "camera": "50MP",
+      "screen": "6.7 inch HD+ PLS LCD 90 Hz",
+      "camera": "50 MP",
       "chip": "Helio G99+",
-      "battery": "5000mAh"
+      "battery": "5000 mAh"
     },
     "colors": [
       {
@@ -1840,27 +1840,27 @@
     "badge": "Chính hãng",
     "image": "assets/images/phones/samsung/samsung-galaxy-a07s-xanh-la-thumbn141334.jpg",
     "highlights": [
-      "6.7\" HD+ PLS LCD 90Hz",
+      "6.7 inch HD+ PLS LCD 90 Hz",
       "Helio G99+"
     ],
     "variants": [
       {
-        "storage": "64GB",
+        "storage": "64 GB",
         "price": 3770000,
         "oldPrice": 4190000,
         "discount": "-10%"
       },
       {
-        "storage": "128GB",
+        "storage": "128 GB",
         "price": 4290000,
         "discount": ""
       }
     ],
     "specs": {
-      "screen": "6.7\" HD+ PLS LCD 90Hz",
-      "camera": "50MP",
+      "screen": "6.7 inch HD+ PLS LCD 90 Hz",
+      "camera": "50 MP",
       "chip": "Helio G99+",
-      "battery": "5000mAh"
+      "battery": "5000 mAh"
     },
     "colors": [
       {
@@ -1877,27 +1877,27 @@
     "badge": "Chính hãng",
     "image": "assets/images/phones/samsung/samsung-galaxy-a07-black-thumbnew.jpg",
     "highlights": [
-      "6.7\" HD+ PLS LCD 90Hz",
+      "6.7 inch HD+ PLS LCD 90 Hz",
       "Helio G99"
     ],
     "variants": [
       {
-        "storage": "64GB",
+        "storage": "64 GB",
         "price": 3390000,
         "oldPrice": 3890000,
         "discount": "-13%"
       },
       {
-        "storage": "128GB",
+        "storage": "128 GB",
         "price": 3990000,
         "discount": ""
       }
     ],
     "specs": {
-      "screen": "6.7\" HD+ PLS LCD 90Hz",
-      "camera": "50MP",
+      "screen": "6.7 inch HD+ PLS LCD 90 Hz",
+      "camera": "50 MP",
       "chip": "Helio G99",
-      "battery": "5000mAh"
+      "battery": "5000 mAh"
     },
     "colors": [
       {
@@ -1914,28 +1914,28 @@
     "badge": "Ống kính Leica",
     "image": "assets/images/phones/xiaomi/xiaomi-18-pro-max-do-thumbn222457.jpg",
     "highlights": [
-      "6.9\" LTPO AMOLED 120Hz + Màn hình phụ AI",
-      "Camera kép Leica 200MP"
+      "6.9 inch LTPO AMOLED 120 Hz + Màn hình phụ AI",
+      "Camera kép Leica 200 MP"
     ],
     "variants": [
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 39110000,
         "oldPrice": 43990000,
         "discount": "-11%"
       },
       {
-        "storage": "512GB",
+        "storage": "512 GB",
         "price": 43030000,
         "oldPrice": 47990000,
         "discount": "-10%"
       }
     ],
     "specs": {
-      "screen": "6.9\" LTPO AMOLED 120Hz + Màn hình phụ AI",
-      "camera": "Camera kép Leica 200MP",
-      "chip": "Snapdragon 8 Elite Gen 5 (2nm)",
-      "battery": "Pin 7050mAh, sạc nhanh 100W"
+      "screen": "6.9 inch LTPO AMOLED 120 Hz + Màn hình phụ AI",
+      "camera": "Camera kép Leica 200 MP",
+      "chip": "Snapdragon 8 Elite Gen 5 (2 nm)",
+      "battery": "Pin 7050 mAh, sạc nhanh 100 W"
     },
     "colors": [
       {
@@ -1966,28 +1966,28 @@
     "badge": "Ống kính Leica",
     "image": "assets/images/phones/xiaomi/xiaomi-18-pro-do-thumbn221745.jpg",
     "highlights": [
-      "6.3\" LTPO AMOLED 120Hz + Màn hình phụ AI",
-      "Camera kép Leica 200MP"
+      "6.3 inch LTPO AMOLED 120 Hz + Màn hình phụ AI",
+      "Camera kép Leica 200 MP"
     ],
     "variants": [
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 35190000,
         "oldPrice": 39990000,
         "discount": "-12%"
       },
       {
-        "storage": "512GB",
+        "storage": "512 GB",
         "price": 40090000,
         "oldPrice": 44990000,
         "discount": "-11%"
       }
     ],
     "specs": {
-      "screen": "6.3\" LTPO AMOLED 120Hz + Màn hình phụ AI",
-      "camera": "Camera kép Leica 200MP",
-      "chip": "Snapdragon 8 Elite Gen 5 (2nm)",
-      "battery": "Pin 6000mAh, sạc nhanh 90W"
+      "screen": "6.3 inch LTPO AMOLED 120 Hz + Màn hình phụ AI",
+      "camera": "Camera kép Leica 200 MP",
+      "chip": "Snapdragon 8 Elite Gen 5 (2 nm)",
+      "battery": "Pin 6000 mAh, sạc nhanh 90 W"
     },
     "colors": [
       {
@@ -2015,37 +2015,37 @@
     "name": "Xiaomi 17T Pro 5G",
     "brand": "Xiaomi",
     "series": "Xiaomi",
-    "badge": "Màn hình 144Hz",
+    "badge": "Màn hình 144 Hz",
     "image": "assets/images/phones/xiaomi/xiaomi-17t-pro-5g-den-thumb.jpg",
     "highlights": [
-      "6.83\" AMOLED 1.5K 144Hz",
-      "Camera Leica 50MP, zoom tiềm vọng 5x"
+      "6.83 inch AMOLED 1.5K 144 Hz",
+      "Camera Leica 50 MP, zoom tiềm vọng 5x"
     ],
     "variants": [
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 18590000,
         "oldPrice": 23990000,
         "discount": "-22%"
       },
       {
-        "storage": "512GB",
+        "storage": "512 GB",
         "price": 21290000,
         "oldPrice": 24990000,
         "discount": "-15%"
       },
       {
-        "storage": "1TB",
+        "storage": "1 TB",
         "price": 23250000,
         "oldPrice": 26990000,
         "discount": "-14%"
       }
     ],
     "specs": {
-      "screen": "6.83\" AMOLED 1.5K 144Hz (3500 nits)",
-      "camera": "Camera Leica 50MP, zoom tiềm vọng 5x",
+      "screen": "6.83 inch AMOLED 1.5K 144 Hz (3500 nits)",
+      "camera": "Camera Leica 50 MP, zoom tiềm vọng 5x",
       "chip": "Dimensity 9500",
-      "battery": "Pin 7000mAh, sạc nhanh 100W"
+      "battery": "Pin 7000 mAh, sạc nhanh 100 W"
     },
     "colors": [
       {
@@ -2068,28 +2068,28 @@
     "badge": "Camera Leica",
     "image": "assets/images/phones/xiaomi/xiaomi-17t-5g-tim-thumb.jpg",
     "highlights": [
-      "6.59\" AMOLED 120Hz",
-      "Camera Leica 50MP, zoom tiềm vọng 5x"
+      "6.59 inch AMOLED 120 Hz",
+      "Camera Leica 50 MP, zoom tiềm vọng 5x"
     ],
     "variants": [
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 15580000,
         "oldPrice": 20090000,
         "discount": "-22%"
       },
       {
-        "storage": "512GB",
+        "storage": "512 GB",
         "price": 17490000,
         "oldPrice": 21990000,
         "discount": "-20%"
       }
     ],
     "specs": {
-      "screen": "6.59\" AMOLED 120Hz",
-      "camera": "Camera Leica 50MP, zoom tiềm vọng 5x",
+      "screen": "6.59 inch AMOLED 120 Hz",
+      "camera": "Camera Leica 50 MP, zoom tiềm vọng 5x",
       "chip": "Dimensity 8500 Ultra",
-      "battery": "Pin 6500mAh, sạc nhanh 67W"
+      "battery": "Pin 6500 mAh, sạc nhanh 67 W"
     },
     "colors": [
       {
@@ -2116,28 +2116,28 @@
     "badge": "Chính hãng",
     "image": "assets/images/phones/xiaomi/xiaomi-redmi-17-5g-black-thumb.jpg",
     "highlights": [
-      "6.9\" HD+ 120Hz",
+      "6.9 inch HD+ 120 Hz",
       "Snapdragon 4s Gen 2 5G"
     ],
     "variants": [
       {
-        "storage": "128GB",
+        "storage": "128 GB",
         "price": 5790000,
         "oldPrice": 5990000,
         "discount": "-3%"
       },
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 6290000,
         "oldPrice": 6490000,
         "discount": "-3%"
       }
     ],
     "specs": {
-      "screen": "6.9\" HD+ 120Hz",
-      "camera": "Camera chính 50MP AI",
+      "screen": "6.9 inch HD+ 120 Hz",
+      "camera": "Camera chính 50 MP AI",
       "chip": "Snapdragon 4s Gen 2 5G",
-      "battery": "Pin 6000mAh, sạc 33W"
+      "battery": "Pin 6000 mAh, sạc 33 W"
     },
     "colors": [
       {
@@ -2162,28 +2162,28 @@
     "badge": "Chính hãng",
     "image": "assets/images/phones/xiaomi/xiaomi-redmi-17-green-thumb.jpg",
     "highlights": [
-      "6.9\" HD+ 120Hz",
+      "6.9 inch HD+ 120 Hz",
       "Helio G99 Ultra"
     ],
     "variants": [
       {
-        "storage": "128GB",
+        "storage": "128 GB",
         "price": 4990000,
         "oldPrice": 5490000,
         "discount": "-9%"
       },
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 5590000,
         "oldPrice": 5990000,
         "discount": "-7%"
       }
     ],
     "specs": {
-      "screen": "6.9\" HD+ 120Hz",
-      "camera": "Camera chính 50MP",
+      "screen": "6.9 inch HD+ 120 Hz",
+      "camera": "Camera chính 50 MP",
       "chip": "Helio G99 Ultra",
-      "battery": "Pin 6000mAh, sạc 33W"
+      "battery": "Pin 6000 mAh, sạc 33 W"
     },
     "colors": [
       {
@@ -2208,28 +2208,28 @@
     "badge": "Chính hãng",
     "image": "assets/images/phones/xiaomi/xiaomi-redmi-15-5g-4gb-128gb-den-thumb.jpg",
     "highlights": [
-      "6.9\" Full HD+ 120Hz",
+      "6.9 inch Full HD+ 120 Hz",
       "Snapdragon 6s Gen 3 5G"
     ],
     "variants": [
       {
-        "storage": "128GB",
+        "storage": "128 GB",
         "price": 4690000,
         "oldPrice": 5690000,
         "discount": "-18%"
       },
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 5390000,
         "oldPrice": 6190000,
         "discount": "-13%"
       }
     ],
     "specs": {
-      "screen": "6.9\" Full HD+ 120Hz",
-      "camera": "Camera chính 50MP",
+      "screen": "6.9 inch Full HD+ 120 Hz",
+      "camera": "Camera chính 50 MP",
       "chip": "Snapdragon 6s Gen 3 5G",
-      "battery": "Pin 6000mAh, sạc 33W"
+      "battery": "Pin 6000 mAh, sạc 33 W"
     },
     "colors": [
       {
@@ -2254,28 +2254,28 @@
     "badge": "Chính hãng",
     "image": "assets/images/phones/xiaomi/xiaomi-redmi-a7-pro-den-thumb.jpg",
     "highlights": [
-      "6.9\" HD+ 120Hz",
+      "6.9 inch HD+ 120 Hz",
       "Unisoc T7250"
     ],
     "variants": [
       {
-        "storage": "64GB",
+        "storage": "64 GB",
         "price": 3740000,
         "oldPrice": 4490000,
         "discount": "-17%"
       },
       {
-        "storage": "128GB",
+        "storage": "128 GB",
         "price": 4290000,
         "oldPrice": 4890000,
         "discount": "-12%"
       }
     ],
     "specs": {
-      "screen": "6.9\" HD+ 120Hz",
-      "camera": "Camera chính 50MP AI",
+      "screen": "6.9 inch HD+ 120 Hz",
+      "camera": "Camera chính 50 MP AI",
       "chip": "Unisoc T7250",
-      "battery": "Pin 6000mAh, sạc 18W"
+      "battery": "Pin 6000 mAh, sạc 18 W"
     },
     "colors": [
       {
@@ -2300,28 +2300,28 @@
     "badge": "Chính hãng",
     "image": "assets/images/phones/xiaomi/xiaomi-redmi-a7-3gb-64gb-den-thumb.jpg",
     "highlights": [
-      "6.88\" HD+ 120Hz",
-      "Camera kép 32MP AI"
+      "6.88 inch HD+ 120 Hz",
+      "Camera kép 32 MP AI"
     ],
     "variants": [
       {
-        "storage": "64GB",
+        "storage": "64 GB",
         "price": 3490000,
         "oldPrice": 4090000,
         "discount": "-15%"
       },
       {
-        "storage": "128GB",
+        "storage": "128 GB",
         "price": 3890000,
         "oldPrice": 4390000,
         "discount": "-11%"
       }
     ],
     "specs": {
-      "screen": "6.88\" HD+ 120Hz",
-      "camera": "Camera kép 32MP AI",
+      "screen": "6.88 inch HD+ 120 Hz",
+      "camera": "Camera kép 32 MP AI",
       "chip": "Unisoc T7250",
-      "battery": "Pin 5200mAh"
+      "battery": "Pin 5200 mAh"
     },
     "colors": [
       {
@@ -2342,28 +2342,28 @@
     "badge": "Chính hãng",
     "image": "assets/images/phones/xiaomi/xiaomi-redmi-note-17-pro-max-5g-black-thumb.jpg",
     "highlights": [
-      "6.83\" AMOLED 1.5K 120Hz",
-      "Camera 50MP OIS + 8MP"
+      "6.83 inch AMOLED 1.5K 120 Hz",
+      "Camera 50 MP OIS + 8 MP"
     ],
     "variants": [
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 14490000,
         "oldPrice": 15990000,
         "discount": "-9%"
       },
       {
-        "storage": "512GB",
+        "storage": "512 GB",
         "price": 15990000,
         "oldPrice": 17490000,
         "discount": "-9%"
       }
     ],
     "specs": {
-      "screen": "6.83\" AMOLED 1.5K 120Hz (3500 nits)",
-      "camera": "Camera 50MP OIS + 8MP",
+      "screen": "6.83 inch AMOLED 1.5K 120 Hz (3500 nits)",
+      "camera": "Camera 50 MP OIS + 8 MP",
       "chip": "Snapdragon 6 Gen 5 5G",
-      "battery": "Pin 10.000mAh, sạc 100W"
+      "battery": "Pin 10000 mAh, sạc 100 W"
     },
     "colors": [
       {
@@ -2388,28 +2388,28 @@
     "badge": "Bán chạy",
     "image": "assets/images/phones/xiaomi/xiaomi-redmi-note-17-pro-5g-purple-thumb.jpg",
     "highlights": [
-      "6.83\" AMOLED 1.5K 120Hz",
+      "6.83 inch AMOLED 1.5K 120 Hz",
       "Snapdragon 6s Gen 4 5G"
     ],
     "variants": [
       {
-        "storage": "128GB",
+        "storage": "128 GB",
         "price": 9790000,
         "oldPrice": 10990000,
         "discount": "-11%"
       },
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 10790000,
         "oldPrice": 11990000,
         "discount": "-10%"
       }
     ],
     "specs": {
-      "screen": "6.83\" AMOLED 1.5K 120Hz (3500 nits)",
-      "camera": "Camera 50MP OIS",
+      "screen": "6.83 inch AMOLED 1.5K 120 Hz (3500 nits)",
+      "camera": "Camera 50 MP OIS",
       "chip": "Snapdragon 6s Gen 4 5G",
-      "battery": "Pin 8500mAh, sạc 67W"
+      "battery": "Pin 8500 mAh, sạc 67 W"
     },
     "colors": [
       {
@@ -2436,28 +2436,28 @@
     "badge": "Chính hãng",
     "image": "assets/images/phones/xiaomi/xiaomi-redmi-note-17-5g-black-thumb.jpg",
     "highlights": [
-      "6.99\" Full HD+ AMOLED 120Hz",
+      "6.99 inch Full HD+ AMOLED 120 Hz",
       "Snapdragon 4 Gen 4 5G"
     ],
     "variants": [
       {
-        "storage": "128GB",
+        "storage": "128 GB",
         "price": 8240000,
         "oldPrice": 9490000,
         "discount": "-13%"
       },
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 8890000,
         "oldPrice": 9990000,
         "discount": "-11%"
       }
     ],
     "specs": {
-      "screen": "6.99\" Full HD+ AMOLED 120Hz",
-      "camera": "Camera 50MP",
+      "screen": "6.99 inch Full HD+ AMOLED 120 Hz",
+      "camera": "Camera 50 MP",
       "chip": "Snapdragon 4 Gen 4 5G",
-      "battery": "Pin 7700mAh, sạc 45W"
+      "battery": "Pin 7700 mAh, sạc 45 W"
     },
     "colors": [
       {
@@ -2482,28 +2482,28 @@
     "badge": "Chính hãng",
     "image": "assets/images/phones/xiaomi/xiaomi-redmi-note-17-4g-black-thumb.jpg",
     "highlights": [
-      "6.99\" Full HD+ AMOLED 120Hz",
+      "6.99 inch Full HD+ AMOLED 120 Hz",
       "Snapdragon 6s Gen 2"
     ],
     "variants": [
       {
-        "storage": "128GB",
+        "storage": "128 GB",
         "price": 6690000,
         "oldPrice": 6990000,
         "discount": "-4%"
       },
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 7390000,
         "oldPrice": 7890000,
         "discount": "-6%"
       }
     ],
     "specs": {
-      "screen": "6.99\" Full HD+ AMOLED 120Hz",
-      "camera": "Camera 50MP",
+      "screen": "6.99 inch Full HD+ AMOLED 120 Hz",
+      "camera": "Camera 50 MP",
       "chip": "Snapdragon 6s Gen 2",
-      "battery": "Pin 7700mAh, sạc 33W"
+      "battery": "Pin 7700 mAh, sạc 33 W"
     },
     "colors": [
       {
@@ -2528,28 +2528,28 @@
     "badge": "Chính hãng",
     "image": "assets/images/phones/xiaomi/xiaomi-redmi-note-15-pro-plus-5g-12gb-256gb-den-thumb.jpg",
     "highlights": [
-      "6.83\" AMOLED 1.5K 120Hz",
+      "6.83 inch AMOLED 1.5K 120 Hz",
       "Snapdragon 7s Gen 4"
     ],
     "variants": [
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 10090000,
         "oldPrice": 12990000,
         "discount": "-22%"
       },
       {
-        "storage": "512GB",
+        "storage": "512 GB",
         "price": 11490000,
         "oldPrice": 13990000,
         "discount": "-18%"
       }
     ],
     "specs": {
-      "screen": "6.83\" AMOLED 1.5K 120Hz",
-      "camera": "Camera 50MP OIS",
+      "screen": "6.83 inch AMOLED 1.5K 120 Hz",
+      "camera": "Camera 50 MP OIS",
       "chip": "Snapdragon 7s Gen 4",
-      "battery": "Pin 6580mAh, sạc 100W"
+      "battery": "Pin 6580 mAh, sạc 100 W"
     },
     "colors": [
       {
@@ -2574,28 +2574,28 @@
     "badge": "Chính hãng",
     "image": "assets/images/phones/xiaomi/xiaomi-redmi-note-15-pro-5g-8gb-256gb-den-thumb.jpg",
     "highlights": [
-      "6.83\" AMOLED 1.5K 120Hz",
-      "Camera 200MP OIS"
+      "6.83 inch AMOLED 1.5K 120 Hz",
+      "Camera 200 MP OIS"
     ],
     "variants": [
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 8290000,
         "oldPrice": 10490000,
         "discount": "-21%"
       },
       {
-        "storage": "512GB",
+        "storage": "512 GB",
         "price": 9490000,
         "oldPrice": 11490000,
         "discount": "-17%"
       }
     ],
     "specs": {
-      "screen": "6.83\" AMOLED 1.5K 120Hz",
-      "camera": "Camera 200MP OIS",
+      "screen": "6.83 inch AMOLED 1.5K 120 Hz",
+      "camera": "Camera 200 MP OIS",
       "chip": "Dimensity 7400-Ultra",
-      "battery": "Pin 6000mAh, sạc 45W"
+      "battery": "Pin 6000 mAh, sạc 45 W"
     },
     "colors": [
       {
@@ -2620,28 +2620,28 @@
     "badge": "Chính hãng",
     "image": "assets/images/phones/xiaomi/xiaomi-redmi-note-15-pro-8gb-256gb-den-thumb.jpg",
     "highlights": [
-      "6.77\" Full HD+ AMOLED 120Hz",
-      "Camera 200MP OIS"
+      "6.77 inch Full HD+ AMOLED 120 Hz",
+      "Camera 200 MP OIS"
     ],
     "variants": [
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 7090000,
         "oldPrice": 8990000,
         "discount": "-21%"
       },
       {
-        "storage": "512GB",
+        "storage": "512 GB",
         "price": 7990000,
         "oldPrice": 9790000,
         "discount": "-18%"
       }
     ],
     "specs": {
-      "screen": "6.77\" Full HD+ AMOLED 120Hz",
-      "camera": "Camera 200MP OIS",
+      "screen": "6.77 inch Full HD+ AMOLED 120 Hz",
+      "camera": "Camera 200 MP OIS",
       "chip": "Helio G100-Ultra",
-      "battery": "Pin 5520mAh, sạc 45W"
+      "battery": "Pin 5520 mAh, sạc 45 W"
     },
     "colors": [
       {
@@ -2666,28 +2666,28 @@
     "badge": "Chính hãng",
     "image": "assets/images/phones/xiaomi/xiaomi-poco-f9-ultra-5g-do-thumb.jpg",
     "highlights": [
-      "6.9\" AMOLED 1.5K 185Hz + Loa Bose 2.1",
+      "6.9 inch AMOLED 1.5K 185 Hz + Loa Bose 2.1",
       "Snapdragon 8 Elite Gen 5 + VisionBoost D8"
     ],
     "variants": [
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 25390000,
         "oldPrice": 29990000,
         "discount": "-15%"
       },
       {
-        "storage": "512GB",
+        "storage": "512 GB",
         "price": 27350000,
         "oldPrice": 31990000,
         "discount": "-15%"
       }
     ],
     "specs": {
-      "screen": "6.9\" AMOLED 1.5K 185Hz + Loa Bose 2.1",
-      "camera": "Camera 200MP + Tele 50MP 5x",
+      "screen": "6.9 inch AMOLED 1.5K 185 Hz + Loa Bose 2.1",
+      "camera": "Camera 200 MP + Tele 50 MP 5x",
       "chip": "Snapdragon 8 Elite Gen 5 + VisionBoost D8",
-      "battery": "Pin 8050mAh, sạc 100W"
+      "battery": "Pin 8050 mAh, sạc 100 W"
     },
     "colors": [
       {
@@ -2712,28 +2712,28 @@
     "badge": "Chính hãng",
     "image": "assets/images/phones/xiaomi/xiaomi-poco-x8-pro-8gb-256gb-den-thumb.jpg",
     "highlights": [
-      "6.59\" AMOLED 1.5K 120Hz",
+      "6.59 inch AMOLED 1.5K 120 Hz",
       "Dimensity 8500 Ultra"
     ],
     "variants": [
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 11710000,
         "oldPrice": 13990000,
         "discount": "-16%"
       },
       {
-        "storage": "512GB",
+        "storage": "512 GB",
         "price": 13670000,
         "oldPrice": 15990000,
         "discount": "-15%"
       }
     ],
     "specs": {
-      "screen": "6.59\" AMOLED 1.5K 120Hz",
-      "camera": "Camera 50MP OIS",
+      "screen": "6.59 inch AMOLED 1.5K 120 Hz",
+      "camera": "Camera 50 MP OIS",
       "chip": "Dimensity 8500 Ultra",
-      "battery": "Pin 6500mAh, sạc 100W"
+      "battery": "Pin 6500 mAh, sạc 100 W"
     },
     "colors": [
       {
@@ -2758,28 +2758,28 @@
     "badge": "Chính hãng",
     "image": "assets/images/phones/xiaomi/xiaomi-poco-x8s-den-thumb110418.png",
     "highlights": [
-      "6.35\" AMOLED 1.5K 120Hz",
+      "6.35 inch AMOLED 1.5K 120 Hz",
       "Snapdragon 8s Gen 4"
     ],
     "variants": [
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 11730000,
         "oldPrice": 12990000,
         "discount": "-10%"
       },
       {
-        "storage": "512GB",
+        "storage": "512 GB",
         "price": 14180000,
         "oldPrice": 15490000,
         "discount": "-8%"
       }
     ],
     "specs": {
-      "screen": "6.35\" AMOLED 1.5K 120Hz",
-      "camera": "Camera 50MP OIS",
+      "screen": "6.35 inch AMOLED 1.5K 120 Hz",
+      "camera": "Camera 50 MP OIS",
       "chip": "Snapdragon 8s Gen 4",
-      "battery": "Pin 6000mAh, sạc 90W"
+      "battery": "Pin 6000 mAh, sạc 90 W"
     },
     "colors": [
       {
@@ -2804,28 +2804,28 @@
     "badge": "Chính hãng",
     "image": "assets/images/phones/xiaomi/xiaomi-poco-x7-pro-12-256gb-vang-thumb.jpg",
     "highlights": [
-      "6.67\" AMOLED 1.5K 120Hz",
+      "6.67 inch AMOLED 1.5K 120 Hz",
       "Dimensity 8400-Ultra"
     ],
     "variants": [
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 9390000,
         "oldPrice": 10490000,
         "discount": "-11%"
       },
       {
-        "storage": "512GB",
+        "storage": "512 GB",
         "price": 11490000,
         "oldPrice": 12490000,
         "discount": "-8%"
       }
     ],
     "specs": {
-      "screen": "6.67\" AMOLED 1.5K 120Hz",
-      "camera": "Camera 50MP OIS",
+      "screen": "6.67 inch AMOLED 1.5K 120 Hz",
+      "camera": "Camera 50 MP OIS",
       "chip": "Dimensity 8400-Ultra",
-      "battery": "Pin 6000mAh, sạc 90W"
+      "battery": "Pin 6000 mAh, sạc 90 W"
     },
     "colors": [
       {
@@ -2850,28 +2850,28 @@
     "badge": "Chính hãng",
     "image": "assets/images/phones/xiaomi/xiaomi-poco-m8-8gb-512gb-xanh-thumb.jpg",
     "highlights": [
-      "6.77\" Full HD+ AMOLED 120Hz",
+      "6.77 inch Full HD+ AMOLED 120 Hz",
       "Dimensity 7300-Ultra"
     ],
     "variants": [
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 6290000,
         "oldPrice": 7490000,
         "discount": "-16%"
       },
       {
-        "storage": "512GB",
+        "storage": "512 GB",
         "price": 7010000,
         "oldPrice": 8690000,
         "discount": "-19%"
       }
     ],
     "specs": {
-      "screen": "6.77\" Full HD+ AMOLED 120Hz",
-      "camera": "Camera 50MP OIS",
+      "screen": "6.77 inch Full HD+ AMOLED 120 Hz",
+      "camera": "Camera 50 MP OIS",
       "chip": "Dimensity 7300-Ultra",
-      "battery": "Pin 5500mAh, sạc 45W"
+      "battery": "Pin 5500 mAh, sạc 45 W"
     },
     "colors": [
       {
@@ -2896,28 +2896,28 @@
     "badge": "Chính hãng",
     "image": "assets/images/phones/xiaomi/xiaomi-poco-c95-pro-blue-thumb155713.jpg",
     "highlights": [
-      "6.9\" Full HD+ 120Hz",
+      "6.9 inch Full HD+ 120 Hz",
       "Helio G100 Ultra"
     ],
     "variants": [
       {
-        "storage": "128GB",
+        "storage": "128 GB",
         "price": 5960000,
         "oldPrice": 6490000,
         "discount": "-8%"
       },
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 7130000,
         "oldPrice": 7690000,
         "discount": "-7%"
       }
     ],
     "specs": {
-      "screen": "6.9\" Full HD+ 120Hz",
-      "camera": "Camera 50MP AI",
+      "screen": "6.9 inch Full HD+ 120 Hz",
+      "camera": "Camera 50 MP AI",
       "chip": "Helio G100 Ultra",
-      "battery": "Pin 6500mAh, sạc 33W"
+      "battery": "Pin 6500 mAh, sạc 33 W"
     },
     "colors": [
       {
@@ -2938,28 +2938,28 @@
     "badge": "Chính hãng",
     "image": "assets/images/phones/xiaomi/xiaomi-poco-c71-4gb-64gb-den-thumb.jpg",
     "highlights": [
-      "6.88\" HD+ 120Hz",
-      "Camera kép 32MP AI"
+      "6.88 inch HD+ 120 Hz",
+      "Camera kép 32 MP AI"
     ],
     "variants": [
       {
-        "storage": "64GB",
+        "storage": "64 GB",
         "price": 3390000,
         "oldPrice": 4390000,
         "discount": "-23%"
       },
       {
-        "storage": "128GB",
+        "storage": "128 GB",
         "price": 3790000,
         "oldPrice": 4690000,
         "discount": "-19%"
       }
     ],
     "specs": {
-      "screen": "6.88\" HD+ 120Hz",
-      "camera": "Camera kép 32MP AI",
+      "screen": "6.88 inch HD+ 120 Hz",
+      "camera": "Camera kép 32 MP AI",
       "chip": "Unisoc T7250",
-      "battery": "Pin 5200mAh"
+      "battery": "Pin 5200 mAh"
     },
     "colors": [
       {
@@ -2984,27 +2984,27 @@
     "badge": "Chính hãng",
     "image": "assets/images/phones/oppo/oppo-find-n6-xam-thumb-1-2.jpg",
     "highlights": [
-      "Màn chính gập 8.12\" & phụ 6.62\" LTPO AMOLED 120Hz",
-      "Camera Hasselblad 200MP + 50MP + 50MP"
+      "Màn chính gập 8.12 inch & phụ 6.62 inch LTPO AMOLED 120 Hz",
+      "Camera Hasselblad 200 MP + 50 MP + 50 MP"
     ],
     "variants": [
       {
-        "storage": "512GB",
+        "storage": "512 GB",
         "price": 46990000,
         "oldPrice": 49990000,
         "discount": "-6%"
       },
       {
-        "storage": "1TB",
+        "storage": "1 TB",
         "price": 52990000,
         "discount": ""
       }
     ],
     "specs": {
-      "screen": "Màn chính gập 8.12\" & phụ 6.62\" LTPO AMOLED 120Hz",
-      "camera": "Camera Hasselblad 200MP + 50MP + 50MP",
+      "screen": "Màn chính gập 8.12 inch & phụ 6.62 inch LTPO AMOLED 120 Hz",
+      "camera": "Camera Hasselblad 200 MP + 50 MP + 50 MP",
       "chip": "Snapdragon 8 Elite Gen 5",
-      "battery": "Pin 6000mAh, sạc nhanh 80W"
+      "battery": "Pin 6000 mAh, sạc nhanh 80 W"
     },
     "colors": [
       {
@@ -3025,21 +3025,21 @@
     "badge": "Chính hãng",
     "image": "assets/images/phones/oppo/oppo-n3-flip-den-thumbai.jpg",
     "highlights": [
-      "Màn chính gập 6.8\" & phụ 3.26\" AMOLED 120Hz",
-      "Camera Hasselblad 50MP + 48MP + 32MP"
+      "Màn chính gập 6.8 inch & phụ 3.26 inch AMOLED 120 Hz",
+      "Camera Hasselblad 50 MP + 48 MP + 32 MP"
     ],
     "variants": [
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 22990000,
         "discount": ""
       }
     ],
     "specs": {
-      "screen": "Màn chính gập 6.8\" & phụ 3.26\" AMOLED 120Hz",
-      "camera": "Camera Hasselblad 50MP + 48MP + 32MP",
+      "screen": "Màn chính gập 6.8 inch & phụ 3.26 inch AMOLED 120 Hz",
+      "camera": "Camera Hasselblad 50 MP + 48 MP + 32 MP",
       "chip": "Dimensity 9200",
-      "battery": "Pin 4300mAh, sạc 44W"
+      "battery": "Pin 4300 mAh, sạc 44 W"
     },
     "colors": [
       {
@@ -3064,27 +3064,27 @@
     "badge": "Camera Hasselblad",
     "image": "assets/images/phones/oppo/oppo-find-x10-pro-max-trang-thumbai144708.jpg",
     "highlights": [
-      "6.78\" AMOLED ProXDR 144Hz",
-      "Hệ thống 3 camera Hasselblad 200MP"
+      "6.78 inch AMOLED ProXDR 144 Hz",
+      "Hệ thống 3 camera Hasselblad 200 MP"
     ],
     "variants": [
       {
-        "storage": "512GB",
+        "storage": "512 GB",
         "price": 49990000,
         "oldPrice": 54990000,
         "discount": "-9%"
       },
       {
-        "storage": "1TB",
+        "storage": "1 TB",
         "price": 55990000,
         "discount": ""
       }
     ],
     "specs": {
-      "screen": "6.78\" AMOLED ProXDR 144Hz",
-      "camera": "Hệ thống 3 camera Hasselblad 200MP",
-      "chip": "Dimensity 9600 Pro (2nm)",
-      "battery": "Pin 8000mAh, sạc 80W & không dây 50W"
+      "screen": "6.78 inch AMOLED ProXDR 144 Hz",
+      "camera": "Hệ thống 3 camera Hasselblad 200 MP",
+      "chip": "Dimensity 9600 Pro (2 nm)",
+      "battery": "Pin 8000 mAh, sạc 80 W & không dây 50 W"
     },
     "colors": [
       {
@@ -3107,27 +3107,27 @@
     "badge": "Camera Hasselblad",
     "image": "assets/images/phones/oppo/oppo-find-x10-titan-thumbai143856.jpg",
     "highlights": [
-      "6.59\" AMOLED 144Hz",
-      "Camera Hasselblad 200MP + 200MP + 50MP"
+      "6.59 inch AMOLED 144 Hz",
+      "Camera Hasselblad 200 MP + 200 MP + 50 MP"
     ],
     "variants": [
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 34990000,
         "oldPrice": 37990000,
         "discount": "-8%"
       },
       {
-        "storage": "512GB",
+        "storage": "512 GB",
         "price": 39990000,
         "discount": ""
       }
     ],
     "specs": {
-      "screen": "6.59\" AMOLED 144Hz",
-      "camera": "Camera Hasselblad 200MP + 200MP + 50MP",
-      "chip": "Dimensity 9600M (3nm)",
-      "battery": "Pin 8000mAh, sạc 80W"
+      "screen": "6.59 inch AMOLED 144 Hz",
+      "camera": "Camera Hasselblad 200 MP + 200 MP + 50 MP",
+      "chip": "Dimensity 9600M (3 nm)",
+      "battery": "Pin 8000 mAh, sạc 80 W"
     },
     "colors": [
       {
@@ -3154,27 +3154,27 @@
     "badge": "Chính hãng",
     "image": "assets/images/phones/oppo/oppo-find-x9-ultra-cam-thumb-600x600091457.jpg",
     "highlights": [
-      "6.82\" LTPO AMOLED 2K 120Hz",
-      "Camera Hasselblad 200MP + Tele kép"
+      "6.82 inch LTPO AMOLED 2K 120 Hz",
+      "Camera Hasselblad 200 MP + Tele kép"
     ],
     "variants": [
       {
-        "storage": "512GB",
+        "storage": "512 GB",
         "price": 37990000,
         "oldPrice": 41990000,
         "discount": "-10%"
       },
       {
-        "storage": "1TB",
+        "storage": "1 TB",
         "price": 42990000,
         "discount": ""
       }
     ],
     "specs": {
-      "screen": "6.82\" LTPO AMOLED 2K 120Hz",
-      "camera": "Camera Hasselblad 200MP + Tele kép",
+      "screen": "6.82 inch LTPO AMOLED 2K 120 Hz",
+      "camera": "Camera Hasselblad 200 MP + Tele kép",
       "chip": "Snapdragon 8 Elite Gen 5",
-      "battery": "Pin 7000mAh, sạc 80W"
+      "battery": "Pin 7000 mAh, sạc 80 W"
     },
     "colors": [
       {
@@ -3199,27 +3199,27 @@
     "badge": "Chính hãng",
     "image": "assets/images/phones/oppo/oppo-find-x9s-xam-thumb-1.jpg",
     "highlights": [
-      "6.59\" AMOLED 1.5K 120Hz",
-      "Camera Hasselblad 50MP OIS"
+      "6.59 inch AMOLED 1.5K 120 Hz",
+      "Camera Hasselblad 50 MP OIS"
     ],
     "variants": [
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 24990000,
         "oldPrice": 27990000,
         "discount": "-11%"
       },
       {
-        "storage": "512GB",
+        "storage": "512 GB",
         "price": 27990000,
         "discount": ""
       }
     ],
     "specs": {
-      "screen": "6.59\" AMOLED 1.5K 120Hz",
-      "camera": "Camera Hasselblad 50MP OIS",
+      "screen": "6.59 inch AMOLED 1.5K 120 Hz",
+      "camera": "Camera Hasselblad 50 MP OIS",
       "chip": "Dimensity 9500",
-      "battery": "Pin 6500mAh, sạc 80W"
+      "battery": "Pin 6500 mAh, sạc 80 W"
     },
     "colors": [
       {
@@ -3244,27 +3244,27 @@
     "badge": "Chính hãng",
     "image": "assets/images/phones/oppo/oppo-reno16-pro-den-thumb170257.jpg",
     "highlights": [
-      "6.78\" AMOLED 1.5K 120Hz",
-      "Camera 200MP + 50MP + 50MP OIS"
+      "6.78 inch AMOLED 1.5K 120 Hz",
+      "Camera 200 MP + 50 MP + 50 MP OIS"
     ],
     "variants": [
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 22390000,
         "oldPrice": 24990000,
         "discount": "-10%"
       },
       {
-        "storage": "512GB",
+        "storage": "512 GB",
         "price": 24990000,
         "discount": ""
       }
     ],
     "specs": {
-      "screen": "6.78\" AMOLED 1.5K 120Hz",
-      "camera": "Camera 200MP + 50MP + 50MP OIS",
-      "chip": "Dimensity 9500s (3nm)",
-      "battery": "Pin 7000mAh, sạc 80W"
+      "screen": "6.78 inch AMOLED 1.5K 120 Hz",
+      "camera": "Camera 200 MP + 50 MP + 50 MP OIS",
+      "chip": "Dimensity 9500s (3 nm)",
+      "battery": "Pin 7000 mAh, sạc 80 W"
     },
     "colors": [
       {
@@ -3289,27 +3289,27 @@
     "badge": "Chính hãng",
     "image": "assets/images/phones/oppo/oppo-reno16-tim-nhat-thumb170354.jpg",
     "highlights": [
-      "6.32\" AMOLED 1.5K 120Hz",
-      "3 camera sau 50MP zoom quang 3.5x"
+      "6.32 inch AMOLED 1.5K 120 Hz",
+      "3 camera sau 50 MP zoom quang 3.5x"
     ],
     "variants": [
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 15950000,
         "oldPrice": 18990000,
         "discount": "-16%"
       },
       {
-        "storage": "512GB",
+        "storage": "512 GB",
         "price": 17990000,
         "discount": ""
       }
     ],
     "specs": {
-      "screen": "6.32\" AMOLED 1.5K 120Hz",
-      "camera": "3 camera sau 50MP zoom quang 3.5x",
-      "chip": "Snapdragon 7 Gen 4 (4nm)",
-      "battery": "Pin 6700mAh, sạc 80W"
+      "screen": "6.32 inch AMOLED 1.5K 120 Hz",
+      "camera": "3 camera sau 50 MP zoom quang 3.5x",
+      "chip": "Snapdragon 7 Gen 4 (4 nm)",
+      "battery": "Pin 6700 mAh, sạc 80 W"
     },
     "colors": [
       {
@@ -3330,22 +3330,22 @@
     "badge": "Chính hãng",
     "image": "assets/images/phones/oppo/oppo-reno16f-trang-thumb170131.jpg",
     "highlights": [
-      "6.57\" AMOLED 120Hz IP69K",
-      "Camera 50MP + Selfie 50MP góc rộng"
+      "6.57 inch AMOLED 120 Hz IP69K",
+      "Camera 50 MP + Selfie 50 MP góc rộng"
     ],
     "variants": [
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 11490000,
         "oldPrice": 12490000,
         "discount": "-8%"
       }
     ],
     "specs": {
-      "screen": "6.57\" AMOLED 120Hz IP69K",
-      "camera": "Camera 50MP + Selfie 50MP góc rộng",
+      "screen": "6.57 inch AMOLED 120 Hz IP69K",
+      "camera": "Camera 50 MP + Selfie 50 MP góc rộng",
       "chip": "Dimensity 7300-Energy",
-      "battery": "Pin 7000mAh, sạc 80W"
+      "battery": "Pin 7000 mAh, sạc 80 W"
     },
     "colors": [
       {
@@ -3370,27 +3370,27 @@
     "badge": "Chính hãng",
     "image": "assets/images/phones/oppo/oppo-reno15-pro-5g-xanh-duong-thumbn163445.jpg",
     "highlights": [
-      "6.83\" AMOLED 1.5K 120Hz",
-      "Camera 50MP OIS + Tele 50MP"
+      "6.83 inch AMOLED 1.5K 120 Hz",
+      "Camera 50 MP OIS + Tele 50 MP"
     ],
     "variants": [
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 18990000,
         "oldPrice": 20990000,
         "discount": "-10%"
       },
       {
-        "storage": "512GB",
+        "storage": "512 GB",
         "price": 20990000,
         "discount": ""
       }
     ],
     "specs": {
-      "screen": "6.83\" AMOLED 1.5K 120Hz",
-      "camera": "Camera 50MP OIS + Tele 50MP",
+      "screen": "6.83 inch AMOLED 1.5K 120 Hz",
+      "camera": "Camera 50 MP OIS + Tele 50 MP",
       "chip": "Dimensity 8450",
-      "battery": "Pin 6500mAh, sạc 80W"
+      "battery": "Pin 6500 mAh, sạc 80 W"
     },
     "colors": [
       {
@@ -3415,27 +3415,27 @@
     "badge": "Chính hãng",
     "image": "assets/images/phones/oppo/oppo-reno15-5g-trang-thumbn163311.jpg",
     "highlights": [
-      "6.59\" AMOLED 1.5K 120Hz",
-      "Camera 50MP OIS"
+      "6.59 inch AMOLED 1.5K 120 Hz",
+      "Camera 50 MP OIS"
     ],
     "variants": [
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 14990000,
         "oldPrice": 16490000,
         "discount": "-9%"
       },
       {
-        "storage": "512GB",
+        "storage": "512 GB",
         "price": 16490000,
         "discount": ""
       }
     ],
     "specs": {
-      "screen": "6.59\" AMOLED 1.5K 120Hz",
-      "camera": "Camera 50MP OIS",
+      "screen": "6.59 inch AMOLED 1.5K 120 Hz",
+      "camera": "Camera 50 MP OIS",
       "chip": "Dimensity 8400",
-      "battery": "Pin 6000mAh, sạc 80W"
+      "battery": "Pin 6000 mAh, sạc 80 W"
     },
     "colors": [
       {
@@ -3460,27 +3460,27 @@
     "badge": "Chính hãng",
     "image": "assets/images/phones/oppo/oppo-reno13-blue-thumbnew.jpg",
     "highlights": [
-      "6.59\" AMOLED 1.5K 120Hz IP69",
+      "6.59 inch AMOLED 1.5K 120 Hz IP69",
       "Dimensity 8350"
     ],
     "variants": [
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 12990000,
         "oldPrice": 14990000,
         "discount": "-13%"
       },
       {
-        "storage": "512GB",
+        "storage": "512 GB",
         "price": 14490000,
         "discount": ""
       }
     ],
     "specs": {
-      "screen": "6.59\" AMOLED 1.5K 120Hz IP69",
-      "camera": "Camera 50MP OIS",
+      "screen": "6.59 inch AMOLED 1.5K 120 Hz IP69",
+      "camera": "Camera 50 MP OIS",
       "chip": "Dimensity 8350",
-      "battery": "Pin 5600mAh, sạc 80W"
+      "battery": "Pin 5600 mAh, sạc 80 W"
     },
     "colors": [
       {
@@ -3501,27 +3501,27 @@
     "badge": "Trả góp 0%",
     "image": "assets/images/phones/oppo/oppo-a7-pro-5g-xanh-thumb093504.jpg",
     "highlights": [
-      "6.57\" AMOLED 120Hz IP69K",
-      "Dimensity 6360 Max (6nm)"
+      "6.57 inch AMOLED 120 Hz IP69K",
+      "Dimensity 6360 Max (6 nm)"
     ],
     "variants": [
       {
-        "storage": "128GB",
+        "storage": "128 GB",
         "price": 12140000,
         "oldPrice": 13490000,
         "discount": "-10%"
       },
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 14490000,
         "discount": ""
       }
     ],
     "specs": {
-      "screen": "6.57\" AMOLED 120Hz IP69K",
-      "camera": "Camera 50MP + Selfie 50MP",
-      "chip": "Dimensity 6360 Max (6nm)",
-      "battery": "Pin 8000mAh, sạc 45W"
+      "screen": "6.57 inch AMOLED 120 Hz IP69K",
+      "camera": "Camera 50 MP + Selfie 50 MP",
+      "chip": "Dimensity 6360 Max (6 nm)",
+      "battery": "Pin 8000 mAh, sạc 45 W"
     },
     "colors": [
       {
@@ -3546,22 +3546,22 @@
     "badge": "Chính hãng",
     "image": "assets/images/phones/oppo/oppo-a6-pro-5g-pink-thumbai132224.jpg",
     "highlights": [
-      "6.57\" AMOLED 120Hz IP69",
+      "6.57 inch AMOLED 120 Hz IP69",
       "Dimensity 6300 5G"
     ],
     "variants": [
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 9990000,
         "oldPrice": 10990000,
         "discount": "-9%"
       }
     ],
     "specs": {
-      "screen": "6.57\" AMOLED 120Hz IP69",
-      "camera": "Camera 50MP",
+      "screen": "6.57 inch AMOLED 120 Hz IP69",
+      "camera": "Camera 50 MP",
       "chip": "Dimensity 6300 5G",
-      "battery": "Pin 6500mAh, sạc 80W"
+      "battery": "Pin 6500 mAh, sạc 80 W"
     },
     "colors": [
       {
@@ -3586,27 +3586,27 @@
     "badge": "Chính hãng",
     "image": "assets/images/phones/oppo/oppo-a6-pro-4g-titan-thumbai135759.jpg",
     "highlights": [
-      "6.57\" AMOLED 120Hz IP69",
+      "6.57 inch AMOLED 120 Hz IP69",
       "Helio G100"
     ],
     "variants": [
       {
-        "storage": "128GB",
+        "storage": "128 GB",
         "price": 8490000,
         "discount": ""
       },
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 8990000,
         "oldPrice": 9990000,
         "discount": "-10%"
       }
     ],
     "specs": {
-      "screen": "6.57\" AMOLED 120Hz IP69",
-      "camera": "Camera 50MP",
+      "screen": "6.57 inch AMOLED 120 Hz IP69",
+      "camera": "Camera 50 MP",
       "chip": "Helio G100",
-      "battery": "Pin 7000mAh, sạc 80W"
+      "battery": "Pin 7000 mAh, sạc 80 W"
     },
     "colors": [
       {
@@ -3631,27 +3631,27 @@
     "badge": "Chính hãng",
     "image": "assets/images/phones/oppo/oppo-a6-green-thumb.jpg",
     "highlights": [
-      "6.75\" HD+ 120Hz",
+      "6.75 inch HD+ 120 Hz",
       "Snapdragon 685"
     ],
     "variants": [
       {
-        "storage": "128GB",
+        "storage": "128 GB",
         "price": 8990000,
         "oldPrice": 9990000,
         "discount": "-10%"
       },
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 9690000,
         "discount": ""
       }
     ],
     "specs": {
-      "screen": "6.75\" HD+ 120Hz",
-      "camera": "Camera 50MP",
+      "screen": "6.75 inch HD+ 120 Hz",
+      "camera": "Camera 50 MP",
       "chip": "Snapdragon 685",
-      "battery": "Pin 6000mAh, sạc 45W"
+      "battery": "Pin 6000 mAh, sạc 45 W"
     },
     "colors": [
       {
@@ -3672,21 +3672,21 @@
     "badge": "Chính hãng",
     "image": "assets/images/phones/oppo/oppo-a6t-pro-tim-thumbai135347.jpg",
     "highlights": [
-      "6.75\" HD+ 120Hz",
+      "6.75 inch HD+ 120 Hz",
       "Dimensity 6300"
     ],
     "variants": [
       {
-        "storage": "128GB",
+        "storage": "128 GB",
         "price": 10990000,
         "discount": ""
       }
     ],
     "specs": {
-      "screen": "6.75\" HD+ 120Hz",
-      "camera": "Camera 50MP AI",
+      "screen": "6.75 inch HD+ 120 Hz",
+      "camera": "Camera 50 MP AI",
       "chip": "Dimensity 6300",
-      "battery": "Pin 6500mAh, sạc 45W"
+      "battery": "Pin 6500 mAh, sạc 45 W"
     },
     "colors": [
       {
@@ -3707,22 +3707,22 @@
     "badge": "Chính hãng",
     "image": "assets/images/phones/oppo/oppo-a6t-tim-thumb.jpg",
     "highlights": [
-      "6.75\" HD+ 120Hz",
+      "6.75 inch HD+ 120 Hz",
       "Helio G85"
     ],
     "variants": [
       {
-        "storage": "128GB",
+        "storage": "128 GB",
         "price": 5990000,
         "oldPrice": 6490000,
         "discount": "-8%"
       }
     ],
     "specs": {
-      "screen": "6.75\" HD+ 120Hz",
-      "camera": "Camera 50MP AI",
+      "screen": "6.75 inch HD+ 120 Hz",
+      "camera": "Camera 50 MP AI",
       "chip": "Helio G85",
-      "battery": "Pin 5500mAh, sạc 33W"
+      "battery": "Pin 5500 mAh, sạc 33 W"
     },
     "colors": [
       {
@@ -3743,27 +3743,27 @@
     "badge": "Chính hãng",
     "image": "assets/images/phones/oppo/oppo-a6c-tim-thumbai133833.jpg",
     "highlights": [
-      "6.75\" HD+ 90Hz",
+      "6.75 inch HD+ 90 Hz",
       "Unisoc T612"
     ],
     "variants": [
       {
-        "storage": "64GB",
+        "storage": "64 GB",
         "price": 4690000,
         "oldPrice": 4990000,
         "discount": "-6%"
       },
       {
-        "storage": "128GB",
+        "storage": "128 GB",
         "price": 5290000,
         "discount": ""
       }
     ],
     "specs": {
-      "screen": "6.75\" HD+ 90Hz",
-      "camera": "Camera 50MP AI",
+      "screen": "6.75 inch HD+ 90 Hz",
+      "camera": "Camera 50 MP AI",
       "chip": "Unisoc T612",
-      "battery": "Pin 5100mAh, sạc 45W"
+      "battery": "Pin 5100 mAh, sạc 45 W"
     },
     "colors": [
       {
@@ -3784,27 +3784,27 @@
     "badge": "Chính hãng",
     "image": "assets/images/phones/oppo/oppo-a6x-titan-tim-thumb.jpg",
     "highlights": [
-      "6.75\" HD+ 120Hz",
+      "6.75 inch HD+ 120 Hz",
       "Dimensity 6300"
     ],
     "variants": [
       {
-        "storage": "128GB",
+        "storage": "128 GB",
         "price": 7490000,
         "oldPrice": 7990000,
         "discount": "-6%"
       },
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 8290000,
         "discount": ""
       }
     ],
     "specs": {
-      "screen": "6.75\" HD+ 120Hz",
-      "camera": "Camera 50MP AI",
+      "screen": "6.75 inch HD+ 120 Hz",
+      "camera": "Camera 50 MP AI",
       "chip": "Dimensity 6300",
-      "battery": "Pin 6000mAh, sạc 45W"
+      "battery": "Pin 6000 mAh, sạc 45 W"
     },
     "colors": [
       {
@@ -3825,29 +3825,29 @@
     "badge": "Ống kính ZEISS",
     "image": "assets/images/phones/vivo/vivo-x500-pro-max-cam-thumb162025.jpg",
     "highlights": [
-      "6.85\" AMOLED 2K 144Hz",
-      "Camera ZEISS 50MP + Tele APO 200MP"
+      "6.85 inch AMOLED 2K 144 Hz",
+      "Camera ZEISS 50 MP + Tele APO 200 MP"
     ],
     "rating": 5,
     "sold": "640",
     "variants": [
       {
-        "storage": "512GB",
+        "storage": "512 GB",
         "price": 43990000,
         "oldPrice": 49990000,
         "discount": "-12%"
       },
       {
-        "storage": "1TB",
+        "storage": "1 TB",
         "price": 49990000,
         "discount": ""
       }
     ],
     "specs": {
-      "screen": "6.85\" AMOLED 2K 144Hz",
-      "camera": "Camera ZEISS 50MP + Tele APO 200MP",
-      "chip": "Dimensity 9600 Pro (2nm)",
-      "battery": "Pin 8000mAh, sạc 90W"
+      "screen": "6.85 inch AMOLED 2K 144 Hz",
+      "camera": "Camera ZEISS 50 MP + Tele APO 200 MP",
+      "chip": "Dimensity 9600 Pro (2 nm)",
+      "battery": "Pin 8000 mAh, sạc 90 W"
     },
     "colors": [
       {
@@ -3876,29 +3876,29 @@
     "badge": "Ống kính ZEISS",
     "image": "assets/images/phones/vivo/vivo-x500-trang-thumb160202.jpg",
     "highlights": [
-      "6.59\" AMOLED 1.5K 120Hz",
-      "Camera ZEISS 50MP OIS + Tele 50MP"
+      "6.59 inch AMOLED 1.5K 120 Hz",
+      "Camera ZEISS 50 MP OIS + Tele 50 MP"
     ],
     "rating": 5,
     "sold": "890",
     "variants": [
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 30990000,
         "oldPrice": 34990000,
         "discount": "-11%"
       },
       {
-        "storage": "512GB",
+        "storage": "512 GB",
         "price": 33990000,
         "discount": ""
       }
     ],
     "specs": {
-      "screen": "6.59\" AMOLED 1.5K 120Hz",
-      "camera": "Camera ZEISS 50MP OIS + Tele 50MP",
+      "screen": "6.59 inch AMOLED 1.5K 120 Hz",
+      "camera": "Camera ZEISS 50 MP OIS + Tele 50 MP",
       "chip": "Dimensity 9600",
-      "battery": "Pin 7000mAh, sạc 90W"
+      "battery": "Pin 7000 mAh, sạc 90 W"
     },
     "colors": [
       {
@@ -3923,27 +3923,27 @@
     "badge": "Ống kính ZEISS",
     "image": "assets/images/phones/vivo/vivo-x300-ultra-den-thumb.jpg",
     "highlights": [
-      "6.82\" LTPO AMOLED 2K 120Hz",
-      "Camera ZEISS 200MP + 50MP + 50MP"
+      "6.82 inch LTPO AMOLED 2K 120 Hz",
+      "Camera ZEISS 200 MP + 50 MP + 50 MP"
     ],
     "variants": [
       {
-        "storage": "512GB",
+        "storage": "512 GB",
         "price": 37990000,
         "oldPrice": 49990000,
         "discount": "-24%"
       },
       {
-        "storage": "1TB",
+        "storage": "1 TB",
         "price": 43990000,
         "discount": ""
       }
     ],
     "specs": {
-      "screen": "6.82\" LTPO AMOLED 2K 120Hz",
-      "camera": "Camera ZEISS 200MP + 50MP + 50MP",
+      "screen": "6.82 inch LTPO AMOLED 2K 120 Hz",
+      "camera": "Camera ZEISS 200 MP + 50 MP + 50 MP",
       "chip": "Snapdragon 8 Elite Gen 5",
-      "battery": "Pin 6500mAh, sạc 90W"
+      "battery": "Pin 6500 mAh, sạc 90 W"
     },
     "colors": [
       {
@@ -3964,22 +3964,22 @@
     "badge": "Ống kính ZEISS",
     "image": "assets/images/phones/vivo/vivo-x300-pro-nau-thumb.jpg",
     "highlights": [
-      "6.78\" LTPO AMOLED 1.5K 120Hz",
-      "Camera ZEISS 50MP + Tele 200MP"
+      "6.78 inch LTPO AMOLED 1.5K 120 Hz",
+      "Camera ZEISS 50 MP + Tele 200 MP"
     ],
     "variants": [
       {
-        "storage": "512GB",
+        "storage": "512 GB",
         "price": 29990000,
         "oldPrice": 34990000,
         "discount": "-14%"
       }
     ],
     "specs": {
-      "screen": "6.78\" LTPO AMOLED 1.5K 120Hz",
-      "camera": "Camera ZEISS 50MP + Tele 200MP",
+      "screen": "6.78 inch LTPO AMOLED 1.5K 120 Hz",
+      "camera": "Camera ZEISS 50 MP + Tele 200 MP",
       "chip": "Dimensity 9500",
-      "battery": "Pin 6500mAh, sạc 90W"
+      "battery": "Pin 6500 mAh, sạc 90 W"
     },
     "colors": [
       {
@@ -4004,29 +4004,29 @@
     "badge": "Vòng sáng Aura",
     "image": "assets/images/phones/vivo/vivo-v80-xanh-tim-thumbai170957.jpg",
     "highlights": [
-      "6.78\" AMOLED 144Hz",
-      "Camera ZEISS 50MP OIS"
+      "6.78 inch AMOLED 144 Hz",
+      "Camera ZEISS 50 MP OIS"
     ],
     "rating": 5,
     "sold": "1,8k",
     "variants": [
       {
-        "storage": "128GB",
+        "storage": "128 GB",
         "price": 21590000,
         "oldPrice": 23990000,
         "discount": "-10%"
       },
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 22990000,
         "discount": ""
       }
     ],
     "specs": {
-      "screen": "6.78\" AMOLED 144Hz",
-      "camera": "Camera ZEISS 50MP OIS",
+      "screen": "6.78 inch AMOLED 144 Hz",
+      "camera": "Camera ZEISS 50 MP OIS",
       "chip": "Snapdragon 7 Gen 4",
-      "battery": "Pin 7200mAh, sạc 90W"
+      "battery": "Pin 7200 mAh, sạc 90 W"
     },
     "colors": [
       {
@@ -4051,27 +4051,27 @@
     "badge": "Chính hãng",
     "image": "assets/images/phones/vivo/vivo-v80-fe-vang-hong-thumbai171034.jpg",
     "highlights": [
-      "6.77\" AMOLED 120Hz",
-      "Camera ZEISS 50MP OIS"
+      "6.77 inch AMOLED 120 Hz",
+      "Camera ZEISS 50 MP OIS"
     ],
     "variants": [
       {
-        "storage": "128GB",
+        "storage": "128 GB",
         "price": 17090000,
         "oldPrice": 18990000,
         "discount": "-10%"
       },
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 18490000,
         "discount": ""
       }
     ],
     "specs": {
-      "screen": "6.77\" AMOLED 120Hz",
-      "camera": "Camera ZEISS 50MP OIS",
+      "screen": "6.77 inch AMOLED 120 Hz",
+      "camera": "Camera ZEISS 50 MP OIS",
       "chip": "Dimensity 7360",
-      "battery": "Pin 6500mAh, sạc 80W"
+      "battery": "Pin 6500 mAh, sạc 80 W"
     },
     "colors": [
       {
@@ -4096,27 +4096,27 @@
     "badge": "Chính hãng",
     "image": "assets/images/phones/vivo/vivo-v80-lite-black-thumbn.jpg",
     "highlights": [
-      "6.83\" AMOLED 120Hz",
-      "Camera 50MP + Selfie 32MP"
+      "6.83 inch AMOLED 120 Hz",
+      "Camera 50 MP + Selfie 32 MP"
     ],
     "variants": [
       {
-        "storage": "128GB",
+        "storage": "128 GB",
         "price": 11790000,
         "oldPrice": 12990000,
         "discount": "-9%"
       },
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 12990000,
         "discount": ""
       }
     ],
     "specs": {
-      "screen": "6.83\" AMOLED 120Hz",
-      "camera": "Camera 50MP + Selfie 32MP",
-      "chip": "Dimensity 7300e (6nm)",
-      "battery": "Pin 10.000mAh, sạc 44W"
+      "screen": "6.83 inch AMOLED 120 Hz",
+      "camera": "Camera 50 MP + Selfie 32 MP",
+      "chip": "Dimensity 7300e (6 nm)",
+      "battery": "Pin 10000 mAh, sạc 44 W"
     },
     "colors": [
       {
@@ -4137,27 +4137,27 @@
     "badge": "Chính hãng",
     "image": "assets/images/phones/vivo/vivo-v70-8gb-256gb-vang-thumb.jpg",
     "highlights": [
-      "6.59\" AMOLED 1.5K 120Hz",
-      "Camera ZEISS 50MP OIS"
+      "6.59 inch AMOLED 1.5K 120 Hz",
+      "Camera ZEISS 50 MP OIS"
     ],
     "variants": [
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 17290000,
         "oldPrice": 17990000,
         "discount": "-4%"
       },
       {
-        "storage": "512GB",
+        "storage": "512 GB",
         "price": 18990000,
         "discount": ""
       }
     ],
     "specs": {
-      "screen": "6.59\" AMOLED 1.5K 120Hz",
-      "camera": "Camera ZEISS 50MP OIS",
+      "screen": "6.59 inch AMOLED 1.5K 120 Hz",
+      "camera": "Camera ZEISS 50 MP OIS",
       "chip": "Snapdragon 7 Gen 3",
-      "battery": "Pin 6500mAh, sạc 90W"
+      "battery": "Pin 6500 mAh, sạc 90 W"
     },
     "colors": [
       {
@@ -4178,22 +4178,22 @@
     "badge": "Chính hãng",
     "image": "assets/images/phones/vivo/vivo-v70-fe-8gb-256gb-bac-thumb.jpg",
     "highlights": [
-      "6.83\" AMOLED 1.5K 120Hz",
-      "Camera 50MP OIS"
+      "6.83 inch AMOLED 1.5K 120 Hz",
+      "Camera 50 MP OIS"
     ],
     "variants": [
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 13490000,
         "oldPrice": 13990000,
         "discount": "-4%"
       }
     ],
     "specs": {
-      "screen": "6.83\" AMOLED 1.5K 120Hz",
-      "camera": "Camera 50MP OIS",
+      "screen": "6.83 inch AMOLED 1.5K 120 Hz",
+      "camera": "Camera 50 MP OIS",
       "chip": "Dimensity 7300",
-      "battery": "Pin 6500mAh, sạc 80W"
+      "battery": "Pin 6500 mAh, sạc 80 W"
     },
     "colors": [
       {
@@ -4214,27 +4214,27 @@
     "badge": "Ống kính ZEISS",
     "image": "assets/images/phones/vivo/vivo-v60-5g-tim-thumb.jpg",
     "highlights": [
-      "6.77\" Full HD+ AMOLED 120Hz",
-      "Camera ZEISS 50MP OIS"
+      "6.77 inch Full HD+ AMOLED 120 Hz",
+      "Camera ZEISS 50 MP OIS"
     ],
     "variants": [
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 14690000,
         "oldPrice": 15990000,
         "discount": "-8%"
       },
       {
-        "storage": "512GB",
+        "storage": "512 GB",
         "price": 16490000,
         "discount": ""
       }
     ],
     "specs": {
-      "screen": "6.77\" Full HD+ AMOLED 120Hz",
-      "camera": "Camera ZEISS 50MP OIS",
+      "screen": "6.77 inch Full HD+ AMOLED 120 Hz",
+      "camera": "Camera ZEISS 50 MP OIS",
       "chip": "Snapdragon 7 Gen 3",
-      "battery": "Pin 6000mAh, sạc 80W"
+      "battery": "Pin 6000 mAh, sạc 80 W"
     },
     "colors": [
       {
@@ -4255,27 +4255,27 @@
     "badge": "Chính hãng",
     "image": "assets/images/phones/vivo/vivo-v60-lite-pink-thumbai.jpg",
     "highlights": [
-      "6.77\" Full HD+ AMOLED 120Hz",
-      "Camera 50MP"
+      "6.77 inch Full HD+ AMOLED 120 Hz",
+      "Camera 50 MP"
     ],
     "variants": [
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 9740000,
         "oldPrice": 10490000,
         "discount": "-7%"
       },
       {
-        "storage": "512GB",
+        "storage": "512 GB",
         "price": 10990000,
         "discount": ""
       }
     ],
     "specs": {
-      "screen": "6.77\" Full HD+ AMOLED 120Hz",
-      "camera": "Camera 50MP",
+      "screen": "6.77 inch Full HD+ AMOLED 120 Hz",
+      "camera": "Camera 50 MP",
       "chip": "Dimensity 7300",
-      "battery": "Pin 6500mAh, sạc 80W"
+      "battery": "Pin 6500 mAh, sạc 80 W"
     },
     "colors": [
       {
@@ -4296,27 +4296,27 @@
     "badge": "Chính hãng",
     "image": "assets/images/phones/vivo/vivo-y39-5g-xanh-thumb.jpg",
     "highlights": [
-      "6.68\" HD+ 120Hz",
+      "6.68 inch HD+ 120 Hz",
       "Snapdragon 4 Gen 2 5G"
     ],
     "variants": [
       {
-        "storage": "128GB",
+        "storage": "128 GB",
         "price": 6860000,
         "oldPrice": 7360000,
         "discount": "-7%"
       },
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 7590000,
         "discount": ""
       }
     ],
     "specs": {
-      "screen": "6.68\" HD+ 120Hz",
-      "camera": "Camera 50MP",
+      "screen": "6.68 inch HD+ 120 Hz",
+      "camera": "Camera 50 MP",
       "chip": "Snapdragon 4 Gen 2 5G",
-      "battery": "Pin 6500mAh, sạc 44W"
+      "battery": "Pin 6500 mAh, sạc 44 W"
     },
     "colors": [
       {
@@ -4337,22 +4337,22 @@
     "badge": "Chính hãng",
     "image": "assets/images/phones/vivo/vivo-y32-den-thumb-600x600132019.jpg",
     "highlights": [
-      "6.87\" HD+ 120Hz IP69",
-      "Snapdragon 4 Gen 2 (4nm)"
+      "6.87 inch HD+ 120 Hz IP69",
+      "Snapdragon 4 Gen 2 (4 nm)"
     ],
     "variants": [
       {
-        "storage": "128GB",
+        "storage": "128 GB",
         "price": 7100000,
         "oldPrice": 7690000,
         "discount": "-8%"
       }
     ],
     "specs": {
-      "screen": "6.87\" HD+ 120Hz IP69",
-      "camera": "Camera 50MP",
-      "chip": "Snapdragon 4 Gen 2 (4nm)",
-      "battery": "Pin 8000mAh, sạc 44W"
+      "screen": "6.87 inch HD+ 120 Hz IP69",
+      "camera": "Camera 50 MP",
+      "chip": "Snapdragon 4 Gen 2 (4 nm)",
+      "battery": "Pin 8000 mAh, sạc 44 W"
     },
     "colors": [
       {
@@ -4373,22 +4373,22 @@
     "badge": "Chính hãng",
     "image": "assets/images/phones/vivo/vivo-y32-do-thumb-600x600132017.jpg",
     "highlights": [
-      "6.87\" HD+ 120Hz IP69",
-      "Unisoc T7300 (6nm)"
+      "6.87 inch HD+ 120 Hz IP69",
+      "Unisoc T7300 (6 nm)"
     ],
     "variants": [
       {
-        "storage": "128GB",
+        "storage": "128 GB",
         "price": 6300000,
         "oldPrice": 6990000,
         "discount": "-10%"
       }
     ],
     "specs": {
-      "screen": "6.87\" HD+ 120Hz IP69",
-      "camera": "Camera 50MP",
-      "chip": "Unisoc T7300 (6nm)",
-      "battery": "Pin 8000mAh, sạc 44W"
+      "screen": "6.87 inch HD+ 120 Hz IP69",
+      "camera": "Camera 50 MP",
+      "chip": "Unisoc T7300 (6 nm)",
+      "battery": "Pin 8000 mAh, sạc 44 W"
     },
     "colors": [
       {
@@ -4409,22 +4409,22 @@
     "badge": "Chính hãng",
     "image": "assets/images/phones/vivo/vivo-y11d-den-thumb.jpg",
     "highlights": [
-      "6.74\" HD+ 90Hz",
+      "6.74 inch HD+ 90 Hz",
       "Helio G85"
     ],
     "variants": [
       {
-        "storage": "128GB",
+        "storage": "128 GB",
         "price": 7190000,
         "oldPrice": 7990000,
         "discount": "-10%"
       }
     ],
     "specs": {
-      "screen": "6.74\" HD+ 90Hz",
-      "camera": "Camera 50MP",
+      "screen": "6.74 inch HD+ 90 Hz",
+      "camera": "Camera 50 MP",
       "chip": "Helio G85",
-      "battery": "Pin 6000mAh, sạc 44W"
+      "battery": "Pin 6000 mAh, sạc 44 W"
     },
     "colors": [
       {
@@ -4445,26 +4445,26 @@
     "badge": "Chính hãng",
     "image": "assets/images/phones/vivo/vivo-y05-xanh-den-thumb.jpg",
     "highlights": [
-      "6.74\" HD+ 90Hz",
+      "6.74 inch HD+ 90 Hz",
       "Unisoc T612"
     ],
     "variants": [
       {
-        "storage": "64GB",
+        "storage": "64 GB",
         "price": 4990000,
         "discount": ""
       },
       {
-        "storage": "128GB",
+        "storage": "128 GB",
         "price": 5490000,
         "discount": ""
       }
     ],
     "specs": {
-      "screen": "6.74\" HD+ 90Hz",
-      "camera": "Camera 50MP",
+      "screen": "6.74 inch HD+ 90 Hz",
+      "camera": "Camera 50 MP",
       "chip": "Unisoc T612",
-      "battery": "Pin 5500mAh, sạc 15W"
+      "battery": "Pin 5500 mAh, sạc 15 W"
     },
     "colors": [
       {
@@ -4485,22 +4485,22 @@
     "badge": "Chính hãng",
     "image": "assets/images/phones/vivo/vivo-y05e-den-thumb.jpg",
     "highlights": [
-      "6.74\" HD+ 90Hz",
-      "Camera 13MP AI"
+      "6.74 inch HD+ 90 Hz",
+      "Camera 13 MP AI"
     ],
     "variants": [
       {
-        "storage": "64GB",
+        "storage": "64 GB",
         "price": 4260000,
         "oldPrice": 4490000,
         "discount": "-5%"
       }
     ],
     "specs": {
-      "screen": "6.74\" HD+ 90Hz",
-      "camera": "Camera 13MP AI",
+      "screen": "6.74 inch HD+ 90 Hz",
+      "camera": "Camera 13 MP AI",
       "chip": "Unisoc T612",
-      "battery": "Pin 5500mAh, sạc 15W"
+      "battery": "Pin 5500 mAh, sạc 15 W"
     },
     "colors": [
       {
@@ -4520,30 +4520,30 @@
     "badge": "Camera AI",
     "image": "assets/images/phones/honor/honor-600-pro.jpg",
     "highlights": [
-      "6.57\" OLED sắc nét",
-      "RAM 12GB / 256GB"
+      "6.57 inch OLED sắc nét",
+      "RAM 12 GB / 256 GB"
     ],
     "rating": 4.9,
     "sold": "1,1k",
     "variants": [
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 20990000,
         "oldPrice": 25990000,
         "discount": "-19%"
       },
       {
-        "storage": "512GB",
+        "storage": "512 GB",
         "price": 22490000,
         "oldPrice": 27490000,
         "discount": "-18%"
       }
     ],
     "specs": {
-      "screen": "6.57 inch, OLED 1.5K, 120Hz",
-      "camera": "Chính 200MP OIS + Siêu rộng 50MP + Tele 12MP",
+      "screen": "6.57 inch, OLED 1.5K, 120 Hz",
+      "camera": "Chính 200 MP OIS + Siêu rộng 50 MP + Tele 12 MP",
       "chip": "Snapdragon 8s Gen 4",
-      "battery": "5.300 mAh, Sạc siêu nhanh 100W"
+      "battery": "5300 mAh, Sạc siêu nhanh 100 W"
     },
     "colors": [
       {
@@ -4567,24 +4567,24 @@
     "badge": "Siêu bền IP69K",
     "image": "assets/images/phones/honor/honor-x9d.jpg",
     "highlights": [
-      "6.79\" OLED 1.5K 120Hz",
+      "6.79 inch OLED 1.5K 120 Hz",
       "Chống rơi vỡ 2.5m"
     ],
     "rating": 4.9,
     "sold": "15,2k",
     "variants": [
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 12720000,
         "oldPrice": 13490000,
         "discount": "-5%"
       }
     ],
     "specs": {
-      "screen": "6.79 inch, OLED 1.5K, 120Hz",
-      "camera": "Chính 108MP OIS + Siêu rộng 5MP",
+      "screen": "6.79 inch, OLED 1.5K, 120 Hz",
+      "camera": "Chính 108 MP OIS + Siêu rộng 5 MP",
       "chip": "Snapdragon 6 Gen 4",
-      "battery": "8.300 mAh, Sạc nhanh 66W"
+      "battery": "8300 mAh, Sạc nhanh 66 W"
     },
     "colors": [
       {
@@ -4608,24 +4608,24 @@
     "badge": "Trả góp 0%",
     "image": "assets/images/phones/honor/honor-600-pro-molly.jpg",
     "highlights": [
-      "6.6\" 1.5K",
-      "RAM 8GB / 256GB"
+      "6.6 inch 1.5K",
+      "RAM 8 GB / 256 GB"
     ],
     "rating": 4.9,
     "sold": "8,4k",
     "variants": [
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 9270000,
         "oldPrice": 10990000,
         "discount": "-15%"
       }
     ],
     "specs": {
-      "screen": "6.6 inch, OLED 1.5K, 120Hz",
-      "camera": "Chính 108MP OIS + Siêu rộng 8MP",
+      "screen": "6.6 inch, OLED 1.5K, 120 Hz",
+      "camera": "Chính 108 MP OIS + Siêu rộng 8 MP",
       "chip": "Dimensity 7300",
-      "battery": "5.300 mAh, Sạc nhanh 66W"
+      "battery": "5300 mAh, Sạc nhanh 66 W"
     },
     "colors": [
       {
@@ -4650,35 +4650,35 @@
     "badge": "Màn hình gập",
     "image": "assets/images/phones/google-pixel/google-pixel-11-pro-fold-olive-mau-xanh.webp",
     "highlights": [
-      "Màn hình trong gập 8.0\" & ngoài 6.5\" OLED 120Hz",
-      "Chip Google Tensor G6 (3nm), Gemini AI"
+      "Màn hình trong gập 8.0 inch & ngoài 6.5 inch OLED 120 Hz",
+      "Chip Google Tensor G6 (3 nm), Gemini AI"
     ],
     "rating": 4.9,
     "sold": "420",
     "variants": [
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 49990000,
         "oldPrice": 52990000,
         "discount": "-6%"
       },
       {
-        "storage": "512GB",
+        "storage": "512 GB",
         "price": 54990000,
         "oldPrice": 57990000,
         "discount": "-5%"
       },
       {
-        "storage": "1TB",
+        "storage": "1 TB",
         "price": 60990000,
         "discount": ""
       }
     ],
     "specs": {
-      "screen": "Màn hình trong gập 8.0\" & màn hình ngoài 6.5\" OLED 120Hz, độ sáng tối đa 3.600 nits",
-      "camera": "Chính 48MP OIS + Siêu rộng 10.5MP + Tele 10.8MP zoom quang 5x",
-      "chip": "Google Tensor G6 (3nm), RAM 16GB LPDDR5X, Android 17",
-      "battery": "4.806 mAh, sạc nhanh có dây + sạc không dây Qi2.2",
+      "screen": "Màn hình trong gập 8.0 inch & màn hình ngoài 6.5 inch OLED 120 Hz, độ sáng tối đa 3.600 nits",
+      "camera": "Chính 48 MP OIS + Siêu rộng 10.5 MP + Tele 10.8 MP zoom quang 5x",
+      "chip": "Google Tensor G6 (3 nm), RAM 16 GB LPDDR5X, Android 17",
+      "battery": "4806 mAh, sạc nhanh có dây + sạc không dây Qi2.2",
       "os": "Android 17 (Gemini Intelligence)",
       "chipset": "Google Tensor G6 (3 nm)",
       "cpu": "7 nhân (1×4.11 GHz C1-Ultra + 4×3.38 GHz C1-Pro + 2×2.65 GHz C1-Pro)",
@@ -4696,12 +4696,12 @@
         "Màn phụ: 6.5 inch"
       ],
       "screenTech": [
-        "Màn chính: OLED 120Hz, tối đa 3.600 nits",
-        "Màn phụ: OLED 120Hz"
+        "Màn chính: OLED 120 Hz, tối đa 3.600 nits",
+        "Màn phụ: OLED 120 Hz"
       ],
-      "refreshRate": "120Hz",
+      "refreshRate": "120 Hz",
       "maxBrightness": "3.600 nits (màn chính)",
-      "batteryCapacity": "4.806 mAh",
+      "batteryCapacity": "4806 mAh",
       "chargingPort": "USB Type-C",
       "chargingTech": [
         "Sạc nhanh có dây",
@@ -4735,35 +4735,35 @@
     "badge": "Mới 2026",
     "image": "assets/images/phones/google-pixel/google-pixel-11-pro-xl-fog-mau-xanh-nhat.webp",
     "highlights": [
-      "6.8\" LTPO OLED 120Hz, vòng LED HiLight",
-      "Chip Google Tensor G6 (3nm), RAM 16GB"
+      "6.8 inch LTPO OLED 120 Hz, vòng LED HiLight",
+      "Chip Google Tensor G6 (3 nm), RAM 16 GB"
     ],
     "rating": 4.9,
     "sold": "1,1k",
     "variants": [
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 31990000,
         "oldPrice": 33990000,
         "discount": "-6%"
       },
       {
-        "storage": "512GB",
+        "storage": "512 GB",
         "price": 35990000,
         "oldPrice": 37990000,
         "discount": "-5%"
       },
       {
-        "storage": "1TB",
+        "storage": "1 TB",
         "price": 41990000,
         "discount": ""
       }
     ],
     "specs": {
-      "screen": "6.8\" Super Actua LTPO OLED 1-120Hz",
-      "camera": "Chính 50MP OIS + Siêu rộng 48MP + Tele 48MP zoom quang 5x",
-      "chip": "Google Tensor G6 (3nm), RAM 16GB, Android 17",
-      "battery": "5.200 mAh (tham khảo), sạc nhanh 45W + sạc không dây Qi2.2",
+      "screen": "6.8 inch Super Actua LTPO OLED 1-120 Hz",
+      "camera": "Chính 50 MP OIS + Siêu rộng 48 MP + Tele 48 MP zoom quang 5x",
+      "chip": "Google Tensor G6 (3 nm), RAM 16 GB, Android 17",
+      "battery": "5200 mAh (tham khảo), sạc nhanh 45 W + sạc không dây Qi2.2",
       "os": "Android 17 (Gemini Intelligence)",
       "chipset": "Google Tensor G6 (3 nm)",
       "cpu": "7 nhân (1×4.11 GHz C1-Ultra + 4×3.38 GHz C1-Pro + 2×2.65 GHz C1-Pro)",
@@ -4778,11 +4778,11 @@
       ],
       "screenTech": "Super Actua LTPO OLED",
       "screenSize": "6.8 inch",
-      "refreshRate": "1-120Hz",
-      "batteryCapacity": "5.200 mAh (tham khảo)",
+      "refreshRate": "1-120 Hz",
+      "batteryCapacity": "5200 mAh (tham khảo)",
       "chargingPort": "USB Type-C",
       "chargingTech": [
-        "Sạc nhanh có dây 45W",
+        "Sạc nhanh có dây 45 W",
         "Sạc không dây Qi2.2"
       ],
       "security": "Chip bảo mật Titan M3",
@@ -4817,35 +4817,35 @@
     "badge": "Mới 2026",
     "image": "assets/images/phones/google-pixel/google-pixel-11-pro-canyon-mau-cam.webp",
     "highlights": [
-      "6.3\" LTPO OLED 120Hz, vòng LED HiLight",
-      "Chip Google Tensor G6 (3nm), RAM 16GB"
+      "6.3 inch LTPO OLED 120 Hz, vòng LED HiLight",
+      "Chip Google Tensor G6 (3 nm), RAM 16 GB"
     ],
     "rating": 4.9,
     "sold": "1,3k",
     "variants": [
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 26990000,
         "oldPrice": 28990000,
         "discount": "-7%"
       },
       {
-        "storage": "512GB",
+        "storage": "512 GB",
         "price": 30990000,
         "oldPrice": 32990000,
         "discount": "-6%"
       },
       {
-        "storage": "1TB",
+        "storage": "1 TB",
         "price": 36990000,
         "discount": ""
       }
     ],
     "specs": {
-      "screen": "6.3\" Super Actua LTPO OLED 1-120Hz",
-      "camera": "Chính 50MP OIS + Siêu rộng 48MP + Tele 48MP zoom quang 5x",
-      "chip": "Google Tensor G6 (3nm), RAM 16GB, Android 17",
-      "battery": "4.850 mAh, sạc nhanh có dây + sạc không dây Qi2.2",
+      "screen": "6.3 inch Super Actua LTPO OLED 1-120 Hz",
+      "camera": "Chính 50 MP OIS + Siêu rộng 48 MP + Tele 48 MP zoom quang 5x",
+      "chip": "Google Tensor G6 (3 nm), RAM 16 GB, Android 17",
+      "battery": "4850 mAh, sạc nhanh có dây + sạc không dây Qi2.2",
       "os": "Android 17 (Gemini Intelligence)",
       "chipset": "Google Tensor G6 (3 nm)",
       "cpu": "7 nhân (1×4.11 GHz C1-Ultra + 4×3.38 GHz C1-Pro + 2×2.65 GHz C1-Pro)",
@@ -4860,8 +4860,8 @@
       ],
       "screenTech": "Super Actua LTPO OLED",
       "screenSize": "6.3 inch",
-      "refreshRate": "1-120Hz",
-      "batteryCapacity": "4.850 mAh",
+      "refreshRate": "1-120 Hz",
+      "batteryCapacity": "4850 mAh",
       "chargingPort": "USB Type-C",
       "chargingTech": [
         "Sạc nhanh có dây",
@@ -4899,29 +4899,29 @@
     "badge": "Gemini AI",
     "image": "assets/images/phones/google-pixel/google-pixel-11-pistachio-mau-xanh.webp",
     "highlights": [
-      "6.3\" Actua OLED 120Hz, độ sáng 3.100 nits",
-      "Chip Google Tensor G6 (3nm), RAM 12GB"
+      "6.3 inch Actua OLED 120 Hz, độ sáng 3.100 nits",
+      "Chip Google Tensor G6 (3 nm), RAM 12 GB"
     ],
     "rating": 4.9,
     "sold": "1,8k",
     "variants": [
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 19990000,
         "oldPrice": 21990000,
         "discount": "-9%"
       },
       {
-        "storage": "512GB",
+        "storage": "512 GB",
         "price": 23990000,
         "discount": ""
       }
     ],
     "specs": {
-      "screen": "6.3\" Actua OLED 120Hz, độ sáng tối đa 3.100 nits",
-      "camera": "Chính 48MP OIS + Siêu rộng 13MP",
-      "chip": "Google Tensor G6 (3nm), RAM 12GB LPDDR5X, Android 17",
-      "battery": "4.985 mAh, sạc nhanh 30W + sạc không dây Qi2.2",
+      "screen": "6.3 inch Actua OLED 120 Hz, độ sáng tối đa 3.100 nits",
+      "camera": "Chính 48 MP OIS + Siêu rộng 13 MP",
+      "chip": "Google Tensor G6 (3 nm), RAM 12 GB LPDDR5X, Android 17",
+      "battery": "4985 mAh, sạc nhanh 30 W + sạc không dây Qi2.2",
       "os": "Android 17 (Gemini Intelligence)",
       "chipset": "Google Tensor G6 (3 nm)",
       "cpu": "7 nhân (1×4.11 GHz C1-Ultra + 4×3.38 GHz C1-Pro + 2×2.65 GHz C1-Pro)",
@@ -4935,12 +4935,12 @@
       ],
       "screenTech": "Actua OLED",
       "screenSize": "6.3 inch",
-      "refreshRate": "120Hz",
+      "refreshRate": "120 Hz",
       "maxBrightness": "3.100 nits",
-      "batteryCapacity": "4.985 mAh",
+      "batteryCapacity": "4985 mAh",
       "chargingPort": "USB Type-C",
       "chargingTech": [
-        "Sạc nhanh có dây 30W",
+        "Sạc nhanh có dây 30 W",
         "Sạc không dây Qi2.2"
       ],
       "security": "Chip bảo mật Titan M3",
@@ -4974,30 +4974,30 @@
     "badge": "Màn hình gập",
     "image": "assets/images/phones/google-pixel/pixel-10-pro-fold-xam.webp",
     "highlights": [
-      "Màn hình trong gập 8.0\" & ngoài 6.4\" OLED 120Hz",
-      "Chip Google Tensor G5 (3nm), RAM 16GB"
+      "Màn hình trong gập 8.0 inch & ngoài 6.4 inch OLED 120 Hz",
+      "Chip Google Tensor G5 (3 nm), RAM 16 GB"
     ],
     "rating": 4.9,
     "sold": "780",
     "variants": [
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 34990000,
         "oldPrice": 39990000,
         "discount": "-13%"
       },
       {
-        "storage": "512GB",
+        "storage": "512 GB",
         "price": 38990000,
         "oldPrice": 43990000,
         "discount": "-11%"
       }
     ],
     "specs": {
-      "screen": "Màn hình trong gập 8.0\" & màn hình ngoài 6.4\" OLED 120Hz",
-      "camera": "Chính 48MP OIS + Siêu rộng 10.5MP + Tele 10.8MP zoom quang 5x",
-      "chip": "Google Tensor G5 (3nm), RAM 16GB, Android 16",
-      "battery": "5.015 mAh, sạc nhanh 30W + sạc không dây Qi2",
+      "screen": "Màn hình trong gập 8.0 inch & màn hình ngoài 6.4 inch OLED 120 Hz",
+      "camera": "Chính 48 MP OIS + Siêu rộng 10.5 MP + Tele 10.8 MP zoom quang 5x",
+      "chip": "Google Tensor G5 (3 nm), RAM 16 GB, Android 16",
+      "battery": "5015 mAh, sạc nhanh 30 W + sạc không dây Qi2",
       "os": "Android 16 (hỗ trợ 7 năm cập nhật)",
       "chipset": "Google Tensor G5 (3 nm)",
       "gpu": "Imagination DXT-48-1536 (1100 MHz)",
@@ -5013,12 +5013,12 @@
         "Màn chính: 8.0 inch",
         "Màn phụ: 6.4 inch"
       ],
-      "screenTech": "OLED 120Hz",
-      "refreshRate": "120Hz",
-      "batteryCapacity": "5.015 mAh",
+      "screenTech": "OLED 120 Hz",
+      "refreshRate": "120 Hz",
+      "batteryCapacity": "5015 mAh",
       "chargingPort": "USB Type-C",
       "chargingTech": [
-        "Sạc nhanh có dây 30W",
+        "Sạc nhanh có dây 30 W",
         "Sạc không dây Qi2"
       ],
       "waterResistance": "IP68",
@@ -5051,30 +5051,30 @@
     "badge": "Gemini AI",
     "image": "assets/images/phones/google-pixel/pixel-10-pro-xl-1.webp",
     "highlights": [
-      "6.8\" Super Actua LTPO OLED 120Hz",
-      "Chip Google Tensor G5 (3nm), RAM 16GB"
+      "6.8 inch Super Actua LTPO OLED 120 Hz",
+      "Chip Google Tensor G5 (3 nm), RAM 16 GB"
     ],
     "rating": 4.9,
     "sold": "2,6k",
     "variants": [
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 19200000,
         "oldPrice": 24990000,
         "discount": "-23%"
       },
       {
-        "storage": "512GB",
+        "storage": "512 GB",
         "price": 23490000,
         "oldPrice": 28990000,
         "discount": "-19%"
       }
     ],
     "specs": {
-      "screen": "6.8\" Super Actua LTPO OLED 1-120Hz",
-      "camera": "Chính 50MP OIS + Siêu rộng 48MP + Tele 48MP zoom quang 5x",
-      "chip": "Google Tensor G5 (3nm), RAM 16GB, Android 16",
-      "battery": "5.200 mAh, sạc nhanh 45W + sạc không dây Qi2",
+      "screen": "6.8 inch Super Actua LTPO OLED 1-120 Hz",
+      "camera": "Chính 50 MP OIS + Siêu rộng 48 MP + Tele 48 MP zoom quang 5x",
+      "chip": "Google Tensor G5 (3 nm), RAM 16 GB, Android 16",
+      "battery": "5200 mAh, sạc nhanh 45 W + sạc không dây Qi2",
       "os": "Android 16 (hỗ trợ 7 năm cập nhật)",
       "chipset": "Google Tensor G5 (3 nm)",
       "gpu": "Imagination DXT-48-1536 (1100 MHz)",
@@ -5088,11 +5088,11 @@
       ],
       "screenTech": "Super Actua LTPO OLED",
       "screenSize": "6.8 inch",
-      "refreshRate": "1-120Hz",
-      "batteryCapacity": "5.200 mAh",
+      "refreshRate": "1-120 Hz",
+      "batteryCapacity": "5200 mAh",
       "chargingPort": "USB Type-C",
       "chargingTech": [
-        "Sạc nhanh có dây 45W",
+        "Sạc nhanh có dây 45 W",
         "Sạc không dây Qi2"
       ],
       "waterResistance": "IP68",
@@ -5125,35 +5125,35 @@
     "badge": "Gemini AI",
     "image": "assets/images/phones/google-pixel/pixel-10-pro.webp",
     "highlights": [
-      "6.3\" Super Actua LTPO OLED 120Hz",
-      "Chip Google Tensor G5 (3nm), RAM 16GB"
+      "6.3 inch Super Actua LTPO OLED 120 Hz",
+      "Chip Google Tensor G5 (3 nm), RAM 16 GB"
     ],
     "rating": 4.9,
     "sold": "2,1k",
     "variants": [
       {
-        "storage": "128GB",
+        "storage": "128 GB",
         "price": 17700000,
         "oldPrice": 21990000,
         "discount": "-20%"
       },
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 19990000,
         "oldPrice": 24490000,
         "discount": "-18%"
       },
       {
-        "storage": "512GB",
+        "storage": "512 GB",
         "price": 23990000,
         "discount": ""
       }
     ],
     "specs": {
-      "screen": "6.3\" Super Actua LTPO OLED 1-120Hz",
-      "camera": "Chính 50MP OIS + Siêu rộng 48MP + Tele 48MP zoom quang 5x",
-      "chip": "Google Tensor G5 (3nm), RAM 16GB, Android 16",
-      "battery": "4.870 mAh, sạc nhanh 30W + sạc không dây Qi2",
+      "screen": "6.3 inch Super Actua LTPO OLED 1-120 Hz",
+      "camera": "Chính 50 MP OIS + Siêu rộng 48 MP + Tele 48 MP zoom quang 5x",
+      "chip": "Google Tensor G5 (3 nm), RAM 16 GB, Android 16",
+      "battery": "4870 mAh, sạc nhanh 30 W + sạc không dây Qi2",
       "os": "Android 16 (hỗ trợ 7 năm cập nhật)",
       "chipset": "Google Tensor G5 (3 nm)",
       "gpu": "Imagination DXT-48-1536 (1100 MHz)",
@@ -5167,11 +5167,11 @@
       ],
       "screenTech": "Super Actua LTPO OLED",
       "screenSize": "6.3 inch",
-      "refreshRate": "1-120Hz",
-      "batteryCapacity": "4.870 mAh",
+      "refreshRate": "1-120 Hz",
+      "batteryCapacity": "4870 mAh",
       "chargingPort": "USB Type-C",
       "chargingTech": [
-        "Sạc nhanh có dây 30W",
+        "Sạc nhanh có dây 30 W",
         "Sạc không dây Qi2"
       ],
       "waterResistance": "IP68",
@@ -5204,30 +5204,30 @@
     "badge": "Gemini AI",
     "image": "assets/images/phones/google-pixel/pixel-10.webp",
     "highlights": [
-      "6.3\" Actua OLED 120Hz, sạc từ tính Qi2",
-      "Chip Google Tensor G5 (3nm), 3 camera sau"
+      "6.3 inch Actua OLED 120 Hz, sạc từ tính Qi2",
+      "Chip Google Tensor G5 (3 nm), 3 camera sau"
     ],
     "rating": 4.8,
     "sold": "3,2k",
     "variants": [
       {
-        "storage": "128GB",
+        "storage": "128 GB",
         "price": 14100000,
         "oldPrice": 17990000,
         "discount": "-22%"
       },
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 16490000,
         "oldPrice": 19990000,
         "discount": "-18%"
       }
     ],
     "specs": {
-      "screen": "6.3\" Actua OLED 120Hz, độ sáng tối đa 3.000 nits",
-      "camera": "Chính 48MP OIS + Siêu rộng 13MP + Tele 10.8MP zoom quang 5x",
-      "chip": "Google Tensor G5 (3nm), RAM 12GB, Android 16",
-      "battery": "4.970 mAh, sạc nhanh 30W + sạc không dây Qi2",
+      "screen": "6.3 inch Actua OLED 120 Hz, độ sáng tối đa 3.000 nits",
+      "camera": "Chính 48 MP OIS + Siêu rộng 13 MP + Tele 10.8 MP zoom quang 5x",
+      "chip": "Google Tensor G5 (3 nm), RAM 12 GB, Android 16",
+      "battery": "4970 mAh, sạc nhanh 30 W + sạc không dây Qi2",
       "os": "Android 16 (hỗ trợ 7 năm cập nhật)",
       "chipset": "Google Tensor G5 (3 nm)",
       "gpu": "Imagination DXT-48-1536 (1100 MHz)",
@@ -5241,12 +5241,12 @@
       ],
       "screenTech": "Actua OLED",
       "screenSize": "6.3 inch",
-      "refreshRate": "120Hz",
+      "refreshRate": "120 Hz",
       "maxBrightness": "3.000 nits",
-      "batteryCapacity": "4.970 mAh",
+      "batteryCapacity": "4970 mAh",
       "chargingPort": "USB Type-C",
       "chargingTech": [
-        "Sạc nhanh có dây 30W",
+        "Sạc nhanh có dây 30 W",
         "Sạc không dây từ tính Qi2 (Pixelsnap)"
       ],
       "waterResistance": "IP68",
@@ -5279,30 +5279,30 @@
     "badge": "Mới 2026",
     "image": "assets/images/phones/google-pixel/pixel-10a.webp",
     "highlights": [
-      "6.3\" Actua pOLED 120Hz, sáng 3.000 nits",
-      "Pin 5.100 mAh, kháng nước IP68"
+      "6.3 inch Actua pOLED 120 Hz, sáng 3.000 nits",
+      "Pin 5100 mAh, kháng nước IP68"
     ],
     "rating": 4.8,
     "sold": "1,9k",
     "variants": [
       {
-        "storage": "128GB",
+        "storage": "128 GB",
         "price": 11700000,
         "oldPrice": 13490000,
         "discount": "-13%"
       },
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 13690000,
         "oldPrice": 15490000,
         "discount": "-12%"
       }
     ],
     "specs": {
-      "screen": "6.3\" Actua pOLED FHD+ 120Hz, Gorilla Glass 7i",
-      "camera": "Chính 48MP OIS + Siêu rộng 13MP, Selfie 13MP",
-      "chip": "Google Tensor G4, RAM 8GB LPDDR5X, Android 16",
-      "battery": "5.100 mAh, sạc nhanh 30W + sạc không dây Qi",
+      "screen": "6.3 inch Actua pOLED FHD+ 120 Hz, Gorilla Glass 7i",
+      "camera": "Chính 48 MP OIS + Siêu rộng 13 MP, Selfie 13 MP",
+      "chip": "Google Tensor G4, RAM 8 GB LPDDR5X, Android 16",
+      "battery": "5100 mAh, sạc nhanh 30 W + sạc không dây Qi",
       "os": "Android 16 (hỗ trợ 7 năm cập nhật)",
       "chipset": "Google Tensor G4",
       "ram": "8 GB LPDDR5X",
@@ -5316,13 +5316,13 @@
       "screenTech": "Actua pOLED",
       "screenResolution": "1080 × 2424 pixels (~422 ppi)",
       "screenSize": "6.3 inch",
-      "refreshRate": "60-120Hz",
+      "refreshRate": "60-120 Hz",
       "maxBrightness": "3.000 nits (tối đa)",
       "screenGlass": "Corning Gorilla Glass 7i",
-      "batteryCapacity": "5.100 mAh",
+      "batteryCapacity": "5100 mAh",
       "chargingPort": "USB Type-C",
       "chargingTech": [
-        "Sạc nhanh có dây 30W / 45W PPS",
+        "Sạc nhanh có dây 30 W / 45 W PPS",
         "Sạc không dây chuẩn Qi"
       ],
       "security": "Chip bảo mật Titan M2",
@@ -5355,35 +5355,35 @@
     "badge": "Bán chạy",
     "image": "assets/images/phones/google-pixel/Google-Pixel-9-Pro-XL-Den.webp",
     "highlights": [
-      "6.8\" Super Actua LTPO OLED 120Hz",
-      "Chip Google Tensor G4, RAM 16GB"
+      "6.8 inch Super Actua LTPO OLED 120 Hz",
+      "Chip Google Tensor G4, RAM 16 GB"
     ],
     "rating": 4.9,
     "sold": "4,5k",
     "variants": [
       {
-        "storage": "128GB",
+        "storage": "128 GB",
         "price": 14900000,
         "oldPrice": 21990000,
         "discount": "-32%"
       },
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 18500000,
         "oldPrice": 24990000,
         "discount": "-26%"
       },
       {
-        "storage": "512GB",
+        "storage": "512 GB",
         "price": 21490000,
         "discount": ""
       }
     ],
     "specs": {
-      "screen": "6.8\" Super Actua LTPO OLED 1-120Hz, 3.000 nits",
-      "camera": "Chính 50MP OIS + Siêu rộng 48MP + Tele 48MP zoom quang 5x",
-      "chip": "Google Tensor G4 (4nm), RAM 16GB, Android 14 (nâng cấp 7 năm)",
-      "battery": "5.060 mAh, sạc nhanh 37W + sạc không dây 23W",
+      "screen": "6.8 inch Super Actua LTPO OLED 1-120 Hz, 3.000 nits",
+      "camera": "Chính 50 MP OIS + Siêu rộng 48 MP + Tele 48 MP zoom quang 5x",
+      "chip": "Google Tensor G4 (4 nm), RAM 16 GB, Android 14 (nâng cấp 7 năm)",
+      "battery": "5060 mAh, sạc nhanh 37 W + sạc không dây 23 W",
       "os": "Android 14 (hỗ trợ 7 năm cập nhật)",
       "chipset": "Google Tensor G4 (4 nm)",
       "gpu": "ARM Mali-G715 MP7 (940 MHz)",
@@ -5397,13 +5397,13 @@
       ],
       "screenTech": "Super Actua LTPO OLED",
       "screenSize": "6.8 inch",
-      "refreshRate": "1-120Hz",
+      "refreshRate": "1-120 Hz",
       "maxBrightness": "3.000 nits",
-      "batteryCapacity": "5.060 mAh",
+      "batteryCapacity": "5060 mAh",
       "chargingPort": "USB Type-C",
       "chargingTech": [
-        "Sạc nhanh có dây 37W",
-        "Sạc không dây 23W"
+        "Sạc nhanh có dây 37 W",
+        "Sạc không dây 23 W"
       ],
       "waterResistance": "IP68",
       "wifi": "Wi-Fi 7 (tri-band)",
@@ -5438,30 +5438,30 @@
     "badge": "Flagship nhỏ gọn",
     "image": "assets/images/phones/google-pixel/Google-Pixel-9-Pro-Ghi.webp",
     "highlights": [
-      "6.3\" Super Actua LTPO OLED 120Hz",
-      "Camera Pro 50MP + 48MP + Tele 48MP 5x"
+      "6.3 inch Super Actua LTPO OLED 120 Hz",
+      "Camera Pro 50 MP + 48 MP + Tele 48 MP 5x"
     ],
     "rating": 4.9,
     "sold": "3,8k",
     "variants": [
       {
-        "storage": "128GB",
+        "storage": "128 GB",
         "price": 14200000,
         "oldPrice": 19990000,
         "discount": "-29%"
       },
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 16890000,
         "oldPrice": 22490000,
         "discount": "-25%"
       }
     ],
     "specs": {
-      "screen": "6.3\" Super Actua LTPO OLED 1-120Hz, 3.000 nits",
-      "camera": "Chính 50MP OIS + Siêu rộng 48MP + Tele 48MP zoom quang 5x",
-      "chip": "Google Tensor G4 (4nm), RAM 16GB, Android 14 (nâng cấp 7 năm)",
-      "battery": "4.700 mAh, sạc nhanh 27W + sạc không dây 21W",
+      "screen": "6.3 inch Super Actua LTPO OLED 1-120 Hz, 3.000 nits",
+      "camera": "Chính 50 MP OIS + Siêu rộng 48 MP + Tele 48 MP zoom quang 5x",
+      "chip": "Google Tensor G4 (4 nm), RAM 16 GB, Android 14 (nâng cấp 7 năm)",
+      "battery": "4700 mAh, sạc nhanh 27 W + sạc không dây 21 W",
       "os": "Android 14 (hỗ trợ 7 năm cập nhật)",
       "chipset": "Google Tensor G4 (4 nm)",
       "gpu": "ARM Mali-G715 MP7 (940 MHz)",
@@ -5475,13 +5475,13 @@
       ],
       "screenTech": "Super Actua LTPO OLED",
       "screenSize": "6.3 inch",
-      "refreshRate": "1-120Hz",
+      "refreshRate": "1-120 Hz",
       "maxBrightness": "3.000 nits",
-      "batteryCapacity": "4.700 mAh",
+      "batteryCapacity": "4700 mAh",
       "chargingPort": "USB Type-C",
       "chargingTech": [
-        "Sạc nhanh có dây 27W",
-        "Sạc không dây 21W"
+        "Sạc nhanh có dây 27 W",
+        "Sạc không dây 21 W"
       ],
       "waterResistance": "IP68",
       "wifi": "Wi-Fi 7 (tri-band)",
@@ -5516,30 +5516,30 @@
     "badge": "Gemini AI",
     "image": "assets/images/phones/google-pixel/Google-Pixel-9-den.webp",
     "highlights": [
-      "6.3\" Actua OLED 120Hz, Gorilla Glass Victus 2",
-      "Chip Google Tensor G4, RAM 12GB"
+      "6.3 inch Actua OLED 120 Hz, Gorilla Glass Victus 2",
+      "Chip Google Tensor G4, RAM 12 GB"
     ],
     "rating": 4.8,
     "sold": "5,1k",
     "variants": [
       {
-        "storage": "128GB",
+        "storage": "128 GB",
         "price": 11700000,
         "oldPrice": 16490000,
         "discount": "-29%"
       },
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 14300000,
         "oldPrice": 18490000,
         "discount": "-23%"
       }
     ],
     "specs": {
-      "screen": "6.3\" Actua OLED 120Hz, độ sáng tối đa 2.700 nits",
-      "camera": "Chính 50MP OIS + Siêu rộng 48MP, Selfie 10.5MP",
-      "chip": "Google Tensor G4 (4nm), RAM 12GB, Android 14 (nâng cấp 7 năm)",
-      "battery": "4.700 mAh, sạc nhanh 27W + sạc không dây 15W",
+      "screen": "6.3 inch Actua OLED 120 Hz, độ sáng tối đa 2.700 nits",
+      "camera": "Chính 50 MP OIS + Siêu rộng 48 MP, Selfie 10.5 MP",
+      "chip": "Google Tensor G4 (4 nm), RAM 12 GB, Android 14 (nâng cấp 7 năm)",
+      "battery": "4700 mAh, sạc nhanh 27 W + sạc không dây 15 W",
       "os": "Android 14 (hỗ trợ 7 năm cập nhật)",
       "chipset": "Google Tensor G4 (4 nm)",
       "gpu": "ARM Mali-G715 MP7 (940 MHz)",
@@ -5553,14 +5553,14 @@
       "frontCamera": "10.5 MP",
       "screenTech": "Actua OLED",
       "screenSize": "6.3 inch",
-      "refreshRate": "120Hz",
+      "refreshRate": "120 Hz",
       "maxBrightness": "2.700 nits",
       "screenGlass": "Corning Gorilla Glass Victus 2",
-      "batteryCapacity": "4.700 mAh",
+      "batteryCapacity": "4700 mAh",
       "chargingPort": "USB Type-C",
       "chargingTech": [
-        "Sạc nhanh có dây 27W",
-        "Sạc không dây 15W"
+        "Sạc nhanh có dây 27 W",
+        "Sạc không dây 15 W"
       ],
       "waterResistance": "IP68",
       "wifi": "Wi-Fi 7 (tri-band)",
@@ -5590,30 +5590,30 @@
     "badge": "Bán chạy",
     "image": "assets/images/phones/google-pixel/Google-Pixel-9a-tim.webp",
     "highlights": [
-      "6.3\" Actua pOLED 120Hz, 2.700 nits",
-      "Chip Google Tensor G4, pin 5.100 mAh"
+      "6.3 inch Actua pOLED 120 Hz, 2.700 nits",
+      "Chip Google Tensor G4, pin 5100 mAh"
     ],
     "rating": 4.8,
     "sold": "3,4k",
     "variants": [
       {
-        "storage": "128GB",
+        "storage": "128 GB",
         "price": 9500000,
         "oldPrice": 11990000,
         "discount": "-21%"
       },
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 11490000,
         "oldPrice": 13490000,
         "discount": "-15%"
       }
     ],
     "specs": {
-      "screen": "6.3\" Actua pOLED FHD+ 120Hz, độ sáng 2.700 nits",
-      "camera": "Chính 48MP OIS + Siêu rộng 13MP, Selfie 13MP",
-      "chip": "Google Tensor G4 (4nm), RAM 8GB, Android 15 (nâng cấp 7 năm)",
-      "battery": "5.100 mAh, sạc nhanh 23W + sạc không dây Qi",
+      "screen": "6.3 inch Actua pOLED FHD+ 120 Hz, độ sáng 2.700 nits",
+      "camera": "Chính 48 MP OIS + Siêu rộng 13 MP, Selfie 13 MP",
+      "chip": "Google Tensor G4 (4 nm), RAM 8 GB, Android 15 (nâng cấp 7 năm)",
+      "battery": "5100 mAh, sạc nhanh 23 W + sạc không dây Qi",
       "os": "Android 15 (hỗ trợ 7 năm cập nhật)",
       "chipset": "Google Tensor G4 (4 nm)",
       "gpu": "ARM Mali-G715 MP7",
@@ -5627,12 +5627,12 @@
       "frontCamera": "13 MP",
       "screenTech": "Actua pOLED",
       "screenSize": "6.3 inch",
-      "refreshRate": "120Hz",
+      "refreshRate": "120 Hz",
       "maxBrightness": "2.700 nits",
-      "batteryCapacity": "5.100 mAh",
+      "batteryCapacity": "5100 mAh",
       "chargingPort": "USB Type-C",
       "chargingTech": [
-        "Sạc nhanh có dây 23W",
+        "Sạc nhanh có dây 23 W",
         "Sạc không dây chuẩn Qi"
       ],
       "waterResistance": "IP68",
@@ -5662,38 +5662,38 @@
     "name": "OnePlus 16",
     "brand": "OnePlus",
     "series": "OnePlus Flagship",
-    "badge": "Màn hình 185Hz",
+    "badge": "Màn hình 185 Hz",
     "image": "assets/images/phones/oneplus/oneplus-16-4.webp",
     "highlights": [
-      "6.78\" LTPO OLED 1.5K 185Hz",
-      "Snapdragon 8 Elite Gen 6 (2nm), pin 9.000mAh"
+      "6.78 inch LTPO OLED 1.5K 185 Hz",
+      "Snapdragon 8 Elite Gen 6 (2 nm), pin 9000 mAh"
     ],
     "rating": 5,
     "sold": "1,6k",
     "variants": [
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 21990000,
         "oldPrice": 23990000,
         "discount": "-8%"
       },
       {
-        "storage": "512GB",
+        "storage": "512 GB",
         "price": 25490000,
         "oldPrice": 27490000,
         "discount": "-7%"
       },
       {
-        "storage": "1TB",
+        "storage": "1 TB",
         "price": 30990000,
         "discount": ""
       }
     ],
     "specs": {
-      "screen": "6.78\" BOE LTPO OLED 1.5K 165Hz/185Hz, 3840Hz PWM",
-      "camera": "Chính 200MP OIS + Siêu rộng 50MP + Tele tiềm vọng 50MP 3x, Selfie 50MP",
-      "chip": "Snapdragon 8 Elite Gen 6 (2nm), RAM 12GB/16GB LPDDR5X, Android 17 / ColorOS 17",
-      "battery": "9.000 mAh Silicon-Carbon, sạc nhanh 100W + sạc không dây 50W",
+      "screen": "6.78 inch BOE LTPO OLED 1.5K 165 Hz/185 Hz, 3840 Hz PWM",
+      "camera": "Chính 200 MP OIS + Siêu rộng 50 MP + Tele tiềm vọng 50 MP 3x, Selfie 50 MP",
+      "chip": "Snapdragon 8 Elite Gen 6 (2 nm), RAM 12 GB/16 GB LPDDR5X, Android 17 / ColorOS 17",
+      "battery": "9000 mAh Silicon-Carbon, sạc nhanh 100 W + sạc không dây 50 W",
       "os": "Android 17, ColorOS 17",
       "chipset": "Qualcomm Snapdragon 8 Elite Extreme Gen 6 (2 nm)",
       "cpu": "CPU toàn nhân lớn thế hệ 4, xung nhịp tối đa 5.0 GHz",
@@ -5706,16 +5706,16 @@
         "Tele tiềm vọng 50 MP zoom quang 3x"
       ],
       "frontCamera": "50 MP",
-      "screenTech": "BOE Oriental Screen LTPO OLED 4, làm mờ PWM 3840Hz",
+      "screenTech": "BOE Oriental Screen LTPO OLED 4, làm mờ PWM 3840 Hz",
       "screenResolution": "1272 × 2772 pixels (1.5K)",
       "screenSize": "6.78 inch",
-      "refreshRate": "165Hz (hỗ trợ đến 185Hz trong một số game)",
-      "batteryCapacity": "9.000 mAh",
+      "refreshRate": "165 Hz (hỗ trợ đến 185 Hz trong một số game)",
+      "batteryCapacity": "9000 mAh",
       "batteryType": "Pin Glacier Silicon-Carbon",
       "chargingPort": "USB Type-C",
       "chargingTech": [
-        "Sạc nhanh có dây 100W",
-        "Sạc không dây 50W",
+        "Sạc nhanh có dây 100 W",
+        "Sạc không dây 50 W",
         "Hỗ trợ sạc nhánh"
       ],
       "waterResistance": "IP66 / IP68 / IP69 / IP69K",
@@ -5746,35 +5746,35 @@
     "badge": "Flagship nhỏ gọn",
     "image": "assets/images/phones/oneplus/oneplus-15t.webp",
     "highlights": [
-      "6.32\" AMOLED 1.5K 165Hz viền siêu mỏng",
-      "Snapdragon 8 Elite Gen 5, pin 7.500mAh"
+      "6.32 inch AMOLED 1.5K 165 Hz viền siêu mỏng",
+      "Snapdragon 8 Elite Gen 5, pin 7500 mAh"
     ],
     "rating": 4.9,
     "sold": "2,3k",
     "variants": [
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 15990000,
         "oldPrice": 17490000,
         "discount": "-9%"
       },
       {
-        "storage": "512GB",
+        "storage": "512 GB",
         "price": 18490000,
         "oldPrice": 19990000,
         "discount": "-8%"
       },
       {
-        "storage": "1TB",
+        "storage": "1 TB",
         "price": 21490000,
         "discount": ""
       }
     ],
     "specs": {
-      "screen": "6.32\" AMOLED 1.5K 165Hz, viền đối xứng siêu mỏng",
-      "camera": "Chính 50MP OIS + Tele tiềm vọng 50MP",
-      "chip": "Snapdragon 8 Elite Gen 5 (3nm), RAM 12GB/16GB, Android 16 / ColorOS 16",
-      "battery": "7.500 mAh Silicon-Carbon, sạc nhanh 100W",
+      "screen": "6.32 inch AMOLED 1.5K 165 Hz, viền đối xứng siêu mỏng",
+      "camera": "Chính 50 MP OIS + Tele tiềm vọng 50 MP",
+      "chip": "Snapdragon 8 Elite Gen 5 (3 nm), RAM 12 GB/16 GB, Android 16 / ColorOS 16",
+      "battery": "7500 mAh Silicon-Carbon, sạc nhanh 100 W",
       "os": "Android 16, ColorOS 16",
       "chipset": "Qualcomm Snapdragon 8 Elite Gen 5 (3 nm)",
       "ram": "12 GB / 16 GB",
@@ -5786,11 +5786,11 @@
       ],
       "screenTech": "AMOLED 1.5K, viền đối xứng siêu mỏng",
       "screenSize": "6.32 inch",
-      "refreshRate": "165Hz",
-      "batteryCapacity": "7.500 mAh",
+      "refreshRate": "165 Hz",
+      "batteryCapacity": "7500 mAh",
       "batteryType": "Pin Glacier Silicon-Carbon",
       "chargingPort": "USB Type-C",
-      "chargingTech": "Sạc nhanh có dây 100W",
+      "chargingTech": "Sạc nhanh có dây 100 W",
       "releaseDate": "03/2026",
       "network": "Hỗ trợ 5G"
     },
@@ -5814,38 +5814,38 @@
     "name": "OnePlus 15",
     "brand": "OnePlus",
     "series": "OnePlus Flagship",
-    "badge": "Pin 7.300mAh",
+    "badge": "Pin 7300 mAh",
     "image": "assets/images/phones/oneplus/oneplus-15.webp",
     "highlights": [
-      "6.78\" LTPO AMOLED 165Hz",
-      "Snapdragon 8 Elite Gen 5, pin 7.300mAh"
+      "6.78 inch LTPO AMOLED 165 Hz",
+      "Snapdragon 8 Elite Gen 5, pin 7300 mAh"
     ],
     "rating": 4.9,
     "sold": "3,7k",
     "variants": [
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 17990000,
         "oldPrice": 19990000,
         "discount": "-10%"
       },
       {
-        "storage": "512GB",
+        "storage": "512 GB",
         "price": 20490000,
         "oldPrice": 22490000,
         "discount": "-9%"
       },
       {
-        "storage": "1TB",
+        "storage": "1 TB",
         "price": 23990000,
         "discount": ""
       }
     ],
     "specs": {
-      "screen": "6.78\" LTPO AMOLED 1-120Hz (hỗ trợ 165Hz), viền 1.15mm",
-      "camera": "Chính 50MP OIS + Siêu rộng 50MP + Tele tiềm vọng 50MP 3x",
-      "chip": "Snapdragon 8 Elite Gen 5 (3nm), RAM 12GB/16GB LPDDR5X, Android 16 / OxygenOS 16",
-      "battery": "7.300 mAh Silicon-Carbon, sạc nhanh 120W + sạc không dây 50W",
+      "screen": "6.78 inch LTPO AMOLED 1-120 Hz (hỗ trợ 165 Hz), viền 1.15 mm",
+      "camera": "Chính 50 MP OIS + Siêu rộng 50 MP + Tele tiềm vọng 50 MP 3x",
+      "chip": "Snapdragon 8 Elite Gen 5 (3 nm), RAM 12 GB/16 GB LPDDR5X, Android 16 / OxygenOS 16",
+      "battery": "7300 mAh Silicon-Carbon, sạc nhanh 120 W + sạc không dây 50 W",
       "os": "Android 16, OxygenOS 16",
       "chipset": "Qualcomm Snapdragon 8 Elite Gen 5 (3 nm)",
       "gpu": "Adreno 840",
@@ -5859,13 +5859,13 @@
       ],
       "screenTech": "LTPO AMOLED, viền siêu mỏng 1.15 mm",
       "screenSize": "6.78 inch",
-      "refreshRate": "1-120Hz (hỗ trợ 165Hz khi chơi game)",
-      "batteryCapacity": "7.300 mAh",
+      "refreshRate": "1-120 Hz (hỗ trợ 165 Hz khi chơi game)",
+      "batteryCapacity": "7300 mAh",
       "batteryType": "Pin kép Silicon-Carbon",
       "chargingPort": "USB Type-C",
       "chargingTech": [
-        "Sạc nhanh có dây 120W",
-        "Sạc không dây 50W"
+        "Sạc nhanh có dây 120 W",
+        "Sạc không dây 50 W"
       ],
       "network": "Hỗ trợ 5G"
     },
@@ -5892,30 +5892,30 @@
     "badge": "Flagship nhỏ gọn",
     "image": "assets/images/phones/oneplus/oneplus-13t-1.webp",
     "highlights": [
-      "6.32\" LTPO AMOLED 1.5K 120Hz, nặng 185g",
-      "Snapdragon 8 Elite, pin 6.260mAh"
+      "6.32 inch LTPO AMOLED 1.5K 120 Hz, nặng 185 g",
+      "Snapdragon 8 Elite, pin 6260 mAh"
     ],
     "rating": 4.9,
     "sold": "4,2k",
     "variants": [
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 11990000,
         "oldPrice": 13990000,
         "discount": "-14%"
       },
       {
-        "storage": "512GB",
+        "storage": "512 GB",
         "price": 13990000,
         "oldPrice": 15990000,
         "discount": "-13%"
       }
     ],
     "specs": {
-      "screen": "6.32\" LTPO AMOLED 1.5K 120Hz, độ sáng cao",
-      "camera": "Chính 50MP OIS + Tele 50MP 2x, Selfie 16MP",
-      "chip": "Snapdragon 8 Elite (3nm), RAM 12GB/16GB, Android 15 / ColorOS 15",
-      "battery": "6.260 mAh Silicon-Carbon, sạc nhanh 80W + sạc nhánh",
+      "screen": "6.32 inch LTPO AMOLED 1.5K 120 Hz, độ sáng cao",
+      "camera": "Chính 50 MP OIS + Tele 50 MP 2x, Selfie 16 MP",
+      "chip": "Snapdragon 8 Elite (3 nm), RAM 12 GB/16 GB, Android 15 / ColorOS 15",
+      "battery": "6260 mAh Silicon-Carbon, sạc nhanh 80 W + sạc nhánh",
       "os": "Android 15, ColorOS 15",
       "chipset": "Qualcomm Snapdragon 8 Elite (3 nm)",
       "ram": "12 GB / 16 GB",
@@ -5928,12 +5928,12 @@
       "frontCamera": "16 MP",
       "screenTech": "LTPO AMOLED",
       "screenSize": "6.32 inch",
-      "refreshRate": "120Hz",
-      "batteryCapacity": "6.260 mAh",
+      "refreshRate": "120 Hz",
+      "batteryCapacity": "6260 mAh",
       "batteryType": "Pin Silicon-Carbon",
       "chargingPort": "USB Type-C",
       "chargingTech": [
-        "Sạc nhanh có dây 80W",
+        "Sạc nhanh có dây 80 W",
         "Hỗ trợ sạc nhánh"
       ],
       "waterResistance": "IP65",
@@ -5964,35 +5964,35 @@
     "badge": "Camera Hasselblad",
     "image": "assets/images/phones/oneplus/oneplus-13-11.webp",
     "highlights": [
-      "6.82\" LTPO AMOLED 2K 120Hz",
-      "Snapdragon 8 Elite, 3 camera Hasselblad 50MP"
+      "6.82 inch LTPO AMOLED 2K 120 Hz",
+      "Snapdragon 8 Elite, 3 camera Hasselblad 50 MP"
     ],
     "rating": 4.9,
     "sold": "6,8k",
     "variants": [
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 14490000,
         "oldPrice": 17990000,
         "discount": "-19%"
       },
       {
-        "storage": "512GB",
+        "storage": "512 GB",
         "price": 16990000,
         "oldPrice": 20490000,
         "discount": "-17%"
       },
       {
-        "storage": "1TB",
+        "storage": "1 TB",
         "price": 19990000,
         "discount": ""
       }
     ],
     "specs": {
-      "screen": "6.82\" LTPO AMOLED 2K (3168×1440) 120Hz, 4.500 nits",
-      "camera": "Camera Hasselblad: Chính 50MP OIS + Siêu rộng 50MP + Tele tiềm vọng 50MP 3x",
-      "chip": "Snapdragon 8 Elite (3nm), RAM 12GB/16GB/24GB, Android 15 / OxygenOS 15",
-      "battery": "6.000 mAh Silicon-Carbon, sạc nhanh 100W + sạc không dây 50W",
+      "screen": "6.82 inch LTPO AMOLED 2K (3168×1440) 120 Hz, 4.500 nits",
+      "camera": "Camera Hasselblad: Chính 50 MP OIS + Siêu rộng 50 MP + Tele tiềm vọng 50 MP 3x",
+      "chip": "Snapdragon 8 Elite (3 nm), RAM 12 GB/16 GB/24 GB, Android 15 / OxygenOS 15",
+      "battery": "6000 mAh Silicon-Carbon, sạc nhanh 100 W + sạc không dây 50 W",
       "os": "Android 15, OxygenOS 15",
       "chipset": "Qualcomm Snapdragon 8 Elite (3 nm)",
       "ram": "12 GB / 16 GB / 24 GB",
@@ -6006,14 +6006,14 @@
       "screenTech": "LTPO AMOLED",
       "screenResolution": "1440 × 3168 pixels (2K)",
       "screenSize": "6.82 inch",
-      "refreshRate": "120Hz",
+      "refreshRate": "120 Hz",
       "maxBrightness": "4.500 nits",
-      "batteryCapacity": "6.000 mAh",
+      "batteryCapacity": "6000 mAh",
       "batteryType": "Pin Silicon-Carbon",
       "chargingPort": "USB Type-C",
       "chargingTech": [
-        "Sạc nhanh có dây 100W",
-        "Sạc không dây 50W"
+        "Sạc nhanh có dây 100 W",
+        "Sạc không dây 50 W"
       ],
       "network": "Hỗ trợ 5G"
     },
@@ -6040,35 +6040,35 @@
     "badge": "Quạt tản nhiệt",
     "image": "assets/images/phones/oneplus/oneplus-ace-7-pro.webp",
     "highlights": [
-      "6.78\" LTPO AMOLED 1.5K 185Hz, quạt tản nhiệt chủ động",
-      "Snapdragon 8 Elite Gen 5, pin 9.000mAh"
+      "6.78 inch LTPO AMOLED 1.5K 185 Hz, quạt tản nhiệt chủ động",
+      "Snapdragon 8 Elite Gen 5, pin 9000 mAh"
     ],
     "rating": 5,
     "sold": "1,4k",
     "variants": [
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 18490000,
         "oldPrice": 19990000,
         "discount": "-8%"
       },
       {
-        "storage": "512GB",
+        "storage": "512 GB",
         "price": 20990000,
         "oldPrice": 22490000,
         "discount": "-7%"
       },
       {
-        "storage": "1TB",
+        "storage": "1 TB",
         "price": 23490000,
         "discount": ""
       }
     ],
     "specs": {
-      "screen": "6.78\" LTPO AMOLED 1.5K 185Hz, 3840Hz PWM",
-      "camera": "Chính 200MP OIS + Tele tiềm vọng 50MP 3.5x + Siêu rộng 8MP",
-      "chip": "Snapdragon 8 Elite Gen 5 (3nm), quạt tản nhiệt chủ động, RAM 12GB/16GB, Android 17 / ColorOS 17",
-      "battery": "9.000 mAh Silicon-Carbon, sạc nhanh 100W + sạc nhánh",
+      "screen": "6.78 inch LTPO AMOLED 1.5K 185 Hz, 3840 Hz PWM",
+      "camera": "Chính 200 MP OIS + Tele tiềm vọng 50 MP 3.5x + Siêu rộng 8 MP",
+      "chip": "Snapdragon 8 Elite Gen 5 (3 nm), quạt tản nhiệt chủ động, RAM 12 GB/16 GB, Android 17 / ColorOS 17",
+      "battery": "9000 mAh Silicon-Carbon, sạc nhanh 100 W + sạc nhánh",
       "os": "Android 17, ColorOS 17",
       "chipset": "Qualcomm Snapdragon 8 Elite Gen 5 (3 nm)",
       "gpu": "Adreno 840",
@@ -6081,16 +6081,16 @@
         "Góc siêu rộng 8 MP"
       ],
       "frontCamera": "16 MP",
-      "screenTech": "LTPO AMOLED phẳng 1.5K, làm mờ PWM 3840Hz",
+      "screenTech": "LTPO AMOLED phẳng 1.5K, làm mờ PWM 3840 Hz",
       "screenResolution": "1272 × 2772 pixels",
       "screenSize": "6.78 inch",
-      "refreshRate": "185Hz",
+      "refreshRate": "185 Hz",
       "screenGlass": "Kính Crystal Shield",
-      "batteryCapacity": "9.000 mAh",
+      "batteryCapacity": "9000 mAh",
       "batteryType": "Pin Glacier Silicon-Carbon",
       "chargingPort": "USB Type-C",
       "chargingTech": [
-        "Sạc nhanh SuperVOOC 100W",
+        "Sạc nhanh SuperVOOC 100 W",
         "Hỗ trợ sạc nhánh"
       ],
       "specialFeatures": "Quạt tản nhiệt chủ động kép Glacier tích hợp trong thân máy",
@@ -6122,30 +6122,30 @@
     "badge": "Quạt tản nhiệt",
     "image": "assets/images/phones/oneplus/oneplus-ace-7.webp",
     "highlights": [
-      "6.78\" LTPO AMOLED 1.5K 185Hz, quạt tản nhiệt chủ động",
-      "Snapdragon 8 Elite Gen 5 V-Series, pin 9.000mAh"
+      "6.78 inch LTPO AMOLED 1.5K 185 Hz, quạt tản nhiệt chủ động",
+      "Snapdragon 8 Elite Gen 5 V-Series, pin 9000 mAh"
     ],
     "rating": 4.9,
     "sold": "1,9k",
     "variants": [
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 16490000,
         "oldPrice": 17990000,
         "discount": "-8%"
       },
       {
-        "storage": "512GB",
+        "storage": "512 GB",
         "price": 18990000,
         "oldPrice": 20490000,
         "discount": "-7%"
       }
     ],
     "specs": {
-      "screen": "6.78\" LTPO AMOLED 1.5K 185Hz, 3840Hz PWM",
-      "camera": "Chính 200MP OIS + Siêu rộng 8MP, Selfie 16MP",
-      "chip": "Snapdragon 8 Elite Gen 5 V-Series (3nm), quạt tản nhiệt chủ động, RAM 12GB/16GB, Android 17 / ColorOS 17",
-      "battery": "9.000 mAh Silicon-Carbon, sạc nhanh 100W + sạc nhánh",
+      "screen": "6.78 inch LTPO AMOLED 1.5K 185 Hz, 3840 Hz PWM",
+      "camera": "Chính 200 MP OIS + Siêu rộng 8 MP, Selfie 16 MP",
+      "chip": "Snapdragon 8 Elite Gen 5 V-Series (3 nm), quạt tản nhiệt chủ động, RAM 12 GB/16 GB, Android 17 / ColorOS 17",
+      "battery": "9000 mAh Silicon-Carbon, sạc nhanh 100 W + sạc nhánh",
       "os": "Android 17, ColorOS 17",
       "chipset": "Qualcomm Snapdragon 8 Elite Gen 5 V-Series (3 nm)",
       "gpu": "Adreno 840",
@@ -6157,16 +6157,16 @@
         "Góc siêu rộng 8 MP (112°)"
       ],
       "frontCamera": "16 MP",
-      "screenTech": "LTPO AMOLED phẳng 1.5K, làm mờ PWM 3840Hz",
+      "screenTech": "LTPO AMOLED phẳng 1.5K, làm mờ PWM 3840 Hz",
       "screenResolution": "1272 × 2772 pixels",
       "screenSize": "6.78 inch",
-      "refreshRate": "185Hz",
+      "refreshRate": "185 Hz",
       "screenGlass": "Kính Crystal Shield",
-      "batteryCapacity": "9.000 mAh",
+      "batteryCapacity": "9000 mAh",
       "batteryType": "Pin Glacier Silicon-Carbon",
       "chargingPort": "USB Type-C",
       "chargingTech": [
-        "Sạc nhanh SuperVOOC 100W",
+        "Sạc nhanh SuperVOOC 100 W",
         "Hỗ trợ sạc nhánh"
       ],
       "specialFeatures": "Quạt tản nhiệt chủ động kép Glacier tích hợp trong thân máy",
@@ -6195,38 +6195,38 @@
     "name": "OnePlus Ace 6 Ultra",
     "brand": "OnePlus",
     "series": "OnePlus Ace",
-    "badge": "Pin 8.600mAh",
+    "badge": "Pin 8600 mAh",
     "image": "assets/images/phones/oneplus/oneplus-ace-6-ultra.webp",
     "highlights": [
-      "6.78\" AMOLED 1.5K 165Hz, kính Crystal Shield",
-      "Dimensity 9500 (3nm), pin 8.600mAh"
+      "6.78 inch AMOLED 1.5K 165 Hz, kính Crystal Shield",
+      "Dimensity 9500 (3 nm), pin 8600 mAh"
     ],
     "rating": 4.9,
     "sold": "2,1k",
     "variants": [
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 11490000,
         "oldPrice": 12990000,
         "discount": "-12%"
       },
       {
-        "storage": "512GB",
+        "storage": "512 GB",
         "price": 13490000,
         "oldPrice": 14990000,
         "discount": "-10%"
       },
       {
-        "storage": "1TB",
+        "storage": "1 TB",
         "price": 15990000,
         "discount": ""
       }
     ],
     "specs": {
-      "screen": "6.78\" BOE AMOLED 1.5K 165Hz, vân tay siêu âm",
-      "camera": "Chính 50MP OIS + Siêu rộng 8MP, Selfie 16MP",
-      "chip": "MediaTek Dimensity 9500 (3nm), RAM 12GB/16GB, Android 16 / ColorOS 16",
-      "battery": "8.600 mAh Silicon-Carbon, sạc nhanh 120W",
+      "screen": "6.78 inch BOE AMOLED 1.5K 165 Hz, vân tay siêu âm",
+      "camera": "Chính 50 MP OIS + Siêu rộng 8 MP, Selfie 16 MP",
+      "chip": "MediaTek Dimensity 9500 (3 nm), RAM 12 GB/16 GB, Android 16 / ColorOS 16",
+      "battery": "8600 mAh Silicon-Carbon, sạc nhanh 120 W",
       "os": "Android 16, ColorOS 16",
       "chipset": "MediaTek Dimensity 9500 (3 nm)",
       "cpu": "8 nhân, xung nhịp tối đa 4.21 GHz",
@@ -6242,12 +6242,12 @@
       "screenTech": "BOE AMOLED phẳng 1.5K",
       "screenResolution": "1272 × 2772 pixels",
       "screenSize": "6.78 inch",
-      "refreshRate": "165Hz",
+      "refreshRate": "165 Hz",
       "screenGlass": "Kính OPPO Crystal Shield",
-      "batteryCapacity": "8.600 mAh",
+      "batteryCapacity": "8600 mAh",
       "batteryType": "Pin Silicon-Carbon",
       "chargingPort": "USB Type-C",
-      "chargingTech": "Sạc nhanh có dây 120W",
+      "chargingTech": "Sạc nhanh có dây 120 W",
       "security": "Vân tay siêu âm dưới màn hình",
       "network": "Hỗ trợ 5G"
     },
@@ -6271,38 +6271,38 @@
     "name": "OnePlus Ace 6T",
     "brand": "OnePlus",
     "series": "OnePlus Ace",
-    "badge": "Pin 8.300mAh",
+    "badge": "Pin 8300 mAh",
     "image": "assets/images/phones/oneplus/oneplus-ace-6t.webp",
     "highlights": [
-      "6.83\" AMOLED 1.5K 165Hz, 3.600 nits",
-      "Snapdragon 8 Gen 5 (3nm), pin 8.300mAh"
+      "6.83 inch AMOLED 1.5K 165 Hz, 3.600 nits",
+      "Snapdragon 8 Gen 5 (3 nm), pin 8300 mAh"
     ],
     "rating": 4.9,
     "sold": "2,8k",
     "variants": [
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 9990000,
         "oldPrice": 11290000,
         "discount": "-12%"
       },
       {
-        "storage": "512GB",
+        "storage": "512 GB",
         "price": 11790000,
         "oldPrice": 12990000,
         "discount": "-9%"
       },
       {
-        "storage": "1TB",
+        "storage": "1 TB",
         "price": 13990000,
         "discount": ""
       }
     ],
     "specs": {
-      "screen": "6.83\" AMOLED phẳng 1.5K 165Hz, độ sáng 3.600 nits",
-      "camera": "Chính 50MP Sony IMX906 OIS + Siêu rộng 8MP, Selfie 16MP",
-      "chip": "Snapdragon 8 Gen 5 (3nm), RAM 12GB/16GB LPDDR5X, Android 16 / ColorOS 16",
-      "battery": "8.300 mAh Silicon-Carbon, sạc nhanh 100W + sạc nhánh",
+      "screen": "6.83 inch AMOLED phẳng 1.5K 165 Hz, độ sáng 3.600 nits",
+      "camera": "Chính 50 MP Sony IMX906 OIS + Siêu rộng 8 MP, Selfie 16 MP",
+      "chip": "Snapdragon 8 Gen 5 (3 nm), RAM 12 GB/16 GB LPDDR5X, Android 16 / ColorOS 16",
+      "battery": "8300 mAh Silicon-Carbon, sạc nhanh 100 W + sạc nhánh",
       "os": "Android 16, ColorOS 16",
       "chipset": "Qualcomm Snapdragon 8 Gen 5 (3 nm)",
       "gpu": "Adreno 829 / 840",
@@ -6317,13 +6317,13 @@
       "screenTech": "AMOLED phẳng 1.5K",
       "screenResolution": "1272 × 2800 pixels",
       "screenSize": "6.83 inch",
-      "refreshRate": "165Hz",
+      "refreshRate": "165 Hz",
       "maxBrightness": "3.600 nits",
-      "batteryCapacity": "8.300 mAh",
+      "batteryCapacity": "8300 mAh",
       "batteryType": "Pin Glacier Silicon-Carbon",
       "chargingPort": "USB Type-C",
       "chargingTech": [
-        "Sạc nhanh có dây 100W",
+        "Sạc nhanh có dây 100 W",
         "Hỗ trợ sạc nhánh"
       ],
       "network": "Hỗ trợ 5G"
@@ -6348,38 +6348,38 @@
     "name": "OnePlus Ace 6",
     "brand": "OnePlus",
     "series": "OnePlus Ace",
-    "badge": "Sạc nhanh 120W",
+    "badge": "Sạc nhanh 120 W",
     "image": "assets/images/phones/oneplus/oneplus-ace-6.webp",
     "highlights": [
-      "6.83\" LTPO AMOLED 1.5K 165Hz",
-      "Snapdragon 8 Elite, pin 7.800mAh sạc 120W"
+      "6.83 inch LTPO AMOLED 1.5K 165 Hz",
+      "Snapdragon 8 Elite, pin 7800 mAh sạc 120 W"
     ],
     "rating": 4.9,
     "sold": "3,5k",
     "variants": [
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 9490000,
         "oldPrice": 10990000,
         "discount": "-14%"
       },
       {
-        "storage": "512GB",
+        "storage": "512 GB",
         "price": 11290000,
         "oldPrice": 12690000,
         "discount": "-11%"
       },
       {
-        "storage": "1TB",
+        "storage": "1 TB",
         "price": 13490000,
         "discount": ""
       }
     ],
     "specs": {
-      "screen": "6.83\" LTPO AMOLED 1.5K 165Hz, vân tay siêu âm",
-      "camera": "Chính 50MP OIS + Siêu rộng 8MP, Selfie 16MP",
-      "chip": "Snapdragon 8 Elite (3nm), RAM 12GB/16GB LPDDR5X, Android 16 / ColorOS 16",
-      "battery": "7.800 mAh Silicon-Carbon, sạc nhanh 120W",
+      "screen": "6.83 inch LTPO AMOLED 1.5K 165 Hz, vân tay siêu âm",
+      "camera": "Chính 50 MP OIS + Siêu rộng 8 MP, Selfie 16 MP",
+      "chip": "Snapdragon 8 Elite (3 nm), RAM 12 GB/16 GB LPDDR5X, Android 16 / ColorOS 16",
+      "battery": "7800 mAh Silicon-Carbon, sạc nhanh 120 W",
       "os": "Android 16, ColorOS 16",
       "chipset": "Qualcomm Snapdragon 8 Elite (3 nm)",
       "ram": "12 GB / 16 GB LPDDR5X",
@@ -6393,11 +6393,11 @@
       "screenTech": "LTPO AMOLED 1.5K",
       "screenResolution": "1272 × 2800 pixels",
       "screenSize": "6.83 inch",
-      "refreshRate": "165Hz",
-      "batteryCapacity": "7.800 mAh",
+      "refreshRate": "165 Hz",
+      "batteryCapacity": "7800 mAh",
       "batteryType": "Pin Silicon-Carbon",
       "chargingPort": "USB Type-C",
-      "chargingTech": "Sạc nhanh có dây 120W",
+      "chargingTech": "Sạc nhanh có dây 120 W",
       "security": "Vân tay siêu âm dưới màn hình",
       "waterResistance": "IP68",
       "network": "Hỗ trợ 5G"
@@ -6422,33 +6422,33 @@
     "name": "OnePlus Ace 5 Ultra",
     "brand": "OnePlus",
     "series": "OnePlus Ace",
-    "badge": "Màn hình 144Hz",
+    "badge": "Màn hình 144 Hz",
     "image": "assets/images/phones/oneplus/oneplus-ace-5-ultra-3-1.webp",
     "highlights": [
-      "6.83\" AMOLED 1.5K 144Hz",
-      "Dimensity 9400+ (3nm), pin 6.700mAh"
+      "6.83 inch AMOLED 1.5K 144 Hz",
+      "Dimensity 9400+ (3 nm), pin 6700 mAh"
     ],
     "rating": 4.9,
     "sold": "4,1k",
     "variants": [
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 8990000,
         "oldPrice": 10490000,
         "discount": "-14%"
       },
       {
-        "storage": "512GB",
+        "storage": "512 GB",
         "price": 10690000,
         "oldPrice": 11990000,
         "discount": "-11%"
       }
     ],
     "specs": {
-      "screen": "6.83\" AMOLED 1.5K (2800×1272) 144Hz",
-      "camera": "Chính 50MP OIS + Siêu rộng 8MP, Selfie 16MP",
-      "chip": "MediaTek Dimensity 9400+ (3nm), RAM 12GB/16GB, Android 15 / ColorOS 15",
-      "battery": "6.700 mAh, sạc nhanh 100W + sạc nhánh",
+      "screen": "6.83 inch AMOLED 1.5K (2800×1272) 144 Hz",
+      "camera": "Chính 50 MP OIS + Siêu rộng 8 MP, Selfie 16 MP",
+      "chip": "MediaTek Dimensity 9400+ (3 nm), RAM 12 GB/16 GB, Android 15 / ColorOS 15",
+      "battery": "6700 mAh, sạc nhanh 100 W + sạc nhánh",
       "os": "Android 15, ColorOS 15",
       "chipset": "MediaTek Dimensity 9400+ (3 nm)",
       "ram": "12 GB / 16 GB",
@@ -6462,11 +6462,11 @@
       "screenTech": "AMOLED 1.5K",
       "screenResolution": "1272 × 2800 pixels",
       "screenSize": "6.83 inch",
-      "refreshRate": "144Hz",
-      "batteryCapacity": "6.700 mAh",
+      "refreshRate": "144 Hz",
+      "batteryCapacity": "6700 mAh",
       "chargingPort": "USB Type-C",
       "chargingTech": [
-        "Sạc nhanh có dây 100W",
+        "Sạc nhanh có dây 100 W",
         "Hỗ trợ sạc nhánh"
       ],
       "network": "Hỗ trợ 5G"
@@ -6491,33 +6491,33 @@
     "name": "OnePlus Ace 5 Racing Edition",
     "brand": "OnePlus",
     "series": "OnePlus Ace",
-    "badge": "Pin 7.100mAh",
+    "badge": "Pin 7100 mAh",
     "image": "assets/images/phones/oneplus/oneplus-ace-5-racing-edition-12.webp",
     "highlights": [
-      "6.77\" AMOLED FHD+ 120Hz",
-      "Dimensity 9400e (4nm), pin 7.100mAh"
+      "6.77 inch AMOLED FHD+ 120 Hz",
+      "Dimensity 9400e (4 nm), pin 7100 mAh"
     ],
     "rating": 4.8,
     "sold": "5,3k",
     "variants": [
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 6990000,
         "oldPrice": 8290000,
         "discount": "-16%"
       },
       {
-        "storage": "512GB",
+        "storage": "512 GB",
         "price": 8490000,
         "oldPrice": 9690000,
         "discount": "-12%"
       }
     ],
     "specs": {
-      "screen": "6.77\" AMOLED FHD+ 120Hz",
-      "camera": "Chính 50MP OIS + Cảm biến chiều sâu 2MP, Selfie 16MP",
-      "chip": "MediaTek Dimensity 9400e (4nm), RAM 12GB/16GB, Android 15 / ColorOS 15",
-      "battery": "7.100 mAh Silicon-Carbon, sạc nhanh 80W",
+      "screen": "6.77 inch AMOLED FHD+ 120 Hz",
+      "camera": "Chính 50 MP OIS + Cảm biến chiều sâu 2 MP, Selfie 16 MP",
+      "chip": "MediaTek Dimensity 9400e (4 nm), RAM 12 GB/16 GB, Android 15 / ColorOS 15",
+      "battery": "7100 mAh Silicon-Carbon, sạc nhanh 80 W",
       "os": "Android 15, ColorOS 15",
       "chipset": "MediaTek Dimensity 9400e (4 nm)",
       "ram": "12 GB / 16 GB",
@@ -6530,11 +6530,11 @@
       "frontCamera": "16 MP",
       "screenTech": "AMOLED",
       "screenSize": "6.77 inch",
-      "refreshRate": "120Hz",
-      "batteryCapacity": "7.100 mAh",
+      "refreshRate": "120 Hz",
+      "batteryCapacity": "7100 mAh",
       "batteryType": "Pin Silicon-Carbon",
       "chargingPort": "USB Type-C",
-      "chargingTech": "Sạc nhanh có dây 80W",
+      "chargingTech": "Sạc nhanh có dây 80 W",
       "network": "Hỗ trợ 5G"
     },
     "colors": [
@@ -6560,30 +6560,30 @@
     "badge": "Bán chạy",
     "image": "assets/images/phones/oneplus/oneplus-ace-5-10.webp",
     "highlights": [
-      "6.78\" LTPO AMOLED 1.5K 120Hz",
-      "Snapdragon 8 Gen 3, pin 6.415mAh"
+      "6.78 inch LTPO AMOLED 1.5K 120 Hz",
+      "Snapdragon 8 Gen 3, pin 6415 mAh"
     ],
     "rating": 4.9,
     "sold": "7,4k",
     "variants": [
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 7990000,
         "oldPrice": 9490000,
         "discount": "-16%"
       },
       {
-        "storage": "512GB",
+        "storage": "512 GB",
         "price": 9490000,
         "oldPrice": 10990000,
         "discount": "-14%"
       }
     ],
     "specs": {
-      "screen": "6.78\" LTPO AMOLED 1.5K 120Hz, 4.500 nits",
-      "camera": "Chính 50MP Sony IMX906 OIS + Siêu rộng 8MP + Macro 2MP",
-      "chip": "Snapdragon 8 Gen 3 (4nm), RAM 12GB/16GB, Android 15 / ColorOS 15",
-      "battery": "6.415 mAh Silicon-Carbon, sạc nhanh 80W",
+      "screen": "6.78 inch LTPO AMOLED 1.5K 120 Hz, 4.500 nits",
+      "camera": "Chính 50 MP Sony IMX906 OIS + Siêu rộng 8 MP + Macro 2 MP",
+      "chip": "Snapdragon 8 Gen 3 (4 nm), RAM 12 GB/16 GB, Android 15 / ColorOS 15",
+      "battery": "6415 mAh Silicon-Carbon, sạc nhanh 80 W",
       "os": "Android 15, ColorOS 15",
       "chipset": "Qualcomm Snapdragon 8 Gen 3 (4 nm)",
       "ram": "12 GB / 16 GB",
@@ -6596,12 +6596,12 @@
       ],
       "screenTech": "LTPO AMOLED 1.5K",
       "screenSize": "6.78 inch",
-      "refreshRate": "120Hz",
+      "refreshRate": "120 Hz",
       "maxBrightness": "4.500 nits",
-      "batteryCapacity": "6.415 mAh",
+      "batteryCapacity": "6415 mAh",
       "batteryType": "Pin Silicon-Carbon",
       "chargingPort": "USB Type-C",
-      "chargingTech": "Sạc nhanh có dây 80W",
+      "chargingTech": "Sạc nhanh có dây 80 W",
       "network": "Hỗ trợ 5G"
     },
     "colors": [
@@ -6624,33 +6624,33 @@
     "name": "OnePlus Nord 5",
     "brand": "OnePlus",
     "series": "OnePlus Nord",
-    "badge": "Màn hình 144Hz",
+    "badge": "Màn hình 144 Hz",
     "image": "assets/images/phones/oneplus/oneplus-nord-5-5.webp",
     "highlights": [
-      "6.83\" Swift AMOLED 1.5K 144Hz",
-      "Snapdragon 8s Gen 3, pin 6.800mAh"
+      "6.83 inch Swift AMOLED 1.5K 144 Hz",
+      "Snapdragon 8s Gen 3, pin 6800 mAh"
     ],
     "rating": 4.8,
     "sold": "2,9k",
     "variants": [
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 9990000,
         "oldPrice": 11490000,
         "discount": "-13%"
       },
       {
-        "storage": "512GB",
+        "storage": "512 GB",
         "price": 11690000,
         "oldPrice": 12990000,
         "discount": "-10%"
       }
     ],
     "specs": {
-      "screen": "6.83\" Swift AMOLED 1.5K (2800×1272) 144Hz, Ultra HDR",
-      "camera": "Chính 50MP OIS + Siêu rộng 8MP, Selfie 50MP",
-      "chip": "Snapdragon 8s Gen 3 (4nm), RAM 8GB/12GB LPDDR5X, Android 15 / OxygenOS 15",
-      "battery": "6.800 mAh, sạc nhanh 80W + sạc nhánh",
+      "screen": "6.83 inch Swift AMOLED 1.5K (2800×1272) 144 Hz, Ultra HDR",
+      "camera": "Chính 50 MP OIS + Siêu rộng 8 MP, Selfie 50 MP",
+      "chip": "Snapdragon 8s Gen 3 (4 nm), RAM 8 GB/12 GB LPDDR5X, Android 15 / OxygenOS 15",
+      "battery": "6800 mAh, sạc nhanh 80 W + sạc nhánh",
       "os": "Android 15, OxygenOS 15",
       "chipset": "Qualcomm Snapdragon 8s Gen 3 (4 nm)",
       "ram": "8 GB / 12 GB LPDDR5X",
@@ -6663,11 +6663,11 @@
       "screenTech": "Swift AMOLED 1.5K, Ultra HDR",
       "screenResolution": "1272 × 2800 pixels (~450 ppi)",
       "screenSize": "6.83 inch",
-      "refreshRate": "144Hz",
-      "batteryCapacity": "6.800 mAh",
+      "refreshRate": "144 Hz",
+      "batteryCapacity": "6800 mAh",
       "chargingPort": "USB Type-C",
       "chargingTech": [
-        "Sạc nhanh có dây 80W",
+        "Sạc nhanh có dây 80 W",
         "Hỗ trợ sạc nhánh"
       ],
       "network": "Hỗ trợ 5G"
@@ -6695,30 +6695,30 @@
     "badge": "Tầm trung bền bỉ",
     "image": "assets/images/phones/oneplus/oneplus-nord-ce5.webp",
     "highlights": [
-      "6.77\" AMOLED FHD+ 120Hz, HDR10+",
-      "Dimensity 8350 Apex, sạc nhanh 80W"
+      "6.77 inch AMOLED FHD+ 120 Hz, HDR10+",
+      "Dimensity 8350 Apex, sạc nhanh 80 W"
     ],
     "rating": 4.8,
     "sold": "3,1k",
     "variants": [
       {
-        "storage": "128GB",
+        "storage": "128 GB",
         "price": 7490000,
         "oldPrice": 8490000,
         "discount": "-12%"
       },
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 8490000,
         "oldPrice": 9490000,
         "discount": "-11%"
       }
     ],
     "specs": {
-      "screen": "6.77\" AMOLED FHD+ 120Hz, HDR10+",
-      "camera": "Chính 50MP OIS + Siêu rộng 8MP, Selfie 16MP",
-      "chip": "MediaTek Dimensity 8350 Apex (4nm), RAM 8GB/12GB, Android 15 / OxygenOS 15",
-      "battery": "7.100 mAh (5.200 mAh bản quốc tế), sạc nhanh 80W",
+      "screen": "6.77 inch AMOLED FHD+ 120 Hz, HDR10+",
+      "camera": "Chính 50 MP OIS + Siêu rộng 8 MP, Selfie 16 MP",
+      "chip": "MediaTek Dimensity 8350 Apex (4 nm), RAM 8 GB/12 GB, Android 15 / OxygenOS 15",
+      "battery": "7100 mAh (5200 mAh bản quốc tế), sạc nhanh 80 W",
       "os": "Android 15, OxygenOS 15",
       "chipset": "MediaTek Dimensity 8350 Apex (4 nm)",
       "ram": "8 GB / 12 GB",
@@ -6731,10 +6731,10 @@
       "screenTech": "AMOLED, HDR10+",
       "screenResolution": "1080 × 2392 pixels",
       "screenSize": "6.77 inch",
-      "refreshRate": "120Hz",
-      "batteryCapacity": "7.100 mAh (5.200 mAh ở một số thị trường quốc tế)",
+      "refreshRate": "120 Hz",
+      "batteryCapacity": "7100 mAh (5200 mAh ở một số thị trường quốc tế)",
       "chargingPort": "USB Type-C",
-      "chargingTech": "Sạc nhanh có dây 80W",
+      "chargingTech": "Sạc nhanh có dây 80 W",
       "network": "Hỗ trợ 5G"
     },
     "colors": [
@@ -6757,33 +6757,33 @@
     "name": "OnePlus Turbo 6X Pro",
     "brand": "OnePlus",
     "series": "OnePlus Turbo",
-    "badge": "Pin 8.000mAh",
+    "badge": "Pin 8000 mAh",
     "image": "assets/images/phones/oneplus/oneplus-turbo-6x-pro.webp",
     "highlights": [
-      "6.78\" AMOLED 1.5K 144Hz, kháng nước IP69K",
-      "Dimensity 7400 Super, pin 8.000mAh"
+      "6.78 inch AMOLED 1.5K 144 Hz, kháng nước IP69K",
+      "Dimensity 7400 Super, pin 8000 mAh"
     ],
     "rating": 4.8,
     "sold": "1,7k",
     "variants": [
       {
-        "storage": "128GB",
+        "storage": "128 GB",
         "price": 7490000,
         "oldPrice": 8290000,
         "discount": "-10%"
       },
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 8390000,
         "oldPrice": 9290000,
         "discount": "-10%"
       }
     ],
     "specs": {
-      "screen": "6.78\" M14 AMOLED 1.5K 144Hz, IP68 / IP69K",
-      "camera": "Chính 50MP OIS + Siêu rộng 8MP, Selfie 16MP",
-      "chip": "MediaTek Dimensity 7400 Super (4nm), RAM 8GB/12GB, Android 16 / ColorOS 16",
-      "battery": "8.000 mAh Silicon-Carbon, sạc nhanh 80W",
+      "screen": "6.78 inch M14 AMOLED 1.5K 144 Hz, IP68 / IP69K",
+      "camera": "Chính 50 MP OIS + Siêu rộng 8 MP, Selfie 16 MP",
+      "chip": "MediaTek Dimensity 7400 Super (4 nm), RAM 8 GB/12 GB, Android 16 / ColorOS 16",
+      "battery": "8000 mAh Silicon-Carbon, sạc nhanh 80 W",
       "os": "Android 16, ColorOS 16",
       "chipset": "MediaTek Dimensity 7400 Super (4 nm)",
       "ram": "8 GB / 12 GB",
@@ -6796,11 +6796,11 @@
       "screenTech": "M14 AMOLED 1.5K",
       "screenResolution": "1272 × 2772 pixels",
       "screenSize": "6.78 inch",
-      "refreshRate": "144Hz",
-      "batteryCapacity": "8.000 mAh",
+      "refreshRate": "144 Hz",
+      "batteryCapacity": "8000 mAh",
       "batteryType": "Pin Silicon-Carbon",
       "chargingPort": "USB Type-C",
-      "chargingTech": "Sạc nhanh SuperVOOC 80W",
+      "chargingTech": "Sạc nhanh SuperVOOC 80 W",
       "security": "Vân tay quang học dưới màn hình",
       "waterResistance": "IP68 / IP69K",
       "network": "Hỗ trợ 5G"
@@ -6825,33 +6825,33 @@
     "name": "OnePlus Turbo 6X",
     "brand": "OnePlus",
     "series": "OnePlus Turbo",
-    "badge": "Pin 7.000mAh",
+    "badge": "Pin 7000 mAh",
     "image": "assets/images/phones/oneplus/oneplus-turbo-6x.webp",
     "highlights": [
-      "6.72\" FHD+ 144Hz mượt mà",
-      "Dimensity 7360 Super, pin 7.000mAh"
+      "6.72 inch FHD+ 144 Hz mượt mà",
+      "Dimensity 7360 Super, pin 7000 mAh"
     ],
     "rating": 4.7,
     "sold": "1,5k",
     "variants": [
       {
-        "storage": "128GB",
+        "storage": "128 GB",
         "price": 6690000,
         "oldPrice": 7490000,
         "discount": "-11%"
       },
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 7490000,
         "oldPrice": 8290000,
         "discount": "-10%"
       }
     ],
     "specs": {
-      "screen": "6.72\" IPS LCD FHD+ 144Hz, kháng nước IP64",
-      "camera": "Chính 50MP + Đơn sắc 2MP, Selfie 8MP",
-      "chip": "MediaTek Dimensity 7360 Super, RAM 8GB/12GB, Android 16 / ColorOS 16",
-      "battery": "7.000 mAh, sạc nhanh 45W",
+      "screen": "6.72 inch IPS LCD FHD+ 144 Hz, kháng nước IP64",
+      "camera": "Chính 50 MP + Đơn sắc 2 MP, Selfie 8 MP",
+      "chip": "MediaTek Dimensity 7360 Super, RAM 8 GB/12 GB, Android 16 / ColorOS 16",
+      "battery": "7000 mAh, sạc nhanh 45 W",
       "os": "Android 16, ColorOS 16",
       "chipset": "MediaTek Dimensity 7360 Super",
       "ram": "8 GB / 12 GB",
@@ -6863,10 +6863,10 @@
       "frontCamera": "8 MP",
       "screenTech": "IPS LCD FHD+",
       "screenSize": "6.72 inch",
-      "refreshRate": "144Hz",
-      "batteryCapacity": "7.000 mAh",
+      "refreshRate": "144 Hz",
+      "batteryCapacity": "7000 mAh",
       "chargingPort": "USB Type-C",
-      "chargingTech": "Sạc nhanh SuperVOOC 45W",
+      "chargingTech": "Sạc nhanh SuperVOOC 45 W",
       "security": "Cảm biến vân tay cạnh bên",
       "waterResistance": "IP64",
       "network": "Hỗ trợ 5G"
@@ -6891,33 +6891,33 @@
     "name": "OnePlus Turbo 6",
     "brand": "OnePlus",
     "series": "OnePlus Turbo",
-    "badge": "Pin 9.000mAh",
+    "badge": "Pin 9000 mAh",
     "image": "assets/images/phones/oneplus/oneplus-turbo-6.webp",
     "highlights": [
-      "6.78\" AMOLED 1.5K 165Hz, IP69K",
-      "Snapdragon 8s Gen 4, pin 9.000mAh"
+      "6.78 inch AMOLED 1.5K 165 Hz, IP69K",
+      "Snapdragon 8s Gen 4, pin 9000 mAh"
     ],
     "rating": 4.9,
     "sold": "2,4k",
     "variants": [
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 8990000,
         "oldPrice": 9990000,
         "discount": "-10%"
       },
       {
-        "storage": "512GB",
+        "storage": "512 GB",
         "price": 10490000,
         "oldPrice": 11490000,
         "discount": "-9%"
       }
     ],
     "specs": {
-      "screen": "6.78\" AMOLED 1.5K 165Hz, IP66 / IP68 / IP69 / IP69K",
-      "camera": "Chính 50MP OIS + 2MP, Selfie 16MP",
-      "chip": "Snapdragon 8s Gen 4 (4nm), RAM 8GB/12GB LPDDR5X, Android 16 / ColorOS 16",
-      "battery": "9.000 mAh Silicon-Carbon, sạc nhanh 80W",
+      "screen": "6.78 inch AMOLED 1.5K 165 Hz, IP66 / IP68 / IP69 / IP69K",
+      "camera": "Chính 50 MP OIS + 2 MP, Selfie 16 MP",
+      "chip": "Snapdragon 8s Gen 4 (4 nm), RAM 8 GB/12 GB LPDDR5X, Android 16 / ColorOS 16",
+      "battery": "9000 mAh Silicon-Carbon, sạc nhanh 80 W",
       "os": "Android 16, ColorOS 16",
       "chipset": "Qualcomm Snapdragon 8s Gen 4 (4 nm)",
       "gpu": "Adreno 825",
@@ -6930,11 +6930,11 @@
       "frontCamera": "16 MP",
       "screenTech": "AMOLED 1.5K",
       "screenSize": "6.78 inch",
-      "refreshRate": "165Hz",
-      "batteryCapacity": "9.000 mAh",
+      "refreshRate": "165 Hz",
+      "batteryCapacity": "9000 mAh",
       "batteryType": "Pin Silicon-Carbon",
       "chargingPort": "USB Type-C",
-      "chargingTech": "Sạc nhanh có dây 80W",
+      "chargingTech": "Sạc nhanh có dây 80 W",
       "waterResistance": "IP66 / IP68 / IP69 / IP69K",
       "network": "Hỗ trợ 5G"
     },
@@ -6958,33 +6958,33 @@
     "name": "OnePlus Turbo 6V",
     "brand": "OnePlus",
     "series": "OnePlus Turbo",
-    "badge": "Pin 9.000mAh",
+    "badge": "Pin 9000 mAh",
     "image": "assets/images/phones/oneplus/oneplus-turbo-6v.webp",
     "highlights": [
-      "6.78\" AMOLED 1.5K 144Hz, IP69K",
-      "Snapdragon 7s Gen 4, pin 9.000mAh"
+      "6.78 inch AMOLED 1.5K 144 Hz, IP69K",
+      "Snapdragon 7s Gen 4, pin 9000 mAh"
     ],
     "rating": 4.8,
     "sold": "2,2k",
     "variants": [
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 6990000,
         "oldPrice": 7990000,
         "discount": "-13%"
       },
       {
-        "storage": "512GB",
+        "storage": "512 GB",
         "price": 8190000,
         "oldPrice": 8990000,
         "discount": "-9%"
       }
     ],
     "specs": {
-      "screen": "6.78\" AMOLED 1.5K 144Hz, IP66 / IP68 / IP69 / IP69K",
-      "camera": "Chính 50MP OIS + 2MP, Selfie 16MP",
-      "chip": "Snapdragon 7s Gen 4 (4nm), RAM 8GB/12GB, Android 16 / ColorOS 16",
-      "battery": "9.000 mAh Silicon-Carbon, sạc nhanh 80W",
+      "screen": "6.78 inch AMOLED 1.5K 144 Hz, IP66 / IP68 / IP69 / IP69K",
+      "camera": "Chính 50 MP OIS + 2 MP, Selfie 16 MP",
+      "chip": "Snapdragon 7s Gen 4 (4 nm), RAM 8 GB/12 GB, Android 16 / ColorOS 16",
+      "battery": "9000 mAh Silicon-Carbon, sạc nhanh 80 W",
       "os": "Android 16, ColorOS 16",
       "chipset": "Qualcomm Snapdragon 7s Gen 4 (4 nm)",
       "gpu": "Adreno 810",
@@ -6997,11 +6997,11 @@
       "frontCamera": "16 MP",
       "screenTech": "AMOLED 1.5K",
       "screenSize": "6.78 inch",
-      "refreshRate": "144Hz",
-      "batteryCapacity": "9.000 mAh",
+      "refreshRate": "144 Hz",
+      "batteryCapacity": "9000 mAh",
       "batteryType": "Pin Silicon-Carbon",
       "chargingPort": "USB Type-C",
-      "chargingTech": "Sạc nhanh có dây 80W",
+      "chargingTech": "Sạc nhanh có dây 80 W",
       "waterResistance": "IP66 / IP68 / IP69 / IP69K",
       "network": "Hỗ trợ 5G"
     },
@@ -7024,33 +7024,33 @@
     "id": "pura-80-ultra",
     "name": "Huawei Pura 80 Ultra",
     "brand": "Huawei",
-    "badge": "Camera 1-inch",
+    "badge": "Camera 1 inch",
     "image": "assets/images/phones/huawei/pura-80-ultra.png",
     "highlights": [
-      "6.8\" LTPO 120Hz",
+      "6.8 inch LTPO 120 Hz",
       "Tele kép 3.7x & 9.4x"
     ],
     "rating": 4.9,
     "sold": "920",
     "variants": [
       {
-        "storage": "512GB",
+        "storage": "512 GB",
         "price": 32990000,
         "oldPrice": 36990000,
         "discount": "-11%"
       },
       {
-        "storage": "1TB",
+        "storage": "1 TB",
         "price": 37990000,
         "oldPrice": 41990000,
         "discount": "-10%"
       }
     ],
     "specs": {
-      "screen": "6.8 inch, LTPO OLED, 120Hz",
-      "camera": "1-inch 50MP + Siêu rộng 40MP + Tele kép 50MP",
+      "screen": "6.8 inch, LTPO OLED, 120 Hz",
+      "camera": "1 inch 50 MP + Siêu rộng 40 MP + Tele kép 50 MP",
       "chip": "Kirin 9020",
-      "battery": "5.700 mAh, Sạc siêu nhanh 100W"
+      "battery": "5700 mAh, Sạc siêu nhanh 100 W"
     },
     "colors": [
       {
@@ -7074,30 +7074,30 @@
     "badge": "Ống kính ZEISS",
     "image": "assets/images/phones/sony/xperia-1-vii.png",
     "highlights": [
-      "6.5\" OLED BRAVIA 120Hz",
+      "6.5 inch OLED BRAVIA 120 Hz",
       "Cảm biến Exmor T"
     ],
     "rating": 4.8,
     "sold": "680",
     "variants": [
       {
-        "storage": "256GB",
+        "storage": "256 GB",
         "price": 31990000,
         "oldPrice": 34990000,
         "discount": "-9%"
       },
       {
-        "storage": "512GB",
+        "storage": "512 GB",
         "price": 34990000,
         "oldPrice": 37990000,
         "discount": "-8%"
       }
     ],
     "specs": {
-      "screen": "6.5 inch, OLED BRAVIA 4K, 120Hz",
-      "camera": "Chính 48MP Exmor T + Siêu rộng 12MP + Tele 12MP",
+      "screen": "6.5 inch, OLED BRAVIA 4K, 120 Hz",
+      "camera": "Chính 48 MP Exmor T + Siêu rộng 12 MP + Tele 12 MP",
       "chip": "Snapdragon 8 Elite",
-      "battery": "5.000 mAh, Sạc nhanh 30W"
+      "battery": "5000 mAh, Sạc nhanh 30 W"
     },
     "colors": [
       {

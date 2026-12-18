@@ -28,6 +28,7 @@ let themePreference = "light";
 let searchDebounceTimer = null;
 let searchCloseTimer = null;
 let detailModalCloseTimer = null;
+let mobileMenuCloseTimer = null;
 let activeDetailTabKey = "config";
 let searchProductIndex = [];
 let activeSearchSuggestionIndex = -1;
@@ -47,6 +48,8 @@ const TRANSLATIONS = {
     "nav.openMenu": "Mở menu điều hướng",
     "nav.closeMenu": "Đóng menu điều hướng",
     "nav.mobileMenuLabel": "Menu điều hướng trên điện thoại",
+    "nav.drawerSubtitle": "Danh mục điện thoại",
+    "nav.brandsHeading": "Hãng điện thoại",
     "nav.backHome": "← Quay lại Trang chủ",
     "brands.iphone": "iPhone",
     "brands.samsung": "Samsung",
@@ -68,11 +71,12 @@ const TRANSLATIONS = {
     "search.open": "Mở tìm kiếm",
     "search.close": "Đóng tìm kiếm",
     "search.clear": "Xóa từ khóa tìm kiếm",
-    "search.title": "Tìm kiếm sản phẩm",
-    "search.placeholder": "Tìm điện thoại, hãng hoặc thông số...",
+    "search.title": "Tìm kiếm",
+    "search.placeholder": "Tìm kiếm điện thoại, hãng sản xuất...",
     "search.hint": "Kết quả được lọc trực tiếp trên danh sách sản phẩm.",
-    "search.quickBrands": "Chọn hãng phổ biến",
-    "search.suggestions": "Sản phẩm gợi ý",
+    "search.quickLinks": "Liên kết nhanh",
+    "search.quickBrands": "Liên kết nhanh",
+    "search.suggestions": "Kết quả tìm kiếm",
     "search.viewAll": "Xem tất cả {count} sản phẩm phù hợp",
     "search.noSuggestions": "Không tìm thấy sản phẩm phù hợp.",
     "hero.sectionLabel": "Sản phẩm nổi bật Thanh Wind",
@@ -89,7 +93,12 @@ const TRANSLATIONS = {
     "hero.badge.vivo": "Nhiếp ảnh ZEISS",
     "hero.description.vivo": "Khám phá dòng Vivo X500 với thiết kế camera lấy cảm hứng từ máy ảnh.",
     "phones.title": "Điện thoại di động",
+    "phones.noticeTitle": "Thông báo",
     "phones.notice": "Đây là trang thông tin dùng để cập nhật giá thị trường tại Việt Nam, không phải trang bán hàng. Trân trọng cảm ơn quý khách.",
+    "phones.noticeConfirm": "Đã hiểu",
+    "phones.noticeClose": "Đóng thông báo",
+    "phones.brandCount": "{count} mẫu máy",
+    "phones.viewBrandAll": "Xem tất cả →",
     "filters.allBrands": "Tất cả Model",
     "filters.samsungSeriesGroup": "Lọc dòng Samsung",
     "filters.samsungSeriesAll": "Tất cả Samsung",
@@ -112,6 +121,9 @@ const TRANSLATIONS = {
     "filters.priceHighLow": "Giá cao → thấp",
     "status.updating": "Trang đang được cập nhật. Vui lòng quay lại sau.",
     "search.noResults": "Danh mục đang được cập nhật. Vui lòng quay lại sau.",
+    "news.badge": "Tin công nghệ",
+    "news.sectionTitle": "Tin tức nổi bật",
+    "news.viewAll": "Xem tất cả tin tức",
     "news.category": "Danh mục",
     "news.latest": "Mới nhất",
     "news.published": "Ngày đăng",
@@ -123,8 +135,11 @@ const TRANSLATIONS = {
     "modal.tabsLabel": "Nhóm thông số kỹ thuật",
     "modal.close": "Đóng bảng thông số",
     "modal.version": "Phiên bản",
+    "modal.storageLabel": "Dung lượng",
+    "modal.colorLabel": "Màu sắc",
     "modal.color": "Màu sắc:",
     "modal.chooseColor": "Chọn màu sản phẩm",
+    "modal.priceNote": "Giá tham khảo tại Việt Nam",
     "modal.screen": "Màn hình",
     "modal.camera": "Camera",
     "modal.chip": "Vi xử lý",
@@ -206,6 +221,8 @@ const TRANSLATIONS = {
     "nav.openMenu": "Open navigation menu",
     "nav.closeMenu": "Close navigation menu",
     "nav.mobileMenuLabel": "Mobile navigation menu",
+    "nav.drawerSubtitle": "Phone Catalog",
+    "nav.brandsHeading": "Phone Brands",
     "nav.backHome": "← Back to Home",
     "brands.iphone": "iPhone",
     "brands.samsung": "Samsung",
@@ -227,11 +244,12 @@ const TRANSLATIONS = {
     "search.open": "Open search",
     "search.close": "Close search",
     "search.clear": "Clear search",
-    "search.title": "Search products",
-    "search.placeholder": "Search phones, brands, or specifications...",
+    "search.title": "Search",
+    "search.placeholder": "Search phones, brands...",
     "search.hint": "Results are filtered directly in the product list.",
-    "search.quickBrands": "Choose a popular brand",
-    "search.suggestions": "Suggested products",
+    "search.quickLinks": "Quick Links",
+    "search.quickBrands": "Quick Links",
+    "search.suggestions": "Search results",
     "search.viewAll": "View all {count} matching products",
     "search.noSuggestions": "No matching products found.",
     "hero.sectionLabel": "Featured Thanh Wind products",
@@ -248,7 +266,12 @@ const TRANSLATIONS = {
     "hero.badge.vivo": "ZEISS Imaging",
     "hero.description.vivo": "Discover the Vivo X500 Series and its camera-inspired design.",
     "phones.title": "Mobile Phones",
-    "phones.notice": "This is an informational page for sharing market prices in Vietnam, not an online store. Thank you for your understanding.",
+    "phones.noticeTitle": "Notice",
+    "phones.notice": "This is an informational page for updating market prices in Vietnam, not an online store. Thank you very much.",
+    "phones.noticeConfirm": "Got it",
+    "phones.noticeClose": "Close notice",
+    "phones.brandCount": "{count} models",
+    "phones.viewBrandAll": "View all →",
     "filters.allBrands": "All Models",
     "filters.samsungSeriesGroup": "Filter Samsung series",
     "filters.samsungSeriesAll": "All Samsung",
@@ -271,6 +294,9 @@ const TRANSLATIONS = {
     "filters.priceHighLow": "Price: high to low",
     "status.updating": "This page is being updated. Please check back later.",
     "search.noResults": "This category is being updated. Please check back later.",
+    "news.badge": "Tech News",
+    "news.sectionTitle": "Featured News",
+    "news.viewAll": "View all news",
     "news.category": "Category",
     "news.latest": "Latest",
     "news.published": "Published",
@@ -282,8 +308,11 @@ const TRANSLATIONS = {
     "modal.tabsLabel": "Specification categories",
     "modal.close": "Close",
     "modal.version": "Version",
+    "modal.storageLabel": "Storage",
+    "modal.colorLabel": "Color",
     "modal.color": "Color:",
     "modal.chooseColor": "Choose a product color",
+    "modal.priceNote": "Reference price in Vietnam",
     "modal.screen": "Display",
     "modal.camera": "Camera",
     "modal.chip": "Processor",
@@ -365,6 +394,8 @@ const TRANSLATIONS = {
     "nav.openMenu": "打开导航菜单",
     "nav.closeMenu": "关闭导航菜单",
     "nav.mobileMenuLabel": "移动端导航菜单",
+    "nav.drawerSubtitle": "手机目录",
+    "nav.brandsHeading": "手机品牌",
     "nav.backHome": "← 返回首页",
     "brands.iphone": "iPhone",
     "brands.samsung": "三星",
@@ -386,11 +417,12 @@ const TRANSLATIONS = {
     "search.open": "打开搜索",
     "search.close": "关闭搜索",
     "search.clear": "清除搜索内容",
-    "search.title": "搜索产品",
-    "search.placeholder": "搜索手机、品牌或参数...",
+    "search.title": "搜索",
+    "search.placeholder": "搜索手机、品牌...",
     "search.hint": "搜索结果会直接在产品列表中筛选。",
-    "search.quickBrands": "选择热门品牌",
-    "search.suggestions": "推荐产品",
+    "search.quickLinks": "快速链接",
+    "search.quickBrands": "快速链接",
+    "search.suggestions": "搜索结果",
     "search.viewAll": "查看全部 {count} 个匹配产品",
     "search.noSuggestions": "未找到匹配的产品。",
     "hero.sectionLabel": "Thanh Wind 热门产品",
@@ -407,7 +439,12 @@ const TRANSLATIONS = {
     "hero.badge.vivo": "蔡司影像",
     "hero.description.vivo": "探索 Vivo X500 系列的相机灵感设计。",
     "phones.title": "智能手机",
-    "phones.notice": "本页面用于展示越南市场参考价格，并非电商销售网站。感谢您的理解与支持。",
+    "phones.noticeTitle": "通知",
+    "phones.notice": "本页面仅用于更新越南市场参考价格，并非销售网站。衷心感谢您的关注与支持。",
+    "phones.noticeConfirm": "知道了",
+    "phones.noticeClose": "关闭通知",
+    "phones.brandCount": "{count} 款机型",
+    "phones.viewBrandAll": "查看全部 →",
     "filters.allBrands": "全部机型",
     "filters.samsungSeriesGroup": "筛选三星系列",
     "filters.samsungSeriesAll": "全部三星",
@@ -430,6 +467,9 @@ const TRANSLATIONS = {
     "filters.priceHighLow": "价格从高到低",
     "status.updating": "页面正在更新，请稍后再来。",
     "search.noResults": "该分类正在更新，请稍后再来。",
+    "news.badge": "科技资讯",
+    "news.sectionTitle": "热门资讯",
+    "news.viewAll": "查看全部资讯",
     "news.category": "类别",
     "news.latest": "最新",
     "news.published": "发布日期",
@@ -441,8 +481,11 @@ const TRANSLATIONS = {
     "modal.tabsLabel": "参数分类",
     "modal.close": "关闭",
     "modal.version": "版本",
+    "modal.storageLabel": "存储容量",
+    "modal.colorLabel": "颜色",
     "modal.color": "颜色：",
     "modal.chooseColor": "选择产品颜色",
+    "modal.priceNote": "越南市场参考价格",
     "modal.screen": "屏幕",
     "modal.camera": "影像",
     "modal.chip": "处理器",
@@ -1541,9 +1584,11 @@ const PRODUCT_BADGE_TRANSLATIONS = {
     "Gập cao cấp": "Premium Foldable",
     "Gập thời trang": "Fashionable Foldable",
     "Ống kính Leica": "Leica Lens",
-    "Màn hình 144Hz": "144Hz Display",
+    "Màn hình 144Hz": "144 Hz Display",
+    "Màn hình 144 Hz": "144 Hz Display",
     "Camera Leica": "Leica Camera",
     "Flagship Leica 1\"": "Leica 1-inch Flagship",
+    "Flagship Leica 1 inch": "Leica 1-inch Flagship",
     "Camera Hasselblad": "Hasselblad Camera",
     "Ống kính ZEISS": "ZEISS Optics",
     "Vòng sáng Aura": "Aura Light Ring",
@@ -1551,21 +1596,35 @@ const PRODUCT_BADGE_TRANSLATIONS = {
     "Siêu bền IP69K": "IP69K-Rated Durability",
     "Gemini AI": "Gemini AI",
     "Camera 1-inch": "1-inch Camera",
+    "Camera 1 inch": "1-inch Camera",
     "Flagship nhỏ gọn": "Compact Flagship",
-    "Pin 9.000mAh": "9,000mAh Battery",
-    "Pin 8.600mAh": "8,600mAh Battery",
-    "Pin 8.300mAh": "8,300mAh Battery",
-    "Pin 8.000mAh": "8,000mAh Battery",
-    "Pin 7.800mAh": "7,800mAh Battery",
-    "Pin 7.500mAh": "7,500mAh Battery",
-    "Pin 7.300mAh": "7,300mAh Battery",
-    "Pin 7.100mAh": "7,100mAh Battery",
-    "Pin 7.000mAh": "7,000mAh Battery",
-    "Màn hình 165Hz": "165Hz Display",
-    "Màn hình 185Hz": "185Hz Display",
+    "Pin 9.000mAh": "9000 mAh Battery",
+    "Pin 9000 mAh": "9000 mAh Battery",
+    "Pin 8.600mAh": "8600 mAh Battery",
+    "Pin 8600 mAh": "8600 mAh Battery",
+    "Pin 8.300mAh": "8300 mAh Battery",
+    "Pin 8300 mAh": "8300 mAh Battery",
+    "Pin 8.000mAh": "8000 mAh Battery",
+    "Pin 8000 mAh": "8000 mAh Battery",
+    "Pin 7.800mAh": "7800 mAh Battery",
+    "Pin 7800 mAh": "7800 mAh Battery",
+    "Pin 7.500mAh": "7500 mAh Battery",
+    "Pin 7500 mAh": "7500 mAh Battery",
+    "Pin 7.300mAh": "7300 mAh Battery",
+    "Pin 7300 mAh": "7300 mAh Battery",
+    "Pin 7.100mAh": "7100 mAh Battery",
+    "Pin 7100 mAh": "7100 mAh Battery",
+    "Pin 7.000mAh": "7000 mAh Battery",
+    "Pin 7000 mAh": "7000 mAh Battery",
+    "Màn hình 165Hz": "165 Hz Display",
+    "Màn hình 165 Hz": "165 Hz Display",
+    "Màn hình 185Hz": "185 Hz Display",
+    "Màn hình 185 Hz": "185 Hz Display",
     "Quạt tản nhiệt": "Active Cooling Fan",
-    "Sạc nhanh 100W": "100W Fast Charge",
-    "Sạc nhanh 120W": "120W Fast Charge",
+    "Sạc nhanh 100W": "100 W Fast Charge",
+    "Sạc nhanh 100 W": "100 W Fast Charge",
+    "Sạc nhanh 120W": "120 W Fast Charge",
+    "Sạc nhanh 120 W": "120 W Fast Charge",
     "Tầm trung bền bỉ": "Durable Mid-range",
   },
   zh: {
@@ -1580,9 +1639,11 @@ const PRODUCT_BADGE_TRANSLATIONS = {
     "Gập cao cấp": "高端折叠屏",
     "Gập thời trang": "时尚折叠屏",
     "Ống kính Leica": "徕卡镜头",
-    "Màn hình 144Hz": "144Hz 屏幕",
+    "Màn hình 144Hz": "144 Hz 屏幕",
+    "Màn hình 144 Hz": "144 Hz 屏幕",
     "Camera Leica": "徕卡相机",
     "Flagship Leica 1\"": "徕卡 1 英寸旗舰",
+    "Flagship Leica 1 inch": "徕卡 1 英寸旗舰",
     "Camera Hasselblad": "哈苏相机",
     "Ống kính ZEISS": "蔡司镜头",
     "Vòng sáng Aura": "Aura 环形补光灯",
@@ -1590,21 +1651,35 @@ const PRODUCT_BADGE_TRANSLATIONS = {
     "Siêu bền IP69K": "IP69K 超强防护",
     "Gemini AI": "Gemini AI",
     "Camera 1-inch": "1 英寸相机",
+    "Camera 1 inch": "1 英寸相机",
     "Flagship nhỏ gọn": "小屏旗舰",
-    "Pin 9.000mAh": "9000mAh 大电池",
-    "Pin 8.600mAh": "8600mAh 大电池",
-    "Pin 8.300mAh": "8300mAh 大电池",
-    "Pin 8.000mAh": "8000mAh 大电池",
-    "Pin 7.800mAh": "7800mAh 大电池",
-    "Pin 7.500mAh": "7500mAh 大电池",
-    "Pin 7.300mAh": "7300mAh 大电池",
-    "Pin 7.100mAh": "7100mAh 大电池",
-    "Pin 7.000mAh": "7000mAh 大电池",
-    "Màn hình 165Hz": "165Hz 屏幕",
-    "Màn hình 185Hz": "185Hz 屏幕",
+    "Pin 9.000mAh": "9000 mAh 大电池",
+    "Pin 9000 mAh": "9000 mAh 大电池",
+    "Pin 8.600mAh": "8600 mAh 大电池",
+    "Pin 8600 mAh": "8600 mAh 大电池",
+    "Pin 8.300mAh": "8300 mAh 大电池",
+    "Pin 8300 mAh": "8300 mAh 大电池",
+    "Pin 8.000mAh": "8000 mAh 大电池",
+    "Pin 8000 mAh": "8000 mAh 大电池",
+    "Pin 7.800mAh": "7800 mAh 大电池",
+    "Pin 7800 mAh": "7800 mAh 大电池",
+    "Pin 7.500mAh": "7500 mAh 大电池",
+    "Pin 7500 mAh": "7500 mAh 大电池",
+    "Pin 7.300mAh": "7300 mAh 大电池",
+    "Pin 7300 mAh": "7300 mAh 大电池",
+    "Pin 7.100mAh": "7100 mAh 大电池",
+    "Pin 7100 mAh": "7100 mAh 大电池",
+    "Pin 7.000mAh": "7000 mAh 大电池",
+    "Pin 7000 mAh": "7000 mAh 大电池",
+    "Màn hình 165Hz": "165 Hz 屏幕",
+    "Màn hình 165 Hz": "165 Hz 屏幕",
+    "Màn hình 185Hz": "185 Hz 屏幕",
+    "Màn hình 185 Hz": "185 Hz 屏幕",
     "Quạt tản nhiệt": "主动散热风扇",
-    "Sạc nhanh 100W": "100W 快充",
-    "Sạc nhanh 120W": "120W 快充",
+    "Sạc nhanh 100W": "100 W 快充",
+    "Sạc nhanh 100 W": "100 W 快充",
+    "Sạc nhanh 120W": "120 W 快充",
+    "Sạc nhanh 120 W": "120 W 快充",
     "Tầm trung bền bỉ": "耐用中端",
   },
 };
@@ -2039,9 +2114,7 @@ function closeNewsModal(restoreFocus = true) {
   modal.classList.add("hidden");
   modal.classList.remove("flex");
   activeNewsArticleId = null;
-  if (document.getElementById("detail-modal")?.classList.contains("hidden")) {
-    setDetailModalScrollLock(false);
-  }
+  syncOverlayScrollLock();
   syncBackgroundEffectsPause();
 
   if (restoreFocus && newsModalTrigger?.isConnected) {
@@ -2061,34 +2134,13 @@ function openNewsModal(articleId, trigger = null) {
   renderNewsModalContent(articleId);
   modal.classList.remove("hidden");
   modal.classList.add("flex");
-  setDetailModalScrollLock(true);
+  syncOverlayScrollLock();
   syncBackgroundEffectsPause();
   modal.querySelector("[data-news-close]")?.focus();
 }
 
-function renderNewsPage() {
-  const blankPage = document.getElementById("blank-page-section");
-  const content = blankPage?.querySelector(".mt-6");
-  if (!blankPage || !content) return;
-
-  const placeholder = content.querySelector(".my-12");
-  let newsList = content.querySelector("#news-list");
-  if (!newsList) {
-    newsList = document.createElement("div");
-    newsList.id = "news-list";
-    newsList.className = "grid grid-cols-1 gap-5 lg:grid-cols-2";
-    content.appendChild(newsList);
-  }
-
-  const isNewsPage = currentView === "blank" && currentBlankTitle === "Tin tức";
-  placeholder?.classList.toggle("hidden", isNewsPage);
-  newsList.classList.toggle("hidden", !isNewsPage);
-  if (!isNewsPage) {
-    closeNewsModal(false);
-    return;
-  }
-
-  newsList.innerHTML = NEWS_ARTICLES.map((article) => {
+function buildNewsCardsHtml() {
+  return NEWS_ARTICLES.map((article) => {
     const category = article.category[currentLanguage] || article.category.vi;
     const title = article.title[currentLanguage] || article.title.vi;
     const summary = article.summary[currentLanguage] || article.summary.vi;
@@ -2097,32 +2149,68 @@ function renderNewsPage() {
       ? `<span class="inline-flex rounded-full bg-amber-500/10 px-3 py-1 text-xs font-bold text-amber-700 dark:bg-amber-400/15 dark:text-amber-300">${escapeHtml(t("news.latest"))}</span>`
       : "";
     return `
-      <article class="overflow-hidden rounded-2xl border border-zinc-200/80 bg-white/80 shadow-sm transition hover:-translate-y-1 hover:shadow-lg dark:border-blue-500/25 dark:bg-slate-950/75">
-        <button type="button" data-news-open="${escapeHtml(article.id)}" aria-label="${escapeHtml(t("news.readArticle"))}: ${escapeHtml(title)}" class="block w-full text-left">
-          <img src="${escapeHtml(article.thumbnail)}" alt="${escapeHtml(title)}" loading="lazy" class="w-full h-auto aspect-[16/9] rounded-2xl object-cover" />
-          <div class="p-5">
-            <div class="flex flex-wrap gap-2">
-              ${latestBadge}
-              <span class="inline-flex rounded-full bg-blue-600/10 px-3 py-1 text-xs font-bold text-blue-700 dark:bg-blue-400/15 dark:text-blue-300">${escapeHtml(category)}</span>
+      <article class="overflow-hidden rounded-2xl border border-zinc-200/80 bg-white/85 shadow-sm transition hover:-translate-y-1 hover:shadow-lg dark:border-blue-500/25 dark:bg-slate-950/80 flex flex-col">
+        <button type="button" data-news-open="${escapeHtml(article.id)}" aria-label="${escapeHtml(t("news.readArticle"))}: ${escapeHtml(title)}" class="flex flex-1 flex-col w-full text-left cursor-pointer">
+          <img src="${escapeHtml(article.thumbnail)}" alt="${escapeHtml(title)}" loading="lazy" class="w-full h-auto aspect-[16/9] object-cover" />
+          <div class="p-5 flex flex-1 flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap gap-2">
+                ${latestBadge}
+                <span class="inline-flex rounded-full bg-blue-600/10 px-3 py-1 text-xs font-bold text-blue-700 dark:bg-blue-400/15 dark:text-blue-300">${escapeHtml(category)}</span>
+              </div>
+              <h3 class="mt-3 text-lg sm:text-xl font-extrabold leading-snug text-slate-900 dark:text-white">${escapeHtml(title)}</h3>
+              <p class="mt-2 line-clamp-3 text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">${escapeHtml(summary)}</p>
             </div>
-            <h2 class="mt-3 text-xl font-extrabold leading-snug">${escapeHtml(title)}</h2>
-            <p class="mt-2 line-clamp-3 text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">${escapeHtml(summary)}</p>
-            <div class="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-500 dark:text-zinc-400">
-              <span>${t("news.published")}: <time datetime="${escapeHtml(isoDate)}">${escapeHtml(article.date)}</time></span>
-              <span>${t("news.source")}: ${escapeHtml(article.source)}</span>
+            <div class="mt-4 pt-3 border-t border-slate-100 dark:border-blue-500/15">
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-500 dark:text-zinc-400">
+                <span>${t("news.published")}: <time datetime="${escapeHtml(isoDate)}">${escapeHtml(article.date)}</time></span>
+              </div>
+              <span class="mt-2.5 inline-flex text-sm font-bold text-blue-600 dark:text-blue-400">${escapeHtml(t("news.readArticle"))} →</span>
             </div>
-            <span class="mt-4 inline-flex font-bold text-blue-600 dark:text-blue-400">${escapeHtml(t("news.readArticle"))} →</span>
           </div>
         </button>
       </article>
     `;
   }).join("");
+}
 
-  newsList.querySelectorAll("[data-news-open]").forEach((button) => {
+function bindNewsOpenButtons(container) {
+  if (!container) return;
+  container.querySelectorAll("[data-news-open]").forEach((button) => {
     button.addEventListener("click", () => {
       openNewsModal(button.dataset.newsOpen, button);
     });
   });
+}
+
+function renderNewsPage() {
+  const cardsHtml = buildNewsCardsHtml();
+  const homeNewsGrid = document.getElementById("home-news-grid");
+  if (homeNewsGrid) {
+    homeNewsGrid.innerHTML = cardsHtml;
+    bindNewsOpenButtons(homeNewsGrid);
+  }
+
+  const blankPage = document.getElementById("blank-page-section");
+  const content = blankPage?.querySelector(".mt-6");
+  if (blankPage && content) {
+    const placeholder = content.querySelector(".my-12");
+    let newsList = content.querySelector("#news-list");
+    if (!newsList) {
+      newsList = document.createElement("div");
+      newsList.id = "news-list";
+      newsList.className = "grid grid-cols-1 gap-5 lg:grid-cols-2";
+      content.appendChild(newsList);
+    }
+
+    const isNewsPage = currentView === "blank" && currentBlankTitle === "Tin tức";
+    placeholder?.classList.toggle("hidden", isNewsPage);
+    newsList.classList.toggle("hidden", !isNewsPage);
+    if (isNewsPage) {
+      newsList.innerHTML = cardsHtml;
+      bindNewsOpenButtons(newsList);
+    }
+  }
 
   if (activeNewsArticleId) renderNewsModalContent(activeNewsArticleId);
 }
@@ -2133,7 +2221,7 @@ function setDetailModalScrollLock(locked) {
     if (root.classList.contains("detail-modal-open")) return;
     root.style.setProperty(
       "--modal-scrollbar-width",
-      `${window.innerWidth - root.clientWidth}px`,
+      `${Math.max(0, window.innerWidth - root.clientWidth)}px`,
     );
     root.classList.add("detail-modal-open");
     document.body.classList.add("detail-modal-open");
@@ -2145,6 +2233,22 @@ function setDetailModalScrollLock(locked) {
   document.body.classList.remove("detail-modal-open");
 }
 
+function syncOverlayScrollLock() {
+  const overlayIds = [
+    "detail-modal",
+    "search-modal",
+    "mobile-menu-panel",
+    "account-modal",
+    "news-modal",
+    "phones-notice-modal",
+  ];
+  const anyOpen = overlayIds.some((id) => {
+    const el = document.getElementById(id);
+    return el && !el.classList.contains("hidden");
+  });
+  setDetailModalScrollLock(anyOpen);
+}
+
 function closeTransientLayers(except = "") {
   const languageMenu = document.getElementById("lang-menu");
   const languageToggle = document.getElementById("lang-toggle-btn");
@@ -2154,9 +2258,17 @@ function closeTransientLayers(except = "") {
   }
 
   const mobileMenu = document.getElementById("mobile-menu-panel");
+  const mobileBackdrop = document.getElementById("mobile-menu-backdrop");
   const mobileMenuToggle = document.getElementById("mobile-menu-toggle");
   if (except !== "mobile-menu") {
+    if (mobileMenuCloseTimer !== null) {
+      window.clearTimeout(mobileMenuCloseTimer);
+      mobileMenuCloseTimer = null;
+    }
+    mobileMenu?.classList.remove("is-open", "is-closing");
     mobileMenu?.classList.add("hidden");
+    mobileBackdrop?.classList.remove("is-open", "is-closing");
+    mobileBackdrop?.classList.add("hidden");
     mobileMenuToggle?.setAttribute("aria-expanded", "false");
     mobileMenuToggle?.setAttribute("aria-label", t("nav.openMenu"));
   }
@@ -2168,12 +2280,9 @@ function closeTransientLayers(except = "") {
       window.clearTimeout(searchCloseTimer);
       searchCloseTimer = null;
     }
-    const searchPanel = searchModal?.querySelector(".lg-glass--dialog");
-    searchModal?.classList.remove("is-closing");
+    searchModal?.classList.remove("is-open", "is-closing", "flex");
     searchModal?.classList.add("hidden");
-    searchModal?.classList.remove("flex");
     searchToggle?.setAttribute("aria-expanded", "false");
-    searchPanel?.classList.add("animate-modal");
   }
 
   const accountModal = document.getElementById("account-modal");
@@ -2201,10 +2310,9 @@ function closeTransientLayers(except = "") {
     }
     detailModal?.classList.remove("is-open", "is-closing", "flex");
     detailModal?.classList.add("hidden");
-    if (!newsModal || newsModal.classList.contains("hidden")) {
-      setDetailModalScrollLock(false);
-    }
   }
+
+  syncOverlayScrollLock();
   syncBackgroundEffectsPause();
 }
 
@@ -2276,6 +2384,7 @@ function setLanguage(language) {
   localStorage.setItem("site_lang", currentLanguage);
   applyTranslations();
   renderBrandButtons();
+  renderMobileDrawerBrands();
   renderProducts();
   renderSearchSuggestions(
     document.getElementById("search-input")?.value || "",
@@ -2452,7 +2561,7 @@ function formatPriceByLang(price) {
   }
 
   if (currentLanguage === "vi") {
-    return `${new Intl.NumberFormat("vi-VN").format(vndAmount)}₫`;
+    return `${new Intl.NumberFormat("vi-VN").format(vndAmount)}đ`;
   }
 
   const currency =
@@ -2608,15 +2717,46 @@ function renderSearchHighlight(value, query) {
   )}</mark>${escapeHtml(text.slice(matchEnd))}`;
 }
 
+const SEARCH_QUICK_LINKS = [
+  { brand: "Apple", label: { vi: "iPhone", en: "iPhone", zh: "iPhone" } },
+  {
+    brand: "Samsung",
+    label: {
+      vi: "Samsung Galaxy",
+      en: "Samsung Galaxy",
+      zh: "三星 Galaxy",
+    },
+  },
+  { brand: "Xiaomi", label: { vi: "Xiaomi", en: "Xiaomi", zh: "小米" } },
+  { brand: "OPPO", label: { vi: "OPPO", en: "OPPO", zh: "OPPO" } },
+  { brand: "vivo", label: { vi: "Vivo", en: "Vivo", zh: "vivo" } },
+  {
+    brand: "Google",
+    label: {
+      vi: "Google Pixel",
+      en: "Google Pixel",
+      zh: "Google Pixel",
+    },
+  },
+  { brand: "OnePlus", label: { vi: "OnePlus", en: "OnePlus", zh: "OnePlus" } },
+];
+
 function renderSearchSuggestions(query = "") {
+  const quickSection = document.getElementById("search-quick-section");
   const quickBrands = document.getElementById("search-quick-brands");
   const results = document.getElementById("search-suggestion-results");
   const emptyState = document.getElementById("search-suggestion-empty");
   const viewAllButton = document.getElementById("search-view-all");
-  const hint = document.getElementById("search-hint");
   const searchInput = document.getElementById("search-input");
-  if (!quickBrands || !results || !emptyState || !viewAllButton || !hint) {
+  const searchClear = document.getElementById("search-clear");
+  if (!quickBrands || !results || !emptyState || !viewAllButton) {
     return;
+  }
+
+  if (searchClear) {
+    const hasValue = String(query || "").length > 0;
+    searchClear.classList.toggle("hidden", !hasValue);
+    searchClear.classList.toggle("inline-flex", hasValue);
   }
 
   if (searchProductIndex.length !== allProducts.length) {
@@ -2628,27 +2768,26 @@ function renderSearchSuggestions(query = "") {
   searchInput?.removeAttribute("aria-activedescendant");
 
   if (!normalizedQuery) {
-    quickBrands.innerHTML = ALLOWED_BRANDS.map((brand) => {
-      const label =
-        normalizeBrand(brand) === "vivo"
-          ? "Vivo"
-          : getBrandDisplayName(brand);
+    quickBrands.innerHTML = SEARCH_QUICK_LINKS.map((item) => {
+      const label = item.label[currentLanguage] || item.label.vi;
       return `
         <button
           type="button"
-          class="lg-glass lg-search-brand-chip"
-          data-search-quick-query="${escapeHtml(label)}"
-        >${escapeHtml(label)}</button>
+          class="apple-search-quick-item"
+          data-search-quick-brand="${escapeHtml(item.brand)}"
+        >
+          <span class="apple-search-quick-arrow" aria-hidden="true">→</span>
+          <span>${escapeHtml(label)}</span>
+        </button>
       `;
     }).join("");
+    quickSection?.classList.remove("hidden");
     quickBrands.classList.remove("hidden");
     results.classList.add("hidden");
     results.innerHTML = "";
     emptyState.classList.add("hidden");
     viewAllButton.classList.add("hidden");
-    hint.classList.remove("hidden");
     searchInput?.setAttribute("aria-expanded", "false");
-    updateSearchSuggestionViewport();
     return;
   }
 
@@ -2659,10 +2798,10 @@ function renderSearchSuggestions(query = "") {
     }))
     .filter((match) => match.score >= 0)
     .sort((a, b) => b.score - a.score);
-  const visibleMatches = matches.slice(0, 8);
+  const visibleMatches = matches.slice(0, 10);
 
+  quickSection?.classList.add("hidden");
   quickBrands.classList.add("hidden");
-  hint.classList.add("hidden");
   results.classList.toggle("hidden", visibleMatches.length === 0);
   emptyState.classList.toggle("hidden", matches.length > 0);
   viewAllButton.classList.toggle("hidden", matches.length === 0);
@@ -2684,6 +2823,13 @@ function renderSearchSuggestions(query = "") {
         : entry.aliases.find((alias) =>
             entry.normalizedName.includes(alias),
           ) || query;
+      const subText = [
+        entry.brand,
+        entry.storage.join(" / "),
+        specText,
+      ]
+        .filter(Boolean)
+        .join(" • ");
 
       return `
         <button
@@ -2693,31 +2839,26 @@ function renderSearchSuggestions(query = "") {
           aria-selected="false"
           tabindex="-1"
           data-search-suggestion-id="${escapeHtml(entry.id)}"
-          class="lg-glass lg-glass--search-result lg-search-suggestion"
+          class="apple-search-result-item"
         >
           <img
             src="${escapeHtml(entry.image)}"
             alt=""
             loading="lazy"
             onerror="this.onerror=null;this.src='${escapeHtml(fallbackPhoneSvg)}'"
-            class="lg-search-suggestion-image"
+            class="apple-search-result-thumb"
           />
-          <span class="lg-search-suggestion-copy">
-            <span class="lg-search-suggestion-name">${renderSearchHighlight(
+          <span class="min-w-0 flex flex-col">
+            <span class="apple-search-result-name truncate">${renderSearchHighlight(
               entry.name,
               nameHighlightQuery,
             )}</span>
-            <span class="lg-search-suggestion-meta">
-              <span class="lg-search-suggestion-brand">${renderSearchHighlight(
-                entry.brand,
-                query,
-              )}</span>
-              <span class="lg-search-suggestion-price">${escapeHtml(price)}</span>
-            </span>
-            <span class="lg-search-suggestion-spec">${escapeHtml(
-              [entry.storage.join(" / "), specText].filter(Boolean).join(" · "),
+            <span class="apple-search-result-sub">${renderSearchHighlight(
+              subText,
+              query,
             )}</span>
           </span>
+          <span class="apple-search-result-price">${escapeHtml(price)}</span>
         </button>
       `;
     })
@@ -2726,21 +2867,17 @@ function renderSearchSuggestions(query = "") {
   viewAllButton.textContent = t("search.viewAll", {
     count: matches.length,
   });
-  updateSearchSuggestionViewport();
 }
 
 function updateSearchSuggestionViewport() {
-  const results = document.getElementById("search-suggestion-results");
-  const panel = document.querySelector("#search-modal .lg-glass--dialog");
+  const suggestions = document.getElementById("search-suggestions");
+  if (!suggestions) return;
   const viewportHeight =
     window.visualViewport?.height ?? window.innerHeight;
-  if (!results || !panel) return;
-
-  results.style.maxHeight = `min(320px, ${Math.max(
-    96,
-    Math.round(viewportHeight * 0.42),
-  )}px)`;
-  panel.style.maxHeight = `${Math.max(120, Math.round(viewportHeight - 32))}px`;
+  suggestions.style.maxHeight = `${Math.max(
+    180,
+    Math.round(viewportHeight * 0.68),
+  )}px`;
 }
 
 function setActiveSearchSuggestion(index) {
@@ -2925,15 +3062,90 @@ function initTheme() {
   });
 }
 
+function resetAllSeriesFilters() {
+  selectedSamsungSeries = "all";
+  selectedXiaomiSeries = "all";
+  selectedOppoSeries = "all";
+  selectedVivoSeries = "all";
+  selectedGoogleSeries = "all";
+  selectedOnePlusSeries = "all";
+}
+
+function renderMobileDrawerBrands() {
+  const container = document.getElementById("mobile-menu-brands");
+  if (!container) return;
+
+  container.innerHTML = ALLOWED_BRANDS.map((brand) => {
+    const label = getBrandDisplayName(brand);
+    const count = allProducts.filter(
+      (p) => normalizeBrand(p.brand) === brand,
+    ).length;
+    const isActive = normalizeBrand(selectedBrand) === brand;
+    return `
+      <button
+        type="button"
+        data-mobile-brand="${escapeHtml(brand)}"
+        aria-label="${escapeHtml(label)}"
+        class="mobile-menu-brand-item${isActive ? " is-active" : ""}"
+      >
+        <span class="inline-flex items-center gap-2.5 min-w-0">
+          ${getBrandLogo(brand)}
+        </span>
+        <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-400 dark:text-slate-400 shrink-0">
+          <span>${count}</span>
+          <span aria-hidden="true">→</span>
+        </span>
+      </button>
+    `;
+  }).join("");
+}
+
+function selectBrandWithNotice(brand, options = {}) {
+  const { scrollToPhones = false } = options;
+  const targetBrand =
+    String(brand || "").toUpperCase() === "ALL"
+      ? "ALL"
+      : normalizeBrand(brand) || "ALL";
+
+  if (searchDebounceTimer !== null) {
+    window.clearTimeout(searchDebounceTimer);
+    searchDebounceTimer = null;
+  }
+  searchQuery = "";
+  const searchInput = document.getElementById("search-input");
+  if (searchInput) searchInput.value = "";
+  resetAllSeriesFilters();
+  selectedBrand = targetBrand;
+
+  if (currentView === "blank") {
+    switchView("home", false);
+  }
+
+  renderBrandButtons();
+  renderMobileDrawerBrands();
+  renderProducts();
+
+  if (scrollToPhones) {
+    document
+      .getElementById("phones-section")
+      ?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  if (targetBrand !== "ALL") {
+    openPhonesNoticeModal();
+  }
+}
+
 let phonesNoticeCloseTimer = null;
 let phonesNoticeReturnFocus = null;
 
 function openPhonesNoticeModal() {
   const modal = document.getElementById("phones-notice-modal");
-  const panel = modal?.querySelector(".modal-glass-panel");
-  const message = modal?.querySelector("p");
+  const titleEl = document.getElementById("phones-notice-title");
+  const messageEl = document.getElementById("phones-notice-text") || modal?.querySelector("p");
+  const confirmBtn = document.getElementById("confirm-phones-notice-btn");
   const closeButton = document.getElementById("close-phones-notice-btn");
-  if (!modal || !panel || !message || !closeButton) {
+  if (!modal || !messageEl || !closeButton) {
     console.error("Phones notice modal markup is incomplete.");
     return;
   }
@@ -2950,83 +3162,67 @@ function openPhonesNoticeModal() {
     phonesNoticeReturnFocus = document.activeElement;
   }
 
-  const duration = window.matchMedia(
-    "(prefers-reduced-motion: reduce)",
-  ).matches
-    ? 0
-    : 180;
-  message.textContent = t("phones.notice");
-  modal.classList.remove("hidden");
+  if (titleEl) titleEl.textContent = t("phones.noticeTitle");
+  messageEl.textContent = t("phones.notice");
+  if (confirmBtn) confirmBtn.textContent = t("phones.noticeConfirm");
+
+  modal.classList.remove("hidden", "is-closing");
   modal.classList.add("flex");
   modal.setAttribute("aria-hidden", "false");
-  panel.classList.remove("animate-modal");
-  modal.style.transition = `opacity ${duration}ms ease`;
-  panel.style.transition = `opacity ${duration}ms ease, transform ${duration}ms ease`;
-  modal.style.opacity = "0";
-  panel.style.opacity = "0";
-  panel.style.transform = "scale(0.96)";
+  syncOverlayScrollLock();
+  syncBackgroundEffectsPause();
 
   window.requestAnimationFrame(() => {
-    if (modal.classList.contains("hidden")) return;
-    modal.style.opacity = "1";
-    panel.style.opacity = "1";
-    panel.style.transform = "scale(1)";
+    if (!modal.classList.contains("hidden")) {
+      modal.classList.add("is-open");
+    }
   });
-  closeButton.focus({ preventScroll: true });
+  (confirmBtn || closeButton).focus({ preventScroll: true });
 }
 
 function closePhonesNoticeModal() {
   const modal = document.getElementById("phones-notice-modal");
-  const panel = modal?.querySelector(".modal-glass-panel");
   if (
     !modal ||
-    !panel ||
     modal.classList.contains("hidden") ||
     phonesNoticeCloseTimer !== null
   ) {
     return;
   }
 
-  const duration = window.matchMedia(
-    "(prefers-reduced-motion: reduce)",
-  ).matches
-    ? 0
-    : 180;
-  modal.style.transition = `opacity ${duration}ms ease`;
-  panel.style.transition = `opacity ${duration}ms ease, transform ${duration}ms ease`;
-  modal.style.opacity = "0";
-  panel.style.opacity = "0";
-  panel.style.transform = "scale(0.96)";
-
-  phonesNoticeCloseTimer = window.setTimeout(() => {
+  const finishClosing = () => {
     modal.classList.add("hidden");
-    modal.classList.remove("flex");
+    modal.classList.remove("flex", "is-open", "is-closing");
     modal.setAttribute("aria-hidden", "true");
-    modal.style.removeProperty("transition");
-    modal.style.removeProperty("opacity");
-    panel.style.removeProperty("transition");
-    panel.style.removeProperty("opacity");
-    panel.style.removeProperty("transform");
-    panel.classList.add("animate-modal");
     phonesNoticeCloseTimer = null;
+    syncOverlayScrollLock();
+    syncBackgroundEffectsPause();
 
     const returnFocusTarget =
       phonesNoticeReturnFocus?.isConnected &&
       phonesNoticeReturnFocus.getClientRects().length
         ? phonesNoticeReturnFocus
-        : [
-            document.querySelector('[data-view-link="phones"]'),
-            document.getElementById("mobile-menu-toggle"),
-          ].find(
-            (element) =>
-              element instanceof HTMLElement &&
-              element.getClientRects().length > 0,
-          );
+        : null;
     if (returnFocusTarget instanceof HTMLElement) {
       returnFocusTarget.focus({ preventScroll: true });
     }
     phonesNoticeReturnFocus = null;
-  }, duration);
+  };
+
+  const duration = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches
+    ? 0
+    : 200;
+
+  if (duration === 0) {
+    finishClosing();
+    return;
+  }
+
+  modal.classList.remove("is-open");
+  modal.classList.add("is-closing");
+  phonesNoticeCloseTimer = window.setTimeout(finishClosing, duration);
 }
 
 function initPhonesNoticeModal() {
@@ -3044,11 +3240,12 @@ function initPhonesNoticeModal() {
   document.addEventListener(
     "click",
     (event) => {
+      if (modal.classList.contains("hidden")) return;
       const target = event.target;
-      const clickedCloseButton =
+      const clickedDismiss =
         target instanceof Element &&
-        target.closest("#close-phones-notice-btn");
-      if (clickedCloseButton || target === modal) {
+        target.closest("#close-phones-notice-btn, #confirm-phones-notice-btn");
+      if (clickedDismiss || target === modal) {
         event.preventDefault();
         event.stopImmediatePropagation();
         closePhonesNoticeModal();
@@ -3072,15 +3269,18 @@ function initPhonesNoticeModal() {
 function initHeaderControls() {
   const searchToggle = document.getElementById("search-toggle");
   const searchModal = document.getElementById("search-modal");
+  const searchPanel = document.getElementById("search-panel");
   const searchInput = document.getElementById("search-input");
   const searchClose = document.getElementById("search-close");
   const searchClear = document.getElementById("search-clear");
   const searchResults = document.getElementById("search-suggestion-results");
   const searchViewAll = document.getElementById("search-view-all");
-  const searchQuickBrands = document.getElementById("search-quick-brands");
   const homeLink = document.getElementById("home-brand-link");
   const mobileMenuToggle = document.getElementById("mobile-menu-toggle");
   const mobileMenuPanel = document.getElementById("mobile-menu-panel");
+  const mobileMenuBackdrop = document.getElementById("mobile-menu-backdrop");
+  const mobileMenuClose = document.getElementById("mobile-menu-close");
+  const mobileMenuBrands = document.getElementById("mobile-menu-brands");
   const accountModal = document.getElementById("account-modal");
   const accountModalClose = document.getElementById("account-modal-close");
   const accountModalDone = document.getElementById("account-modal-done");
@@ -3089,19 +3289,73 @@ function initHeaderControls() {
   );
   initPhonesNoticeModal();
 
-  const closeMobileMenu = () => {
-    if (!mobileMenuToggle || !mobileMenuPanel) return;
-    mobileMenuPanel.classList.add("hidden");
+  const closeMobileMenu = (afterClose) => {
+    if (!mobileMenuToggle || !mobileMenuPanel) {
+      afterClose?.();
+      return;
+    }
+    if (mobileMenuCloseTimer !== null) {
+      window.clearTimeout(mobileMenuCloseTimer);
+      mobileMenuCloseTimer = null;
+    }
+    if (mobileMenuPanel.classList.contains("hidden")) {
+      afterClose?.();
+      return;
+    }
+
     mobileMenuToggle.setAttribute("aria-expanded", "false");
     mobileMenuToggle.setAttribute("aria-label", t("nav.openMenu"));
+
+    const finishClosing = () => {
+      mobileMenuPanel.classList.remove("is-open", "is-closing");
+      mobileMenuPanel.classList.add("hidden");
+      mobileMenuBackdrop?.classList.remove("is-open", "is-closing");
+      mobileMenuBackdrop?.classList.add("hidden");
+      mobileMenuCloseTimer = null;
+      syncOverlayScrollLock();
+      syncBackgroundEffectsPause();
+      afterClose?.();
+    };
+
+    const duration = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches
+      ? 0
+      : 260;
+
+    if (duration === 0) {
+      finishClosing();
+      return;
+    }
+
+    mobileMenuPanel.classList.remove("is-open");
+    mobileMenuPanel.classList.add("is-closing");
+    mobileMenuBackdrop?.classList.remove("is-open");
+    mobileMenuBackdrop?.classList.add("is-closing");
+    mobileMenuCloseTimer = window.setTimeout(finishClosing, duration);
   };
 
   const openMobileMenu = () => {
     if (!mobileMenuToggle || !mobileMenuPanel) return;
+    if (mobileMenuCloseTimer !== null) {
+      window.clearTimeout(mobileMenuCloseTimer);
+      mobileMenuCloseTimer = null;
+    }
     closeTransientLayers("mobile-menu");
-    mobileMenuPanel.classList.remove("hidden");
+    renderMobileDrawerBrands();
+    mobileMenuBackdrop?.classList.remove("hidden", "is-closing");
+    mobileMenuPanel.classList.remove("hidden", "is-closing");
     mobileMenuToggle.setAttribute("aria-expanded", "true");
     mobileMenuToggle.setAttribute("aria-label", t("nav.closeMenu"));
+    syncOverlayScrollLock();
+    syncBackgroundEffectsPause();
+
+    window.requestAnimationFrame(() => {
+      if (!mobileMenuPanel.classList.contains("hidden")) {
+        mobileMenuBackdrop?.classList.add("is-open");
+        mobileMenuPanel.classList.add("is-open");
+      }
+    });
   };
 
   const closeAccountModal = () => {
@@ -3111,6 +3365,8 @@ function initHeaderControls() {
     accountButtons.forEach((button) =>
       button.setAttribute("aria-expanded", "false"),
     );
+    syncOverlayScrollLock();
+    syncBackgroundEffectsPause();
   };
 
   const openAccountModal = () => {
@@ -3121,6 +3377,8 @@ function initHeaderControls() {
     accountButtons.forEach((button) =>
       button.setAttribute("aria-expanded", "true"),
     );
+    syncOverlayScrollLock();
+    syncBackgroundEffectsPause();
     accountModalClose?.focus();
   };
 
@@ -3148,6 +3406,29 @@ function initHeaderControls() {
     }
   });
 
+  const openSearchOverlay = () => {
+    if (!searchModal || !searchToggle || !searchInput) return;
+    if (searchCloseTimer !== null) {
+      window.clearTimeout(searchCloseTimer);
+      searchCloseTimer = null;
+    }
+    closeTransientLayers("search");
+    searchModal.classList.remove("hidden", "is-closing");
+    searchModal.classList.add("flex");
+    searchToggle.setAttribute("aria-expanded", "true");
+    renderSearchSuggestions(searchInput.value);
+    updateSearchSuggestionViewport();
+    syncOverlayScrollLock();
+    syncBackgroundEffectsPause();
+
+    window.requestAnimationFrame(() => {
+      if (!searchModal.classList.contains("hidden")) {
+        searchModal.classList.add("is-open");
+        searchInput.focus({ preventScroll: true });
+      }
+    });
+  };
+
   const closeSearch = (afterClose) => {
     if (!searchModal || !searchToggle) {
       afterClose?.();
@@ -3164,28 +3445,27 @@ function initHeaderControls() {
       return;
     }
 
-    const panel = searchModal.querySelector(".lg-glass--dialog");
     const finishClosing = () => {
       searchModal.classList.add("hidden");
-      searchModal.classList.remove("flex", "is-closing");
+      searchModal.classList.remove("flex", "is-open", "is-closing");
       searchToggle.setAttribute("aria-expanded", "false");
-      panel?.classList.add("animate-modal");
       searchCloseTimer = null;
+      syncOverlayScrollLock();
+      syncBackgroundEffectsPause();
       afterClose?.();
     };
     const duration = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches
       ? 0
-      : 180;
+      : 220;
 
-    if (duration === 0 || !panel) {
+    if (duration === 0) {
       finishClosing();
       return;
     }
 
-    panel.classList.remove("animate-modal");
-    void panel.offsetWidth;
+    searchModal.classList.remove("is-open");
     searchModal.classList.add("is-closing");
     searchCloseTimer = window.setTimeout(finishClosing, duration);
   };
@@ -3196,6 +3476,7 @@ function initHeaderControls() {
       searchDebounceTimer = null;
     }
     selectedBrand = "ALL";
+    resetAllSeriesFilters();
     selectedSort = "featured";
     searchQuery = "";
 
@@ -3205,59 +3486,27 @@ function initHeaderControls() {
     if (sortFilter) sortFilter.value = "DEFAULT";
 
     renderBrandButtons();
+    renderMobileDrawerBrands();
     renderProducts();
     closeTransientLayers();
     switchView("home", true);
   };
 
-  const resetSeriesFilters = () => {
-    selectedSamsungSeries = "all";
-    selectedXiaomiSeries = "all";
-    selectedOppoSeries = "all";
-    selectedVivoSeries = "all";
-    selectedGoogleSeries = "all";
-    selectedOnePlusSeries = "all";
-  };
-
   const selectSearchSuggestion = (productId) => {
-    const entry = searchProductIndex.find(
-      (item) => item.id === String(productId || ""),
-    );
-    if (!entry) {
-      console.error("Search suggestion no longer exists in the product index.");
+    const targetId = String(productId || "");
+    const product = allProducts.find((item) => String(item.id) === targetId);
+    if (!product) {
+      console.error("Search suggestion no longer exists in the product list.");
       return;
     }
 
-    selectedBrand = normalizeBrand(entry.product.brand) || "ALL";
-    resetSeriesFilters();
-    searchQuery = "";
-    searchInput.value = "";
     if (searchDebounceTimer !== null) {
       window.clearTimeout(searchDebounceTimer);
       searchDebounceTimer = null;
     }
-    renderBrandButtons();
-    renderProducts();
-    switchView("phones");
 
     closeSearch(() => {
-      const target = searchProductIndex.find(
-        (item) => item.id === entry.id,
-      )?.card;
-      if (!(target instanceof HTMLElement)) {
-        console.error(`Product card is missing for search result: ${entry.id}`);
-        return;
-      }
-
-      target.scrollIntoView({ behavior: "smooth", block: "center" });
-      target.focus({ preventScroll: true });
-      target.classList.remove("search-product-highlight");
-      void target.offsetWidth;
-      target.classList.add("search-product-highlight");
-      window.setTimeout(
-        () => target.classList.remove("search-product-highlight"),
-        1500,
-      );
+      window.openDetailModal(product.id);
     });
   };
 
@@ -3266,15 +3515,18 @@ function initHeaderControls() {
     if (!query) return;
 
     selectedBrand = "ALL";
-    resetSeriesFilters();
+    resetAllSeriesFilters();
     searchQuery = query;
     if (searchDebounceTimer !== null) {
       window.clearTimeout(searchDebounceTimer);
       searchDebounceTimer = null;
     }
+    if (currentView === "blank") {
+      switchView("home", false);
+    }
     renderBrandButtons();
+    renderMobileDrawerBrands();
     renderProducts();
-    switchView("phones");
     closeSearch(() => {
       document
         .getElementById("phones-section")
@@ -3291,33 +3543,26 @@ function initHeaderControls() {
 
   if (searchToggle && searchModal && searchInput) {
     searchToggle.addEventListener("click", () => {
-      closeTransientLayers("search");
-      searchModal.classList.remove("hidden");
-      searchModal.classList.add("flex");
-      searchToggle.setAttribute("aria-expanded", "true");
-      const panel = searchModal.querySelector(".lg-glass--dialog");
-      panel?.classList.remove("animate-modal");
-      if (panel) {
-        void panel.offsetWidth;
-        panel.classList.add("animate-modal");
+      if (!searchModal.classList.contains("hidden")) {
+        closeSearch();
+      } else {
+        openSearchOverlay();
       }
-      renderSearchSuggestions(searchInput.value);
-      updateSearchSuggestionViewport();
-      searchInput.focus();
     });
 
     searchModal.addEventListener("click", (event) => {
       const target = event.target instanceof Element ? event.target : null;
-      const quickBrand = target?.closest("[data-search-quick-query]");
-      if (quickBrand instanceof HTMLButtonElement) {
-        searchInput.value = quickBrand.dataset.searchQuickQuery || "";
-        searchInput.dispatchEvent(new Event("input", { bubbles: true }));
-        searchInput.focus();
+      const quickBrand = target?.closest("[data-search-quick-brand]");
+      if (quickBrand instanceof HTMLElement) {
+        const brand = quickBrand.dataset.searchQuickBrand || "";
+        closeSearch(() => {
+          selectBrandWithNotice(brand, { scrollToPhones: true });
+        });
         return;
       }
 
       const suggestion = target?.closest("[data-search-suggestion-id]");
-      if (suggestion instanceof HTMLButtonElement) {
+      if (suggestion instanceof HTMLElement) {
         selectSearchSuggestion(suggestion.dataset.searchSuggestionId);
         return;
       }
@@ -3327,7 +3572,11 @@ function initHeaderControls() {
         return;
       }
 
-      if (event.target === searchModal) closeSearch();
+      if (searchPanel && !searchPanel.contains(event.target)) {
+        closeSearch();
+      } else if (event.target === searchModal) {
+        closeSearch();
+      }
     });
 
     if (searchClose) {
@@ -3336,12 +3585,6 @@ function initHeaderControls() {
     if (searchClear) {
       searchClear.addEventListener("click", () => {
         searchInput.value = "";
-        searchQuery = "";
-        if (searchDebounceTimer) {
-          window.clearTimeout(searchDebounceTimer);
-          searchDebounceTimer = null;
-        }
-        renderProducts();
         renderSearchSuggestions("");
         searchInput.focus();
       });
@@ -3351,9 +3594,8 @@ function initHeaderControls() {
       const suggestions = searchResults?.querySelectorAll(
         "[data-search-suggestion-id]",
       );
-      if (!suggestions?.length) return;
-
       if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+        if (!suggestions?.length) return;
         event.preventDefault();
         const direction = event.key === "ArrowDown" ? 1 : -1;
         const nextIndex =
@@ -3364,12 +3606,15 @@ function initHeaderControls() {
             : activeSearchSuggestionIndex + direction;
         setActiveSearchSuggestion(nextIndex);
       } else if (event.key === "Enter") {
-        if (activeSearchSuggestionIndex >= 0) {
+        if (activeSearchSuggestionIndex >= 0 && suggestions?.[activeSearchSuggestionIndex]) {
           event.preventDefault();
           selectSearchSuggestion(
             suggestions[activeSearchSuggestionIndex].dataset
               .searchSuggestionId,
           );
+        } else if (suggestions?.length === 1) {
+          event.preventDefault();
+          selectSearchSuggestion(suggestions[0].dataset.searchSuggestionId);
         } else if (searchViewAll && !searchViewAll.classList.contains("hidden")) {
           event.preventDefault();
           showAllSearchResults();
@@ -3396,10 +3641,7 @@ function initHeaderControls() {
   document.querySelectorAll("[data-brand-link]").forEach((link) => {
     link.addEventListener("click", () => {
       closeTransientLayers();
-      selectedBrand = link.dataset.brandLink;
-      renderBrandButtons();
-      renderProducts();
-      switchView("phones");
+      selectBrandWithNotice(link.dataset.brandLink, { scrollToPhones: true });
     });
   });
 
@@ -3410,14 +3652,17 @@ function initHeaderControls() {
       else openMobileMenu();
     });
 
-    document.addEventListener("click", (event) => {
-      if (
-        mobileMenuToggle.getAttribute("aria-expanded") === "true" &&
-        !mobileMenuPanel.contains(event.target) &&
-        !mobileMenuToggle.contains(event.target)
-      ) {
-        closeMobileMenu();
-      }
+    mobileMenuClose?.addEventListener("click", () => closeMobileMenu());
+    mobileMenuBackdrop?.addEventListener("click", () => closeMobileMenu());
+
+    mobileMenuBrands?.addEventListener("click", (event) => {
+      const target = event.target instanceof Element ? event.target : null;
+      const brandBtn = target?.closest("[data-mobile-brand]");
+      if (!(brandBtn instanceof HTMLElement)) return;
+      const brand = brandBtn.dataset.mobileBrand || "";
+      closeMobileMenu(() => {
+        selectBrandWithNotice(brand, { scrollToPhones: true });
+      });
     });
 
     document.addEventListener("keydown", (event) => {
@@ -3425,39 +3670,43 @@ function initHeaderControls() {
         event.key === "Escape" &&
         mobileMenuToggle.getAttribute("aria-expanded") === "true"
       ) {
-        closeMobileMenu();
-        mobileMenuToggle.focus();
+        closeMobileMenu(() => mobileMenuToggle.focus());
       }
     });
 
     document.querySelectorAll("[data-mobile-view-link]").forEach((link) => {
       link.addEventListener("click", (event) => {
         event.preventDefault();
-        closeTransientLayers();
         const view = link.dataset.mobileViewLink;
-        if (view === "home") resetHomeView();
-        else switchView("phones", true);
-        closeMobileMenu();
-        if (view === "phones") openPhonesNoticeModal();
+        closeMobileMenu(() => {
+          if (view === "home") {
+            resetHomeView();
+          } else {
+            if (currentView === "blank") switchView("home", false);
+            document
+              .getElementById("phones-section")
+              ?.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        });
       });
     });
 
     document.querySelectorAll("[data-mobile-brand-link]").forEach((link) => {
       link.addEventListener("click", () => {
-        selectedBrand = link.dataset.mobileBrandLink;
-        renderBrandButtons();
-        renderProducts();
-        switchView("phones", true);
-        closeMobileMenu();
+        const brand = link.dataset.mobileBrandLink;
+        closeMobileMenu(() => {
+          selectBrandWithNotice(brand, { scrollToPhones: true });
+        });
       });
     });
 
     document.querySelectorAll("[data-mobile-page-link]").forEach((link) => {
       link.addEventListener("click", (event) => {
         event.preventDefault();
-        closeTransientLayers();
-        switchView("blank", false, link.dataset.mobilePageLink);
-        closeMobileMenu();
+        const pageTitle = link.dataset.mobilePageLink;
+        closeMobileMenu(() => {
+          switchView("blank", true, pageTitle);
+        });
       });
     });
   }
@@ -3470,8 +3719,10 @@ function initHeaderControls() {
       if (view === "home") {
         resetHomeView();
       } else {
-        switchView("phones", true);
-        if (view === "phones") openPhonesNoticeModal();
+        if (currentView === "blank") switchView("home", false);
+        document
+          .getElementById("phones-section")
+          ?.scrollIntoView({ behavior: "smooth", block: "start" });
       }
     });
   });
@@ -3480,7 +3731,7 @@ function initHeaderControls() {
     link.addEventListener("click", (event) => {
       event.preventDefault();
       closeTransientLayers();
-      switchView("blank", false, link.dataset.pageLink);
+      switchView("blank", true, link.dataset.pageLink);
     });
   });
 
@@ -3510,19 +3761,13 @@ function initHeaderControls() {
       event.metaKey ||
       isEditing ||
       !searchModal ||
-      !searchToggle ||
-      !searchInput ||
       !searchModal.classList.contains("hidden")
     ) {
       return;
     }
 
     event.preventDefault();
-    closeTransientLayers("search");
-    searchModal.classList.remove("hidden");
-    searchModal.classList.add("flex");
-    searchToggle.setAttribute("aria-expanded", "true");
-    searchInput.focus();
+    openSearchOverlay();
   });
 
   window.addEventListener("popstate", () => {
@@ -3654,13 +3899,14 @@ function renderHero() {
   const cta = document.getElementById("hero-cta");
   if (cta) {
     cta.onclick = () => {
-      if (heroSlides[heroIndex]?.brand) {
-        selectedBrand = heroSlides[heroIndex].brand;
-        renderBrandButtons();
-        renderProducts();
+      const targetBrand = heroSlides[heroIndex]?.brand;
+      if (targetBrand) {
+        selectBrandWithNotice(targetBrand, { scrollToPhones: true });
+      } else {
+        document
+          .getElementById("phones-section")
+          ?.scrollIntoView({ behavior: "smooth", block: "start" });
       }
-      switchView("phones", true);
-      openPhonesNoticeModal();
     };
   }
   showHeroSlide(heroIndex);
@@ -3711,6 +3957,19 @@ function updateViewNavigation() {
     const pageGroup =
       currentView === "blank" && currentBlankTitle === "Tin tức" ? "news" : "";
     link.classList.toggle("active", link.dataset.navPage === pageGroup);
+  });
+  document.querySelectorAll("[data-mobile-view-link]").forEach((link) => {
+    link.classList.toggle(
+      "is-current",
+      link.dataset.mobileViewLink === currentView,
+    );
+  });
+  document.querySelectorAll("[data-mobile-page-link]").forEach((link) => {
+    link.classList.toggle(
+      "is-current",
+      currentView === "blank" &&
+        link.dataset.mobilePageLink === currentBlankTitle,
+    );
   });
 }
 
@@ -3769,10 +4028,12 @@ function switchView(
 
   const hero = document.getElementById("home-hero-section");
   const phones = document.getElementById("phones-section");
+  const homeNews = document.getElementById("home-news-section");
   const blankPage = document.getElementById("blank-page-section");
   const blankTitleElement = document.getElementById("blank-page-title");
   if (hero) hero.classList.toggle("hidden", currentView !== "home");
-  if (phones) phones.classList.toggle("hidden", currentView !== "phones");
+  if (phones) phones.classList.toggle("hidden", currentView === "blank");
+  if (homeNews) homeNews.classList.toggle("hidden", currentView !== "home");
   if (blankPage) blankPage.classList.toggle("hidden", currentView !== "blank");
   if (blankTitleElement && currentView === "blank") {
     blankTitleElement.textContent = t(
@@ -3945,9 +4206,16 @@ function renderBrandButtons() {
 
   container.querySelectorAll(".brand-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
-      selectedBrand = btn.dataset.brand;
-      renderBrandButtons();
-      renderProducts();
+      const brand = btn.dataset.brand || "ALL";
+      if (brand === "ALL") {
+        selectedBrand = "ALL";
+        resetAllSeriesFilters();
+        renderBrandButtons();
+        renderMobileDrawerBrands();
+        renderProducts();
+      } else {
+        selectBrandWithNotice(brand, { scrollToPhones: false });
+      }
     });
   });
 }
@@ -4370,6 +4638,152 @@ function getFilteredProducts() {
   return list;
 }
 
+function renderProductCardHtml(product, index) {
+  const activeIdx = selectedVariantIndex[product.id] || 0;
+  const currentVariant =
+    product.variants?.[activeIdx] || product.variants?.[0] || {};
+  const normBrand = normalizeBrand(product.brand);
+  const displayBrand = getBrandDisplayName(product.brand);
+  const hasBrandLogoImage = Boolean(normBrand && BRAND_LOGO_IMAGES[normBrand]);
+  const delayMs = Math.min(index, 11) * 40;
+
+  return `
+    <article
+      data-product-id="${escapeHtml(String(product.id))}"
+      tabindex="-1"
+      style="animation-delay: ${delayMs}ms"
+      class="lg-glass lg-glass--card product-card animate-card opacity-0 group cursor-pointer p-4 hover:-translate-y-1.5 active:scale-[0.98] transition-all duration-300 flex flex-col justify-between"
+    >
+      <div>
+        <!-- Nhãn nổi bật & Logo hãng đơn lẻ (không lặp tên hãng) -->
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-blue-50 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300">
+            ${escapeHtml(
+              translateProductText(product.badge || t("product.official")),
+            )}
+          </span>
+          <button
+            type="button"
+            data-brand-select="${escapeHtml(normBrand || product.brand)}"
+            aria-label="${escapeHtml(displayBrand)}"
+            title="${escapeHtml(displayBrand)}"
+            class="product-card-brand-btn"
+          >
+            ${
+              hasBrandLogoImage
+                ? getBrandLogo(product.brand)
+                : `<span class="text-[11px] font-bold text-slate-700 dark:text-blue-200">${escapeHtml(displayBrand)}</span>`
+            }
+          </button>
+        </div>
+
+        <!-- Khung ảnh sản phẩm responsive -->
+        <div
+          class="product-card-image-wrap w-full rounded-2xl bg-white border border-slate-100 dark:border-blue-500/20 flex items-center justify-center cursor-pointer"
+        >
+          <img
+            src="${product.image}"
+            alt="${escapeHtml(product.name)}"
+            loading="lazy"
+            onerror="this.onerror=null; this.src='${fallbackPhoneSvg}';"
+            class="product-card-image"
+          />
+        </div>
+
+        <!-- Điểm nhấn thông số -->
+        <div class="flex flex-wrap gap-1.5 mt-3">
+          ${(product.highlights || [])
+            .map(
+              (tag) => `
+              <span class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-100 text-slate-800 dark:bg-slate-900 dark:text-slate-200 border border-slate-200/70 dark:border-blue-500/20">
+                ${escapeHtml(translateProductText(tag))}
+              </span>
+            `,
+            )
+            .join("")}
+        </div>
+
+        <!-- Tên điện thoại -->
+        <h3
+          class="mt-2.5 font-extrabold text-base text-black dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors line-clamp-1 cursor-pointer"
+          title="${escapeHtml(product.name)}"
+        >
+          ${escapeHtml(product.name)}
+        </h3>
+
+        <div class="product-color-swatches mt-2" aria-label="${escapeHtml(t("product.colors"))}">
+          ${getProductColors(product)
+            .map(
+              (color) => `
+                <span
+                  class="product-color-swatch"
+                  style="--swatch-color: ${color.hex}"
+                  title="${escapeHtml(translateProductColorName(color.name))}"
+                  aria-label="${escapeHtml(translateProductColorName(color.name))}"
+                ></span>
+              `,
+            )
+            .join("")}
+        </div>
+
+        <!-- Nút chọn dung lượng bộ nhớ -->
+        <div class="flex flex-wrap gap-1.5 mt-2.5">
+          ${(product.variants || [])
+            .map((v, idx) => {
+              const isSelected = idx === activeIdx;
+              const vClass = isSelected
+                ? "bg-blue-600 text-white border-blue-600 shadow-sm"
+                : "bg-slate-100 text-black border-slate-200 hover:border-blue-400 dark:bg-slate-900 dark:text-white dark:border-blue-500/25";
+              return `
+                <button
+                  type="button"
+                  onclick="selectVariant('${escapeHtml(String(product.id))}', ${idx})"
+                  class="px-2.5 py-1 rounded-lg text-xs font-bold border transition-all duration-200 active:scale-90 cursor-pointer ${vClass}"
+                >
+                  ${escapeHtml(v.storage)}
+                </button>
+              `;
+            })
+            .join("")}
+        </div>
+      </div>
+
+      <!-- Giá tham khảo & Đánh giá -->
+      <div class="mt-4 pt-3 border-t border-slate-100 dark:border-blue-500/15">
+        <div class="text-lg font-extrabold text-red-600 dark:text-rose-400 leading-tight">
+          ${formatPriceByLang(currentVariant.price || 0)}
+        </div>
+        <div class="flex items-center gap-2 mt-0.5 min-h-[20px]">
+          ${
+            currentVariant.oldPrice
+              ? `<span class="text-xs text-slate-400 line-through">${formatPriceByLang(currentVariant.oldPrice)}</span>`
+              : ""
+          }
+          ${
+            currentVariant.discount
+              ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-rose-500/15 text-rose-600 dark:text-rose-300">${escapeHtml(currentVariant.discount)}</span>`
+              : ""
+          }
+        </div>
+
+        <div class="flex items-center justify-between mt-3 text-xs">
+          <span class="font-semibold text-amber-500">
+            ★ ${product.rating || 4.9}
+            <span class="text-slate-500 dark:text-slate-400 font-normal">(${escapeHtml(product.sold || "1,0k")})</span>
+          </span>
+          <button
+            type="button"
+            onclick="openDetailModal('${escapeHtml(String(product.id))}')"
+            class="font-bold text-blue-600 dark:text-blue-400 hover:underline cursor-pointer"
+          >
+            ${escapeHtml(t("product.specs"))}
+          </button>
+        </div>
+      </div>
+    </article>
+  `;
+}
+
 function renderProducts() {
   const grid = document.getElementById("product-grid");
   if (!grid) return;
@@ -4386,141 +4800,62 @@ function renderProducts() {
     return;
   }
 
-  grid.innerHTML = filtered
-    .map((product, index) => {
-      const activeIdx = selectedVariantIndex[product.id] || 0;
-      const currentVariant =
-        product.variants?.[activeIdx] || product.variants?.[0] || {};
-      const displayBrand = getBrandDisplayName(product.brand);
+  const shouldGroupByBrand =
+    selectedBrand === "ALL" &&
+    !searchQuery.trim() &&
+    (selectedSort === "featured" || selectedSort === "DEFAULT");
 
+  if (shouldGroupByBrand) {
+    grid.innerHTML = ALLOWED_BRANDS.map((brand) => {
+      const brandProducts = filtered.filter(
+        (p) => normalizeBrand(p.brand) === brand,
+      );
+      if (brandProducts.length === 0) return "";
+      const displayBrand = getBrandDisplayName(brand);
+      const countLabel = t("phones.brandCount", {
+        count: brandProducts.length,
+      });
       return `
-        <article
-          data-product-id="${escapeHtml(String(product.id))}"
-          tabindex="-1"
-          style="animation-delay: ${index * 65}ms"
-          class="lg-glass lg-glass--card product-card animate-card opacity-0 group cursor-pointer p-4 hover:-translate-y-1.5 active:scale-[0.98] transition-all duration-300 flex flex-col justify-between"
-        >
-          <div>
-            <!-- Nhãn nổi bật & Logo hãng -->
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-blue-50 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300">
-                ${escapeHtml(
-                  translateProductText(product.badge || t("product.official")),
-                )}
-              </span>
-              <span class="inline-flex items-center gap-1.5 text-[11px] font-bold text-slate-700 dark:text-blue-200">
-                ${getBrandLogo(product.brand)}
-                <span>${displayBrand}</span>
-              </span>
-            </div>
-
-            <!-- Khung ảnh sản phẩm responsive -->
-            <div
-              class="product-card-image-wrap w-full rounded-2xl bg-white border border-slate-100 dark:border-blue-500/20 flex items-center justify-center cursor-pointer"
-            >
-              <img
-                src="${product.image}"
-                alt="${product.name}"
-                loading="lazy"
-                onerror="this.onerror=null; this.src='${fallbackPhoneSvg}';"
-                class="product-card-image"
-              />
-            </div>
-
-            <!-- 2 Điểm nhấn thông số -->
-            <div class="flex flex-wrap gap-1.5 mt-3">
-              ${(product.highlights || [])
-                .map(
-                  (tag) => `
-                  <span class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-100 text-slate-800 dark:bg-slate-900 dark:text-slate-200 border border-slate-200/70 dark:border-blue-500/20">
-                    ${escapeHtml(translateProductText(tag))}
-                  </span>
-                `,
-                )
-                .join("")}
-            </div>
-
-            <!-- Tên điện thoại -->
-            <h3
-              class="mt-2.5 font-extrabold text-base text-black dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors line-clamp-1 cursor-pointer"
-              title="${product.name}"
-            >
-              ${product.name}
-            </h3>
-
-            <div class="product-color-swatches mt-2" aria-label="${t("product.colors")}">
-              ${getProductColors(product)
-                .map(
-                  (color) => `
-                    <span
-                      class="product-color-swatch"
-                      style="--swatch-color: ${color.hex}"
-                      title="${escapeHtml(translateProductColorName(color.name))}"
-                      aria-label="${escapeHtml(translateProductColorName(color.name))}"
-                    ></span>
-                  `,
-                )
-                .join("")}
-            </div>
-
-            <!-- Nút chọn dung lượng bộ nhớ -->
-            <div class="flex flex-wrap gap-1.5 mt-2.5">
-              ${(product.variants || [])
-                .map((v, idx) => {
-                  const isSelected = idx === activeIdx;
-                  const vClass = isSelected
-                    ? "bg-blue-600 text-white border-blue-600 shadow-sm"
-                    : "bg-slate-100 text-black border-slate-200 hover:border-blue-400 dark:bg-slate-900 dark:text-white dark:border-blue-500/25";
-                  return `
-                    <button
-                      type="button"
-                      onclick="selectVariant('${product.id}', ${idx})"
-                      class="px-2.5 py-1 rounded-lg text-xs font-bold border transition-all duration-200 active:scale-90 cursor-pointer ${vClass}"
-                    >
-                      ${v.storage}
-                    </button>
-                  `;
-                })
-                .join("")}
-            </div>
-          </div>
-
-          <!-- Giá bán & Đánh giá -->
-          <div class="mt-4 pt-3 border-t border-slate-100 dark:border-blue-500/15">
-            <div class="text-lg font-extrabold text-red-600 dark:text-rose-400 leading-tight">
-              ${formatPriceByLang(currentVariant.price || 0)}
-            </div>
-            <div class="flex items-center gap-2 mt-0.5 min-h-[20px]">
-              ${
-                currentVariant.oldPrice
-                  ? `<span class="text-xs text-slate-400 line-through">${formatPriceByLang(currentVariant.oldPrice)}</span>`
-                  : ""
-              }
-              ${
-                currentVariant.discount
-                  ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-rose-500/15 text-rose-600 dark:text-rose-300">${currentVariant.discount}</span>`
-                  : ""
-              }
-            </div>
-
-            <div class="flex items-center justify-between mt-3 text-xs">
-              <span class="font-semibold text-amber-500">
-                ★ ${product.rating || 4.9}
-                <span class="text-slate-500 dark:text-slate-400 font-normal">(${product.sold || "1,0k"})</span>
-              </span>
-              <button
-                type="button"
-                onclick="openDetailModal('${product.id}')"
-                class="font-bold text-blue-600 dark:text-blue-400 hover:underline cursor-pointer"
-              >
-                ${t("product.specs")}
-              </button>
-            </div>
-          </div>
-        </article>
+        <div class="col-span-full brand-group-header">
+          <button
+            type="button"
+            data-brand-select="${escapeHtml(brand)}"
+            aria-label="${escapeHtml(displayBrand)}"
+            class="brand-group-trigger"
+          >
+            <span class="brand-group-logo-box">${getBrandLogo(brand)}</span>
+            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-blue-600/10 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300">
+              ${escapeHtml(countLabel)}
+            </span>
+          </button>
+          <button
+            type="button"
+            data-brand-select="${escapeHtml(brand)}"
+            class="text-xs sm:text-sm font-bold text-blue-600 dark:text-blue-400 hover:underline cursor-pointer"
+          >
+            ${escapeHtml(t("phones.viewBrandAll"))}
+          </button>
+        </div>
+        ${brandProducts
+          .map((product, idx) => renderProductCardHtml(product, idx))
+          .join("")}
       `;
-    })
-    .join("");
+    }).join("");
+  } else {
+    grid.innerHTML = filtered
+      .map((product, index) => renderProductCardHtml(product, index))
+      .join("");
+  }
+
+  grid.querySelectorAll("[data-brand-select]").forEach((btn) => {
+    btn.addEventListener("click", (event) => {
+      event.stopPropagation();
+      const brand = btn.dataset.brandSelect;
+      if (brand) {
+        selectBrandWithNotice(brand, { scrollToPhones: false });
+      }
+    });
+  });
 
   grid.querySelectorAll("article[data-product-id]").forEach((card) => {
     card.addEventListener("click", (event) => {
@@ -4819,8 +5154,14 @@ function renderDetailSpecTabPanel(product, tabKey = activeDetailTabKey) {
           <span class="spec-group-icon">${DETAIL_SPEC_GROUP_ICONS[group.key] || ""}</span>
           <h3 class="spec-group-title">${escapeHtml(t(group.titleKey))}</h3>
         </header>
-        <div class="p-6 text-center text-sm text-slate-500 dark:text-slate-400">
-          ${escapeHtml(t("modal.tabUpdating"))}
+        <div class="spec-table" role="table">
+          <div class="spec-table-row" role="row">
+            <div class="spec-row-label-wrap" role="rowheader">
+              <span class="spec-row-icon">${DETAIL_SPEC_GROUP_ICONS[group.key] || ""}</span>
+              <span class="spec-row-label">${escapeHtml(t(group.titleKey))}</span>
+            </div>
+            <div class="spec-row-value text-slate-500 dark:text-slate-400" role="cell">${escapeHtml(t("modal.updating"))}</div>
+          </div>
         </div>
       </section>
     `;
@@ -4856,47 +5197,23 @@ function renderDetailSpecSections(product) {
   return renderDetailSpecTabPanel(product, activeDetailTabKey);
 }
 
-function syncDetailTabsScrollUI() {
-  const shell = document.getElementById("modal-tabs-shell");
+function scrollActiveDetailTabIntoView(smooth = true) {
   const track = document.getElementById("modal-tabs-track");
-  const prevBtn = document.getElementById("modal-tabs-prev");
-  const nextBtn = document.getElementById("modal-tabs-next");
-  if (!shell || !track) return;
+  if (!track) return;
+  const activeBtn = track.querySelector(
+    `[data-detail-tab="${activeDetailTabKey}"]`,
+  );
+  if (!(activeBtn instanceof HTMLElement)) return;
+  if (track.scrollWidth <= track.clientWidth + 2) return;
 
-  const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
-  const hasLeft = track.scrollLeft > 8;
-  const hasRight = maxScroll - track.scrollLeft > 8;
-  shell.classList.toggle("has-overflow-right", hasRight);
-  prevBtn?.classList.toggle("hidden", !hasLeft);
-  nextBtn?.classList.toggle("hidden", !hasRight);
-}
-
-function updateDetailTabIndicator(centerActive = false) {
-  const track = document.getElementById("modal-tabs-track");
-  const indicator = document.getElementById("modal-tab-indicator");
-  if (!track || !indicator) return;
-
-  const activeBtn = track.querySelector(`[data-detail-tab="${activeDetailTabKey}"]`);
-  if (!(activeBtn instanceof HTMLElement)) {
-    indicator.style.opacity = "0";
-    return;
-  }
-
-  if (centerActive) {
-    activeBtn.scrollIntoView({
-      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  activeBtn.scrollIntoView({
+    behavior:
+      !smooth || window.matchMedia("(prefers-reduced-motion: reduce)").matches
         ? "auto"
         : "smooth",
-      inline: "center",
-      block: "nearest",
-    });
-  }
-
-  const left = activeBtn.offsetLeft;
-  const width = activeBtn.offsetWidth;
-  indicator.style.opacity = "1";
-  indicator.style.transform = `translate3d(${left}px, 0, 0) scaleX(${width / 100})`;
-  syncDetailTabsScrollUI();
+    inline: "center",
+    block: "nearest",
+  });
 }
 
 function renderDetailTabsNav() {
@@ -4906,8 +5223,7 @@ function renderDetailTabsNav() {
   const titleEl = document.getElementById("detail-modal-title");
   if (titleEl) titleEl.textContent = t("modal.title");
 
-  let indicator = document.getElementById("modal-tab-indicator");
-  const tabsHtml = DETAIL_SPEC_GROUPS.map((group) => {
+  track.innerHTML = DETAIL_SPEC_GROUPS.map((group) => {
     const isActive = group.key === activeDetailTabKey;
     return `
       <button
@@ -4915,6 +5231,7 @@ function renderDetailTabsNav() {
         role="tab"
         id="modal-tab-${escapeHtml(group.key)}"
         data-detail-tab="${escapeHtml(group.key)}"
+        tabindex="${isActive ? "0" : "-1"}"
         aria-selected="${isActive}"
         aria-controls="modal-tabpanel-${escapeHtml(group.key)}"
         class="detail-modal-tab-btn${isActive ? " is-active" : ""}"
@@ -4925,31 +5242,49 @@ function renderDetailTabsNav() {
     `;
   }).join("");
 
-  track.innerHTML = `${tabsHtml}<div id="modal-tab-indicator" class="detail-modal-tab-indicator" aria-hidden="true"></div>`;
-  indicator = document.getElementById("modal-tab-indicator");
-
-  track.querySelectorAll("[data-detail-tab]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const nextKey = btn.dataset.detailTab;
-      if (!nextKey || nextKey === activeDetailTabKey) return;
-      activeDetailTabKey = nextKey;
-      track.querySelectorAll("[data-detail-tab]").forEach((tabBtn) => {
-        const active = tabBtn.dataset.detailTab === activeDetailTabKey;
-        tabBtn.classList.toggle("is-active", active);
-        tabBtn.setAttribute("aria-selected", String(active));
-      });
-      const product = allProducts.find((item) => item.id === currentDetailProductId);
-      const modalBody = document.getElementById("modal-body");
-      const modalScrollContent = document.getElementById("modal-scroll-content");
-      if (product && modalBody) {
-        modalBody.innerHTML = renderDetailSpecTabPanel(product, activeDetailTabKey);
+  const selectTab = (nextKey, focusTab = false) => {
+    if (!nextKey || nextKey === activeDetailTabKey) return;
+    activeDetailTabKey = nextKey;
+    track.querySelectorAll("[data-detail-tab]").forEach((tabBtn) => {
+      const active = tabBtn.dataset.detailTab === activeDetailTabKey;
+      tabBtn.classList.toggle("is-active", active);
+      tabBtn.setAttribute("aria-selected", String(active));
+      tabBtn.setAttribute("tabindex", active ? "0" : "-1");
+      if (active && focusTab && tabBtn instanceof HTMLElement) {
+        tabBtn.focus({ preventScroll: true });
       }
-      if (modalScrollContent) modalScrollContent.scrollTop = 0;
-      updateDetailTabIndicator(true);
+    });
+    const product = allProducts.find(
+      (item) => item.id === currentDetailProductId,
+    );
+    const modalBody = document.getElementById("modal-body");
+    const modalScrollContent = document.getElementById("modal-scroll-content");
+    if (product && modalBody) {
+      modalBody.innerHTML = renderDetailSpecTabPanel(
+        product,
+        activeDetailTabKey,
+      );
+    }
+    if (modalScrollContent) modalScrollContent.scrollTop = 0;
+    scrollActiveDetailTabIntoView(true);
+  };
+
+  track.querySelectorAll("[data-detail-tab]").forEach((btn, idx, list) => {
+    btn.addEventListener("click", () => {
+      selectTab(btn.dataset.detailTab, false);
+    });
+    btn.addEventListener("keydown", (event) => {
+      if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+      event.preventDefault();
+      const dir = event.key === "ArrowRight" ? 1 : -1;
+      const nextBtn = list[(idx + dir + list.length) % list.length];
+      if (nextBtn instanceof HTMLElement) {
+        selectTab(nextBtn.dataset.detailTab, true);
+      }
     });
   });
 
-  window.requestAnimationFrame(() => updateDetailTabIndicator(false));
+  window.requestAnimationFrame(() => scrollActiveDetailTabIntoView(false));
 }
 
 function closeDetailModal() {
@@ -4965,10 +5300,7 @@ function closeDetailModal() {
     modal.classList.add("hidden");
     modal.classList.remove("flex", "is-open", "is-closing");
     detailModalCloseTimer = null;
-    const newsModal = document.getElementById("news-modal");
-    if (!newsModal || newsModal.classList.contains("hidden")) {
-      setDetailModalScrollLock(false);
-    }
+    syncOverlayScrollLock();
     syncBackgroundEffectsPause();
   };
 
@@ -4993,17 +5325,14 @@ window.selectModalVariant = function (productId, variantIdx) {
 };
 
 window.openDetailModal = function (productId, resetScroll = true, preserveTab = false) {
-  const product = allProducts.find((p) => p.id === productId);
+  const product = allProducts.find((p) => String(p.id) === String(productId));
   const modal = document.getElementById("detail-modal");
   if (!product || !modal) return;
   if (detailModalCloseTimer !== null) {
     window.clearTimeout(detailModalCloseTimer);
     detailModalCloseTimer = null;
   }
-  const switchingProduct = currentDetailProductId !== product.id;
-  if (!preserveTab && switchingProduct) {
-    activeDetailTabKey = "config";
-  } else if (!preserveTab) {
+  if (!preserveTab) {
     activeDetailTabKey = "config";
   }
   closeTransientLayers("detail");
@@ -5020,24 +5349,38 @@ window.openDetailModal = function (productId, resetScroll = true, preserveTab = 
     productColors[0];
   if (selectedColor) selectedColorIndex[product.id] = selectedColor.index;
   const modalImageSrc = selectedColor?.image || product.image;
+  const normBrand = normalizeBrand(product.brand);
   const displayBrand = getBrandDisplayName(product.brand);
+  const hasBrandLogoImage = Boolean(normBrand && BRAND_LOGO_IMAGES[normBrand]);
 
   const modalBrand = document.getElementById("modal-brand");
   const modalName = document.getElementById("modal-name");
   const modalHeaderImage = document.getElementById("modal-header-image");
   const modalProductGlow = document.getElementById("modal-product-glow");
-  const modalSummaryStorage = document.getElementById("modal-summary-storage");
+  const modalStorageGroup = document.getElementById("modal-storage-group");
+  const modalColorGroup = document.getElementById("modal-color-group");
   const modalSummaryPrice = document.getElementById("modal-summary-price");
-  const modalSummaryControls = document.getElementById("modal-summary-controls");
+  const modalOldPriceRow = document.getElementById("modal-old-price-row");
+  const modalPriceNote = document.getElementById("modal-price-note");
   const modalBody = document.getElementById("modal-body");
   const modalScrollContent = document.getElementById("modal-scroll-content");
+  const modalLayout = document.getElementById("detail-modal-layout");
 
+  // 1. Chỉ 1 nhãn/logo hãng duy nhất (không lặp logo + chữ)
   if (modalBrand) {
-    modalBrand.innerHTML = `<span class="inline-flex items-center gap-1.5">${getBrandLogo(product.brand)} ${escapeHtml(displayBrand)}</span>`;
+    modalBrand.setAttribute("aria-label", displayBrand);
+    modalBrand.setAttribute("title", displayBrand);
+    modalBrand.innerHTML = hasBrandLogoImage
+      ? getBrandLogo(product.brand)
+      : `<span class="text-xs font-extrabold uppercase tracking-wider text-blue-600 dark:text-blue-400">${escapeHtml(displayBrand)}</span>`;
   }
+
+  // 2. Tên sản phẩm cỡ lớn, in đậm
   if (modalName) {
     modalName.textContent = product.name;
   }
+
+  // Ảnh điện thoại lớn sắc nét
   if (modalHeaderImage) {
     modalHeaderImage.src = modalImageSrc;
     modalHeaderImage.alt = product.name;
@@ -5049,64 +5392,101 @@ window.openDetailModal = function (productId, resetScroll = true, preserveTab = 
   if (modalProductGlow) {
     modalProductGlow.style.setProperty(
       "--product-glow",
-      selectedColor ? getColorRgba(selectedColor.hex, 0.38) : "transparent",
+      selectedColor ? getColorRgba(selectedColor.hex, 0.35) : "transparent",
     );
   }
-  if (modalSummaryStorage) {
-    const storageText = String(currentVariant.storage || "").trim();
-    modalSummaryStorage.textContent = storageText;
-    modalSummaryStorage.classList.toggle("hidden", !storageText);
-  }
-  if (modalSummaryPrice) {
-    modalSummaryPrice.textContent = currentVariant.price
-      ? formatPriceByLang(currentVariant.price)
-      : "";
-  }
-  if (modalSummaryControls) {
-    const variantPills =
-      variants.length > 1
-        ? variants
+
+  // 3. Cụm chọn Dung lượng
+  if (modalStorageGroup) {
+    if (variants.length > 1) {
+      modalStorageGroup.classList.remove("hidden");
+      modalStorageGroup.innerHTML = `
+        <span class="detail-modal-option-label">${escapeHtml(t("modal.storageLabel"))}</span>
+        <div class="detail-modal-storage-list" role="group" aria-label="${escapeHtml(t("modal.storageLabel"))}">
+          ${variants
             .map((variant, idx) => {
               const isSelected = idx === activeIdx;
-              const btnClass = isSelected
-                ? "bg-blue-600 text-white border-blue-600"
-                : "bg-white/90 text-slate-700 border-slate-200 hover:border-blue-400 dark:bg-slate-800/90 dark:text-slate-200 dark:border-blue-500/25";
               return `
                 <button
                   type="button"
-                  onclick="selectModalVariant('${escapeHtml(product.id)}', ${idx})"
-                  class="px-2 py-0.5 rounded-md text-[10px] font-bold border transition-all cursor-pointer ${btnClass}"
+                  onclick="selectModalVariant('${escapeHtml(String(product.id))}', ${idx})"
+                  aria-pressed="${isSelected}"
+                  class="detail-modal-storage-pill${isSelected ? " is-active" : ""}"
                 >${escapeHtml(variant.storage)}</button>
               `;
             })
-            .join("")
-        : "";
+            .join("")}
+        </div>
+      `;
+    } else if (variants.length === 1 && currentVariant.storage) {
+      modalStorageGroup.classList.remove("hidden");
+      modalStorageGroup.innerHTML = `
+        <span class="detail-modal-option-label">${escapeHtml(t("modal.version"))}: <strong>${escapeHtml(currentVariant.storage)}</strong></span>
+      `;
+    } else {
+      modalStorageGroup.classList.add("hidden");
+      modalStorageGroup.innerHTML = "";
+    }
+  }
 
-    const colorSwatches = productColors.length
-      ? `
-        <div class="inline-flex items-center gap-1.5" role="group" aria-label="${escapeHtml(t("modal.chooseColor"))}">
+  // 4. Cụm chọn Màu sắc (nút tròn màu + tên màu đang chọn rõ ràng)
+  if (modalColorGroup) {
+    if (productColors.length > 0 && selectedColor) {
+      modalColorGroup.classList.remove("hidden");
+      modalColorGroup.innerHTML = `
+        <span class="detail-modal-option-label">
+          ${escapeHtml(t("modal.colorLabel"))}: <strong id="modal-selected-color">${escapeHtml(translateProductColorName(selectedColor.name))}</strong>
+        </span>
+        <div class="detail-modal-color-list" role="group" aria-label="${escapeHtml(t("modal.chooseColor"))}">
           ${productColors
-            .map(
-              (color) => `
+            .map((color) => {
+              const isSelected = color.index === selectedColor.index;
+              const colorLabel = translateProductColorName(color.name);
+              return `
                 <button
                   type="button"
-                  class="modal-color-swatch !w-4 !h-4${color.index === selectedColor.index ? " is-active" : ""}"
+                  class="modal-color-swatch${isSelected ? " is-active" : ""}"
                   style="--swatch-color: ${color.hex}"
                   data-color-index="${color.index}"
-                  title="${escapeHtml(translateProductColorName(color.name))}"
-                  aria-label="${escapeHtml(translateProductColorName(color.name))}"
-                  aria-pressed="${color.index === selectedColor.index}"
-                  onclick="selectProductColor('${escapeHtml(product.id)}', ${color.index})"
+                  title="${escapeHtml(colorLabel)}"
+                  aria-label="${escapeHtml(colorLabel)}"
+                  aria-pressed="${isSelected}"
+                  onclick="selectProductColor('${escapeHtml(String(product.id))}', ${color.index})"
                 ></button>
-              `,
-            )
+              `;
+            })
             .join("")}
-          <span id="modal-selected-color" class="text-[11px] font-semibold text-slate-600 dark:text-slate-300">${escapeHtml(translateProductColorName(selectedColor.name))}</span>
         </div>
-      `
-      : "";
+      `;
+    } else {
+      modalColorGroup.classList.add("hidden");
+      modalColorGroup.innerHTML = "";
+    }
+  }
 
-    modalSummaryControls.innerHTML = `${variantPills}${colorSwatches}`;
+  // 5. Giá tham khảo VNĐ nổi bật + chú thích
+  if (modalSummaryPrice) {
+    modalSummaryPrice.textContent = currentVariant.price
+      ? formatPriceByLang(currentVariant.price)
+      : t("modal.updating");
+  }
+  if (modalOldPriceRow) {
+    const oldHtml = currentVariant.oldPrice
+      ? `<span class="text-slate-400 line-through font-medium">${escapeHtml(formatPriceByLang(currentVariant.oldPrice))}</span>`
+      : "";
+    const discountHtml = currentVariant.discount
+      ? `<span class="px-1.5 py-0.5 rounded text-[11px] font-bold bg-rose-500/15 text-rose-600 dark:text-rose-300">${escapeHtml(currentVariant.discount)}</span>`
+      : "";
+    if (oldHtml || discountHtml) {
+      modalOldPriceRow.innerHTML = `${oldHtml}${discountHtml}`;
+      modalOldPriceRow.classList.remove("hidden");
+    } else {
+      modalOldPriceRow.innerHTML = "";
+      modalOldPriceRow.classList.add("hidden");
+    }
+  }
+  if (modalPriceNote) {
+    modalPriceNote.textContent = t("modal.priceNote");
   }
 
   renderDetailTabsNav();
@@ -5117,20 +5497,23 @@ window.openDetailModal = function (productId, resetScroll = true, preserveTab = 
   const wasHidden = modal.classList.contains("hidden");
   modal.classList.remove("hidden", "is-closing");
   modal.classList.add("flex");
-  setDetailModalScrollLock(true);
+  syncOverlayScrollLock();
   syncBackgroundEffectsPause();
   if (wasHidden) {
     window.requestAnimationFrame(() => {
       if (!modal.classList.contains("hidden")) {
         modal.classList.add("is-open");
-        updateDetailTabIndicator(false);
+        scrollActiveDetailTabIntoView(false);
       }
     });
   } else {
     modal.classList.add("is-open");
-    updateDetailTabIndicator(false);
+    scrollActiveDetailTabIntoView(false);
   }
-  if (resetScroll && modalScrollContent) modalScrollContent.scrollTop = 0;
+  if (resetScroll) {
+    if (modalScrollContent) modalScrollContent.scrollTop = 0;
+    if (modalLayout) modalLayout.scrollTop = 0;
+  }
 };
 
 window.selectProductColor = function (productId, colorIndex) {
@@ -5243,34 +5626,6 @@ function initModalEvents() {
   if (closeBtn) closeBtn.addEventListener("click", closeModal);
   if (closeBottomBtn) closeBottomBtn.addEventListener("click", closeModal);
 
-  const tabsTrack = document.getElementById("modal-tabs-track");
-  const tabsPrev = document.getElementById("modal-tabs-prev");
-  const tabsNext = document.getElementById("modal-tabs-next");
-  if (tabsTrack) {
-    tabsTrack.addEventListener("scroll", syncDetailTabsScrollUI, {
-      passive: true,
-    });
-    window.addEventListener(
-      "resize",
-      () => {
-        if (!modal.classList.contains("hidden")) {
-          updateDetailTabIndicator(false);
-        }
-      },
-      { passive: true },
-    );
-  }
-  if (tabsPrev && tabsTrack) {
-    tabsPrev.addEventListener("click", () => {
-      tabsTrack.scrollBy({ left: -180, behavior: "smooth" });
-    });
-  }
-  if (tabsNext && tabsTrack) {
-    tabsNext.addEventListener("click", () => {
-      tabsTrack.scrollBy({ left: 180, behavior: "smooth" });
-    });
-  }
-
   modal.addEventListener("click", (e) => {
     if (e.target === modal) closeModal();
   });
@@ -5301,14 +5656,8 @@ async function initApp() {
   const searchInput = document.getElementById("search-input");
   if (searchInput) {
     searchInput.addEventListener("input", (e) => {
-      searchQuery = e.target.value;
-      renderSearchSuggestions(searchQuery);
-      if (searchQuery.trim()) switchView("phones");
-      if (searchDebounceTimer) window.clearTimeout(searchDebounceTimer);
-      searchDebounceTimer = window.setTimeout(() => {
-        searchDebounceTimer = null;
-        renderProducts();
-      }, 200);
+      const val = e.target.value;
+      renderSearchSuggestions(val);
     });
   }
 
@@ -5335,6 +5684,7 @@ async function initApp() {
       : [];
 
     renderBrandButtons();
+    renderMobileDrawerBrands();
     renderProducts();
     renderSearchSuggestions(searchInput?.value || "");
     switchView(currentView, false, currentBlankTitle, "none");
