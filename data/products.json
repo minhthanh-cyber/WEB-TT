@@ -37,25 +37,25 @@
     ],
     "specs": {
       "screen": "6.9\" Super Retina XDR ProMotion 120Hz",
-      "camera": "48MP Pro Fusion kh?u ?? t?y ch?nh, zoom quang 8x",
+      "camera": "48MP Pro Fusion khẩu độ tùy chỉnh, zoom quang 8x",
       "chip": "Apple A20 Pro (2nm)",
-      "battery": "Pin ??n 43 gi? xem video, s?c nhanh 60W"
+      "battery": "Pin đến 43 giờ xem video, sạc nhanh 60W"
     },
     "colors": [
       {
-        "name": "?? Burgundy",
+        "name": "Đỏ Burgundy",
         "hex": "#800020"
       },
       {
-        "name": "B?ng Thanh",
+        "name": "Băng Thanh",
         "hex": "#B9DCEB"
       },
       {
-        "name": "B?c",
+        "name": "Bạc",
         "hex": "#D9DDE2"
       },
       {
-        "name": "?en",
+        "name": "Đen",
         "hex": "#1C1C1E"
       }
     ],
@@ -98,25 +98,25 @@
     ],
     "specs": {
       "screen": "6.3\" Super Retina XDR ProMotion 120Hz",
-      "camera": "48MP Pro Fusion kh?u ?? t?y ch?nh, zoom quang 8x",
+      "camera": "48MP Pro Fusion khẩu độ tùy chỉnh, zoom quang 8x",
       "chip": "Apple A20 Pro (2nm)",
-      "battery": "Pin ??n 34 gi? xem video, s?c nhanh 60W"
+      "battery": "Pin đến 34 giờ xem video, sạc nhanh 60W"
     },
     "colors": [
       {
-        "name": "B?ng Thanh",
+        "name": "Băng Thanh",
         "hex": "#B9DCEB"
       },
       {
-        "name": "?? Burgundy",
+        "name": "Đỏ Burgundy",
         "hex": "#800020"
       },
       {
-        "name": "B?c",
+        "name": "Bạc",
         "hex": "#D9DDE2"
       },
       {
-        "name": "?en",
+        "name": "Đen",
         "hex": "#1C1C1E"
       }
     ],
@@ -130,7 +130,7 @@
     "badge": "Màn hình gập",
     "image": "assets/images/phones/apple/iphone-duo-white-thumb.jpg",
     "highlights": [
-      "M?n trong 7.6\" & m?n ngo?i 5.4\"",
+      "Màn trong 7.6\" & màn ngoài 5.4\"",
       "Super Retina XDR 120Hz"
     ],
     "variants": [
@@ -156,18 +156,18 @@
       }
     ],
     "specs": {
-      "screen": "M?n trong g?p 7.6\" & m?n ngo?i 5.4\" Super Retina XDR 120Hz",
-      "camera": "Camera k?p 48MP Dual Fusion",
+      "screen": "Màn trong gập 7.6\" & màn ngoài 5.4\" Super Retina XDR 120Hz",
+      "camera": "Camera kép 48MP Dual Fusion",
       "chip": "Apple A20 Pro (2nm)",
-      "battery": "Pin ??i ??n 44 gi? xem video"
+      "battery": "Pin đôi đến 44 giờ xem video"
     },
     "colors": [
       {
-        "name": "Tr?ng Tinh Kh?i",
+        "name": "Trắng Tinh Khôi",
         "hex": "#F8FAFC"
       },
       {
-        "name": "Tr?i ??m",
+        "name": "Trời Đêm",
         "hex": "#18202E"
       }
     ],
@@ -182,7 +182,7 @@
     "image": "assets/images/phones/apple/iphone-air-vang-thumb.jpg",
     "highlights": [
       "6.5\" Super Retina XDR OLED 120Hz",
-      "Thi?t k? si?u m?ng 5.64mm"
+      "Thiết kế siêu mỏng 5.64mm"
     ],
     "variants": [
       {
@@ -205,26 +205,50 @@
       }
     ],
     "specs": {
-      "screen": "6.5\" Super Retina XDR OLED ProMotion 120Hz, si?u m?ng 5.64mm",
-      "camera": "Camera ch?nh 48MP Fusion",
+      "screen": "6.5\" Super Retina XDR OLED ProMotion 120Hz, siêu mỏng 5.64mm",
+      "camera": "Camera chính 48MP Fusion",
       "chip": "Apple A19 Pro",
-      "battery": "Pin ??n 27 gi? xem video"
+      "battery": "Pin đến 27 giờ xem video",
+      "os": "iOS 26 (hỗ trợ Apple Intelligence)",
+      "chipset": "Apple A19 Pro (3 nm)",
+      "cpu": "6 nhân",
+      "gpu": "Apple GPU 5 nhân / 6 nhân",
+      "ram": "8 GB",
+      "storage": "256 GB / 512 GB / 1 TB",
+      "sdCard": "Không hỗ trợ",
+      "rearCamera": "48 MP Fusion, f/1.6, chống rung OIS",
+      "frontCamera": "18 MP / 24 MP",
+      "screenTech": "LTPO Super Retina XDR OLED",
+      "screenResolution": "1260 × 2736 pixels",
+      "screenSize": "6.5 inch",
+      "refreshRate": "120Hz ProMotion",
+      "screenGlass": "Ceramic Shield",
+      "batteryCapacity": "3.149 mAh (xem video đến 27 giờ)",
+      "chargingPort": "USB Type-C",
+      "chargingTech": [
+        "Sạc nhanh có dây",
+        "Sạc không dây"
+      ],
+      "security": "Mở khóa khuôn mặt Face ID",
+      "designStyle": "Nguyên khối siêu mỏng (khoảng 5.64 mm)",
+      "waterResistance": "IP68",
+      "network": "Hỗ trợ 5G"
     },
     "colors": [
       {
-        "name": "V?ng Nh?t",
+        "name": "Vàng Nhạt",
         "hex": "#F3E2A8"
       },
       {
-        "name": "Xanh Da Tr?i",
+        "name": "Xanh Da Trời",
         "hex": "#9CC9E8"
       },
       {
-        "name": "Tr?ng M?y",
+        "name": "Trắng Mây",
         "hex": "#F8FAFC"
       },
       {
-        "name": "?en Kh?ng Gian",
+        "name": "Đen Không Gian",
         "hex": "#202124"
       }
     ],
@@ -266,21 +290,50 @@
     ],
     "specs": {
       "screen": "6.9\" Super Retina XDR ProMotion 120Hz",
-      "camera": "C?m 3 camera 48MP Pro Fusion, zoom quang 8x",
+      "camera": "Cụm 3 camera 48MP Pro Fusion, zoom quang 8x",
       "chip": "Apple A19 Pro",
-      "battery": "Pin ??n 39 gi? xem video, s?c nhanh 40W"
+      "battery": "Pin đến 39 giờ xem video, sạc nhanh 40W",
+      "os": "iOS 26 (hỗ trợ Apple Intelligence)",
+      "chipset": "Apple A19 Pro (3 nm)",
+      "cpu": "6 nhân",
+      "gpu": "Apple GPU 6 nhân hỗ trợ Ray Tracing phần cứng",
+      "ram": "12 GB LPDDR5X",
+      "storage": "256 GB / 512 GB / 1 TB / 2 TB",
+      "sdCard": "Không hỗ trợ",
+      "rearCamera": [
+        "Chính 48 MP Pro Fusion, f/1.78, chống rung OIS dịch chuyển cảm biến thế hệ 2",
+        "Góc siêu rộng 48 MP, f/2.2",
+        "Tele 48 MP, f/2.8, zoom quang 4x (hỗ trợ zoom 8x)"
+      ],
+      "frontCamera": "18 MP / 24 MP",
+      "screenTech": "LTPO Super Retina XDR OLED, lớp phủ chống chói, Always-On",
+      "screenResolution": "1320 × 2868 pixels (~460 ppi)",
+      "screenSize": "6.9 inch",
+      "refreshRate": "120Hz ProMotion",
+      "maxBrightness": "3.000 nits (ngoài trời)",
+      "screenGlass": "Ceramic Shield",
+      "batteryCapacity": "5.088 mAh (xem video đến 39 giờ)",
+      "chargingPort": "USB Type-C",
+      "chargingTech": [
+        "Sạc nhanh 50% trong 20 phút (đến 40W)",
+        "Sạc không dây MagSafe & Qi2"
+      ],
+      "security": "Mở khóa khuôn mặt Face ID",
+      "specialFeatures": "Tản nhiệt buồng hơi, khung nhôm nguyên khối",
+      "waterResistance": "IP68",
+      "network": "Hỗ trợ 5G"
     },
     "colors": [
       {
-        "name": "Cam V? Tr?",
+        "name": "Cam Vũ Trụ",
         "hex": "#D96B27"
       },
       {
-        "name": "Xanh ??m",
+        "name": "Xanh Đậm",
         "hex": "#1E3A5F"
       },
       {
-        "name": "B?c",
+        "name": "Bạc",
         "hex": "#E5E7EB"
       }
     ],
@@ -317,21 +370,50 @@
     ],
     "specs": {
       "screen": "6.3\" Super Retina XDR ProMotion 120Hz",
-      "camera": "C?m 3 camera 48MP Pro Fusion, zoom quang 8x",
+      "camera": "Cụm 3 camera 48MP Pro Fusion, zoom quang 8x",
       "chip": "Apple A19 Pro",
-      "battery": "Pin ??n 33 gi? xem video, s?c nhanh 40W"
+      "battery": "Pin đến 33 giờ xem video, sạc nhanh 40W",
+      "os": "iOS 26 (hỗ trợ Apple Intelligence)",
+      "chipset": "Apple A19 Pro (3 nm)",
+      "cpu": "6 nhân",
+      "gpu": "Apple GPU 6 nhân hỗ trợ Ray Tracing phần cứng",
+      "ram": "12 GB LPDDR5X",
+      "storage": "256 GB / 512 GB / 1 TB",
+      "sdCard": "Không hỗ trợ",
+      "rearCamera": [
+        "Chính 48 MP Pro Fusion, f/1.78, chống rung OIS dịch chuyển cảm biến thế hệ 2",
+        "Góc siêu rộng 48 MP, f/2.2",
+        "Tele 48 MP, f/2.8, zoom quang 4x (hỗ trợ zoom 8x)"
+      ],
+      "frontCamera": "18 MP / 24 MP",
+      "screenTech": "LTPO Super Retina XDR OLED, lớp phủ chống chói, Always-On",
+      "screenResolution": "1206 × 2622 pixels (~460 ppi)",
+      "screenSize": "6.3 inch",
+      "refreshRate": "120Hz ProMotion",
+      "maxBrightness": "3.000 nits (ngoài trời)",
+      "screenGlass": "Ceramic Shield",
+      "batteryCapacity": "4.252 mAh (xem video đến 33 giờ)",
+      "chargingPort": "USB Type-C",
+      "chargingTech": [
+        "Sạc nhanh 50% trong 20 phút (đến 40W)",
+        "Sạc không dây MagSafe & Qi2"
+      ],
+      "security": "Mở khóa khuôn mặt Face ID",
+      "specialFeatures": "Tản nhiệt buồng hơi, khung nhôm nguyên khối",
+      "waterResistance": "IP68",
+      "network": "Hỗ trợ 5G"
     },
     "colors": [
       {
-        "name": "Cam V? Tr?",
+        "name": "Cam Vũ Trụ",
         "hex": "#D96B27"
       },
       {
-        "name": "Xanh ??m",
+        "name": "Xanh Đậm",
         "hex": "#1E3A5F"
       },
       {
-        "name": "B?c",
+        "name": "Bạc",
         "hex": "#E5E7EB"
       }
     ],
@@ -363,29 +445,56 @@
     ],
     "specs": {
       "screen": "6.3\" Super Retina XDR ProMotion 120Hz",
-      "camera": "Camera k?p 48MP Dual Fusion",
+      "camera": "Camera kép 48MP Dual Fusion",
       "chip": "Apple A19",
-      "battery": "Pin ??n 30 gi? xem video"
+      "battery": "Pin đến 30 giờ xem video",
+      "os": "iOS 26 (hỗ trợ Apple Intelligence)",
+      "chipset": "Apple A19 (3 nm)",
+      "cpu": "6 nhân",
+      "gpu": "Apple GPU 5 nhân tích hợp Neural Accelerators",
+      "ram": "8 GB",
+      "storage": "256 GB / 512 GB",
+      "sdCard": "Không hỗ trợ",
+      "rearCamera": [
+        "Chính 48 MP Fusion, f/1.6, chống rung OIS",
+        "Góc siêu rộng 48 MP, f/2.2"
+      ],
+      "frontCamera": "18 MP Center Stage, f/1.9",
+      "screenTech": "LTPO Super Retina XDR OLED, Always-On Display",
+      "screenResolution": "1206 × 2622 pixels (~460 ppi)",
+      "screenSize": "6.3 inch",
+      "refreshRate": "120Hz ProMotion (1-120Hz)",
+      "maxBrightness": "3.000 nits (ngoài trời)",
+      "screenGlass": "Ceramic Shield",
+      "batteryCapacity": "3.692 mAh (xem video đến 30 giờ)",
+      "chargingPort": "USB Type-C",
+      "chargingTech": [
+        "Sạc nhanh 50% trong khoảng 20 phút (adapter 40W trở lên)",
+        "Sạc không dây MagSafe & Qi2"
+      ],
+      "security": "Mở khóa khuôn mặt Face ID",
+      "waterResistance": "IP68",
+      "network": "Hỗ trợ 5G"
     },
     "colors": [
       {
-        "name": "Tr?ng",
+        "name": "Trắng",
         "hex": "#F9FAFB"
       },
       {
-        "name": "?en",
+        "name": "Đen",
         "hex": "#1F2937"
       },
       {
-        "name": "Xanh Lam Kh?i",
+        "name": "Xanh Lam Khói",
         "hex": "#7C98B3"
       },
       {
-        "name": "Xanh L? X? Th?m",
+        "name": "Xanh Lá Xô Thơm",
         "hex": "#9CAF88"
       },
       {
-        "name": "T?m O?i H??ng",
+        "name": "Tím Oải Hương",
         "hex": "#C4B5FD"
       }
     ],
@@ -400,7 +509,7 @@
     "image": "assets/images/phones/apple/iphone-17e-256gb-hong-thumb.jpg",
     "highlights": [
       "6.1\" Super Retina XDR OLED",
-      "Chip A19 ? Modem C1X"
+      "Chip A19 • Modem C1X"
     ],
     "variants": [
       {
@@ -416,21 +525,45 @@
     ],
     "specs": {
       "screen": "6.1\" Super Retina XDR OLED",
-      "camera": "Camera ch?nh 48MP Fusion, zoom quang 2x",
+      "camera": "Camera chính 48MP Fusion, zoom quang 2x",
       "chip": "Apple A19 + Modem C1X",
-      "battery": "Pin ??n 26 gi? xem video"
+      "battery": "Pin đến 26 giờ xem video",
+      "os": "iOS 26 (hỗ trợ Apple Intelligence)",
+      "chipset": "Apple A19 (3 nm)",
+      "cpu": "6 nhân",
+      "gpu": "Apple GPU 4 nhân",
+      "ram": "8 GB",
+      "storage": "128 GB / 256 GB / 512 GB",
+      "sdCard": "Không hỗ trợ",
+      "rearCamera": "48 MP Fusion, f/1.6, chống rung OIS (zoom quang học 2x)",
+      "frontCamera": "12 MP, f/1.9",
+      "screenTech": "Super Retina XDR OLED",
+      "screenResolution": "1170 × 2532 pixels (~460 ppi)",
+      "screenSize": "6.1 inch",
+      "refreshRate": "60Hz",
+      "maxBrightness": "1.200 nits",
+      "screenGlass": "Ceramic Shield",
+      "batteryCapacity": "4.005 mAh (xem video đến 26 giờ)",
+      "chargingPort": "USB Type-C",
+      "chargingTech": [
+        "Sạc nhanh có dây tối đa 30W",
+        "Sạc không dây MagSafe"
+      ],
+      "security": "Mở khóa khuôn mặt Face ID",
+      "waterResistance": "IP68",
+      "network": "Hỗ trợ 5G (Modem C1X)"
     },
     "colors": [
       {
-        "name": "H?ng Nh?t",
+        "name": "Hồng Nhạt",
         "hex": "#FBCFE8"
       },
       {
-        "name": "Tr?ng",
+        "name": "Trắng",
         "hex": "#F9FAFB"
       },
       {
-        "name": "?en",
+        "name": "Đen",
         "hex": "#1F2937"
       }
     ],
@@ -441,7 +574,7 @@
     "id": "iphone-16e",
     "name": "iPhone 16e",
     "brand": "iPhone",
-    "badge": "Ch?nh h?ng",
+    "badge": "Chính hãng",
     "image": "assets/images/phones/apple/iphone-16e-den-thumb.jpg",
     "highlights": [
       "6.1\" Super Retina XDR OLED",
@@ -466,17 +599,41 @@
     ],
     "specs": {
       "screen": "6.1\" Super Retina XDR OLED",
-      "camera": "Camera ch?nh 48MP Fusion",
+      "camera": "Camera chính 48MP Fusion",
       "chip": "Apple A18",
-      "battery": "Pin ??n 26 gi? xem video"
+      "battery": "Pin đến 26 giờ xem video",
+      "os": "iOS 18 (hỗ trợ Apple Intelligence)",
+      "chipset": "Apple A18 (3 nm)",
+      "cpu": "6 nhân",
+      "gpu": "Apple GPU 4 nhân",
+      "ram": "8 GB",
+      "storage": "128 GB / 256 GB / 512 GB",
+      "sdCard": "Không hỗ trợ",
+      "rearCamera": "48 MP Fusion, f/1.6, chống rung OIS (zoom quang học 2x)",
+      "frontCamera": "12 MP, f/1.9",
+      "screenTech": "Super Retina XDR OLED",
+      "screenResolution": "1170 × 2532 pixels (~457 ppi)",
+      "screenSize": "6.1 inch",
+      "refreshRate": "60Hz",
+      "maxBrightness": "1.200 nits",
+      "screenGlass": "Ceramic Shield",
+      "batteryCapacity": "4.005 mAh (xem video đến 26 giờ)",
+      "chargingPort": "USB Type-C",
+      "chargingTech": [
+        "Sạc nhanh có dây",
+        "Sạc không dây chuẩn Qi"
+      ],
+      "security": "Mở khóa khuôn mặt Face ID",
+      "waterResistance": "IP68",
+      "network": "Hỗ trợ 5G"
     },
     "colors": [
       {
-        "name": "?en",
+        "name": "Đen",
         "hex": "#1F2937"
       },
       {
-        "name": "Tr?ng",
+        "name": "Trắng",
         "hex": "#F9FAFB"
       }
     ]
@@ -485,11 +642,11 @@
     "id": "iphone-16",
     "name": "iPhone 16",
     "brand": "iPhone",
-    "badge": "Ch?nh h?ng",
+    "badge": "Chính hãng",
     "image": "assets/images/phones/apple/iphone-16-white.png",
     "highlights": [
       "6.1\" Super Retina XDR OLED",
-      "Chip Apple A18 ? Camera Control"
+      "Chip Apple A18 • Camera Control"
     ],
     "variants": [
       {
@@ -510,29 +667,58 @@
     ],
     "specs": {
       "screen": "6.1\" Super Retina XDR OLED",
-      "camera": "Camera k?p 48MP Fusion + Camera Control",
+      "camera": "Camera kép 48MP Fusion + Camera Control",
       "chip": "Apple A18",
-      "battery": "Pin ??n 22 gi? xem video"
+      "battery": "Pin đến 22 giờ xem video",
+      "os": "iOS 18 (hỗ trợ Apple Intelligence)",
+      "chipset": "Apple A18 (3 nm)",
+      "cpu": "6 nhân",
+      "gpu": "Apple GPU 5 nhân",
+      "ram": "8 GB",
+      "storage": "128 GB / 256 GB / 512 GB",
+      "sdCard": "Không hỗ trợ",
+      "rearCamera": [
+        "Chính 48 MP Fusion, f/1.6, chống rung OIS",
+        "Góc siêu rộng 12 MP, f/2.2, lấy nét tự động"
+      ],
+      "frontCamera": "12 MP, f/1.9",
+      "screenTech": "Super Retina XDR OLED",
+      "screenResolution": "1179 × 2556 pixels (~460 ppi)",
+      "screenSize": "6.1 inch",
+      "refreshRate": "60Hz",
+      "maxBrightness": "2.000 nits (ngoài trời)",
+      "screenGlass": "Ceramic Shield",
+      "batteryCapacity": "3.561 mAh (xem video đến 22 giờ)",
+      "chargingPort": "USB Type-C",
+      "chargingTech": [
+        "Sạc nhanh có dây",
+        "Sạc không dây MagSafe / Qi2"
+      ],
+      "security": "Mở khóa khuôn mặt Face ID",
+      "waterResistance": "IP68",
+      "specialFeatures": "Nút điều khiển Camera Control, nút Tác vụ (Action Button)",
+      "sim": "1 Nano SIM & 1 eSIM",
+      "network": "Hỗ trợ 5G"
     },
     "colors": [
       {
-        "name": "Tr?ng",
+        "name": "Trắng",
         "hex": "#F9FAFB"
       },
       {
-        "name": "?en",
+        "name": "Đen",
         "hex": "#1F2937"
       },
       {
-        "name": "H?ng",
+        "name": "Hồng",
         "hex": "#F4A8B5"
       },
       {
-        "name": "Xanh L?u Ly",
+        "name": "Xanh Lưu Ly",
         "hex": "#5857A6"
       },
       {
-        "name": "Xanh M?ng K?t",
+        "name": "Xanh Mòng Két",
         "hex": "#74AFA8"
       }
     ]
@@ -541,11 +727,11 @@
     "id": "iphone-15",
     "name": "iPhone 15",
     "brand": "iPhone",
-    "badge": "Ch?nh h?ng",
+    "badge": "Chính hãng",
     "image": "assets/images/phones/apple/iphone-15-hong-thumb-1.jpg",
     "highlights": [
       "6.1\" Super Retina XDR OLED Dynamic Island",
-      "Camera ch?nh 48MP"
+      "Camera chính 48MP"
     ],
     "variants": [
       {
@@ -561,29 +747,59 @@
     ],
     "specs": {
       "screen": "6.1\" Super Retina XDR OLED Dynamic Island",
-      "camera": "Camera ch?nh 48MP",
+      "camera": "Camera chính 48MP",
       "chip": "Apple A16 Bionic",
-      "battery": "Pin ??n 20 gi? xem video, USB-C"
+      "battery": "Pin đến 20 giờ xem video, USB-C",
+      "os": "iOS 17 (hỗ trợ nâng cấp iOS mới)",
+      "chipset": "Apple A16 Bionic (4 nm)",
+      "cpu": "6 nhân (2 nhân hiệu năng + 4 nhân tiết kiệm)",
+      "gpu": "Apple GPU 5 nhân",
+      "ram": "6 GB",
+      "storage": "128 GB / 256 GB / 512 GB",
+      "sdCard": "Không hỗ trợ",
+      "rearCamera": [
+        "Chính 48 MP, f/1.6, chống rung OIS",
+        "Góc siêu rộng 12 MP, f/2.4"
+      ],
+      "rearVideo": "4K@24/25/30/60fps, 1080p@25/30/60/120/240fps, HDR Dolby Vision",
+      "frontCamera": "12 MP, f/1.9, cảm biến chiều sâu SL 3D",
+      "frontVideo": "4K@24/25/30/60fps, 1080p@30/60/120fps",
+      "screenTech": "Super Retina XDR OLED",
+      "screenResolution": "1179 × 2556 pixels (~460 ppi)",
+      "screenSize": "6.1 inch",
+      "refreshRate": "60Hz",
+      "maxBrightness": "2.000 nits (ngoài trời)",
+      "screenGlass": "Ceramic Shield",
+      "batteryCapacity": "3.349 mAh (xem video đến 20 giờ)",
+      "chargingPort": "USB Type-C (USB 2.0)",
+      "chargingTech": [
+        "Sạc nhanh có dây",
+        "Sạc không dây MagSafe / Qi2"
+      ],
+      "security": "Mở khóa khuôn mặt Face ID",
+      "waterResistance": "IP68",
+      "sim": "1 Nano SIM & 1 eSIM",
+      "network": "Hỗ trợ 5G"
     },
     "colors": [
       {
-        "name": "H?ng",
+        "name": "Hồng",
         "hex": "#F4A8B5"
       },
       {
-        "name": "?en",
+        "name": "Đen",
         "hex": "#1F2937"
       },
       {
-        "name": "Xanh D??ng",
+        "name": "Xanh Dương",
         "hex": "#7CB0D3"
       },
       {
-        "name": "Xanh L?",
+        "name": "Xanh Lá",
         "hex": "#B1C9B6"
       },
       {
-        "name": "V?ng",
+        "name": "Vàng",
         "hex": "#F4E3A1"
       }
     ]
@@ -623,7 +839,21 @@
       "screen": "6.9\" QHD+ Dynamic AMOLED 2X 120Hz",
       "camera": "200MP + Tele 50MP 5x",
       "chip": "Snapdragon 8 Elite Gen 5 (3nm)",
-      "battery": "5000mAh, sạc 60W"
+      "battery": "5000mAh, sạc 60W",
+      "os": "Android 16, One UI",
+      "chipset": "Qualcomm Snapdragon 8 Elite Gen 5 for Galaxy (3 nm)",
+      "ram": "12 GB / 16 GB",
+      "storage": "256 GB / 512 GB / 1 TB",
+      "sdCard": "Không hỗ trợ",
+      "rearCamera": "Chính 200 MP + Góc siêu rộng + Tele kép (3x & 5x)",
+      "screenTech": "QHD+ Dynamic AMOLED 2X, Privacy Display chống nhìn trộm",
+      "screenSize": "6.9 inch",
+      "refreshRate": "120Hz",
+      "batteryCapacity": "5.000 mAh",
+      "chargingPort": "USB Type-C",
+      "chargingTech": "Sạc nhanh có dây 60W",
+      "specialFeatures": "Bút S Pen tích hợp, Galaxy AI",
+      "network": "Hỗ trợ 5G"
     },
     "colors": [
       {
@@ -660,7 +890,18 @@
       "screen": "6.7\" QHD+ Dynamic AMOLED 2X 120Hz",
       "camera": "50MP + 12MP + 10MP",
       "chip": "Exynos 2600 (2nm)",
-      "battery": "4900mAh, sạc 45W"
+      "battery": "4900mAh, sạc 45W",
+      "os": "Android 16, One UI",
+      "chipset": "Samsung Exynos 2600 (Quốc tế) / Snapdragon 8 Elite Gen 5 for Galaxy",
+      "ram": "12 GB",
+      "storage": "256 GB / 512 GB",
+      "sdCard": "Không hỗ trợ",
+      "rearCamera": "Chính 50 MP + Góc siêu rộng + Tele",
+      "screenTech": "Dynamic AMOLED 2X, QHD+",
+      "screenSize": "6.7 inch",
+      "refreshRate": "120Hz",
+      "chargingPort": "USB Type-C",
+      "network": "Hỗ trợ 5G"
     },
     "colors": [
       {
@@ -699,7 +940,18 @@
       "screen": "6.3\" FHD+ Dynamic AMOLED 2X 120Hz",
       "camera": "50MP + 12MP + 10MP",
       "chip": "Exynos 2600 (2nm)",
-      "battery": "4300mAh, sạc 25W"
+      "battery": "4300mAh, sạc 25W",
+      "os": "Android 16, One UI",
+      "chipset": "Samsung Exynos 2600 (Quốc tế) / Snapdragon 8 Elite Gen 5 for Galaxy",
+      "ram": "12 GB",
+      "storage": "256 GB / 512 GB",
+      "sdCard": "Không hỗ trợ",
+      "rearCamera": "Chính 50 MP + Góc siêu rộng + Tele",
+      "screenTech": "Dynamic AMOLED 2X, FHD+",
+      "screenSize": "6.3 inch",
+      "refreshRate": "120Hz",
+      "chargingPort": "USB Type-C",
+      "network": "Hỗ trợ 5G"
     },
     "colors": [
       {
@@ -736,7 +988,17 @@
       "screen": "6.7\" FHD+ Dynamic AMOLED 2X 120Hz",
       "camera": "50MP OIS",
       "chip": "Exynos 2500",
-      "battery": "4900mAh"
+      "battery": "4900mAh",
+      "os": "Android 16, One UI",
+      "chipset": "Samsung Exynos 2500",
+      "ram": "8 GB",
+      "storage": "128 GB / 256 GB",
+      "sdCard": "Không hỗ trợ",
+      "screenTech": "Dynamic AMOLED 2X, FHD+",
+      "screenSize": "6.7 inch",
+      "refreshRate": "120Hz",
+      "chargingPort": "USB Type-C",
+      "network": "Hỗ trợ 5G"
     },
     "colors": [
       {
@@ -773,7 +1035,24 @@
       "screen": "6.9\" QHD+ Dynamic AMOLED 2X 120Hz",
       "camera": "200MP",
       "chip": "Snapdragon 8 Elite (3nm)",
-      "battery": "5000mAh, sạc 45W"
+      "battery": "5000mAh, sạc 45W",
+      "os": "Android 15, One UI",
+      "chipset": "Qualcomm Snapdragon 8 Elite for Galaxy (3 nm)",
+      "ram": "12 GB / 16 GB",
+      "storage": "256 GB / 512 GB / 1 TB",
+      "sdCard": "Không hỗ trợ",
+      "rearCamera": "Chính 200 MP + Góc siêu rộng 50 MP + Tele kép 5x",
+      "screenTech": "Dynamic AMOLED 2X, QHD+",
+      "screenSize": "6.9 inch",
+      "refreshRate": "120Hz",
+      "batteryCapacity": "5.000 mAh",
+      "chargingPort": "USB Type-C",
+      "chargingTech": "Sạc nhanh có dây 45W",
+      "specialFeatures": "Bút S Pen tích hợp, Galaxy AI",
+      "waterResistance": "IP68",
+      "dimensions": "162.8 × 77.6 × 8.2 mm",
+      "weight": "218 g",
+      "network": "Hỗ trợ 5G"
     },
     "colors": [
       {
@@ -810,7 +1089,21 @@
       "screen": "6.2\" FHD+ Dynamic AMOLED 2X 120Hz",
       "camera": "50MP",
       "chip": "Snapdragon 8 Elite (3nm)",
-      "battery": "4000mAh"
+      "battery": "4000mAh",
+      "os": "Android 15, One UI",
+      "chipset": "Qualcomm Snapdragon 8 Elite for Galaxy (3 nm)",
+      "ram": "12 GB",
+      "storage": "256 GB / 512 GB",
+      "sdCard": "Không hỗ trợ",
+      "screenTech": "Dynamic AMOLED 2X",
+      "screenSize": "6.2 inch",
+      "refreshRate": "120Hz",
+      "batteryCapacity": "4.000 mAh",
+      "chargingPort": "USB Type-C",
+      "waterResistance": "IP68",
+      "dimensions": "146.9 × 70.5 × 7.2 mm",
+      "weight": "162 g",
+      "network": "Hỗ trợ 5G"
     },
     "colors": [
       {
@@ -847,7 +1140,21 @@
       "screen": "6.7\" FHD+ Dynamic AMOLED 2X",
       "camera": "50MP",
       "chip": "Exynos 2400e",
-      "battery": "4700mAh"
+      "battery": "4700mAh",
+      "os": "Android 15, One UI",
+      "chipset": "Samsung Exynos 2400 (4 nm)",
+      "ram": "8 GB",
+      "storage": "128 GB / 256 GB",
+      "sdCard": "Không hỗ trợ",
+      "screenTech": "Dynamic AMOLED 2X",
+      "screenSize": "6.7 inch",
+      "refreshRate": "120Hz",
+      "batteryCapacity": "4.900 mAh",
+      "chargingPort": "USB Type-C",
+      "waterResistance": "IP68",
+      "dimensions": "161.3 × 76.6 × 7.4 mm",
+      "weight": "190 g",
+      "network": "Hỗ trợ 5G"
     },
     "colors": [
       {
@@ -891,32 +1198,32 @@
       "chip": "Snapdragon 8 Elite Gen 5 (3nm)",
       "battery": "5000mAh, sạc 45W",
       "screenSize": [
-        "Màn chính: 8 inches",
-        "Màn phụ: 6.5 inches"
+        "Màn chính: 8 inch",
+        "Màn phụ: 6.5 inch"
       ],
       "screenTech": [
-        "Màn chính: Foldable Dynamic LTPO AMOLED 2X, 120Hz, HDR10+, 3000 nits (peak)",
+        "Màn chính: Foldable Dynamic LTPO AMOLED 2X, 120Hz, HDR10+, 3.000 nits (tối đa)",
         "Màn phụ: Dynamic LTPO AMOLED 2X, 120Hz, Corning Gorilla Glass Ceramic 3"
       ],
       "screenResolution": [
-        "2256 x 2504 pixels",
-        "1080 x 2520 pixels"
+        "Màn chính: 2256 × 2504 pixels",
+        "Màn phụ: 1080 × 2520 pixels"
       ],
       "rearCamera": [
-        "200 MP, f/1.7, 24mm (wide), 1/1.3″, 0.6µm, multi-directional PDAF, OIS",
-        "10 MP, f/2.4, 67mm (telephoto), 1/3.94″, 1.0µm, PDAF, OIS, 3x optical zoom",
-        "50 MP, f/1.9, 120˚ (ultrawide), 1/2.5″, 0.7µm, multi-directional PDAF"
+        "200 MP, f/1.7, 24mm (góc rộng), 1/1.3 inch, 0.6 µm, PDAF đa hướng, OIS",
+        "10 MP, f/2.4, 67mm (tele), 1/3.94 inch, 1.0 µm, PDAF, OIS, zoom quang 3x",
+        "50 MP, f/1.9, 120° (góc siêu rộng), 1/2.5 inch, 0.7 µm, PDAF đa hướng"
       ],
       "rearVideo": "8K@30fps, 4K@30/60/120fps, 1080p@30/60/120/240fps, 10-bit HDR, HDR10+, gyro-EIS, OIS",
-      "frontCamera": "10 MP, f/2.2, 18mm (ultrawide), 1/3.0″, 1.12µm",
-      "secondaryCamera": "10 MP, f/2.2, 24mm (wide), 1/3.0″, 1.12µm",
+      "frontCamera": "10 MP, f/2.2, 18mm (góc siêu rộng), 1/3.0 inch, 1.12 µm",
+      "secondaryCamera": "10 MP, f/2.2, 24mm (góc rộng), 1/3.0 inch, 1.12 µm",
       "frontVideo": "4K@30/60fps, 1080p@30/60fps, gyro-EIS",
       "os": "Android 17, tối đa 7 bản cập nhật Android lớn, One UI 9",
       "chipset": "Qualcomm Snapdragon 8 Elite Gen 5 (3 nm)",
       "cpu": "8 nhân (2×4.74 GHz Oryon V3 Phoenix L + 6×3.62 GHz Oryon V3 Phoenix M)",
       "gpu": "Adreno 840",
-      "ram": "12G/16G",
-      "storage": "256G/512G/1TB UFS 4",
+      "ram": "12 GB / 16 GB",
+      "storage": "256 GB / 512 GB / 1 TB UFS 4.0",
       "batteryCapacity": "5000 mAh",
       "chargingPort": "USB Type-C 3.2, OTG",
       "chargingTech": [
@@ -929,10 +1236,10 @@
       "bluetooth": "6.0, A2DP, LE, aptX HD",
       "gps": "GPS, GALILEO, GLONASS, BDS, QZSS",
       "dimensions": [
-        "Mở ra: 158.4 x 143.2 x 4.1 mm",
-        "Gập lại: 158.4 x 72.8 x 8.9 mm"
+        "Mở ra: 158.4 × 143.2 × 4.1 mm",
+        "Gập lại: 158.4 × 72.8 × 8.9 mm"
       ],
-      "weight": "215g",
+      "weight": "215 g",
       "material": [
         "Khung: Aluminum",
         "Mặt kính: Gorilla Glass Victus Ceramic 3",
@@ -974,7 +1281,24 @@
       "screen": "Chính 7.6\" & Phụ 5.5\" Dynamic AMOLED 2X",
       "camera": "50MP OIS",
       "chip": "Snapdragon 8 Elite Gen 5",
-      "battery": "4400mAh"
+      "battery": "4400mAh",
+      "os": "Android 17, One UI",
+      "chipset": "Qualcomm Snapdragon 8 Elite Gen 5 for Galaxy",
+      "ram": "12 GB / 16 GB",
+      "storage": "256 GB / 512 GB / 1 TB",
+      "sdCard": "Không hỗ trợ",
+      "rearCamera": "Chính 50 MP OIS + Góc siêu rộng 50 MP",
+      "screenSize": [
+        "Màn chính: 7.6 inch",
+        "Màn phụ: 5.5 inch"
+      ],
+      "screenTech": "Dynamic AMOLED 2X",
+      "refreshRate": "120Hz",
+      "batteryCapacity": "4.800 mAh",
+      "chargingPort": "USB Type-C",
+      "chargingTech": "Sạc nhanh có dây 45W",
+      "designStyle": "Thiết kế màn hình gập ngang",
+      "network": "Hỗ trợ 5G"
     },
     "colors": [
       {
@@ -1011,7 +1335,28 @@
       "screen": "Chính 8.0\" & Phụ 6.5\" Dynamic AMOLED 2X",
       "camera": "200MP",
       "chip": "Snapdragon 8 Elite",
-      "battery": "4400mAh"
+      "battery": "4400mAh",
+      "os": "Android 16, One UI",
+      "chipset": "Qualcomm Snapdragon 8 Elite for Galaxy (3 nm)",
+      "ram": "12 GB / 16 GB",
+      "storage": "256 GB / 512 GB",
+      "sdCard": "Không hỗ trợ",
+      "rearCamera": "Chính 200 MP",
+      "screenSize": [
+        "Màn chính: 8.0 inch",
+        "Màn phụ: 6.5 inch"
+      ],
+      "screenTech": "Dynamic AMOLED 2X",
+      "refreshRate": "120Hz",
+      "batteryCapacity": "4.400 mAh",
+      "chargingPort": "USB Type-C",
+      "designStyle": "Thiết kế màn hình gập ngang",
+      "dimensions": [
+        "Mở ra: 158.4 × 143.2 × 4.2 mm",
+        "Gập lại: 158.4 × 72.8 × 8.9 mm"
+      ],
+      "weight": "215 g",
+      "network": "Hỗ trợ 5G"
     },
     "colors": [
       {
@@ -1050,7 +1395,24 @@
       "screen": "Chính 6.9\" & Phụ 4.1\" Dynamic AMOLED 2X",
       "camera": "50MP + 12MP",
       "chip": "Exynos 2600 (2nm)",
-      "battery": "4300mAh"
+      "battery": "4300mAh",
+      "os": "Android 17, One UI",
+      "chipset": "Samsung Exynos 2600 (2 nm)",
+      "ram": "12 GB",
+      "storage": "256 GB / 512 GB",
+      "sdCard": "Không hỗ trợ",
+      "rearCamera": "Chính 50 MP + Góc siêu rộng 12 MP",
+      "screenSize": [
+        "Màn chính: 6.9 inch",
+        "Màn phụ: 4.1 inch"
+      ],
+      "screenTech": "Dynamic AMOLED 2X",
+      "refreshRate": "120Hz",
+      "batteryCapacity": "4.300 mAh",
+      "chargingPort": "USB Type-C",
+      "chargingTech": "Sạc nhanh có dây 25W",
+      "designStyle": "Thiết kế màn hình gập vỏ sò",
+      "network": "Hỗ trợ 5G"
     },
     "colors": [
       {
@@ -1087,7 +1449,28 @@
       "screen": "Chính 6.9\" & Phụ 4.1\" Super AMOLED",
       "camera": "50MP",
       "chip": "Exynos 2500 (3nm)",
-      "battery": "4300mAh"
+      "battery": "4300mAh",
+      "os": "Android 16, One UI",
+      "chipset": "Samsung Exynos 2500 (3 nm)",
+      "ram": "12 GB",
+      "storage": "256 GB / 512 GB",
+      "sdCard": "Không hỗ trợ",
+      "rearCamera": "50 MP",
+      "screenSize": [
+        "Màn chính: 6.9 inch",
+        "Màn phụ: 4.1 inch"
+      ],
+      "screenTech": "Super AMOLED",
+      "refreshRate": "120Hz",
+      "batteryCapacity": "4.300 mAh",
+      "chargingPort": "USB Type-C",
+      "designStyle": "Thiết kế màn hình gập vỏ sò",
+      "dimensions": [
+        "Mở ra: 166.7 × 75.2 × 6.5 mm",
+        "Gập lại: 85.5 × 75.2 × 13.7 mm"
+      ],
+      "weight": "188 g",
+      "network": "Hỗ trợ 5G"
     },
     "colors": [
       {
@@ -1124,7 +1507,28 @@
       "screen": "Chính 6.7\" & Phụ 3.4\" AMOLED 120Hz",
       "camera": "50MP",
       "chip": "Exynos 2400",
-      "battery": "4000mAh"
+      "battery": "4000mAh",
+      "os": "Android 16, One UI",
+      "chipset": "Samsung Exynos 2400 (4 nm)",
+      "ram": "8 GB",
+      "storage": "128 GB / 256 GB",
+      "sdCard": "Không hỗ trợ",
+      "rearCamera": "50 MP",
+      "screenSize": [
+        "Màn chính: 6.7 inch",
+        "Màn phụ: 3.4 inch"
+      ],
+      "screenTech": "AMOLED",
+      "refreshRate": "120Hz",
+      "batteryCapacity": "4.000 mAh",
+      "chargingPort": "USB Type-C",
+      "designStyle": "Thiết kế màn hình gập vỏ sò",
+      "dimensions": [
+        "Mở ra: 165.1 × 71.9 × 6.9 mm",
+        "Gập lại: 85.1 × 71.9 × 14.9 mm"
+      ],
+      "weight": "187 g",
+      "network": "Hỗ trợ 5G"
     },
     "colors": [
       {
@@ -1510,8 +1914,8 @@
     "badge": "Ống kính Leica",
     "image": "assets/images/phones/xiaomi/xiaomi-18-pro-max-do-thumbn222457.jpg",
     "highlights": [
-      "6.9\" LTPO AMOLED 120Hz + M?n h?nh ph? AI",
-      "Camera k?p Leica 200MP"
+      "6.9\" LTPO AMOLED 120Hz + Màn hình phụ AI",
+      "Camera kép Leica 200MP"
     ],
     "variants": [
       {
@@ -1528,26 +1932,26 @@
       }
     ],
     "specs": {
-      "screen": "6.9\" LTPO AMOLED 120Hz + M?n h?nh ph? AI",
-      "camera": "Camera k?p Leica 200MP",
+      "screen": "6.9\" LTPO AMOLED 120Hz + Màn hình phụ AI",
+      "camera": "Camera kép Leica 200MP",
       "chip": "Snapdragon 8 Elite Gen 5 (2nm)",
-      "battery": "Pin 7050mAh, s?c nhanh 100W"
+      "battery": "Pin 7050mAh, sạc nhanh 100W"
     },
     "colors": [
       {
-        "name": "?? Velvet",
+        "name": "Đỏ Velvet",
         "hex": "#8E2436"
       },
       {
-        "name": "Xanh Thi?n H?",
+        "name": "Xanh Thiên Hà",
         "hex": "#3477A5"
       },
       {
-        "name": "?en",
+        "name": "Đen",
         "hex": "#202124"
       },
       {
-        "name": "Tr?ng",
+        "name": "Trắng",
         "hex": "#F8FAFC"
       }
     ],
@@ -1562,8 +1966,8 @@
     "badge": "Ống kính Leica",
     "image": "assets/images/phones/xiaomi/xiaomi-18-pro-do-thumbn221745.jpg",
     "highlights": [
-      "6.3\" LTPO AMOLED 120Hz + M?n h?nh ph? AI",
-      "Camera k?p Leica 200MP"
+      "6.3\" LTPO AMOLED 120Hz + Màn hình phụ AI",
+      "Camera kép Leica 200MP"
     ],
     "variants": [
       {
@@ -1580,26 +1984,26 @@
       }
     ],
     "specs": {
-      "screen": "6.3\" LTPO AMOLED 120Hz + M?n h?nh ph? AI",
-      "camera": "Camera k?p Leica 200MP",
+      "screen": "6.3\" LTPO AMOLED 120Hz + Màn hình phụ AI",
+      "camera": "Camera kép Leica 200MP",
       "chip": "Snapdragon 8 Elite Gen 5 (2nm)",
-      "battery": "Pin 6000mAh, s?c nhanh 90W"
+      "battery": "Pin 6000mAh, sạc nhanh 90W"
     },
     "colors": [
       {
-        "name": "?? Velvet",
+        "name": "Đỏ Velvet",
         "hex": "#8E2436"
       },
       {
-        "name": "Xanh Thi?n H?",
+        "name": "Xanh Thiên Hà",
         "hex": "#3477A5"
       },
       {
-        "name": "?en",
+        "name": "Đen",
         "hex": "#202124"
       },
       {
-        "name": "Tr?ng",
+        "name": "Trắng",
         "hex": "#F8FAFC"
       }
     ],
@@ -1615,7 +2019,7 @@
     "image": "assets/images/phones/xiaomi/xiaomi-17t-pro-5g-den-thumb.jpg",
     "highlights": [
       "6.83\" AMOLED 1.5K 144Hz",
-      "Camera Leica 50MP, zoom ti?m v?ng 5x"
+      "Camera Leica 50MP, zoom tiềm vọng 5x"
     ],
     "variants": [
       {
@@ -1639,17 +2043,17 @@
     ],
     "specs": {
       "screen": "6.83\" AMOLED 1.5K 144Hz (3500 nits)",
-      "camera": "Camera Leica 50MP, zoom ti?m v?ng 5x",
+      "camera": "Camera Leica 50MP, zoom tiềm vọng 5x",
       "chip": "Dimensity 9500",
-      "battery": "Pin 7000mAh, s?c nhanh 100W"
+      "battery": "Pin 7000mAh, sạc nhanh 100W"
     },
     "colors": [
       {
-        "name": "?en",
+        "name": "Đen",
         "hex": "#202124"
       },
       {
-        "name": "Xanh D??ng",
+        "name": "Xanh Dương",
         "hex": "#3977A5"
       }
     ],
@@ -1665,7 +2069,7 @@
     "image": "assets/images/phones/xiaomi/xiaomi-17t-5g-tim-thumb.jpg",
     "highlights": [
       "6.59\" AMOLED 120Hz",
-      "Camera Leica 50MP, zoom ti?m v?ng 5x"
+      "Camera Leica 50MP, zoom tiềm vọng 5x"
     ],
     "variants": [
       {
@@ -1683,21 +2087,21 @@
     ],
     "specs": {
       "screen": "6.59\" AMOLED 120Hz",
-      "camera": "Camera Leica 50MP, zoom ti?m v?ng 5x",
+      "camera": "Camera Leica 50MP, zoom tiềm vọng 5x",
       "chip": "Dimensity 8500 Ultra",
-      "battery": "Pin 6500mAh, s?c nhanh 67W"
+      "battery": "Pin 6500mAh, sạc nhanh 67W"
     },
     "colors": [
       {
-        "name": "T?m",
+        "name": "Tím",
         "hex": "#8768A9"
       },
       {
-        "name": "?en",
+        "name": "Đen",
         "hex": "#202124"
       },
       {
-        "name": "Xanh D??ng",
+        "name": "Xanh Dương",
         "hex": "#3977A5"
       }
     ],
@@ -1709,7 +2113,7 @@
     "name": "Xiaomi Redmi 17 5G",
     "brand": "Xiaomi",
     "series": "REDMI",
-    "badge": "Ch?nh h?ng",
+    "badge": "Chính hãng",
     "image": "assets/images/phones/xiaomi/xiaomi-redmi-17-5g-black-thumb.jpg",
     "highlights": [
       "6.9\" HD+ 120Hz",
@@ -1731,21 +2135,21 @@
     ],
     "specs": {
       "screen": "6.9\" HD+ 120Hz",
-      "camera": "Camera ch?nh 50MP AI",
+      "camera": "Camera chính 50MP AI",
       "chip": "Snapdragon 4s Gen 2 5G",
-      "battery": "Pin 6000mAh, s?c 33W"
+      "battery": "Pin 6000mAh, sạc 33W"
     },
     "colors": [
       {
-        "name": "?en",
+        "name": "Đen",
         "hex": "#202124"
       },
       {
-        "name": "Xanh L?",
+        "name": "Xanh Lá",
         "hex": "#5D9474"
       },
       {
-        "name": "B?c",
+        "name": "Bạc",
         "hex": "#D5D9DE"
       }
     ]
@@ -1755,7 +2159,7 @@
     "name": "Xiaomi Redmi 17",
     "brand": "Xiaomi",
     "series": "REDMI",
-    "badge": "Ch?nh h?ng",
+    "badge": "Chính hãng",
     "image": "assets/images/phones/xiaomi/xiaomi-redmi-17-green-thumb.jpg",
     "highlights": [
       "6.9\" HD+ 120Hz",
@@ -1777,21 +2181,21 @@
     ],
     "specs": {
       "screen": "6.9\" HD+ 120Hz",
-      "camera": "Camera ch?nh 50MP",
+      "camera": "Camera chính 50MP",
       "chip": "Helio G99 Ultra",
-      "battery": "Pin 6000mAh, s?c 33W"
+      "battery": "Pin 6000mAh, sạc 33W"
     },
     "colors": [
       {
-        "name": "Xanh L?",
+        "name": "Xanh Lá",
         "hex": "#5D9474"
       },
       {
-        "name": "?en",
+        "name": "Đen",
         "hex": "#202124"
       },
       {
-        "name": "Xanh D??ng",
+        "name": "Xanh Dương",
         "hex": "#3977A5"
       }
     ]
@@ -1801,7 +2205,7 @@
     "name": "Xiaomi Redmi 15 5G",
     "brand": "Xiaomi",
     "series": "REDMI",
-    "badge": "Ch?nh h?ng",
+    "badge": "Chính hãng",
     "image": "assets/images/phones/xiaomi/xiaomi-redmi-15-5g-4gb-128gb-den-thumb.jpg",
     "highlights": [
       "6.9\" Full HD+ 120Hz",
@@ -1823,21 +2227,21 @@
     ],
     "specs": {
       "screen": "6.9\" Full HD+ 120Hz",
-      "camera": "Camera ch?nh 50MP",
+      "camera": "Camera chính 50MP",
       "chip": "Snapdragon 6s Gen 3 5G",
-      "battery": "Pin 6000mAh, s?c 33W"
+      "battery": "Pin 6000mAh, sạc 33W"
     },
     "colors": [
       {
-        "name": "?en",
+        "name": "Đen",
         "hex": "#202124"
       },
       {
-        "name": "Xanh D??ng",
+        "name": "Xanh Dương",
         "hex": "#3977A5"
       },
       {
-        "name": "T?m",
+        "name": "Tím",
         "hex": "#8768A9"
       }
     ]
@@ -1847,7 +2251,7 @@
     "name": "Xiaomi Redmi A7 Pro",
     "brand": "Xiaomi",
     "series": "REDMI",
-    "badge": "Ch?nh h?ng",
+    "badge": "Chính hãng",
     "image": "assets/images/phones/xiaomi/xiaomi-redmi-a7-pro-den-thumb.jpg",
     "highlights": [
       "6.9\" HD+ 120Hz",
@@ -1869,21 +2273,21 @@
     ],
     "specs": {
       "screen": "6.9\" HD+ 120Hz",
-      "camera": "Camera ch?nh 50MP AI",
+      "camera": "Camera chính 50MP AI",
       "chip": "Unisoc T7250",
-      "battery": "Pin 6000mAh, s?c 18W"
+      "battery": "Pin 6000mAh, sạc 18W"
     },
     "colors": [
       {
-        "name": "?en",
+        "name": "Đen",
         "hex": "#202124"
       },
       {
-        "name": "Xanh D??ng",
+        "name": "Xanh Dương",
         "hex": "#3977A5"
       },
       {
-        "name": "Xanh L?",
+        "name": "Xanh Lá",
         "hex": "#5D9474"
       }
     ]
@@ -1893,11 +2297,11 @@
     "name": "Xiaomi Redmi A7",
     "brand": "Xiaomi",
     "series": "REDMI",
-    "badge": "Ch?nh h?ng",
+    "badge": "Chính hãng",
     "image": "assets/images/phones/xiaomi/xiaomi-redmi-a7-3gb-64gb-den-thumb.jpg",
     "highlights": [
       "6.88\" HD+ 120Hz",
-      "Camera k?p 32MP AI"
+      "Camera kép 32MP AI"
     ],
     "variants": [
       {
@@ -1915,17 +2319,17 @@
     ],
     "specs": {
       "screen": "6.88\" HD+ 120Hz",
-      "camera": "Camera k?p 32MP AI",
+      "camera": "Camera kép 32MP AI",
       "chip": "Unisoc T7250",
       "battery": "Pin 5200mAh"
     },
     "colors": [
       {
-        "name": "?en",
+        "name": "Đen",
         "hex": "#202124"
       },
       {
-        "name": "Xanh L?",
+        "name": "Xanh Lá",
         "hex": "#5D9474"
       }
     ]
@@ -1935,7 +2339,7 @@
     "name": "Xiaomi Redmi Note 17 Pro Max",
     "brand": "Xiaomi",
     "series": "REDMI Note",
-    "badge": "Ch?nh h?ng",
+    "badge": "Chính hãng",
     "image": "assets/images/phones/xiaomi/xiaomi-redmi-note-17-pro-max-5g-black-thumb.jpg",
     "highlights": [
       "6.83\" AMOLED 1.5K 120Hz",
@@ -1959,19 +2363,19 @@
       "screen": "6.83\" AMOLED 1.5K 120Hz (3500 nits)",
       "camera": "Camera 50MP OIS + 8MP",
       "chip": "Snapdragon 6 Gen 5 5G",
-      "battery": "Pin 10.000mAh, s?c 100W"
+      "battery": "Pin 10.000mAh, sạc 100W"
     },
     "colors": [
       {
-        "name": "?en",
+        "name": "Đen",
         "hex": "#202124"
       },
       {
-        "name": "Tr?ng V?n M?y",
+        "name": "Trắng Vân Mây",
         "hex": "#F1F1EE"
       },
       {
-        "name": "T?m",
+        "name": "Tím",
         "hex": "#8768A9"
       }
     ]
@@ -2005,19 +2409,19 @@
       "screen": "6.83\" AMOLED 1.5K 120Hz (3500 nits)",
       "camera": "Camera 50MP OIS",
       "chip": "Snapdragon 6s Gen 4 5G",
-      "battery": "Pin 8500mAh, s?c 67W"
+      "battery": "Pin 8500mAh, sạc 67W"
     },
     "colors": [
       {
-        "name": "T?m",
+        "name": "Tím",
         "hex": "#8768A9"
       },
       {
-        "name": "?en",
+        "name": "Đen",
         "hex": "#202124"
       },
       {
-        "name": "Xanh Ng?c",
+        "name": "Xanh Ngọc",
         "hex": "#49A99A"
       }
     ],
@@ -2029,7 +2433,7 @@
     "name": "Xiaomi Redmi Note 17 5G",
     "brand": "Xiaomi",
     "series": "REDMI Note",
-    "badge": "Ch?nh h?ng",
+    "badge": "Chính hãng",
     "image": "assets/images/phones/xiaomi/xiaomi-redmi-note-17-5g-black-thumb.jpg",
     "highlights": [
       "6.99\" Full HD+ AMOLED 120Hz",
@@ -2053,19 +2457,19 @@
       "screen": "6.99\" Full HD+ AMOLED 120Hz",
       "camera": "Camera 50MP",
       "chip": "Snapdragon 4 Gen 4 5G",
-      "battery": "Pin 7700mAh, s?c 45W"
+      "battery": "Pin 7700mAh, sạc 45W"
     },
     "colors": [
       {
-        "name": "?en",
+        "name": "Đen",
         "hex": "#202124"
       },
       {
-        "name": "Xanh D??ng",
+        "name": "Xanh Dương",
         "hex": "#3977A5"
       },
       {
-        "name": "Tr?ng",
+        "name": "Trắng",
         "hex": "#F8FAFC"
       }
     ]
@@ -2075,7 +2479,7 @@
     "name": "Xiaomi Redmi Note 17 4G",
     "brand": "Xiaomi",
     "series": "REDMI Note",
-    "badge": "Ch?nh h?ng",
+    "badge": "Chính hãng",
     "image": "assets/images/phones/xiaomi/xiaomi-redmi-note-17-4g-black-thumb.jpg",
     "highlights": [
       "6.99\" Full HD+ AMOLED 120Hz",
@@ -2099,19 +2503,19 @@
       "screen": "6.99\" Full HD+ AMOLED 120Hz",
       "camera": "Camera 50MP",
       "chip": "Snapdragon 6s Gen 2",
-      "battery": "Pin 7700mAh, s?c 33W"
+      "battery": "Pin 7700mAh, sạc 33W"
     },
     "colors": [
       {
-        "name": "?en",
+        "name": "Đen",
         "hex": "#202124"
       },
       {
-        "name": "Xanh L?",
+        "name": "Xanh Lá",
         "hex": "#5D9474"
       },
       {
-        "name": "T?m",
+        "name": "Tím",
         "hex": "#8768A9"
       }
     ]
@@ -2121,7 +2525,7 @@
     "name": "Xiaomi Redmi Note 15 Pro+ 5G",
     "brand": "Xiaomi",
     "series": "REDMI Note",
-    "badge": "Ch?nh h?ng",
+    "badge": "Chính hãng",
     "image": "assets/images/phones/xiaomi/xiaomi-redmi-note-15-pro-plus-5g-12gb-256gb-den-thumb.jpg",
     "highlights": [
       "6.83\" AMOLED 1.5K 120Hz",
@@ -2145,19 +2549,19 @@
       "screen": "6.83\" AMOLED 1.5K 120Hz",
       "camera": "Camera 50MP OIS",
       "chip": "Snapdragon 7s Gen 4",
-      "battery": "Pin 6580mAh, s?c 100W"
+      "battery": "Pin 6580mAh, sạc 100W"
     },
     "colors": [
       {
-        "name": "?en",
+        "name": "Đen",
         "hex": "#202124"
       },
       {
-        "name": "Xanh B?ng",
+        "name": "Xanh Băng",
         "hex": "#B9DCEB"
       },
       {
-        "name": "T?m",
+        "name": "Tím",
         "hex": "#8768A9"
       }
     ]
@@ -2167,7 +2571,7 @@
     "name": "Xiaomi Redmi Note 15 Pro 5G",
     "brand": "Xiaomi",
     "series": "REDMI Note",
-    "badge": "Ch?nh h?ng",
+    "badge": "Chính hãng",
     "image": "assets/images/phones/xiaomi/xiaomi-redmi-note-15-pro-5g-8gb-256gb-den-thumb.jpg",
     "highlights": [
       "6.83\" AMOLED 1.5K 120Hz",
@@ -2191,19 +2595,19 @@
       "screen": "6.83\" AMOLED 1.5K 120Hz",
       "camera": "Camera 200MP OIS",
       "chip": "Dimensity 7400-Ultra",
-      "battery": "Pin 6000mAh, s?c 45W"
+      "battery": "Pin 6000mAh, sạc 45W"
     },
     "colors": [
       {
-        "name": "?en",
+        "name": "Đen",
         "hex": "#202124"
       },
       {
-        "name": "Xanh L?",
+        "name": "Xanh Lá",
         "hex": "#5D9474"
       },
       {
-        "name": "T?m",
+        "name": "Tím",
         "hex": "#8768A9"
       }
     ]
@@ -2213,7 +2617,7 @@
     "name": "Xiaomi Redmi Note 15 Pro",
     "brand": "Xiaomi",
     "series": "REDMI Note",
-    "badge": "Ch?nh h?ng",
+    "badge": "Chính hãng",
     "image": "assets/images/phones/xiaomi/xiaomi-redmi-note-15-pro-8gb-256gb-den-thumb.jpg",
     "highlights": [
       "6.77\" Full HD+ AMOLED 120Hz",
@@ -2237,19 +2641,19 @@
       "screen": "6.77\" Full HD+ AMOLED 120Hz",
       "camera": "Camera 200MP OIS",
       "chip": "Helio G100-Ultra",
-      "battery": "Pin 5520mAh, s?c 45W"
+      "battery": "Pin 5520mAh, sạc 45W"
     },
     "colors": [
       {
-        "name": "?en",
+        "name": "Đen",
         "hex": "#202124"
       },
       {
-        "name": "Xanh D??ng",
+        "name": "Xanh Dương",
         "hex": "#3977A5"
       },
       {
-        "name": "T?m",
+        "name": "Tím",
         "hex": "#8768A9"
       }
     ]
@@ -2259,7 +2663,7 @@
     "name": "Xiaomi POCO F9 Ultra 5G",
     "brand": "Xiaomi",
     "series": "POCO",
-    "badge": "Ch?nh h?ng",
+    "badge": "Chính hãng",
     "image": "assets/images/phones/xiaomi/xiaomi-poco-f9-ultra-5g-do-thumb.jpg",
     "highlights": [
       "6.9\" AMOLED 1.5K 185Hz + Loa Bose 2.1",
@@ -2283,19 +2687,19 @@
       "screen": "6.9\" AMOLED 1.5K 185Hz + Loa Bose 2.1",
       "camera": "Camera 200MP + Tele 50MP 5x",
       "chip": "Snapdragon 8 Elite Gen 5 + VisionBoost D8",
-      "battery": "Pin 8050mAh, s?c 100W"
+      "battery": "Pin 8050mAh, sạc 100W"
     },
     "colors": [
       {
-        "name": "??",
+        "name": "Đỏ",
         "hex": "#B72D32"
       },
       {
-        "name": "?en",
+        "name": "Đen",
         "hex": "#202124"
       },
       {
-        "name": "V?ng",
+        "name": "Vàng",
         "hex": "#D6B44A"
       }
     ]
@@ -2305,7 +2709,7 @@
     "name": "Xiaomi POCO X8 Pro 5G",
     "brand": "Xiaomi",
     "series": "POCO",
-    "badge": "Ch?nh h?ng",
+    "badge": "Chính hãng",
     "image": "assets/images/phones/xiaomi/xiaomi-poco-x8-pro-8gb-256gb-den-thumb.jpg",
     "highlights": [
       "6.59\" AMOLED 1.5K 120Hz",
@@ -2329,15 +2733,15 @@
       "screen": "6.59\" AMOLED 1.5K 120Hz",
       "camera": "Camera 50MP OIS",
       "chip": "Dimensity 8500 Ultra",
-      "battery": "Pin 6500mAh, s?c 100W"
+      "battery": "Pin 6500mAh, sạc 100W"
     },
     "colors": [
       {
-        "name": "?en",
+        "name": "Đen",
         "hex": "#202124"
       },
       {
-        "name": "V?ng",
+        "name": "Vàng",
         "hex": "#D6B44A"
       },
       {
@@ -2351,7 +2755,7 @@
     "name": "Xiaomi POCO X8s 5G",
     "brand": "Xiaomi",
     "series": "POCO",
-    "badge": "Ch?nh h?ng",
+    "badge": "Chính hãng",
     "image": "assets/images/phones/xiaomi/xiaomi-poco-x8s-den-thumb110418.png",
     "highlights": [
       "6.35\" AMOLED 1.5K 120Hz",
@@ -2375,15 +2779,15 @@
       "screen": "6.35\" AMOLED 1.5K 120Hz",
       "camera": "Camera 50MP OIS",
       "chip": "Snapdragon 8s Gen 4",
-      "battery": "Pin 6000mAh, s?c 90W"
+      "battery": "Pin 6000mAh, sạc 90W"
     },
     "colors": [
       {
-        "name": "?en",
+        "name": "Đen",
         "hex": "#202124"
       },
       {
-        "name": "B?c",
+        "name": "Bạc",
         "hex": "#D5D9DE"
       },
       {
@@ -2397,7 +2801,7 @@
     "name": "Xiaomi POCO X7 Pro 5G",
     "brand": "Xiaomi",
     "series": "POCO",
-    "badge": "Ch?nh h?ng",
+    "badge": "Chính hãng",
     "image": "assets/images/phones/xiaomi/xiaomi-poco-x7-pro-12-256gb-vang-thumb.jpg",
     "highlights": [
       "6.67\" AMOLED 1.5K 120Hz",
@@ -2421,19 +2825,19 @@
       "screen": "6.67\" AMOLED 1.5K 120Hz",
       "camera": "Camera 50MP OIS",
       "chip": "Dimensity 8400-Ultra",
-      "battery": "Pin 6000mAh, s?c 90W"
+      "battery": "Pin 6000mAh, sạc 90W"
     },
     "colors": [
       {
-        "name": "V?ng ?en",
+        "name": "Vàng Đen",
         "hex": "#C6A64B"
       },
       {
-        "name": "?en",
+        "name": "Đen",
         "hex": "#202124"
       },
       {
-        "name": "Xanh L?",
+        "name": "Xanh Lá",
         "hex": "#5D9474"
       }
     ]
@@ -2443,7 +2847,7 @@
     "name": "Xiaomi POCO M8 5G",
     "brand": "Xiaomi",
     "series": "POCO",
-    "badge": "Ch?nh h?ng",
+    "badge": "Chính hãng",
     "image": "assets/images/phones/xiaomi/xiaomi-poco-m8-8gb-512gb-xanh-thumb.jpg",
     "highlights": [
       "6.77\" Full HD+ AMOLED 120Hz",
@@ -2467,19 +2871,19 @@
       "screen": "6.77\" Full HD+ AMOLED 120Hz",
       "camera": "Camera 50MP OIS",
       "chip": "Dimensity 7300-Ultra",
-      "battery": "Pin 5500mAh, s?c 45W"
+      "battery": "Pin 5500mAh, sạc 45W"
     },
     "colors": [
       {
-        "name": "Xanh D??ng",
+        "name": "Xanh Dương",
         "hex": "#3977A5"
       },
       {
-        "name": "?en",
+        "name": "Đen",
         "hex": "#202124"
       },
       {
-        "name": "B?c",
+        "name": "Bạc",
         "hex": "#D5D9DE"
       }
     ]
@@ -2489,7 +2893,7 @@
     "name": "Xiaomi POCO C95 Pro",
     "brand": "Xiaomi",
     "series": "POCO",
-    "badge": "Ch?nh h?ng",
+    "badge": "Chính hãng",
     "image": "assets/images/phones/xiaomi/xiaomi-poco-c95-pro-blue-thumb155713.jpg",
     "highlights": [
       "6.9\" Full HD+ 120Hz",
@@ -2513,15 +2917,15 @@
       "screen": "6.9\" Full HD+ 120Hz",
       "camera": "Camera 50MP AI",
       "chip": "Helio G100 Ultra",
-      "battery": "Pin 6500mAh, s?c 33W"
+      "battery": "Pin 6500mAh, sạc 33W"
     },
     "colors": [
       {
-        "name": "Xanh D??ng",
+        "name": "Xanh Dương",
         "hex": "#3977A5"
       },
       {
-        "name": "?en",
+        "name": "Đen",
         "hex": "#202124"
       }
     ]
@@ -2531,11 +2935,11 @@
     "name": "Xiaomi POCO C71",
     "brand": "Xiaomi",
     "series": "POCO",
-    "badge": "Ch?nh h?ng",
+    "badge": "Chính hãng",
     "image": "assets/images/phones/xiaomi/xiaomi-poco-c71-4gb-64gb-den-thumb.jpg",
     "highlights": [
       "6.88\" HD+ 120Hz",
-      "Camera k?p 32MP AI"
+      "Camera kép 32MP AI"
     ],
     "variants": [
       {
@@ -2553,21 +2957,21 @@
     ],
     "specs": {
       "screen": "6.88\" HD+ 120Hz",
-      "camera": "Camera k?p 32MP AI",
+      "camera": "Camera kép 32MP AI",
       "chip": "Unisoc T7250",
       "battery": "Pin 5200mAh"
     },
     "colors": [
       {
-        "name": "?en",
+        "name": "Đen",
         "hex": "#202124"
       },
       {
-        "name": "Xanh D??ng",
+        "name": "Xanh Dương",
         "hex": "#3977A5"
       },
       {
-        "name": "V?ng",
+        "name": "Vàng",
         "hex": "#D6B44A"
       }
     ]
@@ -2577,10 +2981,10 @@
     "name": "OPPO Find N6",
     "brand": "OPPO",
     "series": "OPPO Find N",
-    "badge": "Ch?nh h?ng",
+    "badge": "Chính hãng",
     "image": "assets/images/phones/oppo/oppo-find-n6-xam-thumb-1-2.jpg",
     "highlights": [
-      "M?n ch?nh g?p 8.12\" & ph? 6.62\" LTPO AMOLED 120Hz",
+      "Màn chính gập 8.12\" & phụ 6.62\" LTPO AMOLED 120Hz",
       "Camera Hasselblad 200MP + 50MP + 50MP"
     ],
     "variants": [
@@ -2597,18 +3001,18 @@
       }
     ],
     "specs": {
-      "screen": "M?n ch?nh g?p 8.12\" & ph? 6.62\" LTPO AMOLED 120Hz",
+      "screen": "Màn chính gập 8.12\" & phụ 6.62\" LTPO AMOLED 120Hz",
       "camera": "Camera Hasselblad 200MP + 50MP + 50MP",
       "chip": "Snapdragon 8 Elite Gen 5",
-      "battery": "Pin 6000mAh, s?c nhanh 80W"
+      "battery": "Pin 6000mAh, sạc nhanh 80W"
     },
     "colors": [
       {
-        "name": "X?m Titan",
+        "name": "Xám Titan",
         "hex": "#777A80"
       },
       {
-        "name": "Tr?ng",
+        "name": "Trắng",
         "hex": "#F8FAFC"
       }
     ]
@@ -2618,10 +3022,10 @@
     "name": "OPPO Find N3 Flip",
     "brand": "OPPO",
     "series": "OPPO Find N",
-    "badge": "Ch?nh h?ng",
+    "badge": "Chính hãng",
     "image": "assets/images/phones/oppo/oppo-n3-flip-den-thumbai.jpg",
     "highlights": [
-      "M?n ch?nh g?p 6.8\" & ph? 3.26\" AMOLED 120Hz",
+      "Màn chính gập 6.8\" & phụ 3.26\" AMOLED 120Hz",
       "Camera Hasselblad 50MP + 48MP + 32MP"
     ],
     "variants": [
@@ -2632,22 +3036,22 @@
       }
     ],
     "specs": {
-      "screen": "M?n ch?nh g?p 6.8\" & ph? 3.26\" AMOLED 120Hz",
+      "screen": "Màn chính gập 6.8\" & phụ 3.26\" AMOLED 120Hz",
       "camera": "Camera Hasselblad 50MP + 48MP + 32MP",
       "chip": "Dimensity 9200",
-      "battery": "Pin 4300mAh, s?c 44W"
+      "battery": "Pin 4300mAh, sạc 44W"
     },
     "colors": [
       {
-        "name": "?en",
+        "name": "Đen",
         "hex": "#202124"
       },
       {
-        "name": "V?ng",
+        "name": "Vàng",
         "hex": "#E8D19A"
       },
       {
-        "name": "H?ng",
+        "name": "Hồng",
         "hex": "#E7B8C0"
       }
     ]
@@ -2661,7 +3065,7 @@
     "image": "assets/images/phones/oppo/oppo-find-x10-pro-max-trang-thumbai144708.jpg",
     "highlights": [
       "6.78\" AMOLED ProXDR 144Hz",
-      "H? th?ng 3 camera Hasselblad 200MP"
+      "Hệ thống 3 camera Hasselblad 200MP"
     ],
     "variants": [
       {
@@ -2678,17 +3082,17 @@
     ],
     "specs": {
       "screen": "6.78\" AMOLED ProXDR 144Hz",
-      "camera": "H? th?ng 3 camera Hasselblad 200MP",
+      "camera": "Hệ thống 3 camera Hasselblad 200MP",
       "chip": "Dimensity 9600 Pro (2nm)",
-      "battery": "Pin 8000mAh, s?c 80W & kh?ng d?y 50W"
+      "battery": "Pin 8000mAh, sạc 80W & không dây 50W"
     },
     "colors": [
       {
-        "name": "Tr?ng",
+        "name": "Trắng",
         "hex": "#F8FAFC"
       },
       {
-        "name": "X?m Titan",
+        "name": "Xám Titan",
         "hex": "#777A80"
       }
     ],
@@ -2723,19 +3127,19 @@
       "screen": "6.59\" AMOLED 144Hz",
       "camera": "Camera Hasselblad 200MP + 200MP + 50MP",
       "chip": "Dimensity 9600M (3nm)",
-      "battery": "Pin 8000mAh, s?c 80W"
+      "battery": "Pin 8000mAh, sạc 80W"
     },
     "colors": [
       {
-        "name": "X?m Titan",
+        "name": "Xám Titan",
         "hex": "#777A80"
       },
       {
-        "name": "Xanh Nh?t",
+        "name": "Xanh Nhạt",
         "hex": "#A8D4D4"
       },
       {
-        "name": "Cam Nh?t",
+        "name": "Cam Nhạt",
         "hex": "#F0B48F"
       }
     ],
@@ -2747,11 +3151,11 @@
     "name": "OPPO Find X9 Ultra",
     "brand": "OPPO",
     "series": "OPPO Find X",
-    "badge": "Ch?nh h?ng",
+    "badge": "Chính hãng",
     "image": "assets/images/phones/oppo/oppo-find-x9-ultra-cam-thumb-600x600091457.jpg",
     "highlights": [
       "6.82\" LTPO AMOLED 2K 120Hz",
-      "Camera Hasselblad 200MP + Tele k?p"
+      "Camera Hasselblad 200MP + Tele kép"
     ],
     "variants": [
       {
@@ -2768,21 +3172,21 @@
     ],
     "specs": {
       "screen": "6.82\" LTPO AMOLED 2K 120Hz",
-      "camera": "Camera Hasselblad 200MP + Tele k?p",
+      "camera": "Camera Hasselblad 200MP + Tele kép",
       "chip": "Snapdragon 8 Elite Gen 5",
-      "battery": "Pin 7000mAh, s?c 80W"
+      "battery": "Pin 7000mAh, sạc 80W"
     },
     "colors": [
       {
-        "name": "Cam Sa M?c",
+        "name": "Cam Sa Mạc",
         "hex": "#C77A43"
       },
       {
-        "name": "?en",
+        "name": "Đen",
         "hex": "#202124"
       },
       {
-        "name": "Tr?ng",
+        "name": "Trắng",
         "hex": "#F8FAFC"
       }
     ]
@@ -2792,7 +3196,7 @@
     "name": "OPPO Find X9s",
     "brand": "OPPO",
     "series": "OPPO Find X",
-    "badge": "Ch?nh h?ng",
+    "badge": "Chính hãng",
     "image": "assets/images/phones/oppo/oppo-find-x9s-xam-thumb-1.jpg",
     "highlights": [
       "6.59\" AMOLED 1.5K 120Hz",
@@ -2815,15 +3219,15 @@
       "screen": "6.59\" AMOLED 1.5K 120Hz",
       "camera": "Camera Hasselblad 50MP OIS",
       "chip": "Dimensity 9500",
-      "battery": "Pin 6500mAh, s?c 80W"
+      "battery": "Pin 6500mAh, sạc 80W"
     },
     "colors": [
       {
-        "name": "X?m",
+        "name": "Xám",
         "hex": "#777A80"
       },
       {
-        "name": "?en",
+        "name": "Đen",
         "hex": "#202124"
       },
       {
@@ -2837,7 +3241,7 @@
     "name": "OPPO Reno16 Pro 5G",
     "brand": "OPPO",
     "series": "OPPO Reno",
-    "badge": "Ch?nh h?ng",
+    "badge": "Chính hãng",
     "image": "assets/images/phones/oppo/oppo-reno16-pro-den-thumb170257.jpg",
     "highlights": [
       "6.78\" AMOLED 1.5K 120Hz",
@@ -2860,19 +3264,19 @@
       "screen": "6.78\" AMOLED 1.5K 120Hz",
       "camera": "Camera 200MP + 50MP + 50MP OIS",
       "chip": "Dimensity 9500s (3nm)",
-      "battery": "Pin 7000mAh, s?c 80W"
+      "battery": "Pin 7000mAh, sạc 80W"
     },
     "colors": [
       {
-        "name": "?en",
+        "name": "Đen",
         "hex": "#202124"
       },
       {
-        "name": "T?m",
+        "name": "Tím",
         "hex": "#8972AA"
       },
       {
-        "name": "Tr?ng",
+        "name": "Trắng",
         "hex": "#F8FAFC"
       }
     ]
@@ -2882,7 +3286,7 @@
     "name": "OPPO Reno16 5G",
     "brand": "OPPO",
     "series": "OPPO Reno",
-    "badge": "Ch?nh h?ng",
+    "badge": "Chính hãng",
     "image": "assets/images/phones/oppo/oppo-reno16-tim-nhat-thumb170354.jpg",
     "highlights": [
       "6.32\" AMOLED 1.5K 120Hz",
@@ -2905,15 +3309,15 @@
       "screen": "6.32\" AMOLED 1.5K 120Hz",
       "camera": "3 camera sau 50MP zoom quang 3.5x",
       "chip": "Snapdragon 7 Gen 4 (4nm)",
-      "battery": "Pin 6700mAh, s?c 80W"
+      "battery": "Pin 6700mAh, sạc 80W"
     },
     "colors": [
       {
-        "name": "T?m Nh?t",
+        "name": "Tím Nhạt",
         "hex": "#C9B6DE"
       },
       {
-        "name": "Tr?ng",
+        "name": "Trắng",
         "hex": "#F8FAFC"
       }
     ]
@@ -2923,11 +3327,11 @@
     "name": "OPPO Reno16 F 5G",
     "brand": "OPPO",
     "series": "OPPO Reno",
-    "badge": "Ch?nh h?ng",
+    "badge": "Chính hãng",
     "image": "assets/images/phones/oppo/oppo-reno16f-trang-thumb170131.jpg",
     "highlights": [
       "6.57\" AMOLED 120Hz IP69K",
-      "Camera 50MP + Selfie 50MP g?c r?ng"
+      "Camera 50MP + Selfie 50MP góc rộng"
     ],
     "variants": [
       {
@@ -2939,13 +3343,13 @@
     ],
     "specs": {
       "screen": "6.57\" AMOLED 120Hz IP69K",
-      "camera": "Camera 50MP + Selfie 50MP g?c r?ng",
+      "camera": "Camera 50MP + Selfie 50MP góc rộng",
       "chip": "Dimensity 7300-Energy",
-      "battery": "Pin 7000mAh, s?c 80W"
+      "battery": "Pin 7000mAh, sạc 80W"
     },
     "colors": [
       {
-        "name": "Tr?ng",
+        "name": "Trắng",
         "hex": "#F8FAFC"
       },
       {
@@ -2953,7 +3357,7 @@
         "hex": "#5D9DB1"
       },
       {
-        "name": "T?m",
+        "name": "Tím",
         "hex": "#8972AA"
       }
     ]
@@ -2963,7 +3367,7 @@
     "name": "OPPO Reno15 Pro 5G",
     "brand": "OPPO",
     "series": "OPPO Reno",
-    "badge": "Ch?nh h?ng",
+    "badge": "Chính hãng",
     "image": "assets/images/phones/oppo/oppo-reno15-pro-5g-xanh-duong-thumbn163445.jpg",
     "highlights": [
       "6.83\" AMOLED 1.5K 120Hz",
@@ -2986,19 +3390,19 @@
       "screen": "6.83\" AMOLED 1.5K 120Hz",
       "camera": "Camera 50MP OIS + Tele 50MP",
       "chip": "Dimensity 8450",
-      "battery": "Pin 6500mAh, s?c 80W"
+      "battery": "Pin 6500mAh, sạc 80W"
     },
     "colors": [
       {
-        "name": "Xanh D??ng",
+        "name": "Xanh Dương",
         "hex": "#4C89B8"
       },
       {
-        "name": "?en",
+        "name": "Đen",
         "hex": "#202124"
       },
       {
-        "name": "Tr?ng",
+        "name": "Trắng",
         "hex": "#F8FAFC"
       }
     ]
@@ -3008,7 +3412,7 @@
     "name": "OPPO Reno15 5G",
     "brand": "OPPO",
     "series": "OPPO Reno",
-    "badge": "Ch?nh h?ng",
+    "badge": "Chính hãng",
     "image": "assets/images/phones/oppo/oppo-reno15-5g-trang-thumbn163311.jpg",
     "highlights": [
       "6.59\" AMOLED 1.5K 120Hz",
@@ -3031,11 +3435,11 @@
       "screen": "6.59\" AMOLED 1.5K 120Hz",
       "camera": "Camera 50MP OIS",
       "chip": "Dimensity 8400",
-      "battery": "Pin 6000mAh, s?c 80W"
+      "battery": "Pin 6000mAh, sạc 80W"
     },
     "colors": [
       {
-        "name": "Tr?ng",
+        "name": "Trắng",
         "hex": "#F8FAFC"
       },
       {
@@ -3043,7 +3447,7 @@
         "hex": "#5D9DB1"
       },
       {
-        "name": "?en",
+        "name": "Đen",
         "hex": "#202124"
       }
     ]
@@ -3053,7 +3457,7 @@
     "name": "OPPO Reno13 5G",
     "brand": "OPPO",
     "series": "OPPO Reno",
-    "badge": "Ch?nh h?ng",
+    "badge": "Chính hãng",
     "image": "assets/images/phones/oppo/oppo-reno13-blue-thumbnew.jpg",
     "highlights": [
       "6.59\" AMOLED 1.5K 120Hz IP69",
@@ -3076,15 +3480,15 @@
       "screen": "6.59\" AMOLED 1.5K 120Hz IP69",
       "camera": "Camera 50MP OIS",
       "chip": "Dimensity 8350",
-      "battery": "Pin 5600mAh, s?c 80W"
+      "battery": "Pin 5600mAh, sạc 80W"
     },
     "colors": [
       {
-        "name": "Xanh D??ng",
+        "name": "Xanh Dương",
         "hex": "#4C89B8"
       },
       {
-        "name": "Tr?ng",
+        "name": "Trắng",
         "hex": "#F8FAFC"
       }
     ]
@@ -3094,7 +3498,7 @@
     "name": "OPPO A7 Pro 5G",
     "brand": "OPPO",
     "series": "OPPO A",
-    "badge": "Tr? g?p 0%",
+    "badge": "Trả góp 0%",
     "image": "assets/images/phones/oppo/oppo-a7-pro-5g-xanh-thumb093504.jpg",
     "highlights": [
       "6.57\" AMOLED 120Hz IP69K",
@@ -3117,7 +3521,7 @@
       "screen": "6.57\" AMOLED 120Hz IP69K",
       "camera": "Camera 50MP + Selfie 50MP",
       "chip": "Dimensity 6360 Max (6nm)",
-      "battery": "Pin 8000mAh, s?c 45W"
+      "battery": "Pin 8000mAh, sạc 45W"
     },
     "colors": [
       {
@@ -3125,11 +3529,11 @@
         "hex": "#5D9DB1"
       },
       {
-        "name": "?en",
+        "name": "Đen",
         "hex": "#202124"
       },
       {
-        "name": "T?m",
+        "name": "Tím",
         "hex": "#8972AA"
       }
     ]
@@ -3139,7 +3543,7 @@
     "name": "OPPO A6 Pro 5G",
     "brand": "OPPO",
     "series": "OPPO A",
-    "badge": "Ch?nh h?ng",
+    "badge": "Chính hãng",
     "image": "assets/images/phones/oppo/oppo-a6-pro-5g-pink-thumbai132224.jpg",
     "highlights": [
       "6.57\" AMOLED 120Hz IP69",
@@ -3157,11 +3561,11 @@
       "screen": "6.57\" AMOLED 120Hz IP69",
       "camera": "Camera 50MP",
       "chip": "Dimensity 6300 5G",
-      "battery": "Pin 6500mAh, s?c 80W"
+      "battery": "Pin 6500mAh, sạc 80W"
     },
     "colors": [
       {
-        "name": "H?ng",
+        "name": "Hồng",
         "hex": "#E7B8C0"
       },
       {
@@ -3179,7 +3583,7 @@
     "name": "OPPO A6 Pro",
     "brand": "OPPO",
     "series": "OPPO A",
-    "badge": "Ch?nh h?ng",
+    "badge": "Chính hãng",
     "image": "assets/images/phones/oppo/oppo-a6-pro-4g-titan-thumbai135759.jpg",
     "highlights": [
       "6.57\" AMOLED 120Hz IP69",
@@ -3202,7 +3606,7 @@
       "screen": "6.57\" AMOLED 120Hz IP69",
       "camera": "Camera 50MP",
       "chip": "Helio G100",
-      "battery": "Pin 7000mAh, s?c 80W"
+      "battery": "Pin 7000mAh, sạc 80W"
     },
     "colors": [
       {
@@ -3214,7 +3618,7 @@
         "hex": "#5D9DB1"
       },
       {
-        "name": "H?ng",
+        "name": "Hồng",
         "hex": "#E7B8C0"
       }
     ]
@@ -3224,7 +3628,7 @@
     "name": "OPPO A6",
     "brand": "OPPO",
     "series": "OPPO A",
-    "badge": "Ch?nh h?ng",
+    "badge": "Chính hãng",
     "image": "assets/images/phones/oppo/oppo-a6-green-thumb.jpg",
     "highlights": [
       "6.75\" HD+ 120Hz",
@@ -3247,15 +3651,15 @@
       "screen": "6.75\" HD+ 120Hz",
       "camera": "Camera 50MP",
       "chip": "Snapdragon 685",
-      "battery": "Pin 6000mAh, s?c 45W"
+      "battery": "Pin 6000mAh, sạc 45W"
     },
     "colors": [
       {
-        "name": "Xanh L?",
+        "name": "Xanh Lá",
         "hex": "#5D9474"
       },
       {
-        "name": "?en",
+        "name": "Đen",
         "hex": "#202124"
       }
     ]
@@ -3265,7 +3669,7 @@
     "name": "OPPO A6t Pro",
     "brand": "OPPO",
     "series": "OPPO A",
-    "badge": "Ch?nh h?ng",
+    "badge": "Chính hãng",
     "image": "assets/images/phones/oppo/oppo-a6t-pro-tim-thumbai135347.jpg",
     "highlights": [
       "6.75\" HD+ 120Hz",
@@ -3282,11 +3686,11 @@
       "screen": "6.75\" HD+ 120Hz",
       "camera": "Camera 50MP AI",
       "chip": "Dimensity 6300",
-      "battery": "Pin 6500mAh, s?c 45W"
+      "battery": "Pin 6500mAh, sạc 45W"
     },
     "colors": [
       {
-        "name": "T?m",
+        "name": "Tím",
         "hex": "#8972AA"
       },
       {
@@ -3300,7 +3704,7 @@
     "name": "OPPO A6t",
     "brand": "OPPO",
     "series": "OPPO A",
-    "badge": "Ch?nh h?ng",
+    "badge": "Chính hãng",
     "image": "assets/images/phones/oppo/oppo-a6t-tim-thumb.jpg",
     "highlights": [
       "6.75\" HD+ 120Hz",
@@ -3318,15 +3722,15 @@
       "screen": "6.75\" HD+ 120Hz",
       "camera": "Camera 50MP AI",
       "chip": "Helio G85",
-      "battery": "Pin 5500mAh, s?c 33W"
+      "battery": "Pin 5500mAh, sạc 33W"
     },
     "colors": [
       {
-        "name": "T?m",
+        "name": "Tím",
         "hex": "#8972AA"
       },
       {
-        "name": "?en",
+        "name": "Đen",
         "hex": "#202124"
       }
     ]
@@ -3336,7 +3740,7 @@
     "name": "OPPO A6c",
     "brand": "OPPO",
     "series": "OPPO A",
-    "badge": "Ch?nh h?ng",
+    "badge": "Chính hãng",
     "image": "assets/images/phones/oppo/oppo-a6c-tim-thumbai133833.jpg",
     "highlights": [
       "6.75\" HD+ 90Hz",
@@ -3359,11 +3763,11 @@
       "screen": "6.75\" HD+ 90Hz",
       "camera": "Camera 50MP AI",
       "chip": "Unisoc T612",
-      "battery": "Pin 5100mAh, s?c 45W"
+      "battery": "Pin 5100mAh, sạc 45W"
     },
     "colors": [
       {
-        "name": "T?m",
+        "name": "Tím",
         "hex": "#8972AA"
       },
       {
@@ -3377,7 +3781,7 @@
     "name": "OPPO A6x",
     "brand": "OPPO",
     "series": "OPPO A",
-    "badge": "Ch?nh h?ng",
+    "badge": "Chính hãng",
     "image": "assets/images/phones/oppo/oppo-a6x-titan-tim-thumb.jpg",
     "highlights": [
       "6.75\" HD+ 120Hz",
@@ -3400,11 +3804,11 @@
       "screen": "6.75\" HD+ 120Hz",
       "camera": "Camera 50MP AI",
       "chip": "Dimensity 6300",
-      "battery": "Pin 6000mAh, s?c 45W"
+      "battery": "Pin 6000mAh, sạc 45W"
     },
     "colors": [
       {
-        "name": "T?m Titan",
+        "name": "Tím Titan",
         "hex": "#8972AA"
       },
       {
@@ -4274,7 +4678,39 @@
       "screen": "Màn hình trong gập 8.0\" & màn hình ngoài 6.5\" OLED 120Hz, độ sáng tối đa 3.600 nits",
       "camera": "Chính 48MP OIS + Siêu rộng 10.5MP + Tele 10.8MP zoom quang 5x",
       "chip": "Google Tensor G6 (3nm), RAM 16GB LPDDR5X, Android 17",
-      "battery": "4.806 mAh, sạc nhanh có dây + sạc không dây Qi2.2"
+      "battery": "4.806 mAh, sạc nhanh có dây + sạc không dây Qi2.2",
+      "os": "Android 17 (Gemini Intelligence)",
+      "chipset": "Google Tensor G6 (3 nm)",
+      "cpu": "7 nhân (1×4.11 GHz C1-Ultra + 4×3.38 GHz C1-Pro + 2×2.65 GHz C1-Pro)",
+      "gpu": "PowerVR CXTP-48-1536",
+      "ram": "16 GB LPDDR5X",
+      "storage": "256 GB / 512 GB / 1 TB UFS 4.0",
+      "sdCard": "Không hỗ trợ",
+      "rearCamera": [
+        "Chính 48 MP, OIS",
+        "Góc siêu rộng 10.5 MP",
+        "Tele 10.8 MP zoom quang 5x"
+      ],
+      "screenSize": [
+        "Màn chính: 8.0 inch",
+        "Màn phụ: 6.5 inch"
+      ],
+      "screenTech": [
+        "Màn chính: OLED 120Hz, tối đa 3.600 nits",
+        "Màn phụ: OLED 120Hz"
+      ],
+      "refreshRate": "120Hz",
+      "maxBrightness": "3.600 nits (màn chính)",
+      "batteryCapacity": "4.806 mAh",
+      "chargingPort": "USB Type-C",
+      "chargingTech": [
+        "Sạc nhanh có dây",
+        "Sạc không dây Qi2.2"
+      ],
+      "security": "Chip bảo mật Titan M3",
+      "designStyle": "Thiết kế màn hình gập ngang",
+      "releaseDate": "08/2026",
+      "network": "Hỗ trợ 5G"
     },
     "colors": [
       {
@@ -4327,7 +4763,32 @@
       "screen": "6.8\" Super Actua LTPO OLED 1-120Hz",
       "camera": "Chính 50MP OIS + Siêu rộng 48MP + Tele 48MP zoom quang 5x",
       "chip": "Google Tensor G6 (3nm), RAM 16GB, Android 17",
-      "battery": "5.200 mAh (tham khảo), sạc nhanh 45W + sạc không dây Qi2.2"
+      "battery": "5.200 mAh (tham khảo), sạc nhanh 45W + sạc không dây Qi2.2",
+      "os": "Android 17 (Gemini Intelligence)",
+      "chipset": "Google Tensor G6 (3 nm)",
+      "cpu": "7 nhân (1×4.11 GHz C1-Ultra + 4×3.38 GHz C1-Pro + 2×2.65 GHz C1-Pro)",
+      "gpu": "PowerVR CXTP-48-1536",
+      "ram": "16 GB LPDDR5X",
+      "storage": "256 GB / 512 GB / 1 TB UFS 4.0",
+      "sdCard": "Không hỗ trợ",
+      "rearCamera": [
+        "Chính 50 MP, OIS",
+        "Góc siêu rộng 48 MP",
+        "Tele 48 MP zoom quang 5x"
+      ],
+      "screenTech": "Super Actua LTPO OLED",
+      "screenSize": "6.8 inch",
+      "refreshRate": "1-120Hz",
+      "batteryCapacity": "5.200 mAh (tham khảo)",
+      "chargingPort": "USB Type-C",
+      "chargingTech": [
+        "Sạc nhanh có dây 45W",
+        "Sạc không dây Qi2.2"
+      ],
+      "security": "Chip bảo mật Titan M3",
+      "specialFeatures": "Vòng LED HiLight quanh cụm camera thông báo & tương tác Gemini",
+      "releaseDate": "08/2026",
+      "network": "Hỗ trợ 5G"
     },
     "colors": [
       {
@@ -4384,7 +4845,32 @@
       "screen": "6.3\" Super Actua LTPO OLED 1-120Hz",
       "camera": "Chính 50MP OIS + Siêu rộng 48MP + Tele 48MP zoom quang 5x",
       "chip": "Google Tensor G6 (3nm), RAM 16GB, Android 17",
-      "battery": "4.850 mAh, sạc nhanh có dây + sạc không dây Qi2.2"
+      "battery": "4.850 mAh, sạc nhanh có dây + sạc không dây Qi2.2",
+      "os": "Android 17 (Gemini Intelligence)",
+      "chipset": "Google Tensor G6 (3 nm)",
+      "cpu": "7 nhân (1×4.11 GHz C1-Ultra + 4×3.38 GHz C1-Pro + 2×2.65 GHz C1-Pro)",
+      "gpu": "PowerVR CXTP-48-1536",
+      "ram": "12 GB / 16 GB LPDDR5X",
+      "storage": "256 GB / 512 GB / 1 TB UFS 4.0",
+      "sdCard": "Không hỗ trợ",
+      "rearCamera": [
+        "Chính 50 MP, OIS",
+        "Góc siêu rộng 48 MP hỗ trợ lấy nét tự động",
+        "Tele 48 MP zoom quang 5x"
+      ],
+      "screenTech": "Super Actua LTPO OLED",
+      "screenSize": "6.3 inch",
+      "refreshRate": "1-120Hz",
+      "batteryCapacity": "4.850 mAh",
+      "chargingPort": "USB Type-C",
+      "chargingTech": [
+        "Sạc nhanh có dây",
+        "Sạc không dây Qi2.2"
+      ],
+      "security": "Chip bảo mật Titan M3",
+      "specialFeatures": "Vòng LED HiLight quanh cụm camera thông báo & tương tác Gemini",
+      "releaseDate": "08/2026",
+      "network": "Hỗ trợ 5G"
     },
     "colors": [
       {
@@ -4435,7 +4921,31 @@
       "screen": "6.3\" Actua OLED 120Hz, độ sáng tối đa 3.100 nits",
       "camera": "Chính 48MP OIS + Siêu rộng 13MP",
       "chip": "Google Tensor G6 (3nm), RAM 12GB LPDDR5X, Android 17",
-      "battery": "4.985 mAh, sạc nhanh 30W + sạc không dây Qi2.2"
+      "battery": "4.985 mAh, sạc nhanh 30W + sạc không dây Qi2.2",
+      "os": "Android 17 (Gemini Intelligence)",
+      "chipset": "Google Tensor G6 (3 nm)",
+      "cpu": "7 nhân (1×4.11 GHz C1-Ultra + 4×3.38 GHz C1-Pro + 2×2.65 GHz C1-Pro)",
+      "gpu": "PowerVR CXTP-48-1536",
+      "ram": "12 GB LPDDR5X",
+      "storage": "256 GB / 512 GB UFS 4.0",
+      "sdCard": "Không hỗ trợ",
+      "rearCamera": [
+        "Chính 48 MP, f/1.7, OIS",
+        "Góc siêu rộng 13 MP"
+      ],
+      "screenTech": "Actua OLED",
+      "screenSize": "6.3 inch",
+      "refreshRate": "120Hz",
+      "maxBrightness": "3.100 nits",
+      "batteryCapacity": "4.985 mAh",
+      "chargingPort": "USB Type-C",
+      "chargingTech": [
+        "Sạc nhanh có dây 30W",
+        "Sạc không dây Qi2.2"
+      ],
+      "security": "Chip bảo mật Titan M3",
+      "releaseDate": "08/2026",
+      "network": "Hỗ trợ 5G"
     },
     "colors": [
       {
@@ -4487,7 +4997,40 @@
       "screen": "Màn hình trong gập 8.0\" & màn hình ngoài 6.4\" OLED 120Hz",
       "camera": "Chính 48MP OIS + Siêu rộng 10.5MP + Tele 10.8MP zoom quang 5x",
       "chip": "Google Tensor G5 (3nm), RAM 16GB, Android 16",
-      "battery": "5.015 mAh, sạc nhanh 30W + sạc không dây Qi2"
+      "battery": "5.015 mAh, sạc nhanh 30W + sạc không dây Qi2",
+      "os": "Android 16 (hỗ trợ 7 năm cập nhật)",
+      "chipset": "Google Tensor G5 (3 nm)",
+      "gpu": "Imagination DXT-48-1536 (1100 MHz)",
+      "ram": "16 GB LPDDR5X",
+      "storage": "256 GB UFS 4.0 / 512 GB Zoned UFS 4.0",
+      "sdCard": "Không hỗ trợ",
+      "rearCamera": [
+        "Chính 48 MP, OIS",
+        "Góc siêu rộng 10.5 MP",
+        "Tele 10.8 MP zoom quang 5x"
+      ],
+      "screenSize": [
+        "Màn chính: 8.0 inch",
+        "Màn phụ: 6.4 inch"
+      ],
+      "screenTech": "OLED 120Hz",
+      "refreshRate": "120Hz",
+      "batteryCapacity": "5.015 mAh",
+      "chargingPort": "USB Type-C",
+      "chargingTech": [
+        "Sạc nhanh có dây 30W",
+        "Sạc không dây Qi2"
+      ],
+      "waterResistance": "IP68",
+      "wifi": "Wi-Fi 7",
+      "bluetooth": "6.0",
+      "designStyle": "Thiết kế màn hình gập ngang",
+      "dimensions": [
+        "Mở ra: 155.2 × 150.4 × 5.2 mm",
+        "Gập lại: 155.2 × 76.3 × 10.8 mm"
+      ],
+      "weight": "258 g",
+      "network": "Hỗ trợ 5G"
     },
     "colors": [
       {
@@ -4531,7 +5074,33 @@
       "screen": "6.8\" Super Actua LTPO OLED 1-120Hz",
       "camera": "Chính 50MP OIS + Siêu rộng 48MP + Tele 48MP zoom quang 5x",
       "chip": "Google Tensor G5 (3nm), RAM 16GB, Android 16",
-      "battery": "5.200 mAh, sạc nhanh 45W + sạc không dây Qi2"
+      "battery": "5.200 mAh, sạc nhanh 45W + sạc không dây Qi2",
+      "os": "Android 16 (hỗ trợ 7 năm cập nhật)",
+      "chipset": "Google Tensor G5 (3 nm)",
+      "gpu": "Imagination DXT-48-1536 (1100 MHz)",
+      "ram": "16 GB LPDDR5X",
+      "storage": "256 GB UFS 4.0 / 512 GB Zoned UFS 4.0",
+      "sdCard": "Không hỗ trợ",
+      "rearCamera": [
+        "Chính 50 MP, OIS",
+        "Góc siêu rộng 48 MP",
+        "Tele 48 MP zoom quang 5x"
+      ],
+      "screenTech": "Super Actua LTPO OLED",
+      "screenSize": "6.8 inch",
+      "refreshRate": "1-120Hz",
+      "batteryCapacity": "5.200 mAh",
+      "chargingPort": "USB Type-C",
+      "chargingTech": [
+        "Sạc nhanh có dây 45W",
+        "Sạc không dây Qi2"
+      ],
+      "waterResistance": "IP68",
+      "wifi": "Wi-Fi 7 (tri-band)",
+      "bluetooth": "6.0",
+      "dimensions": "162.8 × 76.6 × 8.5 mm",
+      "weight": "232 g",
+      "network": "Hỗ trợ 5G"
     },
     "colors": [
       {
@@ -4584,7 +5153,33 @@
       "screen": "6.3\" Super Actua LTPO OLED 1-120Hz",
       "camera": "Chính 50MP OIS + Siêu rộng 48MP + Tele 48MP zoom quang 5x",
       "chip": "Google Tensor G5 (3nm), RAM 16GB, Android 16",
-      "battery": "4.870 mAh, sạc nhanh 30W + sạc không dây Qi2"
+      "battery": "4.870 mAh, sạc nhanh 30W + sạc không dây Qi2",
+      "os": "Android 16 (hỗ trợ 7 năm cập nhật)",
+      "chipset": "Google Tensor G5 (3 nm)",
+      "gpu": "Imagination DXT-48-1536 (1100 MHz)",
+      "ram": "16 GB LPDDR5X",
+      "storage": "128 GB UFS 3.1 / 256 GB UFS 4.0 / 512 GB Zoned UFS 4.0",
+      "sdCard": "Không hỗ trợ",
+      "rearCamera": [
+        "Chính 50 MP, OIS",
+        "Góc siêu rộng 48 MP",
+        "Tele 48 MP zoom quang 5x"
+      ],
+      "screenTech": "Super Actua LTPO OLED",
+      "screenSize": "6.3 inch",
+      "refreshRate": "1-120Hz",
+      "batteryCapacity": "4.870 mAh",
+      "chargingPort": "USB Type-C",
+      "chargingTech": [
+        "Sạc nhanh có dây 30W",
+        "Sạc không dây Qi2"
+      ],
+      "waterResistance": "IP68",
+      "wifi": "Wi-Fi 7 (tri-band)",
+      "bluetooth": "6.0",
+      "dimensions": "152.8 × 72 × 8.6 mm",
+      "weight": "207 g",
+      "network": "Hỗ trợ 5G"
     },
     "colors": [
       {
@@ -4632,7 +5227,34 @@
       "screen": "6.3\" Actua OLED 120Hz, độ sáng tối đa 3.000 nits",
       "camera": "Chính 48MP OIS + Siêu rộng 13MP + Tele 10.8MP zoom quang 5x",
       "chip": "Google Tensor G5 (3nm), RAM 12GB, Android 16",
-      "battery": "4.970 mAh, sạc nhanh 30W + sạc không dây Qi2"
+      "battery": "4.970 mAh, sạc nhanh 30W + sạc không dây Qi2",
+      "os": "Android 16 (hỗ trợ 7 năm cập nhật)",
+      "chipset": "Google Tensor G5 (3 nm)",
+      "gpu": "Imagination DXT-48-1536 (1100 MHz)",
+      "ram": "12 GB LPDDR5X",
+      "storage": "128 GB UFS 3.1 / 256 GB UFS 4.0",
+      "sdCard": "Không hỗ trợ",
+      "rearCamera": [
+        "Chính 48 MP, OIS",
+        "Góc siêu rộng 13 MP",
+        "Tele 10.8 MP zoom quang 5x"
+      ],
+      "screenTech": "Actua OLED",
+      "screenSize": "6.3 inch",
+      "refreshRate": "120Hz",
+      "maxBrightness": "3.000 nits",
+      "batteryCapacity": "4.970 mAh",
+      "chargingPort": "USB Type-C",
+      "chargingTech": [
+        "Sạc nhanh có dây 30W",
+        "Sạc không dây từ tính Qi2 (Pixelsnap)"
+      ],
+      "waterResistance": "IP68",
+      "wifi": "Wi-Fi 6E (băng tần kép)",
+      "bluetooth": "6.0",
+      "dimensions": "152.8 × 72 × 8.6 mm",
+      "weight": "204 g",
+      "network": "Hỗ trợ 5G"
     },
     "colors": [
       {
@@ -4680,7 +5302,35 @@
       "screen": "6.3\" Actua pOLED FHD+ 120Hz, Gorilla Glass 7i",
       "camera": "Chính 48MP OIS + Siêu rộng 13MP, Selfie 13MP",
       "chip": "Google Tensor G4, RAM 8GB LPDDR5X, Android 16",
-      "battery": "5.100 mAh, sạc nhanh 30W + sạc không dây Qi"
+      "battery": "5.100 mAh, sạc nhanh 30W + sạc không dây Qi",
+      "os": "Android 16 (hỗ trợ 7 năm cập nhật)",
+      "chipset": "Google Tensor G4",
+      "ram": "8 GB LPDDR5X",
+      "storage": "128 GB / 256 GB UFS 3.1",
+      "sdCard": "Không hỗ trợ",
+      "rearCamera": [
+        "Chính 48 MP Quad PD, f/1.7, OIS",
+        "Góc siêu rộng 13 MP, f/2.2, 120°"
+      ],
+      "frontCamera": "13 MP, f/2.2",
+      "screenTech": "Actua pOLED",
+      "screenResolution": "1080 × 2424 pixels (~422 ppi)",
+      "screenSize": "6.3 inch",
+      "refreshRate": "60-120Hz",
+      "maxBrightness": "3.000 nits (tối đa)",
+      "screenGlass": "Corning Gorilla Glass 7i",
+      "batteryCapacity": "5.100 mAh",
+      "chargingPort": "USB Type-C",
+      "chargingTech": [
+        "Sạc nhanh có dây 30W / 45W PPS",
+        "Sạc không dây chuẩn Qi"
+      ],
+      "security": "Chip bảo mật Titan M2",
+      "waterResistance": "IP68",
+      "wifi": "Wi-Fi 6E",
+      "bluetooth": "6.0",
+      "sim": "Nano SIM & eSIM",
+      "network": "Hỗ trợ 5G"
     },
     "colors": [
       {
@@ -4733,7 +5383,34 @@
       "screen": "6.8\" Super Actua LTPO OLED 1-120Hz, 3.000 nits",
       "camera": "Chính 50MP OIS + Siêu rộng 48MP + Tele 48MP zoom quang 5x",
       "chip": "Google Tensor G4 (4nm), RAM 16GB, Android 14 (nâng cấp 7 năm)",
-      "battery": "5.060 mAh, sạc nhanh 37W + sạc không dây 23W"
+      "battery": "5.060 mAh, sạc nhanh 37W + sạc không dây 23W",
+      "os": "Android 14 (hỗ trợ 7 năm cập nhật)",
+      "chipset": "Google Tensor G4 (4 nm)",
+      "gpu": "ARM Mali-G715 MP7 (940 MHz)",
+      "ram": "16 GB LPDDR5X",
+      "storage": "128 GB / 256 GB / 512 GB UFS 3.1",
+      "sdCard": "Không hỗ trợ",
+      "rearCamera": [
+        "Chính 50 MP, OIS",
+        "Góc siêu rộng 48 MP",
+        "Tele 48 MP zoom quang 5x"
+      ],
+      "screenTech": "Super Actua LTPO OLED",
+      "screenSize": "6.8 inch",
+      "refreshRate": "1-120Hz",
+      "maxBrightness": "3.000 nits",
+      "batteryCapacity": "5.060 mAh",
+      "chargingPort": "USB Type-C",
+      "chargingTech": [
+        "Sạc nhanh có dây 37W",
+        "Sạc không dây 23W"
+      ],
+      "waterResistance": "IP68",
+      "wifi": "Wi-Fi 7 (tri-band)",
+      "bluetooth": "5.3",
+      "dimensions": "162.8 × 76.6 × 8.5 mm",
+      "weight": "221 g",
+      "network": "Hỗ trợ 5G"
     },
     "colors": [
       {
@@ -4784,7 +5461,34 @@
       "screen": "6.3\" Super Actua LTPO OLED 1-120Hz, 3.000 nits",
       "camera": "Chính 50MP OIS + Siêu rộng 48MP + Tele 48MP zoom quang 5x",
       "chip": "Google Tensor G4 (4nm), RAM 16GB, Android 14 (nâng cấp 7 năm)",
-      "battery": "4.700 mAh, sạc nhanh 27W + sạc không dây 21W"
+      "battery": "4.700 mAh, sạc nhanh 27W + sạc không dây 21W",
+      "os": "Android 14 (hỗ trợ 7 năm cập nhật)",
+      "chipset": "Google Tensor G4 (4 nm)",
+      "gpu": "ARM Mali-G715 MP7 (940 MHz)",
+      "ram": "16 GB LPDDR5X",
+      "storage": "128 GB / 256 GB UFS 3.1",
+      "sdCard": "Không hỗ trợ",
+      "rearCamera": [
+        "Chính 50 MP, OIS",
+        "Góc siêu rộng 48 MP",
+        "Tele 48 MP zoom quang 5x"
+      ],
+      "screenTech": "Super Actua LTPO OLED",
+      "screenSize": "6.3 inch",
+      "refreshRate": "1-120Hz",
+      "maxBrightness": "3.000 nits",
+      "batteryCapacity": "4.700 mAh",
+      "chargingPort": "USB Type-C",
+      "chargingTech": [
+        "Sạc nhanh có dây 27W",
+        "Sạc không dây 21W"
+      ],
+      "waterResistance": "IP68",
+      "wifi": "Wi-Fi 7 (tri-band)",
+      "bluetooth": "5.3",
+      "dimensions": "152.8 × 72 × 8.5 mm",
+      "weight": "199 g",
+      "network": "Hỗ trợ 5G"
     },
     "colors": [
       {
@@ -4835,7 +5539,35 @@
       "screen": "6.3\" Actua OLED 120Hz, độ sáng tối đa 2.700 nits",
       "camera": "Chính 50MP OIS + Siêu rộng 48MP, Selfie 10.5MP",
       "chip": "Google Tensor G4 (4nm), RAM 12GB, Android 14 (nâng cấp 7 năm)",
-      "battery": "4.700 mAh, sạc nhanh 27W + sạc không dây 15W"
+      "battery": "4.700 mAh, sạc nhanh 27W + sạc không dây 15W",
+      "os": "Android 14 (hỗ trợ 7 năm cập nhật)",
+      "chipset": "Google Tensor G4 (4 nm)",
+      "gpu": "ARM Mali-G715 MP7 (940 MHz)",
+      "ram": "12 GB LPDDR5X",
+      "storage": "128 GB / 256 GB UFS 3.1",
+      "sdCard": "Không hỗ trợ",
+      "rearCamera": [
+        "Chính 50 MP, OIS",
+        "Góc siêu rộng 48 MP"
+      ],
+      "frontCamera": "10.5 MP",
+      "screenTech": "Actua OLED",
+      "screenSize": "6.3 inch",
+      "refreshRate": "120Hz",
+      "maxBrightness": "2.700 nits",
+      "screenGlass": "Corning Gorilla Glass Victus 2",
+      "batteryCapacity": "4.700 mAh",
+      "chargingPort": "USB Type-C",
+      "chargingTech": [
+        "Sạc nhanh có dây 27W",
+        "Sạc không dây 15W"
+      ],
+      "waterResistance": "IP68",
+      "wifi": "Wi-Fi 7 (tri-band)",
+      "bluetooth": "5.3",
+      "dimensions": "152.8 × 72 × 8.5 mm",
+      "weight": "198 g",
+      "network": "Hỗ trợ 5G"
     },
     "colors": [
       {
@@ -4881,7 +5613,34 @@
       "screen": "6.3\" Actua pOLED FHD+ 120Hz, độ sáng 2.700 nits",
       "camera": "Chính 48MP OIS + Siêu rộng 13MP, Selfie 13MP",
       "chip": "Google Tensor G4 (4nm), RAM 8GB, Android 15 (nâng cấp 7 năm)",
-      "battery": "5.100 mAh, sạc nhanh 23W + sạc không dây Qi"
+      "battery": "5.100 mAh, sạc nhanh 23W + sạc không dây Qi",
+      "os": "Android 15 (hỗ trợ 7 năm cập nhật)",
+      "chipset": "Google Tensor G4 (4 nm)",
+      "gpu": "ARM Mali-G715 MP7",
+      "ram": "8 GB LPDDR5X",
+      "storage": "128 GB / 256 GB UFS 3.1",
+      "sdCard": "Không hỗ trợ",
+      "rearCamera": [
+        "Chính 48 MP, OIS",
+        "Góc siêu rộng 13 MP"
+      ],
+      "frontCamera": "13 MP",
+      "screenTech": "Actua pOLED",
+      "screenSize": "6.3 inch",
+      "refreshRate": "120Hz",
+      "maxBrightness": "2.700 nits",
+      "batteryCapacity": "5.100 mAh",
+      "chargingPort": "USB Type-C",
+      "chargingTech": [
+        "Sạc nhanh có dây 23W",
+        "Sạc không dây chuẩn Qi"
+      ],
+      "waterResistance": "IP68",
+      "wifi": "Wi-Fi 6E",
+      "bluetooth": "5.3",
+      "dimensions": "154.7 × 73.3 × 8.9 mm",
+      "weight": "186 g",
+      "network": "Hỗ trợ 5G"
     },
     "colors": [
       {
@@ -4934,7 +5693,35 @@
       "screen": "6.78\" BOE LTPO OLED 1.5K 165Hz/185Hz, 3840Hz PWM",
       "camera": "Chính 200MP OIS + Siêu rộng 50MP + Tele tiềm vọng 50MP 3x, Selfie 50MP",
       "chip": "Snapdragon 8 Elite Gen 6 (2nm), RAM 12GB/16GB LPDDR5X, Android 17 / ColorOS 17",
-      "battery": "9.000 mAh Silicon-Carbon, sạc nhanh 100W + sạc không dây 50W"
+      "battery": "9.000 mAh Silicon-Carbon, sạc nhanh 100W + sạc không dây 50W",
+      "os": "Android 17, ColorOS 17",
+      "chipset": "Qualcomm Snapdragon 8 Elite Extreme Gen 6 (2 nm)",
+      "cpu": "CPU toàn nhân lớn thế hệ 4, xung nhịp tối đa 5.0 GHz",
+      "ram": "12 GB / 16 GB LPDDR5X Ultra",
+      "storage": "256 GB / 512 GB / 1 TB",
+      "sdCard": "Không hỗ trợ",
+      "rearCamera": [
+        "Chính 200 MP, OIS",
+        "Góc siêu rộng 50 MP",
+        "Tele tiềm vọng 50 MP zoom quang 3x"
+      ],
+      "frontCamera": "50 MP",
+      "screenTech": "BOE Oriental Screen LTPO OLED 4, làm mờ PWM 3840Hz",
+      "screenResolution": "1272 × 2772 pixels (1.5K)",
+      "screenSize": "6.78 inch",
+      "refreshRate": "165Hz (hỗ trợ đến 185Hz trong một số game)",
+      "batteryCapacity": "9.000 mAh",
+      "batteryType": "Pin Glacier Silicon-Carbon",
+      "chargingPort": "USB Type-C",
+      "chargingTech": [
+        "Sạc nhanh có dây 100W",
+        "Sạc không dây 50W",
+        "Hỗ trợ sạc nhánh"
+      ],
+      "waterResistance": "IP66 / IP68 / IP69 / IP69K",
+      "weight": "217 g",
+      "releaseDate": "10/2026",
+      "network": "Hỗ trợ 5G"
     },
     "colors": [
       {
@@ -4987,7 +5774,25 @@
       "screen": "6.32\" AMOLED 1.5K 165Hz, viền đối xứng siêu mỏng",
       "camera": "Chính 50MP OIS + Tele tiềm vọng 50MP",
       "chip": "Snapdragon 8 Elite Gen 5 (3nm), RAM 12GB/16GB, Android 16 / ColorOS 16",
-      "battery": "7.500 mAh Silicon-Carbon, sạc nhanh 100W"
+      "battery": "7.500 mAh Silicon-Carbon, sạc nhanh 100W",
+      "os": "Android 16, ColorOS 16",
+      "chipset": "Qualcomm Snapdragon 8 Elite Gen 5 (3 nm)",
+      "ram": "12 GB / 16 GB",
+      "storage": "256 GB / 512 GB / 1 TB",
+      "sdCard": "Không hỗ trợ",
+      "rearCamera": [
+        "Chính 50 MP, OIS",
+        "Tele tiềm vọng 50 MP"
+      ],
+      "screenTech": "AMOLED 1.5K, viền đối xứng siêu mỏng",
+      "screenSize": "6.32 inch",
+      "refreshRate": "165Hz",
+      "batteryCapacity": "7.500 mAh",
+      "batteryType": "Pin Glacier Silicon-Carbon",
+      "chargingPort": "USB Type-C",
+      "chargingTech": "Sạc nhanh có dây 100W",
+      "releaseDate": "03/2026",
+      "network": "Hỗ trợ 5G"
     },
     "colors": [
       {
@@ -5040,7 +5845,29 @@
       "screen": "6.78\" LTPO AMOLED 1-120Hz (hỗ trợ 165Hz), viền 1.15mm",
       "camera": "Chính 50MP OIS + Siêu rộng 50MP + Tele tiềm vọng 50MP 3x",
       "chip": "Snapdragon 8 Elite Gen 5 (3nm), RAM 12GB/16GB LPDDR5X, Android 16 / OxygenOS 16",
-      "battery": "7.300 mAh Silicon-Carbon, sạc nhanh 120W + sạc không dây 50W"
+      "battery": "7.300 mAh Silicon-Carbon, sạc nhanh 120W + sạc không dây 50W",
+      "os": "Android 16, OxygenOS 16",
+      "chipset": "Qualcomm Snapdragon 8 Elite Gen 5 (3 nm)",
+      "gpu": "Adreno 840",
+      "ram": "12 GB / 16 GB LPDDR5X",
+      "storage": "256 GB / 512 GB / 1 TB",
+      "sdCard": "Không hỗ trợ",
+      "rearCamera": [
+        "Chính 50 MP, OIS",
+        "Góc siêu rộng 50 MP",
+        "Tele tiềm vọng 50 MP zoom quang 3x"
+      ],
+      "screenTech": "LTPO AMOLED, viền siêu mỏng 1.15 mm",
+      "screenSize": "6.78 inch",
+      "refreshRate": "1-120Hz (hỗ trợ 165Hz khi chơi game)",
+      "batteryCapacity": "7.300 mAh",
+      "batteryType": "Pin kép Silicon-Carbon",
+      "chargingPort": "USB Type-C",
+      "chargingTech": [
+        "Sạc nhanh có dây 120W",
+        "Sạc không dây 50W"
+      ],
+      "network": "Hỗ trợ 5G"
     },
     "colors": [
       {
@@ -5088,7 +5915,31 @@
       "screen": "6.32\" LTPO AMOLED 1.5K 120Hz, độ sáng cao",
       "camera": "Chính 50MP OIS + Tele 50MP 2x, Selfie 16MP",
       "chip": "Snapdragon 8 Elite (3nm), RAM 12GB/16GB, Android 15 / ColorOS 15",
-      "battery": "6.260 mAh Silicon-Carbon, sạc nhanh 80W + sạc nhánh"
+      "battery": "6.260 mAh Silicon-Carbon, sạc nhanh 80W + sạc nhánh",
+      "os": "Android 15, ColorOS 15",
+      "chipset": "Qualcomm Snapdragon 8 Elite (3 nm)",
+      "ram": "12 GB / 16 GB",
+      "storage": "256 GB / 512 GB",
+      "sdCard": "Không hỗ trợ",
+      "rearCamera": [
+        "Chính 50 MP, OIS",
+        "Tele 50 MP zoom quang 2x"
+      ],
+      "frontCamera": "16 MP",
+      "screenTech": "LTPO AMOLED",
+      "screenSize": "6.32 inch",
+      "refreshRate": "120Hz",
+      "batteryCapacity": "6.260 mAh",
+      "batteryType": "Pin Silicon-Carbon",
+      "chargingPort": "USB Type-C",
+      "chargingTech": [
+        "Sạc nhanh có dây 80W",
+        "Hỗ trợ sạc nhánh"
+      ],
+      "waterResistance": "IP65",
+      "weight": "185 g",
+      "releaseDate": "04/2025",
+      "network": "Hỗ trợ 5G"
     },
     "colors": [
       {
@@ -5141,7 +5992,30 @@
       "screen": "6.82\" LTPO AMOLED 2K (3168×1440) 120Hz, 4.500 nits",
       "camera": "Camera Hasselblad: Chính 50MP OIS + Siêu rộng 50MP + Tele tiềm vọng 50MP 3x",
       "chip": "Snapdragon 8 Elite (3nm), RAM 12GB/16GB/24GB, Android 15 / OxygenOS 15",
-      "battery": "6.000 mAh Silicon-Carbon, sạc nhanh 100W + sạc không dây 50W"
+      "battery": "6.000 mAh Silicon-Carbon, sạc nhanh 100W + sạc không dây 50W",
+      "os": "Android 15, OxygenOS 15",
+      "chipset": "Qualcomm Snapdragon 8 Elite (3 nm)",
+      "ram": "12 GB / 16 GB / 24 GB",
+      "storage": "256 GB / 512 GB / 1 TB",
+      "sdCard": "Không hỗ trợ",
+      "rearCamera": [
+        "Camera Hasselblad: Chính 50 MP, OIS",
+        "Góc siêu rộng 50 MP",
+        "Tele tiềm vọng 50 MP zoom quang 3x"
+      ],
+      "screenTech": "LTPO AMOLED",
+      "screenResolution": "1440 × 3168 pixels (2K)",
+      "screenSize": "6.82 inch",
+      "refreshRate": "120Hz",
+      "maxBrightness": "4.500 nits",
+      "batteryCapacity": "6.000 mAh",
+      "batteryType": "Pin Silicon-Carbon",
+      "chargingPort": "USB Type-C",
+      "chargingTech": [
+        "Sạc nhanh có dây 100W",
+        "Sạc không dây 50W"
+      ],
+      "network": "Hỗ trợ 5G"
     },
     "colors": [
       {
@@ -5194,7 +6068,36 @@
       "screen": "6.78\" LTPO AMOLED 1.5K 185Hz, 3840Hz PWM",
       "camera": "Chính 200MP OIS + Tele tiềm vọng 50MP 3.5x + Siêu rộng 8MP",
       "chip": "Snapdragon 8 Elite Gen 5 (3nm), quạt tản nhiệt chủ động, RAM 12GB/16GB, Android 17 / ColorOS 17",
-      "battery": "9.000 mAh Silicon-Carbon, sạc nhanh 100W + sạc nhánh"
+      "battery": "9.000 mAh Silicon-Carbon, sạc nhanh 100W + sạc nhánh",
+      "os": "Android 17, ColorOS 17",
+      "chipset": "Qualcomm Snapdragon 8 Elite Gen 5 (3 nm)",
+      "gpu": "Adreno 840",
+      "ram": "12 GB / 16 GB LPDDR5X",
+      "storage": "256 GB / 512 GB / 1 TB UFS 4.1",
+      "sdCard": "Không hỗ trợ",
+      "rearCamera": [
+        "Chính 200 MP, OIS",
+        "Tele tiềm vọng 50 MP zoom quang 3.5x",
+        "Góc siêu rộng 8 MP"
+      ],
+      "frontCamera": "16 MP",
+      "screenTech": "LTPO AMOLED phẳng 1.5K, làm mờ PWM 3840Hz",
+      "screenResolution": "1272 × 2772 pixels",
+      "screenSize": "6.78 inch",
+      "refreshRate": "185Hz",
+      "screenGlass": "Kính Crystal Shield",
+      "batteryCapacity": "9.000 mAh",
+      "batteryType": "Pin Glacier Silicon-Carbon",
+      "chargingPort": "USB Type-C",
+      "chargingTech": [
+        "Sạc nhanh SuperVOOC 100W",
+        "Hỗ trợ sạc nhánh"
+      ],
+      "specialFeatures": "Quạt tản nhiệt chủ động kép Glacier tích hợp trong thân máy",
+      "waterResistance": "IP68 / IP69K",
+      "material": "Khung nhôm, mặt lưng kính, mặt trước Crystal Shield",
+      "releaseDate": "10/2026",
+      "network": "Hỗ trợ 5G"
     },
     "colors": [
       {
@@ -5242,7 +6145,35 @@
       "screen": "6.78\" LTPO AMOLED 1.5K 185Hz, 3840Hz PWM",
       "camera": "Chính 200MP OIS + Siêu rộng 8MP, Selfie 16MP",
       "chip": "Snapdragon 8 Elite Gen 5 V-Series (3nm), quạt tản nhiệt chủ động, RAM 12GB/16GB, Android 17 / ColorOS 17",
-      "battery": "9.000 mAh Silicon-Carbon, sạc nhanh 100W + sạc nhánh"
+      "battery": "9.000 mAh Silicon-Carbon, sạc nhanh 100W + sạc nhánh",
+      "os": "Android 17, ColorOS 17",
+      "chipset": "Qualcomm Snapdragon 8 Elite Gen 5 V-Series (3 nm)",
+      "gpu": "Adreno 840",
+      "ram": "12 GB / 16 GB LPDDR5X",
+      "storage": "256 GB / 512 GB UFS 4.1",
+      "sdCard": "Không hỗ trợ",
+      "rearCamera": [
+        "Chính 200 MP, OIS",
+        "Góc siêu rộng 8 MP (112°)"
+      ],
+      "frontCamera": "16 MP",
+      "screenTech": "LTPO AMOLED phẳng 1.5K, làm mờ PWM 3840Hz",
+      "screenResolution": "1272 × 2772 pixels",
+      "screenSize": "6.78 inch",
+      "refreshRate": "185Hz",
+      "screenGlass": "Kính Crystal Shield",
+      "batteryCapacity": "9.000 mAh",
+      "batteryType": "Pin Glacier Silicon-Carbon",
+      "chargingPort": "USB Type-C",
+      "chargingTech": [
+        "Sạc nhanh SuperVOOC 100W",
+        "Hỗ trợ sạc nhánh"
+      ],
+      "specialFeatures": "Quạt tản nhiệt chủ động kép Glacier tích hợp trong thân máy",
+      "waterResistance": "IP68 / IP69K",
+      "material": "Khung nhôm, mặt kính Crystal Shield",
+      "releaseDate": "10/2026",
+      "network": "Hỗ trợ 5G"
     },
     "colors": [
       {
@@ -5295,7 +6226,30 @@
       "screen": "6.78\" BOE AMOLED 1.5K 165Hz, vân tay siêu âm",
       "camera": "Chính 50MP OIS + Siêu rộng 8MP, Selfie 16MP",
       "chip": "MediaTek Dimensity 9500 (3nm), RAM 12GB/16GB, Android 16 / ColorOS 16",
-      "battery": "8.600 mAh Silicon-Carbon, sạc nhanh 120W"
+      "battery": "8.600 mAh Silicon-Carbon, sạc nhanh 120W",
+      "os": "Android 16, ColorOS 16",
+      "chipset": "MediaTek Dimensity 9500 (3 nm)",
+      "cpu": "8 nhân, xung nhịp tối đa 4.21 GHz",
+      "gpu": "Mali-G1 Ultra MC12",
+      "ram": "12 GB / 16 GB",
+      "storage": "256 GB / 512 GB / 1 TB",
+      "sdCard": "Không hỗ trợ",
+      "rearCamera": [
+        "Chính 50 MP, OIS",
+        "Góc siêu rộng 8 MP"
+      ],
+      "frontCamera": "16 MP",
+      "screenTech": "BOE AMOLED phẳng 1.5K",
+      "screenResolution": "1272 × 2772 pixels",
+      "screenSize": "6.78 inch",
+      "refreshRate": "165Hz",
+      "screenGlass": "Kính OPPO Crystal Shield",
+      "batteryCapacity": "8.600 mAh",
+      "batteryType": "Pin Silicon-Carbon",
+      "chargingPort": "USB Type-C",
+      "chargingTech": "Sạc nhanh có dây 120W",
+      "security": "Vân tay siêu âm dưới màn hình",
+      "network": "Hỗ trợ 5G"
     },
     "colors": [
       {
@@ -5348,7 +6302,31 @@
       "screen": "6.83\" AMOLED phẳng 1.5K 165Hz, độ sáng 3.600 nits",
       "camera": "Chính 50MP Sony IMX906 OIS + Siêu rộng 8MP, Selfie 16MP",
       "chip": "Snapdragon 8 Gen 5 (3nm), RAM 12GB/16GB LPDDR5X, Android 16 / ColorOS 16",
-      "battery": "8.300 mAh Silicon-Carbon, sạc nhanh 100W + sạc nhánh"
+      "battery": "8.300 mAh Silicon-Carbon, sạc nhanh 100W + sạc nhánh",
+      "os": "Android 16, ColorOS 16",
+      "chipset": "Qualcomm Snapdragon 8 Gen 5 (3 nm)",
+      "gpu": "Adreno 829 / 840",
+      "ram": "12 GB / 16 GB LPDDR5X",
+      "storage": "256 GB / 512 GB / 1 TB UFS 4.1",
+      "sdCard": "Không hỗ trợ",
+      "rearCamera": [
+        "Chính 50 MP Sony IMX906, OIS",
+        "Góc siêu rộng 8 MP"
+      ],
+      "frontCamera": "16 MP",
+      "screenTech": "AMOLED phẳng 1.5K",
+      "screenResolution": "1272 × 2800 pixels",
+      "screenSize": "6.83 inch",
+      "refreshRate": "165Hz",
+      "maxBrightness": "3.600 nits",
+      "batteryCapacity": "8.300 mAh",
+      "batteryType": "Pin Glacier Silicon-Carbon",
+      "chargingPort": "USB Type-C",
+      "chargingTech": [
+        "Sạc nhanh có dây 100W",
+        "Hỗ trợ sạc nhánh"
+      ],
+      "network": "Hỗ trợ 5G"
     },
     "colors": [
       {
@@ -5401,7 +6379,28 @@
       "screen": "6.83\" LTPO AMOLED 1.5K 165Hz, vân tay siêu âm",
       "camera": "Chính 50MP OIS + Siêu rộng 8MP, Selfie 16MP",
       "chip": "Snapdragon 8 Elite (3nm), RAM 12GB/16GB LPDDR5X, Android 16 / ColorOS 16",
-      "battery": "7.800 mAh Silicon-Carbon, sạc nhanh 120W"
+      "battery": "7.800 mAh Silicon-Carbon, sạc nhanh 120W",
+      "os": "Android 16, ColorOS 16",
+      "chipset": "Qualcomm Snapdragon 8 Elite (3 nm)",
+      "ram": "12 GB / 16 GB LPDDR5X",
+      "storage": "256 GB / 512 GB / 1 TB",
+      "sdCard": "Không hỗ trợ",
+      "rearCamera": [
+        "Chính 50 MP, OIS",
+        "Góc siêu rộng 8 MP"
+      ],
+      "frontCamera": "16 MP",
+      "screenTech": "LTPO AMOLED 1.5K",
+      "screenResolution": "1272 × 2800 pixels",
+      "screenSize": "6.83 inch",
+      "refreshRate": "165Hz",
+      "batteryCapacity": "7.800 mAh",
+      "batteryType": "Pin Silicon-Carbon",
+      "chargingPort": "USB Type-C",
+      "chargingTech": "Sạc nhanh có dây 120W",
+      "security": "Vân tay siêu âm dưới màn hình",
+      "waterResistance": "IP68",
+      "network": "Hỗ trợ 5G"
     },
     "colors": [
       {
@@ -5449,7 +6448,28 @@
       "screen": "6.83\" AMOLED 1.5K (2800×1272) 144Hz",
       "camera": "Chính 50MP OIS + Siêu rộng 8MP, Selfie 16MP",
       "chip": "MediaTek Dimensity 9400+ (3nm), RAM 12GB/16GB, Android 15 / ColorOS 15",
-      "battery": "6.700 mAh, sạc nhanh 100W + sạc nhánh"
+      "battery": "6.700 mAh, sạc nhanh 100W + sạc nhánh",
+      "os": "Android 15, ColorOS 15",
+      "chipset": "MediaTek Dimensity 9400+ (3 nm)",
+      "ram": "12 GB / 16 GB",
+      "storage": "256 GB / 512 GB",
+      "sdCard": "Không hỗ trợ",
+      "rearCamera": [
+        "Chính 50 MP, OIS",
+        "Góc siêu rộng 8 MP"
+      ],
+      "frontCamera": "16 MP",
+      "screenTech": "AMOLED 1.5K",
+      "screenResolution": "1272 × 2800 pixels",
+      "screenSize": "6.83 inch",
+      "refreshRate": "144Hz",
+      "batteryCapacity": "6.700 mAh",
+      "chargingPort": "USB Type-C",
+      "chargingTech": [
+        "Sạc nhanh có dây 100W",
+        "Hỗ trợ sạc nhánh"
+      ],
+      "network": "Hỗ trợ 5G"
     },
     "colors": [
       {
@@ -5497,7 +6517,25 @@
       "screen": "6.77\" AMOLED FHD+ 120Hz",
       "camera": "Chính 50MP OIS + Cảm biến chiều sâu 2MP, Selfie 16MP",
       "chip": "MediaTek Dimensity 9400e (4nm), RAM 12GB/16GB, Android 15 / ColorOS 15",
-      "battery": "7.100 mAh Silicon-Carbon, sạc nhanh 80W"
+      "battery": "7.100 mAh Silicon-Carbon, sạc nhanh 80W",
+      "os": "Android 15, ColorOS 15",
+      "chipset": "MediaTek Dimensity 9400e (4 nm)",
+      "ram": "12 GB / 16 GB",
+      "storage": "256 GB / 512 GB",
+      "sdCard": "Không hỗ trợ",
+      "rearCamera": [
+        "Chính 50 MP, OIS",
+        "Cảm biến chiều sâu 2 MP"
+      ],
+      "frontCamera": "16 MP",
+      "screenTech": "AMOLED",
+      "screenSize": "6.77 inch",
+      "refreshRate": "120Hz",
+      "batteryCapacity": "7.100 mAh",
+      "batteryType": "Pin Silicon-Carbon",
+      "chargingPort": "USB Type-C",
+      "chargingTech": "Sạc nhanh có dây 80W",
+      "network": "Hỗ trợ 5G"
     },
     "colors": [
       {
@@ -5545,7 +6583,26 @@
       "screen": "6.78\" LTPO AMOLED 1.5K 120Hz, 4.500 nits",
       "camera": "Chính 50MP Sony IMX906 OIS + Siêu rộng 8MP + Macro 2MP",
       "chip": "Snapdragon 8 Gen 3 (4nm), RAM 12GB/16GB, Android 15 / ColorOS 15",
-      "battery": "6.415 mAh Silicon-Carbon, sạc nhanh 80W"
+      "battery": "6.415 mAh Silicon-Carbon, sạc nhanh 80W",
+      "os": "Android 15, ColorOS 15",
+      "chipset": "Qualcomm Snapdragon 8 Gen 3 (4 nm)",
+      "ram": "12 GB / 16 GB",
+      "storage": "256 GB / 512 GB",
+      "sdCard": "Không hỗ trợ",
+      "rearCamera": [
+        "Chính 50 MP Sony IMX906, OIS",
+        "Góc siêu rộng 8 MP",
+        "Macro 2 MP"
+      ],
+      "screenTech": "LTPO AMOLED 1.5K",
+      "screenSize": "6.78 inch",
+      "refreshRate": "120Hz",
+      "maxBrightness": "4.500 nits",
+      "batteryCapacity": "6.415 mAh",
+      "batteryType": "Pin Silicon-Carbon",
+      "chargingPort": "USB Type-C",
+      "chargingTech": "Sạc nhanh có dây 80W",
+      "network": "Hỗ trợ 5G"
     },
     "colors": [
       {
@@ -5593,7 +6650,27 @@
       "screen": "6.83\" Swift AMOLED 1.5K (2800×1272) 144Hz, Ultra HDR",
       "camera": "Chính 50MP OIS + Siêu rộng 8MP, Selfie 50MP",
       "chip": "Snapdragon 8s Gen 3 (4nm), RAM 8GB/12GB LPDDR5X, Android 15 / OxygenOS 15",
-      "battery": "6.800 mAh, sạc nhanh 80W + sạc nhánh"
+      "battery": "6.800 mAh, sạc nhanh 80W + sạc nhánh",
+      "os": "Android 15, OxygenOS 15",
+      "chipset": "Qualcomm Snapdragon 8s Gen 3 (4 nm)",
+      "ram": "8 GB / 12 GB LPDDR5X",
+      "storage": "256 GB / 512 GB",
+      "rearCamera": [
+        "Chính 50 MP, OIS",
+        "Góc siêu rộng 8 MP"
+      ],
+      "frontCamera": "50 MP",
+      "screenTech": "Swift AMOLED 1.5K, Ultra HDR",
+      "screenResolution": "1272 × 2800 pixels (~450 ppi)",
+      "screenSize": "6.83 inch",
+      "refreshRate": "144Hz",
+      "batteryCapacity": "6.800 mAh",
+      "chargingPort": "USB Type-C",
+      "chargingTech": [
+        "Sạc nhanh có dây 80W",
+        "Hỗ trợ sạc nhánh"
+      ],
+      "network": "Hỗ trợ 5G"
     },
     "colors": [
       {
@@ -5641,7 +6718,24 @@
       "screen": "6.77\" AMOLED FHD+ 120Hz, HDR10+",
       "camera": "Chính 50MP OIS + Siêu rộng 8MP, Selfie 16MP",
       "chip": "MediaTek Dimensity 8350 Apex (4nm), RAM 8GB/12GB, Android 15 / OxygenOS 15",
-      "battery": "7.100 mAh (5.200 mAh bản quốc tế), sạc nhanh 80W"
+      "battery": "7.100 mAh (5.200 mAh bản quốc tế), sạc nhanh 80W",
+      "os": "Android 15, OxygenOS 15",
+      "chipset": "MediaTek Dimensity 8350 Apex (4 nm)",
+      "ram": "8 GB / 12 GB",
+      "storage": "128 GB / 256 GB UFS 3.1",
+      "rearCamera": [
+        "Chính 50 MP, OIS",
+        "Góc siêu rộng 8 MP"
+      ],
+      "frontCamera": "16 MP",
+      "screenTech": "AMOLED, HDR10+",
+      "screenResolution": "1080 × 2392 pixels",
+      "screenSize": "6.77 inch",
+      "refreshRate": "120Hz",
+      "batteryCapacity": "7.100 mAh (5.200 mAh ở một số thị trường quốc tế)",
+      "chargingPort": "USB Type-C",
+      "chargingTech": "Sạc nhanh có dây 80W",
+      "network": "Hỗ trợ 5G"
     },
     "colors": [
       {
@@ -5689,7 +6783,27 @@
       "screen": "6.78\" M14 AMOLED 1.5K 144Hz, IP68 / IP69K",
       "camera": "Chính 50MP OIS + Siêu rộng 8MP, Selfie 16MP",
       "chip": "MediaTek Dimensity 7400 Super (4nm), RAM 8GB/12GB, Android 16 / ColorOS 16",
-      "battery": "8.000 mAh Silicon-Carbon, sạc nhanh 80W"
+      "battery": "8.000 mAh Silicon-Carbon, sạc nhanh 80W",
+      "os": "Android 16, ColorOS 16",
+      "chipset": "MediaTek Dimensity 7400 Super (4 nm)",
+      "ram": "8 GB / 12 GB",
+      "storage": "128 GB / 256 GB",
+      "rearCamera": [
+        "Chính 50 MP, OIS",
+        "Góc siêu rộng 8 MP"
+      ],
+      "frontCamera": "16 MP",
+      "screenTech": "M14 AMOLED 1.5K",
+      "screenResolution": "1272 × 2772 pixels",
+      "screenSize": "6.78 inch",
+      "refreshRate": "144Hz",
+      "batteryCapacity": "8.000 mAh",
+      "batteryType": "Pin Silicon-Carbon",
+      "chargingPort": "USB Type-C",
+      "chargingTech": "Sạc nhanh SuperVOOC 80W",
+      "security": "Vân tay quang học dưới màn hình",
+      "waterResistance": "IP68 / IP69K",
+      "network": "Hỗ trợ 5G"
     },
     "colors": [
       {
@@ -5737,7 +6851,25 @@
       "screen": "6.72\" IPS LCD FHD+ 144Hz, kháng nước IP64",
       "camera": "Chính 50MP + Đơn sắc 2MP, Selfie 8MP",
       "chip": "MediaTek Dimensity 7360 Super, RAM 8GB/12GB, Android 16 / ColorOS 16",
-      "battery": "7.000 mAh, sạc nhanh 45W"
+      "battery": "7.000 mAh, sạc nhanh 45W",
+      "os": "Android 16, ColorOS 16",
+      "chipset": "MediaTek Dimensity 7360 Super",
+      "ram": "8 GB / 12 GB",
+      "storage": "128 GB / 256 GB",
+      "rearCamera": [
+        "Chính 50 MP",
+        "Đơn sắc 2 MP"
+      ],
+      "frontCamera": "8 MP",
+      "screenTech": "IPS LCD FHD+",
+      "screenSize": "6.72 inch",
+      "refreshRate": "144Hz",
+      "batteryCapacity": "7.000 mAh",
+      "chargingPort": "USB Type-C",
+      "chargingTech": "Sạc nhanh SuperVOOC 45W",
+      "security": "Cảm biến vân tay cạnh bên",
+      "waterResistance": "IP64",
+      "network": "Hỗ trợ 5G"
     },
     "colors": [
       {
@@ -5785,7 +6917,26 @@
       "screen": "6.78\" AMOLED 1.5K 165Hz, IP66 / IP68 / IP69 / IP69K",
       "camera": "Chính 50MP OIS + 2MP, Selfie 16MP",
       "chip": "Snapdragon 8s Gen 4 (4nm), RAM 8GB/12GB LPDDR5X, Android 16 / ColorOS 16",
-      "battery": "9.000 mAh Silicon-Carbon, sạc nhanh 80W"
+      "battery": "9.000 mAh Silicon-Carbon, sạc nhanh 80W",
+      "os": "Android 16, ColorOS 16",
+      "chipset": "Qualcomm Snapdragon 8s Gen 4 (4 nm)",
+      "gpu": "Adreno 825",
+      "ram": "8 GB / 12 GB LPDDR5X",
+      "storage": "256 GB / 512 GB",
+      "rearCamera": [
+        "Chính 50 MP, OIS",
+        "Phụ 2 MP"
+      ],
+      "frontCamera": "16 MP",
+      "screenTech": "AMOLED 1.5K",
+      "screenSize": "6.78 inch",
+      "refreshRate": "165Hz",
+      "batteryCapacity": "9.000 mAh",
+      "batteryType": "Pin Silicon-Carbon",
+      "chargingPort": "USB Type-C",
+      "chargingTech": "Sạc nhanh có dây 80W",
+      "waterResistance": "IP66 / IP68 / IP69 / IP69K",
+      "network": "Hỗ trợ 5G"
     },
     "colors": [
       {
@@ -5833,7 +6984,26 @@
       "screen": "6.78\" AMOLED 1.5K 144Hz, IP66 / IP68 / IP69 / IP69K",
       "camera": "Chính 50MP OIS + 2MP, Selfie 16MP",
       "chip": "Snapdragon 7s Gen 4 (4nm), RAM 8GB/12GB, Android 16 / ColorOS 16",
-      "battery": "9.000 mAh Silicon-Carbon, sạc nhanh 80W"
+      "battery": "9.000 mAh Silicon-Carbon, sạc nhanh 80W",
+      "os": "Android 16, ColorOS 16",
+      "chipset": "Qualcomm Snapdragon 7s Gen 4 (4 nm)",
+      "gpu": "Adreno 810",
+      "ram": "8 GB / 12 GB",
+      "storage": "256 GB / 512 GB",
+      "rearCamera": [
+        "Chính 50 MP, OIS",
+        "Phụ 2 MP"
+      ],
+      "frontCamera": "16 MP",
+      "screenTech": "AMOLED 1.5K",
+      "screenSize": "6.78 inch",
+      "refreshRate": "144Hz",
+      "batteryCapacity": "9.000 mAh",
+      "batteryType": "Pin Silicon-Carbon",
+      "chargingPort": "USB Type-C",
+      "chargingTech": "Sạc nhanh có dây 80W",
+      "waterResistance": "IP66 / IP68 / IP69 / IP69K",
+      "network": "Hỗ trợ 5G"
     },
     "colors": [
       {

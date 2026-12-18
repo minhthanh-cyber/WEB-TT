@@ -23,8 +23,8 @@
 }
 
 :root {
-  --font-sf-pro: "SF Pro Display", sans-serif;
-  --font-sf-pro-heavy: "SF Pro Display Heavy", "SF Pro Display", sans-serif;
+  --font-sf-pro: "SF Pro Display", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-sf-pro-heavy: "SF Pro Display Heavy", "SF Pro Display", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
 html {
@@ -402,10 +402,14 @@ html.dark .spec-column {
   overflow-wrap: anywhere;
 }
 
-/* Hộp thoại thông số kỹ thuật chi tiết (Glassmorphism + One UI) */
+/* Hộp thoại thông số kỹ thuật chi tiết kiểu Tab ngang (Glassmorphism + One UI) */
 .detail-modal-backdrop {
+  background: rgba(2, 6, 23, 0.62);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
   opacity: 0;
-  transition: opacity 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity;
 }
 
 .detail-modal-backdrop.is-open {
@@ -419,10 +423,10 @@ html.dark .spec-column {
 
 .detail-modal-panel {
   opacity: 0;
-  transform: translate3d(0, 18px, 0) scale(0.97);
+  transform: translate3d(0, 18px, 0) scale(0.96);
   transition:
     opacity 220ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform, opacity;
 }
 
@@ -433,19 +437,197 @@ html.dark .spec-column {
 
 .detail-modal-backdrop.is-closing .detail-modal-panel {
   opacity: 0;
-  transform: translate3d(0, 12px, 0) scale(0.975);
+  transform: translate3d(0, 14px, 0) scale(0.97);
 }
 
 .detail-modal-header,
-.detail-modal-footer {
-  background: rgba(255, 255, 255, 0.72);
-  -webkit-backdrop-filter: blur(16px) saturate(140%);
-  backdrop-filter: blur(16px) saturate(140%);
+.detail-modal-tabs-shell {
+  background: rgba(255, 255, 255, 0.86);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
 }
 
 html.dark .detail-modal-header,
-html.dark .detail-modal-footer {
-  background: rgba(10, 18, 38, 0.76);
+html.dark .detail-modal-tabs-shell {
+  background: rgba(10, 18, 38, 0.86);
+}
+
+/* Thanh điều hướng 6 tab cuộn ngang */
+.detail-modal-tabs-track {
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+  padding-top: 0.2rem;
+  padding-bottom: 0.2rem;
+}
+
+.detail-modal-tab-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex: 0 0 auto;
+  min-height: 40px;
+  padding: 0.55rem 0.78rem;
+  border-radius: 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: #64748b;
+  transition:
+    color 180ms ease,
+    background-color 180ms ease,
+    transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+  cursor: pointer;
+}
+
+.detail-modal-tab-btn:hover {
+  color: #0f172a;
+  background: rgba(37, 99, 235, 0.06);
+}
+
+html.dark .detail-modal-tab-btn {
+  color: #94a3b8;
+}
+
+html.dark .detail-modal-tab-btn:hover {
+  color: #f8fafc;
+  background: rgba(59, 130, 246, 0.14);
+}
+
+.detail-modal-tab-btn.is-active {
+  color: #2563eb;
+  font-weight: 700;
+}
+
+html.dark .detail-modal-tab-btn.is-active {
+  color: #60a5fa;
+}
+
+.detail-modal-tab-icon {
+  display: inline-flex;
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}
+
+.detail-modal-tab-icon svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.detail-modal-tab-indicator {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2.5px;
+  width: 100px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #2563eb, #3b82f6);
+  transform-origin: left center;
+  transform: translate3d(0, 0, 0) scaleX(0);
+  opacity: 0;
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 180ms ease;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+html.dark .detail-modal-tab-indicator {
+  background: linear-gradient(90deg, #38bdf8, #60a5fa);
+}
+
+.detail-modal-tabs-fade-right {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 2.75rem;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.94));
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+
+html.dark .detail-modal-tabs-fade-right {
+  background: linear-gradient(90deg, transparent, rgba(10, 18, 38, 0.95));
+}
+
+.detail-modal-tabs-shell.has-overflow-right .detail-modal-tabs-fade-right {
+  opacity: 1;
+}
+
+.detail-modal-tab-arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(203, 213, 225, 0.85);
+  color: #334155;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12);
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+
+.detail-modal-tab-arrow--left {
+  left: 0.4rem;
+}
+
+.detail-modal-tab-arrow--right {
+  right: 0.4rem;
+}
+
+html.dark .detail-modal-tab-arrow {
+  background: rgba(15, 23, 42, 0.92);
+  border-color: rgba(59, 130, 246, 0.35);
+  color: #e2e8f0;
+}
+
+@media (max-width: 767.98px) {
+  .detail-modal-tab-arrow {
+    display: none !important;
+  }
+
+  .detail-modal-backdrop {
+    background: rgba(2, 6, 23, 0.72);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+  }
+
+  .detail-modal-panel {
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    transform: translate3d(0, 100%, 0);
+  }
+
+  .detail-modal-backdrop.is-open .detail-modal-panel {
+    transform: translate3d(0, 0, 0);
+  }
+
+  .detail-modal-backdrop.is-closing .detail-modal-panel {
+    transform: translate3d(0, 100%, 0);
+  }
+
+  .detail-modal-header,
+  .detail-modal-tabs-shell {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: rgba(255, 255, 255, 0.96);
+  }
+
+  html.dark .detail-modal-header,
+  html.dark .detail-modal-tabs-shell {
+    background: rgba(10, 18, 38, 0.96);
+  }
+
+  .detail-modal-scroll {
+    padding-bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+  }
 }
 
 .detail-modal-scroll {
@@ -454,7 +636,7 @@ html.dark .detail-modal-footer {
 }
 
 .detail-modal-scroll::-webkit-scrollbar {
-  width: 6px;
+  width: 5px;
 }
 
 .detail-modal-scroll::-webkit-scrollbar-track {
@@ -478,22 +660,31 @@ html.dark .detail-modal-scroll::-webkit-scrollbar-thumb {
   background: rgba(96, 165, 250, 0.32);
 }
 
-.spec-groups-container {
-  display: flex;
-  flex-direction: column;
-  gap: 0.9rem;
+.spec-tab-panel {
+  animation: specPanelFade 190ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes specPanelFade {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
 }
 
 .spec-group-card {
   overflow: hidden;
   border-radius: 1.25rem;
-  background: rgba(255, 255, 255, 0.62);
-  border: 1px solid rgba(226, 232, 240, 0.85);
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(226, 232, 240, 0.9);
   box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
 }
 
 html.dark .spec-group-card {
-  background: rgba(15, 23, 42, 0.56);
+  background: rgba(15, 23, 42, 0.62);
   border-color: rgba(59, 130, 246, 0.22);
   box-shadow: 0 6px 20px rgba(2, 6, 23, 0.28);
 }
@@ -502,13 +693,13 @@ html.dark .spec-group-card {
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  padding: 0.7rem 1rem;
+  padding: 0.78rem 1rem;
   background: linear-gradient(
     90deg,
     rgba(37, 99, 235, 0.08),
     rgba(37, 99, 235, 0.02)
   );
-  border-bottom: 1px solid rgba(226, 232, 240, 0.75);
+  border-bottom: 1px solid rgba(226, 232, 240, 0.85);
 }
 
 html.dark .spec-group-header {
@@ -517,15 +708,15 @@ html.dark .spec-group-header {
     rgba(59, 130, 246, 0.18),
     rgba(30, 58, 138, 0.06)
   );
-  border-bottom-color: rgba(59, 130, 246, 0.2);
+  border-bottom-color: rgba(59, 130, 246, 0.22);
 }
 
 .spec-group-icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 1.85rem;
-  height: 1.85rem;
+  width: 1.9rem;
+  height: 1.9rem;
   border-radius: 0.65rem;
   background: rgba(37, 99, 235, 0.12);
   color: #2563eb;
@@ -533,8 +724,8 @@ html.dark .spec-group-header {
 }
 
 .spec-group-icon svg {
-  width: 1.05rem;
-  height: 1.05rem;
+  width: 1.1rem;
+  height: 1.1rem;
 }
 
 html.dark .spec-group-icon {
@@ -543,7 +734,7 @@ html.dark .spec-group-icon {
 }
 
 .spec-group-title {
-  font-size: 0.875rem;
+  font-size: 0.92rem;
   font-weight: 800;
   letter-spacing: 0.01em;
   color: #0f172a;
@@ -555,17 +746,15 @@ html.dark .spec-group-title {
 
 .spec-table {
   width: 100%;
-  border-collapse: collapse;
 }
 
 .spec-table-row {
   display: grid;
-  grid-template-columns: minmax(150px, 34%) minmax(0, 1fr);
+  grid-template-columns: minmax(165px, 39%) minmax(0, 1fr);
   gap: 0.75rem 1rem;
-  padding: 0.72rem 1rem;
+  padding: 0.78rem 1rem;
   align-items: start;
-  border-bottom: 1px solid rgba(226, 232, 240, 0.65);
-  transition: background-color 150ms ease;
+  border-bottom: 1px solid rgba(226, 232, 240, 0.8);
 }
 
 .spec-table-row:last-child {
@@ -577,16 +766,48 @@ html.dark .spec-group-title {
 }
 
 html.dark .spec-table-row {
-  border-bottom-color: rgba(51, 65, 85, 0.55);
+  border-bottom-color: rgba(51, 65, 85, 0.6);
 }
 
 html.dark .spec-table-row:nth-child(even) {
-  background: rgba(30, 41, 59, 0.34);
+  background: rgba(30, 41, 59, 0.32);
+}
+
+.spec-row-label-wrap {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.52rem;
+  min-width: 0;
+  color: #64748b;
+}
+
+html.dark .spec-row-label-wrap {
+  color: #94a3b8;
+}
+
+.spec-row-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.1rem;
+  height: 1.1rem;
+  margin-top: 0.1rem;
+  flex-shrink: 0;
+  color: #64748b;
+}
+
+.spec-row-icon svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+html.dark .spec-row-icon {
+  color: #94a3b8;
 }
 
 .spec-row-label {
-  font-size: 0.8rem;
-  font-weight: 600;
+  font-size: 0.81rem;
+  font-weight: 500;
   line-height: 1.45;
   color: #475569;
 }
@@ -597,8 +818,8 @@ html.dark .spec-row-label {
 
 .spec-row-value {
   min-width: 0;
-  font-size: 0.84rem;
-  font-weight: 500;
+  font-size: 0.85rem;
+  font-weight: 600;
   line-height: 1.55;
   color: #0f172a;
   white-space: pre-line;
@@ -606,13 +827,13 @@ html.dark .spec-row-label {
 }
 
 html.dark .spec-row-value {
-  color: #f1f5f9;
+  color: #f8fafc;
 }
 
 .spec-value-list {
   display: flex;
   flex-direction: column;
-  gap: 0.32rem;
+  gap: 0.34rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -627,7 +848,7 @@ html.dark .spec-row-value {
   content: "";
   position: absolute;
   left: 0;
-  top: 0.52em;
+  top: 0.55em;
   width: 0.32rem;
   height: 0.32rem;
   border-radius: 9999px;
@@ -649,21 +870,21 @@ html.dark .spec-value-prefix {
 
 @media (max-width: 639.98px) {
   .spec-group-header {
-    padding: 0.62rem 0.85rem;
+    padding: 0.65rem 0.85rem;
   }
 
   .spec-table-row {
-    grid-template-columns: minmax(112px, 38%) minmax(0, 1fr);
-    gap: 0.45rem 0.75rem;
-    padding: 0.62rem 0.85rem;
+    grid-template-columns: minmax(126px, 42%) minmax(0, 1fr);
+    gap: 0.45rem 0.7rem;
+    padding: 0.66rem 0.85rem;
   }
 
   .spec-row-label {
-    font-size: 0.75rem;
+    font-size: 0.76rem;
   }
 
   .spec-row-value {
-    font-size: 0.78rem;
+    font-size: 0.79rem;
   }
 }
 
@@ -1031,12 +1252,14 @@ html.dark .mobile-language-options button.is-current {
 @media (prefers-reduced-motion: reduce) {
   .animate-card,
   .animate-modal,
-  .view-enter {
+  .view-enter,
+  .spec-tab-panel {
     animation: none;
   }
 
   .detail-modal-backdrop,
-  .detail-modal-panel {
+  .detail-modal-panel,
+  .detail-modal-tab-indicator {
     transition: none;
   }
 
@@ -1329,8 +1552,7 @@ footer {
 
   #detail-modal-panel {
     width: 100%;
-    max-height: 85vh;
-    max-height: 85dvh;
+    max-height: 88dvh;
     display: flex;
     flex-direction: column;
     overflow: hidden;
@@ -1340,41 +1562,5 @@ footer {
   #modal-body,
   #modal-body > * {
     min-width: 0;
-  }
-
-  #modal-body > div:first-child {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    min-width: 0;
-  }
-
-  #modal-body .modal-product-image-wrap {
-    flex: 0 0 4.5rem;
-    width: 4.5rem;
-    height: 4.5rem;
-  }
-
-  #modal-body .modal-product-image-wrap + .min-w-0 {
-    flex: 1 1 0%;
-    min-width: 0;
-    overflow-wrap: anywhere;
-  }
-
-  #modal-body .modal-color-options {
-    min-width: 0;
-    gap: 0.375rem;
-  }
-
-  #modal-body .modal-spec-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.75rem;
-    min-width: 0;
-  }
-
-  #modal-body .spec-column {
-    min-width: 0;
-    overflow-wrap: anywhere;
-    word-break: break-word;
   }
 }

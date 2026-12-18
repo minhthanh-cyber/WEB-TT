@@ -28,6 +28,7 @@ let themePreference = "light";
 let searchDebounceTimer = null;
 let searchCloseTimer = null;
 let detailModalCloseTimer = null;
+let activeDetailTabKey = "config";
 let searchProductIndex = [];
 let activeSearchSuggestionIndex = -1;
 let heroSlides = [];
@@ -118,6 +119,8 @@ const TRANSLATIONS = {
     "news.readArticle": "Đọc bài viết",
     "news.close": "Đóng bài viết",
     "news.modalLabel": "Bài viết tin tức",
+    "modal.title": "Thông số kỹ thuật",
+    "modal.tabsLabel": "Nhóm thông số kỹ thuật",
     "modal.close": "Đóng bảng thông số",
     "modal.version": "Phiên bản",
     "modal.color": "Màu sắc:",
@@ -128,36 +131,54 @@ const TRANSLATIONS = {
     "modal.battery": "Pin & Sạc",
     "modal.brand": "Hãng",
     "modal.updating": "Đang cập nhật",
-    "modal.group.display": "Màn hình",
-    "modal.group.camera": "Camera & Quay video",
-    "modal.group.performance": "Hiệu năng & Phần mềm",
+    "modal.tabUpdating": "Thông tin chi tiết cho mục này đang được cập nhật.",
+    "modal.notSupported": "Không hỗ trợ",
+    "modal.group.config": "Cấu hình & Bộ nhớ",
+    "modal.group.cameraDisplay": "Camera & Màn hình",
     "modal.group.battery": "Pin & Sạc",
-    "modal.group.connectivity": "Kết nối & Cảm biến",
+    "modal.group.utilities": "Tiện ích",
+    "modal.group.connectivity": "Kết nối",
     "modal.group.design": "Thiết kế & Chất liệu",
-    "modal.spec.screenSize": "Kích thước màn hình",
-    "modal.spec.screenTech": "Công nghệ màn hình",
-    "modal.spec.screenResolution": "Độ phân giải màn hình",
+    "modal.spec.os": "Hệ điều hành",
+    "modal.spec.chipset": "Chip xử lý (CPU)",
+    "modal.spec.cpu": "Tốc độ CPU",
+    "modal.spec.gpu": "Chip đồ họa (GPU)",
+    "modal.spec.ram": "RAM",
+    "modal.spec.storage": "Dung lượng lưu trữ",
+    "modal.spec.sdCard": "Thẻ nhớ",
+    "modal.spec.contacts": "Danh bạ",
     "modal.spec.rearCamera": "Camera sau",
     "modal.spec.rearVideo": "Quay video sau",
     "modal.spec.frontCamera": "Camera trước",
     "modal.spec.secondaryCamera": "Camera phụ",
     "modal.spec.frontVideo": "Quay video trước",
-    "modal.spec.os": "Hệ điều hành",
-    "modal.spec.chipset": "Chipset",
-    "modal.spec.cpu": "Loại CPU",
-    "modal.spec.gpu": "GPU",
-    "modal.spec.ram": "Dung lượng RAM",
-    "modal.spec.storage": "Bộ nhớ trong",
-    "modal.spec.batteryCapacity": "Pin",
+    "modal.spec.screenTech": "Công nghệ màn hình",
+    "modal.spec.screenResolution": "Độ phân giải",
+    "modal.spec.screenSize": "Màn hình rộng",
+    "modal.spec.refreshRate": "Tần số quét",
+    "modal.spec.maxBrightness": "Độ sáng tối đa",
+    "modal.spec.screenGlass": "Mặt kính cảm ứng",
+    "modal.spec.batteryCapacity": "Dung lượng pin",
+    "modal.spec.batteryType": "Loại pin",
     "modal.spec.chargingPort": "Cổng sạc",
     "modal.spec.chargingTech": "Công nghệ sạc",
-    "modal.spec.sensors": "Các loại cảm biến",
+    "modal.spec.security": "Bảo mật nâng cao",
+    "modal.spec.waterResistance": "Kháng nước, bụi",
+    "modal.spec.specialFeatures": "Tính năng đặc biệt",
+    "modal.spec.sensors": "Cảm biến",
+    "modal.spec.audio": "Ghi âm / Loa / Âm thanh",
+    "modal.spec.network": "Mạng di động",
+    "modal.spec.sim": "SIM",
     "modal.spec.wifi": "Wi-Fi",
-    "modal.spec.bluetooth": "Bluetooth",
     "modal.spec.gps": "GPS",
-    "modal.spec.dimensions": "Kích thước",
-    "modal.spec.weight": "Trọng lượng",
+    "modal.spec.bluetooth": "Bluetooth",
+    "modal.spec.nfc": "NFC",
+    "modal.spec.ports": "Cổng kết nối / Tai nghe",
+    "modal.spec.designStyle": "Thiết kế",
     "modal.spec.material": "Chất liệu",
+    "modal.spec.dimensions": "Kích thước",
+    "modal.spec.weight": "Khối lượng",
+    "modal.spec.releaseDate": "Thời điểm ra mắt",
     "product.official": "Chính hãng",
     "product.specs": "Thông số kỹ thuật →",
     "product.colors": "Các màu sắc",
@@ -257,6 +278,8 @@ const TRANSLATIONS = {
     "news.readArticle": "Read article",
     "news.close": "Close article",
     "news.modalLabel": "News article",
+    "modal.title": "Specifications",
+    "modal.tabsLabel": "Specification categories",
     "modal.close": "Close",
     "modal.version": "Version",
     "modal.color": "Color:",
@@ -267,36 +290,54 @@ const TRANSLATIONS = {
     "modal.battery": "Battery & Charging",
     "modal.brand": "Brand",
     "modal.updating": "Updating",
-    "modal.group.display": "Display",
-    "modal.group.camera": "Camera & Video",
-    "modal.group.performance": "Performance & Software",
+    "modal.tabUpdating": "Detailed specifications for this section are being updated.",
+    "modal.notSupported": "Not supported",
+    "modal.group.config": "Performance & Memory",
+    "modal.group.cameraDisplay": "Camera & Display",
     "modal.group.battery": "Battery & Charging",
-    "modal.group.connectivity": "Connectivity & Sensors",
+    "modal.group.utilities": "Utilities",
+    "modal.group.connectivity": "Connectivity",
     "modal.group.design": "Design & Materials",
-    "modal.spec.screenSize": "Screen Size",
-    "modal.spec.screenTech": "Display Technology",
-    "modal.spec.screenResolution": "Screen Resolution",
-    "modal.spec.rearCamera": "Rear Camera",
-    "modal.spec.rearVideo": "Rear Video Recording",
-    "modal.spec.frontCamera": "Front Camera",
-    "modal.spec.secondaryCamera": "Secondary Camera",
-    "modal.spec.frontVideo": "Front Video Recording",
     "modal.spec.os": "Operating System",
-    "modal.spec.chipset": "Chipset",
-    "modal.spec.cpu": "CPU",
-    "modal.spec.gpu": "GPU",
+    "modal.spec.chipset": "Processor (CPU)",
+    "modal.spec.cpu": "CPU Speed",
+    "modal.spec.gpu": "Graphics (GPU)",
     "modal.spec.ram": "RAM",
     "modal.spec.storage": "Internal Storage",
-    "modal.spec.batteryCapacity": "Battery",
+    "modal.spec.sdCard": "Memory Card",
+    "modal.spec.contacts": "Contacts",
+    "modal.spec.rearCamera": "Rear Camera",
+    "modal.spec.rearVideo": "Rear Video",
+    "modal.spec.frontCamera": "Front Camera",
+    "modal.spec.secondaryCamera": "Secondary Camera",
+    "modal.spec.frontVideo": "Front Video",
+    "modal.spec.screenTech": "Display Technology",
+    "modal.spec.screenResolution": "Resolution",
+    "modal.spec.screenSize": "Screen Size",
+    "modal.spec.refreshRate": "Refresh Rate",
+    "modal.spec.maxBrightness": "Peak Brightness",
+    "modal.spec.screenGlass": "Display Glass",
+    "modal.spec.batteryCapacity": "Battery Capacity",
+    "modal.spec.batteryType": "Battery Type",
     "modal.spec.chargingPort": "Charging Port",
     "modal.spec.chargingTech": "Charging Technology",
+    "modal.spec.security": "Security",
+    "modal.spec.waterResistance": "Water & Dust Resistance",
+    "modal.spec.specialFeatures": "Special Features",
     "modal.spec.sensors": "Sensors",
+    "modal.spec.audio": "Audio & Recording",
+    "modal.spec.network": "Mobile Network",
+    "modal.spec.sim": "SIM",
     "modal.spec.wifi": "Wi-Fi",
-    "modal.spec.bluetooth": "Bluetooth",
     "modal.spec.gps": "GPS",
+    "modal.spec.bluetooth": "Bluetooth",
+    "modal.spec.nfc": "NFC",
+    "modal.spec.ports": "Ports / Audio Jack",
+    "modal.spec.designStyle": "Design",
+    "modal.spec.material": "Materials",
     "modal.spec.dimensions": "Dimensions",
     "modal.spec.weight": "Weight",
-    "modal.spec.material": "Materials",
+    "modal.spec.releaseDate": "Release Date",
     "product.official": "Official",
     "product.specs": "Specifications →",
     "product.colors": "Available colors",
@@ -396,6 +437,8 @@ const TRANSLATIONS = {
     "news.readArticle": "阅读文章",
     "news.close": "关闭文章",
     "news.modalLabel": "新闻文章",
+    "modal.title": "参数配置",
+    "modal.tabsLabel": "参数分类",
     "modal.close": "关闭",
     "modal.version": "版本",
     "modal.color": "颜色：",
@@ -406,36 +449,54 @@ const TRANSLATIONS = {
     "modal.battery": "电池与充电",
     "modal.brand": "品牌",
     "modal.updating": "更新中",
-    "modal.group.display": "屏幕显示",
-    "modal.group.camera": "影像与视频",
-    "modal.group.performance": "性能与系统",
+    "modal.tabUpdating": "该分类的详细参数正在更新中。",
+    "modal.notSupported": "不支持",
+    "modal.group.config": "性能与存储",
+    "modal.group.cameraDisplay": "影像与屏幕",
     "modal.group.battery": "电池与充电",
-    "modal.group.connectivity": "连接与传感器",
+    "modal.group.utilities": "实用功能",
+    "modal.group.connectivity": "连接与网络",
     "modal.group.design": "设计与材质",
-    "modal.spec.screenSize": "屏幕尺寸",
-    "modal.spec.screenTech": "屏幕技术",
-    "modal.spec.screenResolution": "屏幕分辨率",
+    "modal.spec.os": "操作系统",
+    "modal.spec.chipset": "处理器 (CPU)",
+    "modal.spec.cpu": "CPU 主频",
+    "modal.spec.gpu": "图形处理器 (GPU)",
+    "modal.spec.ram": "运行内存 (RAM)",
+    "modal.spec.storage": "机身存储",
+    "modal.spec.sdCard": "扩展存储卡",
+    "modal.spec.contacts": "通讯录容量",
     "modal.spec.rearCamera": "后置摄像头",
     "modal.spec.rearVideo": "后置视频录制",
     "modal.spec.frontCamera": "前置摄像头",
     "modal.spec.secondaryCamera": "副屏摄像头",
     "modal.spec.frontVideo": "前置视频录制",
-    "modal.spec.os": "操作系统",
-    "modal.spec.chipset": "芯片平台",
-    "modal.spec.cpu": "CPU 规格",
-    "modal.spec.gpu": "GPU 图形处理器",
-    "modal.spec.ram": "运行内存 (RAM)",
-    "modal.spec.storage": "机身存储 (ROM)",
+    "modal.spec.screenTech": "屏幕技术",
+    "modal.spec.screenResolution": "屏幕分辨率",
+    "modal.spec.screenSize": "屏幕尺寸",
+    "modal.spec.refreshRate": "刷新率",
+    "modal.spec.maxBrightness": "峰值亮度",
+    "modal.spec.screenGlass": "屏幕玻璃",
     "modal.spec.batteryCapacity": "电池容量",
+    "modal.spec.batteryType": "电池类型",
     "modal.spec.chargingPort": "充电接口",
     "modal.spec.chargingTech": "充电技术",
+    "modal.spec.security": "生物识别",
+    "modal.spec.waterResistance": "防尘防水",
+    "modal.spec.specialFeatures": "特色功能",
     "modal.spec.sensors": "传感器",
+    "modal.spec.audio": "录音 / 扬声器 / 音频",
+    "modal.spec.network": "移动网络",
+    "modal.spec.sim": "SIM 卡",
     "modal.spec.wifi": "Wi-Fi",
-    "modal.spec.bluetooth": "蓝牙",
     "modal.spec.gps": "定位导航 (GPS)",
+    "modal.spec.bluetooth": "蓝牙",
+    "modal.spec.nfc": "NFC",
+    "modal.spec.ports": "接口 / 耳机孔",
+    "modal.spec.designStyle": "机身设计",
+    "modal.spec.material": "机身材质",
     "modal.spec.dimensions": "机身尺寸",
     "modal.spec.weight": "机身重量",
-    "modal.spec.material": "机身材质",
+    "modal.spec.releaseDate": "发布时间",
     "product.official": "正品",
     "product.specs": "参数配置 →",
     "product.colors": "可选颜色",
@@ -1334,6 +1395,43 @@ const PRODUCT_COLOR_TRANSLATIONS = {
     "Cam Sao Hỏa": "Mars Orange",
     "Vàng Cát": "Sand Gold",
     "Xanh Đại Dương": "Ocean Blue",
+    "Đỏ Burgundy": "Burgundy Red",
+    "Đỏ Velvet": "Velvet Red",
+    "Đỏ": "Red",
+    "Băng Thanh": "Ice Blue",
+    "Cam": "Orange",
+    "Cam Nhạt": "Light Orange",
+    "Cam Sa Mạc": "Desert Orange",
+    "Hồng": "Pink",
+    "Hồng Nhạt": "Light Pink",
+    "Kem": "Cream",
+    "Nâu": "Brown",
+    "Tím": "Purple",
+    "Tím Nhạt": "Light Purple",
+    "Tím Titan": "Titanium Purple",
+    "Titan": "Titanium",
+    "Trời Đêm": "Midnight",
+    "Trắng Tinh Khôi": "Pure White",
+    "Trắng Vân Mây": "Marble White",
+    "Vàng": "Gold",
+    "Vàng Đen": "Black and Gold",
+    "Vàng Hồng": "Rose Gold",
+    "Xám": "Gray",
+    "Xanh": "Blue",
+    "Xanh Dương": "Blue",
+    "Xanh Lá": "Green",
+    "Xanh Lưu Ly": "Lapis Blue",
+    "Xanh Mòng Két": "Teal",
+    "Xanh Navy": "Navy Blue",
+    "Xanh Ngọc": "Jade Green",
+    "Xanh Nhạt": "Light Blue",
+    "Xanh Thiên Hà": "Galaxy Blue",
+    "Xanh Titan": "Titanium Blue",
+    "Xanh Tím": "Blue Violet",
+    "Xanh dương": "Blue",
+    "Xanh lá": "Green",
+    "Xanh Đen": "Blue Black",
+    "Xanh đen": "Blue Black",
   },
   zh: {
     "Titan Tự Nhiên": "原色钛金属",
@@ -1389,100 +1487,53 @@ const PRODUCT_COLOR_TRANSLATIONS = {
     "Cam Sao Hỏa": "火星橙",
     "Vàng Cát": "沙金色",
     "Xanh Đại Dương": "深海蓝",
+    "Đỏ Burgundy": "勃艮第红",
+    "Đỏ Velvet": "天鹅绒红",
+    "Đỏ": "红色",
+    "Băng Thanh": "冰蓝色",
+    "Cam": "橙色",
+    "Cam Nhạt": "浅橙色",
+    "Cam Sa Mạc": "沙漠橙",
+    "Hồng": "粉色",
+    "Hồng Nhạt": "浅粉色",
+    "Kem": "奶油色",
+    "Nâu": "棕色",
+    "Tím": "紫色",
+    "Tím Nhạt": "浅紫色",
+    "Tím Titan": "钛紫色",
+    "Titan": "钛色",
+    "Trời Đêm": "夜空色",
+    "Trắng Tinh Khôi": "纯白色",
+    "Trắng Vân Mây": "云纹白",
+    "Vàng": "金色",
+    "Vàng Đen": "黑金色",
+    "Vàng Hồng": "玫瑰金",
+    "Xám": "灰色",
+    "Xanh": "蓝色",
+    "Xanh Dương": "蓝色",
+    "Xanh Lá": "绿色",
+    "Xanh Lưu Ly": "青金石蓝",
+    "Xanh Mòng Két": "蓝绿色",
+    "Xanh Navy": "藏青色",
+    "Xanh Ngọc": "玉绿色",
+    "Xanh Nhạt": "浅蓝色",
+    "Xanh Thiên Hà": "银河蓝",
+    "Xanh Titan": "钛蓝色",
+    "Xanh Tím": "蓝紫色",
+    "Xanh dương": "蓝色",
+    "Xanh lá": "绿色",
+    "Xanh Đen": "蓝黑色",
+    "Xanh đen": "蓝黑色",
   },
-};
-
-const PRODUCT_COLOR_OVERRIDES = {
-  "?? Burgundy": { vi: "Đỏ Burgundy", en: "Burgundy Red", zh: "勃艮第红" },
-  "?? Velvet": { vi: "Đỏ Velvet", en: "Velvet Red", zh: "天鹅绒红" },
-  "??": { vi: "Đỏ", en: "Red", zh: "红色" },
-  "B?ng Thanh": { vi: "Băng Thanh", en: "Ice Blue", zh: "冰蓝色" },
-  "B?c": { vi: "Bạc", en: "Silver", zh: "银色" },
-  "?en": { vi: "Đen", en: "Black", zh: "黑色" },
-  "?en Kh?ng Gian": {
-    vi: "Đen Không Gian",
-    en: "Space Black",
-    zh: "深空黑",
-  },
-  Cam: { vi: "Cam", en: "Orange", zh: "橙色" },
-  "Cam Nh?t": { vi: "Cam Nhạt", en: "Light Orange", zh: "浅橙色" },
-  "Cam Sa M?c": { vi: "Cam Sa Mạc", en: "Desert Orange", zh: "沙漠橙" },
-  "Cam V? Tr?": { vi: "Cam Vũ Trụ", en: "Cosmic Orange", zh: "宇宙橙" },
-  "H?ng": { vi: "Hồng", en: "Pink", zh: "粉色" },
-  "H?ng Nh?t": { vi: "Hồng Nhạt", en: "Light Pink", zh: "浅粉色" },
-  Hồng: { vi: "Hồng", en: "Pink", zh: "粉色" },
-  Kem: { vi: "Kem", en: "Cream", zh: "奶油色" },
-  Nâu: { vi: "Nâu", en: "Brown", zh: "棕色" },
-  "T?m": { vi: "Tím", en: "Purple", zh: "紫色" },
-  "T?m Nh?t": { vi: "Tím Nhạt", en: "Light Purple", zh: "浅紫色" },
-  "T?m O?i H??ng": {
-    vi: "Tím Oải Hương",
-    en: "Lavender",
-    zh: "薰衣草紫",
-  },
-  "T?m Titan": { vi: "Tím Titan", en: "Titanium Purple", zh: "钛紫色" },
-  Tím: { vi: "Tím", en: "Purple", zh: "紫色" },
-  Titan: { vi: "Titan", en: "Titanium", zh: "钛色" },
-  "Tr?i ??m": { vi: "Trời Đêm", en: "Midnight", zh: "夜空色" },
-  "Tr?ng": { vi: "Trắng", en: "White", zh: "白色" },
-  "Tr?ng M?y": { vi: "Trắng Mây", en: "Cloud White", zh: "云白色" },
-  "Tr?ng Tinh Kh?i": {
-    vi: "Trắng Tinh Khôi",
-    en: "Pure White",
-    zh: "纯白色",
-  },
-  "Tr?ng V?n M?y": {
-    vi: "Trắng Vân Mây",
-    en: "Marble White",
-    zh: "云纹白",
-  },
-  "V?ng": { vi: "Vàng", en: "Gold", zh: "金色" },
-  "V?ng ?en": { vi: "Vàng Đen", en: "Black and Gold", zh: "黑金色" },
-  "V?ng Nh?t": { vi: "Vàng Nhạt", en: "Light Gold", zh: "浅金色" },
-  Vàng: { vi: "Vàng", en: "Gold", zh: "金色" },
-  "Vàng Hồng": { vi: "Vàng Hồng", en: "Rose Gold", zh: "玫瑰金" },
-  "X?m": { vi: "Xám", en: "Gray", zh: "灰色" },
-  "X?m Titan": { vi: "Xám Titan", en: "Titanium Gray", zh: "钛灰色" },
-  Xám: { vi: "Xám", en: "Gray", zh: "灰色" },
-  Xanh: { vi: "Xanh", en: "Blue", zh: "蓝色" },
-  "Xanh ??m": { vi: "Xanh Đậm", en: "Deep Blue", zh: "深蓝色" },
-  "Xanh B?ng": { vi: "Xanh Băng", en: "Ice Blue", zh: "冰蓝色" },
-  "Xanh D??ng": { vi: "Xanh Dương", en: "Blue", zh: "蓝色" },
-  "Xanh Da Tr?i": { vi: "Xanh Da Trời", en: "Sky Blue", zh: "天蓝色" },
-  "Xanh L?": { vi: "Xanh Lá", en: "Green", zh: "绿色" },
-  "Xanh L? X? Th?m": {
-    vi: "Xanh Lá Xô Thơm",
-    en: "Sage Green",
-    zh: "鼠尾草绿",
-  },
-  "Xanh L?u Ly": { vi: "Xanh Lưu Ly", en: "Lapis Blue", zh: "青金石蓝" },
-  "Xanh Lam Kh?i": { vi: "Xanh Lam Khói", en: "Smoky Blue", zh: "烟蓝色" },
-  "Xanh M?ng K?t": { vi: "Xanh Mòng Két", en: "Teal", zh: "蓝绿色" },
-  "Xanh Navy": { vi: "Xanh Navy", en: "Navy Blue", zh: "藏青色" },
-  "Xanh Ng?c": { vi: "Xanh Ngọc", en: "Jade Green", zh: "玉绿色" },
-  "Xanh Nh?t": { vi: "Xanh Nhạt", en: "Light Blue", zh: "浅蓝色" },
-  "Xanh Thi?n H?": { vi: "Xanh Thiên Hà", en: "Galaxy Blue", zh: "银河蓝" },
-  "Xanh Titan": { vi: "Xanh Titan", en: "Titanium Blue", zh: "钛蓝色" },
-  "Xanh Tím": { vi: "Xanh Tím", en: "Blue Violet", zh: "蓝紫色" },
-  "Xanh dương": { vi: "Xanh dương", en: "Blue", zh: "蓝色" },
-  "Xanh lá": { vi: "Xanh lá", en: "Green", zh: "绿色" },
-  "Xanh Đen": { vi: "Xanh Đen", en: "Blue Black", zh: "蓝黑色" },
-  "Xanh đen": { vi: "Xanh đen", en: "Blue Black", zh: "蓝黑色" },
-  Đỏ: { vi: "Đỏ", en: "Red", zh: "红色" },
 };
 
 const PRODUCT_BADGE_TRANSLATIONS = {
-  vi: {
-    "Ch?nh h?ng": "Chính hãng",
-    "Tr? g?p 0%": "Trả góp 0%",
-  },
+  vi: {},
   en: {
     "Mới 2026": "New for 2026",
     "Chính hãng": "Official",
-    "Ch?nh h?ng": "Official",
     "Chip A19 Pro": "A19 Pro Chip",
     "Trả góp 0%": "0% Financing",
-    "Tr? g?p 0%": "0% Financing",
     "Màn hình gập": "Foldable Display",
     "Siêu mỏng nhẹ": "Ultra-thin & Lightweight",
     "Bán chạy": "Best Seller",
@@ -1520,10 +1571,8 @@ const PRODUCT_BADGE_TRANSLATIONS = {
   zh: {
     "Mới 2026": "2026 新品",
     "Chính hãng": "官方正品",
-    "Ch?nh h?ng": "官方正品",
     "Chip A19 Pro": "A19 Pro 芯片",
     "Trả góp 0%": "0% 分期",
-    "Tr? g?p 0%": "0% 分期",
     "Màn hình gập": "折叠屏",
     "Siêu mỏng nhẹ": "超薄轻巧",
     "Bán chạy": "热销",
@@ -1599,24 +1648,21 @@ const PRODUCT_TERM_TRANSLATIONS = {
     "sạc USB-C": "USB-C charging",
     "màn hình gập": "foldable display",
     "hệ thống camera": "camera system",
+    "hệ thống 3 camera": "triple-camera system",
     "camera chính": "main camera",
-    "camera ch?nh": "main camera",
     "selfie": "front-facing camera",
-    "h? th?ng 3 camera": "triple-camera system",
     "camera Leica": "Leica camera",
     "camera chân dung AI": "AI portrait camera",
     "camera kép": "dual camera",
-    "camera k?p": "dual camera",
     "cụm camera": "camera module",
-    "c?m 3 camera": "triple-camera system",
+    "cụm 3 camera": "triple-camera system",
     "góc siêu rộng": "ultra-wide",
     "siêu rộng": "ultra-wide",
     "góc rộng": "wide-angle",
     "tele kép": "dual telephoto",
-    "tele k?p": "dual telephoto",
-    "k?p": "dual",
+    "kép": "dual",
     "zoom quang": "optical zoom",
-    "ti?m v?ng": "periscope telephoto",
+    "tiềm vọng": "periscope telephoto",
     "tần số quét": "refresh rate",
     "độ sáng tối đa": "peak brightness",
     "hiển thị sắc nét": "crisp display",
@@ -1631,26 +1677,23 @@ const PRODUCT_TERM_TRANSLATIONS = {
     "silicon-carbon": "Silicon-Carbon",
     "sạc siêu nhanh": "ultra-fast charging",
     "sạc nhanh": "fast charging",
-    "s?c nhanh": "fast charging",
-    "s?c": "charging",
-    "kh?ng d?y": "wireless",
-    "??n": "up to",
-    "pin ??i ??n": "dual battery lasting up to",
-    "??i": "dual",
-    "gi? xem video": "hours of video playback",
-    "kh?u ?? t?y ch?nh": "adjustable aperture",
-    "m?n ch?nh g?p": "main foldable display",
-    "m?n ch?nh": "main display",
-    "m?n trong g?p": "inner foldable display",
-    "m?n trong": "inner display",
-    "m?n ngo?i": "outer display",
-    "m?n h?nh ph? AI": "AI auxiliary display",
-    "m?n h?nh": "display",
-    "ph?": "secondary",
-    "si?u m?ng": "ultra-thin",
-    "g?c r?ng": "wide-angle",
-    "thi?t k? si?u m?ng": "ultra-thin design",
-    "h? th?ng": "system",
+    "sạc": "charging",
+    "không dây": "wireless",
+    "đến": "up to",
+    "pin đôi đến": "dual battery lasting up to",
+    "đôi": "dual",
+    "giờ xem video": "hours of video playback",
+    "khẩu độ tùy chỉnh": "adjustable aperture",
+    "màn chính gập": "main foldable display",
+    "màn chính": "main display",
+    "màn trong gập": "inner foldable display",
+    "màn trong": "inner display",
+    "màn ngoài": "outer display",
+    "màn hình phụ AI": "AI auxiliary display",
+    "màn hình": "display",
+    "phụ": "secondary",
+    "siêu mỏng": "ultra-thin",
+    "hệ thống": "system",
     "khung viền": "frame",
     "cảm biến": "sensor",
     "ống kính": "lens",
@@ -1660,7 +1703,6 @@ const PRODUCT_TERM_TRANSLATIONS = {
     "hiệu năng": "performance",
     "chân dung": "portrait",
     "độ sáng": "brightness",
-    "màn hình": "display",
     "camera": "camera",
     "chip": "chip",
     "pin lớn": "large battery",
@@ -1671,7 +1713,6 @@ const PRODUCT_TERM_TRANSLATIONS = {
     "mỏng nhẹ": "slim and lightweight",
     "trong": "inner",
     "ngoài": "outer",
-    "sạc": "charging",
     "quay": "video recording",
     "sau:": "Rear:",
     "trước:": "Front:",
@@ -1679,6 +1720,7 @@ const PRODUCT_TERM_TRANSLATIONS = {
     "tele": "telephoto",
     "và": "and",
     "hỗ trợ": "supports",
+    "Không hỗ trợ": "Not supported",
   },
   zh: {
     "tản nhiệt buồng hơi": "VC液冷散热",
@@ -1718,24 +1760,21 @@ const PRODUCT_TERM_TRANSLATIONS = {
     "sạc USB-C": "USB-C 充电",
     "màn hình gập": "折叠屏",
     "hệ thống camera": "影像系统",
+    "hệ thống 3 camera": "三摄系统",
     "camera chính": "主摄",
-    "camera ch?nh": "主摄",
     "selfie": "前置摄像头",
-    "h? th?ng 3 camera": "三摄系统",
     "camera Leica": "徕卡相机",
     "camera chân dung AI": "AI 人像相机",
     "camera kép": "双摄",
-    "camera k?p": "双摄",
     "cụm camera": "摄像头模组",
-    "c?m 3 camera": "三摄系统",
+    "cụm 3 camera": "三摄系统",
     "góc siêu rộng": "超广角",
     "siêu rộng": "超广角",
     "góc rộng": "广角",
     "tele kép": "双长焦",
-    "tele k?p": "双长焦",
-    "k?p": "双摄",
+    "kép": "双摄",
     "zoom quang": "光学变焦",
-    "ti?m v?ng": "潜望式长焦",
+    "tiềm vọng": "潜望式长焦",
     "tần số quét": "刷新率",
     "độ sáng tối đa": "峰值亮度",
     "hiển thị sắc nét": "显示清晰",
@@ -1750,26 +1789,23 @@ const PRODUCT_TERM_TRANSLATIONS = {
     "silicon-carbon": "硅碳",
     "sạc siêu nhanh": "超级快充",
     "sạc nhanh": "快充",
-    "s?c nhanh": "快充",
-    "s?c": "充电",
-    "kh?ng d?y": "无线",
-    "??n": "可达",
-    "pin ??i ??n": "双电池续航最长",
-    "??i": "双",
-    "gi? xem video": "小时视频播放",
-    "kh?u ?? t?y ch?nh": "可调光圈",
-    "m?n ch?nh g?p": "折叠主屏",
-    "m?n ch?nh": "主屏",
-    "m?n trong g?p": "折叠内屏",
-    "m?n trong": "内屏",
-    "m?n ngo?i": "外屏",
-    "m?n h?nh ph? AI": "AI副屏",
-    "m?n h?nh": "屏幕",
-    "ph?": "副屏",
-    "si?u m?ng": "超薄",
-    "g?c r?ng": "广角",
-    "thi?t k? si?u m?ng": "超薄设计",
-    "h? th?ng": "系统",
+    "sạc": "充电",
+    "không dây": "无线",
+    "đến": "可达",
+    "pin đôi đến": "双电池续航最长",
+    "đôi": "双",
+    "giờ xem video": "小时视频播放",
+    "khẩu độ tùy chỉnh": "可调光圈",
+    "màn chính gập": "折叠主屏",
+    "màn chính": "主屏",
+    "màn trong gập": "折叠内屏",
+    "màn trong": "内屏",
+    "màn ngoài": "外屏",
+    "màn hình phụ AI": "AI副屏",
+    "màn hình": "屏幕",
+    "phụ": "副屏",
+    "siêu mỏng": "超薄",
+    "hệ thống": "系统",
     "khung viền": "边框",
     "cảm biến": "传感器",
     "ống kính": "镜头",
@@ -1779,7 +1815,6 @@ const PRODUCT_TERM_TRANSLATIONS = {
     "hiệu năng": "性能",
     "chân dung": "人像",
     "độ sáng": "亮度",
-    "màn hình": "屏幕",
     "camera": "相机",
     "chip": "芯片",
     "pin lớn": "大电池",
@@ -1790,7 +1825,6 @@ const PRODUCT_TERM_TRANSLATIONS = {
     "mỏng nhẹ": "轻薄",
     "trong": "内屏",
     "ngoài": "外屏",
-    "sạc": "充电",
     "quay": "视频录制",
     "sau:": "后置：",
     "trước:": "前置：",
@@ -1798,6 +1832,7 @@ const PRODUCT_TERM_TRANSLATIONS = {
     "tele": "长焦",
     "và": "和",
     "hỗ trợ": "支持",
+    "Không hỗ trợ": "不支持",
   },
 };
 
@@ -1809,7 +1844,7 @@ const SORTED_PRODUCT_TERMS = Object.fromEntries(
 );
 
 function translateProductText(value) {
-  const text = String(value ?? "").replace(/\s+\?\s+/g, " + ");
+  const text = String(value ?? "");
   if (currentLanguage === "vi") {
     return PRODUCT_BADGE_TRANSLATIONS.vi?.[text] || text;
   }
@@ -1832,8 +1867,6 @@ function translateProductText(value) {
 }
 
 function translateProductColorName(name) {
-  const override = PRODUCT_COLOR_OVERRIDES[name]?.[currentLanguage];
-  if (override) return override;
   if (currentLanguage === "vi") return name;
   return PRODUCT_COLOR_TRANSLATIONS[currentLanguage]?.[name] || name;
 }
@@ -2253,7 +2286,7 @@ function setLanguage(language) {
     currentDetailProductId &&
     !document.getElementById("detail-modal")?.classList.contains("hidden")
   ) {
-    openDetailModal(currentDetailProductId);
+    openDetailModal(currentDetailProductId, false, true);
   }
 }
 
@@ -4509,49 +4542,85 @@ window.selectVariant = function (productId, variantIdx) {
 };
 
 // ============================================================
-// 4. CỬA SỔ XEM THÔNG SỐ KỸ THUẬT CHI TIẾT (MODAL)
+// 4. CỬA SỔ XEM THÔNG SỐ KỸ THUẬT CHI TIẾT (MODAL 6 TAB NGANG)
 // ============================================================
+const svgIcon = (paths, size = 17) =>
+  `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
+
 const DETAIL_SPEC_GROUP_ICONS = {
-  display: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2.5"></rect><path d="M12 18h.01"></path></svg>`,
-  camera: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3Z"></path><circle cx="12" cy="13" r="3"></circle></svg>`,
-  performance: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"></rect><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"></path></svg>`,
-  battery: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="18" height="10" rx="2"></rect><path d="M22 11v2"></path><path d="m11 9-2 3h3l-1 3 3-4h-3l1-2Z" fill="currentColor" stroke="none"></path></svg>`,
-  connectivity: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.55a11 11 0 0 1 14.08 0"></path><path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path><path d="M12 20h.01"></path></svg>`,
-  design: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path><path d="M3.27 6.96 12 12.01l8.73-5.05"></path><path d="M12 22.08V12"></path></svg>`,
+  config: svgIcon(
+    '<rect x="7" y="7" width="10" height="10" rx="2"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/>',
+    17,
+  ),
+  cameraDisplay: svgIcon(
+    '<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3Z"/><circle cx="12" cy="13" r="3"/>',
+    17,
+  ),
+  battery: svgIcon(
+    '<rect x="2" y="7" width="18" height="10" rx="2"/><path d="M22 11v2"/><path d="m11 9-2 3h3l-1 3 3-4h-3l1-2Z"/>',
+    17,
+  ),
+  utilities: svgIcon(
+    '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/>',
+    17,
+  ),
+  connectivity: svgIcon(
+    '<path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><path d="M12 20h.01"/>',
+    17,
+  ),
+  design: svgIcon(
+    '<rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10 18h4"/>',
+    17,
+  ),
+};
+
+const DETAIL_FIELD_ICONS = {
+  os: svgIcon('<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 20h8M12 18v2"/>', 16),
+  chipset: svgIcon('<rect x="7" y="7" width="10" height="10" rx="2"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/>', 16),
+  cpu: svgIcon('<circle cx="12" cy="12" r="9"/><path d="M12 12 16 8"/><path d="M8 15h8"/>', 16),
+  gpu: svgIcon('<rect x="4" y="6" width="16" height="12" rx="2"/><circle cx="9" cy="12" r="2"/><path d="M14 10h3M14 14h3"/>', 16),
+  ram: svgIcon('<rect x="3" y="8" width="18" height="8" rx="1.5"/><path d="M7 8v8M11 8v8M15 8v8M19 16v2M5 16v2"/>', 16),
+  storage: svgIcon('<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 11v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"/>', 16),
+  sdCard: svgIcon('<path d="M6 3h8l4 4v14H6V3Z"/><path d="M10 7v3M13 7v3"/>', 16),
+  contacts: svgIcon('<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M20 8v6M23 11h-6"/>', 16),
+  rearCamera: svgIcon('<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3Z"/><circle cx="12" cy="13" r="3"/>', 16),
+  rearVideo: svgIcon('<rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3v-4Z"/>', 16),
+  frontCamera: svgIcon('<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/>', 16),
+  secondaryCamera: svgIcon('<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="12" r="2.5"/><path d="M15 10h2"/>', 16),
+  frontVideo: svgIcon('<rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3v-4Z"/>', 16),
+  screenTech: svgIcon('<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M9 7h6M9 11h4"/>', 16),
+  screenResolution: svgIcon('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="m8 9-2 2 2 2M16 9l2 2-2 2"/>', 16),
+  screenSize: svgIcon('<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>', 16),
+  refreshRate: svgIcon('<path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/>', 16),
+  maxBrightness: svgIcon('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>', 16),
+  screenGlass: svgIcon('<path d="M12 3 4 7v5c0 5 3.5 8.5 8 10 4.5-1.5 8-5 8-10V7l-8-4Z"/>', 16),
+  batteryCapacity: svgIcon('<rect x="2" y="7" width="18" height="10" rx="2"/><path d="M22 11v2"/><path d="M6 10v4M10 10v4"/>', 16),
+  batteryType: svgIcon('<rect x="2" y="7" width="18" height="10" rx="2"/><path d="M22 11v2"/><circle cx="11" cy="12" r="2"/>', 16),
+  chargingPort: svgIcon('<rect x="7" y="9" width="10" height="6" rx="3"/><path d="M12 5v4M12 15v4"/>', 16),
+  chargingTech: svgIcon('<path d="M13 2 4 14h7l-1 8 10-12h-7l0-8Z"/>', 16),
+  security: svgIcon('<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>', 16),
+  waterResistance: svgIcon('<path d="M12 2.69 6.34 9.35a7 7 0 1 0 11.32 0L12 2.69Z"/>', 16),
+  specialFeatures: svgIcon('<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>', 16),
+  sensors: svgIcon('<circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49M7.76 16.24a6 6 0 0 1 0-8.49M19.07 4.93a10 10 0 0 1 0 14.14M4.93 19.07a10 10 0 0 1 0-14.14"/>', 16),
+  audio: svgIcon('<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>', 16),
+  network: svgIcon('<path d="M2 20h.01M7 20v-4M12 20v-8M17 20V8M22 20V4"/>', 16),
+  sim: svgIcon('<path d="M6 3h9l5 5v13H6V3Z"/><rect x="9" y="11" width="6" height="6" rx="1"/>', 16),
+  wifi: svgIcon('<path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><path d="M12 20h.01"/>', 16),
+  gps: svgIcon('<path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10Z"/><circle cx="12" cy="11" r="2"/>', 16),
+  bluetooth: svgIcon('<path d="m7 7 10 10-5 5V2l5 5L7 17"/>', 16),
+  nfc: svgIcon('<rect x="5" y="4" width="14" height="16" rx="2"/><path d="M9 9a4 4 0 0 1 6 0M10.5 12a2 2 0 0 1 3 0"/>', 16),
+  ports: svgIcon('<path d="M12 2v7M9 5h6M7 9h10v4a5 5 0 0 1-10 0V9Z"/>', 16),
+  designStyle: svgIcon('<rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 6h2"/>', 16),
+  material: svgIcon('<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>', 16),
+  dimensions: svgIcon('<path d="M21 6H3v12h18V6Z"/><path d="M7 6v4M11 6v2M15 6v4M19 6v2"/>', 16),
+  weight: svgIcon('<path d="M6 9h12l2 12H4L6 9Z"/><path d="M9 9a3 3 0 0 1 6 0"/>', 16),
+  releaseDate: svgIcon('<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>', 16),
 };
 
 const DETAIL_SPEC_GROUPS = [
   {
-    key: "display",
-    titleKey: "modal.group.display",
-    fields: [
-      { key: "screenSize", labelKey: "modal.spec.screenSize" },
-      { key: "screenTech", labelKey: "modal.spec.screenTech" },
-      { key: "screenResolution", labelKey: "modal.spec.screenResolution" },
-    ],
-    legacyFallback: (specs) =>
-      specs.screen
-        ? [{ labelKey: "modal.spec.screenTech", value: specs.screen }]
-        : [],
-  },
-  {
-    key: "camera",
-    titleKey: "modal.group.camera",
-    fields: [
-      { key: "rearCamera", labelKey: "modal.spec.rearCamera" },
-      { key: "rearVideo", labelKey: "modal.spec.rearVideo" },
-      { key: "frontCamera", labelKey: "modal.spec.frontCamera" },
-      { key: "secondaryCamera", labelKey: "modal.spec.secondaryCamera" },
-      { key: "frontVideo", labelKey: "modal.spec.frontVideo" },
-    ],
-    legacyFallback: (specs) =>
-      specs.camera
-        ? [{ labelKey: "modal.spec.rearCamera", value: specs.camera }]
-        : [],
-  },
-  {
-    key: "performance",
-    titleKey: "modal.group.performance",
+    key: "config",
+    titleKey: "modal.group.config",
     fields: [
       { key: "os", labelKey: "modal.spec.os" },
       { key: "chipset", labelKey: "modal.spec.chipset" },
@@ -4559,20 +4628,57 @@ const DETAIL_SPEC_GROUPS = [
       { key: "gpu", labelKey: "modal.spec.gpu" },
       { key: "ram", labelKey: "modal.spec.ram" },
       { key: "storage", labelKey: "modal.spec.storage" },
+      { key: "sdCard", labelKey: "modal.spec.sdCard" },
+      { key: "contacts", labelKey: "modal.spec.contacts" },
     ],
     legacyFallback: (specs, product) => {
       const rows = [];
       if (specs.chip) {
-        rows.push({ labelKey: "modal.spec.chipset", value: specs.chip });
+        rows.push({ key: "chipset", labelKey: "modal.spec.chipset", value: specs.chip });
       }
       const storages = (product.variants || [])
-        .map((variant) => String(variant?.storage || "").trim())
+        .map((variant) => String(variant?.storage || "").trim().replace(/(\d)(GB|TB)\b/gi, "$1 $2"))
         .filter(Boolean);
       if (storages.length) {
         rows.push({
+          key: "storage",
           labelKey: "modal.spec.storage",
           value: [...new Set(storages)].join(" / "),
         });
+      }
+      if (normalizeBrand(product.brand) === "Apple") {
+        rows.push({
+          key: "sdCard",
+          labelKey: "modal.spec.sdCard",
+          value: t("modal.notSupported"),
+        });
+      }
+      return rows;
+    },
+  },
+  {
+    key: "cameraDisplay",
+    titleKey: "modal.group.cameraDisplay",
+    fields: [
+      { key: "rearCamera", labelKey: "modal.spec.rearCamera" },
+      { key: "rearVideo", labelKey: "modal.spec.rearVideo" },
+      { key: "frontCamera", labelKey: "modal.spec.frontCamera" },
+      { key: "secondaryCamera", labelKey: "modal.spec.secondaryCamera" },
+      { key: "frontVideo", labelKey: "modal.spec.frontVideo" },
+      { key: "screenTech", labelKey: "modal.spec.screenTech" },
+      { key: "screenResolution", labelKey: "modal.spec.screenResolution" },
+      { key: "screenSize", labelKey: "modal.spec.screenSize" },
+      { key: "refreshRate", labelKey: "modal.spec.refreshRate" },
+      { key: "maxBrightness", labelKey: "modal.spec.maxBrightness" },
+      { key: "screenGlass", labelKey: "modal.spec.screenGlass" },
+    ],
+    legacyFallback: (specs) => {
+      const rows = [];
+      if (specs.camera) {
+        rows.push({ key: "rearCamera", labelKey: "modal.spec.rearCamera", value: specs.camera });
+      }
+      if (specs.screen) {
+        rows.push({ key: "screenTech", labelKey: "modal.spec.screenTech", value: specs.screen });
       }
       return rows;
     },
@@ -4582,22 +4688,38 @@ const DETAIL_SPEC_GROUPS = [
     titleKey: "modal.group.battery",
     fields: [
       { key: "batteryCapacity", labelKey: "modal.spec.batteryCapacity" },
+      { key: "batteryType", labelKey: "modal.spec.batteryType" },
       { key: "chargingPort", labelKey: "modal.spec.chargingPort" },
       { key: "chargingTech", labelKey: "modal.spec.chargingTech" },
     ],
     legacyFallback: (specs) =>
       specs.battery
-        ? [{ labelKey: "modal.spec.batteryCapacity", value: specs.battery }]
+        ? [{ key: "batteryCapacity", labelKey: "modal.spec.batteryCapacity", value: specs.battery }]
         : [],
+  },
+  {
+    key: "utilities",
+    titleKey: "modal.group.utilities",
+    fields: [
+      { key: "security", labelKey: "modal.spec.security" },
+      { key: "waterResistance", labelKey: "modal.spec.waterResistance" },
+      { key: "specialFeatures", labelKey: "modal.spec.specialFeatures" },
+      { key: "sensors", labelKey: "modal.spec.sensors" },
+      { key: "audio", labelKey: "modal.spec.audio" },
+    ],
+    legacyFallback: () => [],
   },
   {
     key: "connectivity",
     titleKey: "modal.group.connectivity",
     fields: [
-      { key: "sensors", labelKey: "modal.spec.sensors" },
+      { key: "network", labelKey: "modal.spec.network" },
+      { key: "sim", labelKey: "modal.spec.sim" },
       { key: "wifi", labelKey: "modal.spec.wifi" },
-      { key: "bluetooth", labelKey: "modal.spec.bluetooth" },
       { key: "gps", labelKey: "modal.spec.gps" },
+      { key: "bluetooth", labelKey: "modal.spec.bluetooth" },
+      { key: "nfc", labelKey: "modal.spec.nfc" },
+      { key: "ports", labelKey: "modal.spec.ports" },
     ],
     legacyFallback: () => [],
   },
@@ -4605,9 +4727,11 @@ const DETAIL_SPEC_GROUPS = [
     key: "design",
     titleKey: "modal.group.design",
     fields: [
+      { key: "designStyle", labelKey: "modal.spec.designStyle" },
+      { key: "material", labelKey: "modal.spec.material" },
       { key: "dimensions", labelKey: "modal.spec.dimensions" },
       { key: "weight", labelKey: "modal.spec.weight" },
-      { key: "material", labelKey: "modal.spec.material" },
+      { key: "releaseDate", labelKey: "modal.spec.releaseDate" },
     ],
     legacyFallback: () => [],
   },
@@ -4649,7 +4773,33 @@ function renderSpecValueHtml(lines) {
   `;
 }
 
-function renderDetailSpecSections(product) {
+function getDetailTabRows(group, product, combinedSpecs) {
+  const explicitRows = group.fields
+    .map((field) => ({
+      key: field.key,
+      labelKey: field.labelKey,
+      lines: normalizeSpecValueLines(combinedSpecs[field.key]),
+    }))
+    .filter((row) => row.lines.length > 0);
+
+  if (typeof group.legacyFallback === "function") {
+    const existingKeys = new Set(explicitRows.map((row) => row.key));
+    const fallbackRows = group
+      .legacyFallback(combinedSpecs, product)
+      .filter((row) => !existingKeys.has(row.key))
+      .map((row) => ({
+        key: row.key,
+        labelKey: row.labelKey,
+        lines: normalizeSpecValueLines(row.value),
+      }))
+      .filter((row) => row.lines.length > 0);
+    return [...explicitRows, ...fallbackRows];
+  }
+
+  return explicitRows;
+}
+
+function renderDetailSpecTabPanel(product, tabKey = activeDetailTabKey) {
   const combinedSpecs = {
     ...(product.specs && typeof product.specs === "object" ? product.specs : {}),
     ...(product.detailedSpecs && typeof product.detailedSpecs === "object"
@@ -4657,57 +4807,149 @@ function renderDetailSpecSections(product) {
       : {}),
   };
 
-  const renderedGroups = DETAIL_SPEC_GROUPS.map((group) => {
-    let rows = group.fields
-      .map((field) => ({
-        labelKey: field.labelKey,
-        lines: normalizeSpecValueLines(combinedSpecs[field.key]),
-      }))
-      .filter((row) => row.lines.length > 0);
+  const group =
+    DETAIL_SPEC_GROUPS.find((item) => item.key === tabKey) ||
+    DETAIL_SPEC_GROUPS[0];
+  const rows = getDetailTabRows(group, product, combinedSpecs);
 
-    if (rows.length === 0 && typeof group.legacyFallback === "function") {
-      rows = group
-        .legacyFallback(combinedSpecs, product)
-        .map((row) => ({
-          labelKey: row.labelKey,
-          lines: normalizeSpecValueLines(row.value),
-        }))
-        .filter((row) => row.lines.length > 0);
-    }
-
-    if (rows.length === 0) return "";
-
+  if (rows.length === 0) {
     return `
-      <section class="spec-group-card" aria-label="${escapeHtml(t(group.titleKey))}">
+      <section class="spec-tab-panel spec-group-card" role="tabpanel" id="modal-tabpanel-${escapeHtml(group.key)}" aria-labelledby="modal-tab-${escapeHtml(group.key)}">
         <header class="spec-group-header">
           <span class="spec-group-icon">${DETAIL_SPEC_GROUP_ICONS[group.key] || ""}</span>
           <h3 class="spec-group-title">${escapeHtml(t(group.titleKey))}</h3>
         </header>
-        <div class="spec-table" role="table">
-          ${rows
-            .map(
-              (row) => `
-                <div class="spec-table-row" role="row">
-                  <div class="spec-row-label" role="rowheader">${escapeHtml(t(row.labelKey))}</div>
-                  <div class="spec-row-value" role="cell">${renderSpecValueHtml(row.lines)}</div>
-                </div>
-              `,
-            )
-            .join("")}
+        <div class="p-6 text-center text-sm text-slate-500 dark:text-slate-400">
+          ${escapeHtml(t("modal.tabUpdating"))}
         </div>
       </section>
     `;
-  }).filter(Boolean);
-
-  if (renderedGroups.length === 0) {
-    return `
-      <div class="spec-group-card p-5 text-center text-sm text-slate-500 dark:text-slate-400">
-        ${escapeHtml(t("modal.updating"))}
-      </div>
-    `;
   }
 
-  return `<div class="spec-groups-container">${renderedGroups.join("")}</div>`;
+  return `
+    <section class="spec-tab-panel spec-group-card" role="tabpanel" id="modal-tabpanel-${escapeHtml(group.key)}" aria-labelledby="modal-tab-${escapeHtml(group.key)}">
+      <header class="spec-group-header">
+        <span class="spec-group-icon">${DETAIL_SPEC_GROUP_ICONS[group.key] || ""}</span>
+        <h3 class="spec-group-title">${escapeHtml(t(group.titleKey))}</h3>
+      </header>
+      <div class="spec-table" role="table">
+        ${rows
+          .map(
+            (row) => `
+              <div class="spec-table-row" role="row">
+                <div class="spec-row-label-wrap" role="rowheader">
+                  <span class="spec-row-icon">${DETAIL_FIELD_ICONS[row.key] || ""}</span>
+                  <span class="spec-row-label">${escapeHtml(t(row.labelKey))}</span>
+                </div>
+                <div class="spec-row-value" role="cell">${renderSpecValueHtml(row.lines)}</div>
+              </div>
+            `,
+          )
+          .join("")}
+      </div>
+    </section>
+  `;
+}
+
+// Legacy alias kept for compatibility with external callers/tests
+function renderDetailSpecSections(product) {
+  return renderDetailSpecTabPanel(product, activeDetailTabKey);
+}
+
+function syncDetailTabsScrollUI() {
+  const shell = document.getElementById("modal-tabs-shell");
+  const track = document.getElementById("modal-tabs-track");
+  const prevBtn = document.getElementById("modal-tabs-prev");
+  const nextBtn = document.getElementById("modal-tabs-next");
+  if (!shell || !track) return;
+
+  const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+  const hasLeft = track.scrollLeft > 8;
+  const hasRight = maxScroll - track.scrollLeft > 8;
+  shell.classList.toggle("has-overflow-right", hasRight);
+  prevBtn?.classList.toggle("hidden", !hasLeft);
+  nextBtn?.classList.toggle("hidden", !hasRight);
+}
+
+function updateDetailTabIndicator(centerActive = false) {
+  const track = document.getElementById("modal-tabs-track");
+  const indicator = document.getElementById("modal-tab-indicator");
+  if (!track || !indicator) return;
+
+  const activeBtn = track.querySelector(`[data-detail-tab="${activeDetailTabKey}"]`);
+  if (!(activeBtn instanceof HTMLElement)) {
+    indicator.style.opacity = "0";
+    return;
+  }
+
+  if (centerActive) {
+    activeBtn.scrollIntoView({
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "auto"
+        : "smooth",
+      inline: "center",
+      block: "nearest",
+    });
+  }
+
+  const left = activeBtn.offsetLeft;
+  const width = activeBtn.offsetWidth;
+  indicator.style.opacity = "1";
+  indicator.style.transform = `translate3d(${left}px, 0, 0) scaleX(${width / 100})`;
+  syncDetailTabsScrollUI();
+}
+
+function renderDetailTabsNav() {
+  const track = document.getElementById("modal-tabs-track");
+  if (!track) return;
+
+  const titleEl = document.getElementById("detail-modal-title");
+  if (titleEl) titleEl.textContent = t("modal.title");
+
+  let indicator = document.getElementById("modal-tab-indicator");
+  const tabsHtml = DETAIL_SPEC_GROUPS.map((group) => {
+    const isActive = group.key === activeDetailTabKey;
+    return `
+      <button
+        type="button"
+        role="tab"
+        id="modal-tab-${escapeHtml(group.key)}"
+        data-detail-tab="${escapeHtml(group.key)}"
+        aria-selected="${isActive}"
+        aria-controls="modal-tabpanel-${escapeHtml(group.key)}"
+        class="detail-modal-tab-btn${isActive ? " is-active" : ""}"
+      >
+        <span class="detail-modal-tab-icon">${DETAIL_SPEC_GROUP_ICONS[group.key] || ""}</span>
+        <span>${escapeHtml(t(group.titleKey))}</span>
+      </button>
+    `;
+  }).join("");
+
+  track.innerHTML = `${tabsHtml}<div id="modal-tab-indicator" class="detail-modal-tab-indicator" aria-hidden="true"></div>`;
+  indicator = document.getElementById("modal-tab-indicator");
+
+  track.querySelectorAll("[data-detail-tab]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const nextKey = btn.dataset.detailTab;
+      if (!nextKey || nextKey === activeDetailTabKey) return;
+      activeDetailTabKey = nextKey;
+      track.querySelectorAll("[data-detail-tab]").forEach((tabBtn) => {
+        const active = tabBtn.dataset.detailTab === activeDetailTabKey;
+        tabBtn.classList.toggle("is-active", active);
+        tabBtn.setAttribute("aria-selected", String(active));
+      });
+      const product = allProducts.find((item) => item.id === currentDetailProductId);
+      const modalBody = document.getElementById("modal-body");
+      const modalScrollContent = document.getElementById("modal-scroll-content");
+      if (product && modalBody) {
+        modalBody.innerHTML = renderDetailSpecTabPanel(product, activeDetailTabKey);
+      }
+      if (modalScrollContent) modalScrollContent.scrollTop = 0;
+      updateDetailTabIndicator(true);
+    });
+  });
+
+  window.requestAnimationFrame(() => updateDetailTabIndicator(false));
 }
 
 function closeDetailModal() {
@@ -4732,7 +4974,7 @@ function closeDetailModal() {
 
   const duration = window.matchMedia("(prefers-reduced-motion: reduce)").matches
     ? 0
-    : 200;
+    : 220;
 
   if (duration === 0) {
     finishClosing();
@@ -4747,16 +4989,22 @@ function closeDetailModal() {
 window.selectModalVariant = function (productId, variantIdx) {
   selectedVariantIndex[productId] = variantIdx;
   renderProducts();
-  openDetailModal(productId, false);
+  openDetailModal(productId, false, true);
 };
 
-window.openDetailModal = function (productId, resetScroll = true) {
+window.openDetailModal = function (productId, resetScroll = true, preserveTab = false) {
   const product = allProducts.find((p) => p.id === productId);
   const modal = document.getElementById("detail-modal");
   if (!product || !modal) return;
   if (detailModalCloseTimer !== null) {
     window.clearTimeout(detailModalCloseTimer);
     detailModalCloseTimer = null;
+  }
+  const switchingProduct = currentDetailProductId !== product.id;
+  if (!preserveTab && switchingProduct) {
+    activeDetailTabKey = "config";
+  } else if (!preserveTab) {
+    activeDetailTabKey = "config";
   }
   closeTransientLayers("detail");
   currentDetailProductId = product.id;
@@ -4777,6 +5025,10 @@ window.openDetailModal = function (productId, resetScroll = true) {
   const modalBrand = document.getElementById("modal-brand");
   const modalName = document.getElementById("modal-name");
   const modalHeaderImage = document.getElementById("modal-header-image");
+  const modalProductGlow = document.getElementById("modal-product-glow");
+  const modalSummaryStorage = document.getElementById("modal-summary-storage");
+  const modalSummaryPrice = document.getElementById("modal-summary-price");
+  const modalSummaryControls = document.getElementById("modal-summary-controls");
   const modalBody = document.getElementById("modal-body");
   const modalScrollContent = document.getElementById("modal-scroll-content");
 
@@ -4794,111 +5046,72 @@ window.openDetailModal = function (productId, resetScroll = true) {
       modalHeaderImage.src = fallbackPhoneSvg;
     };
   }
-  if (modalBody) {
-    const variantSwitcherHtml =
+  if (modalProductGlow) {
+    modalProductGlow.style.setProperty(
+      "--product-glow",
+      selectedColor ? getColorRgba(selectedColor.hex, 0.38) : "transparent",
+    );
+  }
+  if (modalSummaryStorage) {
+    const storageText = String(currentVariant.storage || "").trim();
+    modalSummaryStorage.textContent = storageText;
+    modalSummaryStorage.classList.toggle("hidden", !storageText);
+  }
+  if (modalSummaryPrice) {
+    modalSummaryPrice.textContent = currentVariant.price
+      ? formatPriceByLang(currentVariant.price)
+      : "";
+  }
+  if (modalSummaryControls) {
+    const variantPills =
       variants.length > 1
-        ? `
-          <div class="mt-2 flex flex-wrap gap-1.5">
-            ${variants
-              .map((variant, idx) => {
-                const isSelected = idx === activeIdx;
-                const btnClass = isSelected
-                  ? "bg-blue-600 text-white border-blue-600 shadow-sm"
-                  : "bg-white/80 text-slate-800 border-slate-200 hover:border-blue-400 dark:bg-slate-900/90 dark:text-slate-100 dark:border-blue-500/25";
-                return `
-                  <button
-                    type="button"
-                    onclick="selectModalVariant('${escapeHtml(product.id)}', ${idx})"
-                    class="px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-all cursor-pointer ${btnClass}"
-                  >${escapeHtml(variant.storage)}</button>
-                `;
-              })
-              .join("")}
-          </div>
-        `
+        ? variants
+            .map((variant, idx) => {
+              const isSelected = idx === activeIdx;
+              const btnClass = isSelected
+                ? "bg-blue-600 text-white border-blue-600"
+                : "bg-white/90 text-slate-700 border-slate-200 hover:border-blue-400 dark:bg-slate-800/90 dark:text-slate-200 dark:border-blue-500/25";
+              return `
+                <button
+                  type="button"
+                  onclick="selectModalVariant('${escapeHtml(product.id)}', ${idx})"
+                  class="px-2 py-0.5 rounded-md text-[10px] font-bold border transition-all cursor-pointer ${btnClass}"
+                >${escapeHtml(variant.storage)}</button>
+              `;
+            })
+            .join("")
         : "";
 
-    modalBody.innerHTML = `
-      <div class="flex items-center gap-3 sm:gap-4 p-3 sm:p-4 rounded-2xl bg-slate-50/80 dark:bg-slate-900/70 border border-slate-200/80 dark:border-blue-500/20">
-        <div class="modal-product-image-wrap relative w-20 h-20 sm:w-28 sm:h-28 shrink-0">
-          <div
-            class="modal-product-glow"
-            style="--product-glow: ${selectedColor ? getColorRgba(selectedColor.hex, 0.38) : "transparent"}"
-            aria-hidden="true"
-          ></div>
-          <div class="absolute inset-1.5 z-10 rounded-xl bg-white/95 p-2 flex items-center justify-center shadow-sm">
-            <img src="${escapeHtml(modalImageSrc)}" alt="${escapeHtml(product.name)}" onerror="this.onerror=null; this.src='${fallbackPhoneSvg}';" class="w-full h-full object-contain" />
-          </div>
+    const colorSwatches = productColors.length
+      ? `
+        <div class="inline-flex items-center gap-1.5" role="group" aria-label="${escapeHtml(t("modal.chooseColor"))}">
+          ${productColors
+            .map(
+              (color) => `
+                <button
+                  type="button"
+                  class="modal-color-swatch !w-4 !h-4${color.index === selectedColor.index ? " is-active" : ""}"
+                  style="--swatch-color: ${color.hex}"
+                  data-color-index="${color.index}"
+                  title="${escapeHtml(translateProductColorName(color.name))}"
+                  aria-label="${escapeHtml(translateProductColorName(color.name))}"
+                  aria-pressed="${color.index === selectedColor.index}"
+                  onclick="selectProductColor('${escapeHtml(product.id)}', ${color.index})"
+                ></button>
+              `,
+            )
+            .join("")}
+          <span id="modal-selected-color" class="text-[11px] font-semibold text-slate-600 dark:text-slate-300">${escapeHtml(translateProductColorName(selectedColor.name))}</span>
         </div>
-        <div class="min-w-0 flex-1 text-left">
-          <div class="flex flex-wrap items-center gap-2 mb-1">
-            <span class="inline-block px-2.5 py-0.5 rounded-md text-[10px] sm:text-xs font-bold bg-blue-600 text-white">
-              ${escapeHtml(t("modal.version"))} ${escapeHtml(currentVariant.storage || "")}
-            </span>
-            ${
-              currentVariant.discount
-                ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-rose-500/15 text-rose-600 dark:text-rose-300">${escapeHtml(currentVariant.discount)}</span>`
-                : ""
-            }
-          </div>
-          <div class="flex flex-wrap items-baseline gap-2">
-            <div class="text-lg sm:text-2xl font-extrabold text-red-600 dark:text-rose-400">
-              ${formatPriceByLang(currentVariant.price || 0)}
-            </div>
-            ${
-              currentVariant.oldPrice
-                ? `<div class="text-xs text-slate-400 line-through">${formatPriceByLang(currentVariant.oldPrice)}</div>`
-                : ""
-            }
-          </div>
-          ${variantSwitcherHtml}
-          ${
-            productColors.length
-              ? `
-                <div class="mt-2.5">
-                  <p class="text-[11px] sm:text-xs font-medium text-slate-600 dark:text-slate-300">
-                    ${escapeHtml(t("modal.color"))}
-                    <span id="modal-selected-color" class="font-bold text-slate-900 dark:text-white">${escapeHtml(translateProductColorName(selectedColor.name))}</span>
-                  </p>
-                  <div
-                    class="modal-color-options mt-1.5 flex flex-wrap items-center gap-2"
-                    role="group"
-                    aria-label="${escapeHtml(t("modal.chooseColor"))}"
-                  >
-                    ${productColors
-                      .map(
-                        (color) => `
-                          <button
-                            type="button"
-                            class="modal-color-swatch${color.index === selectedColor.index ? " is-active" : ""}"
-                            style="--swatch-color: ${color.hex}"
-                            data-color-index="${color.index}"
-                            title="${escapeHtml(translateProductColorName(color.name))}"
-                            aria-label="${escapeHtml(translateProductColorName(color.name))}"
-                            aria-pressed="${color.index === selectedColor.index}"
-                            onclick="selectProductColor('${escapeHtml(product.id)}', ${color.index})"
-                          ></button>
-                        `,
-                      )
-                      .join("")}
-                  </div>
-                </div>
-              `
-              : ""
-          }
-        </div>
-      </div>
+      `
+      : "";
 
-      ${renderDetailSpecSections(product)}
-    `;
+    modalSummaryControls.innerHTML = `${variantPills}${colorSwatches}`;
+  }
 
-    const modalProductImage = modalBody.querySelector(
-      ".modal-product-image-wrap img",
-    );
-    if (modalProductImage) {
-      modalProductImage.src = modalImageSrc;
-      modalProductImage.alt = product.name;
-    }
+  renderDetailTabsNav();
+  if (modalBody) {
+    modalBody.innerHTML = renderDetailSpecTabPanel(product, activeDetailTabKey);
   }
 
   const wasHidden = modal.classList.contains("hidden");
@@ -4910,10 +5123,12 @@ window.openDetailModal = function (productId, resetScroll = true) {
     window.requestAnimationFrame(() => {
       if (!modal.classList.contains("hidden")) {
         modal.classList.add("is-open");
+        updateDetailTabIndicator(false);
       }
     });
   } else {
     modal.classList.add("is-open");
+    updateDetailTabIndicator(false);
   }
   if (resetScroll && modalScrollContent) modalScrollContent.scrollTop = 0;
 };
@@ -4925,18 +5140,18 @@ window.selectProductColor = function (productId, colorIndex) {
   const selectedColor = getProductColors(product).find(
     (color) => color.index === colorIndex,
   );
-  const modalBody = document.getElementById("modal-body");
-  if (!selectedColor || !modalBody) return;
+  const summary = document.getElementById("modal-product-summary");
+  if (!selectedColor || !summary) return;
 
   selectedColorIndex[product.id] = selectedColor.index;
-  const selectedColorLabel = modalBody.querySelector("#modal-selected-color");
+  const selectedColorLabel = summary.querySelector("#modal-selected-color");
   if (selectedColorLabel) {
     selectedColorLabel.textContent = translateProductColorName(
       selectedColor.name,
     );
   }
 
-  const glow = modalBody.querySelector(".modal-product-glow");
+  const glow = document.getElementById("modal-product-glow");
   if (glow) {
     glow.style.setProperty(
       "--product-glow",
@@ -4945,18 +5160,12 @@ window.selectProductColor = function (productId, colorIndex) {
   }
 
   const nextImageSrc = selectedColor.image || product.image;
-  const modalProductImage = modalBody.querySelector(
-    ".modal-product-image-wrap img",
-  );
-  if (modalProductImage) {
-    modalProductImage.src = nextImageSrc;
-  }
   const modalHeaderImage = document.getElementById("modal-header-image");
   if (modalHeaderImage) {
     modalHeaderImage.src = nextImageSrc;
   }
 
-  modalBody.querySelectorAll(".modal-color-swatch").forEach((button) => {
+  summary.querySelectorAll(".modal-color-swatch").forEach((button) => {
     const isSelected =
       Number(button.dataset.colorIndex) === selectedColor.index;
     button.classList.toggle("is-active", isSelected);
@@ -5033,6 +5242,35 @@ function initModalEvents() {
 
   if (closeBtn) closeBtn.addEventListener("click", closeModal);
   if (closeBottomBtn) closeBottomBtn.addEventListener("click", closeModal);
+
+  const tabsTrack = document.getElementById("modal-tabs-track");
+  const tabsPrev = document.getElementById("modal-tabs-prev");
+  const tabsNext = document.getElementById("modal-tabs-next");
+  if (tabsTrack) {
+    tabsTrack.addEventListener("scroll", syncDetailTabsScrollUI, {
+      passive: true,
+    });
+    window.addEventListener(
+      "resize",
+      () => {
+        if (!modal.classList.contains("hidden")) {
+          updateDetailTabIndicator(false);
+        }
+      },
+      { passive: true },
+    );
+  }
+  if (tabsPrev && tabsTrack) {
+    tabsPrev.addEventListener("click", () => {
+      tabsTrack.scrollBy({ left: -180, behavior: "smooth" });
+    });
+  }
+  if (tabsNext && tabsTrack) {
+    tabsNext.addEventListener("click", () => {
+      tabsTrack.scrollBy({ left: 180, behavior: "smooth" });
+    });
+  }
+
   modal.addEventListener("click", (e) => {
     if (e.target === modal) closeModal();
   });
