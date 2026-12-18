@@ -6,6 +6,24 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0, viewport-fit=cover"
     />
+    <meta
+      name="description"
+      content="Tra cứu thông số kỹ thuật chi tiết, tin tức công nghệ và cập nhật giá tham khảo điện thoại tại thị trường Việt Nam."
+    />
+    <meta id="meta-theme-color" name="theme-color" content="#f8fafc" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <meta name="apple-mobile-web-app-title" content="Thanh Wind" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="/assets/icons/apple-touch-icon.png"
+    />
     <script>
       (() => {
         let savedTheme = null;
@@ -22,14 +40,22 @@
         } catch (error) {
           savedTheme = "light";
         }
-        document.documentElement.classList.toggle(
-          "dark",
-          savedTheme === "dark",
-        );
+        const isDark = savedTheme === "dark";
+        document.documentElement.classList.toggle("dark", isDark);
+        const themeMeta = document.getElementById("meta-theme-color");
+        if (themeMeta) {
+          themeMeta.setAttribute("content", isDark ? "#020617" : "#f8fafc");
+        }
       })();
     </script>
     <title data-i18n="site.title">Thanh Wind - Danh mục Công nghệ</title>
-    <link rel="icon" type="image/png" href="assets/images/logo.png" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="192x192"
+      href="assets/icons/icon-192.png"
+    />
+    <link rel="alternate icon" type="image/png" href="assets/images/logo.png" />
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -191,6 +217,29 @@
         </nav>
 
         <div class="header-tools ml-auto md:ml-0 flex items-center gap-2">
+          <button
+            id="header-pwa-install-btn"
+            type="button"
+            aria-label="Cài đặt ứng dụng"
+            data-i18n-aria-label="pwa.install"
+            class="pwa-header-install-btn hidden items-center gap-1.5 h-10 px-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold shadow-sm shadow-blue-600/20 active:scale-95 transition-all duration-200"
+          >
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              class="w-4 h-4 shrink-0"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M12 3v12"></path>
+              <path d="m7 10 5 5 5-5"></path>
+              <path d="M5 21h14"></path>
+            </svg>
+            <span data-i18n="pwa.install">Cài đặt ứng dụng</span>
+          </button>
           <button
             id="theme-toggle-btn"
             type="button"
@@ -399,6 +448,29 @@
         </div>
 
         <div class="mobile-menu-controls">
+          <button
+            id="mobile-pwa-install-btn"
+            type="button"
+            aria-label="Cài đặt ứng dụng"
+            data-i18n-aria-label="pwa.install"
+            class="mobile-menu-install-btn"
+          >
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              class="w-5 h-5 shrink-0"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M12 3v12"></path>
+              <path d="m7 10 5 5 5-5"></path>
+              <path d="M5 21h14"></path>
+            </svg>
+            <span data-i18n="pwa.install">Cài đặt ứng dụng</span>
+          </button>
           <button
             id="mobile-account-toggle"
             type="button"
@@ -1151,6 +1223,161 @@
         </div>
       </div>
     </footer>
+
+    <!-- Thanh điều hướng đáy chuẩn App trên Điện thoại (< 768px) -->
+    <nav
+      id="mobile-bottom-nav"
+      aria-label="Điều hướng nhanh dưới đáy"
+      data-i18n-aria-label="nav.bottomNavLabel"
+      class="mobile-bottom-nav fixed left-0 right-0 bottom-0 z-[48] md:hidden"
+    >
+      <div class="mobile-bottom-nav-grid">
+        <button
+          type="button"
+          data-bottom-nav="home"
+          class="mobile-bottom-nav-btn is-active"
+        >
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            class="mobile-bottom-nav-icon"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.9"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="m3 10.5 9-7 9 7"></path>
+            <path d="M5 9.5V20h14V9.5"></path>
+          </svg>
+          <span data-i18n="nav.home">Trang chủ</span>
+        </button>
+
+        <button
+          type="button"
+          data-bottom-nav="search"
+          class="mobile-bottom-nav-btn"
+        >
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            class="mobile-bottom-nav-icon"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.9"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m20 20-4-4"></path>
+          </svg>
+          <span data-i18n="search.title">Tìm kiếm</span>
+        </button>
+
+        <button
+          type="button"
+          data-bottom-nav="brands"
+          class="mobile-bottom-nav-btn"
+        >
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            class="mobile-bottom-nav-icon"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.9"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <rect x="3" y="3" width="7.5" height="7.5" rx="2"></rect>
+            <rect x="13.5" y="3" width="7.5" height="7.5" rx="2"></rect>
+            <rect x="3" y="13.5" width="7.5" height="7.5" rx="2"></rect>
+            <rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"></rect>
+          </svg>
+          <span data-i18n="nav.brandsShort">Hãng</span>
+        </button>
+
+        <button
+          type="button"
+          data-bottom-nav="menu"
+          class="mobile-bottom-nav-btn"
+        >
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            class="mobile-bottom-nav-icon"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.9"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M4 7h16"></path>
+            <path d="M4 12h16"></path>
+            <path d="M4 17h16"></path>
+          </svg>
+          <span data-i18n="nav.menuShort">Menu</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Popup hướng dẫn cài đặt ứng dụng (iOS Safari / trình duyệt di động) -->
+    <div
+      id="pwa-install-guide-modal"
+      data-pause-background-effects
+      class="notice-modal-backdrop fixed inset-0 z-[105] hidden items-center justify-center bg-slate-950/55 p-4 backdrop-blur-md"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="pwa-guide-title"
+      aria-describedby="pwa-guide-desc"
+    >
+      <div
+        class="notice-modal-panel modal-glass-panel relative w-[92%] max-w-sm rounded-[26px] p-5 sm:p-6 shadow-2xl"
+      >
+        <button
+          id="close-pwa-guide-btn"
+          type="button"
+          aria-label="Đóng hướng dẫn"
+          data-i18n-aria-label="account.close"
+          class="absolute right-3 top-3 z-20 inline-flex h-10 w-10 min-w-[40px] min-h-[40px] items-center justify-center rounded-full bg-slate-100/90 dark:bg-slate-900/85 text-2xl font-bold leading-none text-slate-600 transition hover:bg-slate-200 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-blue-950/90 dark:hover:text-white"
+        >
+          &times;
+        </button>
+
+        <div class="relative z-10 flex flex-col items-center text-center pt-1">
+          <img
+            src="assets/icons/icon-192.png"
+            alt="Thanh Wind"
+            class="w-14 h-14 rounded-2xl object-contain shadow-md"
+          />
+
+          <h2
+            id="pwa-guide-title"
+            data-i18n="pwa.install"
+            class="mt-3.5 text-lg font-extrabold text-slate-900 dark:text-white"
+          >
+            Cài đặt ứng dụng
+          </h2>
+
+          <p
+            id="pwa-guide-desc"
+            class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-200"
+          >
+            Trên Safari: nhấn <strong>Chia sẻ</strong> → chọn
+            <strong>Thêm vào MH chính</strong> → nhấn <strong>Thêm</strong>.
+          </p>
+
+          <button
+            id="confirm-pwa-guide-btn"
+            type="button"
+            data-i18n="phones.noticeConfirm"
+            class="mt-5 min-h-[44px] w-full rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-bold text-white shadow-md shadow-blue-600/20 transition hover:bg-blue-500 active:scale-[0.98]"
+          >
+            Đã hiểu
+          </button>
+        </div>
+      </div>
+    </div>
 
     <!-- Liên kết tệp JavaScript xử lý dữ liệu -->
     <script src="js/theme-effects.js"></script>

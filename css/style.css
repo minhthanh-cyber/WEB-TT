@@ -30,11 +30,15 @@
 html {
   font-size: 18px;
   overflow-x: hidden;
+  overscroll-behavior-y: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
   font-family: var(--font-sf-pro);
   overflow-x: hidden;
+  overscroll-behavior-y: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
 button,
@@ -42,6 +46,35 @@ a,
 select,
 [role="button"] {
   touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+nav,
+header,
+.brand-btn,
+.detail-modal-tab-btn,
+.mobile-bottom-nav,
+.mobile-menu-link,
+.mobile-menu-brand-item,
+.apple-search-quick-item {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Cho phép bôi đen / sao chép tên máy, giá tham khảo, bảng thông số & bài viết */
+.product-card h3,
+#modal-name,
+.detail-modal-product-name,
+.detail-modal-price-value,
+.spec-table,
+.spec-row-label,
+.spec-row-value,
+#news-modal-content,
+input,
+textarea {
+  -webkit-user-select: text;
+  user-select: text;
 }
 
 button:not(:disabled),
@@ -62,6 +95,10 @@ button:not(:disabled):active,
 select:not(:disabled):active,
 [role="button"]:active {
   transform: scale(0.95);
+}
+
+.header-tools > #header-pwa-install-btn {
+  order: 0;
 }
 
 .header-tools > #theme-toggle-btn {
@@ -122,9 +159,21 @@ html.dark .lang-menu button.is-current {
 }
 
 @media (max-width: 767.98px) {
+  .header-tools > #header-pwa-install-btn,
   .header-tools > .header-language-control,
   .header-tools > #account-toggle {
-    display: none;
+    display: none !important;
+  }
+
+  /* Giảm chồng lớp backdrop-filter trên danh sách 120+ thẻ máy ở điện thoại */
+  .product-card.lg-glass {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: rgba(255, 255, 255, 0.94);
+  }
+
+  html.dark .product-card.lg-glass {
+    background: rgba(15, 23, 42, 0.9);
   }
 
   .header-tools > #theme-toggle-btn {
@@ -2060,7 +2109,7 @@ html.effects-paused .shooting-star {
   animation-play-state: paused !important;
 }
 
-/* Responsive mobile: safe area, 19.5:9 and 16:9 */
+/* Responsive mobile: safe area, Bottom Navigation Bar & PWA Install Controls */
 header {
   padding-top: env(safe-area-inset-top, 0px);
 }
@@ -2071,6 +2120,91 @@ footer {
 
 #back-to-top {
   margin-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.mobile-menu-install-btn {
+  display: flex;
+  width: 100%;
+  min-height: 46px;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.75rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: 0.85rem;
+  font-weight: 700;
+  color: #ffffff;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.25);
+}
+
+.mobile-menu-install-btn.hidden {
+  display: none !important;
+}
+
+.mobile-menu-install-btn:hover {
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+}
+
+.mobile-bottom-nav {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  background: rgba(255, 255, 255, 0.92);
+  border-top: 1px solid rgba(226, 232, 240, 0.92);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  backdrop-filter: blur(18px) saturate(145%);
+  box-shadow: 0 -8px 26px rgba(15, 23, 42, 0.08);
+}
+
+html.dark .mobile-bottom-nav {
+  background: rgba(11, 18, 35, 0.92);
+  border-top-color: rgba(59, 130, 246, 0.22);
+  box-shadow: 0 -10px 30px rgba(2, 6, 23, 0.55);
+}
+
+.mobile-bottom-nav-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: stretch;
+  max-width: 32rem;
+  margin: 0 auto;
+}
+
+.mobile-bottom-nav-btn {
+  min-height: 54px;
+  padding: 0.35rem 0.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.18rem;
+  font-size: 0.64rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #64748b;
+  cursor: pointer;
+}
+
+html.dark .mobile-bottom-nav-btn {
+  color: #94a3b8;
+}
+
+.mobile-bottom-nav-btn.is-active {
+  color: #2563eb;
+}
+
+html.dark .mobile-bottom-nav-btn.is-active {
+  color: #60a5fa;
+}
+
+.mobile-bottom-nav-icon {
+  width: 1.2rem;
+  height: 1.2rem;
+  flex-shrink: 0;
+}
+
+@media (max-width: 767.98px) {
+  footer {
+    padding-bottom: calc(4.1rem + env(safe-area-inset-bottom, 0px));
+  }
 }
 
 @media (max-width: 480px) and (min-height: 780px) {

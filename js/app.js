@@ -48,9 +48,15 @@ const TRANSLATIONS = {
     "nav.openMenu": "Mở menu điều hướng",
     "nav.closeMenu": "Đóng menu điều hướng",
     "nav.mobileMenuLabel": "Menu điều hướng trên điện thoại",
+    "nav.bottomNavLabel": "Điều hướng nhanh dưới đáy",
+    "nav.brandsShort": "Hãng",
+    "nav.menuShort": "Menu",
     "nav.drawerSubtitle": "Danh mục điện thoại",
     "nav.brandsHeading": "Hãng điện thoại",
     "nav.backHome": "← Quay lại Trang chủ",
+    "pwa.install": "Cài đặt ứng dụng",
+    "pwa.iosGuideHtml": "Trên Safari: nhấn <strong>Chia sẻ</strong> → chọn <strong>Thêm vào MH chính</strong> → nhấn <strong>Thêm</strong>.",
+    "pwa.browserGuideHtml": "Mở menu trình duyệt <strong>(⋮)</strong> → chọn <strong>Cài đặt ứng dụng</strong> hoặc <strong>Thêm vào Màn hình chính</strong>.",
     "brands.iphone": "iPhone",
     "brands.samsung": "Samsung",
     "brands.xiaomi": "Xiaomi",
@@ -221,9 +227,15 @@ const TRANSLATIONS = {
     "nav.openMenu": "Open navigation menu",
     "nav.closeMenu": "Close navigation menu",
     "nav.mobileMenuLabel": "Mobile navigation menu",
+    "nav.bottomNavLabel": "Bottom quick navigation",
+    "nav.brandsShort": "Brands",
+    "nav.menuShort": "Menu",
     "nav.drawerSubtitle": "Phone Catalog",
     "nav.brandsHeading": "Phone Brands",
     "nav.backHome": "← Back to Home",
+    "pwa.install": "Install App",
+    "pwa.iosGuideHtml": "In Safari: tap <strong>Share</strong> → select <strong>Add to Home Screen</strong> → tap <strong>Add</strong>.",
+    "pwa.browserGuideHtml": "Open the browser menu <strong>(⋮)</strong> → select <strong>Install app</strong> or <strong>Add to Home screen</strong>.",
     "brands.iphone": "iPhone",
     "brands.samsung": "Samsung",
     "brands.xiaomi": "Xiaomi",
@@ -394,9 +406,15 @@ const TRANSLATIONS = {
     "nav.openMenu": "打开导航菜单",
     "nav.closeMenu": "关闭导航菜单",
     "nav.mobileMenuLabel": "移动端导航菜单",
+    "nav.bottomNavLabel": "底部快捷导航",
+    "nav.brandsShort": "品牌",
+    "nav.menuShort": "菜单",
     "nav.drawerSubtitle": "手机目录",
     "nav.brandsHeading": "手机品牌",
     "nav.backHome": "← 返回首页",
+    "pwa.install": "安装应用",
+    "pwa.iosGuideHtml": "在 Safari 中：点击<strong>分享</strong> → 选择<strong>添加到主屏幕</strong> → 点击<strong>添加</strong>。",
+    "pwa.browserGuideHtml": "打开浏览器菜单 <strong>(⋮)</strong> → 选择<strong>安装应用</strong>或<strong>添加到主屏幕</strong>。",
     "brands.iphone": "iPhone",
     "brands.samsung": "三星",
     "brands.xiaomi": "小米",
@@ -2241,12 +2259,38 @@ function syncOverlayScrollLock() {
     "account-modal",
     "news-modal",
     "phones-notice-modal",
+    "pwa-install-guide-modal",
   ];
   const anyOpen = overlayIds.some((id) => {
     const el = document.getElementById(id);
     return el && !el.classList.contains("hidden");
   });
   setDetailModalScrollLock(anyOpen);
+}
+
+function syncMobileBottomNav(overrideKey = "") {
+  const buttons = document.querySelectorAll(
+    "#mobile-bottom-nav [data-bottom-nav]",
+  );
+  if (!buttons.length) return;
+
+  let activeKey = overrideKey;
+  if (!activeKey) {
+    const searchOpen =
+      !document.getElementById("search-modal")?.classList.contains("hidden");
+    const menuOpen =
+      !document.getElementById("mobile-menu-panel")?.classList.contains("hidden");
+    if (menuOpen) activeKey = "menu";
+    else if (searchOpen) activeKey = "search";
+    else if (selectedBrand !== "ALL") activeKey = "brands";
+    else activeKey = "home";
+  }
+
+  buttons.forEach((btn) => {
+    const isActive = btn.dataset.bottomNav === activeKey;
+    btn.classList.toggle("is-active", isActive);
+    btn.setAttribute("aria-current", isActive ? "true" : "false");
+  });
 }
 
 function closeTransientLayers(except = "") {
@@ -2312,8 +2356,15 @@ function closeTransientLayers(except = "") {
     detailModal?.classList.add("hidden");
   }
 
+  const pwaGuideModal = document.getElementById("pwa-install-guide-modal");
+  if (except !== "pwa-guide") {
+    pwaGuideModal?.classList.remove("is-open", "is-closing", "flex");
+    pwaGuideModal?.classList.add("hidden");
+  }
+
   syncOverlayScrollLock();
   syncBackgroundEffectsPause();
+  syncMobileBottomNav();
 }
 
 function applyTranslations() {
@@ -2386,6 +2437,7 @@ function setLanguage(language) {
   renderBrandButtons();
   renderMobileDrawerBrands();
   renderProducts();
+  syncMobileBottomNav();
   renderSearchSuggestions(
     document.getElementById("search-input")?.value || "",
   );
@@ -3022,6 +3074,10 @@ function updateThemeButton() {
 function applyThemePreference() {
   const isDark = themePreference === "dark";
   document.documentElement.classList.toggle("dark", isDark);
+  const metaThemeColor = document.getElementById("meta-theme-color");
+  if (metaThemeColor) {
+    metaThemeColor.setAttribute("content", isDark ? "#020617" : "#f8fafc");
+  }
   updateThemeButton();
 }
 
@@ -3124,6 +3180,7 @@ function selectBrandWithNotice(brand, options = {}) {
   renderBrandButtons();
   renderMobileDrawerBrands();
   renderProducts();
+  syncMobileBottomNav();
 
   if (scrollToPhones) {
     document
@@ -3314,6 +3371,7 @@ function initHeaderControls() {
       mobileMenuCloseTimer = null;
       syncOverlayScrollLock();
       syncBackgroundEffectsPause();
+      syncMobileBottomNav();
       afterClose?.();
     };
 
@@ -3349,6 +3407,7 @@ function initHeaderControls() {
     mobileMenuToggle.setAttribute("aria-label", t("nav.closeMenu"));
     syncOverlayScrollLock();
     syncBackgroundEffectsPause();
+    syncMobileBottomNav("menu");
 
     window.requestAnimationFrame(() => {
       if (!mobileMenuPanel.classList.contains("hidden")) {
@@ -3420,6 +3479,7 @@ function initHeaderControls() {
     updateSearchSuggestionViewport();
     syncOverlayScrollLock();
     syncBackgroundEffectsPause();
+    syncMobileBottomNav("search");
 
     window.requestAnimationFrame(() => {
       if (!searchModal.classList.contains("hidden")) {
@@ -3452,6 +3512,7 @@ function initHeaderControls() {
       searchCloseTimer = null;
       syncOverlayScrollLock();
       syncBackgroundEffectsPause();
+      syncMobileBottomNav();
       afterClose?.();
     };
     const duration = window.matchMedia(
@@ -3780,6 +3841,42 @@ function initHeaderControls() {
       "none",
     );
   });
+
+  // Thanh điều hướng đáy trên điện thoại (< 768px)
+  const bottomNav = document.getElementById("mobile-bottom-nav");
+  if (bottomNav) {
+    bottomNav.addEventListener("click", (event) => {
+      const target = event.target instanceof Element ? event.target : null;
+      const btn = target?.closest("[data-bottom-nav]");
+      if (!(btn instanceof HTMLElement)) return;
+      const action = btn.dataset.bottomNav;
+
+      if (action === "home") {
+        resetHomeView();
+        syncMobileBottomNav("home");
+      } else if (action === "search") {
+        if (!searchModal?.classList.contains("hidden")) {
+          closeSearch();
+        } else {
+          openSearchOverlay();
+        }
+      } else if (action === "brands") {
+        closeTransientLayers();
+        if (currentView === "blank") switchView("home", false);
+        syncMobileBottomNav("brands");
+        const filterEl =
+          document.getElementById("filter-panel") ||
+          document.getElementById("phones-section");
+        filterEl?.scrollIntoView({ behavior: "smooth", block: "start" });
+      } else if (action === "menu") {
+        if (mobileMenuToggle?.getAttribute("aria-expanded") === "true") {
+          closeMobileMenu();
+        } else {
+          openMobileMenu();
+        }
+      }
+    });
+  }
 }
 
 function getHeroSlides() {
@@ -5637,12 +5734,203 @@ function initModalEvents() {
 }
 
 // ============================================================
-// 5. KHỞI TẠO ỨNG DỤNG
+// 5. CÀI ĐẶT PWA (ANDROID / iOS) & ĐĂNG KÝ SERVICE WORKER
+// ============================================================
+let deferredPwaInstallPrompt = null;
+let pwaGuideCloseTimer = null;
+
+function isRunningStandalonePwa() {
+  return (
+    window.matchMedia?.("(display-mode: standalone)").matches === true ||
+    window.navigator.standalone === true
+  );
+}
+
+function isIosDevice() {
+  const ua = window.navigator.userAgent || "";
+  return (
+    /iPad|iPhone|iPod/i.test(ua) ||
+    (window.navigator.platform === "MacIntel" &&
+      window.navigator.maxTouchPoints > 1)
+  );
+}
+
+function syncPwaInstallButtons() {
+  const mobileBtn = document.getElementById("mobile-pwa-install-btn");
+  const headerBtn = document.getElementById("header-pwa-install-btn");
+  const standalone = isRunningStandalonePwa();
+
+  if (mobileBtn) {
+    mobileBtn.classList.toggle("hidden", standalone);
+  }
+  if (headerBtn) {
+    const showDesktopInstall =
+      !standalone && (Boolean(deferredPwaInstallPrompt) || isIosDevice());
+    headerBtn.classList.toggle("hidden", !showDesktopInstall);
+    headerBtn.classList.toggle("md:inline-flex", showDesktopInstall);
+  }
+}
+
+function openPwaInstallGuideModal() {
+  const modal = document.getElementById("pwa-install-guide-modal");
+  const desc = document.getElementById("pwa-guide-desc");
+  const confirmBtn = document.getElementById("confirm-pwa-guide-btn");
+  if (!modal) return;
+
+  if (pwaGuideCloseTimer !== null) {
+    window.clearTimeout(pwaGuideCloseTimer);
+    pwaGuideCloseTimer = null;
+  }
+
+  closeTransientLayers("pwa-guide");
+  if (desc) {
+    desc.innerHTML = isIosDevice()
+      ? t("pwa.iosGuideHtml")
+      : t("pwa.browserGuideHtml");
+  }
+
+  modal.classList.remove("hidden", "is-closing");
+  modal.classList.add("flex");
+  syncOverlayScrollLock();
+  syncBackgroundEffectsPause();
+
+  window.requestAnimationFrame(() => {
+    if (!modal.classList.contains("hidden")) {
+      modal.classList.add("is-open");
+    }
+  });
+  confirmBtn?.focus({ preventScroll: true });
+}
+
+function closePwaInstallGuideModal() {
+  const modal = document.getElementById("pwa-install-guide-modal");
+  if (!modal || modal.classList.contains("hidden") || pwaGuideCloseTimer !== null) {
+    return;
+  }
+
+  const finishClosing = () => {
+    modal.classList.add("hidden");
+    modal.classList.remove("flex", "is-open", "is-closing");
+    pwaGuideCloseTimer = null;
+    syncOverlayScrollLock();
+    syncBackgroundEffectsPause();
+  };
+
+  const duration = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ? 0
+    : 200;
+
+  if (duration === 0) {
+    finishClosing();
+    return;
+  }
+
+  modal.classList.remove("is-open");
+  modal.classList.add("is-closing");
+  pwaGuideCloseTimer = window.setTimeout(finishClosing, duration);
+}
+
+async function handlePwaInstallClick() {
+  if (isRunningStandalonePwa()) {
+    syncPwaInstallButtons();
+    return;
+  }
+
+  if (deferredPwaInstallPrompt) {
+    const promptEvent = deferredPwaInstallPrompt;
+    deferredPwaInstallPrompt = null;
+    try {
+      await promptEvent.prompt();
+      await promptEvent.userChoice;
+    } catch (error) {
+      // User dismissed or prompt already consumed
+    }
+    syncPwaInstallButtons();
+    return;
+  }
+
+  openPwaInstallGuideModal();
+}
+
+function initPwaInstallControls() {
+  const mobileBtn = document.getElementById("mobile-pwa-install-btn");
+  const headerBtn = document.getElementById("header-pwa-install-btn");
+  const guideModal = document.getElementById("pwa-install-guide-modal");
+  const closeGuideBtn = document.getElementById("close-pwa-guide-btn");
+  const confirmGuideBtn = document.getElementById("confirm-pwa-guide-btn");
+
+  syncPwaInstallButtons();
+
+  window.addEventListener("beforeinstallprompt", (event) => {
+    event.preventDefault();
+    deferredPwaInstallPrompt = event;
+    syncPwaInstallButtons();
+  });
+
+  window.addEventListener("appinstalled", () => {
+    deferredPwaInstallPrompt = null;
+    syncPwaInstallButtons();
+  });
+
+  const standaloneMedia = window.matchMedia?.("(display-mode: standalone)");
+  if (standaloneMedia?.addEventListener) {
+    standaloneMedia.addEventListener("change", syncPwaInstallButtons);
+  }
+
+  mobileBtn?.addEventListener("click", () => {
+    handlePwaInstallClick();
+  });
+  headerBtn?.addEventListener("click", () => {
+    handlePwaInstallClick();
+  });
+
+  closeGuideBtn?.addEventListener("click", closePwaInstallGuideModal);
+  confirmGuideBtn?.addEventListener("click", closePwaInstallGuideModal);
+  guideModal?.addEventListener("click", (event) => {
+    if (event.target === guideModal) closePwaInstallGuideModal();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (
+      event.key === "Escape" &&
+      guideModal &&
+      !guideModal.classList.contains("hidden")
+    ) {
+      closePwaInstallGuideModal();
+    }
+  });
+}
+
+function registerPwaServiceWorker() {
+  if (!("serviceWorker" in navigator)) return;
+  const host = window.location.hostname;
+  const isLocalhost =
+    host === "localhost" || host === "127.0.0.1" || host === "[::1]";
+  if (window.location.protocol !== "https:" && !isLocalhost) return;
+
+  const register = () => {
+    navigator.serviceWorker
+      .register("/sw.js", { scope: "/" })
+      .catch((error) => {
+        console.warn("Không thể đăng ký Service Worker:", error);
+      });
+  };
+
+  if (document.readyState === "complete") {
+    register();
+  } else {
+    window.addEventListener("load", register, { once: true });
+  }
+}
+
+// ============================================================
+// 6. KHỞI TẠO ỨNG DỤNG
 // ============================================================
 async function initApp() {
   initLanguageControl();
   initTheme();
   initHeaderControls();
+  initPwaInstallControls();
+  registerPwaServiceWorker();
   const initialRoute = readViewFromLocation();
   switchView(
     initialRoute.view,
