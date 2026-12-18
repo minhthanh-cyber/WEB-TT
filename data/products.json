@@ -4191,53 +4191,1614 @@
     ]
   },
   {
-    "id": "pixel-10-pro-xl",
-    "name": "Google Pixel 10 Pro XL",
+    "id": "google-pixel-11-pro-fold",
+    "name": "Google Pixel 11 Pro Fold",
     "brand": "Google",
-    "badge": "Gemini AI",
-    "image": "assets/images/phones/google/pixel-10-pro-xl.png",
+    "series": "Pixel 11 Series",
+    "badge": "Màn hình gập",
+    "image": "assets/images/phones/google-pixel/google-pixel-11-pro-fold-olive-mau-xanh.webp",
     "highlights": [
-      "6.8\" LTPO OLED 120Hz",
-      "Chip Google Tensor G5"
+      "Màn hình trong gập 8.0\" & ngoài 6.5\" OLED 120Hz",
+      "Chip Google Tensor G6 (3nm), Gemini AI"
     ],
     "rating": 4.9,
+    "sold": "420",
+    "variants": [
+      {
+        "storage": "256GB",
+        "price": 49990000,
+        "oldPrice": 52990000,
+        "discount": "-6%"
+      },
+      {
+        "storage": "512GB",
+        "price": 54990000,
+        "oldPrice": 57990000,
+        "discount": "-5%"
+      },
+      {
+        "storage": "1TB",
+        "price": 60990000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "Màn hình trong gập 8.0\" & màn hình ngoài 6.5\" OLED 120Hz, độ sáng tối đa 3.600 nits",
+      "camera": "Chính 48MP OIS + Siêu rộng 10.5MP + Tele 10.8MP zoom quang 5x",
+      "chip": "Google Tensor G6 (3nm), RAM 16GB LPDDR5X, Android 17",
+      "battery": "4.806 mAh, sạc nhanh có dây + sạc không dây Qi2.2"
+    },
+    "colors": [
+      {
+        "name": "Xanh Olive",
+        "hex": "#6B7458"
+      },
+      {
+        "name": "Đen Obsidian",
+        "hex": "#1F2124"
+      },
+      {
+        "name": "Trắng sứ",
+        "hex": "#F3EFE9"
+      }
+    ]
+  },
+  {
+    "id": "google-pixel-11-pro-xl",
+    "name": "Google Pixel 11 Pro XL",
+    "brand": "Google",
+    "series": "Pixel 11 Series",
+    "badge": "Mới 2026",
+    "image": "assets/images/phones/google-pixel/google-pixel-11-pro-xl-fog-mau-xanh-nhat.webp",
+    "highlights": [
+      "6.8\" LTPO OLED 120Hz, vòng LED HiLight",
+      "Chip Google Tensor G6 (3nm), RAM 16GB"
+    ],
+    "rating": 4.9,
+    "sold": "1,1k",
+    "variants": [
+      {
+        "storage": "256GB",
+        "price": 31990000,
+        "oldPrice": 33990000,
+        "discount": "-6%"
+      },
+      {
+        "storage": "512GB",
+        "price": 35990000,
+        "oldPrice": 37990000,
+        "discount": "-5%"
+      },
+      {
+        "storage": "1TB",
+        "price": 41990000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "6.8\" Super Actua LTPO OLED 1-120Hz",
+      "camera": "Chính 50MP OIS + Siêu rộng 48MP + Tele 48MP zoom quang 5x",
+      "chip": "Google Tensor G6 (3nm), RAM 16GB, Android 17",
+      "battery": "5.200 mAh (tham khảo), sạc nhanh 45W + sạc không dây Qi2.2"
+    },
+    "colors": [
+      {
+        "name": "Xanh nhạt Fog",
+        "hex": "#C7D8D8"
+      },
+      {
+        "name": "Cam Canyon",
+        "hex": "#D47A53"
+      },
+      {
+        "name": "Đen Obsidian",
+        "hex": "#1F2124"
+      },
+      {
+        "name": "Trắng sứ",
+        "hex": "#F3EFE9"
+      }
+    ]
+  },
+  {
+    "id": "google-pixel-11-pro",
+    "name": "Google Pixel 11 Pro",
+    "brand": "Google",
+    "series": "Pixel 11 Series",
+    "badge": "Mới 2026",
+    "image": "assets/images/phones/google-pixel/google-pixel-11-pro-canyon-mau-cam.webp",
+    "highlights": [
+      "6.3\" LTPO OLED 120Hz, vòng LED HiLight",
+      "Chip Google Tensor G6 (3nm), RAM 16GB"
+    ],
+    "rating": 4.9,
+    "sold": "1,3k",
+    "variants": [
+      {
+        "storage": "256GB",
+        "price": 26990000,
+        "oldPrice": 28990000,
+        "discount": "-7%"
+      },
+      {
+        "storage": "512GB",
+        "price": 30990000,
+        "oldPrice": 32990000,
+        "discount": "-6%"
+      },
+      {
+        "storage": "1TB",
+        "price": 36990000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "6.3\" Super Actua LTPO OLED 1-120Hz",
+      "camera": "Chính 50MP OIS + Siêu rộng 48MP + Tele 48MP zoom quang 5x",
+      "chip": "Google Tensor G6 (3nm), RAM 16GB, Android 17",
+      "battery": "4.850 mAh, sạc nhanh có dây + sạc không dây Qi2.2"
+    },
+    "colors": [
+      {
+        "name": "Cam Canyon",
+        "hex": "#D47A53"
+      },
+      {
+        "name": "Xanh nhạt Fog",
+        "hex": "#C7D8D8"
+      },
+      {
+        "name": "Đen Obsidian",
+        "hex": "#1F2124"
+      },
+      {
+        "name": "Trắng sứ",
+        "hex": "#F3EFE9"
+      }
+    ]
+  },
+  {
+    "id": "google-pixel-11",
+    "name": "Google Pixel 11",
+    "brand": "Google",
+    "series": "Pixel 11 Series",
+    "badge": "Gemini AI",
+    "image": "assets/images/phones/google-pixel/google-pixel-11-pistachio-mau-xanh.webp",
+    "highlights": [
+      "6.3\" Actua OLED 120Hz, độ sáng 3.100 nits",
+      "Chip Google Tensor G6 (3nm), RAM 12GB"
+    ],
+    "rating": 4.9,
+    "sold": "1,8k",
+    "variants": [
+      {
+        "storage": "256GB",
+        "price": 19990000,
+        "oldPrice": 21990000,
+        "discount": "-9%"
+      },
+      {
+        "storage": "512GB",
+        "price": 23990000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "6.3\" Actua OLED 120Hz, độ sáng tối đa 3.100 nits",
+      "camera": "Chính 48MP OIS + Siêu rộng 13MP",
+      "chip": "Google Tensor G6 (3nm), RAM 12GB LPDDR5X, Android 17",
+      "battery": "4.985 mAh, sạc nhanh 30W + sạc không dây Qi2.2"
+    },
+    "colors": [
+      {
+        "name": "Xanh Pistachio",
+        "hex": "#B7CE9E"
+      },
+      {
+        "name": "Đen Obsidian",
+        "hex": "#1F2124"
+      },
+      {
+        "name": "Xanh Băng Sương",
+        "hex": "#CFE0EE"
+      },
+      {
+        "name": "Hồng",
+        "hex": "#E396A8"
+      }
+    ]
+  },
+  {
+    "id": "google-pixel-10-pro-fold",
+    "name": "Google Pixel 10 Pro Fold",
+    "brand": "Google",
+    "series": "Pixel 10 Series",
+    "badge": "Màn hình gập",
+    "image": "assets/images/phones/google-pixel/pixel-10-pro-fold-xam.webp",
+    "highlights": [
+      "Màn hình trong gập 8.0\" & ngoài 6.4\" OLED 120Hz",
+      "Chip Google Tensor G5 (3nm), RAM 16GB"
+    ],
+    "rating": 4.9,
+    "sold": "780",
+    "variants": [
+      {
+        "storage": "256GB",
+        "price": 34990000,
+        "oldPrice": 39990000,
+        "discount": "-13%"
+      },
+      {
+        "storage": "512GB",
+        "price": 38990000,
+        "oldPrice": 43990000,
+        "discount": "-11%"
+      }
+    ],
+    "specs": {
+      "screen": "Màn hình trong gập 8.0\" & màn hình ngoài 6.4\" OLED 120Hz",
+      "camera": "Chính 48MP OIS + Siêu rộng 10.5MP + Tele 10.8MP zoom quang 5x",
+      "chip": "Google Tensor G5 (3nm), RAM 16GB, Android 16",
+      "battery": "5.015 mAh, sạc nhanh 30W + sạc không dây Qi2"
+    },
+    "colors": [
+      {
+        "name": "Xám",
+        "hex": "#7E838A"
+      },
+      {
+        "name": "Đen Obsidian",
+        "hex": "#1F2124"
+      }
+    ]
+  },
+  {
+    "id": "google-pixel-10-pro-xl",
+    "name": "Google Pixel 10 Pro XL",
+    "brand": "Google",
+    "series": "Pixel 10 Series",
+    "badge": "Gemini AI",
+    "image": "assets/images/phones/google-pixel/pixel-10-pro-xl-1.webp",
+    "highlights": [
+      "6.8\" Super Actua LTPO OLED 120Hz",
+      "Chip Google Tensor G5 (3nm), RAM 16GB"
+    ],
+    "rating": 4.9,
+    "sold": "2,6k",
+    "variants": [
+      {
+        "storage": "256GB",
+        "price": 19200000,
+        "oldPrice": 24990000,
+        "discount": "-23%"
+      },
+      {
+        "storage": "512GB",
+        "price": 23490000,
+        "oldPrice": 28990000,
+        "discount": "-19%"
+      }
+    ],
+    "specs": {
+      "screen": "6.8\" Super Actua LTPO OLED 1-120Hz",
+      "camera": "Chính 50MP OIS + Siêu rộng 48MP + Tele 48MP zoom quang 5x",
+      "chip": "Google Tensor G5 (3nm), RAM 16GB, Android 16",
+      "battery": "5.200 mAh, sạc nhanh 45W + sạc không dây Qi2"
+    },
+    "colors": [
+      {
+        "name": "Xám Moonstone",
+        "hex": "#8B95A1"
+      },
+      {
+        "name": "Đen Obsidian",
+        "hex": "#1F2124"
+      },
+      {
+        "name": "Trắng sứ",
+        "hex": "#F3EFE9"
+      }
+    ]
+  },
+  {
+    "id": "google-pixel-10-pro",
+    "name": "Google Pixel 10 Pro",
+    "brand": "Google",
+    "series": "Pixel 10 Series",
+    "badge": "Gemini AI",
+    "image": "assets/images/phones/google-pixel/pixel-10-pro.webp",
+    "highlights": [
+      "6.3\" Super Actua LTPO OLED 120Hz",
+      "Chip Google Tensor G5 (3nm), RAM 16GB"
+    ],
+    "rating": 4.9,
+    "sold": "2,1k",
+    "variants": [
+      {
+        "storage": "128GB",
+        "price": 17700000,
+        "oldPrice": 21990000,
+        "discount": "-20%"
+      },
+      {
+        "storage": "256GB",
+        "price": 19990000,
+        "oldPrice": 24490000,
+        "discount": "-18%"
+      },
+      {
+        "storage": "512GB",
+        "price": 23990000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "6.3\" Super Actua LTPO OLED 1-120Hz",
+      "camera": "Chính 50MP OIS + Siêu rộng 48MP + Tele 48MP zoom quang 5x",
+      "chip": "Google Tensor G5 (3nm), RAM 16GB, Android 16",
+      "battery": "4.870 mAh, sạc nhanh 30W + sạc không dây Qi2"
+    },
+    "colors": [
+      {
+        "name": "Xám Moonstone",
+        "hex": "#8B95A1"
+      },
+      {
+        "name": "Đen Obsidian",
+        "hex": "#1F2124"
+      },
+      {
+        "name": "Trắng sứ",
+        "hex": "#F3EFE9"
+      }
+    ]
+  },
+  {
+    "id": "google-pixel-10",
+    "name": "Google Pixel 10",
+    "brand": "Google",
+    "series": "Pixel 10 Series",
+    "badge": "Gemini AI",
+    "image": "assets/images/phones/google-pixel/pixel-10.webp",
+    "highlights": [
+      "6.3\" Actua OLED 120Hz, sạc từ tính Qi2",
+      "Chip Google Tensor G5 (3nm), 3 camera sau"
+    ],
+    "rating": 4.8,
+    "sold": "3,2k",
+    "variants": [
+      {
+        "storage": "128GB",
+        "price": 14100000,
+        "oldPrice": 17990000,
+        "discount": "-22%"
+      },
+      {
+        "storage": "256GB",
+        "price": 16490000,
+        "oldPrice": 19990000,
+        "discount": "-18%"
+      }
+    ],
+    "specs": {
+      "screen": "6.3\" Actua OLED 120Hz, độ sáng tối đa 3.000 nits",
+      "camera": "Chính 48MP OIS + Siêu rộng 13MP + Tele 10.8MP zoom quang 5x",
+      "chip": "Google Tensor G5 (3nm), RAM 12GB, Android 16",
+      "battery": "4.970 mAh, sạc nhanh 30W + sạc không dây Qi2"
+    },
+    "colors": [
+      {
+        "name": "Xanh Dương",
+        "hex": "#4A6FA5"
+      },
+      {
+        "name": "Đen Obsidian",
+        "hex": "#1F2124"
+      },
+      {
+        "name": "Xanh Băng Sương",
+        "hex": "#CFE0EE"
+      }
+    ]
+  },
+  {
+    "id": "google-pixel-10a",
+    "name": "Google Pixel 10a",
+    "brand": "Google",
+    "series": "Pixel 10 Series",
+    "badge": "Mới 2026",
+    "image": "assets/images/phones/google-pixel/pixel-10a.webp",
+    "highlights": [
+      "6.3\" Actua pOLED 120Hz, sáng 3.000 nits",
+      "Pin 5.100 mAh, kháng nước IP68"
+    ],
+    "rating": 4.8,
+    "sold": "1,9k",
+    "variants": [
+      {
+        "storage": "128GB",
+        "price": 11700000,
+        "oldPrice": 13490000,
+        "discount": "-13%"
+      },
+      {
+        "storage": "256GB",
+        "price": 13690000,
+        "oldPrice": 15490000,
+        "discount": "-12%"
+      }
+    ],
+    "specs": {
+      "screen": "6.3\" Actua pOLED FHD+ 120Hz, Gorilla Glass 7i",
+      "camera": "Chính 48MP OIS + Siêu rộng 13MP, Selfie 13MP",
+      "chip": "Google Tensor G4, RAM 8GB LPDDR5X, Android 16",
+      "battery": "5.100 mAh, sạc nhanh 30W + sạc không dây Qi"
+    },
+    "colors": [
+      {
+        "name": "Tím Oải Hương",
+        "hex": "#B7A6D8"
+      },
+      {
+        "name": "Đen Obsidian",
+        "hex": "#1F2124"
+      },
+      {
+        "name": "Xanh nhạt Fog",
+        "hex": "#C7D8D8"
+      }
+    ]
+  },
+  {
+    "id": "google-pixel-9-pro-xl",
+    "name": "Google Pixel 9 Pro XL",
+    "brand": "Google",
+    "series": "Pixel 9 Series",
+    "badge": "Bán chạy",
+    "image": "assets/images/phones/google-pixel/Google-Pixel-9-Pro-XL-Den.webp",
+    "highlights": [
+      "6.8\" Super Actua LTPO OLED 120Hz",
+      "Chip Google Tensor G4, RAM 16GB"
+    ],
+    "rating": 4.9,
+    "sold": "4,5k",
+    "variants": [
+      {
+        "storage": "128GB",
+        "price": 14900000,
+        "oldPrice": 21990000,
+        "discount": "-32%"
+      },
+      {
+        "storage": "256GB",
+        "price": 18500000,
+        "oldPrice": 24990000,
+        "discount": "-26%"
+      },
+      {
+        "storage": "512GB",
+        "price": 21490000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "6.8\" Super Actua LTPO OLED 1-120Hz, 3.000 nits",
+      "camera": "Chính 50MP OIS + Siêu rộng 48MP + Tele 48MP zoom quang 5x",
+      "chip": "Google Tensor G4 (4nm), RAM 16GB, Android 14 (nâng cấp 7 năm)",
+      "battery": "5.060 mAh, sạc nhanh 37W + sạc không dây 23W"
+    },
+    "colors": [
+      {
+        "name": "Đen",
+        "hex": "#1F2124",
+        "image": "assets/images/phones/google-pixel/Google-Pixel-9-Pro-XL-Den.webp"
+      },
+      {
+        "name": "Ghi",
+        "hex": "#7D817C",
+        "image": "assets/images/phones/google-pixel/Google-Pixel-9-Pro-XL-Ghi.webp"
+      },
+      {
+        "name": "Trắng sứ",
+        "hex": "#F3EFE9",
+        "image": "assets/images/phones/google-pixel/Google-Pixel-9-Pro-XL-Trang-su.webp"
+      }
+    ]
+  },
+  {
+    "id": "google-pixel-9-pro",
+    "name": "Google Pixel 9 Pro",
+    "brand": "Google",
+    "series": "Pixel 9 Series",
+    "badge": "Flagship nhỏ gọn",
+    "image": "assets/images/phones/google-pixel/Google-Pixel-9-Pro-Ghi.webp",
+    "highlights": [
+      "6.3\" Super Actua LTPO OLED 120Hz",
+      "Camera Pro 50MP + 48MP + Tele 48MP 5x"
+    ],
+    "rating": 4.9,
+    "sold": "3,8k",
+    "variants": [
+      {
+        "storage": "128GB",
+        "price": 14200000,
+        "oldPrice": 19990000,
+        "discount": "-29%"
+      },
+      {
+        "storage": "256GB",
+        "price": 16890000,
+        "oldPrice": 22490000,
+        "discount": "-25%"
+      }
+    ],
+    "specs": {
+      "screen": "6.3\" Super Actua LTPO OLED 1-120Hz, 3.000 nits",
+      "camera": "Chính 50MP OIS + Siêu rộng 48MP + Tele 48MP zoom quang 5x",
+      "chip": "Google Tensor G4 (4nm), RAM 16GB, Android 14 (nâng cấp 7 năm)",
+      "battery": "4.700 mAh, sạc nhanh 27W + sạc không dây 21W"
+    },
+    "colors": [
+      {
+        "name": "Ghi",
+        "hex": "#7D817C",
+        "image": "assets/images/phones/google-pixel/Google-Pixel-9-Pro-Ghi.webp"
+      },
+      {
+        "name": "Hồng",
+        "hex": "#F2C6CE",
+        "image": "assets/images/phones/google-pixel/Google-Pixel-9-Pro-Hong.webp"
+      },
+      {
+        "name": "Trắng sứ",
+        "hex": "#F3EFE9",
+        "image": "assets/images/phones/google-pixel/Google-Pixel-9-Pro-Trang-su.webp"
+      }
+    ]
+  },
+  {
+    "id": "google-pixel-9",
+    "name": "Google Pixel 9",
+    "brand": "Google",
+    "series": "Pixel 9 Series",
+    "badge": "Gemini AI",
+    "image": "assets/images/phones/google-pixel/Google-Pixel-9-den.webp",
+    "highlights": [
+      "6.3\" Actua OLED 120Hz, Gorilla Glass Victus 2",
+      "Chip Google Tensor G4, RAM 12GB"
+    ],
+    "rating": 4.8,
+    "sold": "5,1k",
+    "variants": [
+      {
+        "storage": "128GB",
+        "price": 11700000,
+        "oldPrice": 16490000,
+        "discount": "-29%"
+      },
+      {
+        "storage": "256GB",
+        "price": 14300000,
+        "oldPrice": 18490000,
+        "discount": "-23%"
+      }
+    ],
+    "specs": {
+      "screen": "6.3\" Actua OLED 120Hz, độ sáng tối đa 2.700 nits",
+      "camera": "Chính 50MP OIS + Siêu rộng 48MP, Selfie 10.5MP",
+      "chip": "Google Tensor G4 (4nm), RAM 12GB, Android 14 (nâng cấp 7 năm)",
+      "battery": "4.700 mAh, sạc nhanh 27W + sạc không dây 15W"
+    },
+    "colors": [
+      {
+        "name": "Đen",
+        "hex": "#1F2124",
+        "image": "assets/images/phones/google-pixel/Google-Pixel-9-den.webp"
+      },
+      {
+        "name": "Xanh Mint",
+        "hex": "#9FD5BF",
+        "image": "assets/images/phones/google-pixel/Google-Pixel-9-xanh-mint.webp"
+      }
+    ]
+  },
+  {
+    "id": "google-pixel-9a",
+    "name": "Google Pixel 9a",
+    "brand": "Google",
+    "series": "Pixel 9 Series",
+    "badge": "Bán chạy",
+    "image": "assets/images/phones/google-pixel/Google-Pixel-9a-tim.webp",
+    "highlights": [
+      "6.3\" Actua pOLED 120Hz, 2.700 nits",
+      "Chip Google Tensor G4, pin 5.100 mAh"
+    ],
+    "rating": 4.8,
+    "sold": "3,4k",
+    "variants": [
+      {
+        "storage": "128GB",
+        "price": 9500000,
+        "oldPrice": 11990000,
+        "discount": "-21%"
+      },
+      {
+        "storage": "256GB",
+        "price": 11490000,
+        "oldPrice": 13490000,
+        "discount": "-15%"
+      }
+    ],
+    "specs": {
+      "screen": "6.3\" Actua pOLED FHD+ 120Hz, độ sáng 2.700 nits",
+      "camera": "Chính 48MP OIS + Siêu rộng 13MP, Selfie 13MP",
+      "chip": "Google Tensor G4 (4nm), RAM 8GB, Android 15 (nâng cấp 7 năm)",
+      "battery": "5.100 mAh, sạc nhanh 23W + sạc không dây Qi"
+    },
+    "colors": [
+      {
+        "name": "Tím Iris",
+        "hex": "#8D8AE0"
+      },
+      {
+        "name": "Đen Obsidian",
+        "hex": "#1F2124"
+      },
+      {
+        "name": "Trắng sứ",
+        "hex": "#F3EFE9"
+      }
+    ]
+  },
+  {
+    "id": "oneplus-16",
+    "name": "OnePlus 16",
+    "brand": "OnePlus",
+    "series": "OnePlus Flagship",
+    "badge": "Màn hình 185Hz",
+    "image": "assets/images/phones/oneplus/oneplus-16-4.webp",
+    "highlights": [
+      "6.78\" LTPO OLED 1.5K 185Hz",
+      "Snapdragon 8 Elite Gen 6 (2nm), pin 9.000mAh"
+    ],
+    "rating": 5,
+    "sold": "1,6k",
+    "variants": [
+      {
+        "storage": "256GB",
+        "price": 21990000,
+        "oldPrice": 23990000,
+        "discount": "-8%"
+      },
+      {
+        "storage": "512GB",
+        "price": 25490000,
+        "oldPrice": 27490000,
+        "discount": "-7%"
+      },
+      {
+        "storage": "1TB",
+        "price": 30990000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "6.78\" BOE LTPO OLED 1.5K 165Hz/185Hz, 3840Hz PWM",
+      "camera": "Chính 200MP OIS + Siêu rộng 50MP + Tele tiềm vọng 50MP 3x, Selfie 50MP",
+      "chip": "Snapdragon 8 Elite Gen 6 (2nm), RAM 12GB/16GB LPDDR5X, Android 17 / ColorOS 17",
+      "battery": "9.000 mAh Silicon-Carbon, sạc nhanh 100W + sạc không dây 50W"
+    },
+    "colors": [
+      {
+        "name": "Bạc Tinh Vân",
+        "hex": "#D5DAE2"
+      },
+      {
+        "name": "Cam Sao Hỏa",
+        "hex": "#E06A3B"
+      },
+      {
+        "name": "Xanh Rừng Sâu",
+        "hex": "#1F3029"
+      }
+    ]
+  },
+  {
+    "id": "oneplus-15t",
+    "name": "OnePlus 15T",
+    "brand": "OnePlus",
+    "series": "OnePlus Flagship",
+    "badge": "Flagship nhỏ gọn",
+    "image": "assets/images/phones/oneplus/oneplus-15t.webp",
+    "highlights": [
+      "6.32\" AMOLED 1.5K 165Hz viền siêu mỏng",
+      "Snapdragon 8 Elite Gen 5, pin 7.500mAh"
+    ],
+    "rating": 4.9,
+    "sold": "2,3k",
+    "variants": [
+      {
+        "storage": "256GB",
+        "price": 15990000,
+        "oldPrice": 17490000,
+        "discount": "-9%"
+      },
+      {
+        "storage": "512GB",
+        "price": 18490000,
+        "oldPrice": 19990000,
+        "discount": "-8%"
+      },
+      {
+        "storage": "1TB",
+        "price": 21490000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "6.32\" AMOLED 1.5K 165Hz, viền đối xứng siêu mỏng",
+      "camera": "Chính 50MP OIS + Tele tiềm vọng 50MP",
+      "chip": "Snapdragon 8 Elite Gen 5 (3nm), RAM 12GB/16GB, Android 16 / ColorOS 16",
+      "battery": "7.500 mAh Silicon-Carbon, sạc nhanh 100W"
+    },
+    "colors": [
+      {
+        "name": "Xám",
+        "hex": "#6E737B"
+      },
+      {
+        "name": "Đen",
+        "hex": "#1D1F22"
+      },
+      {
+        "name": "Hồng Phai",
+        "hex": "#EBC2CA"
+      }
+    ]
+  },
+  {
+    "id": "oneplus-15",
+    "name": "OnePlus 15",
+    "brand": "OnePlus",
+    "series": "OnePlus Flagship",
+    "badge": "Pin 7.300mAh",
+    "image": "assets/images/phones/oneplus/oneplus-15.webp",
+    "highlights": [
+      "6.78\" LTPO AMOLED 165Hz",
+      "Snapdragon 8 Elite Gen 5, pin 7.300mAh"
+    ],
+    "rating": 4.9,
+    "sold": "3,7k",
+    "variants": [
+      {
+        "storage": "256GB",
+        "price": 17990000,
+        "oldPrice": 19990000,
+        "discount": "-10%"
+      },
+      {
+        "storage": "512GB",
+        "price": 20490000,
+        "oldPrice": 22490000,
+        "discount": "-9%"
+      },
+      {
+        "storage": "1TB",
+        "price": 23990000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "6.78\" LTPO AMOLED 1-120Hz (hỗ trợ 165Hz), viền 1.15mm",
+      "camera": "Chính 50MP OIS + Siêu rộng 50MP + Tele tiềm vọng 50MP 3x",
+      "chip": "Snapdragon 8 Elite Gen 5 (3nm), RAM 12GB/16GB LPDDR5X, Android 16 / OxygenOS 16",
+      "battery": "7.300 mAh Silicon-Carbon, sạc nhanh 120W + sạc không dây 50W"
+    },
+    "colors": [
+      {
+        "name": "Đen Nửa Đêm",
+        "hex": "#1B1E23"
+      },
+      {
+        "name": "Vàng Cát",
+        "hex": "#D7C9B4"
+      },
+      {
+        "name": "Tím",
+        "hex": "#8B7FA8"
+      }
+    ]
+  },
+  {
+    "id": "oneplus-13t",
+    "name": "OnePlus 13T",
+    "brand": "OnePlus",
+    "series": "OnePlus Flagship",
+    "badge": "Flagship nhỏ gọn",
+    "image": "assets/images/phones/oneplus/oneplus-13t-1.webp",
+    "highlights": [
+      "6.32\" LTPO AMOLED 1.5K 120Hz, nặng 185g",
+      "Snapdragon 8 Elite, pin 6.260mAh"
+    ],
+    "rating": 4.9,
+    "sold": "4,2k",
+    "variants": [
+      {
+        "storage": "256GB",
+        "price": 11990000,
+        "oldPrice": 13990000,
+        "discount": "-14%"
+      },
+      {
+        "storage": "512GB",
+        "price": 13990000,
+        "oldPrice": 15990000,
+        "discount": "-13%"
+      }
+    ],
+    "specs": {
+      "screen": "6.32\" LTPO AMOLED 1.5K 120Hz, độ sáng cao",
+      "camera": "Chính 50MP OIS + Tele 50MP 2x, Selfie 16MP",
+      "chip": "Snapdragon 8 Elite (3nm), RAM 12GB/16GB, Android 15 / ColorOS 15",
+      "battery": "6.260 mAh Silicon-Carbon, sạc nhanh 80W + sạc nhánh"
+    },
+    "colors": [
+      {
+        "name": "Xám",
+        "hex": "#6E737B"
+      },
+      {
+        "name": "Đen",
+        "hex": "#1F2124"
+      },
+      {
+        "name": "Hồng Phai",
+        "hex": "#F1C8D0"
+      }
+    ]
+  },
+  {
+    "id": "oneplus-13",
+    "name": "OnePlus 13",
+    "brand": "OnePlus",
+    "series": "OnePlus Flagship",
+    "badge": "Camera Hasselblad",
+    "image": "assets/images/phones/oneplus/oneplus-13-11.webp",
+    "highlights": [
+      "6.82\" LTPO AMOLED 2K 120Hz",
+      "Snapdragon 8 Elite, 3 camera Hasselblad 50MP"
+    ],
+    "rating": 4.9,
+    "sold": "6,8k",
+    "variants": [
+      {
+        "storage": "256GB",
+        "price": 14490000,
+        "oldPrice": 17990000,
+        "discount": "-19%"
+      },
+      {
+        "storage": "512GB",
+        "price": 16990000,
+        "oldPrice": 20490000,
+        "discount": "-17%"
+      },
+      {
+        "storage": "1TB",
+        "price": 19990000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "6.82\" LTPO AMOLED 2K (3168×1440) 120Hz, 4.500 nits",
+      "camera": "Camera Hasselblad: Chính 50MP OIS + Siêu rộng 50MP + Tele tiềm vọng 50MP 3x",
+      "chip": "Snapdragon 8 Elite (3nm), RAM 12GB/16GB/24GB, Android 15 / OxygenOS 15",
+      "battery": "6.000 mAh Silicon-Carbon, sạc nhanh 100W + sạc không dây 50W"
+    },
+    "colors": [
+      {
+        "name": "Xanh Đại Dương",
+        "hex": "#2B4C7E"
+      },
+      {
+        "name": "Đen Nửa Đêm",
+        "hex": "#1B1E23"
+      },
+      {
+        "name": "Trắng",
+        "hex": "#F4F6F8"
+      }
+    ]
+  },
+  {
+    "id": "oneplus-ace-7-pro",
+    "name": "OnePlus Ace 7 Pro",
+    "brand": "OnePlus",
+    "series": "OnePlus Ace",
+    "badge": "Quạt tản nhiệt",
+    "image": "assets/images/phones/oneplus/oneplus-ace-7-pro.webp",
+    "highlights": [
+      "6.78\" LTPO AMOLED 1.5K 185Hz, quạt tản nhiệt chủ động",
+      "Snapdragon 8 Elite Gen 5, pin 9.000mAh"
+    ],
+    "rating": 5,
     "sold": "1,4k",
     "variants": [
       {
         "storage": "256GB",
-        "price": 24990000,
-        "oldPrice": 27990000,
-        "discount": "-11%"
+        "price": 18490000,
+        "oldPrice": 19990000,
+        "discount": "-8%"
       },
       {
         "storage": "512GB",
-        "price": 28990000,
-        "oldPrice": 31990000,
+        "price": 20990000,
+        "oldPrice": 22490000,
+        "discount": "-7%"
+      },
+      {
+        "storage": "1TB",
+        "price": 23490000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "6.78\" LTPO AMOLED 1.5K 185Hz, 3840Hz PWM",
+      "camera": "Chính 200MP OIS + Tele tiềm vọng 50MP 3.5x + Siêu rộng 8MP",
+      "chip": "Snapdragon 8 Elite Gen 5 (3nm), quạt tản nhiệt chủ động, RAM 12GB/16GB, Android 17 / ColorOS 17",
+      "battery": "9.000 mAh Silicon-Carbon, sạc nhanh 100W + sạc nhánh"
+    },
+    "colors": [
+      {
+        "name": "Đen",
+        "hex": "#1D1F22"
+      },
+      {
+        "name": "Bạc",
+        "hex": "#D8DCE2"
+      },
+      {
+        "name": "Xanh Dương",
+        "hex": "#3B6FA8"
+      }
+    ]
+  },
+  {
+    "id": "oneplus-ace-7",
+    "name": "OnePlus Ace 7",
+    "brand": "OnePlus",
+    "series": "OnePlus Ace",
+    "badge": "Quạt tản nhiệt",
+    "image": "assets/images/phones/oneplus/oneplus-ace-7.webp",
+    "highlights": [
+      "6.78\" LTPO AMOLED 1.5K 185Hz, quạt tản nhiệt chủ động",
+      "Snapdragon 8 Elite Gen 5 V-Series, pin 9.000mAh"
+    ],
+    "rating": 4.9,
+    "sold": "1,9k",
+    "variants": [
+      {
+        "storage": "256GB",
+        "price": 16490000,
+        "oldPrice": 17990000,
+        "discount": "-8%"
+      },
+      {
+        "storage": "512GB",
+        "price": 18990000,
+        "oldPrice": 20490000,
+        "discount": "-7%"
+      }
+    ],
+    "specs": {
+      "screen": "6.78\" LTPO AMOLED 1.5K 185Hz, 3840Hz PWM",
+      "camera": "Chính 200MP OIS + Siêu rộng 8MP, Selfie 16MP",
+      "chip": "Snapdragon 8 Elite Gen 5 V-Series (3nm), quạt tản nhiệt chủ động, RAM 12GB/16GB, Android 17 / ColorOS 17",
+      "battery": "9.000 mAh Silicon-Carbon, sạc nhanh 100W + sạc nhánh"
+    },
+    "colors": [
+      {
+        "name": "Xám",
+        "hex": "#6E737B"
+      },
+      {
+        "name": "Đen",
+        "hex": "#1D1F22"
+      },
+      {
+        "name": "Trắng",
+        "hex": "#F3F5F7"
+      }
+    ]
+  },
+  {
+    "id": "oneplus-ace-6-ultra",
+    "name": "OnePlus Ace 6 Ultra",
+    "brand": "OnePlus",
+    "series": "OnePlus Ace",
+    "badge": "Pin 8.600mAh",
+    "image": "assets/images/phones/oneplus/oneplus-ace-6-ultra.webp",
+    "highlights": [
+      "6.78\" AMOLED 1.5K 165Hz, kính Crystal Shield",
+      "Dimensity 9500 (3nm), pin 8.600mAh"
+    ],
+    "rating": 4.9,
+    "sold": "2,1k",
+    "variants": [
+      {
+        "storage": "256GB",
+        "price": 11490000,
+        "oldPrice": 12990000,
+        "discount": "-12%"
+      },
+      {
+        "storage": "512GB",
+        "price": 13490000,
+        "oldPrice": 14990000,
+        "discount": "-10%"
+      },
+      {
+        "storage": "1TB",
+        "price": 15990000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "6.78\" BOE AMOLED 1.5K 165Hz, vân tay siêu âm",
+      "camera": "Chính 50MP OIS + Siêu rộng 8MP, Selfie 16MP",
+      "chip": "MediaTek Dimensity 9500 (3nm), RAM 12GB/16GB, Android 16 / ColorOS 16",
+      "battery": "8.600 mAh Silicon-Carbon, sạc nhanh 120W"
+    },
+    "colors": [
+      {
+        "name": "Đen",
+        "hex": "#1E2024"
+      },
+      {
+        "name": "Bạc",
+        "hex": "#D5D9DF"
+      },
+      {
+        "name": "Xanh Dương",
+        "hex": "#4E78A8"
+      }
+    ]
+  },
+  {
+    "id": "oneplus-ace-6t",
+    "name": "OnePlus Ace 6T",
+    "brand": "OnePlus",
+    "series": "OnePlus Ace",
+    "badge": "Pin 8.300mAh",
+    "image": "assets/images/phones/oneplus/oneplus-ace-6t.webp",
+    "highlights": [
+      "6.83\" AMOLED 1.5K 165Hz, 3.600 nits",
+      "Snapdragon 8 Gen 5 (3nm), pin 8.300mAh"
+    ],
+    "rating": 4.9,
+    "sold": "2,8k",
+    "variants": [
+      {
+        "storage": "256GB",
+        "price": 9990000,
+        "oldPrice": 11290000,
+        "discount": "-12%"
+      },
+      {
+        "storage": "512GB",
+        "price": 11790000,
+        "oldPrice": 12990000,
+        "discount": "-9%"
+      },
+      {
+        "storage": "1TB",
+        "price": 13990000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "6.83\" AMOLED phẳng 1.5K 165Hz, độ sáng 3.600 nits",
+      "camera": "Chính 50MP Sony IMX906 OIS + Siêu rộng 8MP, Selfie 16MP",
+      "chip": "Snapdragon 8 Gen 5 (3nm), RAM 12GB/16GB LPDDR5X, Android 16 / ColorOS 16",
+      "battery": "8.300 mAh Silicon-Carbon, sạc nhanh 100W + sạc nhánh"
+    },
+    "colors": [
+      {
+        "name": "Xanh Lá",
+        "hex": "#5E9A7B"
+      },
+      {
+        "name": "Đen",
+        "hex": "#1E2024"
+      },
+      {
+        "name": "Bạc",
+        "hex": "#D5D9DF"
+      }
+    ]
+  },
+  {
+    "id": "oneplus-ace-6",
+    "name": "OnePlus Ace 6",
+    "brand": "OnePlus",
+    "series": "OnePlus Ace",
+    "badge": "Sạc nhanh 120W",
+    "image": "assets/images/phones/oneplus/oneplus-ace-6.webp",
+    "highlights": [
+      "6.83\" LTPO AMOLED 1.5K 165Hz",
+      "Snapdragon 8 Elite, pin 7.800mAh sạc 120W"
+    ],
+    "rating": 4.9,
+    "sold": "3,5k",
+    "variants": [
+      {
+        "storage": "256GB",
+        "price": 9490000,
+        "oldPrice": 10990000,
+        "discount": "-14%"
+      },
+      {
+        "storage": "512GB",
+        "price": 11290000,
+        "oldPrice": 12690000,
+        "discount": "-11%"
+      },
+      {
+        "storage": "1TB",
+        "price": 13490000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "6.83\" LTPO AMOLED 1.5K 165Hz, vân tay siêu âm",
+      "camera": "Chính 50MP OIS + Siêu rộng 8MP, Selfie 16MP",
+      "chip": "Snapdragon 8 Elite (3nm), RAM 12GB/16GB LPDDR5X, Android 16 / ColorOS 16",
+      "battery": "7.800 mAh Silicon-Carbon, sạc nhanh 120W"
+    },
+    "colors": [
+      {
+        "name": "Bạc",
+        "hex": "#D7DBE0"
+      },
+      {
+        "name": "Đen",
+        "hex": "#1E2024"
+      },
+      {
+        "name": "Trắng",
+        "hex": "#F4F6F8"
+      }
+    ]
+  },
+  {
+    "id": "oneplus-ace-5-ultra",
+    "name": "OnePlus Ace 5 Ultra",
+    "brand": "OnePlus",
+    "series": "OnePlus Ace",
+    "badge": "Màn hình 144Hz",
+    "image": "assets/images/phones/oneplus/oneplus-ace-5-ultra-3-1.webp",
+    "highlights": [
+      "6.83\" AMOLED 1.5K 144Hz",
+      "Dimensity 9400+ (3nm), pin 6.700mAh"
+    ],
+    "rating": 4.9,
+    "sold": "4,1k",
+    "variants": [
+      {
+        "storage": "256GB",
+        "price": 8990000,
+        "oldPrice": 10490000,
+        "discount": "-14%"
+      },
+      {
+        "storage": "512GB",
+        "price": 10690000,
+        "oldPrice": 11990000,
+        "discount": "-11%"
+      }
+    ],
+    "specs": {
+      "screen": "6.83\" AMOLED 1.5K (2800×1272) 144Hz",
+      "camera": "Chính 50MP OIS + Siêu rộng 8MP, Selfie 16MP",
+      "chip": "MediaTek Dimensity 9400+ (3nm), RAM 12GB/16GB, Android 15 / ColorOS 15",
+      "battery": "6.700 mAh, sạc nhanh 100W + sạc nhánh"
+    },
+    "colors": [
+      {
+        "name": "Xanh Dương",
+        "hex": "#4B75A5"
+      },
+      {
+        "name": "Đen",
+        "hex": "#1E2024"
+      },
+      {
+        "name": "Bạc",
+        "hex": "#D4D8DE"
+      }
+    ]
+  },
+  {
+    "id": "oneplus-ace-5-racing-edition",
+    "name": "OnePlus Ace 5 Racing Edition",
+    "brand": "OnePlus",
+    "series": "OnePlus Ace",
+    "badge": "Pin 7.100mAh",
+    "image": "assets/images/phones/oneplus/oneplus-ace-5-racing-edition-12.webp",
+    "highlights": [
+      "6.77\" AMOLED FHD+ 120Hz",
+      "Dimensity 9400e (4nm), pin 7.100mAh"
+    ],
+    "rating": 4.8,
+    "sold": "5,3k",
+    "variants": [
+      {
+        "storage": "256GB",
+        "price": 6990000,
+        "oldPrice": 8290000,
+        "discount": "-16%"
+      },
+      {
+        "storage": "512GB",
+        "price": 8490000,
+        "oldPrice": 9690000,
+        "discount": "-12%"
+      }
+    ],
+    "specs": {
+      "screen": "6.77\" AMOLED FHD+ 120Hz",
+      "camera": "Chính 50MP OIS + Cảm biến chiều sâu 2MP, Selfie 16MP",
+      "chip": "MediaTek Dimensity 9400e (4nm), RAM 12GB/16GB, Android 15 / ColorOS 15",
+      "battery": "7.100 mAh Silicon-Carbon, sạc nhanh 80W"
+    },
+    "colors": [
+      {
+        "name": "Xanh Bạc Hà",
+        "hex": "#8EC7B4"
+      },
+      {
+        "name": "Đen",
+        "hex": "#1E2024"
+      },
+      {
+        "name": "Trắng",
+        "hex": "#F4F6F8"
+      }
+    ]
+  },
+  {
+    "id": "oneplus-ace-5",
+    "name": "OnePlus Ace 5",
+    "brand": "OnePlus",
+    "series": "OnePlus Ace",
+    "badge": "Bán chạy",
+    "image": "assets/images/phones/oneplus/oneplus-ace-5-10.webp",
+    "highlights": [
+      "6.78\" LTPO AMOLED 1.5K 120Hz",
+      "Snapdragon 8 Gen 3, pin 6.415mAh"
+    ],
+    "rating": 4.9,
+    "sold": "7,4k",
+    "variants": [
+      {
+        "storage": "256GB",
+        "price": 7990000,
+        "oldPrice": 9490000,
+        "discount": "-16%"
+      },
+      {
+        "storage": "512GB",
+        "price": 9490000,
+        "oldPrice": 10990000,
+        "discount": "-14%"
+      }
+    ],
+    "specs": {
+      "screen": "6.78\" LTPO AMOLED 1.5K 120Hz, 4.500 nits",
+      "camera": "Chính 50MP Sony IMX906 OIS + Siêu rộng 8MP + Macro 2MP",
+      "chip": "Snapdragon 8 Gen 3 (4nm), RAM 12GB/16GB, Android 15 / ColorOS 15",
+      "battery": "6.415 mAh Silicon-Carbon, sạc nhanh 80W"
+    },
+    "colors": [
+      {
+        "name": "Xanh Ngọc",
+        "hex": "#5D9E8E"
+      },
+      {
+        "name": "Đen",
+        "hex": "#1E2024"
+      },
+      {
+        "name": "Xám Titan",
+        "hex": "#8A8E94"
+      }
+    ]
+  },
+  {
+    "id": "oneplus-nord-5",
+    "name": "OnePlus Nord 5",
+    "brand": "OnePlus",
+    "series": "OnePlus Nord",
+    "badge": "Màn hình 144Hz",
+    "image": "assets/images/phones/oneplus/oneplus-nord-5-5.webp",
+    "highlights": [
+      "6.83\" Swift AMOLED 1.5K 144Hz",
+      "Snapdragon 8s Gen 3, pin 6.800mAh"
+    ],
+    "rating": 4.8,
+    "sold": "2,9k",
+    "variants": [
+      {
+        "storage": "256GB",
+        "price": 9990000,
+        "oldPrice": 11490000,
+        "discount": "-13%"
+      },
+      {
+        "storage": "512GB",
+        "price": 11690000,
+        "oldPrice": 12990000,
+        "discount": "-10%"
+      }
+    ],
+    "specs": {
+      "screen": "6.83\" Swift AMOLED 1.5K (2800×1272) 144Hz, Ultra HDR",
+      "camera": "Chính 50MP OIS + Siêu rộng 8MP, Selfie 50MP",
+      "chip": "Snapdragon 8s Gen 3 (4nm), RAM 8GB/12GB LPDDR5X, Android 15 / OxygenOS 15",
+      "battery": "6.800 mAh, sạc nhanh 80W + sạc nhánh"
+    },
+    "colors": [
+      {
+        "name": "Xanh Băng",
+        "hex": "#A9CBE8"
+      },
+      {
+        "name": "Xám",
+        "hex": "#6E737B"
+      },
+      {
+        "name": "Trắng",
+        "hex": "#F4F6F8"
+      }
+    ]
+  },
+  {
+    "id": "oneplus-nord-ce5",
+    "name": "OnePlus Nord CE5",
+    "brand": "OnePlus",
+    "series": "OnePlus Nord",
+    "badge": "Tầm trung bền bỉ",
+    "image": "assets/images/phones/oneplus/oneplus-nord-ce5.webp",
+    "highlights": [
+      "6.77\" AMOLED FHD+ 120Hz, HDR10+",
+      "Dimensity 8350 Apex, sạc nhanh 80W"
+    ],
+    "rating": 4.8,
+    "sold": "3,1k",
+    "variants": [
+      {
+        "storage": "128GB",
+        "price": 7490000,
+        "oldPrice": 8490000,
+        "discount": "-12%"
+      },
+      {
+        "storage": "256GB",
+        "price": 8490000,
+        "oldPrice": 9490000,
+        "discount": "-11%"
+      }
+    ],
+    "specs": {
+      "screen": "6.77\" AMOLED FHD+ 120Hz, HDR10+",
+      "camera": "Chính 50MP OIS + Siêu rộng 8MP, Selfie 16MP",
+      "chip": "MediaTek Dimensity 8350 Apex (4nm), RAM 8GB/12GB, Android 15 / OxygenOS 15",
+      "battery": "7.100 mAh (5.200 mAh bản quốc tế), sạc nhanh 80W"
+    },
+    "colors": [
+      {
+        "name": "Đen",
+        "hex": "#1F2124"
+      },
+      {
+        "name": "Trắng Ngọc Trai",
+        "hex": "#F1F5F9"
+      },
+      {
+        "name": "Xanh Băng",
+        "hex": "#B4D4EE"
+      }
+    ]
+  },
+  {
+    "id": "oneplus-turbo-6x-pro",
+    "name": "OnePlus Turbo 6X Pro",
+    "brand": "OnePlus",
+    "series": "OnePlus Turbo",
+    "badge": "Pin 8.000mAh",
+    "image": "assets/images/phones/oneplus/oneplus-turbo-6x-pro.webp",
+    "highlights": [
+      "6.78\" AMOLED 1.5K 144Hz, kháng nước IP69K",
+      "Dimensity 7400 Super, pin 8.000mAh"
+    ],
+    "rating": 4.8,
+    "sold": "1,7k",
+    "variants": [
+      {
+        "storage": "128GB",
+        "price": 7490000,
+        "oldPrice": 8290000,
+        "discount": "-10%"
+      },
+      {
+        "storage": "256GB",
+        "price": 8390000,
+        "oldPrice": 9290000,
+        "discount": "-10%"
+      }
+    ],
+    "specs": {
+      "screen": "6.78\" M14 AMOLED 1.5K 144Hz, IP68 / IP69K",
+      "camera": "Chính 50MP OIS + Siêu rộng 8MP, Selfie 16MP",
+      "chip": "MediaTek Dimensity 7400 Super (4nm), RAM 8GB/12GB, Android 16 / ColorOS 16",
+      "battery": "8.000 mAh Silicon-Carbon, sạc nhanh 80W"
+    },
+    "colors": [
+      {
+        "name": "Đen",
+        "hex": "#1F2124"
+      },
+      {
+        "name": "Xanh Bạc Hà",
+        "hex": "#8EC7B4"
+      },
+      {
+        "name": "Bạc",
+        "hex": "#D5D9DF"
+      }
+    ]
+  },
+  {
+    "id": "oneplus-turbo-6x",
+    "name": "OnePlus Turbo 6X",
+    "brand": "OnePlus",
+    "series": "OnePlus Turbo",
+    "badge": "Pin 7.000mAh",
+    "image": "assets/images/phones/oneplus/oneplus-turbo-6x.webp",
+    "highlights": [
+      "6.72\" FHD+ 144Hz mượt mà",
+      "Dimensity 7360 Super, pin 7.000mAh"
+    ],
+    "rating": 4.7,
+    "sold": "1,5k",
+    "variants": [
+      {
+        "storage": "128GB",
+        "price": 6690000,
+        "oldPrice": 7490000,
+        "discount": "-11%"
+      },
+      {
+        "storage": "256GB",
+        "price": 7490000,
+        "oldPrice": 8290000,
+        "discount": "-10%"
+      }
+    ],
+    "specs": {
+      "screen": "6.72\" IPS LCD FHD+ 144Hz, kháng nước IP64",
+      "camera": "Chính 50MP + Đơn sắc 2MP, Selfie 8MP",
+      "chip": "MediaTek Dimensity 7360 Super, RAM 8GB/12GB, Android 16 / ColorOS 16",
+      "battery": "7.000 mAh, sạc nhanh 45W"
+    },
+    "colors": [
+      {
+        "name": "Xanh Dương",
+        "hex": "#4A78A8"
+      },
+      {
+        "name": "Đen",
+        "hex": "#1F2124"
+      },
+      {
+        "name": "Bạc",
+        "hex": "#D5D9DF"
+      }
+    ]
+  },
+  {
+    "id": "oneplus-turbo-6",
+    "name": "OnePlus Turbo 6",
+    "brand": "OnePlus",
+    "series": "OnePlus Turbo",
+    "badge": "Pin 9.000mAh",
+    "image": "assets/images/phones/oneplus/oneplus-turbo-6.webp",
+    "highlights": [
+      "6.78\" AMOLED 1.5K 165Hz, IP69K",
+      "Snapdragon 8s Gen 4, pin 9.000mAh"
+    ],
+    "rating": 4.9,
+    "sold": "2,4k",
+    "variants": [
+      {
+        "storage": "256GB",
+        "price": 8990000,
+        "oldPrice": 9990000,
+        "discount": "-10%"
+      },
+      {
+        "storage": "512GB",
+        "price": 10490000,
+        "oldPrice": 11490000,
         "discount": "-9%"
       }
     ],
     "specs": {
-      "screen": "6.8 inch, LTPO OLED Super Actua, 120Hz",
-      "camera": "Chính 50MP + Siêu rộng 48MP + Tele 48MP",
-      "chip": "Google Tensor G5",
-      "battery": "5.200 mAh, Sạc nhanh 45W"
+      "screen": "6.78\" AMOLED 1.5K 165Hz, IP66 / IP68 / IP69 / IP69K",
+      "camera": "Chính 50MP OIS + 2MP, Selfie 16MP",
+      "chip": "Snapdragon 8s Gen 4 (4nm), RAM 8GB/12GB LPDDR5X, Android 16 / ColorOS 16",
+      "battery": "9.000 mAh Silicon-Carbon, sạc nhanh 80W"
     },
     "colors": [
       {
-        "name": "Xanh Obsidian",
-        "hex": "#0F172A"
+        "name": "Đen",
+        "hex": "#1F2124"
       },
       {
-        "name": "Bạc Tuyết",
-        "hex": "#E5E7EB"
+        "name": "Bạc",
+        "hex": "#D5D9DF"
       },
       {
-        "name": "Trắng Phấn",
-        "hex": "#F8FAFC"
+        "name": "Xanh Bạc Hà",
+        "hex": "#8EC7B4"
+      }
+    ]
+  },
+  {
+    "id": "oneplus-turbo-6v",
+    "name": "OnePlus Turbo 6V",
+    "brand": "OnePlus",
+    "series": "OnePlus Turbo",
+    "badge": "Pin 9.000mAh",
+    "image": "assets/images/phones/oneplus/oneplus-turbo-6v.webp",
+    "highlights": [
+      "6.78\" AMOLED 1.5K 144Hz, IP69K",
+      "Snapdragon 7s Gen 4, pin 9.000mAh"
+    ],
+    "rating": 4.8,
+    "sold": "2,2k",
+    "variants": [
+      {
+        "storage": "256GB",
+        "price": 6990000,
+        "oldPrice": 7990000,
+        "discount": "-13%"
       },
       {
-        "name": "Hồng Cát",
-        "hex": "#F4B6C2"
+        "storage": "512GB",
+        "price": 8190000,
+        "oldPrice": 8990000,
+        "discount": "-9%"
+      }
+    ],
+    "specs": {
+      "screen": "6.78\" AMOLED 1.5K 144Hz, IP66 / IP68 / IP69 / IP69K",
+      "camera": "Chính 50MP OIS + 2MP, Selfie 16MP",
+      "chip": "Snapdragon 7s Gen 4 (4nm), RAM 8GB/12GB, Android 16 / ColorOS 16",
+      "battery": "9.000 mAh Silicon-Carbon, sạc nhanh 80W"
+    },
+    "colors": [
+      {
+        "name": "Xanh Dương",
+        "hex": "#4E78A8"
+      },
+      {
+        "name": "Đen",
+        "hex": "#1F2124"
+      },
+      {
+        "name": "Trắng",
+        "hex": "#F4F6F8"
       }
     ]
   },

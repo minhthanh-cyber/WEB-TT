@@ -10,6 +10,8 @@ let selectedSamsungSeries = "all";
 let selectedXiaomiSeries = "all";
 let selectedOppoSeries = "all";
 let selectedVivoSeries = "all";
+let selectedGoogleSeries = "all";
+let selectedOnePlusSeries = "all";
 let selectedSort = "featured";
 let searchQuery = "";
 const selectedVariantIndex = {};
@@ -49,6 +51,8 @@ const TRANSLATIONS = {
     "brands.xiaomi": "Xiaomi",
     "brands.vivo": "vivo",
     "brands.oppo": "OPPO",
+    "brands.google": "Google Pixel",
+    "brands.oneplus": "OnePlus",
     "pages.generic": "Thông tin",
     "theme.toggle": "Chuyển giao diện sáng hoặc tối",
     "theme.toDark": "Chuyển sang giao diện tối",
@@ -96,6 +100,10 @@ const TRANSLATIONS = {
     "filters.oppoSeriesAll": "Tất cả",
     "filters.vivoSeriesGroup": "Lọc dòng Vivo",
     "filters.vivoSeriesAll": "Tất cả",
+    "filters.googleSeriesGroup": "Lọc dòng Google Pixel",
+    "filters.googleSeriesAll": "Tất cả",
+    "filters.oneplusSeriesGroup": "Lọc dòng OnePlus",
+    "filters.oneplusSeriesAll": "Tất cả",
     "filters.sort": "Sắp xếp:",
     "filters.featured": "Nổi bật nhất",
     "filters.priceLowHigh": "Giá thấp → cao",
@@ -151,6 +159,8 @@ const TRANSLATIONS = {
     "brands.xiaomi": "Xiaomi",
     "brands.vivo": "vivo",
     "brands.oppo": "OPPO",
+    "brands.google": "Google Pixel",
+    "brands.oneplus": "OnePlus",
     "pages.generic": "Information",
     "theme.toggle": "Toggle light or dark mode",
     "theme.toDark": "Switch to dark mode",
@@ -198,6 +208,10 @@ const TRANSLATIONS = {
     "filters.oppoSeriesAll": "All",
     "filters.vivoSeriesGroup": "Filter Vivo lineup",
     "filters.vivoSeriesAll": "All",
+    "filters.googleSeriesGroup": "Filter Google Pixel lineup",
+    "filters.googleSeriesAll": "All",
+    "filters.oneplusSeriesGroup": "Filter OnePlus lineup",
+    "filters.oneplusSeriesAll": "All",
     "filters.sort": "Sort by:",
     "filters.featured": "Featured",
     "filters.priceLowHigh": "Price: low to high",
@@ -253,6 +267,8 @@ const TRANSLATIONS = {
     "brands.xiaomi": "小米",
     "brands.vivo": "vivo",
     "brands.oppo": "OPPO",
+    "brands.google": "Google Pixel",
+    "brands.oneplus": "OnePlus",
     "pages.generic": "信息",
     "theme.toggle": "切换浅色或深色模式",
     "theme.toDark": "切换到深色模式",
@@ -300,6 +316,10 @@ const TRANSLATIONS = {
     "filters.oppoSeriesAll": "全部",
     "filters.vivoSeriesGroup": "筛选 vivo 系列",
     "filters.vivoSeriesAll": "全部",
+    "filters.googleSeriesGroup": "筛选 Google Pixel 系列",
+    "filters.googleSeriesAll": "全部",
+    "filters.oneplusSeriesGroup": "筛选 OnePlus 系列",
+    "filters.oneplusSeriesAll": "全部",
     "filters.sort": "排序：",
     "filters.featured": "综合推荐",
     "filters.priceLowHigh": "价格从低到高",
@@ -1204,6 +1224,22 @@ const PRODUCT_COLOR_TRANSLATIONS = {
     "Xanh Obsidian": "Obsidian Blue",
     "Bạc Tuyết": "Snow Silver",
     "Trắng Phấn": "Chalk White",
+    "Ghi": "Hazel Gray",
+    "Trắng sứ": "Porcelain",
+    "Xanh Pistachio": "Pistachio Green",
+    "Cam Canyon": "Canyon Orange",
+    "Xanh nhạt Fog": "Fog Light Blue",
+    "Xanh Olive": "Olive Green",
+    "Đen Obsidian": "Obsidian Black",
+    "Tím Iris": "Iris Purple",
+    "Xanh Băng Sương": "Frost Blue",
+    "Xám Moonstone": "Moonstone Gray",
+    "Đen Nửa Đêm": "Midnight Black",
+    "Bạc Tinh Vân": "Nebula Silver",
+    "Xanh Rừng Sâu": "Forest Green",
+    "Cam Sao Hỏa": "Mars Orange",
+    "Vàng Cát": "Sand Gold",
+    "Xanh Đại Dương": "Ocean Blue",
   },
   zh: {
     "Titan Tự Nhiên": "原色钛金属",
@@ -1243,6 +1279,22 @@ const PRODUCT_COLOR_TRANSLATIONS = {
     "Xanh Obsidian": "黑曜蓝",
     "Bạc Tuyết": "雪银色",
     "Trắng Phấn": "粉笔白",
+    "Ghi": "雾灰色",
+    "Trắng sứ": "陶瓷白",
+    "Xanh Pistachio": "开心果绿",
+    "Cam Canyon": "峡谷橙",
+    "Xanh nhạt Fog": "雾浅蓝",
+    "Xanh Olive": "橄榄绿",
+    "Đen Obsidian": "曜石黑",
+    "Tím Iris": "鸢尾紫",
+    "Xanh Băng Sương": "冰霜蓝",
+    "Xám Moonstone": "月光石灰",
+    "Đen Nửa Đêm": "午夜黑",
+    "Bạc Tinh Vân": "星云银",
+    "Xanh Rừng Sâu": "深林绿",
+    "Cam Sao Hỏa": "火星橙",
+    "Vàng Cát": "沙金色",
+    "Xanh Đại Dương": "深海蓝",
   },
 };
 
@@ -1354,6 +1406,22 @@ const PRODUCT_BADGE_TRANSLATIONS = {
     "Siêu bền IP69K": "IP69K-Rated Durability",
     "Gemini AI": "Gemini AI",
     "Camera 1-inch": "1-inch Camera",
+    "Flagship nhỏ gọn": "Compact Flagship",
+    "Pin 9.000mAh": "9,000mAh Battery",
+    "Pin 8.600mAh": "8,600mAh Battery",
+    "Pin 8.300mAh": "8,300mAh Battery",
+    "Pin 8.000mAh": "8,000mAh Battery",
+    "Pin 7.800mAh": "7,800mAh Battery",
+    "Pin 7.500mAh": "7,500mAh Battery",
+    "Pin 7.300mAh": "7,300mAh Battery",
+    "Pin 7.100mAh": "7,100mAh Battery",
+    "Pin 7.000mAh": "7,000mAh Battery",
+    "Màn hình 165Hz": "165Hz Display",
+    "Màn hình 185Hz": "185Hz Display",
+    "Quạt tản nhiệt": "Active Cooling Fan",
+    "Sạc nhanh 100W": "100W Fast Charge",
+    "Sạc nhanh 120W": "120W Fast Charge",
+    "Tầm trung bền bỉ": "Durable Mid-range",
   },
   zh: {
     "Mới 2026": "2026 新品",
@@ -1379,6 +1447,22 @@ const PRODUCT_BADGE_TRANSLATIONS = {
     "Siêu bền IP69K": "IP69K 超强防护",
     "Gemini AI": "Gemini AI",
     "Camera 1-inch": "1 英寸相机",
+    "Flagship nhỏ gọn": "小屏旗舰",
+    "Pin 9.000mAh": "9000mAh 大电池",
+    "Pin 8.600mAh": "8600mAh 大电池",
+    "Pin 8.300mAh": "8300mAh 大电池",
+    "Pin 8.000mAh": "8000mAh 大电池",
+    "Pin 7.800mAh": "7800mAh 大电池",
+    "Pin 7.500mAh": "7500mAh 大电池",
+    "Pin 7.300mAh": "7300mAh 大电池",
+    "Pin 7.100mAh": "7100mAh 大电池",
+    "Pin 7.000mAh": "7000mAh 大电池",
+    "Màn hình 165Hz": "165Hz 屏幕",
+    "Màn hình 185Hz": "185Hz 屏幕",
+    "Quạt tản nhiệt": "主动散热风扇",
+    "Sạc nhanh 100W": "100W 快充",
+    "Sạc nhanh 120W": "120W 快充",
+    "Tầm trung bền bỉ": "耐用中端",
   },
 };
 
@@ -1392,6 +1476,14 @@ const PRODUCT_TERM_TRANSLATIONS = {
     "nhiều bộ lọc màu nghệ thuật": "a range of artistic color filters",
     "sạc nhanh có dây": "wired fast charging",
     "sạc không dây": "wireless charging",
+    "sạc ngược": "reverse charging",
+    "sạc nhánh": "bypass charging",
+    "quạt tản nhiệt chủ động": "active cooling fan",
+    "màn hình trong gập": "inner foldable display",
+    "màn hình ngoài": "outer display",
+    "chống rung OIS": "OIS",
+    "tele tiềm vọng": "periscope telephoto",
+    "dự kiến / tham khảo": "estimated / reference",
     "sạc USB-C": "USB-C charging",
     "màn hình gập": "foldable display",
     "hệ thống camera": "camera system",
@@ -1485,6 +1577,14 @@ const PRODUCT_TERM_TRANSLATIONS = {
     "nhiều bộ lọc màu nghệ thuật": "多种艺术风格滤镜",
     "sạc nhanh có dây": "有线快充",
     "sạc không dây": "无线充电",
+    "sạc ngược": "反向充电",
+    "sạc nhánh": "旁路供电",
+    "quạt tản nhiệt chủ động": "主动散热风扇",
+    "màn hình trong gập": "折叠内屏",
+    "màn hình ngoài": "外屏",
+    "chống rung OIS": "OIS 光学防抖",
+    "tele tiềm vọng": "潜望长焦",
+    "dự kiến / tham khảo": "预计 / 参考",
     "sạc USB-C": "USB-C 充电",
     "màn hình gập": "折叠屏",
     "hệ thống camera": "影像系统",
@@ -2077,10 +2177,18 @@ function initLanguageControl() {
   });
 }
 
-// 5 hãng được giữ lại theo đúng thứ tự yêu cầu
-const ALLOWED_BRANDS = ["Apple", "Samsung", "Xiaomi", "vivo", "OPPO"];
+// 7 hãng hiển thị trên bộ lọc theo đúng thứ tự
+const ALLOWED_BRANDS = [
+  "Apple",
+  "Samsung",
+  "Xiaomi",
+  "vivo",
+  "OPPO",
+  "Google",
+  "OnePlus",
+];
 
-// Chuẩn hóa tên hãng (hỗ trợ cả "iPhone" lẫn "Apple" về chung nhóm Apple/iPhone)
+// Chuẩn hóa tên hãng (hỗ trợ cả "iPhone" lẫn "Apple", "Google Pixel" lẫn "Google")
 function normalizeBrand(brand) {
   const b = String(brand || "")
     .trim()
@@ -2090,6 +2198,8 @@ function normalizeBrand(brand) {
   if (b === "xiaomi") return "Xiaomi";
   if (b === "vivo") return "vivo";
   if (b === "oppo") return "OPPO";
+  if (b === "google" || b === "google pixel" || b === "pixel") return "Google";
+  if (b === "oneplus" || b === "one plus" || b === "1+") return "OnePlus";
   return "";
 }
 
@@ -2107,13 +2217,15 @@ const fallbackPhoneSvg =
   </svg>
 `);
 
-// Logo 5 hãng giữ lại (nhỏ gọn đều hàng, bỏ chữ & số thừa bên ngoài nút hãng)
+// Logo 7 hãng điện thoại (nhỏ gọn đều hàng, bỏ chữ & số thừa bên ngoài nút hãng)
 const BRAND_LOGO_IMAGES = {
   Apple: "assets/brands/apple-iphone.png",
   Samsung: "assets/brands/samsung.png",
   Xiaomi: "assets/brands/xiaomi.png",
   vivo: "assets/brands/vivo.png",
   OPPO: "assets/brands/oppo.png",
+  Google: "assets/brands/google-pixel.webp",
+  OnePlus: "assets/brands/one-plus.jpg",
 };
 
 const BRAND_FALLBACK_SVGS = {
@@ -2123,6 +2235,8 @@ const BRAND_FALLBACK_SVGS = {
   Xiaomi: `<svg class="h-4 w-auto max-w-[48px] shrink-0" viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="2" width="20" height="20" rx="5" fill="currentColor" fill-opacity="0.16"/><path d="M6.5 16V9.8c0-1 .8-1.8 1.8-1.8h4.4c1 0 1.8.8 1.8 1.8V16h-2v-5.7c0-.3-.2-.5-.5-.5H8.8c-.3 0-.5.2-.5.5V16H6.5zm3.2-4.2h1.6V16H9.7v-4.2zM16 8h2v8h-2V8z"/></svg>`,
   vivo: `<svg class="h-3.5 w-auto max-w-[44px] shrink-0" viewBox="0 0 48 20" fill="none"><text x="24" y="14" text-anchor="middle" fill="currentColor" font-size="12" font-weight="800">vivo</text></svg>`,
   OPPO: `<svg class="h-3.5 w-auto max-w-[48px] shrink-0" viewBox="0 0 56 20" fill="none"><text x="28" y="14" text-anchor="middle" fill="currentColor" font-size="11" font-weight="800" letter-spacing="1.2">OPPO</text></svg>`,
+  Google: `<svg class="h-3.5 w-auto max-w-[58px] shrink-0" viewBox="0 0 72 20" fill="none"><text x="36" y="14" text-anchor="middle" fill="currentColor" font-size="11" font-weight="800">Pixel</text></svg>`,
+  OnePlus: `<svg class="h-3.5 w-auto max-w-[58px] shrink-0" viewBox="0 0 76 20" fill="none"><text x="38" y="14" text-anchor="middle" fill="currentColor" font-size="10" font-weight="800" letter-spacing="0.8">ONEPLUS</text></svg>`,
 };
 
 const BRAND_LOGOS = Object.fromEntries(
@@ -2152,6 +2266,8 @@ function getBrandDisplayName(brand) {
     Xiaomi: "brands.xiaomi",
     vivo: "brands.vivo",
     OPPO: "brands.oppo",
+    Google: "brands.google",
+    OnePlus: "brands.oneplus",
   }[norm];
   if (translationKey) return t(translationKey);
   return norm || brand;
@@ -2210,6 +2326,8 @@ function getBrandSearchAliases(brand) {
     Xiaomi: ["xiaomi"],
     vivo: ["vivo"],
     OPPO: ["oppo"],
+    Google: ["google", "pixel", "google pixel"],
+    OnePlus: ["oneplus", "one plus", "1+", "ace", "nord", "turbo"],
   }[normalizedBrand] || [];
 
   return [...new Set(
@@ -2924,6 +3042,8 @@ function initHeaderControls() {
     selectedXiaomiSeries = "all";
     selectedOppoSeries = "all";
     selectedVivoSeries = "all";
+    selectedGoogleSeries = "all";
+    selectedOnePlusSeries = "all";
   };
 
   const selectSearchSuggestion = (productId) => {
@@ -3561,7 +3681,7 @@ function switchView(
 }
 
 // ============================================================
-// 2. THANH LỌC 5 HÃNG: IPHONE, SAMSUNG, XIAOMI, VIVO, OPPO
+// 2. THANH LỌC 7 HÃNG: IPHONE, SAMSUNG, XIAOMI, VIVO, OPPO, GOOGLE PIXEL, ONEPLUS
 // ============================================================
 function renderBrandButtons() {
   let container =
@@ -3581,6 +3701,12 @@ function renderBrandButtons() {
   if (normalizeBrand(selectedBrand) !== "vivo") {
     selectedVivoSeries = "all";
   }
+  if (normalizeBrand(selectedBrand) !== "Google") {
+    selectedGoogleSeries = "all";
+  }
+  if (normalizeBrand(selectedBrand) !== "OnePlus") {
+    selectedOnePlusSeries = "all";
+  }
 
   const allItem = {
     value: "ALL",
@@ -3592,7 +3718,7 @@ function renderBrandButtons() {
     count: allProducts.filter((p) => normalizeBrand(p.brand) === b).length,
   }));
 
-  container.className = "grid w-full grid-cols-3 gap-2 md:grid-cols-6 md:gap-2.5";
+  container.className = "grid w-full grid-cols-4 gap-2 lg:grid-cols-8 md:gap-2.5";
 
   const allBtnHtml = (() => {
     const isActive = selectedBrand === "ALL";
@@ -3641,6 +3767,8 @@ function renderBrandButtons() {
   renderXiaomiSeriesButtons();
   renderOppoSeriesButtons();
   renderVivoSeriesButtons();
+  renderGoogleSeriesButtons();
+  renderOnePlusSeriesButtons();
 
   container.querySelectorAll(".brand-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -3877,6 +4005,119 @@ function renderVivoSeriesButtons() {
   });
 }
 
+function renderGoogleSeriesButtons() {
+  const productGrid = document.getElementById("product-grid");
+  let container = document.getElementById("google-series-filters");
+
+  if (normalizeBrand(selectedBrand) !== "Google") {
+    container?.remove();
+    return;
+  }
+
+  if (!productGrid) return;
+
+  if (!container) {
+    container = document.createElement("div");
+    container.id = "google-series-filters";
+    container.className = "flex flex-wrap items-center gap-2";
+    container.setAttribute("role", "group");
+  }
+  container.setAttribute("aria-label", t("filters.googleSeriesGroup"));
+
+  const seriesOptions = [
+    { value: "all", label: t("filters.googleSeriesAll") },
+    { value: "Pixel 9 Series", label: "Pixel 9 Series" },
+    { value: "Pixel 10 Series", label: "Pixel 10 Series" },
+    { value: "Pixel 11 Series", label: "Pixel 11 Series" },
+  ];
+  const baseClasses =
+    "inline-flex min-h-8 items-center justify-center rounded-full border px-3 py-1 text-xs font-semibold transition-colors";
+  const activeClasses =
+    "border-blue-600 bg-blue-600 text-white shadow-sm";
+  const inactiveClasses =
+    "border-slate-200 bg-white/70 text-slate-700 hover:border-blue-300 hover:bg-blue-50 dark:border-blue-500/25 dark:bg-slate-900/70 dark:text-slate-200 dark:hover:border-blue-400";
+
+  container.innerHTML = seriesOptions
+    .map(({ value, label }) => {
+      const isActive = selectedGoogleSeries === value;
+      return `
+        <button
+          type="button"
+          data-google-series="${escapeHtml(value)}"
+          aria-pressed="${isActive}"
+          class="${baseClasses} ${isActive ? activeClasses : inactiveClasses}"
+        >${escapeHtml(label)}</button>
+      `;
+    })
+    .join("");
+
+  productGrid.parentNode.insertBefore(container, productGrid);
+  container.querySelectorAll("[data-google-series]").forEach((button) => {
+    button.addEventListener("click", () => {
+      selectedGoogleSeries = button.dataset.googleSeries;
+      renderGoogleSeriesButtons();
+      renderProducts();
+    });
+  });
+}
+
+function renderOnePlusSeriesButtons() {
+  const productGrid = document.getElementById("product-grid");
+  let container = document.getElementById("oneplus-series-filters");
+
+  if (normalizeBrand(selectedBrand) !== "OnePlus") {
+    container?.remove();
+    return;
+  }
+
+  if (!productGrid) return;
+
+  if (!container) {
+    container = document.createElement("div");
+    container.id = "oneplus-series-filters";
+    container.className = "flex flex-wrap items-center gap-2";
+    container.setAttribute("role", "group");
+  }
+  container.setAttribute("aria-label", t("filters.oneplusSeriesGroup"));
+
+  const seriesOptions = [
+    { value: "all", label: t("filters.oneplusSeriesAll") },
+    { value: "OnePlus Flagship", label: "OnePlus Flagship" },
+    { value: "OnePlus Ace", label: "OnePlus Ace" },
+    { value: "OnePlus Nord", label: "OnePlus Nord" },
+    { value: "OnePlus Turbo", label: "OnePlus Turbo" },
+  ];
+  const baseClasses =
+    "inline-flex min-h-8 items-center justify-center rounded-full border px-3 py-1 text-xs font-semibold transition-colors";
+  const activeClasses =
+    "border-blue-600 bg-blue-600 text-white shadow-sm";
+  const inactiveClasses =
+    "border-slate-200 bg-white/70 text-slate-700 hover:border-blue-300 hover:bg-blue-50 dark:border-blue-500/25 dark:bg-slate-900/70 dark:text-slate-200 dark:hover:border-blue-400";
+
+  container.innerHTML = seriesOptions
+    .map(({ value, label }) => {
+      const isActive = selectedOnePlusSeries === value;
+      return `
+        <button
+          type="button"
+          data-oneplus-series="${escapeHtml(value)}"
+          aria-pressed="${isActive}"
+          class="${baseClasses} ${isActive ? activeClasses : inactiveClasses}"
+        >${escapeHtml(label)}</button>
+      `;
+    })
+    .join("");
+
+  productGrid.parentNode.insertBefore(container, productGrid);
+  container.querySelectorAll("[data-oneplus-series]").forEach((button) => {
+    button.addEventListener("click", () => {
+      selectedOnePlusSeries = button.dataset.oneplusSeries;
+      renderOnePlusSeriesButtons();
+      renderProducts();
+    });
+  });
+}
+
 // ============================================================
 // 3. LỌC, SẮP XẾP & HIỂN THỊ LƯỚI SẢN PHẨM
 // ============================================================
@@ -3914,6 +4155,20 @@ function getFilteredProducts() {
     selectedVivoSeries !== "all"
   ) {
     list = list.filter((p) => p.series === selectedVivoSeries);
+  }
+
+  if (
+    normalizeBrand(selectedBrand) === "Google" &&
+    selectedGoogleSeries !== "all"
+  ) {
+    list = list.filter((p) => p.series === selectedGoogleSeries);
+  }
+
+  if (
+    normalizeBrand(selectedBrand) === "OnePlus" &&
+    selectedOnePlusSeries !== "all"
+  ) {
+    list = list.filter((p) => p.series === selectedOnePlusSeries);
   }
 
   if (searchQuery.trim() !== "") {
@@ -4133,6 +4388,7 @@ window.openDetailModal = function (productId) {
     ) ||
     productColors[0];
   if (selectedColor) selectedColorIndex[product.id] = selectedColor.index;
+  const modalImageSrc = selectedColor?.image || product.image;
   const specs = product.specs || {};
   const displayBrand = getBrandDisplayName(product.brand);
 
@@ -4157,7 +4413,7 @@ window.openDetailModal = function (productId) {
             aria-hidden="true"
           ></div>
           <div class="absolute inset-2 z-10 rounded-xl bg-white/90 p-2 flex items-center justify-center">
-            <img src="${product.image}" alt="${product.name}" onerror="this.onerror=null; this.src='${fallbackPhoneSvg}';" class="w-full h-full object-contain" />
+            <img src="${modalImageSrc}" alt="${product.name}" onerror="this.onerror=null; this.src='${fallbackPhoneSvg}';" class="w-full h-full object-contain" />
           </div>
         </div>
         <div class="min-w-0 flex-1 text-left">
@@ -4221,7 +4477,7 @@ window.openDetailModal = function (productId) {
       ".modal-product-image-wrap img",
     );
     if (modalProductImage) {
-      modalProductImage.src = product.image;
+      modalProductImage.src = modalImageSrc;
       modalProductImage.alt = product.name;
     }
   }
@@ -4256,6 +4512,13 @@ window.selectProductColor = function (productId, colorIndex) {
       "--product-glow",
       getColorRgba(selectedColor.hex, 0.38),
     );
+  }
+
+  const modalProductImage = modalBody.querySelector(
+    ".modal-product-image-wrap img",
+  );
+  if (modalProductImage) {
+    modalProductImage.src = selectedColor.image || product.image;
   }
 
   modalBody.querySelectorAll(".modal-color-swatch").forEach((button) => {
@@ -4391,8 +4654,7 @@ async function initApp() {
     if (!res.ok) throw new Error("Không thể tải data/products.json");
     const rawProducts = await res.json();
 
-    // Chỉ giữ lại sản phẩm thuộc 5 hãng: iPhone (Apple), Samsung, Xiaomi, vivo, OPPO
-    // Không xóa mất bất kỳ sản phẩm mới nào thuộc 5 hãng này trong data/products.json
+    // Giữ lại sản phẩm thuộc 7 hãng: iPhone (Apple), Samsung, Xiaomi, vivo, OPPO, Google Pixel, OnePlus
     allProducts = Array.isArray(rawProducts)
       ? rawProducts.filter((p) =>
           ALLOWED_BRANDS.includes(normalizeBrand(p.brand)),
