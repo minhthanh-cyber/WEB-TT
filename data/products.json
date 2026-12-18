@@ -889,7 +889,55 @@
       "screen": "Chính 8.0\" & Phụ 6.5\" Dynamic AMOLED 2X",
       "camera": "200MP",
       "chip": "Snapdragon 8 Elite Gen 5 (3nm)",
-      "battery": "5000mAh, sạc 45W"
+      "battery": "5000mAh, sạc 45W",
+      "screenSize": [
+        "Màn chính: 8 inches",
+        "Màn phụ: 6.5 inches"
+      ],
+      "screenTech": [
+        "Màn chính: Foldable Dynamic LTPO AMOLED 2X, 120Hz, HDR10+, 3000 nits (peak)",
+        "Màn phụ: Dynamic LTPO AMOLED 2X, 120Hz, Corning Gorilla Glass Ceramic 3"
+      ],
+      "screenResolution": [
+        "2256 x 2504 pixels",
+        "1080 x 2520 pixels"
+      ],
+      "rearCamera": [
+        "200 MP, f/1.7, 24mm (wide), 1/1.3″, 0.6µm, multi-directional PDAF, OIS",
+        "10 MP, f/2.4, 67mm (telephoto), 1/3.94″, 1.0µm, PDAF, OIS, 3x optical zoom",
+        "50 MP, f/1.9, 120˚ (ultrawide), 1/2.5″, 0.7µm, multi-directional PDAF"
+      ],
+      "rearVideo": "8K@30fps, 4K@30/60/120fps, 1080p@30/60/120/240fps, 10-bit HDR, HDR10+, gyro-EIS, OIS",
+      "frontCamera": "10 MP, f/2.2, 18mm (ultrawide), 1/3.0″, 1.12µm",
+      "secondaryCamera": "10 MP, f/2.2, 24mm (wide), 1/3.0″, 1.12µm",
+      "frontVideo": "4K@30/60fps, 1080p@30/60fps, gyro-EIS",
+      "os": "Android 17, tối đa 7 bản cập nhật Android lớn, One UI 9",
+      "chipset": "Qualcomm Snapdragon 8 Elite Gen 5 (3 nm)",
+      "cpu": "8 nhân (2×4.74 GHz Oryon V3 Phoenix L + 6×3.62 GHz Oryon V3 Phoenix M)",
+      "gpu": "Adreno 840",
+      "ram": "12G/16G",
+      "storage": "256G/512G/1TB UFS 4",
+      "batteryCapacity": "5000 mAh",
+      "chargingPort": "USB Type-C 3.2, OTG",
+      "chargingTech": [
+        "Có dây 45W",
+        "Không dây 20W (Qi2.2)",
+        "Sạc không dây ngược 4.5W"
+      ],
+      "sensors": "Cảm biến vân tay (gắn bên hông), gia tốc kế, con quay hồi chuyển, cảm biến tiệm cận, la bàn, khí áp kế",
+      "wifi": "Wi-Fi 802.11 a/b/g/n/ac/6e/7, tri-band, Wi-Fi Direct",
+      "bluetooth": "6.0, A2DP, LE, aptX HD",
+      "gps": "GPS, GALILEO, GLONASS, BDS, QZSS",
+      "dimensions": [
+        "Mở ra: 158.4 x 143.2 x 4.1 mm",
+        "Gập lại: 158.4 x 72.8 x 8.9 mm"
+      ],
+      "weight": "215g",
+      "material": [
+        "Khung: Aluminum",
+        "Mặt kính: Gorilla Glass Victus Ceramic 3",
+        "Mặt lưng: Gorilla Glass Victus 2"
+      ]
     },
     "colors": [
       {

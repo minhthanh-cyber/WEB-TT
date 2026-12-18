@@ -691,56 +691,71 @@
     <div
       id="detail-modal"
       data-pause-background-effects
-      class="fixed inset-0 z-[70] hidden h-[100dvh] items-end justify-center p-2 sm:items-center sm:p-4 bg-black/60 backdrop-blur-[10px]"
+      class="detail-modal-backdrop fixed inset-0 z-[70] hidden h-[100dvh] items-end justify-center p-2 sm:items-center sm:p-4 bg-slate-950/60 backdrop-blur-[12px]"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-name"
     >
       <div
         id="detail-modal-panel"
-        class="animate-modal modal-glass-panel relative flex w-full max-w-3xl max-h-[88dvh] sm:max-h-[90vh] flex-col overflow-hidden rounded-[28px] p-4 sm:p-6 shadow-2xl"
+        class="detail-modal-panel modal-glass-panel relative flex w-full max-w-3xl max-h-[85vh] max-h-[85dvh] flex-col overflow-hidden rounded-[28px] shadow-2xl"
       >
         <div
-          class="modal-header relative z-10 flex shrink-0 items-start justify-between gap-4 pb-3 sm:pb-4 border-b border-zinc-100/80 dark:border-blue-500/20"
+          class="modal-header detail-modal-header relative z-20 flex shrink-0 items-center justify-between gap-3 px-4 py-3.5 sm:px-6 sm:py-4 border-b border-zinc-200/70 dark:border-blue-500/20"
         >
-          <div class="min-w-0">
-            <span
-              id="modal-brand"
-              class="text-xs font-bold uppercase tracking-wider text-blue-600"
-              >HÃNG</span
+          <div class="flex min-w-0 items-center gap-3">
+            <div
+              class="detail-modal-header-thumb shrink-0 w-11 h-11 rounded-2xl bg-white/95 dark:bg-slate-900/90 border border-slate-200/80 dark:border-blue-500/25 p-1.5 flex items-center justify-center overflow-hidden shadow-sm"
             >
-            <h2
-              id="modal-name"
-              class="text-xl sm:text-2xl font-extrabold mt-0.5"
-            >
-              Tên sản phẩm
-            </h2>
+              <img
+                id="modal-header-image"
+                src=""
+                alt=""
+                class="w-full h-full object-contain"
+              />
+            </div>
+            <div class="min-w-0">
+              <span
+                id="modal-brand"
+                class="text-[11px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400"
+                >HÃNG</span
+              >
+              <h2
+                id="modal-name"
+                class="truncate text-lg sm:text-xl font-extrabold leading-tight mt-0.5"
+              >
+                Tên sản phẩm
+              </h2>
+            </div>
           </div>
           <button
             id="close-modal"
             type="button"
             aria-label="Đóng bảng thông số"
             data-i18n-aria-label="modal.close"
-            class="w-9 h-9 shrink-0 rounded-full bg-zinc-100/80 dark:bg-slate-900/80 hover:bg-zinc-200 dark:hover:bg-blue-950/80 font-bold active:scale-90 transition"
+            class="detail-modal-close-btn w-10 h-10 shrink-0 inline-flex items-center justify-center rounded-full bg-zinc-100/90 dark:bg-slate-900/85 hover:bg-zinc-200 dark:hover:bg-blue-950/90 text-lg font-bold leading-none active:scale-90 transition"
           >
-            ✕
+            &times;
           </button>
         </div>
 
         <div
           id="modal-scroll-content"
-          class="modal-scroll-content relative z-10 min-h-0 flex-1 overflow-y-auto overscroll-contain py-3 sm:py-5 pr-1"
+          class="modal-scroll-content detail-modal-scroll relative z-10 min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-4 sm:px-6 sm:py-5"
         >
-          <div id="modal-body" class="space-y-3 text-sm">
+          <div id="modal-body" class="space-y-4 text-sm">
             <!-- Thông số chi tiết đổ vào đây -->
           </div>
         </div>
 
         <div
-          class="modal-footer relative z-10 shrink-0 pt-3 border-t border-zinc-100/80 dark:border-blue-500/20"
+          class="modal-footer detail-modal-footer relative z-20 shrink-0 px-4 pt-3 sm:px-6 border-t border-zinc-200/70 dark:border-blue-500/20"
         >
           <button
             id="close-modal-bottom"
             type="button"
             data-i18n="modal.close"
-            class="w-full py-3 rounded-2xl font-bold bg-blue-600 hover:bg-blue-500 text-white active:scale-[0.98] transition"
+            class="w-full py-3 rounded-2xl font-bold bg-blue-600 hover:bg-blue-500 text-white shadow-sm shadow-blue-600/20 active:scale-[0.98] transition"
           >
             Đóng bảng thông số
           </button>
