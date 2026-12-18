@@ -594,6 +594,15 @@ body.detail-modal-open {
   display: block;
 }
 
+html.dark .brand-logo-fill img[src*="google-pixel"],
+#brand-filters .brand-btn.bg-blue-600 img[src*="google-pixel"] {
+  filter: brightness(0) invert(1);
+}
+
+.brand-logo-fill img[src*="one-plus"] {
+  border-radius: 4px;
+}
+
 @media (min-width: 768px) {
   #brand-filters .brand-all-btn {
     flex-direction: row;
@@ -1003,6 +1012,7 @@ footer {
   #brand-filters .brand-btn svg {
     height: 26px;
     max-height: 26px;
+    max-width: 100%;
   }
 
   #sort-select {
@@ -1039,6 +1049,7 @@ footer {
   #brand-filters .brand-btn svg {
     height: 26px;
     max-height: 26px;
+    max-width: 100%;
   }
 
   #sort-select {
