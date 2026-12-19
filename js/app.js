@@ -7034,3 +7034,273 @@ document.addEventListener("DOMContentLoaded", initApp);
   window.addEventListener("load", hideDesktopInstallButtons);
 })();
 // === WEB-TT DESKTOP WEBSITE-ONLY JS END ===
+
+// === WEB-TT DRAWER COMPACT ACCORDION JS START ===
+(() => {
+  const ICON_GRID =
+    '<svg class="webtt-acc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.8"></rect><rect x="14" y="3" width="7" height="7" rx="1.8"></rect><rect x="3" y="14" width="7" height="7" rx="1.8"></rect><rect x="14" y="14" width="7" height="7" rx="1.8"></rect></svg>';
+  const ICON_GLOBE =
+    '<svg class="webtt-acc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18"></path><path d="M12 3a14.5 14.5 0 0 1 0 18"></path><path d="M12 3a14.5 14.5 0 0 0 0 18"></path></svg>';
+  const ICON_CHEVRON =
+    '<svg class="webtt-acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>';
+
+  const LANG_META = {
+    vi: { code: "VN", label: "VN • Tiếng Việt" },
+    en: { code: "EN", label: "EN • English" },
+    zh: { code: "CN", label: "CN • 简体中文" },
+  };
+
+  const LEGAL_TIDY_LABELS = {
+    vi: {
+      "footer.privacy": "Chính sách bảo mật",
+      "footer.terms": "Điều khoản sử dụng",
+      "footer.cookies": "Chính sách cookie",
+    },
+    en: {
+      "footer.privacy": "Privacy Policy",
+      "footer.terms": "Terms of Use",
+      "footer.cookies": "Cookie Policy",
+    },
+    zh: {
+      "footer.privacy": "隐私政策",
+      "footer.terms": "使用条款",
+      "footer.cookies": "网站数据使用政策",
+    },
+  };
+
+  function getActiveLang() {
+    if (typeof currentLanguage === "string" && LANG_META[currentLanguage]) {
+      return currentLanguage;
+    }
+    const htmlLang = (document.documentElement.lang || "vi").toLowerCase();
+    if (htmlLang.startsWith("en")) return "en";
+    if (htmlLang.startsWith("zh")) return "zh";
+    return "vi";
+  }
+
+  function setAccordionOpen(key, open) {
+    const toggle = document.querySelector(`[data-webtt-acc-toggle="${key}"]`);
+    const panel = document.getElementById(`webtt-acc-panel-${key}`);
+    if (!toggle || !panel) return;
+    toggle.setAttribute("aria-expanded", String(open));
+    panel.classList.toggle("is-open", open);
+    panel.setAttribute("aria-hidden", String(!open));
+  }
+
+  function collapseAllAccordions() {
+    setAccordionOpen("brands", false);
+    setAccordionOpen("lang", false);
+  }
+
+  function refreshBrandBadge() {
+    const badge = document.getElementById("webtt-brands-count-badge");
+    const list = document.getElementById("mobile-menu-brands");
+    if (!badge || !list) return;
+    const count = list.children.length;
+    if (count > 0) {
+      badge.textContent = String(count);
+      badge.classList.remove("hidden");
+    } else {
+      badge.classList.add("hidden");
+    }
+  }
+
+  function refreshLanguageUi() {
+    const lang = getActiveLang();
+    const badge = document.getElementById("webtt-lang-current-badge");
+    if (badge) badge.textContent = (LANG_META[lang] || LANG_META.vi).code;
+
+    const container = document.querySelector(
+      "#mobile-menu-panel .mobile-language-options",
+    );
+    if (!container) return;
+
+    container.querySelectorAll("button[data-language-choice]").forEach((btn) => {
+      const code = btn.getAttribute("data-language-choice");
+      const meta = LANG_META[code];
+      if (meta) {
+        btn.innerHTML = `<span>${meta.label}</span><span class="webtt-lang-check" aria-hidden="true">✓</span>`;
+      }
+      const isActive = code === lang;
+      btn.classList.toggle("is-active", isActive);
+      btn.setAttribute("aria-pressed", String(isActive));
+    });
+  }
+
+  function refreshLegalLinks() {
+    const lang = getActiveLang();
+    const map = LEGAL_TIDY_LABELS[lang] || LEGAL_TIDY_LABELS.vi;
+    document
+      .querySelectorAll("#mobile-menu-panel .mobile-drawer-legal-link")
+      .forEach((link) => {
+        const key = link.getAttribute("data-i18n");
+        if (key && map[key]) {
+          link.textContent = map[key];
+        } else {
+          const raw = (link.textContent || "").trim();
+          if (raw && raw === raw.toUpperCase() && lang !== "zh") {
+            const lower = raw.toLowerCase();
+            link.textContent = lower.charAt(0).toUpperCase() + lower.slice(1);
+          }
+        }
+      });
+  }
+
+  function buildBrandsAccordion() {
+    const brandsList = document.getElementById("mobile-menu-brands");
+    if (!brandsList || brandsList.dataset.webttAccReady === "1") return;
+    const wrapper = brandsList.parentElement;
+    if (!wrapper) return;
+
+    const headingEl = wrapper.querySelector('[data-i18n="nav.brandsHeading"]');
+    const headingText = headingEl ? headingEl.textContent.trim() : "Hãng điện thoại";
+
+    const toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "webtt-acc-toggle";
+    toggle.setAttribute("data-webtt-acc-toggle", "brands");
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-controls", "webtt-acc-panel-brands");
+    toggle.innerHTML = `
+      <span class="webtt-acc-left">${ICON_GRID}<span data-i18n="nav.brandsHeading">${headingText}</span></span>
+      <span class="webtt-acc-right">
+        <span id="webtt-brands-count-badge" class="webtt-acc-badge hidden"></span>
+        ${ICON_CHEVRON}
+      </span>
+    `;
+
+    const panel = document.createElement("div");
+    panel.id = "webtt-acc-panel-brands";
+    panel.className = "webtt-acc-panel";
+    panel.setAttribute("aria-hidden", "true");
+
+    const inner = document.createElement("div");
+    inner.className = "webtt-acc-inner";
+    panel.appendChild(inner);
+
+    wrapper.classList.add("webtt-acc-wrap", "webtt-acc-wrap--brands");
+    if (headingEl) headingEl.remove();
+    wrapper.insertBefore(toggle, brandsList);
+    wrapper.insertBefore(panel, brandsList);
+    inner.appendChild(brandsList);
+
+    brandsList.dataset.webttAccReady = "1";
+
+    toggle.addEventListener("click", () => {
+      const isOpen = toggle.getAttribute("aria-expanded") === "true";
+      setAccordionOpen("lang", false);
+      setAccordionOpen("brands", !isOpen);
+    });
+
+    if (typeof MutationObserver === "function") {
+      const listObserver = new MutationObserver(refreshBrandBadge);
+      listObserver.observe(brandsList, { childList: true });
+    }
+  }
+
+  function buildLanguageAccordion() {
+    const langRow = document.querySelector(
+      "#mobile-menu-panel .mobile-menu-language-row",
+    );
+    if (!langRow || langRow.dataset.webttAccReady === "1") return;
+    const options = langRow.querySelector(".mobile-language-options");
+    if (!options) return;
+
+    const labelEl = langRow.querySelector('[data-i18n="language.label"]');
+    const labelText = labelEl ? labelEl.textContent.trim() : "Ngôn ngữ";
+
+    const wrap = document.createElement("div");
+    wrap.className = "webtt-acc-wrap webtt-acc-wrap--lang";
+
+    const toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "webtt-acc-toggle";
+    toggle.setAttribute("data-webtt-acc-toggle", "lang");
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-controls", "webtt-acc-panel-lang");
+    toggle.innerHTML = `
+      <span class="webtt-acc-left">${ICON_GLOBE}<span data-i18n="language.label">${labelText}</span></span>
+      <span class="webtt-acc-right">
+        <span id="webtt-lang-current-badge" class="webtt-acc-badge">VN</span>
+        ${ICON_CHEVRON}
+      </span>
+    `;
+
+    const panel = document.createElement("div");
+    panel.id = "webtt-acc-panel-lang";
+    panel.className = "webtt-acc-panel";
+    panel.setAttribute("aria-hidden", "true");
+
+    const inner = document.createElement("div");
+    inner.className = "webtt-acc-inner";
+    inner.appendChild(options);
+    panel.appendChild(inner);
+
+    wrap.appendChild(toggle);
+    wrap.appendChild(panel);
+    langRow.replaceWith(wrap);
+    wrap.dataset.webttAccReady = "1";
+
+    toggle.addEventListener("click", () => {
+      const isOpen = toggle.getAttribute("aria-expanded") === "true";
+      setAccordionOpen("brands", false);
+      setAccordionOpen("lang", !isOpen);
+    });
+  }
+
+  function refreshDrawerCompact() {
+    buildBrandsAccordion();
+    buildLanguageAccordion();
+    refreshBrandBadge();
+    refreshLanguageUi();
+    refreshLegalLinks();
+  }
+
+  function initDrawerCompact() {
+    refreshDrawerCompact();
+    const drawerPanel = document.getElementById("mobile-menu-panel");
+    if (drawerPanel && typeof MutationObserver === "function") {
+      let wasHidden = drawerPanel.classList.contains("hidden");
+      const panelObserver = new MutationObserver(() => {
+        const isHidden = drawerPanel.classList.contains("hidden");
+        if (isHidden && !wasHidden) {
+          collapseAllAccordions();
+        } else if (!isHidden && wasHidden) {
+          refreshDrawerCompact();
+        }
+        wasHidden = isHidden;
+      });
+      panelObserver.observe(drawerPanel, {
+        attributes: true,
+        attributeFilter: ["class"],
+      });
+    }
+  }
+
+  document.addEventListener("click", (e) => {
+    const target = e.target;
+    if (!target || typeof target.closest !== "function") return;
+    if (target.closest("[data-language-choice]")) {
+      window.setTimeout(() => {
+        refreshLanguageUi();
+        refreshLegalLinks();
+        setAccordionOpen("lang", false);
+      }, 60);
+      window.setTimeout(() => {
+        refreshLanguageUi();
+        refreshLegalLinks();
+      }, 220);
+    }
+  });
+
+  window.__webttRefreshDrawerCompact = refreshDrawerCompact;
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initDrawerCompact);
+  } else {
+    initDrawerCompact();
+  }
+  window.addEventListener("load", refreshDrawerCompact);
+  window.setTimeout(refreshDrawerCompact, 400);
+})();
+// === WEB-TT DRAWER COMPACT ACCORDION JS END ===
