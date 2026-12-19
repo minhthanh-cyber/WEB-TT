@@ -1,102 +1,99 @@
-/* WEB-TT THEME EFFECTS & TRANSPARENT LIQUID GLASS (V9)
+/* WEB-TT THEME EFFECTS & STABLE LIQUID GLASS (V10)
  * - Light mode: nen trang tinh (#ffffff) + tuyet roi + Santa tuong tac
  * - Dark mode : nen den xam (#121417) + tuyet roi + sao bang + Santa tuong tac
- * - Khong co gradient/glow/shimmer/orb chay nen.
- * - Them class "lg-folder" hoac "lg-glass" cho bat ky thu muc/khoi nao de nhan kinh trong suot.
+ * - Kinh Liquid Glass du do trong & do tuong phan, khong de mat nen popup / nut bam.
  */
 
 :root {
   --wt-page-bg: #ffffff;
   --wt-text: #111318;
-  --wt-muted: #555e6d;
+  --wt-muted: #4b5563;
   --wt-accent: #0071e3;
   --wt-accent-soft: rgba(0, 113, 227, 0.12);
 
-  /* Thong so kinh Liquid Glass trong suot - Light mode */
-  --lg-surface: rgba(255, 255, 255, 0.42);
-  --lg-surface-hover: rgba(255, 255, 255, 0.56);
-  --lg-surface-strong: rgba(255, 255, 255, 0.62);
-  --lg-surface-soft: rgba(255, 255, 255, 0.28);
-  --lg-border-outer: rgba(15, 23, 42, 0.085);
-  --lg-border-accent: rgba(0, 113, 227, 0.26);
-  --lg-rim-top: rgba(255, 255, 255, 0.94);
-  --lg-rim-side: rgba(255, 255, 255, 0.48);
+  /* Thong so kinh Liquid Glass - Light mode */
+  --lg-surface: rgba(255, 255, 255, 0.72);
+  --lg-surface-hover: rgba(255, 255, 255, 0.84);
+  --lg-surface-strong: rgba(255, 255, 255, 0.88);
+  --lg-surface-soft: rgba(255, 255, 255, 0.62);
+  --lg-border-outer: rgba(15, 23, 42, 0.1);
+  --lg-border-accent: rgba(0, 113, 227, 0.28);
+  --lg-rim-top: rgba(255, 255, 255, 0.96);
+  --lg-rim-side: rgba(255, 255, 255, 0.55);
   --lg-rim-bottom: rgba(15, 23, 42, 0.06);
-  --lg-shadow: 0 12px 30px -14px rgba(15, 23, 42, 0.13), 0 2px 8px -2px rgba(15, 23, 42, 0.05);
-  --lg-shadow-hover: 0 16px 36px -14px rgba(15, 23, 42, 0.18), 0 4px 12px -3px rgba(15, 23, 42, 0.08);
-  --lg-blur: 22px;
-  --lg-saturate: 185%;
-  --lg-brightness: 1.03;
+  --lg-shadow: 0 10px 26px -14px rgba(15, 23, 42, 0.12), 0 2px 6px -2px rgba(15, 23, 42, 0.05);
+  --lg-shadow-hover: 0 14px 32px -14px rgba(15, 23, 42, 0.16), 0 4px 10px -3px rgba(15, 23, 42, 0.07);
+  --lg-blur: 14px;
+  --lg-saturate: 165%;
+  --lg-brightness: 1.02;
 
   /* Dong bo bien Apple tu V8 */
   --apple-bg: #ffffff;
   --apple-bg-glow: transparent;
-  --apple-surface: rgba(255, 255, 255, 0.56);
-  --apple-surface-alt: rgba(255, 255, 255, 0.4);
-  --apple-border: rgba(15, 23, 42, 0.085);
-  --apple-border-accent: rgba(0, 113, 227, 0.26);
+  --apple-surface: rgba(255, 255, 255, 0.86);
+  --apple-surface-alt: rgba(244, 245, 248, 0.84);
+  --apple-border: rgba(15, 23, 42, 0.1);
+  --apple-border-accent: rgba(0, 113, 227, 0.28);
   --apple-text: #111318;
-  --apple-muted: #555e6d;
-  --apple-drawer-bg: rgba(255, 255, 255, 0.64);
-  --apple-card-bg: rgba(255, 255, 255, 0.48);
-  --apple-card-soft: rgba(255, 255, 255, 0.34);
-  --apple-backdrop: rgba(15, 23, 42, 0.26);
+  --apple-muted: #4b5563;
+  --apple-drawer-bg: rgba(255, 255, 255, 0.88);
+  --apple-card-bg: rgba(255, 255, 255, 0.78);
+  --apple-card-soft: rgba(255, 255, 255, 0.64);
+  --apple-backdrop: rgba(15, 23, 42, 0.34);
   --apple-legal-line: rgba(15, 23, 42, 0.08);
 }
 
 html.dark {
   --wt-page-bg: #121417;
   --wt-text: #f3f4f6;
-  --wt-muted: #9ca3af;
+  --wt-muted: #a1a9b8;
   --wt-accent: #3b9eff;
   --wt-accent-soft: rgba(59, 158, 255, 0.18);
 
-  /* Thong so kinh Liquid Glass trong suot - Dark mode (den xam trung tinh) */
-  --lg-surface: rgba(34, 37, 44, 0.42);
-  --lg-surface-hover: rgba(44, 48, 56, 0.56);
-  --lg-surface-strong: rgba(26, 29, 35, 0.62);
-  --lg-surface-soft: rgba(255, 255, 255, 0.06);
+  /* Thong so kinh Liquid Glass - Dark mode (den xam trung tinh) */
+  --lg-surface: rgba(30, 33, 40, 0.7);
+  --lg-surface-hover: rgba(40, 44, 52, 0.82);
+  --lg-surface-strong: rgba(24, 27, 33, 0.88);
+  --lg-surface-soft: rgba(255, 255, 255, 0.08);
   --lg-border-outer: rgba(255, 255, 255, 0.14);
-  --lg-border-accent: rgba(120, 185, 255, 0.34);
-  --lg-rim-top: rgba(255, 255, 255, 0.28);
-  --lg-rim-side: rgba(255, 255, 255, 0.1);
-  --lg-rim-bottom: rgba(0, 0, 0, 0.36);
-  --lg-shadow: 0 14px 36px -14px rgba(0, 0, 0, 0.6), 0 2px 10px -2px rgba(0, 0, 0, 0.35);
-  --lg-shadow-hover: 0 18px 42px -14px rgba(0, 0, 0, 0.72), 0 4px 14px -3px rgba(0, 0, 0, 0.42);
-  --lg-blur: 24px;
-  --lg-saturate: 175%;
-  --lg-brightness: 1.08;
+  --lg-border-accent: rgba(120, 185, 255, 0.36);
+  --lg-rim-top: rgba(255, 255, 255, 0.24);
+  --lg-rim-side: rgba(255, 255, 255, 0.08);
+  --lg-rim-bottom: rgba(0, 0, 0, 0.35);
+  --lg-shadow: 0 12px 30px -14px rgba(0, 0, 0, 0.56), 0 2px 8px -2px rgba(0, 0, 0, 0.32);
+  --lg-shadow-hover: 0 16px 36px -14px rgba(0, 0, 0, 0.68), 0 4px 12px -3px rgba(0, 0, 0, 0.38);
+  --lg-blur: 16px;
+  --lg-saturate: 155%;
+  --lg-brightness: 1.05;
 
   /* Dong bo bien Apple tu V8 */
   --apple-bg: #121417;
   --apple-bg-glow: transparent;
-  --apple-surface: rgba(30, 33, 40, 0.56);
-  --apple-surface-alt: rgba(38, 41, 49, 0.42);
+  --apple-surface: rgba(26, 29, 35, 0.88);
+  --apple-surface-alt: rgba(34, 38, 46, 0.84);
   --apple-border: rgba(255, 255, 255, 0.14);
-  --apple-border-accent: rgba(120, 185, 255, 0.34);
+  --apple-border-accent: rgba(120, 185, 255, 0.36);
   --apple-text: #f3f4f6;
-  --apple-muted: #9ca3af;
-  --apple-drawer-bg: rgba(24, 26, 31, 0.64);
-  --apple-card-bg: rgba(42, 45, 53, 0.44);
-  --apple-card-soft: rgba(38, 41, 48, 0.34);
-  --apple-backdrop: rgba(0, 0, 0, 0.48);
-  --apple-legal-line: rgba(255, 255, 255, 0.11);
+  --apple-muted: #a1a9b8;
+  --apple-drawer-bg: rgba(22, 25, 30, 0.9);
+  --apple-card-bg: rgba(36, 40, 48, 0.78);
+  --apple-card-soft: rgba(32, 36, 44, 0.64);
+  --apple-backdrop: rgba(0, 0, 0, 0.56);
+  --apple-legal-line: rgba(255, 255, 255, 0.12);
 }
 
-/* 1. NEN TINH TUYET DOI (Light: trang #ffffff / Dark: den xam #121417) */
+/* 1. NEN TINH & STACKING CONTEXT CHUAN (canvas khong bao gio bi tut sau nen html) */
 html {
   background-color: var(--wt-page-bg) !important;
   background-image: none !important;
   color: var(--wt-text);
-  animation: none !important;
 }
 
 body {
   background-color: transparent !important;
   background-image: none !important;
   color: var(--wt-text);
-  animation: none !important;
-  isolation: auto !important;
+  isolation: isolate;
 }
 
 body::before,
@@ -109,7 +106,7 @@ html::after {
   animation: none !important;
 }
 
-/* Giu cac wrapper layout trong suot de thay tuyet roi & sao bang sau lop kinh */
+/* Chi giu trong suot cho cac wrapper khung chinh (KHONG xoa nen dropdown/modal) */
 main,
 footer,
 #home-section,
@@ -121,43 +118,24 @@ footer,
 [data-webtt-home-actions="1"] {
   background-color: transparent !important;
   background-image: none !important;
-  animation: none !important;
 }
 
-/* Tat cac lop hieu ung chay nen cu (aurora, orbs, blobs, garlands, shimmer, lights) */
-[class*="aurora" i],
-[class*="bg-orb" i],
-[class*="bg-blob" i],
-[class*="bg-glow" i],
-[class*="gradient-bg" i],
-[class*="ambient-bg" i],
+/* Chi tat cac lop hieu ung chay nen cu (an toan, khong an nham nut/the) */
+.theme-bg-animation,
+.bg-animated-gradient,
+[class*="aurora-bg" i],
 [class*="mesh-bg" i],
 [class*="moving-bg" i],
 [class*="christmas-light" i],
 [class*="holiday-light" i],
-[class*="festive-garland" i],
 [id*="aurora" i],
-[id*="bg-orb" i],
-[id*="bg-blob" i],
-[id*="ambient-bg" i],
 [id*="christmas-lights" i],
-[id*="holiday-lights" i],
-.theme-bg-animation,
-.bg-animated-gradient {
+[id*="holiday-lights" i] {
   display: none !important;
   animation: none !important;
 }
 
-/* Tat hieu ung shimmer/pulse/float/glow thua (giu lai animate-spin cho icon tai neu can) */
-.animate-pulse,
-.animate-bounce,
-.animate-ping,
-[class*="shimmer" i],
-[class*="float" i] {
-  animation: none !important;
-}
-
-/* 2. CANVAS TUYET ROI (Light + Dark) & SAO BANG (Dark only) — nam ngay sau kinh Liquid Glass */
+/* 2. CANVAS TUYET ROI (Light + Dark) & SAO BANG (Dark only) */
 #webtt-fx-canvas {
   position: fixed !important;
   inset: 0 !important;
@@ -169,45 +147,47 @@ footer,
   background: transparent !important;
 }
 
-/* 3. HE THONG LIQUID GLASS TRONG SUOT CHO GIAO DIEN & THU MUC */
-.lg-glass,
+/* 3. LIQUID GLASS TRONG SUOT & AN TOAN CHO THE, THU MUC & THANH DIEU HUONG */
+/* Chi tac dong card/thu muc ro rang — KHONG ghi de nut xanh, tab active, hoac header con ben trong card */
+.lg-glass:not(button):not(a):not(.bg-blue-600):not(.is-active):not(.active):not([aria-current="page"]),
 .lg-folder,
-.lg-surface,
 .lg-card,
 .lg-panel,
 [data-lg-surface],
 [data-folder],
 .folder,
 .folder-card,
-.brand-card,
-.category-card,
-.phone-card,
-.product-card,
-.news-card,
-.article-card,
-.grid-card,
-[class*="folder-"],
-[class*="folderCard"],
 [data-webtt-hero-card="1"],
 .hero-showcase-card,
 [data-webtt-featured-card="1"],
 #webtt-mobile-subpage-bar {
-  background: var(--lg-surface) !important;
-  background-image: none !important;
-  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate)) brightness(var(--lg-brightness)) !important;
-  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate)) brightness(var(--lg-brightness)) !important;
+  background-color: var(--lg-surface) !important;
   border: 1px solid var(--lg-border-outer) !important;
   box-shadow:
     inset 0 1px 0 var(--lg-rim-top),
     inset 0 -1px 0 var(--lg-rim-bottom),
-    inset 1px 0 0 var(--lg-rim-side),
-    inset -1px 0 0 var(--lg-rim-side),
     var(--lg-shadow) !important;
-  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1) !important;
-  animation: none !important;
+  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Bo goc mem chuan kinh Apple cho class thu muc */
+/* Chi bat blur cho cac be mat noi bat tren Desktop de tranh trang/giat tren GPU mobile */
+@media (min-width: 768px) {
+  .lg-glass:not(button):not(a):not(.bg-blue-600):not(.is-active):not(.active):not([aria-current="page"]),
+  .lg-folder,
+  .lg-card,
+  .lg-panel,
+  [data-lg-surface],
+  [data-folder],
+  .folder,
+  .folder-card,
+  [data-webtt-hero-card="1"],
+  .hero-showcase-card,
+  [data-webtt-featured-card="1"] {
+    backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate)) brightness(var(--lg-brightness));
+    -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate)) brightness(var(--lg-brightness));
+  }
+}
+
 .lg-folder,
 .folder,
 .folder-card,
@@ -215,113 +195,96 @@ footer,
   border-radius: 22px !important;
 }
 
-/* Khong chay hieu ung gia tren ::before / ::after cua cac card kinh */
-.lg-glass::before,
-.lg-glass::after,
-.lg-folder::before,
-.lg-folder::after,
-[data-webtt-hero-card="1"]::before,
-[data-webtt-hero-card="1"]::after,
-[data-webtt-featured-card="1"]::before,
-[data-webtt-featured-card="1"]::after {
-  animation: none !important;
-}
-
 @media (hover: hover) {
   .lg-folder:hover,
   .lg-card:hover,
   [data-folder]:hover,
   .folder-card:hover,
-  .phone-card:hover,
-  .product-card:hover,
-  .news-card:hover,
   [data-webtt-featured-card="1"]:hover {
-    background: var(--lg-surface-hover) !important;
+    background-color: var(--lg-surface-hover) !important;
     border-color: var(--lg-border-accent) !important;
     box-shadow:
       inset 0 1px 0 var(--lg-rim-top),
       inset 0 -1px 0 var(--lg-rim-bottom),
-      inset 1px 0 0 var(--lg-rim-side),
-      inset -1px 0 0 var(--lg-rim-side),
       var(--lg-shadow-hover) !important;
-    transform: translate3d(0, -1px, 0);
   }
 }
 
-/* Header, Thanh day Dock, Drawer, Modal — Liquid Glass trong suot xuyen thau */
+/* Header chinh (khong dung selector tran "header" de khong lam hong header con trong card) */
 header.lg-glass--header,
-header {
-  background: var(--lg-surface) !important;
+header.sticky,
+header.fixed,
+body > header,
+#site-header {
+  background-color: var(--lg-surface-strong) !important;
   background-image: none !important;
-  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate)) brightness(var(--lg-brightness)) !important;
-  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate)) brightness(var(--lg-brightness)) !important;
+  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate)) !important;
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate)) !important;
   border-color: var(--lg-border-outer) !important;
   box-shadow:
     inset 0 1px 0 var(--lg-rim-top),
     inset 0 -1px 0 var(--lg-rim-bottom),
     var(--lg-shadow) !important;
-  animation: none !important;
 }
 
+/* Thanh dieu huong day Liquid Glass */
 html.is-app:not(.webtt-dock-hidden) .lg-glass--dock,
 html.is-app.dark:not(.webtt-dock-hidden) .lg-glass--dock,
 .lg-glass--dock {
-  background: var(--lg-surface-strong) !important;
+  background-color: var(--lg-surface-strong) !important;
   background-image: none !important;
-  backdrop-filter: blur(26px) saturate(190%) brightness(var(--lg-brightness)) !important;
-  -webkit-backdrop-filter: blur(26px) saturate(190%) brightness(var(--lg-brightness)) !important;
+  backdrop-filter: blur(16px) saturate(170%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(170%) !important;
   border: 1px solid var(--lg-border-outer) !important;
   box-shadow:
     inset 0 1px 0 var(--lg-rim-top),
     inset 0 -1px 0 var(--lg-rim-bottom),
-    inset 1px 0 0 var(--lg-rim-side),
     var(--lg-shadow) !important;
-  animation: none !important;
 }
 
+/* Ngan keo Menu 3 gach — khong dung contain/blur nang tren backdrop de tranh loi khung WebKit */
 #mobile-menu-panel:not(.hidden) {
-  background: var(--lg-surface-strong) !important;
-  backdrop-filter: blur(28px) saturate(185%) brightness(var(--lg-brightness)) !important;
-  -webkit-backdrop-filter: blur(28px) saturate(185%) brightness(var(--lg-brightness)) !important;
+  background-color: var(--apple-drawer-bg) !important;
+  backdrop-filter: blur(14px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(160%) !important;
+  contain: none !important;
   border-left: 1px solid var(--lg-border-outer) !important;
   box-shadow:
     inset 1px 0 0 var(--lg-rim-top),
-    -14px 0 38px rgba(0, 0, 0, 0.2) !important;
+    -14px 0 34px rgba(0, 0, 0, 0.2) !important;
 }
 
 html.dark #mobile-menu-panel:not(.hidden) {
   box-shadow:
-    inset 1px 0 0 rgba(255, 255, 255, 0.2),
-    -16px 0 42px rgba(0, 0, 0, 0.62) !important;
+    inset 1px 0 0 rgba(255, 255, 255, 0.16),
+    -16px 0 38px rgba(0, 0, 0, 0.6) !important;
 }
 
 #mobile-menu-backdrop:not(.hidden) {
-  background: var(--apple-backdrop) !important;
-  backdrop-filter: blur(6px) !important;
-  -webkit-backdrop-filter: blur(6px) !important;
+  background-color: var(--apple-backdrop) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
 }
 
-/* Ben trong drawer dung lop mo nhe (tranh chong nhieu lop blur nang GPU mobile) */
 #mobile-menu-panel #mobile-account-toggle,
 #mobile-menu-panel .webtt-compact-controls-row #drawer-theme-btn,
 #mobile-menu-panel .webtt-compact-controls-row .webtt-lang-compact-btn,
 #mobile-menu-panel .mobile-menu-link,
 #mobile-menu-panel .mobile-language-options {
-  background: var(--lg-surface-soft) !important;
+  background-color: var(--lg-surface-soft) !important;
   border: 1px solid var(--lg-border-outer) !important;
-  box-shadow: inset 0 1px 0 var(--lg-rim-top), inset 0 -1px 0 var(--lg-rim-bottom) !important;
+  box-shadow: inset 0 1px 0 var(--lg-rim-top) !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
 
+/* Hop tim kiem & modal thong bao — giu nen dac vua du de chu luon sac net */
 html #search-modal:not(.hidden) #search-panel,
-#phones-notice-modal > div,
-[role="dialog"] > .rounded-2xl,
-[role="dialog"] > .rounded-3xl {
-  background: var(--lg-surface-strong) !important;
+#phones-notice-modal > div {
+  background-color: var(--lg-surface-strong) !important;
   background-image: none !important;
-  backdrop-filter: blur(28px) saturate(185%) brightness(var(--lg-brightness)) !important;
-  -webkit-backdrop-filter: blur(28px) saturate(185%) brightness(var(--lg-brightness)) !important;
+  backdrop-filter: blur(16px) saturate(165%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(165%) !important;
   border: 1px solid var(--lg-border-outer) !important;
   box-shadow:
     inset 0 1px 0 var(--lg-rim-top),
@@ -329,57 +292,47 @@ html #search-modal:not(.hidden) #search-panel,
     var(--lg-shadow-hover) !important;
 }
 
-/* Nut pill / tai ung dung */
-.lg-pill,
+/* Nut Tai ung dung o day trang */
 #webtt-bottom-install-section .webtt-bottom-install-item,
 #webtt-bottom-install-section #mobile-pwa-install-btn {
-  background: var(--lg-surface) !important;
+  background-color: var(--lg-surface-strong) !important;
   color: var(--wt-accent) !important;
-  backdrop-filter: blur(18px) saturate(180%) !important;
-  -webkit-backdrop-filter: blur(18px) saturate(180%) !important;
   border: 1px solid var(--lg-border-accent) !important;
   box-shadow:
     inset 0 1px 0 var(--lg-rim-top),
-    inset 0 -1px 0 var(--lg-rim-bottom),
-    0 6px 18px -10px rgba(0, 0, 0, 0.2) !important;
+    0 6px 16px -10px rgba(0, 0, 0, 0.16) !important;
 }
 
-/* Ghi de nen duc cua Tailwind dark/light tren cac khoi panel thu muc */
-html.dark .dark\:bg-slate-950,
-html.dark .dark\:bg-gray-950,
-html.dark .dark\:bg-slate-900,
-html.dark .dark\:bg-gray-900 {
-  background-color: transparent !important;
+@media (max-width: 767px) {
+  [data-webtt-hero-card="1"],
+  #webtt-mobile-subpage-bar {
+    backdrop-filter: blur(10px) saturate(150%);
+    -webkit-backdrop-filter: blur(10px) saturate(150%);
+  }
 }
 
-html.dark .dark\:bg-slate-800,
-html.dark .dark\:bg-gray-800,
-html.dark .dark\:bg-slate-800\/80,
-html.dark .dark\:bg-slate-900\/80,
-html.dark .dark\:bg-slate-900\/90 {
-  background-color: var(--lg-surface) !important;
-}
-
-/* 4. ONG GIA NOEL CHAY NGANG QUA & TUONG TAC */
+/* 4. ONG GIA NOEL CHAY NGANG QUA & TUONG TAC (nam duoi dropdown/dock/modal de khong chan thao tac) */
 #webtt-santa-layer {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  z-index: 42;
+  z-index: 28;
   overflow: hidden;
 }
 
-#webtt-santa-layer.is-snoozed {
+#webtt-santa-layer.is-snoozed,
+html.webtt-dock-hidden #webtt-santa-layer {
   opacity: 0;
   visibility: hidden;
+  pointer-events: none;
 }
 
 #webtt-santa-actor {
   position: fixed;
   top: 0;
   left: 0;
-  width: 146px;
-  height: 58px;
+  width: 132px;
+  height: 52px;
   padding: 0;
   margin: 0;
   border: none;
@@ -391,7 +344,7 @@ html.dark .dark\:bg-slate-900\/90 {
   -webkit-user-select: none;
   -webkit-tap-highlight-color: transparent;
   will-change: transform;
-  z-index: 43;
+  z-index: 29;
 }
 
 #webtt-santa-actor:focus-visible {
@@ -406,11 +359,11 @@ html.dark .dark\:bg-slate-900\/90 {
   display: block;
   transform-origin: center center;
   transition: transform 0.2s ease, filter 0.2s ease;
-  filter: drop-shadow(0 5px 10px rgba(15, 23, 42, 0.22));
+  filter: drop-shadow(0 4px 8px rgba(15, 23, 42, 0.2));
 }
 
 html.dark .webtt-santa-sprite {
-  filter: drop-shadow(0 4px 12px rgba(255, 255, 255, 0.16)) drop-shadow(0 8px 16px rgba(0, 0, 0, 0.55));
+  filter: drop-shadow(0 3px 10px rgba(255, 255, 255, 0.14)) drop-shadow(0 7px 14px rgba(0, 0, 0, 0.55));
 }
 
 #webtt-santa-actor.is-facing-left .webtt-santa-sprite {
@@ -418,26 +371,24 @@ html.dark .webtt-santa-sprite {
 }
 
 #webtt-santa-actor.is-cheering .webtt-santa-sprite {
-  animation: webttSantaCheer 0.48s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  animation: webttSantaCheer 0.46s cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 
 #webtt-santa-actor.is-facing-left.is-cheering .webtt-santa-sprite {
-  animation: webttSantaCheerLeft 0.48s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  animation: webttSantaCheerLeft 0.46s cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 
 @keyframes webttSantaCheer {
   0%   { transform: scale(1) rotate(0deg); }
-  25%  { transform: scale(1.16) rotate(-7deg) translateY(-5px); }
-  55%  { transform: scale(1.12) rotate(6deg) translateY(-8px); }
-  80%  { transform: scale(1.05) rotate(-3deg) translateY(-2px); }
+  25%  { transform: scale(1.15) rotate(-6deg) translateY(-5px); }
+  55%  { transform: scale(1.1) rotate(5deg) translateY(-7px); }
   100% { transform: scale(1) rotate(0deg); }
 }
 
 @keyframes webttSantaCheerLeft {
   0%   { transform: scaleX(-1) scale(1) rotate(0deg); }
-  25%  { transform: scaleX(-1) scale(1.16) rotate(-7deg) translateY(-5px); }
-  55%  { transform: scaleX(-1) scale(1.12) rotate(6deg) translateY(-8px); }
-  80%  { transform: scaleX(-1) scale(1.05) rotate(-3deg) translateY(-2px); }
+  25%  { transform: scaleX(-1) scale(1.15) rotate(-6deg) translateY(-5px); }
+  55%  { transform: scaleX(-1) scale(1.1) rotate(5deg) translateY(-7px); }
   100% { transform: scaleX(-1) scale(1) rotate(0deg); }
 }
 
@@ -448,21 +399,20 @@ html.dark .webtt-santa-sprite {
   pointer-events: none;
 }
 
-/* Bong bong loi chuc Liquid Glass khi bam vao ong gia Noel */
 #webtt-santa-bubble {
   position: fixed;
   top: 0;
   left: 0;
-  max-width: min(260px, calc(100vw - 24px));
+  max-width: min(250px, calc(100vw - 24px));
   padding: 9px 30px 9px 13px;
   border-radius: 16px;
   font-size: 12.5px;
   font-weight: 600;
   line-height: 1.38;
   color: var(--wt-text);
-  background: var(--lg-surface-strong);
-  backdrop-filter: blur(22px) saturate(185%);
-  -webkit-backdrop-filter: blur(22px) saturate(185%);
+  background-color: var(--lg-surface-strong);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
   border: 1px solid var(--lg-border-outer);
   box-shadow:
     inset 0 1px 0 var(--lg-rim-top),
@@ -472,8 +422,8 @@ html.dark .webtt-santa-sprite {
   visibility: hidden;
   pointer-events: none;
   transform: translate3d(0, 6px, 0) scale(0.95);
-  transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.2s ease;
-  z-index: 44;
+  transition: opacity 0.2s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.2s ease;
+  z-index: 30;
 }
 
 #webtt-santa-bubble.is-visible {
@@ -491,7 +441,7 @@ html.dark .webtt-santa-sprite {
   height: 20px;
   border: none;
   border-radius: 999px;
-  background: var(--lg-surface-soft);
+  background-color: var(--lg-surface-soft);
   color: var(--wt-muted);
   font-size: 13px;
   line-height: 1;
@@ -502,10 +452,6 @@ html.dark .webtt-santa-sprite {
   padding: 0;
 }
 
-#webtt-santa-snooze:hover {
-  color: var(--wt-text);
-}
-
 .webtt-santa-float-plus {
   position: fixed;
   pointer-events: none;
@@ -513,7 +459,7 @@ html.dark .webtt-santa-sprite {
   font-weight: 800;
   color: #d92d20;
   text-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
-  z-index: 45;
+  z-index: 31;
   opacity: 1;
   transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.85s ease;
 }
@@ -525,19 +471,18 @@ html.dark .webtt-santa-float-plus {
 
 @media (max-width: 767px) {
   #webtt-santa-actor {
-    width: 118px;
-    height: 47px;
+    width: 104px;
+    height: 41px;
   }
 }
 
-/* Luon giu an toan neu trinh duyet khong ho tro backdrop-filter */
 @supports not ((backdrop-filter: blur(2px)) or (-webkit-backdrop-filter: blur(2px))) {
   :root {
-    --lg-surface: rgba(255, 255, 255, 0.92);
-    --lg-surface-strong: rgba(255, 255, 255, 0.96);
+    --lg-surface: rgba(255, 255, 255, 0.94);
+    --lg-surface-strong: rgba(255, 255, 255, 0.98);
   }
   html.dark {
-    --lg-surface: rgba(28, 30, 36, 0.92);
-    --lg-surface-strong: rgba(24, 26, 31, 0.96);
+    --lg-surface: rgba(28, 30, 36, 0.94);
+    --lg-surface-strong: rgba(24, 26, 31, 0.98);
   }
 }

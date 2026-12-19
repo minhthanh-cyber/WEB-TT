@@ -6836,7 +6836,7 @@ document.addEventListener("DOMContentLoaded", initApp);
       '#mobile-pwa-install-btn, [id*="pwa-install" i], [id*="install-banner" i], [id*="install-app" i], [class*="install-banner" i], [class*="pwa-banner" i], [data-pwa-install]',
     ).forEach((el) => candidates.add(el));
 
-    document.querySelectorAll("div, aside, section, button, a").forEach((el) => {
+    [].forEach((el) => {
       if (candidates.has(el) || slot.contains(el)) return;
       if (/^(HTML|BODY|MAIN|HEADER|FOOTER|NAV|FORM)$/i.test(el.tagName)) return;
       if (el.closest("#mobile-menu-panel, #search-modal, #webtt-santa-layer")) return;
@@ -7030,9 +7030,8 @@ document.addEventListener("DOMContentLoaded", initApp);
     }
 
     const hasTarget = nodes[route] && nodes[route].length > 0;
-    const canIsolate =
-      (route === "home" && (nodes.home.length > 0 || nodes.phones.length + nodes.news.length > 0)) ||
-      ((route === "phones" || route === "news") && hasTarget);
+    const distinctCount = ["home", "phones", "news"].filter((k) => nodes[k] && nodes[k].length > 0).length;
+    const canIsolate = distinctCount >= 2 && hasTarget;
 
     if (!canIsolate) {
       root.removeAttribute("data-webtt-route-ready");
@@ -7592,7 +7591,10 @@ document.addEventListener("DOMContentLoaded", initApp);
     applyMobileRoute(resolveHashRoute(), isAppUI());
   });
 
+  let __webttLastW = window.innerWidth;
   window.addEventListener("resize", () => {
+    if (Math.abs(window.innerWidth - __webttLastW) < 4) return;
+    __webttLastW = window.innerWidth;
     syncMode();
     applyMobileRoute(resolveHashRoute(), false);
     scheduleDock();
