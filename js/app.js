@@ -6489,20 +6489,149 @@ function initAppEnhancements() {
 
 document.addEventListener("DOMContentLoaded", initApp);
 
-// === WEB-TT MENU DRAWER FALLBACK START ===
+// === WEB-TT DOCK & DRAWER POLISH JS START ===
 (() => {
-  function isDrawerVisible(panel) {
-    if (!panel || panel.classList.contains("hidden")) return false;
-    const st = window.getComputedStyle(panel);
-    if (
-      st.display === "none" ||
-      st.visibility === "hidden" ||
-      parseFloat(st.opacity) < 0.1
-    ) {
-      return false;
+  const PHONE_SVG_INNER =
+    '<rect x="6" y="2" width="12" height="20" rx="2.5"></rect><path d="M11 18h2"></path>';
+
+  function getPhonesLabel() {
+    if (typeof t === "function") {
+      const translated = t("nav.phones");
+      if (translated && translated !== "nav.phones") return translated;
     }
-    const rect = panel.getBoundingClientRect();
-    return rect.width > 40 && rect.left < window.innerWidth - 10;
+    const lang = (document.documentElement.lang || "vi").toLowerCase();
+    if (lang.startsWith("en")) return "Phones";
+    if (lang.startsWith("zh")) return "手机";
+    return "Điện thoại";
+  }
+
+  function getDockItems() {
+    const container =
+      document.querySelector(".lg-glass--dock") ||
+      document.querySelector(".lg-dock-wrapper") ||
+      document.querySelector("[data-liquid-nav]") ||
+      document.querySelector("nav[aria-label*='đáy' i]") ||
+      document.querySelector("nav[aria-label*='bottom' i]");
+    if (!container) return [];
+    return Array.from(container.querySelectorAll("button, a"));
+  }
+
+  function findMiddlePhoneTab(items) {
+    if (items.length < 3) return null;
+    if (items.length === 4) return items[1];
+    const homeIdx = items.findIndex((el) => {
+      const txt = (
+        (el.textContent || "") +
+        " " +
+        (el.getAttribute("aria-label") || "")
+      ).toLowerCase();
+      return (
+        txt.includes("trang chủ") || txt.includes("home") || txt.includes("首页")
+      );
+    });
+    const searchIdx = items.findIndex((el) => {
+      const txt = (
+        (el.textContent || "") +
+        " " +
+        (el.getAttribute("aria-label") || "")
+      ).toLowerCase();
+      return (
+        txt.includes("tìm") || txt.includes("search") || txt.includes("搜索")
+      );
+    });
+    if (homeIdx >= 0 && searchIdx > homeIdx + 1) return items[homeIdx + 1];
+    return items[1];
+  }
+
+  function findDockMenuTab(items) {
+    if (items.length === 0) return null;
+    const byMeta = items.find((el) => {
+      const meta = (
+        (el.dataset?.nav || "") +
+        " " +
+        (el.dataset?.action || "") +
+        " " +
+        (el.dataset?.key || "") +
+        " " +
+        (el.getAttribute("aria-label") || "") +
+        " " +
+        (el.textContent || "")
+      ).toLowerCase();
+      return (
+        meta.includes("menu") ||
+        meta.includes("thêm") ||
+        meta.includes("danh mục") ||
+        meta.includes("菜单")
+      );
+    });
+    if (byMeta) return byMeta;
+    if (items.length === 4) return items[3];
+    return items[items.length - 1];
+  }
+
+  function upgradeMiddleDockTab() {
+    const items = getDockItems();
+    const phoneBtn = findMiddlePhoneTab(items);
+    if (!phoneBtn) return;
+
+    const label = getPhonesLabel();
+    phoneBtn.dataset.webttPhoneTab = "1";
+    phoneBtn.setAttribute("aria-label", label);
+    phoneBtn.setAttribute("title", label);
+    if (phoneBtn.tagName === "A") phoneBtn.setAttribute("href", "#dien-thoai");
+    if (phoneBtn.dataset.nav) phoneBtn.dataset.nav = "phones";
+    if (phoneBtn.dataset.action) phoneBtn.dataset.action = "phones";
+    if (phoneBtn.dataset.key) phoneBtn.dataset.key = "phones";
+
+    const svg = phoneBtn.querySelector("svg");
+    if (svg) {
+      svg.setAttribute("viewBox", "0 0 24 24");
+      svg.setAttribute("fill", "none");
+      svg.setAttribute("stroke", "currentColor");
+      svg.setAttribute("stroke-width", svg.getAttribute("stroke-width") || "2");
+      svg.setAttribute("stroke-linecap", "round");
+      svg.setAttribute("stroke-linejoin", "round");
+      svg.innerHTML = PHONE_SVG_INNER;
+    } else {
+      const iconEl = document.createElementNS(
+        "http://www.w3.org/2000/svg",
+        "svg",
+      );
+      iconEl.setAttribute("viewBox", "0 0 24 24");
+      iconEl.setAttribute("width", "20");
+      iconEl.setAttribute("height", "20");
+      iconEl.setAttribute("fill", "none");
+      iconEl.setAttribute("stroke", "currentColor");
+      iconEl.setAttribute("stroke-width", "2");
+      iconEl.setAttribute("stroke-linecap", "round");
+      iconEl.setAttribute("stroke-linejoin", "round");
+      iconEl.setAttribute("aria-hidden", "true");
+      iconEl.innerHTML = PHONE_SVG_INNER;
+      phoneBtn.prepend(iconEl);
+    }
+
+    const labelSpans = Array.from(phoneBtn.querySelectorAll("span")).filter(
+      (s) => !s.querySelector("svg") && (s.textContent || "").trim().length > 0,
+    );
+    if (labelSpans.length > 0) {
+      const targetSpan = labelSpans[labelSpans.length - 1];
+      targetSpan.setAttribute("data-i18n", "nav.phones");
+      if (targetSpan.textContent.trim() !== label) {
+        targetSpan.textContent = label;
+      }
+    } else {
+      const textNodes = Array.from(phoneBtn.childNodes).filter(
+        (n) => n.nodeType === 3 && (n.textContent || "").trim().length > 0,
+      );
+      if (textNodes.length > 0) {
+        textNodes[textNodes.length - 1].textContent = label;
+      } else {
+        const sp = document.createElement("span");
+        sp.setAttribute("data-i18n", "nav.phones");
+        sp.textContent = label;
+        phoneBtn.appendChild(sp);
+      }
+    }
   }
 
   function unlockScrollIfSafe() {
@@ -6516,19 +6645,42 @@ document.addEventListener("DOMContentLoaded", initApp);
     }
   }
 
-  function forceOpenDrawer() {
+  function isDrawerOpen() {
+    const panel = document.getElementById("mobile-menu-panel");
+    return Boolean(panel && !panel.classList.contains("hidden"));
+  }
+
+  function openDrawer() {
     const panel = document.getElementById("mobile-menu-panel");
     const backdrop = document.getElementById("mobile-menu-backdrop");
     const toggle = document.getElementById("mobile-menu-toggle");
     if (!panel) return;
+
+    const langMenu = document.getElementById("lang-menu");
+    if (langMenu) langMenu.classList.add("hidden");
+    const searchModal = document.getElementById("search-modal");
+    if (searchModal && !searchModal.classList.contains("hidden")) {
+      document.getElementById("search-close")?.click();
+      searchModal.classList.add("hidden");
+    }
+
     panel.classList.remove("hidden", "is-closing", "closing");
     panel.classList.add("is-open", "open");
+    panel.style.removeProperty("display");
+    panel.style.removeProperty("opacity");
+    panel.style.removeProperty("visibility");
+    panel.style.removeProperty("transform");
     panel.setAttribute("aria-hidden", "false");
+
     if (backdrop) {
       backdrop.classList.remove("hidden", "is-closing", "closing");
       backdrop.classList.add("is-open", "open");
+      backdrop.style.removeProperty("display");
+      backdrop.style.removeProperty("opacity");
+      backdrop.style.removeProperty("visibility");
     }
     if (toggle) toggle.setAttribute("aria-expanded", "true");
+
     try {
       const brandsEl = document.getElementById("mobile-menu-brands");
       if (
@@ -6538,20 +6690,23 @@ document.addEventListener("DOMContentLoaded", initApp);
       ) {
         renderMobileDrawerBrands();
       }
-    } catch (_) {}
-    try {
+      if (typeof updateThemeButton === "function") updateThemeButton();
+      if (typeof syncPwaInstallButtons === "function") syncPwaInstallButtons();
+      if (typeof updateViewNavigation === "function") updateViewNavigation();
       if (typeof syncMobileBottomNav === "function") {
         syncMobileBottomNav("menu");
       }
     } catch (_) {}
+
     document.documentElement.style.overflow = "hidden";
     document.body.style.overflow = "hidden";
   }
 
-  function forceCloseDrawer() {
+  function closeDrawer(skipNavSync = false) {
     const panel = document.getElementById("mobile-menu-panel");
     const backdrop = document.getElementById("mobile-menu-backdrop");
     const toggle = document.getElementById("mobile-menu-toggle");
+
     if (panel) {
       panel.classList.remove("is-open", "open");
       panel.classList.add("hidden");
@@ -6562,86 +6717,132 @@ document.addEventListener("DOMContentLoaded", initApp);
       backdrop.classList.add("hidden");
     }
     if (toggle) toggle.setAttribute("aria-expanded", "false");
+
     unlockScrollIfSafe();
-    try {
-      if (typeof syncMobileBottomNav === "function") {
-        syncMobileBottomNav();
-      }
-    } catch (_) {}
+    if (!skipNavSync) {
+      try {
+        if (typeof syncMobileBottomNav === "function") syncMobileBottomNav();
+      } catch (_) {}
+    }
   }
 
-  window.__webttForceOpenDrawer = forceOpenDrawer;
-  window.__webttForceCloseDrawer = forceCloseDrawer;
+  function toggleDrawer() {
+    if (isDrawerOpen()) closeDrawer();
+    else openDrawer();
+  }
+
+  window.__webttOpenDrawer = openDrawer;
+  window.__webttCloseDrawer = closeDrawer;
+  window.__webttUpgradePhoneTab = upgradeMiddleDockTab;
 
   document.addEventListener(
     "click",
     (e) => {
       const target = e.target;
       if (!target || typeof target.closest !== "function") return;
-      const panel = document.getElementById("mobile-menu-panel");
-      if (!panel) return;
 
+      // 1. Nut dong / nen mo popup menu
       if (
         target.closest("#mobile-menu-close") ||
         target.closest("#mobile-menu-backdrop")
       ) {
-        window.setTimeout(() => {
-          if (isDrawerVisible(panel)) forceCloseDrawer();
-          else unlockScrollIfSafe();
-        }, 260);
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        closeDrawer();
         return;
       }
 
+      // 2. Nut tai khoan trong popup menu -> dong popup truoc roi mo modal tai khoan
+      if (target.closest("#mobile-account-toggle")) {
+        closeDrawer(true);
+        return;
+      }
+
+      // 3. Bam muc dieu huong hoac hang ben trong popup -> dam bao dong popup & mo cuon
       if (
         target.closest(
           "#mobile-menu-panel [data-mobile-view-link], #mobile-menu-panel [data-mobile-page-link], #mobile-menu-brands button, #mobile-menu-brands a",
         )
       ) {
         window.setTimeout(() => {
-          if (!panel.classList.contains("hidden")) forceCloseDrawer();
-          else unlockScrollIfSafe();
-        }, 180);
+          closeDrawer();
+        }, 90);
         return;
       }
 
-      const headerMenuBtn = target.closest("#mobile-menu-toggle");
-      const dockSel =
-        '.lg-dock-wrapper button, .lg-dock-wrapper a, .lg-glass--dock button, .lg-glass--dock a, [data-liquid-nav] button, nav[aria-label*="đáy" i] button';
-      const dockBtn = target.closest(dockSel);
-      let isDockMenu = false;
-      if (dockBtn) {
-        const meta = (
-          (dockBtn.dataset?.nav || "") +
-          " " +
-          (dockBtn.dataset?.action || "") +
-          " " +
-          (dockBtn.dataset?.key || "") +
-          " " +
-          (dockBtn.getAttribute("aria-label") || "") +
-          " " +
-          (dockBtn.textContent || "")
-        )
-          .trim()
-          .toLowerCase();
-        const allDockBtns = Array.from(document.querySelectorAll(dockSel));
-        isDockMenu =
-          meta.includes("menu") ||
-          meta.includes("thêm") ||
-          meta.includes("danh mục") ||
-          (dockBtn.dataset?.liquidIndex === "3") ||
-          (allDockBtns.length === 4 && allDockBtns[3] === dockBtn);
+      // 4. Nut 3 gach tren header website / mobile
+      if (target.closest("#mobile-menu-toggle")) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        toggleDrawer();
+        return;
       }
 
-      if (!headerMenuBtn && !isDockMenu) return;
+      // 5. Kiem tra nut tren thanh Liquid Glass day
+      const items = getDockItems();
+      if (items.length === 0) return;
+      const clickedDockItem = items.find(
+        (el) => el === target || el.contains(target),
+      );
+      if (!clickedDockItem) return;
 
-      const wasVisible = isDrawerVisible(panel);
-      window.setTimeout(() => {
-        if (!wasVisible && !isDrawerVisible(panel)) {
-          forceOpenDrawer();
+      const phoneBtn = findMiddlePhoneTab(items);
+      if (phoneBtn && clickedDockItem === phoneBtn) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        closeDrawer(true);
+        const searchModal = document.getElementById("search-modal");
+        if (searchModal && !searchModal.classList.contains("hidden")) {
+          document.getElementById("search-close")?.click();
+          searchModal.classList.add("hidden");
         }
-      }, 90);
+        if (typeof switchView === "function") {
+          switchView("phones", true);
+        } else {
+          window.location.hash = "#dien-thoai";
+        }
+        unlockScrollIfSafe();
+        const phoneIdx = items.indexOf(phoneBtn);
+        if (
+          typeof window.setLiquidNavActive === "function" &&
+          phoneIdx >= 0
+        ) {
+          window.setLiquidNavActive(phoneIdx, { triggerAction: false });
+        }
+        return;
+      }
+
+      const menuBtn = findDockMenuTab(items);
+      if (menuBtn && clickedDockItem === menuBtn) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        toggleDrawer();
+      }
     },
     true,
   );
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && isDrawerOpen()) closeDrawer();
+  });
+
+  document.addEventListener("click", (e) => {
+    if (e.target && e.target.closest?.("[data-language-choice]")) {
+      window.setTimeout(upgradeMiddleDockTab, 60);
+    }
+  });
+
+  function scheduleDockUpgrade() {
+    upgradeMiddleDockTab();
+    window.setTimeout(upgradeMiddleDockTab, 180);
+    window.setTimeout(upgradeMiddleDockTab, 650);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", scheduleDockUpgrade);
+  } else {
+    scheduleDockUpgrade();
+  }
+  window.addEventListener("load", upgradeMiddleDockTab);
 })();
-// === WEB-TT MENU DRAWER FALLBACK END ===
+// === WEB-TT DOCK & DRAWER POLISH JS END ===
