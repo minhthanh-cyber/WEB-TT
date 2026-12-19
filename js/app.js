@@ -6488,3 +6488,160 @@ function initAppEnhancements() {
 }
 
 document.addEventListener("DOMContentLoaded", initApp);
+
+// === WEB-TT MENU DRAWER FALLBACK START ===
+(() => {
+  function isDrawerVisible(panel) {
+    if (!panel || panel.classList.contains("hidden")) return false;
+    const st = window.getComputedStyle(panel);
+    if (
+      st.display === "none" ||
+      st.visibility === "hidden" ||
+      parseFloat(st.opacity) < 0.1
+    ) {
+      return false;
+    }
+    const rect = panel.getBoundingClientRect();
+    return rect.width > 40 && rect.left < window.innerWidth - 10;
+  }
+
+  function unlockScrollIfSafe() {
+    const searchOpen =
+      !document.getElementById("search-modal")?.classList.contains("hidden");
+    const noticeOpen =
+      !document.getElementById("phones-notice-modal")?.classList.contains("hidden");
+    if (!searchOpen && !noticeOpen) {
+      document.documentElement.style.overflow = "";
+      document.body.style.overflow = "";
+    }
+  }
+
+  function forceOpenDrawer() {
+    const panel = document.getElementById("mobile-menu-panel");
+    const backdrop = document.getElementById("mobile-menu-backdrop");
+    const toggle = document.getElementById("mobile-menu-toggle");
+    if (!panel) return;
+    panel.classList.remove("hidden", "is-closing", "closing");
+    panel.classList.add("is-open", "open");
+    panel.setAttribute("aria-hidden", "false");
+    if (backdrop) {
+      backdrop.classList.remove("hidden", "is-closing", "closing");
+      backdrop.classList.add("is-open", "open");
+    }
+    if (toggle) toggle.setAttribute("aria-expanded", "true");
+    try {
+      const brandsEl = document.getElementById("mobile-menu-brands");
+      if (
+        brandsEl &&
+        brandsEl.children.length === 0 &&
+        typeof renderMobileDrawerBrands === "function"
+      ) {
+        renderMobileDrawerBrands();
+      }
+    } catch (_) {}
+    try {
+      if (typeof syncMobileBottomNav === "function") {
+        syncMobileBottomNav("menu");
+      }
+    } catch (_) {}
+    document.documentElement.style.overflow = "hidden";
+    document.body.style.overflow = "hidden";
+  }
+
+  function forceCloseDrawer() {
+    const panel = document.getElementById("mobile-menu-panel");
+    const backdrop = document.getElementById("mobile-menu-backdrop");
+    const toggle = document.getElementById("mobile-menu-toggle");
+    if (panel) {
+      panel.classList.remove("is-open", "open");
+      panel.classList.add("hidden");
+      panel.setAttribute("aria-hidden", "true");
+    }
+    if (backdrop) {
+      backdrop.classList.remove("is-open", "open");
+      backdrop.classList.add("hidden");
+    }
+    if (toggle) toggle.setAttribute("aria-expanded", "false");
+    unlockScrollIfSafe();
+    try {
+      if (typeof syncMobileBottomNav === "function") {
+        syncMobileBottomNav();
+      }
+    } catch (_) {}
+  }
+
+  window.__webttForceOpenDrawer = forceOpenDrawer;
+  window.__webttForceCloseDrawer = forceCloseDrawer;
+
+  document.addEventListener(
+    "click",
+    (e) => {
+      const target = e.target;
+      if (!target || typeof target.closest !== "function") return;
+      const panel = document.getElementById("mobile-menu-panel");
+      if (!panel) return;
+
+      if (
+        target.closest("#mobile-menu-close") ||
+        target.closest("#mobile-menu-backdrop")
+      ) {
+        window.setTimeout(() => {
+          if (isDrawerVisible(panel)) forceCloseDrawer();
+          else unlockScrollIfSafe();
+        }, 260);
+        return;
+      }
+
+      if (
+        target.closest(
+          "#mobile-menu-panel [data-mobile-view-link], #mobile-menu-panel [data-mobile-page-link], #mobile-menu-brands button, #mobile-menu-brands a",
+        )
+      ) {
+        window.setTimeout(() => {
+          if (!panel.classList.contains("hidden")) forceCloseDrawer();
+          else unlockScrollIfSafe();
+        }, 180);
+        return;
+      }
+
+      const headerMenuBtn = target.closest("#mobile-menu-toggle");
+      const dockSel =
+        '.lg-dock-wrapper button, .lg-dock-wrapper a, .lg-glass--dock button, .lg-glass--dock a, [data-liquid-nav] button, nav[aria-label*="đáy" i] button';
+      const dockBtn = target.closest(dockSel);
+      let isDockMenu = false;
+      if (dockBtn) {
+        const meta = (
+          (dockBtn.dataset?.nav || "") +
+          " " +
+          (dockBtn.dataset?.action || "") +
+          " " +
+          (dockBtn.dataset?.key || "") +
+          " " +
+          (dockBtn.getAttribute("aria-label") || "") +
+          " " +
+          (dockBtn.textContent || "")
+        )
+          .trim()
+          .toLowerCase();
+        const allDockBtns = Array.from(document.querySelectorAll(dockSel));
+        isDockMenu =
+          meta.includes("menu") ||
+          meta.includes("thêm") ||
+          meta.includes("danh mục") ||
+          (dockBtn.dataset?.liquidIndex === "3") ||
+          (allDockBtns.length === 4 && allDockBtns[3] === dockBtn);
+      }
+
+      if (!headerMenuBtn && !isDockMenu) return;
+
+      const wasVisible = isDrawerVisible(panel);
+      window.setTimeout(() => {
+        if (!wasVisible && !isDrawerVisible(panel)) {
+          forceOpenDrawer();
+        }
+      }, 90);
+    },
+    true,
+  );
+})();
+// === WEB-TT MENU DRAWER FALLBACK END ===
