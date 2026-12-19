@@ -2281,7 +2281,16 @@ function isViewportInProductsZone() {
   return rect.top <= window.innerHeight * 0.42;
 }
 
+function isAppModeActive() {
+  return (
+    document.documentElement.classList.contains("is-app") ||
+    window.__WEB_TT_IS_APP__ === true
+  );
+}
+
 function syncMobileBottomNav(overrideKey = "") {
+  if (!isAppModeActive()) return;
+
   const keyToIndex = {
     home: 0,
     products: 1,
@@ -3870,53 +3879,101 @@ function initHeaderControls() {
     );
   });
 
-  // Kết nối thanh điều hướng viên thuốc Liquid Glass iOS 27 (#liquidNav) trên Mobile (< 768px)
-  window.onLiquidNavSelect = (index, action) => {
-    if (action === "home" || index === 0) {
-      dockScrollLockUntil = performance.now() + 720;
-      resetHomeView();
-      syncMobileBottomNav("home");
-    } else if (action === "products" || index === 1) {
-      dockScrollLockUntil = performance.now() + 720;
-      closeTransientLayers();
-      if (currentView === "blank") switchView("home", false);
-      syncMobileBottomNav("products");
-      const targetSection =
-        document.getElementById("filter-panel") ||
-        document.getElementById("phones-section");
-      targetSection?.scrollIntoView({ behavior: "smooth", block: "start" });
-    } else if (action === "search" || index === 2) {
-      if (!searchModal?.classList.contains("hidden")) {
-        closeSearch();
-      } else {
-        openSearchOverlay();
+  let appShellMounted = false;
+  let liquidScriptLoading = false;
+
+  const mountAppModeDockIfNeeded = () => {
+    window.setLiquidNavActive = window.setLiquidNavActive || function () {};
+    if (!isAppModeActive() || appShellMounted) return;
+    appShellMounted = true;
+
+    if (!document.getElementById("liquidDockWrapper")) {
+      const tpl = document.getElementById("app-dock-template");
+      if (tpl instanceof HTMLTemplateElement) {
+        const clone = tpl.content.cloneNode(true);
+        document.body.appendChild(clone);
+        applyTranslations();
       }
-    } else if (action === "menu" || index === 3) {
-      if (mobileMenuToggle?.getAttribute("aria-expanded") === "true") {
-        closeMobileMenu();
-      } else {
-        openMobileMenu();
+    }
+
+    window.onLiquidNavSelect = (index, action) => {
+      if (action === "home" || index === 0) {
+        dockScrollLockUntil = performance.now() + 720;
+        resetHomeView();
+        syncMobileBottomNav("home");
+      } else if (action === "products" || index === 1) {
+        dockScrollLockUntil = performance.now() + 720;
+        closeTransientLayers();
+        if (currentView === "blank") switchView("home", false);
+        syncMobileBottomNav("products");
+        const targetSection =
+          document.getElementById("filter-panel") ||
+          document.getElementById("phones-section");
+        targetSection?.scrollIntoView({ behavior: "smooth", block: "start" });
+      } else if (action === "search" || index === 2) {
+        if (!searchModal?.classList.contains("hidden")) {
+          closeSearch();
+        } else {
+          openSearchOverlay();
+        }
+      } else if (action === "menu" || index === 3) {
+        if (mobileMenuToggle?.getAttribute("aria-expanded") === "true") {
+          closeMobileMenu();
+        } else {
+          openMobileMenu();
+        }
       }
+    };
+
+    let dockScrollTicking = false;
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!isAppModeActive() || dockScrollTicking || window.innerWidth >= 768) {
+          return;
+        }
+        dockScrollTicking = true;
+        window.requestAnimationFrame(() => {
+          dockScrollTicking = false;
+          if (performance.now() < dockScrollLockUntil) return;
+          if (document.documentElement.classList.contains("detail-modal-open")) {
+            return;
+          }
+          syncMobileBottomNav();
+        });
+      },
+      { passive: true },
+    );
+
+    if (
+      !liquidScriptLoading &&
+      !document.querySelector('script[data-liquid-glass-engine="1"]')
+    ) {
+      liquidScriptLoading = true;
+      const script = document.createElement("script");
+      script.src = "js/liquid-glass.js";
+      script.defer = true;
+      script.dataset.liquidGlassEngine = "1";
+      script.onload = () => {
+        syncOverlayScrollLock();
+        syncMobileBottomNav();
+      };
+      document.body.appendChild(script);
     }
   };
 
-  let dockScrollTicking = false;
-  window.addEventListener(
-    "scroll",
-    () => {
-      if (dockScrollTicking || window.innerWidth >= 768) return;
-      dockScrollTicking = true;
-      window.requestAnimationFrame(() => {
-        dockScrollTicking = false;
-        if (performance.now() < dockScrollLockUntil) return;
-        if (document.documentElement.classList.contains("detail-modal-open")) {
-          return;
-        }
-        syncMobileBottomNav();
-      });
-    },
-    { passive: true },
-  );
+  mountAppModeDockIfNeeded();
+  const standaloneWatcher = window.matchMedia?.("(display-mode: standalone)");
+  if (standaloneWatcher?.addEventListener) {
+    standaloneWatcher.addEventListener("change", (ev) => {
+      if (ev.matches) {
+        document.documentElement.classList.add("is-app");
+        document.documentElement.classList.remove("is-web");
+        window.__WEB_TT_IS_APP__ = true;
+        mountAppModeDockIfNeeded();
+      }
+    });
+  }
 }
 
 function getHeroSlides() {
@@ -5782,6 +5839,7 @@ let pwaGuideCloseTimer = null;
 
 function isRunningStandalonePwa() {
   return (
+    isAppModeActive() ||
     window.matchMedia?.("(display-mode: standalone)").matches === true ||
     window.navigator.standalone === true
   );

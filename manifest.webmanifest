@@ -5,7 +5,7 @@
   "description": "Tra cứu thông số kỹ thuật chi tiết, tin tức công nghệ và cập nhật giá tham khảo điện thoại tại thị trường Việt Nam.",
   "lang": "vi",
   "dir": "ltr",
-  "start_url": "/",
+  "start_url": "/?mode=app",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",

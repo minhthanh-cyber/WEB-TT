@@ -1,0 +1,276 @@
+/* ============================================================
+   APP SHELL CSS — CHỈ ÁP DỤNG CHO CHẾ ĐỘ APP (html.is-app)
+   ============================================================ */
+
+/* Ở chế độ Website (html.is-web): ẩn tuyệt đối thanh điều hướng đáy Liquid Glass */
+html.is-web .lg-dock-wrapper,
+html:not(.is-app) .lg-dock-wrapper {
+  display: none !important;
+}
+
+/* Các biến màu riêng cho thanh Liquid Glass Dock trong chế độ App */
+html.is-app {
+  --lg27-bar-bg: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(235, 240, 248, 0.62) 100%
+  );
+  --lg27-bar-shadow:
+    inset 0 1px 0.8px rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0.8px rgba(15, 23, 42, 0.08),
+    0 12px 30px -6px rgba(15, 23, 42, 0.18),
+    0 0 0 0.5px rgba(15, 23, 42, 0.08);
+  --lg27-bubble-bg: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.96) 0%,
+    rgba(255, 255, 255, 0.74) 100%
+  );
+  --lg27-bubble-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 1),
+    inset 0 -1px 0.8px rgba(15, 23, 42, 0.06),
+    0 3px 10px rgba(15, 23, 42, 0.12);
+  --lg27-icon-color: rgba(15, 23, 42, 0.58);
+  --lg27-icon-active: #0f172a;
+  --lg27-pointer-glow: rgba(255, 255, 255, 0.78);
+  --lg27-glint-color: rgba(255, 255, 255, 0.95);
+}
+
+html.is-app.dark {
+  --lg27-bar-bg: linear-gradient(
+    180deg,
+    rgba(52, 54, 62, 0.56) 0%,
+    rgba(24, 25, 30, 0.68) 100%
+  );
+  --lg27-bar-shadow:
+    inset 0 1px 0.6px rgba(255, 255, 255, 0.45),
+    inset 0 -1px 0.8px rgba(255, 255, 255, 0.14),
+    0 14px 34px -6px rgba(0, 0, 0, 0.65);
+  --lg27-bubble-bg: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.26) 0%,
+    rgba(255, 255, 255, 0.11) 55%,
+    rgba(255, 255, 255, 0.07) 100%
+  );
+  --lg27-bubble-shadow:
+    inset 0 1px 0.8px rgba(255, 255, 255, 0.72),
+    inset 0 -1px 0.8px rgba(255, 255, 255, 0.25),
+    0 4px 12px rgba(0, 0, 0, 0.28);
+  --lg27-icon-color: rgba(255, 255, 255, 0.65);
+  --lg27-icon-active: #ffffff;
+  --lg27-pointer-glow: rgba(255, 255, 255, 0.24);
+  --lg27-glint-color: rgba(255, 255, 255, 0.62);
+}
+
+/* Cảm giác ứng dụng di động gốc chỉ bật trong App Mode */
+html.is-app,
+html.is-app body {
+  overscroll-behavior-y: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html.is-app button,
+html.is-app a,
+html.is-app select,
+html.is-app [role="button"] {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html.is-app nav,
+html.is-app header,
+html.is-app .lg-dock-wrapper,
+html.is-app .glass-bar,
+html.is-app .tab-item,
+html.is-app .detail-modal-tab-btn,
+html.is-app .mobile-menu-link,
+html.is-app .mobile-menu-brand-item {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Đã ở trong App Mode thì tự ẩn nút Cài đặt ứng dụng */
+html.is-app #mobile-pwa-install-btn,
+html.is-app #header-pwa-install-btn {
+  display: none !important;
+}
+
+/* Thanh điều hướng nổi Liquid Glass dưới đáy (chỉ trong App < 768px) */
+html.is-app .lg-dock-wrapper {
+  position: fixed;
+  left: 50%;
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%) translateY(0);
+  width: calc(100% - 28px);
+  max-width: 340px;
+  z-index: 48;
+  opacity: 1;
+  transition:
+    opacity 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+}
+
+@media (min-width: 768px) {
+  html.is-app .lg-dock-wrapper {
+    display: none !important;
+  }
+}
+
+/* Chừa khoảng đệm đáy 88px chỉ khi ở chế độ App trên màn hình < 768px */
+@media (max-width: 767.98px) {
+  html.is-app footer {
+    padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+html.is-app.detail-modal-open .lg-dock-wrapper,
+html.is-app body.detail-modal-open .lg-dock-wrapper,
+html.is-app .lg-dock-wrapper.is-dock-hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%) translateY(20px);
+}
+
+html.is-app .glass-bar {
+  --pointer-x: 50%;
+  --pointer-y: 50%;
+  --glow-opacity: 0;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  align-items: center;
+  width: 100%;
+  height: 48px;
+  padding: 3.5px;
+  border-radius: 999px;
+  overflow: hidden;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  background: var(--lg27-bar-bg);
+  box-shadow: var(--lg27-bar-shadow);
+  -webkit-backdrop-filter: blur(22px) saturate(185%);
+  backdrop-filter: blur(22px) saturate(185%);
+}
+
+html.is-app .glass-bar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    110px circle at var(--pointer-x, 50%) var(--pointer-y, 50%),
+    var(--lg27-pointer-glow),
+    transparent 72%
+  );
+  opacity: var(--glow-opacity, 0);
+  transition: opacity 200ms ease;
+}
+
+html.is-app .glass-bubble {
+  --glint-x: 50%;
+  --glint-y: 22%;
+  position: absolute;
+  top: 3.5px;
+  left: 3.5px;
+  z-index: 1;
+  width: calc((100% - 7px) / 4);
+  height: calc(100% - 7px);
+  border-radius: 999px;
+  pointer-events: none;
+  background: var(--lg27-bubble-bg);
+  box-shadow: var(--lg27-bubble-shadow);
+  transform-origin: center center;
+  transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+  will-change: transform;
+}
+
+html.is-app .glass-bubble::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    38px circle at var(--glint-x, 50%) var(--glint-y, 22%),
+    var(--lg27-glint-color),
+    transparent 70%
+  );
+  opacity: 0.72;
+}
+
+html.is-app .glass-bar .tab-item {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--lg27-icon-color);
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 180ms ease;
+}
+
+html.is-app .glass-bar .tab-item:active {
+  transform: none;
+}
+
+html.is-app .glass-bar .tab-item svg {
+  width: 21px;
+  height: 21px;
+  stroke-width: 2.1;
+  pointer-events: none;
+  transform: scale(1);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+html.is-app .glass-bar .tab-item.is-active,
+html.is-app .glass-bar .tab-item.is-hovered {
+  color: var(--lg27-icon-active);
+}
+
+html.is-app .glass-bar .tab-item.is-hovered svg {
+  transform: scale(1.12);
+}
+
+html.is-app .glass-bar .tab-item:focus-visible {
+  box-shadow: inset 0 0 0 1.5px rgba(59, 130, 246, 0.85);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  html.is-app .glass-bar {
+    background: rgba(255, 255, 255, 0.96);
+  }
+
+  html.is-app .glass-bubble {
+    background: #eff6ff;
+  }
+
+  html.is-app.dark .glass-bar {
+    background: rgba(22, 24, 32, 0.96);
+  }
+
+  html.is-app.dark .glass-bubble {
+    background: rgba(255, 255, 255, 0.2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.is-app .lg-dock-wrapper,
+  html.is-app .glass-bar::before,
+  html.is-app .glass-bar .tab-item,
+  html.is-app .glass-bar .tab-item svg {
+    transition-duration: 0.01ms !important;
+  }
+}

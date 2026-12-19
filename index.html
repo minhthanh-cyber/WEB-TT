@@ -26,6 +26,7 @@
     />
     <script>
       (() => {
+        const root = document.documentElement;
         let savedTheme = null;
         try {
           savedTheme = localStorage.getItem("theme");
@@ -41,11 +42,48 @@
           savedTheme = "light";
         }
         const isDark = savedTheme === "dark";
-        document.documentElement.classList.toggle("dark", isDark);
+        root.classList.toggle("dark", isDark);
         const themeMeta = document.getElementById("meta-theme-color");
         if (themeMeta) {
           themeMeta.setAttribute("content", isDark ? "#020617" : "#f8fafc");
         }
+
+        let isApp = false;
+        try {
+          const isStandaloneMedia =
+            Boolean(window.matchMedia) &&
+            window.matchMedia("(display-mode: standalone)").matches;
+          const isIosStandalone = window.navigator.standalone === true;
+          const isAndroidTwa =
+            typeof document.referrer === "string" &&
+            document.referrer.startsWith("android-app://");
+          const isAppQuery =
+            new URLSearchParams(window.location.search).get("mode") === "app";
+          if (isAppQuery) {
+            try {
+              sessionStorage.setItem("web_tt_mode", "app");
+            } catch (_) {}
+          }
+          const isAppSession = (() => {
+            try {
+              return sessionStorage.getItem("web_tt_mode") === "app";
+            } catch (_) {
+              return false;
+            }
+          })();
+          isApp =
+            isStandaloneMedia ||
+            isIosStandalone ||
+            isAndroidTwa ||
+            isAppQuery ||
+            isAppSession;
+        } catch (_) {
+          isApp = false;
+        }
+        root.classList.toggle("is-app", isApp);
+        root.classList.toggle("is-web", !isApp);
+        window.__WEB_TT_IS_APP__ = isApp;
+        window.setLiquidNavActive = window.setLiquidNavActive || function () {};
       })();
     </script>
     <title data-i18n="site.title">Thanh Wind - Danh mục Công nghệ</title>
@@ -82,6 +120,7 @@
     <!-- Liên kết tệp CSS hiệu ứng trong thư mục con -->
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/liquid-glass.css" />
+    <link rel="stylesheet" href="css/app-shell.css" />
     <link rel="stylesheet" href="css/theme-effects.css" />
   </head>
 
@@ -1224,117 +1263,118 @@
       </div>
     </footer>
 
-    <!-- Thanh điều hướng viên thuốc Liquid Glass iOS 27 trên Mobile / App PWA (< 768px) -->
-    <div class="lg-dock-wrapper" id="liquidDockWrapper">
-      <nav
-        id="liquidNav"
-        class="glass-bar"
-        aria-label="Điều hướng nhanh dưới đáy"
-        data-i18n-aria-label="nav.bottomNavLabel"
-      >
-        <div class="glass-bubble" id="liquidBubble" aria-hidden="true"></div>
-
-        <button
-          type="button"
-          class="tab-item is-active"
-          data-tab-index="0"
-          data-liquid-action="home"
-          aria-label="Trang chủ"
-          data-i18n-aria-label="nav.home"
-          aria-current="page"
+    <template id="app-dock-template">
+      <div class="lg-dock-wrapper" id="liquidDockWrapper">
+        <nav
+          id="liquidNav"
+          class="glass-bar"
+          aria-label="Điều hướng nhanh dưới đáy"
+          data-i18n-aria-label="nav.bottomNavLabel"
         >
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 24 24"
-            width="21"
-            height="21"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2.1"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path d="m3 10.5 9-7 9 7"></path>
-            <path d="M5 9.5V20h14V9.5"></path>
-          </svg>
-        </button>
+          <div class="glass-bubble" id="liquidBubble" aria-hidden="true"></div>
 
-        <button
-          type="button"
-          class="tab-item"
-          data-tab-index="1"
-          data-liquid-action="products"
-          aria-label="Sản phẩm"
-          data-i18n-aria-label="nav.phones"
-        >
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 24 24"
-            width="21"
-            height="21"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2.1"
-            stroke-linecap="round"
-            stroke-linejoin="round"
+          <button
+            type="button"
+            class="tab-item is-active"
+            data-tab-index="0"
+            data-liquid-action="home"
+            aria-label="Trang chủ"
+            data-i18n-aria-label="nav.home"
+            aria-current="page"
           >
-            <rect x="3.5" y="3.5" width="7" height="7" rx="2"></rect>
-            <rect x="13.5" y="3.5" width="7" height="7" rx="2"></rect>
-            <rect x="3.5" y="13.5" width="7" height="7" rx="2"></rect>
-            <rect x="13.5" y="13.5" width="7" height="7" rx="2"></rect>
-          </svg>
-        </button>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              width="21"
+              height="21"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.1"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="m3 10.5 9-7 9 7"></path>
+              <path d="M5 9.5V20h14V9.5"></path>
+            </svg>
+          </button>
 
-        <button
-          type="button"
-          class="tab-item"
-          data-tab-index="2"
-          data-liquid-action="search"
-          aria-label="Tìm kiếm"
-          data-i18n-aria-label="search.title"
-        >
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 24 24"
-            width="21"
-            height="21"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2.1"
-            stroke-linecap="round"
-            stroke-linejoin="round"
+          <button
+            type="button"
+            class="tab-item"
+            data-tab-index="1"
+            data-liquid-action="products"
+            aria-label="Sản phẩm"
+            data-i18n-aria-label="nav.phones"
           >
-            <circle cx="11" cy="11" r="7"></circle>
-            <path d="m20 20-4.2-4.2"></path>
-          </svg>
-        </button>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              width="21"
+              height="21"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.1"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect x="3.5" y="3.5" width="7" height="7" rx="2"></rect>
+              <rect x="13.5" y="3.5" width="7" height="7" rx="2"></rect>
+              <rect x="3.5" y="13.5" width="7" height="7" rx="2"></rect>
+              <rect x="13.5" y="13.5" width="7" height="7" rx="2"></rect>
+            </svg>
+          </button>
 
-        <button
-          type="button"
-          class="tab-item"
-          data-tab-index="3"
-          data-liquid-action="menu"
-          aria-label="Menu"
-          data-i18n-aria-label="nav.openMenu"
-        >
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 24 24"
-            width="21"
-            height="21"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2.1"
-            stroke-linecap="round"
-            stroke-linejoin="round"
+          <button
+            type="button"
+            class="tab-item"
+            data-tab-index="2"
+            data-liquid-action="search"
+            aria-label="Tìm kiếm"
+            data-i18n-aria-label="search.title"
           >
-            <path d="M4 7h16"></path>
-            <path d="M4 12h16"></path>
-            <path d="M4 17h16"></path>
-          </svg>
-        </button>
-      </nav>
-    </div>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              width="21"
+              height="21"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.1"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="m20 20-4.2-4.2"></path>
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            class="tab-item"
+            data-tab-index="3"
+            data-liquid-action="menu"
+            aria-label="Menu"
+            data-i18n-aria-label="nav.openMenu"
+          >
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              width="21"
+              height="21"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.1"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M4 7h16"></path>
+              <path d="M4 12h16"></path>
+              <path d="M4 17h16"></path>
+            </svg>
+          </button>
+        </nav>
+      </div>
+    </template>
 
     <!-- Popup hướng dẫn cài đặt ứng dụng (iOS Safari / trình duyệt di động) -->
     <div
@@ -1394,9 +1434,8 @@
       </div>
     </div>
 
-    <!-- Liên kết tệp JavaScript xử lý dữ liệu -->
+    <script src="js/security.js"></script>
     <script src="js/theme-effects.js"></script>
-    <script src="js/liquid-glass.js"></script>
     <script src="js/app.js"></script>
     <script src="js/legal-pages.js"></script>
 

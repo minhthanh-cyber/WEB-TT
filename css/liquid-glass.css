@@ -1,37 +1,11 @@
 /* ============================================================
-   LIQUID GLASS iOS 27 — LIGHT / DARK TOKENS, DOCK & SURFACES
-   Đồng bộ với class `html.dark` của dự án WEB-TT
+   LIQUID GLASS SURFACES — DÙNG CHUNG CHO WEBSITE & APP
+   Đồng bộ với class `html.dark` (KHÔNG chứa thanh dock App)
    ============================================================ */
 
 :root {
   --lg27-blur: blur(22px) saturate(185%);
 
-  /* Light Mode — Thanh viên thuốc Liquid Glass iOS 27 */
-  --lg27-bar-bg: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.72) 0%,
-    rgba(235, 240, 248, 0.62) 100%
-  );
-  --lg27-bar-shadow:
-    inset 0 1px 0.8px rgba(255, 255, 255, 0.95),
-    inset 0 -1px 0.8px rgba(15, 23, 42, 0.08),
-    0 12px 30px -6px rgba(15, 23, 42, 0.18),
-    0 0 0 0.5px rgba(15, 23, 42, 0.08);
-  --lg27-bubble-bg: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.96) 0%,
-    rgba(255, 255, 255, 0.74) 100%
-  );
-  --lg27-bubble-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 1),
-    inset 0 -1px 0.8px rgba(15, 23, 42, 0.06),
-    0 3px 10px rgba(15, 23, 42, 0.12);
-  --lg27-icon-color: rgba(15, 23, 42, 0.58);
-  --lg27-icon-active: #0f172a;
-  --lg27-pointer-glow: rgba(255, 255, 255, 0.78);
-  --lg27-glint-color: rgba(255, 255, 255, 0.95);
-
-  /* Light Mode — Các bề mặt kính lỏng chính (Header, Search, Drawer, Popup) */
   --lg27-header-bg: linear-gradient(
     180deg,
     rgba(255, 255, 255, 0.78) 0%,
@@ -65,32 +39,6 @@
 }
 
 html.dark {
-  /* Dark Mode — Giữ nguyên tinh thần bản gốc Liquid Glass iOS 27 */
-  --lg27-bar-bg: linear-gradient(
-    180deg,
-    rgba(52, 54, 62, 0.56) 0%,
-    rgba(24, 25, 30, 0.68) 100%
-  );
-  --lg27-bar-shadow:
-    inset 0 1px 0.6px rgba(255, 255, 255, 0.45),
-    inset 0 -1px 0.8px rgba(255, 255, 255, 0.14),
-    0 14px 34px -6px rgba(0, 0, 0, 0.65);
-  --lg27-bubble-bg: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.26) 0%,
-    rgba(255, 255, 255, 0.11) 55%,
-    rgba(255, 255, 255, 0.07) 100%
-  );
-  --lg27-bubble-shadow:
-    inset 0 1px 0.8px rgba(255, 255, 255, 0.72),
-    inset 0 -1px 0.8px rgba(255, 255, 255, 0.25),
-    0 4px 12px rgba(0, 0, 0, 0.28);
-  --lg27-icon-color: rgba(255, 255, 255, 0.65);
-  --lg27-icon-active: #ffffff;
-  --lg27-pointer-glow: rgba(255, 255, 255, 0.24);
-  --lg27-glint-color: rgba(255, 255, 255, 0.62);
-
-  /* Dark Mode — Các bề mặt kính lỏng chính */
   --lg27-header-bg: linear-gradient(
     180deg,
     rgba(26, 33, 52, 0.68) 0%,
@@ -122,166 +70,6 @@ html.dark {
   );
 }
 
-/* ============================================================
-   1. THANH ĐIỀU HƯỚNG ĐÁY LIQUID GLASS DOCK (< 768px)
-   ============================================================ */
-.lg-dock-wrapper {
-  position: fixed;
-  left: 50%;
-  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
-  transform: translateX(-50%) translateY(0);
-  width: calc(100% - 28px);
-  max-width: 340px;
-  z-index: 48;
-  opacity: 1;
-  transition:
-    opacity 220ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: transform, opacity;
-}
-
-/* Ẩn trên Desktop (>= 768px) vì đã có Header chính */
-@media (min-width: 768px) {
-  .lg-dock-wrapper {
-    display: none !important;
-  }
-}
-
-/* Tự ẩn mượt thanh dock khi bất kỳ overlay / popup / drawer nào đang mở */
-html.detail-modal-open .lg-dock-wrapper,
-body.detail-modal-open .lg-dock-wrapper,
-.lg-dock-wrapper.is-dock-hidden {
-  opacity: 0;
-  pointer-events: none;
-  transform: translateX(-50%) translateY(20px);
-}
-
-.glass-bar {
-  --pointer-x: 50%;
-  --pointer-y: 50%;
-  --glow-opacity: 0;
-  position: relative;
-  isolation: isolate;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  align-items: center;
-  width: 100%;
-  height: 48px;
-  padding: 3.5px;
-  border-radius: 999px;
-  overflow: hidden;
-  touch-action: none;
-  -webkit-user-select: none;
-  user-select: none;
-  background: var(--lg27-bar-bg);
-  box-shadow: var(--lg27-bar-shadow);
-  -webkit-backdrop-filter: var(--lg27-blur);
-  backdrop-filter: var(--lg27-blur);
-}
-
-/* Vệt sáng radial 110px chạy theo --pointer-x, --pointer-y */
-.glass-bar::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  background: radial-gradient(
-    110px circle at var(--pointer-x, 50%) var(--pointer-y, 50%),
-    var(--lg27-pointer-glow),
-    transparent 72%
-  );
-  opacity: var(--glow-opacity, 0);
-  transition: opacity 200ms ease;
-}
-
-/* Bong bóng kính lỏng trượt bằng vật lý lò xo */
-.glass-bubble {
-  --glint-x: 50%;
-  --glint-y: 22%;
-  position: absolute;
-  top: 3.5px;
-  left: 3.5px;
-  z-index: 1;
-  width: calc((100% - 7px) / 4);
-  height: calc(100% - 7px);
-  border-radius: 999px;
-  pointer-events: none;
-  background: var(--lg27-bubble-bg);
-  box-shadow: var(--lg27-bubble-shadow);
-  transform-origin: center center;
-  transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
-  will-change: transform;
-}
-
-/* Điểm lóe sáng gương trên bong bóng */
-.glass-bubble::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  background: radial-gradient(
-    38px circle at var(--glint-x, 50%) var(--glint-y, 22%),
-    var(--lg27-glint-color),
-    transparent 70%
-  );
-  opacity: 0.72;
-}
-
-/* 4 nút tab bên trong thanh viên thuốc */
-.glass-bar .tab-item {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  height: 100%;
-  padding: 0;
-  margin: 0;
-  border: 0;
-  border-radius: 999px;
-  background: transparent;
-  color: var(--lg27-icon-color);
-  cursor: pointer;
-  outline: none;
-  -webkit-tap-highlight-color: transparent;
-  transition: color 180ms ease;
-}
-
-.glass-bar .tab-item:active {
-  transform: none;
-}
-
-.glass-bar .tab-item svg {
-  width: 21px;
-  height: 21px;
-  stroke-width: 2.1;
-  pointer-events: none;
-  transform: scale(1);
-  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: transform;
-}
-
-.glass-bar .tab-item.is-active,
-.glass-bar .tab-item.is-hovered {
-  color: var(--lg27-icon-active);
-}
-
-.glass-bar .tab-item.is-hovered svg {
-  transform: scale(1.12);
-}
-
-.glass-bar .tab-item:focus-visible {
-  box-shadow: inset 0 0 0 1.5px rgba(59, 130, 246, 0.85);
-}
-
-/* ============================================================
-   2. ĐỒNG BỘ CHẤT LIỆU LIQUID GLASS CHO CÁC BỀ MẶT CHÍNH
-   (KHÔNG gắn blur(22px) lên từng thẻ .product-card để giữ 60/120 FPS)
-   ============================================================ */
 .lg-glass {
   --lg-pointer-x: 50%;
   --lg-pointer-y: 50%;
@@ -323,7 +111,6 @@ html.dark .lg-glass {
   z-index: 1;
 }
 
-/* Header Sticky kính lỏng iOS 27 */
 .lg-glass--header {
   border-top: 0;
   border-left: 0;
@@ -345,7 +132,6 @@ html.dark .lg-glass--header {
   box-shadow: var(--lg27-header-shadow);
 }
 
-/* Thẻ sản phẩm: giữ nhẹ tuyệt đối (KHÔNG dùng blur(22px) trên danh sách 126 thẻ) */
 .lg-glass--card,
 .product-card.lg-glass {
   overflow: hidden;
@@ -358,7 +144,6 @@ html.dark .lg-glass--header {
     background-color 220ms ease;
 }
 
-/* Các bề mặt chính: Menu ngôn ngữ, Popup Thông báo, Popup Thông số 2 cột, Drawer, Apple Search */
 .lg-glass--menu,
 .lg-glass--panel,
 .lg-glass--dialog,
@@ -543,18 +328,7 @@ html.dark .lg-nav-link.active {
   }
 }
 
-/* ============================================================
-   3. FALLBACK CHO TRÌNH DUYỆT CŨ KHÔNG HỖ TRỢ BACKDROP-FILTER
-   ============================================================ */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .glass-bar {
-    background: rgba(255, 255, 255, 0.96);
-  }
-
-  .glass-bubble {
-    background: #eff6ff;
-  }
-
   .lg-glass--header,
   .lg-glass--menu,
   .lg-glass--panel,
@@ -568,14 +342,6 @@ html.dark .lg-nav-link.active {
   .mobile-menu-drawer,
   .apple-search-panel {
     background: rgba(255, 255, 255, 0.97);
-  }
-
-  html.dark .glass-bar {
-    background: rgba(22, 24, 32, 0.96);
-  }
-
-  html.dark .glass-bubble {
-    background: rgba(255, 255, 255, 0.2);
   }
 
   html.dark .lg-glass--header,
@@ -594,14 +360,7 @@ html.dark .lg-nav-link.active {
   }
 }
 
-/* ============================================================
-   4. HỖ TRỢ GIẢM CHUYỂN ĐỘNG (PREFERS-REDUCED-MOTION)
-   ============================================================ */
 @media (prefers-reduced-motion: reduce) {
-  .lg-dock-wrapper,
-  .glass-bar::before,
-  .glass-bar .tab-item,
-  .glass-bar .tab-item svg,
   .lg-glass,
   .lg-glass::after,
   .lg-nav-link {

@@ -3,7 +3,11 @@
 // ============================================================
 
 (() => {
-  // 1. Hiệu ứng ánh sáng theo con trỏ nhẹ cho các bề mặt .lg-glass trên Desktop
+  if (!document.documentElement.classList.contains("is-app")) {
+    window.setLiquidNavActive = window.setLiquidNavActive || function () {};
+    return;
+  }
+
   let surfaceRaf = 0;
   let surfacePointerX = 0;
   let surfacePointerY = 0;

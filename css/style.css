@@ -30,15 +30,11 @@
 html {
   font-size: 18px;
   overflow-x: hidden;
-  overscroll-behavior-y: none;
-  -webkit-tap-highlight-color: transparent;
 }
 
 body {
   font-family: var(--font-sf-pro);
   overflow-x: hidden;
-  overscroll-behavior-y: none;
-  -webkit-tap-highlight-color: transparent;
 }
 
 button,
@@ -46,24 +42,20 @@ a,
 select,
 [role="button"] {
   touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
 }
 
-button,
-nav,
-header,
-.brand-btn,
-.detail-modal-tab-btn,
-.lg-dock-wrapper,
-.glass-bar,
-.mobile-menu-link,
-.mobile-menu-brand-item,
-.apple-search-quick-item {
+/* Chống kéo thả ảnh sản phẩm & logo hãng trên cả Website lẫn App */
+img,
+.product-card-image,
+.detail-modal-hero-img,
+.brand-logo-fill img,
+.apple-search-result-thumb {
+  -webkit-user-drag: none;
   -webkit-user-select: none;
   user-select: none;
 }
 
-/* Cho phép bôi đen / sao chép tên máy, giá tham khảo, bảng thông số & bài viết */
+/* Cho phép bôi đen / sao chép tên máy, giá tham khảo, bảng thông số & ô tìm kiếm */
 .product-card h3,
 #modal-name,
 .detail-modal-product-name,
@@ -2144,13 +2136,6 @@ footer {
 
 .mobile-menu-install-btn:hover {
   background: linear-gradient(135deg, #3b82f6, #2563eb);
-}
-
-/* Chừa đáy 88px + safe-area cho thanh nổi Liquid Glass Dock trên Mobile (< 768px) */
-@media (max-width: 767.98px) {
-  footer {
-    padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
-  }
 }
 
 @media (max-width: 480px) and (min-height: 780px) {
