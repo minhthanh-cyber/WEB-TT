@@ -6571,8 +6571,11 @@ document.addEventListener("DOMContentLoaded", initApp);
 })();
 // === WEB-TT DESKTOP WEBSITE-ONLY JS END ===
 
-// === WEB-TT V2 FIX & DRAWER REDESIGN JS START ===
+// === WEB-TT BOOT & UI OPTIMIZED JS START ===
 (() => {
+  if (window.__WEB_TT_BOOT_OPT_V3__) return;
+  window.__WEB_TT_BOOT_OPT_V3__ = true;
+
   const PHONE_SVG_INNER =
     '<rect x="6" y="2" width="12" height="20" rx="2.5"></rect><path d="M11 18h2"></path>';
   const ICON_CHEVRON =
@@ -6602,8 +6605,13 @@ document.addEventListener("DOMContentLoaded", initApp);
     },
   };
 
+  let bootDone = false;
+  let observersAttached = false;
   let drawerCloseTimer = null;
+  let dockSyncRaf = 0;
+  let lastDockHiddenState = null;
   let lastSearchOpenedAt = 0;
+  let splashChecked = false;
 
   function prefersReducedMotion() {
     return (
@@ -6624,17 +6632,6 @@ document.addEventListener("DOMContentLoaded", initApp);
         navigator.userAgentData && navigator.userAgentData.mobile === true,
       );
     return !isAndroid && !isIos && !isMobileUa;
-  }
-
-  function pulseHaptic(ms = 7) {
-    try {
-      if (
-        document.documentElement.classList.contains("is-app") &&
-        typeof navigator.vibrate === "function"
-      ) {
-        navigator.vibrate(ms);
-      }
-    } catch (_) {}
   }
 
   function getActiveLang() {
@@ -6668,26 +6665,82 @@ document.addEventListener("DOMContentLoaded", initApp);
     );
   }
 
-  // Dong bo an/hien thanh day bang class JS (thay the :has() hay bi ket khi doi Sang/Toi)
-  function syncDockVisibility(forceRepaint = false) {
+  function syncDockVisibilityNow(clearInline = false) {
     const root = document.documentElement;
-    if (!isDesktopDevice() && window.__WEB_TT_IS_APP__ === true) {
-      root.classList.add("is-app");
-      root.classList.remove("is-web");
-    }
     const shouldHide =
       isPanelVisible("mobile-menu-panel") || isPanelVisible("search-modal");
-    root.classList.toggle("webtt-dock-hidden", shouldHide);
 
-    if (forceRepaint && !shouldHide && root.classList.contains("is-app")) {
+    if (lastDockHiddenState !== shouldHide) {
+      lastDockHiddenState = shouldHide;
+      root.classList.toggle("webtt-dock-hidden", shouldHide);
+    }
+
+    if (!isDesktopDevice() && window.__WEB_TT_IS_APP__ === true) {
+      if (!root.classList.contains("is-app")) root.classList.add("is-app");
+      if (root.classList.contains("is-web")) root.classList.remove("is-web");
+    }
+
+    if (clearInline && !shouldHide && root.classList.contains("is-app")) {
       const dock = document.querySelector(".lg-dock-wrapper");
       if (dock) {
         dock.style.removeProperty("opacity");
         dock.style.removeProperty("visibility");
         dock.style.removeProperty("pointer-events");
         dock.style.removeProperty("display");
-        void dock.offsetHeight;
       }
+    }
+  }
+
+  function scheduleDockSync() {
+    if (dockSyncRaf) return;
+    dockSyncRaf = window.requestAnimationFrame(() => {
+      dockSyncRaf = 0;
+      syncDockVisibilityNow(false);
+    });
+  }
+
+  // Chong treo man hinh logo toan man hinh neu splash bi ket
+  function dismissStuckSplash() {
+    if (splashChecked) return;
+    splashChecked = true;
+    try {
+      const candidates = document.querySelectorAll(
+        '[id*="splash" i], [class*="splash" i], [data-splash], [id*="preloader" i], [class*="preloader" i], [id*="boot-loader" i]',
+      );
+      const vh = window.innerHeight || 0;
+      const vw = window.innerWidth || 0;
+      candidates.forEach((el) => {
+        if (!el || el.classList.contains("hidden") || el.classList.contains("webtt-splash-dismissed")) return;
+        const style = window.getComputedStyle(el);
+        if (
+          style.display === "none" ||
+          style.visibility === "hidden" ||
+          parseFloat(style.opacity || "1") <= 0.05
+        ) {
+          return;
+        }
+        if (style.position !== "fixed" && style.position !== "absolute") return;
+        const rect = el.getBoundingClientRect();
+        if (vh > 0 && vw > 0 && rect.height >= vh * 0.65 && rect.width >= vw * 0.65) {
+          el.classList.add("webtt-splash-dismissed", "is-hidden");
+          el.setAttribute("aria-hidden", "true");
+          window.setTimeout(() => {
+            el.classList.add("hidden");
+          }, 260);
+        }
+      });
+      unlockScrollIfSafe();
+    } catch (_) {}
+  }
+
+  function unlockScrollIfSafe() {
+    if (
+      !isPanelVisible("search-modal") &&
+      !isPanelVisible("phones-notice-modal") &&
+      !isPanelVisible("mobile-menu-panel")
+    ) {
+      document.documentElement.style.overflow = "";
+      document.body.style.overflow = "";
     }
   }
 
@@ -6695,55 +6748,45 @@ document.addEventListener("DOMContentLoaded", initApp);
     const container =
       document.querySelector(".lg-glass--dock") ||
       document.querySelector(".lg-dock-wrapper") ||
-      document.querySelector("[data-liquid-nav]") ||
-      document.querySelector("nav[aria-label*='đáy' i]") ||
-      document.querySelector("nav[aria-label*='bottom' i]");
+      document.querySelector("[data-liquid-nav]");
     if (!container) return [];
     return Array.from(container.querySelectorAll("button, a"));
   }
 
   function findMiddlePhoneTab(items) {
     if (items.length < 3) return null;
-    const marked = items.find((el) => el.dataset?.webttPhoneTab === "1");
-    if (marked) return marked;
-    if (items.length === 4) return items[1];
-    return items[1];
+    const marked = items.find((el) => el.dataset && el.dataset.webttPhoneTab === "1");
+    return marked || items[1];
   }
 
   function findDockSearchTab(items) {
     if (items.length === 0) return null;
     const byMeta = items.find((el) => {
       const meta = (
-        (el.dataset?.nav || "") +
+        (el.dataset && el.dataset.nav ? el.dataset.nav : "") +
         " " +
-        (el.dataset?.action || "") +
+        (el.dataset && el.dataset.action ? el.dataset.action : "") +
         " " +
-        (el.dataset?.key || "") +
+        (el.dataset && el.dataset.key ? el.dataset.key : "") +
         " " +
         (el.getAttribute("aria-label") || "") +
         " " +
         (el.textContent || "")
       ).toLowerCase();
-      return (
-        meta.includes("tìm") ||
-        meta.includes("search") ||
-        meta.includes("搜索")
-      );
+      return meta.includes("tìm") || meta.includes("search") || meta.includes("搜索");
     });
-    if (byMeta) return byMeta;
-    if (items.length === 4) return items[2];
-    return null;
+    return byMeta || (items.length === 4 ? items[2] : null);
   }
 
   function findDockMenuTab(items) {
     if (items.length === 0) return null;
     const byMeta = items.find((el) => {
       const meta = (
-        (el.dataset?.nav || "") +
+        (el.dataset && el.dataset.nav ? el.dataset.nav : "") +
         " " +
-        (el.dataset?.action || "") +
+        (el.dataset && el.dataset.action ? el.dataset.action : "") +
         " " +
-        (el.dataset?.key || "") +
+        (el.dataset && el.dataset.key ? el.dataset.key : "") +
         " " +
         (el.getAttribute("aria-label") || "") +
         " " +
@@ -6756,9 +6799,7 @@ document.addEventListener("DOMContentLoaded", initApp);
         meta.includes("菜单")
       );
     });
-    if (byMeta) return byMeta;
-    if (items.length === 4) return items[3];
-    return items[items.length - 1];
+    return byMeta || items[items.length - 1];
   }
 
   function upgradeMiddleDockTab() {
@@ -6776,7 +6817,8 @@ document.addEventListener("DOMContentLoaded", initApp);
     if (phoneBtn.dataset.key) phoneBtn.dataset.key = "phones";
 
     const svg = phoneBtn.querySelector("svg");
-    if (svg) {
+    if (svg && svg.dataset.webttPhoneIcon !== "1") {
+      svg.dataset.webttPhoneIcon = "1";
       svg.setAttribute("viewBox", "0 0 24 24");
       svg.setAttribute("fill", "none");
       svg.setAttribute("stroke", "currentColor");
@@ -6809,63 +6851,18 @@ document.addEventListener("DOMContentLoaded", initApp);
     });
   }
 
-  function unlockScrollIfSafe() {
-    if (
-      !isPanelVisible("search-modal") &&
-      !isPanelVisible("phones-notice-modal") &&
-      !isPanelVisible("mobile-menu-panel")
-    ) {
-      document.documentElement.style.overflow = "";
-      document.body.style.overflow = "";
-    }
-  }
-
-  function openSearchSafely() {
-    const modal = document.getElementById("search-modal");
-    if (!modal) return;
-
-    lastSearchOpenedAt = performance.now();
-    closeDrawer(true);
-
-    modal.classList.remove("hidden", "is-closing", "closing");
-    modal.classList.add("is-open", "open");
-    modal.style.removeProperty("display");
-    modal.style.removeProperty("opacity");
-    modal.style.removeProperty("visibility");
-    modal.setAttribute("aria-hidden", "false");
-
-    document.documentElement.style.overflow = "hidden";
-    document.body.style.overflow = "hidden";
-    syncDockVisibility();
-
-    const input =
-      document.getElementById("search-input") ||
-      modal.querySelector('input[type="search"], input[type="text"]');
-    if (input) {
-      window.setTimeout(() => {
-        if (!modal.classList.contains("hidden")) {
-          try {
-            input.focus({ preventScroll: true });
-          } catch (_) {
-            input.focus();
-          }
-        }
-      }, 65);
-    }
-  }
-
-  function closeSearchSafely() {
-    const modal = document.getElementById("search-modal");
-    if (modal) {
-      modal.classList.remove("is-open", "open");
-      modal.classList.add("hidden");
-      modal.setAttribute("aria-hidden", "true");
-    }
-    unlockScrollIfSafe();
-    syncDockVisibility(true);
-    try {
-      if (typeof syncMobileBottomNav === "function") syncMobileBottomNav();
-    } catch (_) {}
+  function stripThemeButtonText(btn) {
+    if (!btn) return;
+    Array.from(btn.childNodes).forEach((node) => {
+      if (node.nodeType === 3 && node.textContent.trim().length > 0) {
+        node.remove();
+      }
+    });
+    btn.querySelectorAll("span").forEach((sp) => {
+      if (!sp.querySelector("svg")) {
+        sp.classList.add("webtt-theme-label-hidden");
+      }
+    });
   }
 
   function setLangAccordionOpen(open) {
@@ -6881,7 +6878,7 @@ document.addEventListener("DOMContentLoaded", initApp);
     const lang = getActiveLang();
     const meta = LANG_META[lang] || LANG_META.vi;
     const codeEl = document.getElementById("webtt-lang-current-code");
-    if (codeEl) codeEl.textContent = meta.code;
+    if (codeEl && codeEl.textContent !== meta.code) codeEl.textContent = meta.code;
     const toggle = document.querySelector('[data-webtt-acc-toggle="lang"]');
     if (toggle) toggle.setAttribute("aria-label", meta.label);
 
@@ -6893,7 +6890,8 @@ document.addEventListener("DOMContentLoaded", initApp);
     container.querySelectorAll("button[data-language-choice]").forEach((btn) => {
       const code = btn.getAttribute("data-language-choice");
       const m = LANG_META[code];
-      if (m) {
+      if (m && btn.dataset.webttLabeled !== code) {
+        btn.dataset.webttLabeled = code;
         btn.innerHTML = `<span>${m.label}</span><span class="webtt-lang-check" aria-hidden="true">✓</span>`;
       }
       const isActive = code === lang;
@@ -6909,24 +6907,32 @@ document.addEventListener("DOMContentLoaded", initApp);
       .querySelectorAll("#mobile-menu-panel .mobile-drawer-legal-link")
       .forEach((link) => {
         const key = link.getAttribute("data-i18n");
-        if (key && map[key]) link.textContent = map[key];
+        if (key && map[key] && link.textContent !== map[key]) {
+          link.textContent = map[key];
+        }
       });
   }
 
   function refreshEmptyWrappers(body) {
     if (!body) return;
+    const isApp = document.documentElement.classList.contains("is-app");
     body
       .querySelectorAll(
         ".drawer-quick-tools, .mobile-menu-controls, .mobile-menu-language-row",
       )
       .forEach((wrap) => {
-        const hasVisibleChild = Array.from(wrap.children).some(
-          (ch) =>
-            !ch.classList.contains("hidden") &&
-            !ch.classList.contains("webtt-brands-hidden") &&
-            window.getComputedStyle(ch).display !== "none",
-        );
-        wrap.classList.toggle("webtt-emptied-wrap", !hasVisibleChild);
+        const hasVisible = Array.from(wrap.children).some((ch) => {
+          if (
+            ch.classList.contains("hidden") ||
+            ch.classList.contains("webtt-brands-hidden") ||
+            ch.classList.contains("webtt-emptied-wrap")
+          ) {
+            return false;
+          }
+          if (isApp && ch.id === "drawer-search-btn") return false;
+          return true;
+        });
+        wrap.classList.toggle("webtt-emptied-wrap", !hasVisible);
       });
   }
 
@@ -6935,7 +6941,6 @@ document.addEventListener("DOMContentLoaded", initApp);
     const body = panel ? panel.querySelector(".mobile-drawer-body") : null;
     if (!panel || !body) return;
 
-    // 1. An han muc 7 hang dien thoai tren ca website & app
     const brandsList = document.getElementById("mobile-menu-brands");
     if (brandsList) {
       brandsList.classList.add("webtt-brands-hidden");
@@ -6948,9 +6953,8 @@ document.addEventListener("DOMContentLoaded", initApp);
       .querySelectorAll('[data-i18n="nav.brandsHeading"]')
       .forEach((el) => el.classList.add("webtt-brands-hidden"));
 
-    // 2. Chi build layout moi 1 lan
-    if (body.dataset.webttV2Layout !== "1") {
-      body.dataset.webttV2Layout = "1";
+    if (body.dataset.webttV3Layout !== "1") {
+      body.dataset.webttV3Layout = "1";
 
       const accountBtn = document.getElementById("mobile-account-toggle");
       const themeBtn = document.getElementById("drawer-theme-btn");
@@ -6960,11 +6964,11 @@ document.addEventListener("DOMContentLoaded", initApp);
         ? langRow.querySelector(".mobile-language-options")
         : null;
 
-      // Tao hang 2 nut canh nhau: [Icon Sang/Toi] | [VN / EN / CN]
       const controlsRow = document.createElement("div");
       controlsRow.className = "webtt-compact-controls-row";
 
       if (themeBtn) {
+        stripThemeButtonText(themeBtn);
         themeBtn.setAttribute("aria-label", "Light / Dark");
         themeBtn.setAttribute("title", "Light / Dark");
         controlsRow.appendChild(themeBtn);
@@ -6985,10 +6989,7 @@ document.addEventListener("DOMContentLoaded", initApp);
         langPanel.id = "webtt-acc-panel-lang";
         langPanel.className = "webtt-acc-panel";
         langPanel.setAttribute("aria-hidden", "true");
-        const inner = document.createElement("div");
-        inner.className = "webtt-acc-inner";
-        inner.appendChild(langOptions);
-        langPanel.appendChild(inner);
+        langPanel.appendChild(langOptions);
 
         langToggle.addEventListener("click", () => {
           const isOpen = langToggle.getAttribute("aria-expanded") === "true";
@@ -6998,7 +6999,6 @@ document.addEventListener("DOMContentLoaded", initApp);
 
       if (langRow) langRow.classList.add("webtt-emptied-wrap");
 
-      // Sap xep theo thu tu tu tren xuong: Dang nhap -> Hang [Sang/Toi | VN] -> Panel ngon ngu -> Tim kiem nhanh (chi web)
       const anchor = body.firstChild;
       if (accountBtn) body.insertBefore(accountBtn, anchor);
       if (controlsRow.children.length > 0) body.insertBefore(controlsRow, anchor);
@@ -7006,21 +7006,58 @@ document.addEventListener("DOMContentLoaded", initApp);
       if (searchBtn) body.insertBefore(searchBtn, anchor);
     }
 
+    stripThemeButtonText(document.getElementById("drawer-theme-btn"));
     refreshLanguageUi();
     refreshLegalLinks();
     refreshEmptyWrappers(body);
   }
 
-  function triggerThemeIconPop() {
-    window.setTimeout(() => {
-      document
-        .querySelectorAll("#theme-toggle-btn svg, #drawer-theme-icon")
-        .forEach((el) => {
-          el.classList.remove("webtt-icon-pop");
-          void el.offsetWidth;
-          el.classList.add("webtt-icon-pop");
-        });
-    }, 10);
+  function openSearchSafely() {
+    const modal = document.getElementById("search-modal");
+    if (!modal) return;
+
+    lastSearchOpenedAt = performance.now();
+    closeDrawer(true, true);
+
+    modal.classList.remove("hidden", "is-closing", "closing");
+    modal.classList.add("is-open", "open");
+    modal.style.removeProperty("display");
+    modal.style.removeProperty("opacity");
+    modal.style.removeProperty("visibility");
+    modal.setAttribute("aria-hidden", "false");
+
+    document.documentElement.style.overflow = "hidden";
+    document.body.style.overflow = "hidden";
+    scheduleDockSync();
+
+    const input =
+      document.getElementById("search-input") ||
+      modal.querySelector('input[type="search"], input[type="text"]');
+    if (input) {
+      window.setTimeout(() => {
+        if (!modal.classList.contains("hidden")) {
+          try {
+            input.focus({ preventScroll: true });
+          } catch (_) {
+            input.focus();
+          }
+        }
+      }, 80);
+    }
+  }
+
+  function closeSearchSafely() {
+    const modal = document.getElementById("search-modal");
+    if (modal) {
+      modal.classList.remove("is-open", "open");
+      modal.classList.add("hidden");
+      modal.setAttribute("aria-hidden", "true");
+    }
+    unlockScrollIfSafe();
+    syncDockVisibilityNow(true);
+    try {
+      if (typeof syncMobileBottomNav === "function") syncMobileBottomNav();
+    } catch (_) {}
   }
 
   function openDrawer() {
@@ -7050,7 +7087,6 @@ document.addEventListener("DOMContentLoaded", initApp);
     panel.style.removeProperty("opacity");
     panel.style.removeProperty("visibility");
     panel.style.removeProperty("transform");
-    void panel.offsetWidth;
     panel.classList.add("is-open", "open");
     panel.setAttribute("aria-hidden", "false");
 
@@ -7065,20 +7101,18 @@ document.addEventListener("DOMContentLoaded", initApp);
 
     try {
       if (typeof updateThemeButton === "function") updateThemeButton();
+      stripThemeButtonText(document.getElementById("drawer-theme-btn"));
       if (typeof syncPwaInstallButtons === "function") syncPwaInstallButtons();
       if (typeof updateViewNavigation === "function") updateViewNavigation();
-      if (typeof syncMobileBottomNav === "function") {
-        syncMobileBottomNav("menu");
-      }
+      if (typeof syncMobileBottomNav === "function") syncMobileBottomNav("menu");
     } catch (_) {}
 
     document.documentElement.style.overflow = "hidden";
     document.body.style.overflow = "hidden";
-    syncDockVisibility();
-    pulseHaptic(7);
+    scheduleDockSync();
   }
 
-  function closeDrawer(skipNavSync = false) {
+  function closeDrawer(skipNavSync = false, immediate = false) {
     const panel = document.getElementById("mobile-menu-panel");
     const backdrop = document.getElementById("mobile-menu-backdrop");
     const toggle = document.getElementById("mobile-menu-toggle");
@@ -7103,16 +7137,21 @@ document.addEventListener("DOMContentLoaded", initApp);
       }
       drawerCloseTimer = null;
       unlockScrollIfSafe();
-      syncDockVisibility(true);
+      syncDockVisibilityNow(true);
     };
 
-    if (!panel || panel.classList.contains("hidden") || prefersReducedMotion()) {
+    if (
+      immediate ||
+      !panel ||
+      panel.classList.contains("hidden") ||
+      prefersReducedMotion()
+    ) {
       finalize();
     } else {
       panel.classList.add("is-closing");
-      if (backdrop) backdrop.classList.add("is-closing");
-      syncDockVisibility(true);
-      drawerCloseTimer = window.setTimeout(finalize, 200);
+      if (backdrop) backdrop.classList.add("hidden");
+      syncDockVisibilityNow(true);
+      drawerCloseTimer = window.setTimeout(finalize, 170);
     }
 
     if (!skipNavSync) {
@@ -7127,7 +7166,17 @@ document.addEventListener("DOMContentLoaded", initApp);
     else openDrawer();
   }
 
-  // Chan su kien ghost-click / pass-through lam thanh Tim kiem nhay roi tu tat
+  function triggerThemeIconPop() {
+    window.requestAnimationFrame(() => {
+      document
+        .querySelectorAll("#theme-toggle-btn svg, #drawer-theme-icon")
+        .forEach((el) => {
+          el.classList.remove("webtt-icon-pop");
+          window.requestAnimationFrame(() => el.classList.add("webtt-icon-pop"));
+        });
+    });
+  }
+
   ["touchend", "pointerup", "mousedown", "click"].forEach((evtName) => {
     document.addEventListener(
       evtName,
@@ -7151,14 +7200,12 @@ document.addEventListener("DOMContentLoaded", initApp);
     );
   });
 
-  // Xu ly tap trung moi click cho Menu 3 gach, Tim kiem, Dien thoai & Sang/Toi
   document.addEventListener(
     "click",
     (e) => {
       const target = e.target;
       if (!target || typeof target.closest !== "function") return;
 
-      // 1. Nut dong thanh tim kiem / bam nen mo sau 450ms
       if (target.closest("#search-close")) {
         e.preventDefault();
         e.stopImmediatePropagation();
@@ -7174,37 +7221,29 @@ document.addEventListener("DOMContentLoaded", initApp);
         return;
       }
 
-      // 2. Doi che do Sang / Toi -> bao dam thanh dieu huong day luon hien lai
       if (
         target.closest("#theme-toggle-btn") ||
         target.closest("#drawer-theme-btn")
       ) {
-        pulseHaptic(6);
         triggerThemeIconPop();
-        window.setTimeout(() => syncDockVisibility(true), 40);
-        window.setTimeout(() => syncDockVisibility(true), 180);
-        window.setTimeout(() => syncDockVisibility(true), 360);
+        window.requestAnimationFrame(() => {
+          stripThemeButtonText(document.getElementById("drawer-theme-btn"));
+          syncDockVisibilityNow(true);
+        });
+        window.setTimeout(() => syncDockVisibilityNow(true), 120);
         return;
       }
 
-      // 3. Chon ngon ngu
       if (target.closest("[data-language-choice]")) {
-        pulseHaptic(5);
         window.setTimeout(() => {
           refreshLanguageUi();
           refreshLegalLinks();
           upgradeMiddleDockTab();
           setLangAccordionOpen(false);
         }, 60);
-        window.setTimeout(() => {
-          refreshLanguageUi();
-          refreshLegalLinks();
-          upgradeMiddleDockTab();
-        }, 220);
         return;
       }
 
-      // 4. Nut dong / nen mo popup menu 3 gach
       if (
         target.closest("#mobile-menu-close") ||
         target.closest("#mobile-menu-backdrop")
@@ -7215,32 +7254,26 @@ document.addEventListener("DOMContentLoaded", initApp);
         return;
       }
 
-      // 5. Nut tai khoan hoac tim kiem trong menu
       if (target.closest("#mobile-account-toggle")) {
-        pulseHaptic(7);
-        closeDrawer(true);
+        closeDrawer(true, true);
         return;
       }
       if (target.closest("#drawer-search-btn")) {
         e.preventDefault();
         e.stopImmediatePropagation();
-        pulseHaptic(7);
         openSearchSafely();
         return;
       }
 
-      // 6. Chon link Trang chu / Dien thoai / Tin tuc trong menu
       if (
         target.closest(
           "#mobile-menu-panel [data-mobile-view-link], #mobile-menu-panel [data-mobile-page-link]",
         )
       ) {
-        pulseHaptic(7);
-        window.setTimeout(() => closeDrawer(), 70);
+        window.setTimeout(() => closeDrawer(), 50);
         return;
       }
 
-      // 7. Nut 3 gach tren header
       if (target.closest("#mobile-menu-toggle")) {
         e.preventDefault();
         e.stopImmediatePropagation();
@@ -7248,18 +7281,15 @@ document.addEventListener("DOMContentLoaded", initApp);
         return;
       }
 
-      // 8. Nut tim kiem tren header
       if (
         target.closest("#search-toggle, #header-search-btn, [data-open-search]")
       ) {
         e.preventDefault();
         e.stopImmediatePropagation();
-        pulseHaptic(7);
         openSearchSafely();
         return;
       }
 
-      // 9. Cac nut tren thanh Liquid Glass day
       const items = getDockItems();
       if (items.length === 0) return;
       const clickedDockItem = items.find(
@@ -7271,8 +7301,7 @@ document.addEventListener("DOMContentLoaded", initApp);
       if (phoneBtn && clickedDockItem === phoneBtn) {
         e.preventDefault();
         e.stopImmediatePropagation();
-        pulseHaptic(8);
-        closeDrawer(true);
+        closeDrawer(true, true);
         closeSearchSafely();
         if (typeof switchView === "function") {
           switchView("phones", true);
@@ -7283,7 +7312,6 @@ document.addEventListener("DOMContentLoaded", initApp);
         if (typeof window.setLiquidNavActive === "function" && phoneIdx >= 0) {
           window.setLiquidNavActive(phoneIdx, { triggerAction: false });
         }
-        window.setTimeout(upgradeMiddleDockTab, 0);
         return;
       }
 
@@ -7291,13 +7319,9 @@ document.addEventListener("DOMContentLoaded", initApp);
       if (searchBtn && clickedDockItem === searchBtn) {
         e.preventDefault();
         e.stopImmediatePropagation();
-        pulseHaptic(7);
         openSearchSafely();
         const searchIdx = items.indexOf(searchBtn);
-        if (
-          typeof window.setLiquidNavActive === "function" &&
-          searchIdx >= 0
-        ) {
+        if (typeof window.setLiquidNavActive === "function" && searchIdx >= 0) {
           window.setLiquidNavActive(searchIdx, { triggerAction: false });
         }
         return;
@@ -7311,11 +7335,7 @@ document.addEventListener("DOMContentLoaded", initApp);
         return;
       }
 
-      pulseHaptic(6);
-      window.setTimeout(() => {
-        upgradeMiddleDockTab();
-        syncDockVisibility(true);
-      }, 20);
+      scheduleDockSync();
     },
     true,
   );
@@ -7327,72 +7347,68 @@ document.addEventListener("DOMContentLoaded", initApp);
     }
   });
 
-  function initObserversAndUi() {
-    upgradeMiddleDockTab();
-    reorganizeDrawerLayout();
-    syncDockVisibility(true);
+  function attachObserversOnce() {
+    if (observersAttached || typeof MutationObserver !== "function") return;
+    observersAttached = true;
 
-    if (typeof MutationObserver === "function") {
-      const searchModal = document.getElementById("search-modal");
-      if (searchModal) {
-        let wasHidden = searchModal.classList.contains("hidden");
-        new MutationObserver(() => {
-          const isHidden = searchModal.classList.contains("hidden");
-          if (!isHidden && wasHidden) {
-            lastSearchOpenedAt = performance.now();
-          }
-          wasHidden = isHidden;
-          syncDockVisibility(true);
-        }).observe(searchModal, {
-          attributes: true,
-          attributeFilter: ["class", "aria-hidden"],
-        });
-      }
-
-      const drawerPanel = document.getElementById("mobile-menu-panel");
-      if (drawerPanel) {
-        new MutationObserver(() => {
-          syncDockVisibility(true);
-        }).observe(drawerPanel, {
-          attributes: true,
-          attributeFilter: ["class", "aria-hidden"],
-        });
-      }
-
-      // Theo doi doi Sang/Toi de ep cap nhat hien thi thanh day
+    const searchModal = document.getElementById("search-modal");
+    if (searchModal) {
+      let wasHidden = searchModal.classList.contains("hidden");
       new MutationObserver(() => {
-        syncDockVisibility(true);
-        window.setTimeout(() => syncDockVisibility(true), 120);
-      }).observe(document.documentElement, {
+        const isHidden = searchModal.classList.contains("hidden");
+        if (!isHidden && wasHidden) lastSearchOpenedAt = performance.now();
+        wasHidden = isHidden;
+        scheduleDockSync();
+      }).observe(searchModal, {
         attributes: true,
-        attributeFilter: ["class"],
+        attributeFilter: ["class", "aria-hidden"],
       });
+    }
 
-      const installBtn = document.getElementById("mobile-pwa-install-btn");
-      if (installBtn) {
-        const body = document.querySelector("#mobile-menu-panel .mobile-drawer-body");
-        new MutationObserver(() => refreshEmptyWrappers(body)).observe(
-          installBtn,
-          { attributes: true, attributeFilter: ["class"] },
-        );
-      }
+    const drawerPanel = document.getElementById("mobile-menu-panel");
+    if (drawerPanel) {
+      new MutationObserver(scheduleDockSync).observe(drawerPanel, {
+        attributes: true,
+        attributeFilter: ["class", "aria-hidden"],
+      });
     }
   }
 
-  window.__webttSyncDock = syncDockVisibility;
+  function bootInit() {
+    if (bootDone) return;
+    bootDone = true;
+    upgradeMiddleDockTab();
+    attachObserversOnce();
+    syncDockVisibilityNow(true);
+
+    // Chay luoi viec sap xep menu 3 gach sau khi mo app de khong lam cham logo
+    if (typeof window.requestIdleCallback === "function") {
+      window.requestIdleCallback(() => reorganizeDrawerLayout(), {
+        timeout: 1200,
+      });
+    } else {
+      window.setTimeout(reorganizeDrawerLayout, 900);
+    }
+
+    // Tu dong go treo logo neu splash screen van ket sau 2.8s
+    window.setTimeout(dismissStuckSplash, 2800);
+  }
+
+  window.__webttSyncDock = () => syncDockVisibilityNow(true);
   window.__webttReorganizeDrawer = reorganizeDrawerLayout;
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", () => {
-      initObserversAndUi();
-      window.setTimeout(initObserversAndUi, 200);
-      window.setTimeout(upgradeMiddleDockTab, 600);
-    });
+    document.addEventListener("DOMContentLoaded", bootInit, { once: true });
   } else {
-    initObserversAndUi();
-    window.setTimeout(upgradeMiddleDockTab, 250);
-    window.setTimeout(upgradeMiddleDockTab, 700);
+    bootInit();
   }
-  window.addEventListener("load", initObserversAndUi);
+  window.addEventListener(
+    "load",
+    () => {
+      upgradeMiddleDockTab();
+      scheduleDockSync();
+    },
+    { once: true },
+  );
 })();
-// === WEB-TT V2 FIX & DRAWER REDESIGN JS END ===
+// === WEB-TT BOOT & UI OPTIMIZED JS END ===
