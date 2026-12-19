@@ -6571,10 +6571,10 @@ document.addEventListener("DOMContentLoaded", initApp);
 })();
 // === WEB-TT DESKTOP WEBSITE-ONLY JS END ===
 
-// === WEB-TT UNIFIED MOBILE V7 JS START ===
+// === WEB-TT UNIFIED MOBILE V8 JS START ===
 (() => {
-  if (window.__WEB_TT_UNIFIED_V7__) return;
-  window.__WEB_TT_UNIFIED_V7__ = true;
+  if (window.__WEB_TT_UNIFIED_V8__) return;
+  window.__WEB_TT_UNIFIED_V8__ = true;
 
   const PHONE_SVG_INNER =
     '<rect x="6" y="2" width="12" height="20" rx="2.5"></rect><path d="M11 18h2"></path>';
@@ -6629,28 +6629,42 @@ document.addEventListener("DOMContentLoaded", initApp);
   let splashChecked = false;
   let homeRetried = false;
   let installObserver = null;
+  let modeGuard = false;
   let origSwitchView = null;
   const baseDocTitle = document.title || "Thanh Wind";
+
+  // Dung chung js/ui-mode.js lam 1 nguon su that (co fallback neu offline chua cache ui-mode.js)
+  const syncMode = () => {
+    if (modeGuard) return document.documentElement.classList.contains("is-app");
+    modeGuard = true;
+    try {
+      if (typeof window.__WEB_TT_SYNC_MODE__ === "function") {
+        return Boolean(window.__WEB_TT_SYNC_MODE__());
+      }
+      const root = document.documentElement;
+      const ua = navigator.userAgent || "";
+      const isPhoneUA = /Android.*Mobile|iPhone|iPod|Windows Phone|IEMobile|Opera Mini/i.test(ua);
+      const isTouch = /Android|iPhone|iPad|iPod|Mobile|Tablet|webOS|BlackBerry/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      const standalone = Boolean((window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true);
+      const useAppUi = window.innerWidth <= 767 || isPhoneUA || (standalone && isTouch);
+      window.__WEB_TT_IS_STANDALONE__ = standalone;
+      window.__WEB_TT_IS_APP__ = useAppUi;
+      if (root.classList.contains("is-standalone") !== standalone) root.classList.toggle("is-standalone", standalone);
+      if (root.classList.contains("is-app") !== useAppUi) root.classList.toggle("is-app", useAppUi);
+      if (root.classList.contains("is-web") !== !useAppUi) root.classList.toggle("is-web", !useAppUi);
+      if (root.classList.contains("is-desktop") !== !useAppUi) root.classList.toggle("is-desktop", !useAppUi);
+      return useAppUi;
+    } finally {
+      modeGuard = false;
+    }
+  };
+
+  const isAppUI = () => syncMode();
+  const isStandalone = () => Boolean(window.__WEB_TT_IS_STANDALONE__ || document.documentElement.classList.contains("is-standalone"));
 
   const isReduced = () =>
     Boolean(window.matchMedia) &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  const isDesktopUA = () => {
-    const ua = navigator.userAgent || "";
-    const ipad = navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1;
-    return !/Android|iPhone|iPad|iPod|Mobile|Tablet|webOS|BlackBerry|IEMobile|Opera Mini/i.test(ua) && !ipad;
-  };
-
-  // Hop nhat Web dien thoai & App thanh 1 che do; may tinh giu nguyen
-  const isMobileUnified = () => {
-    const w = window.innerWidth || 0;
-    return w <= 767 || (!isDesktopUA() && w < 768);
-  };
-
-  const syncMobileModeClass = () => {
-    document.documentElement.classList.toggle("webtt-mobile-unified", isMobileUnified());
-  };
 
   const getLang = () => {
     if (typeof currentLanguage === "string" && LANG_META[currentLanguage]) return currentLanguage;
@@ -6676,14 +6690,14 @@ document.addEventListener("DOMContentLoaded", initApp);
   };
 
   const syncDock = (clearInline = false) => {
+    const appMode = syncMode();
     const root = document.documentElement;
-    syncMobileModeClass();
     const hide = isOpen("mobile-menu-panel") || isOpen("search-modal");
     if (lastDockHidden !== hide) {
       lastDockHidden = hide;
       root.classList.toggle("webtt-dock-hidden", hide);
     }
-    if (clearInline && !hide && (isMobileUnified() || root.classList.contains("is-app"))) {
+    if (clearInline && !hide && appMode) {
       const dock = document.querySelector(".lg-dock-wrapper");
       if (dock) {
         dock.style.removeProperty("opacity");
@@ -6780,7 +6794,7 @@ document.addEventListener("DOMContentLoaded", initApp);
     unlockScroll();
   };
 
-  // === DUA NUT / BANNER TAI UNG DUNG XUONG DUOI CUNG TRANG ===
+  // Khu vuc Tai ung dung dat gon o day trang (chi hien tren trinh duyet, an trong app da cai)
   const getOrCreateBottomInstallSlot = () => {
     let slot = document.getElementById("webtt-bottom-install-section");
     if (!slot) {
@@ -6802,6 +6816,10 @@ document.addEventListener("DOMContentLoaded", initApp);
   const syncBottomInstallVisibility = () => {
     const slot = document.getElementById("webtt-bottom-install-section");
     if (!slot) return;
+    if (isStandalone()) {
+      slot.classList.add("is-empty");
+      return;
+    }
     const anyVisible = Array.from(slot.children).some((el) => {
       if (el.classList.contains("hidden")) return false;
       const st = getComputedStyle(el);
@@ -6818,7 +6836,6 @@ document.addEventListener("DOMContentLoaded", initApp);
       '#mobile-pwa-install-btn, [id*="pwa-install" i], [id*="install-banner" i], [id*="install-app" i], [class*="install-banner" i], [class*="pwa-banner" i], [data-pwa-install]',
     ).forEach((el) => candidates.add(el));
 
-    // Phat hien banner noi fixed/sticky chao moi tai app o tren/giua man hinh
     document.querySelectorAll("div, aside, section, button, a").forEach((el) => {
       if (candidates.has(el) || slot.contains(el)) return;
       if (/^(HTML|BODY|MAIN|HEADER|FOOTER|NAV|FORM)$/i.test(el.tagName)) return;
@@ -6829,8 +6846,7 @@ document.addEventListener("DOMContentLoaded", initApp);
       if (!txt || txt.length > 140 || !INSTALL_TEXT_RE.test(txt)) return;
       if (el.querySelector("main, header, footer, nav, h1")) return;
       if (el.querySelectorAll("a, button").length > 3) return;
-      const r = el.getBoundingClientRect();
-      if (r.height > 180) return;
+      if (el.getBoundingClientRect().height > 180) return;
       candidates.add(el);
     });
 
@@ -6843,13 +6859,11 @@ document.addEventListener("DOMContentLoaded", initApp);
       if (el.querySelector("main, header, footer, nav, h1")) continue;
       if (el.querySelectorAll("a, button").length > 3) continue;
       if (el.id !== "mobile-pwa-install-btn" && el.closest("#search-modal")) continue;
-      // Bo qua phan tu con neu cha cua no cung duoc di chuyen
       if (list.some((other) => other !== el && other.contains(el))) continue;
 
       el.classList.add("webtt-bottom-install-item");
       slot.appendChild(el);
       moved = true;
-
       if (installObserver) {
         installObserver.observe(el, { attributes: true, attributeFilter: ["class", "style", "hidden"] });
       }
@@ -6866,7 +6880,7 @@ document.addEventListener("DOMContentLoaded", initApp);
     syncBottomInstallVisibility();
   };
 
-  // === TACH TRANG "DIEN THOAI" & "TIN TUC" KHOI "TRANG CHU" TREN DIEN THOAI ===
+  // Tach trang "Dien thoai" & "Tin tuc" khoi "Trang chu" tren html.is-app
   const getOrCreateSubpageBar = () => {
     const main = document.querySelector("main");
     if (!main) return null;
@@ -6920,7 +6934,6 @@ document.addEventListener("DOMContentLoaded", initApp);
     const found = { home: [], phones: [], news: [] };
     if (!main) return found;
 
-    // Reset tag cu de phan loai chinh xac khi DOM thay doi
     main.querySelectorAll("[data-webtt-page]").forEach((el) => {
       el.removeAttribute("data-webtt-page");
       el.classList.remove("webtt-page-hidden");
@@ -6931,8 +6944,7 @@ document.addEventListener("DOMContentLoaded", initApp);
       if (el.id === "webtt-mobile-subpage-bar" || el.id === "webtt-bottom-install-section") return true;
       if (/^(SCRIPT|STYLE|TEMPLATE|CANVAS|NOSCRIPT)$/i.test(el.tagName)) return true;
       if (el.getAttribute("role") === "dialog") return true;
-      const st = getComputedStyle(el);
-      if (st.position === "fixed") return true;
+      if (getComputedStyle(el).position === "fixed") return true;
       return false;
     };
 
@@ -6947,13 +6959,11 @@ document.addEventListener("DOMContentLoaded", initApp);
     };
 
     const walk = (parent, depth) => {
-      const kids = Array.from(parent.children);
-      for (const el of kids) {
+      for (const el of Array.from(parent.children)) {
         if (isSkippable(el)) continue;
         const childRoutes = depth < 2 ? countChildRoutes(el) : new Set();
         const directRoute = matchRouteToken(el);
 
-        // Neu 1 the boc chua nhieu trang khac nhau (vi du home + phones), di sau vao ben trong
         if (childRoutes.size >= 2 || (!directRoute && depth < 2 && el.children.length > 0 && (el.tagName === "DIV" || el.dataset.webttHomeRoot === "1"))) {
           walk(el, depth + 1);
           continue;
@@ -6999,14 +7009,13 @@ document.addEventListener("DOMContentLoaded", initApp);
 
   const applyMobileRoute = (routeInput, scrollTop = false) => {
     const root = document.documentElement;
-    syncMobileModeClass();
+    const appMode = syncMode();
     const route = routeInput || resolveHashRoute();
     root.setAttribute("data-webtt-route", route);
 
     const bar = getOrCreateSubpageBar();
 
-    // May tinh giu nguyen 100%, khong tach/an khoi nao
-    if (!isMobileUnified()) {
+    if (!appMode) {
       document.querySelectorAll(".webtt-page-hidden").forEach((el) => el.classList.remove("webtt-page-hidden"));
       root.removeAttribute("data-webtt-route-ready");
       if (bar) bar.style.display = "none";
@@ -7022,7 +7031,7 @@ document.addEventListener("DOMContentLoaded", initApp);
 
     const hasTarget = nodes[route] && nodes[route].length > 0;
     const canIsolate =
-      (route === "home" && (nodes.home.length > 0 || (nodes.phones.length + nodes.news.length > 0))) ||
+      (route === "home" && (nodes.home.length > 0 || nodes.phones.length + nodes.news.length > 0)) ||
       ((route === "phones" || route === "news") && hasTarget);
 
     if (!canIsolate) {
@@ -7038,8 +7047,7 @@ document.addEventListener("DOMContentLoaded", initApp);
       nodes[key].forEach((el) => el.classList.add("webtt-page-hidden"));
     });
 
-    const lang = getLang();
-    const labels = ROUTE_LABELS[lang] || ROUTE_LABELS.vi;
+    const labels = ROUTE_LABELS[getLang()] || ROUTE_LABELS.vi;
     if (bar) {
       bar.style.display = "";
       const backTxt = bar.querySelector("[data-webtt-back-label]");
@@ -7133,8 +7141,8 @@ document.addEventListener("DOMContentLoaded", initApp);
     }
     panel.querySelectorAll('[data-i18n="nav.brandsHeading"]').forEach((el) => el.classList.add("webtt-brands-hidden"));
 
-    if (body.dataset.webttV7Layout !== "1") {
-      body.dataset.webttV7Layout = "1";
+    if (body.dataset.webttV8Layout !== "1") {
+      body.dataset.webttV8Layout = "1";
       const accountBtn = document.getElementById("mobile-account-toggle");
       const themeBtn = document.getElementById("drawer-theme-btn");
       const searchBtn = document.getElementById("drawer-search-btn");
@@ -7430,7 +7438,6 @@ document.addEventListener("DOMContentLoaded", initApp);
 
   const detectRouteFromLink = (el) => {
     if (!el) return "";
-    // Neu la file .html rieng (vi du news.html / tin-tuc.html / dien-thoai.html) thi de trinh duyet chuyen trang tu nhien
     const hrefRaw = (el.getAttribute("href") || "").trim();
     if (/\.html(?:[?#]|$)/i.test(hrefRaw)) {
       try {
@@ -7492,11 +7499,10 @@ document.addEventListener("DOMContentLoaded", initApp);
       if (target.closest("#mobile-menu-toggle")) { e.preventDefault(); e.stopImmediatePropagation(); isOpen("mobile-menu-panel") ? closeDrawer() : openDrawer(); return; }
       if (target.closest("#search-toggle, #header-search-btn, [data-open-search]")) { e.preventDefault(); e.stopImmediatePropagation(); openSearch(); return; }
 
-      // Dieu huong tach trang rieng biet tren dien thoai (Web & App giong nhau)
       const mobileDrawerLink = target.closest("#mobile-menu-panel [data-mobile-view-link], #mobile-menu-panel [data-mobile-page-link], #mobile-menu-panel a.mobile-menu-link");
       if (mobileDrawerLink) {
         const r = detectRouteFromLink(mobileDrawerLink);
-        if (r && isMobileUnified()) {
+        if (r && isAppUI()) {
           e.preventDefault();
           e.stopImmediatePropagation();
           navigateMobileRoute(r);
@@ -7506,7 +7512,7 @@ document.addEventListener("DOMContentLoaded", initApp);
         return;
       }
 
-      if (isMobileUnified()) {
+      if (isAppUI()) {
         const navLink = target.closest('header a, main [data-webtt-home-actions="1"] a, main [data-webtt-home-actions="1"] button');
         if (navLink) {
           const r = detectRouteFromLink(navLink);
@@ -7578,16 +7584,16 @@ document.addEventListener("DOMContentLoaded", initApp);
 
   window.addEventListener("hashchange", () => {
     const r = resolveHashRoute();
-    applyMobileRoute(r, isMobileUnified());
+    applyMobileRoute(r, isAppUI());
     if (r === "home") setTimeout(optimizeHomeAndImages, 100);
   });
 
   window.addEventListener("popstate", () => {
-    applyMobileRoute(resolveHashRoute(), isMobileUnified());
+    applyMobileRoute(resolveHashRoute(), isAppUI());
   });
 
   window.addEventListener("resize", () => {
-    syncMobileModeClass();
+    syncMode();
     applyMobileRoute(resolveHashRoute(), false);
     scheduleDock();
   });
@@ -7596,20 +7602,21 @@ document.addEventListener("DOMContentLoaded", initApp);
     setTimeout(() => { relocateInstallToBottom(); syncBottomInstallVisibility(); }, 80);
   });
   window.addEventListener("appinstalled", () => {
+    syncMode();
     setTimeout(syncBottomInstallVisibility, 120);
   });
 
   const wrapNativeSwitchView = () => {
-    if (typeof window.switchView === "function" && !window.switchView.__webttV7Wrapped) {
+    if (typeof window.switchView === "function" && !window.switchView.__webttV8Wrapped) {
       origSwitchView = window.switchView;
       const wrapped = function (view, push) {
         const res = origSwitchView.apply(this, arguments);
-        if (isMobileUnified() && (view === "home" || view === "phones" || view === "news")) {
+        if (isAppUI() && (view === "home" || view === "phones" || view === "news")) {
           setTimeout(() => applyMobileRoute(view, true), 25);
         }
         return res;
       };
-      wrapped.__webttV7Wrapped = true;
+      wrapped.__webttV8Wrapped = true;
       window.switchView = wrapped;
     } else if (!origSwitchView && typeof switchView === "function") {
       origSwitchView = switchView;
@@ -7619,10 +7626,15 @@ document.addEventListener("DOMContentLoaded", initApp);
   const boot = () => {
     if (bootDone) return;
     bootDone = true;
-    syncMobileModeClass();
+    syncMode();
     wrapNativeSwitchView();
 
     if (typeof MutationObserver === "function") {
+      // Bao ve class html.is-app / html.is-web khong bi code cu ghi de
+      new MutationObserver(() => {
+        if (!modeGuard) syncMode();
+      }).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+
       installObserver = new MutationObserver(syncBottomInstallVisibility);
       const s = document.getElementById("search-modal");
       if (s) {
@@ -7653,6 +7665,7 @@ document.addEventListener("DOMContentLoaded", initApp);
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot, { once: true });
   else boot();
   window.addEventListener("load", () => {
+    syncMode();
     wrapNativeSwitchView();
     upgradePhoneDock();
     optimizeHomeAndImages();
@@ -7661,4 +7674,4 @@ document.addEventListener("DOMContentLoaded", initApp);
     scheduleDock();
   }, { once: true });
 })();
-// === WEB-TT UNIFIED MOBILE V7 JS END ===
+// === WEB-TT UNIFIED MOBILE V8 JS END ===
