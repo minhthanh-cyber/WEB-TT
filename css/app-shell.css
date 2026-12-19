@@ -1373,3 +1373,33 @@ html.webtt-theme-switching .home-gateway-btn {
   }
 }
 /* === WEB-TT DOCK ICON-ONLY & MOTION POLISH END === */
+
+/* === WEB-TT DESKTOP WEBSITE-ONLY START === */
+/* An han nut cai dat app tren giao dien may tinh */
+#header-pwa-install-btn,
+.pwa-header-install-btn,
+html.is-desktop #mobile-pwa-install-btn {
+  display: none !important;
+}
+
+/* Dam bao may tinh va che do Website khong bao gio hien dock hay bi che day */
+html.is-desktop .lg-dock-wrapper,
+html.is-web .lg-dock-wrapper {
+  display: none !important;
+}
+
+html.is-desktop header .header-tools,
+html.is-web header .header-tools {
+  display: flex !important;
+}
+
+html.is-desktop header .app-header-brand-title,
+html.is-web header .app-header-brand-title {
+  display: none !important;
+}
+
+html.is-desktop main,
+html.is-web main {
+  padding-bottom: 0 !important;
+}
+/* === WEB-TT DESKTOP WEBSITE-ONLY END === */

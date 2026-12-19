@@ -6951,3 +6951,86 @@ document.addEventListener("DOMContentLoaded", initApp);
   window.addEventListener("load", upgradeMiddleDockTab);
 })();
 // === WEB-TT DOCK & DRAWER POLISH JS END ===
+
+// === WEB-TT DESKTOP WEBSITE-ONLY JS START ===
+(() => {
+  function isDesktopPlatform() {
+    const ua = navigator.userAgent || "";
+    const isIpadOs =
+      navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1;
+    const isAndroid = /Android/i.test(ua);
+    const isIos = /iPhone|iPad|iPod/i.test(ua) || isIpadOs;
+    const isMobileUa =
+      /Mobile|Tablet|webOS|BlackBerry|IEMobile|Opera Mini/i.test(ua) ||
+      Boolean(
+        navigator.userAgentData && navigator.userAgentData.mobile === true,
+      );
+    return !isAndroid && !isIos && !isMobileUa;
+  }
+
+  const desktop = isDesktopPlatform();
+  const root = document.documentElement;
+  root.classList.toggle("is-desktop", desktop);
+
+  if (!desktop) return;
+
+  // Ep may tinh luon o che do Website
+  root.classList.remove("is-app");
+  root.classList.add("is-web");
+  window.__WEB_TT_IS_APP__ = false;
+  try {
+    sessionStorage.removeItem("web_tt_mode");
+  } catch (_) {}
+
+  // Chan su kien goi y cai dat PWA tren may tinh truoc moi listener khac
+  window.addEventListener(
+    "beforeinstallprompt",
+    (event) => {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    },
+    true,
+  );
+
+  function hideDesktopInstallButtons() {
+    document
+      .querySelectorAll(
+        "#header-pwa-install-btn, .pwa-header-install-btn, #mobile-pwa-install-btn",
+      )
+      .forEach((btn) => {
+        btn.classList.add("hidden");
+        btn.classList.remove("flex", "inline-flex");
+        btn.setAttribute("aria-hidden", "true");
+        btn.setAttribute("tabindex", "-1");
+      });
+  }
+
+  document.addEventListener(
+    "click",
+    (event) => {
+      const target = event.target;
+      if (!target || typeof target.closest !== "function") return;
+      if (
+        target.closest(
+          "#header-pwa-install-btn, .pwa-header-install-btn, #mobile-pwa-install-btn",
+        )
+      ) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+      }
+    },
+    true,
+  );
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", () => {
+      hideDesktopInstallButtons();
+      window.setTimeout(hideDesktopInstallButtons, 250);
+    });
+  } else {
+    hideDesktopInstallButtons();
+    window.setTimeout(hideDesktopInstallButtons, 250);
+  }
+  window.addEventListener("load", hideDesktopInstallButtons);
+})();
+// === WEB-TT DESKTOP WEBSITE-ONLY JS END ===
