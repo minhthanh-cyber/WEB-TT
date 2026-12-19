@@ -908,7 +908,7 @@ html.is-web main {
 }
 /* === WEB-TT DESKTOP WEBSITE-ONLY END === */
 
-/* === WEB-TT BOOT & UI OPTIMIZED START === */
+/* === WEB-TT UNIFIED DRAWER V4 START === */
 /* 0. Chong treo man hinh logo toan man hinh */
 .webtt-splash-dismissed {
   opacity: 0 !important;
@@ -1075,8 +1075,8 @@ html.is-app [data-webtt-phone-tab="1"] > span[data-i18n="nav.brandsShort"] {
   display: none !important;
 }
 
-/* 4. Thanh Tim kiem mo on dinh, khong nhay / tu tat */
-html.is-app #search-modal:not(.hidden) {
+/* 4. Thanh Tim kiem mo on dinh (ca website mobile & app) */
+html #search-modal:not(.hidden) {
   opacity: 1 !important;
   visibility: visible !important;
   pointer-events: auto !important;
@@ -1084,7 +1084,7 @@ html.is-app #search-modal:not(.hidden) {
   animation: none !important;
 }
 
-html.is-app #search-modal:not(.hidden) #search-panel {
+html #search-modal:not(.hidden) #search-panel {
   opacity: 1 !important;
   visibility: visible !important;
   pointer-events: auto !important;
@@ -1092,12 +1092,14 @@ html.is-app #search-modal:not(.hidden) #search-panel {
   animation: none !important;
 }
 
-/* 5. Ngan keo Menu 3 gach (bo blur tren lop nen de tranh lag GPU) */
-#mobile-menu-backdrop.hidden,
-#mobile-menu-panel.hidden {
+/* 5. Ngan keo Menu 3 gach: DONG BO 100% GIUA WEBSITE DIEN THOAI & APP */
+html #mobile-menu-backdrop.hidden,
+html #mobile-menu-panel.hidden {
   display: none !important;
 }
 
+html.is-web #mobile-menu-backdrop:not(.hidden),
+html.is-app #mobile-menu-backdrop:not(.hidden),
 #mobile-menu-backdrop:not(.hidden) {
   display: block !important;
   position: fixed !important;
@@ -1116,6 +1118,8 @@ html.dark #mobile-menu-backdrop:not(.hidden) {
   background: rgba(2, 6, 23, 0.64) !important;
 }
 
+html.is-web #mobile-menu-panel:not(.hidden),
+html.is-app #mobile-menu-panel:not(.hidden),
 #mobile-menu-panel:not(.hidden) {
   display: flex !important;
   flex-direction: column !important;
@@ -1127,6 +1131,8 @@ html.dark #mobile-menu-backdrop:not(.hidden) {
   width: min(86vw, 350px) !important;
   max-width: 100vw !important;
   height: 100dvh !important;
+  margin: 0 !important;
+  padding: 0 !important;
   z-index: 99 !important;
   opacity: 1 !important;
   visibility: visible !important;
@@ -1135,6 +1141,7 @@ html.dark #mobile-menu-backdrop:not(.hidden) {
   overflow: hidden !important;
   contain: layout style;
   background: rgba(248, 250, 252, 0.94) !important;
+  border: none !important;
   border-left: 1px solid rgba(255, 255, 255, 0.85) !important;
   box-shadow: -14px 0 36px rgba(15, 23, 42, 0.16) !important;
   backdrop-filter: blur(10px);
@@ -1142,6 +1149,8 @@ html.dark #mobile-menu-backdrop:not(.hidden) {
   animation: webttDrawerIn 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+html.is-web.dark #mobile-menu-panel:not(.hidden),
+html.is-app.dark #mobile-menu-panel:not(.hidden),
 html.dark #mobile-menu-panel:not(.hidden) {
   background: rgba(15, 23, 42, 0.95) !important;
   border-left-color: rgba(96, 165, 250, 0.24) !important;
@@ -1153,6 +1162,26 @@ html.dark #mobile-menu-panel:not(.hidden) {
   pointer-events: none !important;
 }
 
+/* Header ben trong menu 3 gach dong bo */
+html.is-web #mobile-menu-panel .mobile-drawer-header,
+html.is-app #mobile-menu-panel .mobile-drawer-header,
+#mobile-menu-panel .mobile-drawer-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 0.75rem !important;
+  padding: max(0.95rem, env(safe-area-inset-top, 0px)) 1rem 0.85rem !important;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08) !important;
+  flex-shrink: 0 !important;
+}
+
+html.dark #mobile-menu-panel .mobile-drawer-header {
+  border-bottom-color: rgba(148, 163, 184, 0.14) !important;
+}
+
+/* Than ngan keo: padding, khoang cach va cuon muot giong het giua Web & App */
+html.is-web #mobile-menu-panel .mobile-drawer-body,
+html.is-app #mobile-menu-panel .mobile-drawer-body,
 #mobile-menu-panel .mobile-drawer-body {
   flex: 1 1 auto !important;
   overflow-y: auto !important;
@@ -1162,14 +1191,15 @@ html.dark #mobile-menu-panel:not(.hidden) {
   display: flex !important;
   flex-direction: column !important;
   gap: 0.65rem !important;
+  padding: 0.9rem 1rem max(1rem, env(safe-area-inset-bottom, 0px)) !important;
 }
 
-#mobile-menu-panel .mobile-drawer-body > * {
+html #mobile-menu-panel .mobile-drawer-body > * {
   margin-top: 0 !important;
   margin-bottom: 0 !important;
 }
 
-/* An 7 hang & Tim kiem nhanh (app) */
+/* An 7 hang, wrapper rong, chu thua tren nut Sang/Toi */
 #mobile-menu-panel .webtt-brands-hidden,
 #mobile-menu-panel #mobile-menu-brands,
 #mobile-menu-panel [data-i18n="nav.brandsHeading"],
@@ -1180,11 +1210,37 @@ html.dark #mobile-menu-panel:not(.hidden) {
   display: none !important;
 }
 
-html.is-app #mobile-menu-panel #drawer-search-btn {
+/* An Tim kiem nhanh o ca Website mobile & App de dong bo (chi bat du phong neu header khong co nut tim kiem) */
+#mobile-menu-panel #drawer-search-btn {
   display: none !important;
 }
 
-/* Muc Dang nhap duoi logo & ten */
+html:not(.is-app) #mobile-menu-panel.webtt-show-drawer-search #drawer-search-btn:not(.hidden) {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 0.65rem !important;
+  width: 100% !important;
+  min-height: 44px !important;
+  padding: 0 0.9rem !important;
+  border-radius: 13px !important;
+  font-size: 0.9rem !important;
+  font-weight: 700 !important;
+  color: #0f172a !important;
+  background: rgba(255, 255, 255, 0.82) !important;
+  border: 1px solid rgba(15, 23, 42, 0.08) !important;
+  box-shadow: none !important;
+}
+
+html.dark:not(.is-app) #mobile-menu-panel.webtt-show-drawer-search #drawer-search-btn:not(.hidden) {
+  color: #f1f5f9 !important;
+  background: rgba(30, 41, 59, 0.78) !important;
+  border-color: rgba(96, 165, 250, 0.24) !important;
+}
+
+/* Nut Dang nhap ngay duoi logo & ten */
+html.is-web #mobile-menu-panel #mobile-account-toggle,
+html.is-app #mobile-menu-panel #mobile-account-toggle,
 #mobile-menu-panel #mobile-account-toggle {
   width: 100% !important;
   min-height: 46px !important;
@@ -1199,6 +1255,7 @@ html.is-app #mobile-menu-panel #drawer-search-btn {
   color: #0f172a !important;
   background: rgba(255, 255, 255, 0.82) !important;
   border: 1px solid rgba(15, 23, 42, 0.08) !important;
+  box-shadow: none !important;
   cursor: pointer;
 }
 
@@ -1220,6 +1277,7 @@ html.dark #mobile-menu-panel #mobile-account-toggle {
 #mobile-menu-panel .webtt-compact-controls-row .webtt-lang-compact-btn {
   width: 100% !important;
   height: 46px !important;
+  min-height: 46px !important;
   padding: 0 0.75rem !important;
   border-radius: 14px !important;
   display: inline-flex !important;
@@ -1227,6 +1285,7 @@ html.dark #mobile-menu-panel #mobile-account-toggle {
   justify-content: center !important;
   background: rgba(255, 255, 255, 0.82) !important;
   border: 1px solid rgba(15, 23, 42, 0.08) !important;
+  box-shadow: none !important;
   color: #0f172a !important;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
@@ -1362,45 +1421,78 @@ html.dark #mobile-menu-panel .mobile-language-options button[data-language-choic
   opacity: 1;
 }
 
-html:not(.is-app) #mobile-menu-panel #drawer-search-btn {
+/* Cac nut Trang chu / Dien thoai / Tin tuc dong bo tuyet doi giua Web & App */
+html.is-web #mobile-menu-panel .mobile-menu-link,
+html.is-app #mobile-menu-panel .mobile-menu-link,
+#mobile-menu-panel .mobile-menu-link {
+  display: flex !important;
+  align-items: center !important;
   width: 100% !important;
   min-height: 44px !important;
-  border-radius: 13px !important;
-  justify-content: flex-start !important;
   padding: 0 0.9rem !important;
-}
-
-#mobile-menu-panel .mobile-menu-link {
-  display: flex;
-  align-items: center;
-  min-height: 44px !important;
-  padding: 0 0.9rem;
   border-radius: 13px !important;
   font-size: 0.92rem !important;
-  font-weight: 700;
-  color: #0f172a;
-  background: rgba(255, 255, 255, 0.62);
-  border: 1px solid rgba(15, 23, 42, 0.06);
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  color: #0f172a !important;
+  background: rgba(255, 255, 255, 0.62) !important;
+  border: 1px solid rgba(15, 23, 42, 0.06) !important;
+  box-shadow: none !important;
+  text-decoration: none !important;
 }
 
 html.dark #mobile-menu-panel .mobile-menu-link {
-  color: #e2e8f0;
-  background: rgba(30, 41, 59, 0.56);
-  border-color: rgba(148, 163, 184, 0.14);
+  color: #e2e8f0 !important;
+  background: rgba(30, 41, 59, 0.56) !important;
+  border-color: rgba(148, 163, 184, 0.14) !important;
 }
 
-#mobile-menu-panel .mobile-menu-link.is-current {
-  color: #1d4ed8;
-  background: rgba(37, 99, 235, 0.12);
-  border-color: rgba(37, 99, 235, 0.24);
+html.is-web #mobile-menu-panel .mobile-menu-link.is-current,
+html.is-web #mobile-menu-panel .mobile-menu-link.active,
+html.is-web #mobile-menu-panel .mobile-menu-link[aria-current="page"],
+html.is-app #mobile-menu-panel .mobile-menu-link.is-current,
+html.is-app #mobile-menu-panel .mobile-menu-link.active,
+html.is-app #mobile-menu-panel .mobile-menu-link[aria-current="page"] {
+  color: #1d4ed8 !important;
+  background: rgba(37, 99, 235, 0.12) !important;
+  border-color: rgba(37, 99, 235, 0.24) !important;
 }
 
-html.dark #mobile-menu-panel .mobile-menu-link.is-current {
-  color: #93c5fd;
-  background: rgba(59, 130, 246, 0.2);
-  border-color: rgba(96, 165, 250, 0.34);
+html.dark #mobile-menu-panel .mobile-menu-link.is-current,
+html.dark #mobile-menu-panel .mobile-menu-link.active,
+html.dark #mobile-menu-panel .mobile-menu-link[aria-current="page"] {
+  color: #93c5fd !important;
+  background: rgba(59, 130, 246, 0.2) !important;
+  border-color: rgba(96, 165, 250, 0.34) !important;
 }
 
+/* Nut cai ung dung (chi hien khi trinh duyet di dong ho tro va chua cai app) */
+html:not(.is-desktop) #mobile-menu-panel #mobile-pwa-install-btn:not(.hidden) {
+  width: 100% !important;
+  min-height: 44px !important;
+  padding: 0 0.9rem !important;
+  border-radius: 13px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.55rem !important;
+  font-size: 0.88rem !important;
+  font-weight: 700 !important;
+  color: #1d4ed8 !important;
+  background: rgba(37, 99, 235, 0.1) !important;
+  border: 1px solid rgba(37, 99, 235, 0.22) !important;
+  box-shadow: none !important;
+}
+
+html.dark:not(.is-desktop) #mobile-menu-panel #mobile-pwa-install-btn:not(.hidden) {
+  color: #93c5fd !important;
+  background: rgba(59, 130, 246, 0.2) !important;
+  border-color: rgba(96, 165, 250, 0.32) !important;
+}
+
+/* Chinh sach gon gang o day dong bo 100% giua Web & App */
+html.is-web #mobile-menu-panel .mobile-drawer-legal,
+html.is-app #mobile-menu-panel .mobile-drawer-legal,
 #mobile-menu-panel .mobile-drawer-legal {
   margin-top: auto !important;
   padding: 0.85rem 0.25rem 0.15rem !important;
@@ -1417,6 +1509,8 @@ html.dark #mobile-menu-panel .mobile-drawer-legal {
   border-top-color: rgba(148, 163, 184, 0.14) !important;
 }
 
+html.is-web #mobile-menu-panel .mobile-drawer-legal-link,
+html.is-app #mobile-menu-panel .mobile-drawer-legal-link,
 #mobile-menu-panel .mobile-drawer-legal-link {
   display: inline-flex !important;
   align-items: center !important;
@@ -1449,4 +1543,4 @@ html.dark #mobile-menu-panel .mobile-drawer-legal-link {
     transition: none !important;
   }
 }
-/* === WEB-TT BOOT & UI OPTIMIZED END === */
+/* === WEB-TT UNIFIED DRAWER V4 END === */
