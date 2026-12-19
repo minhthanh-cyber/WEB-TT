@@ -617,3 +617,89 @@ body.modal-open, body.is-locked {
   }
 }
 /* === WEB-TT V14 BOTTOM NAV & IOS27 MENU END === */
+
+/* === WEB-TT V15 IOS27 FOLDERS & MENU START === */
+#webtt-v15-scrim, #webtt-v15-folder-pop, #webtt-more-scrim, #webtt-more-popup { display: none; }
+
+@media (max-width: 767px) {
+  #webtt-v15-scrim {
+    position: fixed; inset: 0; z-index: 54;
+    background: rgba(4, 6, 12, 0.38); opacity: 0; pointer-events: none;
+    transition: opacity 0.2s ease;
+  }
+  #webtt-v15-scrim.is-open { display: block !important; opacity: 1; pointer-events: auto; }
+
+  #webtt-v15-folder-pop {
+    position: fixed; left: 12px; right: 12px;
+    bottom: calc(78px + env(safe-area-inset-bottom, 0px));
+    max-width: 420px; margin: 0 auto; padding: 12px;
+    border-radius: 26px; z-index: 56;
+    background: rgba(255, 255, 255, 0.90);
+    backdrop-filter: blur(24px) saturate(195%);
+    -webkit-backdrop-filter: blur(24px) saturate(195%);
+    border: 1px solid rgba(15, 23, 42, 0.12);
+    box-shadow: inset 0 1px 0.9px rgba(255, 255, 255, 0.95), 0 24px 56px -12px rgba(0, 0, 0, 0.52);
+    opacity: 0; pointer-events: none;
+    transform: translate3d(0, 14px, 0) scale(0.84);
+    transition: opacity 0.2s ease, transform 0.36s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  html.dark #webtt-v15-folder-pop {
+    background: rgba(26, 29, 40, 0.90);
+    border-color: rgba(255, 255, 255, 0.16);
+    color: #f8fafc;
+    box-shadow: inset 0 1px 0.9px rgba(255, 255, 255, 0.28), 0 26px 60px -14px rgba(0, 0, 0, 0.78);
+  }
+  #webtt-v15-folder-pop.is-open {
+    display: block !important; opacity: 1; pointer-events: auto;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  .v15-pop-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 2px 4px 10px; font-size: 13.5px; font-weight: 700;
+  }
+  .v15-pop-close {
+    width: 26px; height: 26px; border-radius: 999px; border: 0;
+    background: rgba(148, 163, 184, 0.22); color: inherit; cursor: pointer;
+  }
+  .v15-brand-grid {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;
+  }
+  .v15-brand-btn, .v15-news-link {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+    padding: 10px 6px; border-radius: 18px; border: 0; text-decoration: none;
+    background: rgba(148, 163, 184, 0.14); color: inherit; font-size: 11.5px; font-weight: 600;
+    cursor: pointer; transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .v15-brand-btn:active, .v15-news-link:active { transform: scale(0.94); }
+  .v15-news-list { display: flex; flex-direction: column; gap: 6px; }
+  .v15-news-link { flex-direction: row; justify-content: space-between; padding: 11px 12px; text-align: left; }
+
+  #webtt-more-popup {
+    padding: 8px !important;
+    border-radius: 26px !important;
+    width: min(296px, calc(100vw - 24px)) !important;
+  }
+  .v15-menu-row {
+    width: 100%; display: flex; align-items: center; gap: 10px;
+    padding: 11px 12px; border: 0; border-radius: 18px;
+    background: transparent; color: inherit; font-size: 13.5px; font-weight: 600;
+    cursor: pointer; text-align: left;
+  }
+  .v15-menu-row:active { background: rgba(148, 163, 184, 0.22); }
+  .v15-menu-ico {
+    width: 28px; height: 28px; border-radius: 10px; flex: 0 0 auto;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: rgba(148, 163, 184, 0.2);
+  }
+  .v15-lang-box {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 10px 12px; border-radius: 18px;
+  }
+  .v15-lang-pills { display: inline-flex; gap: 4px; }
+  .v15-lang-pill {
+    padding: 5px 10px; border-radius: 999px; border: 0; font-size: 11.5px; font-weight: 700;
+    background: rgba(148, 163, 184, 0.2); color: inherit; cursor: pointer;
+  }
+  .v15-lang-pill.is-active { background: #0071e3; color: #fff; }
+}
+/* === WEB-TT V15 IOS27 FOLDERS & MENU END === */

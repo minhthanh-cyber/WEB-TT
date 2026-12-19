@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="vi">
   <head>
-  <script src="js/ui-mode.js?v=5"></script>
+    <script src="js/ui-mode.js?v=5"></script>
     <meta charset="UTF-8" />
     <meta
       name="viewport"
@@ -52,7 +52,8 @@
           const isMobileUa =
             /Mobile|Tablet|webOS|BlackBerry|IEMobile|Opera Mini/i.test(ua) ||
             Boolean(
-              navigator.userAgentData && navigator.userAgentData.mobile === true,
+              navigator.userAgentData &&
+              navigator.userAgentData.mobile === true,
             );
           isDesktopPlatformHead = !isAndroid && !isIos && !isMobileUa;
 
@@ -143,8 +144,8 @@
     <link rel="stylesheet" href="css/style.css?v=2" />
     <link rel="stylesheet" href="css/liquid-glass.css?v=1" />
     <link rel="stylesheet" href="css/app-shell.css?v=3" />
-  <link rel="stylesheet" href="css/theme-effects.css?v=11">
-</head>
+    <link rel="stylesheet" href="css/theme-effects.css?v=12" />
+  </head>
 
   <body
     class="min-h-screen bg-slate-50 text-zinc-950 dark:bg-[#020617] dark:text-white transition-colors duration-300"
@@ -739,7 +740,11 @@
             </div>
           </div>
 
-          <div id="featured-stage" class="featured-stage" aria-live="polite"></div>
+          <div
+            id="featured-stage"
+            class="featured-stage"
+            aria-live="polite"
+          ></div>
 
           <div class="home-gateway">
             <a
@@ -1596,7 +1601,7 @@
     </div>
 
     <script src="js/security.js?v=1"></script>
-<script src="js/app.js?v=7"></script>
+    <script src="js/app.js?v=8"></script>
     <script src="js/legal-pages.js"></script>
 
     <!-- Popup Thông báo khi bấm vào tên / logo hãng điện thoại -->
@@ -1669,6 +1674,6 @@
         </div>
       </div>
     </div>
-  <script src="js/theme-effects.js?v=6" defer></script>
-</body>
+    <script src="js/theme-effects.js?v=6" defer></script>
+  </body>
 </html>
