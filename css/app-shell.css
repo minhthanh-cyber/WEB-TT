@@ -18,8 +18,7 @@ html.is-app {
   --lg27-bar-shadow:
     inset 0 1px 0.8px rgba(255, 255, 255, 0.95),
     inset 0 -1px 0.8px rgba(15, 23, 42, 0.08),
-    0 12px 30px -6px rgba(15, 23, 42, 0.18),
-    0 0 0 0.5px rgba(15, 23, 42, 0.08);
+    0 12px 30px -6px rgba(15, 23, 42, 0.18), 0 0 0 0.5px rgba(15, 23, 42, 0.08);
   --lg27-bubble-bg: linear-gradient(
     180deg,
     rgba(255, 255, 255, 0.96) 0%,
@@ -27,8 +26,7 @@ html.is-app {
   );
   --lg27-bubble-shadow:
     inset 0 1px 1px rgba(255, 255, 255, 1),
-    inset 0 -1px 0.8px rgba(15, 23, 42, 0.06),
-    0 3px 10px rgba(15, 23, 42, 0.12);
+    inset 0 -1px 0.8px rgba(15, 23, 42, 0.06), 0 3px 10px rgba(15, 23, 42, 0.12);
   --lg27-icon-color: rgba(15, 23, 42, 0.58);
   --lg27-icon-active: #0f172a;
   --lg27-pointer-glow: rgba(255, 255, 255, 0.78);
@@ -53,8 +51,7 @@ html.is-app.dark {
   );
   --lg27-bubble-shadow:
     inset 0 1px 0.8px rgba(255, 255, 255, 0.72),
-    inset 0 -1px 0.8px rgba(255, 255, 255, 0.25),
-    0 4px 12px rgba(0, 0, 0, 0.28);
+    inset 0 -1px 0.8px rgba(255, 255, 255, 0.25), 0 4px 12px rgba(0, 0, 0, 0.28);
   --lg27-icon-color: rgba(255, 255, 255, 0.65);
   --lg27-icon-active: #ffffff;
   --lg27-pointer-glow: rgba(255, 255, 255, 0.24);
@@ -248,7 +245,9 @@ html.is-app .glass-bar .tab-item:focus-visible {
   box-shadow: inset 0 0 0 1.5px rgba(59, 130, 246, 0.85);
 }
 
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+@supports not (
+  (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
+) {
   html.is-app .glass-bar {
     background: rgba(255, 255, 255, 0.96);
   }
@@ -272,5 +271,562 @@ html.is-app .glass-bar .tab-item:focus-visible {
   html.is-app .glass-bar .tab-item,
   html.is-app .glass-bar .tab-item svg {
     transition-duration: 0.01ms !important;
+  }
+}
+/* ===== APP MODE: Ẩn toàn bộ công cụ góc trên phải, chừa vùng an toàn ===== */
+html.is-app header.lg-glass--header {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+html.is-app header .header-tools {
+  display: none !important;
+}
+
+html.is-app header .app-header-brand-title {
+  display: inline-block !important;
+}
+
+html.is-app main {
+  padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+}
+
+/* Đảm bảo Website Mode không bị thừa đáy và không hiện dock */
+html.is-web .lg-dock-wrapper {
+  display: none !important;
+}
+
+/* Khối nút Tìm kiếm nhanh & Sáng/Tối trong ngăn kéo Menu */
+.drawer-quick-tools {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.drawer-quick-tool-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.625rem 0.75rem;
+  border-radius: 0.875rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: #0f172a;
+  background: rgba(241, 245, 249, 0.92);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  transition:
+    transform 0.15s ease,
+    background-color 0.2s ease;
+}
+
+.drawer-quick-tool-btn:active {
+  transform: scale(0.97);
+}
+
+html.dark .drawer-quick-tool-btn {
+  color: #f8fafc;
+  background: rgba(15, 23, 42, 0.82);
+  border-color: rgba(59, 130, 246, 0.28);
+}
+/* =====================================================================
+   WEB-TT: APP SHELL, HEADER CLEANUP, HERO 2-PART & HOME FEATURED STAGE
+   ===================================================================== */
+
+/* 1. APP MODE: Ẩn 3+ nút góc trên phải, chừa vùng an toàn tai thỏ / Home */
+html.is-app header.lg-glass--header {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+html.is-app header .header-tools {
+  display: none !important;
+}
+
+html.is-app header .app-header-brand-title {
+  display: inline-block !important;
+}
+
+html.is-app main {
+  padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+}
+
+html.is-app .lg-dock-wrapper {
+  transition:
+    opacity 0.22s ease,
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Tự ẩn mượt thanh Liquid Glass khi mở Menu, Tìm kiếm hoặc Popup */
+html.is-app:has(#mobile-menu-panel:not(.hidden)) .lg-dock-wrapper,
+html.is-app:has(#search-modal:not(.hidden)) .lg-dock-wrapper,
+html.is-app:has(#detail-modal:not(.hidden)) .lg-dock-wrapper,
+html.is-app:has(#product-modal:not(.hidden)) .lg-dock-wrapper,
+html.is-app:has(#news-modal:not(.hidden)) .lg-dock-wrapper,
+html.is-app:has(#account-modal:not(.hidden)) .lg-dock-wrapper,
+html.is-app:has(#phones-notice-modal:not(.hidden)) .lg-dock-wrapper,
+html.is-app:has(#brand-notice-modal:not(.hidden)) .lg-dock-wrapper {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transform: translateX(-50%) translateY(24px) !important;
+}
+
+/* 2. WEBSITE MODE: Ẩn hẳn thanh dock đáy, không thừa khoảng trống */
+html.is-web .lg-dock-wrapper {
+  display: none !important;
+}
+
+/* 3. Khối công cụ nhanh trong ngăn kéo Menu (Tìm kiếm + Sáng/Tối) */
+.drawer-quick-tools {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.drawer-quick-tool-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.625rem 0.75rem;
+  border-radius: 0.875rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: #0f172a;
+  background: rgba(241, 245, 249, 0.94);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  cursor: pointer;
+  transition:
+    transform 0.15s ease,
+    background-color 0.2s ease;
+}
+
+.drawer-quick-tool-btn:active {
+  transform: scale(0.97);
+}
+
+html.dark .drawer-quick-tool-btn {
+  color: #f8fafc;
+  background: rgba(15, 23, 42, 0.85);
+  border-color: rgba(59, 130, 246, 0.28);
+}
+
+/* 4. HERO SHOWCASE 2 PHẦN: Khung ảnh chuẩn tỷ lệ + khối chữ nằm gọn bên dưới */
+.hero-showcase {
+  padding: 0.875rem 1rem 0;
+}
+
+@media (min-width: 640px) {
+  .hero-showcase {
+    padding: 1.25rem 1.5rem 0;
+  }
+}
+
+.hero-showcase-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 14px 36px -14px rgba(15, 23, 42, 0.16);
+}
+
+html.dark .hero-showcase-card {
+  background: rgba(15, 23, 42, 0.78);
+  border-color: rgba(59, 130, 246, 0.24);
+  box-shadow: 0 18px 42px -16px rgba(0, 0, 0, 0.65);
+}
+
+.hero-media-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  min-height: 205px;
+  max-height: clamp(220px, 38svh, 360px);
+  overflow: hidden;
+  touch-action: pan-y;
+  background: linear-gradient(135deg, #e2e8f0 0%, #f1f5f9 100%);
+}
+
+html.dark .hero-media-frame {
+  background: linear-gradient(135deg, #0b1220 0%, #1e293b 100%);
+}
+
+@media (min-width: 768px) {
+  .hero-media-frame {
+    aspect-ratio: 21 / 9;
+    max-height: clamp(340px, 50svh, 500px);
+  }
+}
+
+.hero-slides {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* Giữ trọn sản phẩm (vd. ống kính Vivo X500 Series), không cắt mép trên mobile */
+.hero-media-frame img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+.hero-progress-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: rgba(15, 23, 42, 0.12);
+  pointer-events: none;
+  z-index: 4;
+}
+
+html.dark .hero-progress-track {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.hero-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #2563eb 0%, #38bdf8 100%);
+  transform-origin: left center;
+}
+
+.hero-caption-bar {
+  position: static !important;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: 1rem 1.125rem 1.125rem;
+}
+
+@media (min-width: 768px) {
+  .hero-caption-bar {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1.25rem 1.75rem 1.5rem;
+  }
+}
+
+.hero-caption-copy {
+  min-width: 0;
+  max-width: 40rem;
+}
+
+.hero-badge {
+  position: static !important;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #1d4ed8;
+  background: rgba(37, 99, 235, 0.12);
+}
+
+html.dark .hero-badge {
+  color: #93c5fd;
+  background: rgba(59, 130, 246, 0.22);
+}
+
+.hero-title {
+  position: static !important;
+  margin-top: 0.5rem;
+  font-size: clamp(1.375rem, 4.4vw, 2.25rem);
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: #0f172a;
+}
+
+html.dark .hero-title {
+  color: #f8fafc;
+}
+
+.hero-description {
+  position: static !important;
+  margin-top: 0.35rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: #475569;
+}
+
+html.dark .hero-description {
+  color: #cbd5e1;
+}
+
+.hero-caption-actions {
+  position: static !important;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+@media (min-width: 768px) {
+  .hero-caption-actions {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.75rem;
+  }
+}
+
+.hero-cta-btn {
+  position: static !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.65rem 1.25rem;
+  border-radius: 999px;
+  border: none;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #ffffff;
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  box-shadow: 0 8px 20px -8px rgba(37, 99, 235, 0.55);
+  cursor: pointer;
+  transition:
+    transform 0.16s ease,
+    filter 0.2s ease;
+}
+
+.hero-cta-btn:active {
+  transform: scale(0.97);
+}
+
+.hero-dots,
+.featured-dots {
+  position: static !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.hero-dots button,
+.featured-dots button {
+  height: 7px;
+  width: 7px;
+  border-radius: 999px;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  background: rgba(15, 23, 42, 0.22);
+  transition:
+    width 0.22s ease,
+    background-color 0.2s ease;
+}
+
+html.dark .hero-dots button,
+html.dark .featured-dots button {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.hero-dots button.is-active,
+.hero-dots button[aria-current="true"],
+.featured-dots button.is-active,
+.featured-dots button[aria-current="true"] {
+  width: 22px;
+  background: #2563eb;
+}
+
+html.dark .hero-dots button.is-active,
+html.dark .hero-dots button[aria-current="true"],
+html.dark .featured-dots button.is-active,
+html.dark .featured-dots button[aria-current="true"] {
+  background: #60a5fa;
+}
+
+/* 5. KHU VỰC "NỔI BẬT GẦN ĐÂY" (1–2 máy xoay vòng 3–5 giây ở Trang chủ) */
+.featured-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.featured-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #1d4ed8;
+  background: rgba(37, 99, 235, 0.1);
+}
+
+html.dark .featured-badge {
+  color: #93c5fd;
+  background: rgba(59, 130, 246, 0.18);
+}
+
+.featured-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.featured-nav-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #0f172a;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  cursor: pointer;
+  transition:
+    transform 0.15s ease,
+    background-color 0.2s ease;
+}
+
+.featured-nav-btn:active {
+  transform: scale(0.95);
+}
+
+html.dark .featured-nav-btn {
+  color: #f8fafc;
+  background: rgba(15, 23, 42, 0.8);
+  border-color: rgba(59, 130, 246, 0.28);
+}
+
+.featured-stage {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .featured-stage {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+}
+
+.featured-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  padding: 1rem;
+  border-radius: 1.25rem;
+  text-align: left;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 10px 26px -14px rgba(15, 23, 42, 0.16);
+  transition:
+    transform 0.22s ease,
+    opacity 0.25s ease,
+    border-color 0.2s ease;
+}
+
+.featured-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(37, 99, 235, 0.35);
+}
+
+html.dark .featured-card {
+  background: rgba(15, 23, 42, 0.78);
+  border-color: rgba(59, 130, 246, 0.24);
+}
+
+.featured-card-thumb {
+  width: 96px;
+  height: 96px;
+  border-radius: 1rem;
+  flex-shrink: 0;
+  padding: 0.4rem;
+  object-fit: contain;
+  background: rgba(241, 245, 249, 0.9);
+  -webkit-user-drag: none;
+}
+
+html.dark .featured-card-thumb {
+  background: rgba(30, 41, 59, 0.75);
+}
+
+/* 6. Hai nút dẫn lối từ Trang chủ -> Điện thoại & Tin tức */
+.home-gateway {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+@media (min-width: 480px) {
+  .home-gateway {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+.home-gateway-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 46px;
+  padding: 0.75rem 1.4rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #0f172a;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  transition:
+    transform 0.16s ease,
+    background-color 0.2s ease;
+}
+
+html.dark .home-gateway-btn {
+  color: #f8fafc;
+  background: rgba(15, 23, 42, 0.8);
+  border-color: rgba(59, 130, 246, 0.28);
+}
+
+.home-gateway-btn--primary {
+  color: #ffffff;
+  border-color: transparent;
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  box-shadow: 0 8px 20px -8px rgba(37, 99, 235, 0.5);
+}
+
+html.dark .home-gateway-btn--primary {
+  color: #ffffff;
+}
+
+.home-gateway-btn:active {
+  transform: scale(0.97);
+}
+
+/* Chống kéo ảnh lưu thủ công & hỗ trợ giảm chuyển động */
+img {
+  -webkit-user-drag: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-cta-btn,
+  .featured-card,
+  .home-gateway-btn,
+  .drawer-quick-tool-btn,
+  html.is-app .lg-dock-wrapper {
+    transition: none !important;
   }
 }

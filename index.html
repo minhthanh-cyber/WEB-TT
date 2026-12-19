@@ -149,10 +149,10 @@
       >
         <a
           id="home-brand-link"
-          href="#"
+          href="#trang-chu"
           aria-label="Về trang chủ Thanh Wind"
           data-i18n-aria-label="brand.homeLabel"
-          class="shrink-0"
+          class="shrink-0 inline-flex items-center gap-2.5"
         >
           <span class="tw-logo-hat-wrap">
             <img
@@ -222,15 +222,20 @@
               />
             </svg>
           </span>
+          <span
+            class="app-header-brand-title hidden text-base font-extrabold tracking-wide text-slate-900 dark:text-white"
+            >THANH WIND</span
+          >
         </a>
 
         <nav
+          id="desktop-main-nav"
           aria-label="Điều hướng chính"
           data-i18n-aria-label="nav.mainLabel"
           class="hidden md:flex items-center gap-1 ml-auto text-sm font-semibold text-zinc-600 dark:text-zinc-200"
         >
           <a
-            href="#"
+            href="#trang-chu"
             data-view-link="home"
             data-nav-view="home"
             class="lg-nav-link px-3 py-2"
@@ -238,7 +243,7 @@
             >Trang chủ</a
           >
           <a
-            href="#phones-section"
+            href="#dien-thoai"
             data-view-link="phones"
             data-nav-view="phones"
             class="lg-nav-link px-3 py-2"
@@ -246,9 +251,9 @@
             >Điện thoại</a
           >
           <a
-            href="#blank-page-section"
-            data-page-link="Tin tức"
-            data-nav-page="news"
+            href="#tin-tuc"
+            data-view-link="news"
+            data-nav-view="news"
             class="lg-nav-link px-3 py-2"
             data-i18n="nav.news"
             >Tin tức</a
@@ -399,14 +404,14 @@
 
     <div
       id="mobile-menu-backdrop"
-      class="mobile-menu-backdrop fixed inset-0 z-[58] hidden md:hidden"
+      class="mobile-menu-backdrop fixed inset-0 z-[58] hidden"
       aria-hidden="true"
     ></div>
 
     <div
       id="mobile-menu-panel"
       data-pause-background-effects
-      class="mobile-menu-drawer modal-glass-panel hidden md:hidden fixed top-0 right-0 bottom-0 z-[59] flex flex-col overflow-hidden shadow-2xl"
+      class="mobile-menu-drawer modal-glass-panel hidden fixed top-0 right-0 bottom-0 z-[59] flex flex-col overflow-hidden shadow-2xl"
       role="dialog"
       aria-modal="true"
       aria-label="Menu điều hướng trên điện thoại"
@@ -449,24 +454,57 @@
       <nav
         class="mobile-drawer-body flex-1 overflow-y-auto overscroll-contain px-3.5 py-3.5 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] text-sm font-semibold space-y-4"
       >
+        <div class="drawer-quick-tools">
+          <button
+            id="drawer-search-btn"
+            type="button"
+            class="drawer-quick-tool-btn"
+            aria-label="Tìm kiếm nhanh"
+            data-i18n-aria-label="drawer.quickSearch"
+          >
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              class="w-5 h-5 shrink-0"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            >
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="m20 20-4-4"></path>
+            </svg>
+            <span data-i18n="drawer.quickSearch">Tìm kiếm nhanh</span>
+          </button>
+          <button
+            id="drawer-theme-btn"
+            type="button"
+            class="drawer-quick-tool-btn"
+            aria-pressed="false"
+          >
+            <span id="drawer-theme-icon" class="inline-flex shrink-0"></span>
+            <span id="drawer-theme-label">Giao diện: Sáng</span>
+          </button>
+        </div>
+
         <div class="space-y-1">
           <a
-            href="#"
+            href="#trang-chu"
             data-mobile-view-link="home"
             class="mobile-menu-link"
             data-i18n="nav.home"
             >Trang chủ</a
           >
           <a
-            href="#phones-section"
+            href="#dien-thoai"
             data-mobile-view-link="phones"
             class="mobile-menu-link"
             data-i18n="nav.phones"
             >Điện thoại</a
           >
           <a
-            href="#blank-page-section"
-            data-mobile-page-link="Tin tức"
+            href="#tin-tuc"
+            data-mobile-view-link="news"
             class="mobile-menu-link"
             data-i18n="nav.news"
             >Tin tức</a
@@ -548,59 +586,160 @@
             </div>
           </div>
         </div>
+
+        <div class="mobile-drawer-legal">
+          <a
+            href="./privacy-policy.html"
+            class="mobile-drawer-legal-link"
+            data-i18n="footer.privacy"
+            >CHÍNH SÁCH BẢO MẬT</a
+          >
+          <a
+            href="./terms-of-use.html"
+            class="mobile-drawer-legal-link"
+            data-i18n="footer.terms"
+            >ĐIỀU KHOẢN SỬ DỤNG</a
+          >
+          <a
+            href="./cookie-policy.html"
+            class="mobile-drawer-legal-link"
+            data-i18n="footer.cookies"
+            >CHÍNH SÁCH COOKIE</a
+          >
+        </div>
       </nav>
     </div>
 
     <main class="relative z-10 w-full">
-      <section
-        id="home-hero-section"
+      <div
+        id="home-view-container"
         data-view-transition="home"
-        class="relative w-full overflow-hidden rounded-none min-h-[600px] md:h-[calc(100dvh-4.5rem)] bg-white/75 dark:bg-slate-950/75 backdrop-blur-md"
-        aria-label="Sản phẩm nổi bật Thanh Wind"
-        data-i18n-aria-label="hero.sectionLabel"
+        class="home-view"
       >
-        <div id="hero-slides" class="hero-slides absolute inset-0"></div>
-        <div class="hero-overlay absolute inset-0"></div>
-        <div
-          class="hero-content relative z-10 min-h-[520px] sm:min-h-[620px] flex items-end p-6 sm:p-10"
+        <section
+          id="home-hero-section"
+          class="hero-showcase"
+          aria-label="Sản phẩm nổi bật Thanh Wind"
+          data-i18n-aria-label="hero.sectionLabel"
         >
-          <div class="max-w-xl text-white">
-            <span
-              id="hero-badge"
-              data-i18n="hero.badge.xiaomi18"
-              class="inline-flex px-3 py-1 rounded-full text-xs font-bold bg-blue-600"
-            ></span>
-            <h1
-              id="hero-title"
-              class="mt-4 text-3xl sm:text-5xl font-extrabold leading-tight"
-            ></h1>
-            <p
-              id="hero-description"
-              data-i18n="hero.description.xiaomi18"
-              class="mt-3 text-sm sm:text-base text-white/80"
-            ></p>
-            <button
-              id="hero-cta"
-              type="button"
-              class="lg-glass lg-glass--button mt-6 px-5 py-3 font-bold transition-all active:scale-95"
-            >
-              <span data-i18n="hero.explore">Khám phá ngay</span> →
-            </button>
+          <div class="hero-showcase-card max-w-7xl mx-auto">
+            <div class="hero-media-frame">
+              <div id="hero-slides" class="hero-slides"></div>
+              <div class="hero-progress-track" aria-hidden="true">
+                <div id="hero-progress" class="hero-progress-bar"></div>
+              </div>
+            </div>
+            <div class="hero-caption-bar">
+              <div class="hero-caption-copy">
+                <span
+                  id="hero-badge"
+                  data-i18n="hero.badge.xiaomi18"
+                  class="hero-badge"
+                ></span>
+                <h1 id="hero-title" class="hero-title"></h1>
+                <p
+                  id="hero-description"
+                  data-i18n="hero.description.xiaomi18"
+                  class="hero-description"
+                ></p>
+              </div>
+              <div class="hero-caption-actions">
+                <button id="hero-cta" type="button" class="hero-cta-btn">
+                  <span data-i18n="hero.explore">Khám phá ngay</span>
+                  <span aria-hidden="true">→</span>
+                </button>
+                <div id="hero-dots" class="hero-dots"></div>
+              </div>
+            </div>
           </div>
-        </div>
-        <div
-          id="hero-dots"
-          class="absolute z-20 left-1/2 bottom-5 -translate-x-1/2 flex items-center gap-2"
-        ></div>
-        <div class="absolute z-20 left-0 bottom-0 h-1 w-full bg-white/20">
-          <div id="hero-progress" class="h-full bg-blue-500"></div>
-        </div>
-      </section>
+        </section>
+
+        <section
+          id="home-featured-section"
+          class="max-w-7xl mx-auto px-4 sm:px-6 pt-7 pb-10"
+          aria-labelledby="featured-heading"
+        >
+          <div class="featured-header">
+            <div>
+              <span class="featured-badge" data-i18n="featured.badge"
+                >Mới cập nhật</span
+              >
+              <h2
+                id="featured-heading"
+                class="mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white"
+                data-i18n="featured.title"
+              >
+                Nổi bật gần đây
+              </h2>
+            </div>
+            <div class="featured-controls">
+              <button
+                id="featured-prev-btn"
+                type="button"
+                class="featured-nav-btn"
+                aria-label="Mẫu trước"
+                data-i18n-aria-label="featured.prev"
+              >
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  class="w-5 h-5"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="m15 18-6-6 6-6"></path>
+                </svg>
+              </button>
+              <div id="featured-dots" class="featured-dots"></div>
+              <button
+                id="featured-next-btn"
+                type="button"
+                class="featured-nav-btn"
+                aria-label="Mẫu tiếp theo"
+                data-i18n-aria-label="featured.next"
+              >
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  class="w-5 h-5"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="m9 18 6-6-6-6"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div id="featured-stage" class="featured-stage" aria-live="polite"></div>
+
+          <div class="home-gateway">
+            <a
+              href="#dien-thoai"
+              data-view-link="phones"
+              class="home-gateway-btn home-gateway-btn--primary"
+            >
+              <span data-i18n="home.gotoPhones">Xem tất cả điện thoại</span>
+              <span aria-hidden="true">→</span>
+            </a>
+            <a href="#tin-tuc" data-view-link="news" class="home-gateway-btn">
+              <span data-i18n="home.gotoNews">Xem tin tức công nghệ</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </section>
+      </div>
 
       <div
         id="phones-section"
         data-view-transition="phones"
-        class="max-w-7xl mx-auto px-4 sm:px-6 py-8"
+        class="hidden max-w-7xl mx-auto px-4 sm:px-6 py-8"
       >
         <!-- 2. Tiêu đề danh mục phong cách One UI -->
         <section class="mb-6">
@@ -666,9 +805,10 @@
       </div>
 
       <section
-        id="home-news-section"
-        class="max-w-7xl mx-auto px-4 sm:px-6 pt-2 pb-12"
-        aria-labelledby="home-news-heading"
+        id="news-section"
+        data-view-transition="news"
+        class="hidden max-w-7xl mx-auto px-4 sm:px-6 py-8 pb-12"
+        aria-labelledby="news-view-heading"
       >
         <div class="flex flex-wrap items-end justify-between gap-3 mb-6">
           <div>
@@ -677,25 +817,24 @@
               data-i18n="news.badge"
               >Tin công nghệ</span
             >
-            <h2
-              id="home-news-heading"
+            <h1
+              id="news-view-heading"
               class="mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white"
-              data-i18n="news.sectionTitle"
+              data-i18n="nav.news"
             >
-              Tin tức nổi bật
-            </h2>
+              Tin tức
+            </h1>
           </div>
           <a
-            href="#blank-page-section"
-            data-page-link="Tin tức"
-            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-bold text-blue-600 dark:text-blue-300 bg-blue-50/90 dark:bg-blue-950/60 hover:bg-blue-100 dark:hover:bg-blue-900/70 transition"
+            href="#trang-chu"
+            data-view-link="home"
+            class="inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 rounded-xl text-sm font-bold text-blue-600 dark:text-blue-300 bg-blue-50/90 dark:bg-blue-950/60 hover:bg-blue-100 dark:hover:bg-blue-900/70 transition"
           >
-            <span data-i18n="news.viewAll">Xem tất cả tin tức</span>
-            <span aria-hidden="true">→</span>
+            <span data-i18n="nav.backHome">← Quay lại Trang chủ</span>
           </a>
         </div>
         <div
-          id="home-news-grid"
+          id="news-grid"
           class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"
         ></div>
       </section>
@@ -703,7 +842,7 @@
       <section
         id="blank-page-section"
         data-view-transition="blank"
-        class="hidden max-w-7xl mx-auto mx-4 sm:mx-auto my-6 rounded-[28px] p-6 sm:p-10 bg-white/75 dark:bg-slate-950/75 border border-zinc-200/80 dark:border-blue-500/25 backdrop-blur-md shadow-sm"
+        class="hidden max-w-7xl mx-4 sm:mx-auto my-6 rounded-[28px] p-6 sm:p-10 bg-white/75 dark:bg-slate-950/75 border border-zinc-200/80 dark:border-blue-500/25 backdrop-blur-md shadow-sm"
       >
         <button
           id="blank-page-back"

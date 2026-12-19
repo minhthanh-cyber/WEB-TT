@@ -54,6 +54,15 @@ const TRANSLATIONS = {
     "nav.drawerSubtitle": "Danh mục điện thoại",
     "nav.brandsHeading": "Hãng điện thoại",
     "nav.backHome": "← Quay lại Trang chủ",
+    "drawer.quickSearch": "Tìm kiếm nhanh",
+    "drawer.themeLight": "Giao diện: Sáng",
+    "drawer.themeDark": "Giao diện: Tối",
+    "featured.badge": "Mới cập nhật",
+    "featured.title": "Nổi bật gần đây",
+    "featured.prev": "Mẫu trước",
+    "featured.next": "Mẫu tiếp theo",
+    "home.gotoPhones": "Xem tất cả điện thoại",
+    "home.gotoNews": "Xem tin tức công nghệ",
     "pwa.install": "Cài đặt ứng dụng",
     "pwa.iosGuideHtml": "Trên Safari: nhấn <strong>Chia sẻ</strong> → chọn <strong>Thêm vào MH chính</strong> → nhấn <strong>Thêm</strong>.",
     "pwa.browserGuideHtml": "Mở menu trình duyệt <strong>(⋮)</strong> → chọn <strong>Cài đặt ứng dụng</strong> hoặc <strong>Thêm vào Màn hình chính</strong>.",
@@ -233,6 +242,15 @@ const TRANSLATIONS = {
     "nav.drawerSubtitle": "Phone Catalog",
     "nav.brandsHeading": "Phone Brands",
     "nav.backHome": "← Back to Home",
+    "drawer.quickSearch": "Quick search",
+    "drawer.themeLight": "Theme: Light",
+    "drawer.themeDark": "Theme: Dark",
+    "featured.badge": "Just updated",
+    "featured.title": "Recently featured",
+    "featured.prev": "Previous model",
+    "featured.next": "Next model",
+    "home.gotoPhones": "View all phones",
+    "home.gotoNews": "View tech news",
     "pwa.install": "Install App",
     "pwa.iosGuideHtml": "In Safari: tap <strong>Share</strong> → select <strong>Add to Home Screen</strong> → tap <strong>Add</strong>.",
     "pwa.browserGuideHtml": "Open the browser menu <strong>(⋮)</strong> → select <strong>Install app</strong> or <strong>Add to Home screen</strong>.",
@@ -412,6 +430,15 @@ const TRANSLATIONS = {
     "nav.drawerSubtitle": "手机目录",
     "nav.brandsHeading": "手机品牌",
     "nav.backHome": "← 返回首页",
+    "drawer.quickSearch": "快速搜索",
+    "drawer.themeLight": "外观：浅色",
+    "drawer.themeDark": "外观：深色",
+    "featured.badge": "最新更新",
+    "featured.title": "近期精选",
+    "featured.prev": "上一款",
+    "featured.next": "下一款",
+    "home.gotoPhones": "查看全部手机",
+    "home.gotoNews": "查看科技资讯",
     "pwa.install": "安装应用",
     "pwa.iosGuideHtml": "在 Safari 中：点击<strong>分享</strong> → 选择<strong>添加到主屏幕</strong> → 点击<strong>添加</strong>。",
     "pwa.browserGuideHtml": "打开浏览器菜单 <strong>(⋮)</strong> → 选择<strong>安装应用</strong>或<strong>添加到主屏幕</strong>。",
@@ -2294,9 +2321,11 @@ function syncMobileBottomNav(overrideKey = "") {
   const keyToIndex = {
     home: 0,
     products: 1,
+    phones: 1,
     brands: 1,
     search: 2,
     menu: 3,
+    news: 3,
   };
 
   let activeKey = overrideKey;
@@ -2307,15 +2336,9 @@ function syncMobileBottomNav(overrideKey = "") {
       !document.getElementById("mobile-menu-panel")?.classList.contains("hidden");
     if (menuOpen) activeKey = "menu";
     else if (searchOpen) activeKey = "search";
-    else if (
-      selectedBrand !== "ALL" ||
-      searchQuery.trim() !== "" ||
-      isViewportInProductsZone()
-    ) {
-      activeKey = "products";
-    } else {
-      activeKey = "home";
-    }
+    else if (currentView === "phones") activeKey = "products";
+    else if (currentView === "news") activeKey = "menu";
+    else activeKey = "home";
   }
 
   const targetIndex = Object.prototype.hasOwnProperty.call(
@@ -3098,14 +3121,37 @@ const moonIconSvg = `
 `;
 
 function updateThemeButton() {
-  const btn = document.getElementById("theme-toggle-btn");
-  if (!btn) return;
   const isDark = document.documentElement.classList.contains("dark");
   const label = t(isDark ? "theme.toLight" : "theme.toDark");
-  btn.innerHTML = isDark ? sunIconSvg : moonIconSvg;
-  btn.setAttribute("aria-label", label);
-  btn.setAttribute("title", label);
-  btn.setAttribute("aria-pressed", String(isDark));
+
+  const btn = document.getElementById("theme-toggle-btn");
+  if (btn) {
+    btn.innerHTML = isDark ? sunIconSvg : moonIconSvg;
+    btn.setAttribute("aria-label", label);
+    btn.setAttribute("title", label);
+    btn.setAttribute("aria-pressed", String(isDark));
+  }
+
+  const drawerBtn = document.getElementById("drawer-theme-btn");
+  const drawerIcon = document.getElementById("drawer-theme-icon");
+  const drawerLabel = document.getElementById("drawer-theme-label");
+  if (drawerBtn) {
+    drawerBtn.setAttribute("aria-pressed", String(isDark));
+    drawerBtn.setAttribute("aria-label", label);
+  }
+  if (drawerIcon) {
+    drawerIcon.innerHTML = isDark ? moonIconSvg : sunIconSvg;
+  }
+  if (drawerLabel) {
+    const key = isDark ? "drawer.themeDark" : "drawer.themeLight";
+    const translated = t(key);
+    drawerLabel.textContent =
+      translated && translated !== key
+        ? translated
+        : isDark
+          ? "Giao diện: Tối"
+          : "Giao diện: Sáng";
+  }
 }
 
 function applyThemePreference() {
@@ -4073,7 +4119,14 @@ function renderHero() {
     .map(
       (slide, index) => `
         <div class="hero-slide ${index === heroIndex ? "active" : ""}" style="--hero-image: url('${new URL(slide.image, document.baseURI).href}')">
-          <img src="${slide.image}" alt="${slide.title}" />
+          <img
+            src="${escapeHtml(slide.image)}"
+            alt="${escapeHtml(slide.title)}"
+            loading="${index === 0 ? "eager" : "lazy"}"
+            fetchpriority="${index === 0 ? "high" : "auto"}"
+            decoding="async"
+            draggable="false"
+          />
         </div>
       `,
     )
@@ -4086,7 +4139,9 @@ function renderHero() {
       )
       .join("");
     dots.querySelectorAll("[data-slide]").forEach((dot) => {
-      dot.addEventListener("click", () => showHeroSlide(Number(dot.dataset.slide)));
+      dot.addEventListener("click", () =>
+        showHeroSlide(Number(dot.dataset.slide)),
+      );
     });
   }
 
@@ -4094,12 +4149,9 @@ function renderHero() {
   if (cta) {
     cta.onclick = () => {
       const targetBrand = heroSlides[heroIndex]?.brand;
+      switchView("phones", true);
       if (targetBrand) {
         selectBrandWithNotice(targetBrand, { scrollToPhones: true });
-      } else {
-        document
-          .getElementById("phones-section")
-          ?.scrollIntoView({ behavior: "smooth", block: "start" });
       }
     };
   }
@@ -4149,7 +4201,10 @@ function updateViewNavigation() {
   });
   document.querySelectorAll("[data-nav-page]").forEach((link) => {
     const pageGroup =
-      currentView === "blank" && currentBlankTitle === "Tin tức" ? "news" : "";
+      currentView === "news" ||
+      (currentView === "blank" && currentBlankTitle === "Tin tức")
+        ? "news"
+        : "";
     link.classList.toggle("active", link.dataset.navPage === pageGroup);
   });
   document.querySelectorAll("[data-mobile-view-link]").forEach((link) => {
@@ -4161,15 +4216,16 @@ function updateViewNavigation() {
   document.querySelectorAll("[data-mobile-page-link]").forEach((link) => {
     link.classList.toggle(
       "is-current",
-      currentView === "blank" &&
-        link.dataset.mobilePageLink === currentBlankTitle,
+      (currentView === "news" && link.dataset.mobilePageLink === "Tin tức") ||
+        (currentView === "blank" &&
+          link.dataset.mobilePageLink === currentBlankTitle),
     );
   });
 }
 
 function readViewFromLocation() {
   const state = window.history.state;
-  if (state && ["home", "phones", "blank"].includes(state.view)) {
+  if (state && ["home", "phones", "news", "blank"].includes(state.view)) {
     return {
       view: state.view,
       blankTitle: state.view === "blank" ? state.blankTitle || "Tin tức" : "",
@@ -4177,33 +4233,33 @@ function readViewFromLocation() {
     };
   }
 
-  if (["#phones", "#phones-section"].includes(window.location.hash)) {
+  const hash = window.location.hash;
+  if (["#dien-thoai", "#phones", "#phones-section"].includes(hash)) {
     return { view: "phones", blankTitle: "", known: true };
   }
-  if (["#news", "#blank-page-section"].includes(window.location.hash)) {
-    return { view: "blank", blankTitle: "Tin tức", known: true };
+  if (["#tin-tuc", "#news", "#blank-page-section"].includes(hash)) {
+    return { view: "news", blankTitle: "", known: true };
   }
-  if (window.location.hash.startsWith("#page/")) {
-    const encodedTitle = window.location.hash.slice("#page/".length);
+  if (hash.startsWith("#page/")) {
+    const encodedTitle = hash.slice("#page/".length);
     const blankTitle = Object.keys(PAGE_TITLE_KEYS).find(
       (title) => encodeURIComponent(title) === encodedTitle,
     );
     if (blankTitle) return { view: "blank", blankTitle, known: true };
   }
-  if (["", "#", "#home"].includes(window.location.hash)) {
+  if (["", "#", "#trang-chu", "#home"].includes(hash)) {
     return { view: "home", blankTitle: "", known: true };
   }
   return { view: "home", blankTitle: "", known: false };
 }
 
 function getViewHash() {
-  if (currentView === "phones") return "#phones";
+  if (currentView === "phones") return "#dien-thoai";
+  if (currentView === "news") return "#tin-tuc";
   if (currentView === "blank") {
-    return currentBlankTitle === "Tin tức"
-      ? "#news"
-      : `#page/${encodeURIComponent(currentBlankTitle)}`;
+    return `#page/${encodeURIComponent(currentBlankTitle)}`;
   }
-  return "#home";
+  return "#trang-chu";
 }
 
 function switchView(
@@ -4214,28 +4270,42 @@ function switchView(
 ) {
   const previousView = currentView;
   const previousBlankTitle = currentBlankTitle;
-  currentView = ["phones", "blank"].includes(view) ? view : "home";
-  if (currentView === "blank") currentBlankTitle = blankTitle || "Trang nội dung";
+  currentView = ["phones", "news", "blank"].includes(view) ? view : "home";
+  if (currentView === "blank") {
+    currentBlankTitle = blankTitle || "Trang nội dung";
+  }
   const viewChanged =
     previousView !== currentView ||
     (currentView === "blank" && previousBlankTitle !== currentBlankTitle);
 
+  const homeView = document.getElementById("home-view-container");
   const hero = document.getElementById("home-hero-section");
+  const featured = document.getElementById("home-featured-section");
   const phones = document.getElementById("phones-section");
-  const homeNews = document.getElementById("home-news-section");
+  const newsSection = document.getElementById("news-section");
   const blankPage = document.getElementById("blank-page-section");
   const blankTitleElement = document.getElementById("blank-page-title");
-  if (hero) hero.classList.toggle("hidden", currentView !== "home");
-  if (phones) phones.classList.toggle("hidden", currentView === "blank");
-  if (homeNews) homeNews.classList.toggle("hidden", currentView !== "home");
+
+  if (homeView) {
+    homeView.classList.toggle("hidden", currentView !== "home");
+  } else {
+    if (hero) hero.classList.toggle("hidden", currentView !== "home");
+    if (featured) featured.classList.toggle("hidden", currentView !== "home");
+  }
+  if (phones) phones.classList.toggle("hidden", currentView !== "phones");
+  if (newsSection) newsSection.classList.toggle("hidden", currentView !== "news");
   if (blankPage) blankPage.classList.toggle("hidden", currentView !== "blank");
   if (blankTitleElement && currentView === "blank") {
     blankTitleElement.textContent = t(
       PAGE_TITLE_KEYS[currentBlankTitle] || "pages.generic",
     );
   }
+
   updateViewNavigation();
-  renderNewsPage();
+  if (currentView === "news") {
+    if (typeof renderNewsPage === "function") renderNewsPage();
+    if (typeof syncNewsGridIfEmpty === "function") syncNewsGridIfEmpty();
+  }
 
   if (viewChanged) {
     if (viewTransitionElement && viewTransitionHandler) {
@@ -4289,23 +4359,20 @@ function switchView(
   if (currentView === "home") {
     renderHero();
     restartHeroTimer();
-    if (viewChanged || scrollToContent) {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
+    if (typeof restartFeaturedTimer === "function") restartFeaturedTimer();
   } else {
-    if (heroTimer) window.clearInterval(heroTimer);
-    heroTimer = null;
-    if ((viewChanged || scrollToContent) && currentView === "phones" && phones) {
-      phones?.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (heroTimer) {
+      window.clearInterval(heroTimer);
+      heroTimer = null;
     }
-    if (
-      (viewChanged || scrollToContent) &&
-      currentView === "blank" &&
-      blankPage
-    ) {
-      blankPage.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
+    if (typeof stopFeaturedTimer === "function") stopFeaturedTimer();
   }
+
+  if (viewChanged || scrollToContent) {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  syncMobileBottomNav();
 }
 
 // ============================================================
@@ -6039,6 +6106,7 @@ async function initApp() {
   );
   initHeroSwipe();
   initModalEvents();
+  initAppEnhancements();
 
   const searchInput = document.getElementById("search-input");
   if (searchInput) {
@@ -6072,9 +6140,11 @@ async function initApp() {
 
     renderBrandButtons();
     renderMobileDrawerBrands();
+    initFeaturedShowcase();
     renderProducts();
     renderSearchSuggestions(searchInput?.value || "");
     switchView(currentView, false, currentBlankTitle, "none");
+    syncNewsGridIfEmpty();
   } catch (err) {
     console.error(err);
     const grid = document.getElementById("product-grid");
@@ -6086,6 +6156,335 @@ async function initApp() {
       `;
     }
   }
+}
+
+// ============================================================
+// NÂNG CẤP TRANG CHỦ: NỔI BẬT GẦN ĐÂY (4s), MENU DƯỚI & ROUTING 3 MỤC
+// ============================================================
+let featuredProducts = [];
+let featuredIndex = 0;
+let featuredTimer = null;
+let featuredLastPerPage = 0;
+let appEnhancementsBound = false;
+const FEATURED_AUTOPLAY_MS = 4000;
+
+function getFeaturedPerPage() {
+  return window.innerWidth < 640 ? 1 : 2;
+}
+
+function getFeaturedProductImage(product) {
+  if (product?.image) return product.image;
+  if (product?.thumbnail) return product.thumbnail;
+  if (Array.isArray(product?.colors) && product.colors[0]?.image) {
+    return product.colors[0].image;
+  }
+  if (Array.isArray(product?.images) && product.images[0]) {
+    return product.images[0];
+  }
+  return "assets/images/logo.png";
+}
+
+function buildFeaturedProductsList() {
+  if (!Array.isArray(allProducts) || allProducts.length === 0) return [];
+  const prioritized = allProducts.filter(
+    (p) => p?.featured === true || p?.isNew === true || p?.highlight === true,
+  );
+  if (prioritized.length >= 2) return prioritized.slice(0, 8);
+
+  const picked = [];
+  const seenBrands = new Set();
+  for (const product of allProducts) {
+    const brand = normalizeBrand(product.brand);
+    if (!seenBrands.has(brand)) {
+      seenBrands.add(brand);
+      picked.push(product);
+    }
+    if (picked.length >= 8) break;
+  }
+  return picked.length > 0 ? picked : allProducts.slice(0, 8);
+}
+
+function stopFeaturedTimer() {
+  if (featuredTimer) {
+    window.clearInterval(featuredTimer);
+    featuredTimer = null;
+  }
+}
+
+function restartFeaturedTimer() {
+  stopFeaturedTimer();
+  const perPage = getFeaturedPerPage();
+  const totalPages = Math.ceil(featuredProducts.length / perPage);
+  if (
+    totalPages <= 1 ||
+    currentView !== "home" ||
+    document.hidden ||
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  ) {
+    return;
+  }
+  featuredTimer = window.setInterval(() => {
+    if (currentView !== "home" || document.hidden) {
+      stopFeaturedTimer();
+      return;
+    }
+    showFeaturedSlide(featuredIndex + 1);
+  }, FEATURED_AUTOPLAY_MS);
+}
+
+function renderFeaturedStage() {
+  const section = document.getElementById("home-featured-section");
+  const stage = document.getElementById("featured-stage");
+  const dots = document.getElementById("featured-dots");
+  const prevBtn = document.getElementById("featured-prev-btn");
+  const nextBtn = document.getElementById("featured-next-btn");
+  if (!stage) return;
+
+  if (featuredProducts.length === 0) {
+    if (section) section.classList.add("hidden");
+    stage.innerHTML = "";
+    return;
+  }
+  if (section) section.classList.remove("hidden");
+
+  const perPage = getFeaturedPerPage();
+  featuredLastPerPage = perPage;
+  const totalPages = Math.max(1, Math.ceil(featuredProducts.length / perPage));
+  featuredIndex = ((featuredIndex % totalPages) + totalPages) % totalPages;
+
+  const start = featuredIndex * perPage;
+  const items = [];
+  for (let i = 0; i < Math.min(perPage, featuredProducts.length); i++) {
+    items.push(featuredProducts[(start + i) % featuredProducts.length]);
+  }
+
+  stage.innerHTML = items
+    .map((product) => {
+      const brandName = getBrandDisplayName(normalizeBrand(product.brand));
+      const productName = product.name || product.title || brandName;
+      const imgSrc = getFeaturedProductImage(product);
+      const rawPrice = product.price ?? product.variants?.[0]?.price;
+      const hasPrice =
+        rawPrice !== undefined && rawPrice !== null && rawPrice !== "";
+      const priceText = hasPrice ? formatPriceByLang(rawPrice) : t("modal.updating");
+      const specsLabel = t("modal.title");
+      return `
+        <button
+          type="button"
+          class="featured-card"
+          data-featured-id="${escapeHtml(String(product.id))}"
+        >
+          <img
+            src="${escapeHtml(imgSrc)}"
+            alt="${escapeHtml(productName)}"
+            class="featured-card-thumb"
+            loading="lazy"
+            decoding="async"
+            draggable="false"
+            onerror="this.onerror=null;this.src='assets/images/logo.png';"
+          />
+          <div class="min-w-0 flex-1">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-300 truncate">
+              ${escapeHtml(brandName)}
+            </p>
+            <h3 class="mt-0.5 text-base font-extrabold text-slate-900 dark:text-white line-clamp-2">
+              ${escapeHtml(productName)}
+            </h3>
+            <p class="mt-1.5 text-sm font-bold text-slate-700 dark:text-slate-200">
+              ${escapeHtml(priceText)}
+            </p>
+            <span class="mt-1 inline-flex text-xs font-semibold text-blue-600 dark:text-blue-300">
+              ${escapeHtml(specsLabel)} →
+            </span>
+          </div>
+        </button>
+      `;
+    })
+    .join("");
+
+  stage.querySelectorAll("[data-featured-id]").forEach((card) => {
+    card.addEventListener("click", () => {
+      if (typeof window.openDetailModal === "function") {
+        window.openDetailModal(card.dataset.featuredId);
+      }
+    });
+  });
+
+  if (dots) {
+    dots.innerHTML =
+      totalPages > 1
+        ? Array.from({ length: totalPages })
+            .map(
+              (_, i) =>
+                `<button type="button" class="${i === featuredIndex ? "is-active" : ""}" data-featured-dot="${i}" aria-label="Slide ${i + 1}"></button>`,
+            )
+            .join("")
+        : "";
+    dots.querySelectorAll("[data-featured-dot]").forEach((dot) => {
+      dot.addEventListener("click", () => {
+        showFeaturedSlide(Number(dot.dataset.featuredDot));
+        restartFeaturedTimer();
+      });
+    });
+  }
+
+  const showControls = totalPages > 1;
+  if (prevBtn) prevBtn.classList.toggle("hidden", !showControls);
+  if (nextBtn) nextBtn.classList.toggle("hidden", !showControls);
+}
+
+function showFeaturedSlide(index) {
+  featuredIndex = index;
+  renderFeaturedStage();
+}
+
+function initFeaturedShowcase() {
+  featuredProducts = buildFeaturedProductsList();
+  featuredIndex = 0;
+  renderFeaturedStage();
+
+  const prevBtn = document.getElementById("featured-prev-btn");
+  const nextBtn = document.getElementById("featured-next-btn");
+  if (prevBtn) {
+    prevBtn.onclick = () => {
+      showFeaturedSlide(featuredIndex - 1);
+      restartFeaturedTimer();
+    };
+  }
+  if (nextBtn) {
+    nextBtn.onclick = () => {
+      showFeaturedSlide(featuredIndex + 1);
+      restartFeaturedTimer();
+    };
+  }
+  restartFeaturedTimer();
+}
+
+function syncNewsGridIfEmpty() {
+  const newsGrid = document.getElementById("news-grid");
+  if (!newsGrid || newsGrid.children.length > 0) return;
+  if (typeof buildNewsCardsHtml === "function") {
+    newsGrid.innerHTML = buildNewsCardsHtml();
+    if (typeof bindNewsOpenButtons === "function") {
+      bindNewsOpenButtons(newsGrid);
+    }
+  }
+}
+
+function initAppEnhancements() {
+  if (appEnhancementsBound) return;
+  appEnhancementsBound = true;
+
+  const drawerThemeBtn = document.getElementById("drawer-theme-btn");
+  if (drawerThemeBtn) {
+    drawerThemeBtn.addEventListener("click", () => {
+      document.getElementById("theme-toggle-btn")?.click();
+    });
+  }
+
+  const drawerSearchBtn = document.getElementById("drawer-search-btn");
+  if (drawerSearchBtn) {
+    drawerSearchBtn.addEventListener("click", () => {
+      document.getElementById("mobile-menu-close")?.click();
+      window.setTimeout(() => {
+        const modal = document.getElementById("search-modal");
+        if (!modal || modal.classList.contains("hidden")) {
+          document.getElementById("search-toggle")?.click();
+        }
+      }, 120);
+    });
+  }
+
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest(
+      "a[data-view-link], a[data-mobile-view-link], #home-brand-link",
+    );
+    if (!link) return;
+    event.preventDefault();
+    const targetView =
+      link.id === "home-brand-link"
+        ? "home"
+        : link.dataset.viewLink || link.dataset.mobileViewLink || "home";
+    const menuPanel = document.getElementById("mobile-menu-panel");
+    if (menuPanel && !menuPanel.classList.contains("hidden")) {
+      document.getElementById("mobile-menu-close")?.click();
+    }
+    switchView(targetView, true);
+  });
+
+  window.addEventListener("hashchange", () => {
+    const route = readViewFromLocation();
+    switchView(route.view, false, route.blankTitle, "none");
+  });
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      if (heroTimer) {
+        window.clearInterval(heroTimer);
+        heroTimer = null;
+      }
+      stopFeaturedTimer();
+    } else if (currentView === "home") {
+      restartHeroTimer();
+      restartFeaturedTimer();
+    }
+  });
+
+  const heroSec = document.getElementById("home-hero-section");
+  if (heroSec) {
+    heroSec.addEventListener(
+      "touchstart",
+      () => {
+        if (heroTimer) {
+          window.clearInterval(heroTimer);
+          heroTimer = null;
+        }
+      },
+      { passive: true },
+    );
+    heroSec.addEventListener(
+      "touchend",
+      () => {
+        if (currentView === "home") restartHeroTimer();
+      },
+      { passive: true },
+    );
+    heroSec.addEventListener("mouseenter", () => {
+      if (heroTimer) {
+        window.clearInterval(heroTimer);
+        heroTimer = null;
+      }
+    });
+    heroSec.addEventListener("mouseleave", () => {
+      if (currentView === "home") restartHeroTimer();
+    });
+  }
+
+  const featuredSec = document.getElementById("home-featured-section");
+  if (featuredSec) {
+    featuredSec.addEventListener("touchstart", () => stopFeaturedTimer(), {
+      passive: true,
+    });
+    featuredSec.addEventListener("touchend", () => restartFeaturedTimer(), {
+      passive: true,
+    });
+    featuredSec.addEventListener("mouseenter", () => stopFeaturedTimer());
+    featuredSec.addEventListener("mouseleave", () => restartFeaturedTimer());
+  }
+
+  let resizeTimer = null;
+  window.addEventListener("resize", () => {
+    if (resizeTimer) window.clearTimeout(resizeTimer);
+    resizeTimer = window.setTimeout(() => {
+      if (
+        featuredProducts.length > 0 &&
+        getFeaturedPerPage() !== featuredLastPerPage
+      ) {
+        renderFeaturedStage();
+        restartFeaturedTimer();
+      }
+    }, 150);
+  });
 }
 
 document.addEventListener("DOMContentLoaded", initApp);
