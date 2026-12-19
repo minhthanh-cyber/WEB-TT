@@ -1761,3 +1761,11 @@ html.dark #mobile-menu-panel .mobile-drawer-legal-link {
   }
 }
 /* === WEB-TT MOBILE HOME & THUMBNAIL V5 END === */
+
+/* === WEB-TT SECURITY POLISH START === */
+img {
+  -webkit-user-drag: none;
+  user-drag: none;
+  -webkit-touch-callout: none;
+}
+/* === WEB-TT SECURITY POLISH END === */

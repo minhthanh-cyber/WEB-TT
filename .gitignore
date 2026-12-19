@@ -1,0 +1,11 @@
+.vercel
+.env
+.env.*
+!.env.example
+*.log
+*.bak
+*.tmp
+*.pem
+*.key
+.DS_Store
+Thumbs.db
