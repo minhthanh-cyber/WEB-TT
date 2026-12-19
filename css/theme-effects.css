@@ -2,6 +2,10 @@
 #webtt-fx-canvas,
 #webtt-santa-layer,
 #webtt-santa-bubble,
-.webtt-santa-float-plus {
+.webtt-santa-float-plus,
+#xmas-night-actors,
+#xmas-snow-canvas,
+#xmas-snow-ground,
+#xmas-tree-wrap {
   display: none !important;
 }
