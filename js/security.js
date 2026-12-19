@@ -166,3 +166,65 @@
   }
 })();
 // === WEB-TT SECURITY HARDENING V1 JS END ===
+
+/* === WEB-TT SECURITY GUARD V12 START === */
+(function () {
+  if (window.__WEB_TT_SEC_GUARD_V12__) return;
+  window.__WEB_TT_SEC_GUARD_V12__ = true;
+
+  var toastTimer = 0;
+  function showToast(msg) {
+    if (!document.body) return;
+    var el = document.getElementById("webtt-sec-toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "webtt-sec-toast";
+      el.setAttribute("role", "status");
+      el.setAttribute("aria-live", "polite");
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.classList.add("is-show");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      el.classList.remove("is-show");
+    }, 1400);
+  }
+
+  function isEditableTarget(target) {
+    if (!target || !target.tagName) return false;
+    var tag = target.tagName.toUpperCase();
+    return tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || target.isContentEditable === true;
+  }
+
+  document.addEventListener("contextmenu", function (e) {
+    if (isEditableTarget(e.target)) return;
+    e.preventDefault();
+    showToast("Noi dung trang web duoc bao ve.");
+  }, { capture: true });
+
+  document.addEventListener("keydown", function (e) {
+    var key = (e.key || "").toUpperCase();
+    var mod = e.ctrlKey || e.metaKey;
+    var blockDevTools =
+      key === "F12" ||
+      e.keyCode === 123 ||
+      (mod && e.shiftKey && (key === "I" || key === "J" || key === "C" || key === "K")) ||
+      (e.metaKey && e.altKey && (key === "I" || key === "J" || key === "C")) ||
+      (mod && (key === "U" || key === "S"));
+
+    if (blockDevTools) {
+      e.preventDefault();
+      e.stopPropagation();
+      showToast("Phim tat nay da bi vo hieu hoa.");
+      return false;
+    }
+  }, { capture: true });
+
+  document.addEventListener("dragstart", function (e) {
+    if (e.target && e.target.tagName && e.target.tagName.toUpperCase() === "IMG") {
+      e.preventDefault();
+    }
+  }, { capture: true });
+})();
+/* === WEB-TT SECURITY GUARD V12 END === */

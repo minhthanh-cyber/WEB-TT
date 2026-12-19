@@ -33,7 +33,7 @@
                                         },
                                         {
                                             "key":  "Permissions-Policy",
-                                            "value":  "camera=(), microphone=(), geolocation=(), payment=(), usb=(), bluetooth=()"
+                                            "value":  "camera=(), microphone=(), geolocation=()"
                                         },
                                         {
                                             "key":  "Strict-Transport-Security",
@@ -41,15 +41,15 @@
                                         },
                                         {
                                             "key":  "Content-Security-Policy",
-                                            "value":  "frame-ancestors 'self'; object-src 'none'; base-uri 'self'; upgrade-insecure-requests"
+                                            "value":  "frame-ancestors \u0027self\u0027; object-src \u0027none\u0027; base-uri \u0027self\u0027; upgrade-insecure-requests"
                                         },
                                         {
                                             "key":  "Cross-Origin-Opener-Policy",
-                                            "value":  "same-origin-allow-popups"
+                                            "value":  "same-origin"
                                         },
                                         {
                                             "key":  "Cross-Origin-Resource-Policy",
-                                            "value":  "same-site"
+                                            "value":  "same-origin"
                                         },
                                         {
                                             "key":  "X-Permitted-Cross-Domain-Policies",
@@ -62,7 +62,7 @@
                         "headers":  [
                                         {
                                             "key":  "Cache-Control",
-                                            "value":  "public, max-age=0, must-revalidate"
+                                            "value":  "no-store, no-cache, must-revalidate, max-age=0"
                                         }
                                     ]
                     },
@@ -115,7 +115,61 @@
                                         },
                                         {
                                             "key":  "Cache-Control",
-                                            "value":  "public, max-age=3600"
+                                            "value":  "public, max-age=0, must-revalidate"
+                                        }
+                                    ]
+                    },
+                    {
+                        "source":  "/",
+                        "headers":  [
+                                        {
+                                            "key":  "Cache-Control",
+                                            "value":  "public, max-age=0, must-revalidate"
+                                        }
+                                    ]
+                    },
+                    {
+                        "source":  "/index.html",
+                        "headers":  [
+                                        {
+                                            "key":  "Cache-Control",
+                                            "value":  "public, max-age=0, must-revalidate"
+                                        }
+                                    ]
+                    },
+                    {
+                        "source":  "/js/ui-mode.js",
+                        "headers":  [
+                                        {
+                                            "key":  "Cache-Control",
+                                            "value":  "public, max-age=0, must-revalidate"
+                                        }
+                                    ]
+                    },
+                    {
+                        "source":  "/js/security.js",
+                        "headers":  [
+                                        {
+                                            "key":  "Cache-Control",
+                                            "value":  "public, max-age=0, must-revalidate"
+                                        }
+                                    ]
+                    },
+                    {
+                        "source":  "/js/theme-effects.js",
+                        "headers":  [
+                                        {
+                                            "key":  "Cache-Control",
+                                            "value":  "public, max-age=0, must-revalidate"
+                                        }
+                                    ]
+                    },
+                    {
+                        "source":  "/css/theme-effects.css",
+                        "headers":  [
+                                        {
+                                            "key":  "Cache-Control",
+                                            "value":  "public, max-age=0, must-revalidate"
                                         }
                                     ]
                     }

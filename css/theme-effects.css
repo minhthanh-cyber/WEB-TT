@@ -1,11 +1,236 @@
-/* WEB-TT THEME EFFECTS DISABLED (V11 LITE) */
-#webtt-fx-canvas,
-#webtt-santa-layer,
-#webtt-santa-bubble,
-.webtt-santa-float-plus,
+/* === WEB-TT V12: LIQUID GLASS PILL/FOLDER + SNOW & SANTA (LIGHT/DARK) === */
+:root {
+  --wt-bg: #f5f7fa;
+  --wt-text: #111827;
+  --wt-radius-pill: 9999px;
+  --wt-radius-folder: 28px;
+  --wt-radius-tile: 20px;
+  --wt-glass-bg: rgba(255, 255, 255, 0.72);
+  --wt-glass-bg-strong: rgba(255, 255, 255, 0.88);
+  --wt-glass-border: rgba(255, 255, 255, 0.72);
+  --wt-glass-stroke: rgba(15, 23, 42, 0.10);
+  --wt-glass-shadow: 0 10px 28px -12px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.88);
+  --wt-santa-filter: drop-shadow(0 6px 12px rgba(15, 23, 42, 0.24));
+  --wt-sleigh-fill: #d62828;
+  --wt-sleigh-gold: #e9a825;
+  --wt-deer-fill: #7f4f24;
+  --wt-deer-nose: #e63946;
+}
+
+html.dark {
+  --wt-bg: #0f1218;
+  --wt-text: #f3f4f6;
+  --wt-glass-bg: rgba(24, 29, 39, 0.68);
+  --wt-glass-bg-strong: rgba(20, 24, 33, 0.88);
+  --wt-glass-border: rgba(255, 255, 255, 0.14);
+  --wt-glass-stroke: rgba(255, 255, 255, 0.09);
+  --wt-glass-shadow: 0 14px 34px -12px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  --wt-santa-filter: drop-shadow(0 0 12px rgba(251, 191, 36, 0.42)) drop-shadow(0 4px 10px rgba(0, 0, 0, 0.55));
+  --wt-sleigh-fill: #ef4444;
+  --wt-sleigh-gold: #fbbf24;
+  --wt-deer-fill: #b07d52;
+  --wt-deer-nose: #ff4d6d;
+}
+
+/* An cac lop #xmas-* cu tranh chong cheo va an nut moi cai app PWA */
 #xmas-night-actors,
 #xmas-snow-canvas,
 #xmas-snow-ground,
-#xmas-tree-wrap {
+#xmas-tree-wrap,
+#mobile-pwa-install-btn,
+[data-pwa-install],
+[data-install-app],
+#webtt-bottom-install-section {
   display: none !important;
+}
+
+body {
+  overflow-x: clip;
+  isolation: isolate;
+}
+
+/* Header & Dock kinh mo Liquid Glass */
+header.lg-glass--header {
+  background-color: var(--wt-glass-bg) !important;
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  border-bottom: 1px solid var(--wt-glass-stroke) !important;
+  box-shadow: inset 0 -1px 0 var(--wt-glass-border), 0 6px 22px -16px rgba(15, 23, 42, 0.18);
+}
+
+.lg-glass--dock,
+.lg-dock {
+  border-radius: var(--wt-radius-pill) !important;
+  background-color: var(--wt-glass-bg) !important;
+  backdrop-filter: blur(20px) saturate(185%);
+  -webkit-backdrop-filter: blur(20px) saturate(185%);
+  border: 1px solid var(--wt-glass-border) !important;
+  box-shadow: var(--wt-glass-shadow) !important;
+}
+
+/* Thu muc & the Liquid Glass bo cong ti le iPhone (28px squircle-feel) */
+.lg-folder,
+.folder-card,
+.folder-box,
+.folder-panel,
+.lg-glass--card,
+.category-card,
+.brand-card,
+[data-folder-card] {
+  border-radius: var(--wt-radius-folder) !important;
+  background-color: var(--wt-glass-bg) !important;
+  backdrop-filter: blur(16px) saturate(175%);
+  -webkit-backdrop-filter: blur(16px) saturate(175%);
+  border: 1px solid var(--wt-glass-border) !important;
+  box-shadow: var(--wt-glass-shadow) !important;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+}
+
+/* Thu muc / nut / tab dang vien thuoc (pill) */
+.lg-pill,
+.folder-pill,
+.category-pill,
+.brand-pill,
+.filter-pill,
+.lg-glass--pill,
+#search-trigger,
+[data-folder-pill] {
+  border-radius: var(--wt-radius-pill) !important;
+  background-color: var(--wt-glass-bg) !important;
+  backdrop-filter: blur(14px) saturate(170%);
+  -webkit-backdrop-filter: blur(14px) saturate(170%);
+  border: 1px solid var(--wt-glass-border) !important;
+  box-shadow: var(--wt-glass-shadow);
+}
+
+/* Giu do tuong phan cao cho modal / drawer / tim kiem */
+#mobile-menu-panel:not(.hidden),
+#search-modal:not(.hidden) #search-panel,
+#phones-notice-modal > div {
+  border-radius: var(--wt-radius-folder) !important;
+  background-color: var(--wt-glass-bg-strong) !important;
+  backdrop-filter: blur(18px) saturate(165%);
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
+  border: 1px solid var(--wt-glass-border) !important;
+  box-shadow: var(--wt-glass-shadow) !important;
+}
+
+@media (hover: hover) {
+  .lg-folder:hover,
+  .folder-card:hover,
+  .category-card:hover,
+  .brand-card:hover {
+    transform: translateY(-2px);
+  }
+}
+
+@media (max-width: 767px) {
+  header.lg-glass--header,
+  .lg-glass--dock,
+  .lg-folder,
+  .folder-card,
+  .category-card,
+  .brand-card {
+    backdrop-filter: blur(12px) saturate(155%);
+    -webkit-backdrop-filter: blur(12px) saturate(155%);
+  }
+  .lg-folder,
+  .folder-card,
+  .folder-box,
+  .category-card,
+  .brand-card {
+    border-radius: 26px !important;
+  }
+}
+
+/* Canvas tuyet roi & ong gia Noel bay ngang qua giua man hinh (xuyen click, duoi header z-40) */
+#webtt-snow-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 35;
+}
+
+#webtt-santa-flyer {
+  position: fixed;
+  top: 40vh;
+  left: 0;
+  width: 220px;
+  height: 72px;
+  pointer-events: none;
+  user-select: none;
+  z-index: 36;
+  will-change: transform, opacity;
+  animation: webtt-santa-fly 19s linear 0.6s infinite;
+}
+
+#webtt-santa-flyer .webtt-santa-inner {
+  width: 100%;
+  height: 100%;
+  filter: var(--wt-santa-filter);
+  animation: webtt-santa-bob 3.6s ease-in-out infinite;
+}
+
+#webtt-santa-flyer svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+@media (max-width: 767px) {
+  #webtt-santa-flyer {
+    top: 38vh;
+    width: 156px;
+    height: 52px;
+    animation-duration: 15s;
+  }
+}
+
+@keyframes webtt-santa-fly {
+  0%   { transform: translate3d(-260px, 0, 0); opacity: 0; }
+  5%   { opacity: 0.96; }
+  95%  { opacity: 0.96; }
+  100% { transform: translate3d(calc(100vw + 260px), 0, 0); opacity: 0; }
+}
+
+@keyframes webtt-santa-bob {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-1deg); }
+  50%      { transform: translate3d(0, -16px, 0) rotate(1.2deg); }
+}
+
+/* Thong bao nho khi chan phim tat kiem tra ma nguon */
+#webtt-sec-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translate3d(-50%, 14px, 0);
+  padding: 8px 16px;
+  border-radius: 9999px;
+  background: var(--wt-glass-bg-strong);
+  color: var(--wt-text);
+  border: 1px solid var(--wt-glass-border);
+  box-shadow: var(--wt-glass-shadow);
+  font-size: 13px;
+  font-weight: 500;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 9999;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+#webtt-sec-toast.is-show {
+  opacity: 1;
+  transform: translate3d(-50%, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #webtt-santa-flyer {
+    animation-duration: 38s;
+  }
+  #webtt-santa-flyer .webtt-santa-inner {
+    animation: none;
+  }
 }
