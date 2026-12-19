@@ -1100,3 +1100,276 @@ html.is-app:has(#search-modal:not(.hidden)) .lg-dock-wrapper {
   }
 }
 /* === WEB-TT DOCK & DRAWER POLISH END === */
+
+/* === WEB-TT DOCK ICON-ONLY & MOTION POLISH START === */
+/* 1. Nut giua tren thanh day chi hien icon dien thoai, can giua dep mat */
+html.is-app [data-webtt-phone-tab="1"] {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0 !important;
+}
+
+html.is-app [data-webtt-phone-tab="1"] svg {
+  width: 22px !important;
+  height: 22px !important;
+  margin: 0 auto !important;
+  flex-shrink: 0 !important;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+html.is-app [data-webtt-phone-tab="1"].is-active svg,
+html.is-app [data-webtt-phone-tab="1"].active svg,
+html.is-app [data-webtt-phone-tab="1"][aria-current="page"] svg {
+  transform: scale(1.1) !important;
+}
+
+html.is-app [data-webtt-phone-tab="1"] .webtt-dock-label-hidden,
+html.is-app [data-webtt-phone-tab="1"] > span[data-i18n="nav.phones"],
+html.is-app [data-webtt-phone-tab="1"] > span[data-i18n="nav.brandsShort"] {
+  display: none !important;
+}
+
+/* 2. Keyframes nhe GPU (chỉ dùng transform + opacity) */
+@keyframes viewEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes webttCardEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes webttDrawerOut {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    opacity: 0.15;
+    transform: translate3d(42px, 0, 0);
+  }
+}
+
+@keyframes webttBackdropOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes webttDrawerItemIn {
+  from {
+    opacity: 0;
+    transform: translate3d(14px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes webttSheetDrop {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -18px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes webttModalPop {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes webttThemeIconPop {
+  0% {
+    opacity: 0.45;
+    transform: scale(0.72) rotate(-28deg);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.14) rotate(8deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+/* 3. Hieu ung mo/dong ngan keo menu 3 gach & lech nhip cac muc */
+#mobile-menu-panel:not(.hidden).is-open {
+  will-change: transform, opacity;
+}
+
+#mobile-menu-panel:not(.hidden).is-closing {
+  animation: webttDrawerOut 0.2s cubic-bezier(0.4, 0, 1, 1) forwards !important;
+  pointer-events: none !important;
+}
+
+#mobile-menu-backdrop:not(.hidden).is-closing {
+  animation: webttBackdropOut 0.2s ease forwards !important;
+  pointer-events: none !important;
+}
+
+html.is-app #mobile-menu-panel:not(.hidden):not(.is-closing) .mobile-drawer-body > * {
+  animation: webttDrawerItemIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+html.is-app #mobile-menu-panel:not(.hidden):not(.is-closing) .mobile-drawer-body > *:nth-child(1) { animation-delay: 0.03s; }
+html.is-app #mobile-menu-panel:not(.hidden):not(.is-closing) .mobile-drawer-body > *:nth-child(2) { animation-delay: 0.06s; }
+html.is-app #mobile-menu-panel:not(.hidden):not(.is-closing) .mobile-drawer-body > *:nth-child(3) { animation-delay: 0.09s; }
+html.is-app #mobile-menu-panel:not(.hidden):not(.is-closing) .mobile-drawer-body > *:nth-child(4) { animation-delay: 0.12s; }
+html.is-app #mobile-menu-panel:not(.hidden):not(.is-closing) .mobile-drawer-body > *:nth-child(5) { animation-delay: 0.15s; }
+
+/* 4. Chuyen thu muc (Trang chu / Dien thoai / Tin tuc) & popup muot trong App Mode */
+html.is-app [data-view-transition].view-enter {
+  animation: viewEnter 0.32s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+  will-change: transform, opacity;
+}
+
+html.is-app #phones-section.view-enter #product-grid > article:nth-child(-n+6),
+html.is-app #news-section.view-enter #news-grid > *:nth-child(-n+6) {
+  animation: webttCardEnter 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+html.is-app #phones-section.view-enter #product-grid > article:nth-child(2),
+html.is-app #news-section.view-enter #news-grid > *:nth-child(2) { animation-delay: 0.035s; }
+html.is-app #phones-section.view-enter #product-grid > article:nth-child(3),
+html.is-app #news-section.view-enter #news-grid > *:nth-child(3) { animation-delay: 0.07s; }
+html.is-app #phones-section.view-enter #product-grid > article:nth-child(4),
+html.is-app #news-section.view-enter #news-grid > *:nth-child(4) { animation-delay: 0.105s; }
+html.is-app #phones-section.view-enter #product-grid > article:nth-child(5),
+html.is-app #news-section.view-enter #news-grid > *:nth-child(5) { animation-delay: 0.14s; }
+html.is-app #phones-section.view-enter #product-grid > article:nth-child(6),
+html.is-app #news-section.view-enter #news-grid > *:nth-child(6) { animation-delay: 0.175s; }
+
+html.is-app #search-modal:not(.hidden) {
+  animation: webttBackdropIn 0.2s ease both;
+}
+
+html.is-app #search-modal:not(.hidden) #search-panel {
+  animation: webttSheetDrop 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+html.is-app #phones-notice-modal:not(.hidden),
+html.is-app #account-modal:not(.hidden),
+html.is-app #news-modal:not(.hidden),
+html.is-app #detail-modal:not(.hidden) {
+  animation: webttBackdropIn 0.2s ease both;
+}
+
+html.is-app #phones-notice-modal:not(.hidden) > div,
+html.is-app #account-modal:not(.hidden) > div,
+html.is-app #news-modal:not(.hidden) > div,
+html.is-app #detail-modal:not(.hidden) > div {
+  animation: webttModalPop 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* 5. Phan hoi cham muot cho nut, the & thanh day trong App Mode */
+@media (max-width: 767px) {
+  html.is-app .lg-dock-wrapper button,
+  html.is-app .lg-dock-wrapper a,
+  html.is-app .lg-glass--dock button,
+  html.is-app .lg-glass--dock a,
+  html.is-app #product-grid article,
+  html.is-app #brand-filters button,
+  html.is-app .featured-card,
+  html.is-app .home-gateway-btn,
+  html.is-app .hero-cta-btn,
+  html.is-app .mobile-menu-link,
+  html.is-app .drawer-quick-tool-btn,
+  html.is-app .mobile-menu-brands-list > button,
+  html.is-app .mobile-menu-brands-list > a {
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.16s ease,
+      background-color 0.2s ease,
+      border-color 0.2s ease;
+  }
+
+  html.is-app .lg-dock-wrapper button:active,
+  html.is-app .lg-dock-wrapper a:active,
+  html.is-app .lg-glass--dock button:active,
+  html.is-app .lg-glass--dock a:active,
+  html.is-app #brand-filters button:active {
+    transform: scale(0.92) !important;
+  }
+
+  html.is-app #product-grid article:active,
+  html.is-app .featured-card:active {
+    transform: scale(0.975) !important;
+    opacity: 0.94;
+  }
+}
+
+/* 6. Chuyen doi che do Sang / Toi muot co chon loc + icon nay nhe */
+html.webtt-theme-switching,
+html.webtt-theme-switching body,
+html.webtt-theme-switching header.lg-glass--header,
+html.webtt-theme-switching .hero-showcase-card,
+html.webtt-theme-switching .featured-card,
+html.webtt-theme-switching #filter-panel,
+html.webtt-theme-switching #mobile-menu-panel,
+html.webtt-theme-switching .mobile-menu-link,
+html.webtt-theme-switching .drawer-quick-tool-btn,
+html.webtt-theme-switching .lg-dock-wrapper,
+html.webtt-theme-switching .lg-glass--dock,
+html.webtt-theme-switching .home-gateway-btn {
+  transition:
+    background-color 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.24s ease,
+    border-color 0.28s ease !important;
+}
+
+.webtt-icon-pop {
+  animation: webttThemeIconPop 0.34s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+}
+
+/* Ton trong che do giam chuyen dong cua he dieu hanh */
+@media (prefers-reduced-motion: reduce) {
+  html.is-app [data-view-transition].view-enter,
+  html.is-app #phones-section.view-enter #product-grid > article,
+  html.is-app #news-section.view-enter #news-grid > *,
+  html.is-app #mobile-menu-panel:not(.hidden) .mobile-drawer-body > *,
+  #mobile-menu-panel:not(.hidden).is-closing,
+  #mobile-menu-backdrop:not(.hidden).is-closing,
+  html.is-app #search-modal:not(.hidden),
+  html.is-app #search-modal:not(.hidden) #search-panel,
+  html.is-app #phones-notice-modal:not(.hidden),
+  html.is-app #phones-notice-modal:not(.hidden) > div,
+  html.is-app #account-modal:not(.hidden),
+  html.is-app #account-modal:not(.hidden) > div,
+  html.is-app #news-modal:not(.hidden),
+  html.is-app #news-modal:not(.hidden) > div,
+  html.is-app #detail-modal:not(.hidden),
+  html.is-app #detail-modal:not(.hidden) > div,
+  .webtt-icon-pop {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+/* === WEB-TT DOCK ICON-ONLY & MOTION POLISH END === */

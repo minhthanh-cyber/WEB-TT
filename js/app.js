@@ -6494,6 +6494,27 @@ document.addEventListener("DOMContentLoaded", initApp);
   const PHONE_SVG_INNER =
     '<rect x="6" y="2" width="12" height="20" rx="2.5"></rect><path d="M11 18h2"></path>';
 
+  let drawerCloseTimer = null;
+  let themeSwitchTimer = null;
+
+  function prefersReducedMotion() {
+    return (
+      Boolean(window.matchMedia) &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    );
+  }
+
+  function pulseHaptic(ms = 8) {
+    try {
+      if (
+        document.documentElement.classList.contains("is-app") &&
+        typeof navigator.vibrate === "function"
+      ) {
+        navigator.vibrate(ms);
+      }
+    } catch (_) {}
+  }
+
   function getPhonesLabel() {
     if (typeof t === "function") {
       const translated = t("nav.phones");
@@ -6518,6 +6539,8 @@ document.addEventListener("DOMContentLoaded", initApp);
 
   function findMiddlePhoneTab(items) {
     if (items.length < 3) return null;
+    const marked = items.find((el) => el.dataset?.webttPhoneTab === "1");
+    if (marked) return marked;
     if (items.length === 4) return items[1];
     const homeIdx = items.findIndex((el) => {
       const txt = (
@@ -6588,7 +6611,7 @@ document.addEventListener("DOMContentLoaded", initApp);
       svg.setAttribute("viewBox", "0 0 24 24");
       svg.setAttribute("fill", "none");
       svg.setAttribute("stroke", "currentColor");
-      svg.setAttribute("stroke-width", svg.getAttribute("stroke-width") || "2");
+      svg.setAttribute("stroke-width", "2");
       svg.setAttribute("stroke-linecap", "round");
       svg.setAttribute("stroke-linejoin", "round");
       svg.innerHTML = PHONE_SVG_INNER;
@@ -6598,8 +6621,8 @@ document.addEventListener("DOMContentLoaded", initApp);
         "svg",
       );
       iconEl.setAttribute("viewBox", "0 0 24 24");
-      iconEl.setAttribute("width", "20");
-      iconEl.setAttribute("height", "20");
+      iconEl.setAttribute("width", "22");
+      iconEl.setAttribute("height", "22");
       iconEl.setAttribute("fill", "none");
       iconEl.setAttribute("stroke", "currentColor");
       iconEl.setAttribute("stroke-width", "2");
@@ -6610,28 +6633,58 @@ document.addEventListener("DOMContentLoaded", initApp);
       phoneBtn.prepend(iconEl);
     }
 
-    const labelSpans = Array.from(phoneBtn.querySelectorAll("span")).filter(
-      (s) => !s.querySelector("svg") && (s.textContent || "").trim().length > 0,
-    );
-    if (labelSpans.length > 0) {
-      const targetSpan = labelSpans[labelSpans.length - 1];
-      targetSpan.setAttribute("data-i18n", "nav.phones");
-      if (targetSpan.textContent.trim() !== label) {
-        targetSpan.textContent = label;
+    // Xoa text truc tiep ben trong nut (chi giu icon dien thoai)
+    Array.from(phoneBtn.childNodes).forEach((node) => {
+      if (node.nodeType === 3 && node.textContent.trim().length > 0) {
+        node.remove();
       }
-    } else {
-      const textNodes = Array.from(phoneBtn.childNodes).filter(
-        (n) => n.nodeType === 3 && (n.textContent || "").trim().length > 0,
-      );
-      if (textNodes.length > 0) {
-        textNodes[textNodes.length - 1].textContent = label;
-      } else {
-        const sp = document.createElement("span");
-        sp.setAttribute("data-i18n", "nav.phones");
-        sp.textContent = label;
-        phoneBtn.appendChild(sp);
+    });
+
+    // An & xoa text o cac the span nhan (bo qua span trang tri rong khong co chu)
+    phoneBtn.querySelectorAll("span").forEach((sp) => {
+      if (sp.querySelector("svg")) {
+        Array.from(sp.childNodes).forEach((node) => {
+          if (node.nodeType === 3 && node.textContent.trim().length > 0) {
+            node.remove();
+          }
+        });
+        return;
       }
-    }
+      const i18nKey = sp.getAttribute("data-i18n") || "";
+      const hasText = sp.textContent.trim().length > 0;
+      if (
+        hasText ||
+        i18nKey === "nav.phones" ||
+        i18nKey === "nav.brandsShort" ||
+        sp.classList.contains("webtt-dock-label-hidden")
+      ) {
+        sp.removeAttribute("data-i18n");
+        sp.textContent = "";
+        sp.classList.add("webtt-dock-label-hidden");
+        sp.setAttribute("aria-hidden", "true");
+      }
+    });
+  }
+
+  function triggerThemeTransitionEffect() {
+    if (prefersReducedMotion()) return;
+    const root = document.documentElement;
+    root.classList.add("webtt-theme-switching");
+    if (themeSwitchTimer) window.clearTimeout(themeSwitchTimer);
+    themeSwitchTimer = window.setTimeout(() => {
+      root.classList.remove("webtt-theme-switching");
+      themeSwitchTimer = null;
+    }, 360);
+
+    window.setTimeout(() => {
+      document
+        .querySelectorAll("#theme-toggle-btn svg, #drawer-theme-icon")
+        .forEach((el) => {
+          el.classList.remove("webtt-icon-pop");
+          void el.offsetWidth;
+          el.classList.add("webtt-icon-pop");
+        });
+    }, 10);
   }
 
   function unlockScrollIfSafe() {
@@ -6647,7 +6700,11 @@ document.addEventListener("DOMContentLoaded", initApp);
 
   function isDrawerOpen() {
     const panel = document.getElementById("mobile-menu-panel");
-    return Boolean(panel && !panel.classList.contains("hidden"));
+    return Boolean(
+      panel &&
+        !panel.classList.contains("hidden") &&
+        !panel.classList.contains("is-closing"),
+    );
   }
 
   function openDrawer() {
@@ -6655,6 +6712,11 @@ document.addEventListener("DOMContentLoaded", initApp);
     const backdrop = document.getElementById("mobile-menu-backdrop");
     const toggle = document.getElementById("mobile-menu-toggle");
     if (!panel) return;
+
+    if (drawerCloseTimer) {
+      window.clearTimeout(drawerCloseTimer);
+      drawerCloseTimer = null;
+    }
 
     const langMenu = document.getElementById("lang-menu");
     if (langMenu) langMenu.classList.add("hidden");
@@ -6665,19 +6727,20 @@ document.addEventListener("DOMContentLoaded", initApp);
     }
 
     panel.classList.remove("hidden", "is-closing", "closing");
-    panel.classList.add("is-open", "open");
     panel.style.removeProperty("display");
     panel.style.removeProperty("opacity");
     panel.style.removeProperty("visibility");
     panel.style.removeProperty("transform");
+    void panel.offsetWidth;
+    panel.classList.add("is-open", "open");
     panel.setAttribute("aria-hidden", "false");
 
     if (backdrop) {
       backdrop.classList.remove("hidden", "is-closing", "closing");
-      backdrop.classList.add("is-open", "open");
       backdrop.style.removeProperty("display");
       backdrop.style.removeProperty("opacity");
       backdrop.style.removeProperty("visibility");
+      backdrop.classList.add("is-open", "open");
     }
     if (toggle) toggle.setAttribute("aria-expanded", "true");
 
@@ -6700,6 +6763,7 @@ document.addEventListener("DOMContentLoaded", initApp);
 
     document.documentElement.style.overflow = "hidden";
     document.body.style.overflow = "hidden";
+    pulseHaptic(8);
   }
 
   function closeDrawer(skipNavSync = false) {
@@ -6707,18 +6771,35 @@ document.addEventListener("DOMContentLoaded", initApp);
     const backdrop = document.getElementById("mobile-menu-backdrop");
     const toggle = document.getElementById("mobile-menu-toggle");
 
-    if (panel) {
-      panel.classList.remove("is-open", "open");
-      panel.classList.add("hidden");
-      panel.setAttribute("aria-hidden", "true");
+    if (drawerCloseTimer) {
+      window.clearTimeout(drawerCloseTimer);
+      drawerCloseTimer = null;
     }
-    if (backdrop) {
-      backdrop.classList.remove("is-open", "open");
-      backdrop.classList.add("hidden");
-    }
-    if (toggle) toggle.setAttribute("aria-expanded", "false");
 
+    if (toggle) toggle.setAttribute("aria-expanded", "false");
     unlockScrollIfSafe();
+
+    const finalize = () => {
+      if (panel) {
+        panel.classList.remove("is-open", "open", "is-closing");
+        panel.classList.add("hidden");
+        panel.setAttribute("aria-hidden", "true");
+      }
+      if (backdrop) {
+        backdrop.classList.remove("is-open", "open", "is-closing");
+        backdrop.classList.add("hidden");
+      }
+      drawerCloseTimer = null;
+    };
+
+    if (!panel || panel.classList.contains("hidden") || prefersReducedMotion()) {
+      finalize();
+    } else {
+      panel.classList.add("is-closing");
+      if (backdrop) backdrop.classList.add("is-closing");
+      drawerCloseTimer = window.setTimeout(finalize, 210);
+    }
+
     if (!skipNavSync) {
       try {
         if (typeof syncMobileBottomNav === "function") syncMobileBottomNav();
@@ -6741,6 +6822,23 @@ document.addEventListener("DOMContentLoaded", initApp);
       const target = e.target;
       if (!target || typeof target.closest !== "function") return;
 
+      // 0. Hieu ung chuyen doi Sang / Toi & ngon ngu
+      if (
+        target.closest("#theme-toggle-btn") ||
+        target.closest("#drawer-theme-btn")
+      ) {
+        pulseHaptic(6);
+        triggerThemeTransitionEffect();
+        return;
+      }
+
+      if (target.closest("[data-language-choice]")) {
+        pulseHaptic(5);
+        window.setTimeout(upgradeMiddleDockTab, 60);
+        window.setTimeout(upgradeMiddleDockTab, 220);
+        return;
+      }
+
       // 1. Nut dong / nen mo popup menu
       if (
         target.closest("#mobile-menu-close") ||
@@ -6752,21 +6850,26 @@ document.addEventListener("DOMContentLoaded", initApp);
         return;
       }
 
-      // 2. Nut tai khoan trong popup menu -> dong popup truoc roi mo modal tai khoan
-      if (target.closest("#mobile-account-toggle")) {
+      // 2. Nut tai khoan / tim kiem trong popup menu
+      if (
+        target.closest("#mobile-account-toggle") ||
+        target.closest("#drawer-search-btn")
+      ) {
+        pulseHaptic(7);
         closeDrawer(true);
         return;
       }
 
-      // 3. Bam muc dieu huong hoac hang ben trong popup -> dam bao dong popup & mo cuon
+      // 3. Bam muc dieu huong hoac hang ben trong popup
       if (
         target.closest(
           "#mobile-menu-panel [data-mobile-view-link], #mobile-menu-panel [data-mobile-page-link], #mobile-menu-brands button, #mobile-menu-brands a",
         )
       ) {
+        pulseHaptic(7);
         window.setTimeout(() => {
           closeDrawer();
-        }, 90);
+        }, 80);
         return;
       }
 
@@ -6778,7 +6881,7 @@ document.addEventListener("DOMContentLoaded", initApp);
         return;
       }
 
-      // 5. Kiem tra nut tren thanh Liquid Glass day
+      // 5. Xu ly nut tren thanh Liquid Glass day
       const items = getDockItems();
       if (items.length === 0) return;
       const clickedDockItem = items.find(
@@ -6790,6 +6893,7 @@ document.addEventListener("DOMContentLoaded", initApp);
       if (phoneBtn && clickedDockItem === phoneBtn) {
         e.preventDefault();
         e.stopImmediatePropagation();
+        pulseHaptic(8);
         closeDrawer(true);
         const searchModal = document.getElementById("search-modal");
         if (searchModal && !searchModal.classList.contains("hidden")) {
@@ -6809,6 +6913,7 @@ document.addEventListener("DOMContentLoaded", initApp);
         ) {
           window.setLiquidNavActive(phoneIdx, { triggerAction: false });
         }
+        window.setTimeout(upgradeMiddleDockTab, 0);
         return;
       }
 
@@ -6817,7 +6922,12 @@ document.addEventListener("DOMContentLoaded", initApp);
         e.preventDefault();
         e.stopImmediatePropagation();
         toggleDrawer();
+        window.setTimeout(upgradeMiddleDockTab, 0);
+        return;
       }
+
+      pulseHaptic(6);
+      window.setTimeout(upgradeMiddleDockTab, 0);
     },
     true,
   );
@@ -6826,16 +6936,11 @@ document.addEventListener("DOMContentLoaded", initApp);
     if (e.key === "Escape" && isDrawerOpen()) closeDrawer();
   });
 
-  document.addEventListener("click", (e) => {
-    if (e.target && e.target.closest?.("[data-language-choice]")) {
-      window.setTimeout(upgradeMiddleDockTab, 60);
-    }
-  });
-
   function scheduleDockUpgrade() {
     upgradeMiddleDockTab();
-    window.setTimeout(upgradeMiddleDockTab, 180);
-    window.setTimeout(upgradeMiddleDockTab, 650);
+    window.setTimeout(upgradeMiddleDockTab, 120);
+    window.setTimeout(upgradeMiddleDockTab, 450);
+    window.setTimeout(upgradeMiddleDockTab, 1000);
   }
 
   if (document.readyState === "loading") {
