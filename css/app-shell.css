@@ -779,3 +779,116 @@ img {
     transition: none !important;
   }
 }
+
+/* === WEB-TT MOBILE APP OPTIMIZE START === */
+/* 1. Khong cho hieu ung trang tri chan thao tac cham/luot */
+#xmas-backdrop,
+#xmas-backdrop *,
+#xmas-night-actors,
+#xmas-night-actors *,
+#xmas-snow-canvas,
+#xmas-snow-ground,
+#xmas-tree-wrap,
+#xmas-tree-wrap * {
+  pointer-events: none !important;
+}
+
+/* An cay thong va vat the bay tren man hinh nho/vua de khong de chu */
+@media (max-width: 1024px) {
+  #xmas-tree-wrap,
+  #xmas-night-actors {
+    display: none !important;
+  }
+}
+
+/* 2. Toi uu cuon trang muot, giam tai GPU & mo khoa thanh day tren dien thoai */
+@media (max-width: 767px) {
+  html,
+  body {
+    height: auto !important;
+    min-height: 100dvh !important;
+    overflow-x: clip !important;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Tat tuyet canvas nang trong App Mode de het giat lag khi cuon */
+  html.is-app #xmas-snow-canvas,
+  html.is-app #xmas-snow-ground {
+    display: none !important;
+  }
+
+  /* Giam blur nang tren cac the lon, giu kinh mo nhe o header & thanh day */
+  html.is-app .hero-showcase-card,
+  html.is-app .featured-card,
+  html.is-app #filter-panel,
+  html.is-app .home-gateway-btn {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  html.is-app header.lg-glass--header,
+  html.is-app .lg-dock-wrapper,
+  html.is-app .lg-glass--dock {
+    backdrop-filter: blur(12px) saturate(145%);
+    -webkit-backdrop-filter: blur(12px) saturate(145%);
+  }
+
+  /* Cho phep vuot doc muot qua banner slide & khu vuc noi bat */
+  .hero-media-frame,
+  .hero-slides,
+  #home-featured-section,
+  .featured-stage {
+    touch-action: pan-y !important;
+  }
+
+  /* Chi an nut goc tren phai trong App Mode tren dien thoai */
+  html.is-app header.lg-glass--header {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+  html.is-app header .header-tools {
+    display: none !important;
+  }
+  html.is-app header .app-header-brand-title {
+    display: inline-block !important;
+  }
+
+  /* Chua vung day an toan de khong bi thanh dock che noi dung */
+  html.is-app main {
+    padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  /* Dam bao thanh dock hien ro va nhan cam ung binh thuong */
+  html.is-app .lg-dock-wrapper {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    z-index: 50;
+  }
+  html.is-app .lg-dock-wrapper a,
+  html.is-app .lg-dock-wrapper button {
+    pointer-events: auto !important;
+    touch-action: manipulation;
+  }
+}
+
+/* 3. Chi an dock khi Menu hoac Tim kiem chac chan dang mo */
+html.is-app:has(#mobile-menu-panel:not(.hidden)) .lg-dock-wrapper,
+html.is-app:has(#search-modal:not(.hidden)) .lg-dock-wrapper {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transform: translateX(-50%) translateY(24px) !important;
+}
+
+/* 4. Tren may tinh (>= 768px): luon giu nut header & an dock */
+@media (min-width: 768px) {
+  html.is-app header .header-tools {
+    display: flex !important;
+  }
+  html.is-app header .app-header-brand-title {
+    display: none !important;
+  }
+  html.is-app .lg-dock-wrapper {
+    display: none !important;
+  }
+}
+/* === WEB-TT MOBILE APP OPTIMIZE END === */

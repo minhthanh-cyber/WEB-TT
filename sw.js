@@ -2,7 +2,7 @@
 // THANH WIND - SERVICE WORKER PWA (ANDROID & iOS)
 // ============================================================
 
-const CORE_CACHE = "web-tt-v3";
+const CORE_CACHE = "web-tt-v4";
 const ASSETS_CACHE = "web-tt-assets-v3";
 const ACTIVE_CACHES = [CORE_CACHE, ASSETS_CACHE];
 const MAX_ASSET_ENTRIES = 140;
