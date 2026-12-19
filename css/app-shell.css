@@ -913,8 +913,8 @@ html.is-web main {
 
 /* 1. Bien mau toi gian Apple (Light: Trang Xanh / Dark: Den Xam Xanh) */
 :root {
-  --apple-bg: #f4f7fc;
-  --apple-bg-glow: rgba(0, 113, 227, 0.075);
+  --apple-bg: #ffffff;
+  --apple-bg-glow: transparent;
   --apple-surface: rgba(255, 255, 255, 0.92);
   --apple-surface-alt: rgba(239, 245, 255, 0.85);
   --apple-border: rgba(15, 36, 72, 0.08);
@@ -933,8 +933,8 @@ html.is-web main {
 }
 
 html.dark {
-  --apple-bg: #0a0f18;
-  --apple-bg-glow: rgba(56, 139, 253, 0.1);
+  --apple-bg: #121417;
+  --apple-bg-glow: transparent;
   --apple-surface: rgba(18, 26, 40, 0.9);
   --apple-surface-alt: rgba(26, 37, 56, 0.88);
   --apple-border: rgba(147, 197, 253, 0.14);
@@ -961,7 +961,7 @@ body {
 }
 
 body {
-  background-image: radial-gradient(960px 440px at 50% -110px, var(--apple-bg-glow), transparent 72%) !important;
+  background-image: none !important;
 }
 
 img {

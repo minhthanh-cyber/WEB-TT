@@ -1,620 +1,543 @@
-/* CHRISTMAS THEME EFFECTS (LIGHT & DARK) */
+/* WEB-TT THEME EFFECTS & TRANSPARENT LIQUID GLASS (V9)
+ * - Light mode: nen trang tinh (#ffffff) + tuyet roi + Santa tuong tac
+ * - Dark mode : nen den xam (#121417) + tuyet roi + sao bang + Santa tuong tac
+ * - Khong co gradient/glow/shimmer/orb chay nen.
+ * - Them class "lg-folder" hoac "lg-glass" cho bat ky thu muc/khoi nao de nhan kinh trong suot.
+ */
 
-/* 1. Santa Hat on Logo */
-.tw-logo-hat-wrap {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  overflow: visible;
-  flex-shrink: 0;
+:root {
+  --wt-page-bg: #ffffff;
+  --wt-text: #111318;
+  --wt-muted: #555e6d;
+  --wt-accent: #0071e3;
+  --wt-accent-soft: rgba(0, 113, 227, 0.12);
+
+  /* Thong so kinh Liquid Glass trong suot - Light mode */
+  --lg-surface: rgba(255, 255, 255, 0.42);
+  --lg-surface-hover: rgba(255, 255, 255, 0.56);
+  --lg-surface-strong: rgba(255, 255, 255, 0.62);
+  --lg-surface-soft: rgba(255, 255, 255, 0.28);
+  --lg-border-outer: rgba(15, 23, 42, 0.085);
+  --lg-border-accent: rgba(0, 113, 227, 0.26);
+  --lg-rim-top: rgba(255, 255, 255, 0.94);
+  --lg-rim-side: rgba(255, 255, 255, 0.48);
+  --lg-rim-bottom: rgba(15, 23, 42, 0.06);
+  --lg-shadow: 0 12px 30px -14px rgba(15, 23, 42, 0.13), 0 2px 8px -2px rgba(15, 23, 42, 0.05);
+  --lg-shadow-hover: 0 16px 36px -14px rgba(15, 23, 42, 0.18), 0 4px 12px -3px rgba(15, 23, 42, 0.08);
+  --lg-blur: 22px;
+  --lg-saturate: 185%;
+  --lg-brightness: 1.03;
+
+  /* Dong bo bien Apple tu V8 */
+  --apple-bg: #ffffff;
+  --apple-bg-glow: transparent;
+  --apple-surface: rgba(255, 255, 255, 0.56);
+  --apple-surface-alt: rgba(255, 255, 255, 0.4);
+  --apple-border: rgba(15, 23, 42, 0.085);
+  --apple-border-accent: rgba(0, 113, 227, 0.26);
+  --apple-text: #111318;
+  --apple-muted: #555e6d;
+  --apple-drawer-bg: rgba(255, 255, 255, 0.64);
+  --apple-card-bg: rgba(255, 255, 255, 0.48);
+  --apple-card-soft: rgba(255, 255, 255, 0.34);
+  --apple-backdrop: rgba(15, 23, 42, 0.26);
+  --apple-legal-line: rgba(15, 23, 42, 0.08);
 }
 
-.tw-santa-hat {
-  position: absolute;
-  top: -11px;
-  left: -7px;
-  width: 24px;
-  height: auto;
-  transform: rotate(-16deg);
-  transform-origin: 65% 80%;
-  pointer-events: none;
-  z-index: 20;
-  filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.24));
-  user-select: none;
+html.dark {
+  --wt-page-bg: #121417;
+  --wt-text: #f3f4f6;
+  --wt-muted: #9ca3af;
+  --wt-accent: #3b9eff;
+  --wt-accent-soft: rgba(59, 158, 255, 0.18);
+
+  /* Thong so kinh Liquid Glass trong suot - Dark mode (den xam trung tinh) */
+  --lg-surface: rgba(34, 37, 44, 0.42);
+  --lg-surface-hover: rgba(44, 48, 56, 0.56);
+  --lg-surface-strong: rgba(26, 29, 35, 0.62);
+  --lg-surface-soft: rgba(255, 255, 255, 0.06);
+  --lg-border-outer: rgba(255, 255, 255, 0.14);
+  --lg-border-accent: rgba(120, 185, 255, 0.34);
+  --lg-rim-top: rgba(255, 255, 255, 0.28);
+  --lg-rim-side: rgba(255, 255, 255, 0.1);
+  --lg-rim-bottom: rgba(0, 0, 0, 0.36);
+  --lg-shadow: 0 14px 36px -14px rgba(0, 0, 0, 0.6), 0 2px 10px -2px rgba(0, 0, 0, 0.35);
+  --lg-shadow-hover: 0 18px 42px -14px rgba(0, 0, 0, 0.72), 0 4px 14px -3px rgba(0, 0, 0, 0.42);
+  --lg-blur: 24px;
+  --lg-saturate: 175%;
+  --lg-brightness: 1.08;
+
+  /* Dong bo bien Apple tu V8 */
+  --apple-bg: #121417;
+  --apple-bg-glow: transparent;
+  --apple-surface: rgba(30, 33, 40, 0.56);
+  --apple-surface-alt: rgba(38, 41, 49, 0.42);
+  --apple-border: rgba(255, 255, 255, 0.14);
+  --apple-border-accent: rgba(120, 185, 255, 0.34);
+  --apple-text: #f3f4f6;
+  --apple-muted: #9ca3af;
+  --apple-drawer-bg: rgba(24, 26, 31, 0.64);
+  --apple-card-bg: rgba(42, 45, 53, 0.44);
+  --apple-card-soft: rgba(38, 41, 48, 0.34);
+  --apple-backdrop: rgba(0, 0, 0, 0.48);
+  --apple-legal-line: rgba(255, 255, 255, 0.11);
 }
 
-html.dark .tw-santa-hat {
-  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.55));
-}
-
-@media (min-width: 640px) {
-  .tw-santa-hat {
-    width: 30px;
-  }
-}
-
-/* 2. Fixed Backdrop Sky Layers (z-index: 0-1, behind page content z-10) */
-#xmas-backdrop,
-#xmas-light-sky,
-#xmas-dark-sky,
-#xmas-stars {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  overflow: hidden;
-}
-
-#xmas-backdrop {
-  z-index: 0;
-}
-
-#xmas-light-sky,
-#xmas-dark-sky {
-  opacity: 0;
-  visibility: hidden;
-  transition:
-    opacity 0.35s ease,
-    visibility 0.35s ease;
-}
-
-#xmas-light-sky {
-  z-index: 0;
-  background:
-    radial-gradient(
-      circle at 16% 12%,
-      rgba(255, 255, 255, 0.96),
-      transparent 38%
-    ),
-    radial-gradient(
-      circle at 84% 20%,
-      rgba(191, 219, 254, 0.42),
-      transparent 34%
-    ),
-    linear-gradient(180deg, #f8fbff 0%, #edf4fc 56%, #e1edf9 100%);
-}
-
-#xmas-dark-sky {
-  z-index: 0;
-  background:
-    radial-gradient(
-      circle at 20% 20%,
-      rgba(37, 99, 235, 0.18),
-      transparent 34%
-    ),
-    radial-gradient(
-      circle at 82% 68%,
-      rgba(56, 189, 248, 0.14),
-      transparent 30%
-    ),
-    linear-gradient(155deg, #020617 0%, #06132d 52%, #0b1e46 100%);
-}
-
-html:not(.dark) #xmas-light-sky {
-  opacity: 1;
-  visibility: visible;
-}
-
-html.dark #xmas-dark-sky {
-  opacity: 1;
-  visibility: visible;
-}
-
-/* Twinkling stars in Dark Mode */
-#xmas-stars {
-  z-index: 1;
-}
-
-.xmas-star {
-  position: absolute;
-  width: var(--star-size, 2px);
-  height: var(--star-size, 2px);
-  border-radius: 9999px;
-  background: var(--star-color, #ffffff);
-  box-shadow: 0 0 calc(var(--star-size, 2px) * 2.8) var(--star-color, #ffffff);
-  animation: xmasStarTwinkle var(--star-duration, 3s) ease-in-out
-    var(--star-delay, 0s) infinite alternate;
-  animation-play-state: paused;
-  will-change: transform, opacity;
-}
-
-html.dark .xmas-star {
-  animation-play-state: running;
-}
-
-/* 3. Foreground Non-Interactive Effect Layers (above page content z-10, below Header z-40 & popups z-45+) */
-#xmas-night-actors {
-  position: fixed;
-  inset: 0;
-  z-index: 13;
-  pointer-events: none;
-  overflow: hidden;
-  opacity: 0;
-  visibility: hidden;
-  transition:
-    opacity 0.35s ease,
-    visibility 0.35s ease;
-}
-
-html.dark #xmas-night-actors {
-  opacity: 1;
-  visibility: visible;
-}
-
-/* Shooting Stars */
-.xmas-shooting-star {
-  position: absolute;
-  top: var(--top, 10%);
-  left: var(--left, 82%);
-  width: 96px;
-  height: 2px;
-  opacity: 0;
-  transform: rotate(-28deg);
-  transform-origin: right center;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(147, 197, 253, 0.5),
-    rgba(255, 255, 255, 0.96)
-  );
-  filter: drop-shadow(0 0 5px rgba(147, 197, 253, 0.8));
-  animation: xmasMeteorFall var(--fall-duration, 8.5s) linear
-    var(--fall-delay, 0s) infinite;
-  animation-play-state: paused;
-  will-change: transform, opacity;
-}
-
-.xmas-shooting-star::after {
-  content: "";
-  position: absolute;
-  right: -2px;
-  top: -2px;
-  width: 6px;
-  height: 6px;
-  border-radius: 9999px;
-  background: #ffffff;
-  box-shadow: 0 0 10px 2px rgba(191, 219, 254, 0.95);
-}
-
-@media (min-width: 640px) {
-  .xmas-shooting-star {
-    width: 124px;
-  }
-}
-
-html.dark .xmas-shooting-star {
-  animation-play-state: running;
-}
-
-/* Santa Claus & Reindeer Sleigh */
-.xmas-santa-flight {
-  position: fixed;
-  top: 72px;
-  left: 0;
-  width: 122px;
-  opacity: 0;
-  pointer-events: none;
-  transform: translate3d(-240px, 0, 0);
-  animation: xmasSantaFly 24s linear 2s infinite;
-  animation-play-state: paused;
-  will-change: transform, opacity;
-  filter: drop-shadow(0 4px 10px rgba(2, 6, 23, 0.65));
-}
-
-.xmas-santa-flight svg {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-@media (min-width: 640px) {
-  .xmas-santa-flight {
-    top: 86px;
-    width: 205px;
-  }
-}
-
-html.dark .xmas-santa-flight {
-  animation-play-state: running;
-}
-
-/* Snowfall Canvas */
-#xmas-snow-canvas {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 14;
-  pointer-events: none;
-}
-
-/* Bottom Wavy Snowdrift (Light Mode) */
-#xmas-snow-ground {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  z-index: 15;
-  pointer-events: none;
-  overflow: hidden;
-  opacity: 0;
-  visibility: hidden;
-  transition:
-    opacity 0.35s ease,
-    visibility 0.35s ease;
-}
-
-html:not(.dark) #xmas-snow-ground {
-  opacity: 1;
-  visibility: visible;
-}
-
-.xmas-snow-ground-svg {
-  display: block;
-  width: 100%;
-  height: 24px;
-  filter: drop-shadow(0 -3px 8px rgba(148, 163, 184, 0.25));
-}
-
-.xmas-snow-safe-pad {
-  width: 100%;
-  height: env(safe-area-inset-bottom, 0px);
-  background: #ffffff;
-}
-
-@media (min-width: 640px) {
-  .xmas-snow-ground-svg {
-    height: 38px;
-  }
-}
-
-/* Corner SVG Christmas Tree */
-#xmas-tree-wrap {
-  position: fixed;
-  left: 8px;
-  bottom: calc(10px + env(safe-area-inset-bottom, 0px));
-  z-index: 16;
-  width: 56px;
-  pointer-events: none;
-  user-select: none;
-  filter: drop-shadow(0 6px 12px rgba(15, 23, 42, 0.2));
-  transition:
-    bottom 0.35s ease,
-    filter 0.35s ease;
-}
-
-#xmas-tree-wrap svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: visible;
-}
-
-@media (min-width: 640px) {
-  #xmas-tree-wrap {
-    left: 16px;
-    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
-    width: 88px;
-  }
-}
-
-@media (min-width: 1024px) {
-  #xmas-tree-wrap {
-    left: 24px;
-    bottom: calc(18px + env(safe-area-inset-bottom, 0px));
-    width: 104px;
-  }
-}
-
-html.dark #xmas-tree-wrap {
-  bottom: calc(6px + env(safe-area-inset-bottom, 0px));
-  filter: drop-shadow(0 8px 18px rgba(2, 6, 23, 0.65));
-}
-
-/* Tree LED lights */
-.xmas-led {
-  opacity: 0.72;
-  transform-box: fill-box;
-  transform-origin: center;
-  transition: opacity 0.3s ease;
-}
-
-html.dark .xmas-led {
-  animation: xmasLedBlink 2.4s ease-in-out infinite;
-  animation-play-state: running;
-}
-
-html.dark .xmas-led--a {
-  animation-delay: 0s;
-}
-
-html.dark .xmas-led--b {
-  animation-delay: -0.8s;
-}
-
-html.dark .xmas-led--c {
-  animation-delay: -1.6s;
-}
-
-html.dark .xmas-led--gold {
-  color: #fde047;
-  filter: drop-shadow(0 0 4px rgba(253, 224, 71, 0.95));
-}
-
-html.dark .xmas-led--red {
-  color: #fb7185;
-  filter: drop-shadow(0 0 4px rgba(244, 63, 94, 0.95));
-}
-
-html.dark .xmas-led--teal {
-  color: #2dd4bf;
-  filter: drop-shadow(0 0 4px rgba(45, 212, 191, 0.95));
-}
-
-.xmas-tree-star {
-  transition: filter 0.35s ease;
-}
-
-html.dark .xmas-tree-star {
-  filter: drop-shadow(0 0 7px rgba(250, 204, 21, 0.9));
-}
-
-/* Animations */
-@keyframes xmasStarTwinkle {
-  0%,
-  20% {
-    opacity: 0.22;
-    transform: scale(0.7);
-  }
-  70%,
-  100% {
-    opacity: 1;
-    transform: scale(1.18);
-  }
-}
-
-@keyframes xmasMeteorFall {
-  0% {
-    opacity: 0;
-    transform: translate3d(0, -10dvh, 0) rotate(-28deg);
-  }
-  3% {
-    opacity: 1;
-  }
-  16% {
-    opacity: 0.92;
-  }
-  22%,
-  100% {
-    opacity: 0;
-    transform: translate3d(-55vw, 44dvh, 0) rotate(-28deg);
-  }
-}
-
-@keyframes xmasSantaFly {
-  0% {
-    opacity: 0;
-    transform: translate3d(-240px, 10px, 0);
-  }
-  5% {
-    opacity: 0.95;
-  }
-  22% {
-    opacity: 0.98;
-    transform: translate3d(28vw, -8px, 0);
-  }
-  42% {
-    opacity: 0.98;
-    transform: translate3d(68vw, 6px, 0);
-  }
-  60% {
-    opacity: 0.92;
-    transform: translate3d(calc(100vw + 240px), -10px, 0);
-  }
-  64%,
-  100% {
-    opacity: 0;
-    transform: translate3d(calc(100vw + 240px), -10px, 0);
-  }
-}
-
-@keyframes xmasLedBlink {
-  0%,
-  100% {
-    opacity: 0.38;
-    transform: scale(0.88);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.15);
-  }
-}
-
-/* Pause animations when tab is hidden or modal pauses effects */
-html.effects-paused .xmas-star,
-html.effects-paused .xmas-shooting-star,
-html.effects-paused .xmas-santa-flight,
-html.effects-paused .xmas-led {
-  animation-play-state: paused !important;
-}
-
-/* Accessibility: Reduced Motion */
-@media (prefers-reduced-motion: reduce) {
-  .xmas-star,
-  .xmas-shooting-star,
-  .xmas-santa-flight,
-  .xmas-led {
-    animation: none !important;
-  }
-
-  .xmas-star {
-    opacity: 0.65;
-  }
-
-  .xmas-shooting-star,
-  .xmas-santa-flight {
-    display: none !important;
-  }
-
-  html.dark .xmas-led {
-    opacity: 0.92;
-  }
-}
-
-/* === WEB-TT WINTER EFFECTS V7 START === */
-canvas[id*="snow" i]:not(#webtt-apple-snow),
-canvas[class*="snow" i]:not(#webtt-apple-snow),
-.snowflake,
-.snowflakes,
-.snow-flake,
-.snow-layer,
-.snow-overlay,
-.snow-container,
-#snowfall,
-.snowfall,
-#snow-canvas {
-  display: none !important;
-  visibility: hidden !important;
+/* 1. NEN TINH TUYET DOI (Light: trang #ffffff / Dark: den xam #121417) */
+html {
+  background-color: var(--wt-page-bg) !important;
+  background-image: none !important;
+  color: var(--wt-text);
   animation: none !important;
 }
 
-#webtt-apple-snow {
+body {
+  background-color: transparent !important;
+  background-image: none !important;
+  color: var(--wt-text);
+  animation: none !important;
+  isolation: auto !important;
+}
+
+body::before,
+body::after,
+html::before,
+html::after {
+  content: none !important;
+  display: none !important;
+  background: none !important;
+  animation: none !important;
+}
+
+/* Giu cac wrapper layout trong suot de thay tuyet roi & sao bang sau lop kinh */
+main,
+footer,
+#home-section,
+#home-hero,
+#home-featured-section,
+[data-webtt-home-root="1"],
+[data-webtt-hero-section="1"],
+[data-webtt-featured-section="1"],
+[data-webtt-home-actions="1"] {
+  background-color: transparent !important;
+  background-image: none !important;
+  animation: none !important;
+}
+
+/* Tat cac lop hieu ung chay nen cu (aurora, orbs, blobs, garlands, shimmer, lights) */
+[class*="aurora" i],
+[class*="bg-orb" i],
+[class*="bg-blob" i],
+[class*="bg-glow" i],
+[class*="gradient-bg" i],
+[class*="ambient-bg" i],
+[class*="mesh-bg" i],
+[class*="moving-bg" i],
+[class*="christmas-light" i],
+[class*="holiday-light" i],
+[class*="festive-garland" i],
+[id*="aurora" i],
+[id*="bg-orb" i],
+[id*="bg-blob" i],
+[id*="ambient-bg" i],
+[id*="christmas-lights" i],
+[id*="holiday-lights" i],
+.theme-bg-animation,
+.bg-animated-gradient {
+  display: none !important;
+  animation: none !important;
+}
+
+/* Tat hieu ung shimmer/pulse/float/glow thua (giu lai animate-spin cho icon tai neu can) */
+.animate-pulse,
+.animate-bounce,
+.animate-ping,
+[class*="shimmer" i],
+[class*="float" i] {
+  animation: none !important;
+}
+
+/* 2. CANVAS TUYET ROI (Light + Dark) & SAO BANG (Dark only) — nam ngay sau kinh Liquid Glass */
+#webtt-fx-canvas {
   position: fixed !important;
   inset: 0 !important;
   width: 100vw !important;
   height: 100vh !important;
-  z-index: 44 !important;
   pointer-events: none !important;
-  user-select: none !important;
-  -webkit-user-select: none !important;
+  z-index: -1 !important;
+  display: block !important;
   background: transparent !important;
 }
 
+/* 3. HE THONG LIQUID GLASS TRONG SUOT CHO GIAO DIEN & THU MUC */
+.lg-glass,
+.lg-folder,
+.lg-surface,
+.lg-card,
+.lg-panel,
+[data-lg-surface],
+[data-folder],
+.folder,
+.folder-card,
+.brand-card,
+.category-card,
+.phone-card,
+.product-card,
+.news-card,
+.article-card,
+.grid-card,
+[class*="folder-"],
+[class*="folderCard"],
+[data-webtt-hero-card="1"],
+.hero-showcase-card,
+[data-webtt-featured-card="1"],
+#webtt-mobile-subpage-bar {
+  background: var(--lg-surface) !important;
+  background-image: none !important;
+  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate)) brightness(var(--lg-brightness)) !important;
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate)) brightness(var(--lg-brightness)) !important;
+  border: 1px solid var(--lg-border-outer) !important;
+  box-shadow:
+    inset 0 1px 0 var(--lg-rim-top),
+    inset 0 -1px 0 var(--lg-rim-bottom),
+    inset 1px 0 0 var(--lg-rim-side),
+    inset -1px 0 0 var(--lg-rim-side),
+    var(--lg-shadow) !important;
+  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  animation: none !important;
+}
+
+/* Bo goc mem chuan kinh Apple cho class thu muc */
+.lg-folder,
+.folder,
+.folder-card,
+[data-folder] {
+  border-radius: 22px !important;
+}
+
+/* Khong chay hieu ung gia tren ::before / ::after cua cac card kinh */
+.lg-glass::before,
+.lg-glass::after,
+.lg-folder::before,
+.lg-folder::after,
+[data-webtt-hero-card="1"]::before,
+[data-webtt-hero-card="1"]::after,
+[data-webtt-featured-card="1"]::before,
+[data-webtt-featured-card="1"]::after {
+  animation: none !important;
+}
+
+@media (hover: hover) {
+  .lg-folder:hover,
+  .lg-card:hover,
+  [data-folder]:hover,
+  .folder-card:hover,
+  .phone-card:hover,
+  .product-card:hover,
+  .news-card:hover,
+  [data-webtt-featured-card="1"]:hover {
+    background: var(--lg-surface-hover) !important;
+    border-color: var(--lg-border-accent) !important;
+    box-shadow:
+      inset 0 1px 0 var(--lg-rim-top),
+      inset 0 -1px 0 var(--lg-rim-bottom),
+      inset 1px 0 0 var(--lg-rim-side),
+      inset -1px 0 0 var(--lg-rim-side),
+      var(--lg-shadow-hover) !important;
+    transform: translate3d(0, -1px, 0);
+  }
+}
+
+/* Header, Thanh day Dock, Drawer, Modal — Liquid Glass trong suot xuyen thau */
+header.lg-glass--header,
+header {
+  background: var(--lg-surface) !important;
+  background-image: none !important;
+  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate)) brightness(var(--lg-brightness)) !important;
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate)) brightness(var(--lg-brightness)) !important;
+  border-color: var(--lg-border-outer) !important;
+  box-shadow:
+    inset 0 1px 0 var(--lg-rim-top),
+    inset 0 -1px 0 var(--lg-rim-bottom),
+    var(--lg-shadow) !important;
+  animation: none !important;
+}
+
+html.is-app:not(.webtt-dock-hidden) .lg-glass--dock,
+html.is-app.dark:not(.webtt-dock-hidden) .lg-glass--dock,
+.lg-glass--dock {
+  background: var(--lg-surface-strong) !important;
+  background-image: none !important;
+  backdrop-filter: blur(26px) saturate(190%) brightness(var(--lg-brightness)) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(190%) brightness(var(--lg-brightness)) !important;
+  border: 1px solid var(--lg-border-outer) !important;
+  box-shadow:
+    inset 0 1px 0 var(--lg-rim-top),
+    inset 0 -1px 0 var(--lg-rim-bottom),
+    inset 1px 0 0 var(--lg-rim-side),
+    var(--lg-shadow) !important;
+  animation: none !important;
+}
+
+#mobile-menu-panel:not(.hidden) {
+  background: var(--lg-surface-strong) !important;
+  backdrop-filter: blur(28px) saturate(185%) brightness(var(--lg-brightness)) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(185%) brightness(var(--lg-brightness)) !important;
+  border-left: 1px solid var(--lg-border-outer) !important;
+  box-shadow:
+    inset 1px 0 0 var(--lg-rim-top),
+    -14px 0 38px rgba(0, 0, 0, 0.2) !important;
+}
+
+html.dark #mobile-menu-panel:not(.hidden) {
+  box-shadow:
+    inset 1px 0 0 rgba(255, 255, 255, 0.2),
+    -16px 0 42px rgba(0, 0, 0, 0.62) !important;
+}
+
+#mobile-menu-backdrop:not(.hidden) {
+  background: var(--apple-backdrop) !important;
+  backdrop-filter: blur(6px) !important;
+  -webkit-backdrop-filter: blur(6px) !important;
+}
+
+/* Ben trong drawer dung lop mo nhe (tranh chong nhieu lop blur nang GPU mobile) */
+#mobile-menu-panel #mobile-account-toggle,
+#mobile-menu-panel .webtt-compact-controls-row #drawer-theme-btn,
+#mobile-menu-panel .webtt-compact-controls-row .webtt-lang-compact-btn,
+#mobile-menu-panel .mobile-menu-link,
+#mobile-menu-panel .mobile-language-options {
+  background: var(--lg-surface-soft) !important;
+  border: 1px solid var(--lg-border-outer) !important;
+  box-shadow: inset 0 1px 0 var(--lg-rim-top), inset 0 -1px 0 var(--lg-rim-bottom) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html #search-modal:not(.hidden) #search-panel,
+#phones-notice-modal > div,
+[role="dialog"] > .rounded-2xl,
+[role="dialog"] > .rounded-3xl {
+  background: var(--lg-surface-strong) !important;
+  background-image: none !important;
+  backdrop-filter: blur(28px) saturate(185%) brightness(var(--lg-brightness)) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(185%) brightness(var(--lg-brightness)) !important;
+  border: 1px solid var(--lg-border-outer) !important;
+  box-shadow:
+    inset 0 1px 0 var(--lg-rim-top),
+    inset 0 -1px 0 var(--lg-rim-bottom),
+    var(--lg-shadow-hover) !important;
+}
+
+/* Nut pill / tai ung dung */
+.lg-pill,
+#webtt-bottom-install-section .webtt-bottom-install-item,
+#webtt-bottom-install-section #mobile-pwa-install-btn {
+  background: var(--lg-surface) !important;
+  color: var(--wt-accent) !important;
+  backdrop-filter: blur(18px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(180%) !important;
+  border: 1px solid var(--lg-border-accent) !important;
+  box-shadow:
+    inset 0 1px 0 var(--lg-rim-top),
+    inset 0 -1px 0 var(--lg-rim-bottom),
+    0 6px 18px -10px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* Ghi de nen duc cua Tailwind dark/light tren cac khoi panel thu muc */
+html.dark .dark\:bg-slate-950,
+html.dark .dark\:bg-gray-950,
+html.dark .dark\:bg-slate-900,
+html.dark .dark\:bg-gray-900 {
+  background-color: transparent !important;
+}
+
+html.dark .dark\:bg-slate-800,
+html.dark .dark\:bg-gray-800,
+html.dark .dark\:bg-slate-800\/80,
+html.dark .dark\:bg-slate-900\/80,
+html.dark .dark\:bg-slate-900\/90 {
+  background-color: var(--lg-surface) !important;
+}
+
+/* 4. ONG GIA NOEL CHAY NGANG QUA & TUONG TAC */
 #webtt-santa-layer {
-  position: fixed !important;
-  inset: 0 !important;
-  z-index: 46 !important;
-  pointer-events: none !important;
-  overflow: hidden !important;
-  transition: opacity 0.2s ease;
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 42;
+  overflow: hidden;
 }
 
-html.webtt-dock-hidden #webtt-santa-layer {
-  opacity: 0 !important;
-  visibility: hidden !important;
-}
-
-html.webtt-dock-hidden #webtt-santa-btn,
-html.webtt-dock-hidden #webtt-santa-toast {
-  pointer-events: none !important;
-}
-
-#webtt-santa-btn {
-  position: fixed !important;
-  top: 0 !important;
-  left: 0 !important;
-  width: 158px;
-  height: 60px;
-  padding: 0 !important;
-  margin: 0 !important;
-  border: none !important;
-  background: transparent !important;
-  cursor: pointer !important;
-  pointer-events: auto !important;
-  touch-action: manipulation !important;
-  -webkit-tap-highlight-color: transparent !important;
-  transform: translate3d(-240px, 90px, 0);
-  will-change: transform;
+#webtt-santa-layer.is-snoozed {
   opacity: 0;
-  transition: opacity 0.25s ease;
-  filter: drop-shadow(0 6px 14px rgba(0, 82, 180, 0.16));
+  visibility: hidden;
 }
 
-html.dark #webtt-santa-btn {
-  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.55));
+#webtt-santa-actor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 146px;
+  height: 58px;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: transparent;
+  pointer-events: auto;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  will-change: transform;
+  z-index: 43;
 }
 
-#webtt-santa-btn.is-flying {
-  opacity: 1;
-}
-
-#webtt-santa-btn:focus-visible {
-  outline: 2px solid var(--apple-accent, #0071e3);
+#webtt-santa-actor:focus-visible {
+  outline: 2px solid var(--wt-accent);
   outline-offset: 4px;
   border-radius: 14px;
 }
 
-#webtt-santa-btn .webtt-santa-svg-wrap {
-  display: block;
+.webtt-santa-sprite {
   width: 100%;
   height: 100%;
+  display: block;
   transform-origin: center center;
+  transition: transform 0.2s ease, filter 0.2s ease;
+  filter: drop-shadow(0 5px 10px rgba(15, 23, 42, 0.22));
 }
 
-#webtt-santa-btn[data-dir="-1"] .webtt-santa-svg-wrap {
+html.dark .webtt-santa-sprite {
+  filter: drop-shadow(0 4px 12px rgba(255, 255, 255, 0.16)) drop-shadow(0 8px 16px rgba(0, 0, 0, 0.55));
+}
+
+#webtt-santa-actor.is-facing-left .webtt-santa-sprite {
   transform: scaleX(-1);
 }
 
-#webtt-santa-btn svg {
-  display: block;
+#webtt-santa-actor.is-cheering .webtt-santa-sprite {
+  animation: webttSantaCheer 0.48s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+#webtt-santa-actor.is-facing-left.is-cheering .webtt-santa-sprite {
+  animation: webttSantaCheerLeft 0.48s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+@keyframes webttSantaCheer {
+  0%   { transform: scale(1) rotate(0deg); }
+  25%  { transform: scale(1.16) rotate(-7deg) translateY(-5px); }
+  55%  { transform: scale(1.12) rotate(6deg) translateY(-8px); }
+  80%  { transform: scale(1.05) rotate(-3deg) translateY(-2px); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+@keyframes webttSantaCheerLeft {
+  0%   { transform: scaleX(-1) scale(1) rotate(0deg); }
+  25%  { transform: scaleX(-1) scale(1.16) rotate(-7deg) translateY(-5px); }
+  55%  { transform: scaleX(-1) scale(1.12) rotate(6deg) translateY(-8px); }
+  80%  { transform: scaleX(-1) scale(1.05) rotate(-3deg) translateY(-2px); }
+  100% { transform: scaleX(-1) scale(1) rotate(0deg); }
+}
+
+.webtt-santa-svg {
   width: 100%;
   height: 100%;
-  overflow: visible;
+  display: block;
+  pointer-events: none;
 }
 
-#webtt-santa-toast {
-  position: fixed !important;
-  top: 0 !important;
-  left: 0 !important;
-  max-width: min(290px, calc(100vw - 28px));
-  padding: 9px 14px !important;
-  border-radius: 999px !important;
-  font-size: 13px !important;
-  font-weight: 600 !important;
-  line-height: 1.3 !important;
-  letter-spacing: -0.01em;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  color: #142238 !important;
-  background: rgba(255, 255, 255, 0.92) !important;
-  border: 1px solid rgba(0, 113, 227, 0.2) !important;
-  box-shadow: 0 12px 28px -12px rgba(0, 72, 160, 0.28) !important;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  pointer-events: none !important;
+/* Bong bong loi chuc Liquid Glass khi bam vao ong gia Noel */
+#webtt-santa-bubble {
+  position: fixed;
+  top: 0;
+  left: 0;
+  max-width: min(260px, calc(100vw - 24px));
+  padding: 9px 30px 9px 13px;
+  border-radius: 16px;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.38;
+  color: var(--wt-text);
+  background: var(--lg-surface-strong);
+  backdrop-filter: blur(22px) saturate(185%);
+  -webkit-backdrop-filter: blur(22px) saturate(185%);
+  border: 1px solid var(--lg-border-outer);
+  box-shadow:
+    inset 0 1px 0 var(--lg-rim-top),
+    inset 0 -1px 0 var(--lg-rim-bottom),
+    var(--lg-shadow);
   opacity: 0;
-  transform: translate3d(-999px, -999px, 0) scale(0.92);
-  transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-  z-index: 48 !important;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate3d(0, 6px, 0) scale(0.95);
+  transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.2s ease;
+  z-index: 44;
 }
 
-html.dark #webtt-santa-toast {
-  color: #eef4ff !important;
-  background: rgba(16, 24, 39, 0.94) !important;
-  border: 1px solid rgba(96, 165, 250, 0.3) !important;
-  box-shadow: 0 14px 32px -12px rgba(0, 0, 0, 0.65) !important;
-}
-
-#webtt-santa-toast.is-visible {
+#webtt-santa-bubble.is-visible {
   opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+#webtt-santa-snooze {
+  position: absolute;
+  top: 5px;
+  right: 6px;
+  width: 20px;
+  height: 20px;
+  border: none;
+  border-radius: 999px;
+  background: var(--lg-surface-soft);
+  color: var(--wt-muted);
+  font-size: 13px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+
+#webtt-santa-snooze:hover {
+  color: var(--wt-text);
+}
+
+.webtt-santa-float-plus {
+  position: fixed;
+  pointer-events: none;
+  font-size: 13px;
+  font-weight: 800;
+  color: #d92d20;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+  z-index: 45;
+  opacity: 1;
+  transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.85s ease;
+}
+
+html.dark .webtt-santa-float-plus {
+  color: #ff6b6b;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
 }
 
 @media (max-width: 767px) {
-  #webtt-santa-btn {
-    width: 122px;
-    height: 46px;
-  }
-
-  #webtt-santa-toast {
-    font-size: 12px !important;
-    padding: 8px 12px !important;
+  #webtt-santa-actor {
+    width: 118px;
+    height: 47px;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  #webtt-santa-layer {
-    display: none !important;
+/* Luon giu an toan neu trinh duyet khong ho tro backdrop-filter */
+@supports not ((backdrop-filter: blur(2px)) or (-webkit-backdrop-filter: blur(2px))) {
+  :root {
+    --lg-surface: rgba(255, 255, 255, 0.92);
+    --lg-surface-strong: rgba(255, 255, 255, 0.96);
+  }
+  html.dark {
+    --lg-surface: rgba(28, 30, 36, 0.92);
+    --lg-surface-strong: rgba(24, 26, 31, 0.96);
   }
 }
-/* === WEB-TT WINTER EFFECTS V7 END === */
