@@ -6488,470 +6488,6 @@ function initAppEnhancements() {
 }
 
 document.addEventListener("DOMContentLoaded", initApp);
-
-// === WEB-TT DOCK & DRAWER POLISH JS START ===
-(() => {
-  const PHONE_SVG_INNER =
-    '<rect x="6" y="2" width="12" height="20" rx="2.5"></rect><path d="M11 18h2"></path>';
-
-  let drawerCloseTimer = null;
-  let themeSwitchTimer = null;
-
-  function prefersReducedMotion() {
-    return (
-      Boolean(window.matchMedia) &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    );
-  }
-
-  function pulseHaptic(ms = 8) {
-    try {
-      if (
-        document.documentElement.classList.contains("is-app") &&
-        typeof navigator.vibrate === "function"
-      ) {
-        navigator.vibrate(ms);
-      }
-    } catch (_) {}
-  }
-
-  function getPhonesLabel() {
-    if (typeof t === "function") {
-      const translated = t("nav.phones");
-      if (translated && translated !== "nav.phones") return translated;
-    }
-    const lang = (document.documentElement.lang || "vi").toLowerCase();
-    if (lang.startsWith("en")) return "Phones";
-    if (lang.startsWith("zh")) return "手机";
-    return "Điện thoại";
-  }
-
-  function getDockItems() {
-    const container =
-      document.querySelector(".lg-glass--dock") ||
-      document.querySelector(".lg-dock-wrapper") ||
-      document.querySelector("[data-liquid-nav]") ||
-      document.querySelector("nav[aria-label*='đáy' i]") ||
-      document.querySelector("nav[aria-label*='bottom' i]");
-    if (!container) return [];
-    return Array.from(container.querySelectorAll("button, a"));
-  }
-
-  function findMiddlePhoneTab(items) {
-    if (items.length < 3) return null;
-    const marked = items.find((el) => el.dataset?.webttPhoneTab === "1");
-    if (marked) return marked;
-    if (items.length === 4) return items[1];
-    const homeIdx = items.findIndex((el) => {
-      const txt = (
-        (el.textContent || "") +
-        " " +
-        (el.getAttribute("aria-label") || "")
-      ).toLowerCase();
-      return (
-        txt.includes("trang chủ") || txt.includes("home") || txt.includes("首页")
-      );
-    });
-    const searchIdx = items.findIndex((el) => {
-      const txt = (
-        (el.textContent || "") +
-        " " +
-        (el.getAttribute("aria-label") || "")
-      ).toLowerCase();
-      return (
-        txt.includes("tìm") || txt.includes("search") || txt.includes("搜索")
-      );
-    });
-    if (homeIdx >= 0 && searchIdx > homeIdx + 1) return items[homeIdx + 1];
-    return items[1];
-  }
-
-  function findDockMenuTab(items) {
-    if (items.length === 0) return null;
-    const byMeta = items.find((el) => {
-      const meta = (
-        (el.dataset?.nav || "") +
-        " " +
-        (el.dataset?.action || "") +
-        " " +
-        (el.dataset?.key || "") +
-        " " +
-        (el.getAttribute("aria-label") || "") +
-        " " +
-        (el.textContent || "")
-      ).toLowerCase();
-      return (
-        meta.includes("menu") ||
-        meta.includes("thêm") ||
-        meta.includes("danh mục") ||
-        meta.includes("菜单")
-      );
-    });
-    if (byMeta) return byMeta;
-    if (items.length === 4) return items[3];
-    return items[items.length - 1];
-  }
-
-  function upgradeMiddleDockTab() {
-    const items = getDockItems();
-    const phoneBtn = findMiddlePhoneTab(items);
-    if (!phoneBtn) return;
-
-    const label = getPhonesLabel();
-    phoneBtn.dataset.webttPhoneTab = "1";
-    phoneBtn.setAttribute("aria-label", label);
-    phoneBtn.setAttribute("title", label);
-    if (phoneBtn.tagName === "A") phoneBtn.setAttribute("href", "#dien-thoai");
-    if (phoneBtn.dataset.nav) phoneBtn.dataset.nav = "phones";
-    if (phoneBtn.dataset.action) phoneBtn.dataset.action = "phones";
-    if (phoneBtn.dataset.key) phoneBtn.dataset.key = "phones";
-
-    const svg = phoneBtn.querySelector("svg");
-    if (svg) {
-      svg.setAttribute("viewBox", "0 0 24 24");
-      svg.setAttribute("fill", "none");
-      svg.setAttribute("stroke", "currentColor");
-      svg.setAttribute("stroke-width", "2");
-      svg.setAttribute("stroke-linecap", "round");
-      svg.setAttribute("stroke-linejoin", "round");
-      svg.innerHTML = PHONE_SVG_INNER;
-    } else {
-      const iconEl = document.createElementNS(
-        "http://www.w3.org/2000/svg",
-        "svg",
-      );
-      iconEl.setAttribute("viewBox", "0 0 24 24");
-      iconEl.setAttribute("width", "22");
-      iconEl.setAttribute("height", "22");
-      iconEl.setAttribute("fill", "none");
-      iconEl.setAttribute("stroke", "currentColor");
-      iconEl.setAttribute("stroke-width", "2");
-      iconEl.setAttribute("stroke-linecap", "round");
-      iconEl.setAttribute("stroke-linejoin", "round");
-      iconEl.setAttribute("aria-hidden", "true");
-      iconEl.innerHTML = PHONE_SVG_INNER;
-      phoneBtn.prepend(iconEl);
-    }
-
-    // Xoa text truc tiep ben trong nut (chi giu icon dien thoai)
-    Array.from(phoneBtn.childNodes).forEach((node) => {
-      if (node.nodeType === 3 && node.textContent.trim().length > 0) {
-        node.remove();
-      }
-    });
-
-    // An & xoa text o cac the span nhan (bo qua span trang tri rong khong co chu)
-    phoneBtn.querySelectorAll("span").forEach((sp) => {
-      if (sp.querySelector("svg")) {
-        Array.from(sp.childNodes).forEach((node) => {
-          if (node.nodeType === 3 && node.textContent.trim().length > 0) {
-            node.remove();
-          }
-        });
-        return;
-      }
-      const i18nKey = sp.getAttribute("data-i18n") || "";
-      const hasText = sp.textContent.trim().length > 0;
-      if (
-        hasText ||
-        i18nKey === "nav.phones" ||
-        i18nKey === "nav.brandsShort" ||
-        sp.classList.contains("webtt-dock-label-hidden")
-      ) {
-        sp.removeAttribute("data-i18n");
-        sp.textContent = "";
-        sp.classList.add("webtt-dock-label-hidden");
-        sp.setAttribute("aria-hidden", "true");
-      }
-    });
-  }
-
-  function triggerThemeTransitionEffect() {
-    if (prefersReducedMotion()) return;
-    const root = document.documentElement;
-    root.classList.add("webtt-theme-switching");
-    if (themeSwitchTimer) window.clearTimeout(themeSwitchTimer);
-    themeSwitchTimer = window.setTimeout(() => {
-      root.classList.remove("webtt-theme-switching");
-      themeSwitchTimer = null;
-    }, 360);
-
-    window.setTimeout(() => {
-      document
-        .querySelectorAll("#theme-toggle-btn svg, #drawer-theme-icon")
-        .forEach((el) => {
-          el.classList.remove("webtt-icon-pop");
-          void el.offsetWidth;
-          el.classList.add("webtt-icon-pop");
-        });
-    }, 10);
-  }
-
-  function unlockScrollIfSafe() {
-    const searchOpen =
-      !document.getElementById("search-modal")?.classList.contains("hidden");
-    const noticeOpen =
-      !document.getElementById("phones-notice-modal")?.classList.contains("hidden");
-    if (!searchOpen && !noticeOpen) {
-      document.documentElement.style.overflow = "";
-      document.body.style.overflow = "";
-    }
-  }
-
-  function isDrawerOpen() {
-    const panel = document.getElementById("mobile-menu-panel");
-    return Boolean(
-      panel &&
-        !panel.classList.contains("hidden") &&
-        !panel.classList.contains("is-closing"),
-    );
-  }
-
-  function openDrawer() {
-    const panel = document.getElementById("mobile-menu-panel");
-    const backdrop = document.getElementById("mobile-menu-backdrop");
-    const toggle = document.getElementById("mobile-menu-toggle");
-    if (!panel) return;
-
-    if (drawerCloseTimer) {
-      window.clearTimeout(drawerCloseTimer);
-      drawerCloseTimer = null;
-    }
-
-    const langMenu = document.getElementById("lang-menu");
-    if (langMenu) langMenu.classList.add("hidden");
-    const searchModal = document.getElementById("search-modal");
-    if (searchModal && !searchModal.classList.contains("hidden")) {
-      document.getElementById("search-close")?.click();
-      searchModal.classList.add("hidden");
-    }
-
-    panel.classList.remove("hidden", "is-closing", "closing");
-    panel.style.removeProperty("display");
-    panel.style.removeProperty("opacity");
-    panel.style.removeProperty("visibility");
-    panel.style.removeProperty("transform");
-    void panel.offsetWidth;
-    panel.classList.add("is-open", "open");
-    panel.setAttribute("aria-hidden", "false");
-
-    if (backdrop) {
-      backdrop.classList.remove("hidden", "is-closing", "closing");
-      backdrop.style.removeProperty("display");
-      backdrop.style.removeProperty("opacity");
-      backdrop.style.removeProperty("visibility");
-      backdrop.classList.add("is-open", "open");
-    }
-    if (toggle) toggle.setAttribute("aria-expanded", "true");
-
-    try {
-      const brandsEl = document.getElementById("mobile-menu-brands");
-      if (
-        brandsEl &&
-        brandsEl.children.length === 0 &&
-        typeof renderMobileDrawerBrands === "function"
-      ) {
-        renderMobileDrawerBrands();
-      }
-      if (typeof updateThemeButton === "function") updateThemeButton();
-      if (typeof syncPwaInstallButtons === "function") syncPwaInstallButtons();
-      if (typeof updateViewNavigation === "function") updateViewNavigation();
-      if (typeof syncMobileBottomNav === "function") {
-        syncMobileBottomNav("menu");
-      }
-    } catch (_) {}
-
-    document.documentElement.style.overflow = "hidden";
-    document.body.style.overflow = "hidden";
-    pulseHaptic(8);
-  }
-
-  function closeDrawer(skipNavSync = false) {
-    const panel = document.getElementById("mobile-menu-panel");
-    const backdrop = document.getElementById("mobile-menu-backdrop");
-    const toggle = document.getElementById("mobile-menu-toggle");
-
-    if (drawerCloseTimer) {
-      window.clearTimeout(drawerCloseTimer);
-      drawerCloseTimer = null;
-    }
-
-    if (toggle) toggle.setAttribute("aria-expanded", "false");
-    unlockScrollIfSafe();
-
-    const finalize = () => {
-      if (panel) {
-        panel.classList.remove("is-open", "open", "is-closing");
-        panel.classList.add("hidden");
-        panel.setAttribute("aria-hidden", "true");
-      }
-      if (backdrop) {
-        backdrop.classList.remove("is-open", "open", "is-closing");
-        backdrop.classList.add("hidden");
-      }
-      drawerCloseTimer = null;
-    };
-
-    if (!panel || panel.classList.contains("hidden") || prefersReducedMotion()) {
-      finalize();
-    } else {
-      panel.classList.add("is-closing");
-      if (backdrop) backdrop.classList.add("is-closing");
-      drawerCloseTimer = window.setTimeout(finalize, 210);
-    }
-
-    if (!skipNavSync) {
-      try {
-        if (typeof syncMobileBottomNav === "function") syncMobileBottomNav();
-      } catch (_) {}
-    }
-  }
-
-  function toggleDrawer() {
-    if (isDrawerOpen()) closeDrawer();
-    else openDrawer();
-  }
-
-  window.__webttOpenDrawer = openDrawer;
-  window.__webttCloseDrawer = closeDrawer;
-  window.__webttUpgradePhoneTab = upgradeMiddleDockTab;
-
-  document.addEventListener(
-    "click",
-    (e) => {
-      const target = e.target;
-      if (!target || typeof target.closest !== "function") return;
-
-      // 0. Hieu ung chuyen doi Sang / Toi & ngon ngu
-      if (
-        target.closest("#theme-toggle-btn") ||
-        target.closest("#drawer-theme-btn")
-      ) {
-        pulseHaptic(6);
-        triggerThemeTransitionEffect();
-        return;
-      }
-
-      if (target.closest("[data-language-choice]")) {
-        pulseHaptic(5);
-        window.setTimeout(upgradeMiddleDockTab, 60);
-        window.setTimeout(upgradeMiddleDockTab, 220);
-        return;
-      }
-
-      // 1. Nut dong / nen mo popup menu
-      if (
-        target.closest("#mobile-menu-close") ||
-        target.closest("#mobile-menu-backdrop")
-      ) {
-        e.preventDefault();
-        e.stopImmediatePropagation();
-        closeDrawer();
-        return;
-      }
-
-      // 2. Nut tai khoan / tim kiem trong popup menu
-      if (
-        target.closest("#mobile-account-toggle") ||
-        target.closest("#drawer-search-btn")
-      ) {
-        pulseHaptic(7);
-        closeDrawer(true);
-        return;
-      }
-
-      // 3. Bam muc dieu huong hoac hang ben trong popup
-      if (
-        target.closest(
-          "#mobile-menu-panel [data-mobile-view-link], #mobile-menu-panel [data-mobile-page-link], #mobile-menu-brands button, #mobile-menu-brands a",
-        )
-      ) {
-        pulseHaptic(7);
-        window.setTimeout(() => {
-          closeDrawer();
-        }, 80);
-        return;
-      }
-
-      // 4. Nut 3 gach tren header website / mobile
-      if (target.closest("#mobile-menu-toggle")) {
-        e.preventDefault();
-        e.stopImmediatePropagation();
-        toggleDrawer();
-        return;
-      }
-
-      // 5. Xu ly nut tren thanh Liquid Glass day
-      const items = getDockItems();
-      if (items.length === 0) return;
-      const clickedDockItem = items.find(
-        (el) => el === target || el.contains(target),
-      );
-      if (!clickedDockItem) return;
-
-      const phoneBtn = findMiddlePhoneTab(items);
-      if (phoneBtn && clickedDockItem === phoneBtn) {
-        e.preventDefault();
-        e.stopImmediatePropagation();
-        pulseHaptic(8);
-        closeDrawer(true);
-        const searchModal = document.getElementById("search-modal");
-        if (searchModal && !searchModal.classList.contains("hidden")) {
-          document.getElementById("search-close")?.click();
-          searchModal.classList.add("hidden");
-        }
-        if (typeof switchView === "function") {
-          switchView("phones", true);
-        } else {
-          window.location.hash = "#dien-thoai";
-        }
-        unlockScrollIfSafe();
-        const phoneIdx = items.indexOf(phoneBtn);
-        if (
-          typeof window.setLiquidNavActive === "function" &&
-          phoneIdx >= 0
-        ) {
-          window.setLiquidNavActive(phoneIdx, { triggerAction: false });
-        }
-        window.setTimeout(upgradeMiddleDockTab, 0);
-        return;
-      }
-
-      const menuBtn = findDockMenuTab(items);
-      if (menuBtn && clickedDockItem === menuBtn) {
-        e.preventDefault();
-        e.stopImmediatePropagation();
-        toggleDrawer();
-        window.setTimeout(upgradeMiddleDockTab, 0);
-        return;
-      }
-
-      pulseHaptic(6);
-      window.setTimeout(upgradeMiddleDockTab, 0);
-    },
-    true,
-  );
-
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && isDrawerOpen()) closeDrawer();
-  });
-
-  function scheduleDockUpgrade() {
-    upgradeMiddleDockTab();
-    window.setTimeout(upgradeMiddleDockTab, 120);
-    window.setTimeout(upgradeMiddleDockTab, 450);
-    window.setTimeout(upgradeMiddleDockTab, 1000);
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", scheduleDockUpgrade);
-  } else {
-    scheduleDockUpgrade();
-  }
-  window.addEventListener("load", upgradeMiddleDockTab);
-})();
-// === WEB-TT DOCK & DRAWER POLISH JS END ===
-
 // === WEB-TT DESKTOP WEBSITE-ONLY JS START ===
 (() => {
   function isDesktopPlatform() {
@@ -7035,12 +6571,10 @@ document.addEventListener("DOMContentLoaded", initApp);
 })();
 // === WEB-TT DESKTOP WEBSITE-ONLY JS END ===
 
-// === WEB-TT DRAWER COMPACT ACCORDION JS START ===
+// === WEB-TT V2 FIX & DRAWER REDESIGN JS START ===
 (() => {
-  const ICON_GRID =
-    '<svg class="webtt-acc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.8"></rect><rect x="14" y="3" width="7" height="7" rx="1.8"></rect><rect x="3" y="14" width="7" height="7" rx="1.8"></rect><rect x="14" y="14" width="7" height="7" rx="1.8"></rect></svg>';
-  const ICON_GLOBE =
-    '<svg class="webtt-acc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18"></path><path d="M12 3a14.5 14.5 0 0 1 0 18"></path><path d="M12 3a14.5 14.5 0 0 0 0 18"></path></svg>';
+  const PHONE_SVG_INNER =
+    '<rect x="6" y="2" width="12" height="20" rx="2.5"></rect><path d="M11 18h2"></path>';
   const ICON_CHEVRON =
     '<svg class="webtt-acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>';
 
@@ -7068,6 +6602,41 @@ document.addEventListener("DOMContentLoaded", initApp);
     },
   };
 
+  let drawerCloseTimer = null;
+  let lastSearchOpenedAt = 0;
+
+  function prefersReducedMotion() {
+    return (
+      Boolean(window.matchMedia) &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    );
+  }
+
+  function isDesktopDevice() {
+    const ua = navigator.userAgent || "";
+    const isIpadOs =
+      navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1;
+    const isAndroid = /Android/i.test(ua);
+    const isIos = /iPhone|iPad|iPod/i.test(ua) || isIpadOs;
+    const isMobileUa =
+      /Mobile|Tablet|webOS|BlackBerry|IEMobile|Opera Mini/i.test(ua) ||
+      Boolean(
+        navigator.userAgentData && navigator.userAgentData.mobile === true,
+      );
+    return !isAndroid && !isIos && !isMobileUa;
+  }
+
+  function pulseHaptic(ms = 7) {
+    try {
+      if (
+        document.documentElement.classList.contains("is-app") &&
+        typeof navigator.vibrate === "function"
+      ) {
+        navigator.vibrate(ms);
+      }
+    } catch (_) {}
+  }
+
   function getActiveLang() {
     if (typeof currentLanguage === "string" && LANG_META[currentLanguage]) {
       return currentLanguage;
@@ -7078,37 +6647,243 @@ document.addEventListener("DOMContentLoaded", initApp);
     return "vi";
   }
 
-  function setAccordionOpen(key, open) {
-    const toggle = document.querySelector(`[data-webtt-acc-toggle="${key}"]`);
-    const panel = document.getElementById(`webtt-acc-panel-${key}`);
+  function getPhonesLabel() {
+    if (typeof t === "function") {
+      const translated = t("nav.phones");
+      if (translated && translated !== "nav.phones") return translated;
+    }
+    const lang = getActiveLang();
+    if (lang === "en") return "Phones";
+    if (lang === "zh") return "手机";
+    return "Điện thoại";
+  }
+
+  function isPanelVisible(id) {
+    const el = document.getElementById(id);
+    if (!el) return false;
+    return (
+      !el.classList.contains("hidden") &&
+      !el.classList.contains("is-closing") &&
+      el.getAttribute("aria-hidden") !== "true"
+    );
+  }
+
+  // Dong bo an/hien thanh day bang class JS (thay the :has() hay bi ket khi doi Sang/Toi)
+  function syncDockVisibility(forceRepaint = false) {
+    const root = document.documentElement;
+    if (!isDesktopDevice() && window.__WEB_TT_IS_APP__ === true) {
+      root.classList.add("is-app");
+      root.classList.remove("is-web");
+    }
+    const shouldHide =
+      isPanelVisible("mobile-menu-panel") || isPanelVisible("search-modal");
+    root.classList.toggle("webtt-dock-hidden", shouldHide);
+
+    if (forceRepaint && !shouldHide && root.classList.contains("is-app")) {
+      const dock = document.querySelector(".lg-dock-wrapper");
+      if (dock) {
+        dock.style.removeProperty("opacity");
+        dock.style.removeProperty("visibility");
+        dock.style.removeProperty("pointer-events");
+        dock.style.removeProperty("display");
+        void dock.offsetHeight;
+      }
+    }
+  }
+
+  function getDockItems() {
+    const container =
+      document.querySelector(".lg-glass--dock") ||
+      document.querySelector(".lg-dock-wrapper") ||
+      document.querySelector("[data-liquid-nav]") ||
+      document.querySelector("nav[aria-label*='đáy' i]") ||
+      document.querySelector("nav[aria-label*='bottom' i]");
+    if (!container) return [];
+    return Array.from(container.querySelectorAll("button, a"));
+  }
+
+  function findMiddlePhoneTab(items) {
+    if (items.length < 3) return null;
+    const marked = items.find((el) => el.dataset?.webttPhoneTab === "1");
+    if (marked) return marked;
+    if (items.length === 4) return items[1];
+    return items[1];
+  }
+
+  function findDockSearchTab(items) {
+    if (items.length === 0) return null;
+    const byMeta = items.find((el) => {
+      const meta = (
+        (el.dataset?.nav || "") +
+        " " +
+        (el.dataset?.action || "") +
+        " " +
+        (el.dataset?.key || "") +
+        " " +
+        (el.getAttribute("aria-label") || "") +
+        " " +
+        (el.textContent || "")
+      ).toLowerCase();
+      return (
+        meta.includes("tìm") ||
+        meta.includes("search") ||
+        meta.includes("搜索")
+      );
+    });
+    if (byMeta) return byMeta;
+    if (items.length === 4) return items[2];
+    return null;
+  }
+
+  function findDockMenuTab(items) {
+    if (items.length === 0) return null;
+    const byMeta = items.find((el) => {
+      const meta = (
+        (el.dataset?.nav || "") +
+        " " +
+        (el.dataset?.action || "") +
+        " " +
+        (el.dataset?.key || "") +
+        " " +
+        (el.getAttribute("aria-label") || "") +
+        " " +
+        (el.textContent || "")
+      ).toLowerCase();
+      return (
+        meta.includes("menu") ||
+        meta.includes("thêm") ||
+        meta.includes("danh mục") ||
+        meta.includes("菜单")
+      );
+    });
+    if (byMeta) return byMeta;
+    if (items.length === 4) return items[3];
+    return items[items.length - 1];
+  }
+
+  function upgradeMiddleDockTab() {
+    const items = getDockItems();
+    const phoneBtn = findMiddlePhoneTab(items);
+    if (!phoneBtn) return;
+
+    const label = getPhonesLabel();
+    phoneBtn.dataset.webttPhoneTab = "1";
+    phoneBtn.setAttribute("aria-label", label);
+    phoneBtn.setAttribute("title", label);
+    if (phoneBtn.tagName === "A") phoneBtn.setAttribute("href", "#dien-thoai");
+    if (phoneBtn.dataset.nav) phoneBtn.dataset.nav = "phones";
+    if (phoneBtn.dataset.action) phoneBtn.dataset.action = "phones";
+    if (phoneBtn.dataset.key) phoneBtn.dataset.key = "phones";
+
+    const svg = phoneBtn.querySelector("svg");
+    if (svg) {
+      svg.setAttribute("viewBox", "0 0 24 24");
+      svg.setAttribute("fill", "none");
+      svg.setAttribute("stroke", "currentColor");
+      svg.setAttribute("stroke-width", "2");
+      svg.setAttribute("stroke-linecap", "round");
+      svg.setAttribute("stroke-linejoin", "round");
+      svg.innerHTML = PHONE_SVG_INNER;
+    }
+
+    Array.from(phoneBtn.childNodes).forEach((node) => {
+      if (node.nodeType === 3 && node.textContent.trim().length > 0) {
+        node.remove();
+      }
+    });
+
+    phoneBtn.querySelectorAll("span").forEach((sp) => {
+      if (sp.querySelector("svg")) return;
+      const i18nKey = sp.getAttribute("data-i18n") || "";
+      if (
+        sp.textContent.trim().length > 0 ||
+        i18nKey === "nav.phones" ||
+        i18nKey === "nav.brandsShort" ||
+        sp.classList.contains("webtt-dock-label-hidden")
+      ) {
+        sp.removeAttribute("data-i18n");
+        sp.textContent = "";
+        sp.classList.add("webtt-dock-label-hidden");
+        sp.setAttribute("aria-hidden", "true");
+      }
+    });
+  }
+
+  function unlockScrollIfSafe() {
+    if (
+      !isPanelVisible("search-modal") &&
+      !isPanelVisible("phones-notice-modal") &&
+      !isPanelVisible("mobile-menu-panel")
+    ) {
+      document.documentElement.style.overflow = "";
+      document.body.style.overflow = "";
+    }
+  }
+
+  function openSearchSafely() {
+    const modal = document.getElementById("search-modal");
+    if (!modal) return;
+
+    lastSearchOpenedAt = performance.now();
+    closeDrawer(true);
+
+    modal.classList.remove("hidden", "is-closing", "closing");
+    modal.classList.add("is-open", "open");
+    modal.style.removeProperty("display");
+    modal.style.removeProperty("opacity");
+    modal.style.removeProperty("visibility");
+    modal.setAttribute("aria-hidden", "false");
+
+    document.documentElement.style.overflow = "hidden";
+    document.body.style.overflow = "hidden";
+    syncDockVisibility();
+
+    const input =
+      document.getElementById("search-input") ||
+      modal.querySelector('input[type="search"], input[type="text"]');
+    if (input) {
+      window.setTimeout(() => {
+        if (!modal.classList.contains("hidden")) {
+          try {
+            input.focus({ preventScroll: true });
+          } catch (_) {
+            input.focus();
+          }
+        }
+      }, 65);
+    }
+  }
+
+  function closeSearchSafely() {
+    const modal = document.getElementById("search-modal");
+    if (modal) {
+      modal.classList.remove("is-open", "open");
+      modal.classList.add("hidden");
+      modal.setAttribute("aria-hidden", "true");
+    }
+    unlockScrollIfSafe();
+    syncDockVisibility(true);
+    try {
+      if (typeof syncMobileBottomNav === "function") syncMobileBottomNav();
+    } catch (_) {}
+  }
+
+  function setLangAccordionOpen(open) {
+    const toggle = document.querySelector('[data-webtt-acc-toggle="lang"]');
+    const panel = document.getElementById("webtt-acc-panel-lang");
     if (!toggle || !panel) return;
     toggle.setAttribute("aria-expanded", String(open));
     panel.classList.toggle("is-open", open);
     panel.setAttribute("aria-hidden", String(!open));
   }
 
-  function collapseAllAccordions() {
-    setAccordionOpen("brands", false);
-    setAccordionOpen("lang", false);
-  }
-
-  function refreshBrandBadge() {
-    const badge = document.getElementById("webtt-brands-count-badge");
-    const list = document.getElementById("mobile-menu-brands");
-    if (!badge || !list) return;
-    const count = list.children.length;
-    if (count > 0) {
-      badge.textContent = String(count);
-      badge.classList.remove("hidden");
-    } else {
-      badge.classList.add("hidden");
-    }
-  }
-
   function refreshLanguageUi() {
     const lang = getActiveLang();
-    const badge = document.getElementById("webtt-lang-current-badge");
-    if (badge) badge.textContent = (LANG_META[lang] || LANG_META.vi).code;
+    const meta = LANG_META[lang] || LANG_META.vi;
+    const codeEl = document.getElementById("webtt-lang-current-code");
+    if (codeEl) codeEl.textContent = meta.code;
+    const toggle = document.querySelector('[data-webtt-acc-toggle="lang"]');
+    if (toggle) toggle.setAttribute("aria-label", meta.label);
 
     const container = document.querySelector(
       "#mobile-menu-panel .mobile-language-options",
@@ -7117,9 +6892,9 @@ document.addEventListener("DOMContentLoaded", initApp);
 
     container.querySelectorAll("button[data-language-choice]").forEach((btn) => {
       const code = btn.getAttribute("data-language-choice");
-      const meta = LANG_META[code];
-      if (meta) {
-        btn.innerHTML = `<span>${meta.label}</span><span class="webtt-lang-check" aria-hidden="true">✓</span>`;
+      const m = LANG_META[code];
+      if (m) {
+        btn.innerHTML = `<span>${m.label}</span><span class="webtt-lang-check" aria-hidden="true">✓</span>`;
       }
       const isActive = code === lang;
       btn.classList.toggle("is-active", isActive);
@@ -7134,173 +6909,490 @@ document.addEventListener("DOMContentLoaded", initApp);
       .querySelectorAll("#mobile-menu-panel .mobile-drawer-legal-link")
       .forEach((link) => {
         const key = link.getAttribute("data-i18n");
-        if (key && map[key]) {
-          link.textContent = map[key];
-        } else {
-          const raw = (link.textContent || "").trim();
-          if (raw && raw === raw.toUpperCase() && lang !== "zh") {
-            const lower = raw.toLowerCase();
-            link.textContent = lower.charAt(0).toUpperCase() + lower.slice(1);
-          }
-        }
+        if (key && map[key]) link.textContent = map[key];
       });
   }
 
-  function buildBrandsAccordion() {
+  function refreshEmptyWrappers(body) {
+    if (!body) return;
+    body
+      .querySelectorAll(
+        ".drawer-quick-tools, .mobile-menu-controls, .mobile-menu-language-row",
+      )
+      .forEach((wrap) => {
+        const hasVisibleChild = Array.from(wrap.children).some(
+          (ch) =>
+            !ch.classList.contains("hidden") &&
+            !ch.classList.contains("webtt-brands-hidden") &&
+            window.getComputedStyle(ch).display !== "none",
+        );
+        wrap.classList.toggle("webtt-emptied-wrap", !hasVisibleChild);
+      });
+  }
+
+  function reorganizeDrawerLayout() {
+    const panel = document.getElementById("mobile-menu-panel");
+    const body = panel ? panel.querySelector(".mobile-drawer-body") : null;
+    if (!panel || !body) return;
+
+    // 1. An han muc 7 hang dien thoai tren ca website & app
     const brandsList = document.getElementById("mobile-menu-brands");
-    if (!brandsList || brandsList.dataset.webttAccReady === "1") return;
-    const wrapper = brandsList.parentElement;
-    if (!wrapper) return;
-
-    const headingEl = wrapper.querySelector('[data-i18n="nav.brandsHeading"]');
-    const headingText = headingEl ? headingEl.textContent.trim() : "Hãng điện thoại";
-
-    const toggle = document.createElement("button");
-    toggle.type = "button";
-    toggle.className = "webtt-acc-toggle";
-    toggle.setAttribute("data-webtt-acc-toggle", "brands");
-    toggle.setAttribute("aria-expanded", "false");
-    toggle.setAttribute("aria-controls", "webtt-acc-panel-brands");
-    toggle.innerHTML = `
-      <span class="webtt-acc-left">${ICON_GRID}<span data-i18n="nav.brandsHeading">${headingText}</span></span>
-      <span class="webtt-acc-right">
-        <span id="webtt-brands-count-badge" class="webtt-acc-badge hidden"></span>
-        ${ICON_CHEVRON}
-      </span>
-    `;
-
-    const panel = document.createElement("div");
-    panel.id = "webtt-acc-panel-brands";
-    panel.className = "webtt-acc-panel";
-    panel.setAttribute("aria-hidden", "true");
-
-    const inner = document.createElement("div");
-    inner.className = "webtt-acc-inner";
-    panel.appendChild(inner);
-
-    wrapper.classList.add("webtt-acc-wrap", "webtt-acc-wrap--brands");
-    if (headingEl) headingEl.remove();
-    wrapper.insertBefore(toggle, brandsList);
-    wrapper.insertBefore(panel, brandsList);
-    inner.appendChild(brandsList);
-
-    brandsList.dataset.webttAccReady = "1";
-
-    toggle.addEventListener("click", () => {
-      const isOpen = toggle.getAttribute("aria-expanded") === "true";
-      setAccordionOpen("lang", false);
-      setAccordionOpen("brands", !isOpen);
-    });
-
-    if (typeof MutationObserver === "function") {
-      const listObserver = new MutationObserver(refreshBrandBadge);
-      listObserver.observe(brandsList, { childList: true });
+    if (brandsList) {
+      brandsList.classList.add("webtt-brands-hidden");
+      const parent = brandsList.parentElement;
+      if (parent && parent !== body) {
+        parent.classList.add("webtt-brands-hidden");
+      }
     }
-  }
+    panel
+      .querySelectorAll('[data-i18n="nav.brandsHeading"]')
+      .forEach((el) => el.classList.add("webtt-brands-hidden"));
 
-  function buildLanguageAccordion() {
-    const langRow = document.querySelector(
-      "#mobile-menu-panel .mobile-menu-language-row",
-    );
-    if (!langRow || langRow.dataset.webttAccReady === "1") return;
-    const options = langRow.querySelector(".mobile-language-options");
-    if (!options) return;
+    // 2. Chi build layout moi 1 lan
+    if (body.dataset.webttV2Layout !== "1") {
+      body.dataset.webttV2Layout = "1";
 
-    const labelEl = langRow.querySelector('[data-i18n="language.label"]');
-    const labelText = labelEl ? labelEl.textContent.trim() : "Ngôn ngữ";
+      const accountBtn = document.getElementById("mobile-account-toggle");
+      const themeBtn = document.getElementById("drawer-theme-btn");
+      const searchBtn = document.getElementById("drawer-search-btn");
+      const langRow = panel.querySelector(".mobile-menu-language-row");
+      const langOptions = langRow
+        ? langRow.querySelector(".mobile-language-options")
+        : null;
 
-    const wrap = document.createElement("div");
-    wrap.className = "webtt-acc-wrap webtt-acc-wrap--lang";
+      // Tao hang 2 nut canh nhau: [Icon Sang/Toi] | [VN / EN / CN]
+      const controlsRow = document.createElement("div");
+      controlsRow.className = "webtt-compact-controls-row";
 
-    const toggle = document.createElement("button");
-    toggle.type = "button";
-    toggle.className = "webtt-acc-toggle";
-    toggle.setAttribute("data-webtt-acc-toggle", "lang");
-    toggle.setAttribute("aria-expanded", "false");
-    toggle.setAttribute("aria-controls", "webtt-acc-panel-lang");
-    toggle.innerHTML = `
-      <span class="webtt-acc-left">${ICON_GLOBE}<span data-i18n="language.label">${labelText}</span></span>
-      <span class="webtt-acc-right">
-        <span id="webtt-lang-current-badge" class="webtt-acc-badge">VN</span>
-        ${ICON_CHEVRON}
-      </span>
-    `;
+      if (themeBtn) {
+        themeBtn.setAttribute("aria-label", "Light / Dark");
+        themeBtn.setAttribute("title", "Light / Dark");
+        controlsRow.appendChild(themeBtn);
+      }
 
-    const panel = document.createElement("div");
-    panel.id = "webtt-acc-panel-lang";
-    panel.className = "webtt-acc-panel";
-    panel.setAttribute("aria-hidden", "true");
+      let langPanel = null;
+      if (langOptions) {
+        const langToggle = document.createElement("button");
+        langToggle.type = "button";
+        langToggle.className = "webtt-lang-compact-btn";
+        langToggle.setAttribute("data-webtt-acc-toggle", "lang");
+        langToggle.setAttribute("aria-expanded", "false");
+        langToggle.setAttribute("aria-controls", "webtt-acc-panel-lang");
+        langToggle.innerHTML = `<span id="webtt-lang-current-code" class="webtt-lang-code-pill">VN</span>${ICON_CHEVRON}`;
+        controlsRow.appendChild(langToggle);
 
-    const inner = document.createElement("div");
-    inner.className = "webtt-acc-inner";
-    inner.appendChild(options);
-    panel.appendChild(inner);
+        langPanel = document.createElement("div");
+        langPanel.id = "webtt-acc-panel-lang";
+        langPanel.className = "webtt-acc-panel";
+        langPanel.setAttribute("aria-hidden", "true");
+        const inner = document.createElement("div");
+        inner.className = "webtt-acc-inner";
+        inner.appendChild(langOptions);
+        langPanel.appendChild(inner);
 
-    wrap.appendChild(toggle);
-    wrap.appendChild(panel);
-    langRow.replaceWith(wrap);
-    wrap.dataset.webttAccReady = "1";
+        langToggle.addEventListener("click", () => {
+          const isOpen = langToggle.getAttribute("aria-expanded") === "true";
+          setLangAccordionOpen(!isOpen);
+        });
+      }
 
-    toggle.addEventListener("click", () => {
-      const isOpen = toggle.getAttribute("aria-expanded") === "true";
-      setAccordionOpen("brands", false);
-      setAccordionOpen("lang", !isOpen);
-    });
-  }
+      if (langRow) langRow.classList.add("webtt-emptied-wrap");
 
-  function refreshDrawerCompact() {
-    buildBrandsAccordion();
-    buildLanguageAccordion();
-    refreshBrandBadge();
+      // Sap xep theo thu tu tu tren xuong: Dang nhap -> Hang [Sang/Toi | VN] -> Panel ngon ngu -> Tim kiem nhanh (chi web)
+      const anchor = body.firstChild;
+      if (accountBtn) body.insertBefore(accountBtn, anchor);
+      if (controlsRow.children.length > 0) body.insertBefore(controlsRow, anchor);
+      if (langPanel) body.insertBefore(langPanel, anchor);
+      if (searchBtn) body.insertBefore(searchBtn, anchor);
+    }
+
     refreshLanguageUi();
     refreshLegalLinks();
+    refreshEmptyWrappers(body);
   }
 
-  function initDrawerCompact() {
-    refreshDrawerCompact();
-    const drawerPanel = document.getElementById("mobile-menu-panel");
-    if (drawerPanel && typeof MutationObserver === "function") {
-      let wasHidden = drawerPanel.classList.contains("hidden");
-      const panelObserver = new MutationObserver(() => {
-        const isHidden = drawerPanel.classList.contains("hidden");
-        if (isHidden && !wasHidden) {
-          collapseAllAccordions();
-        } else if (!isHidden && wasHidden) {
-          refreshDrawerCompact();
-        }
-        wasHidden = isHidden;
-      });
-      panelObserver.observe(drawerPanel, {
-        attributes: true,
-        attributeFilter: ["class"],
-      });
+  function triggerThemeIconPop() {
+    window.setTimeout(() => {
+      document
+        .querySelectorAll("#theme-toggle-btn svg, #drawer-theme-icon")
+        .forEach((el) => {
+          el.classList.remove("webtt-icon-pop");
+          void el.offsetWidth;
+          el.classList.add("webtt-icon-pop");
+        });
+    }, 10);
+  }
+
+  function openDrawer() {
+    const panel = document.getElementById("mobile-menu-panel");
+    const backdrop = document.getElementById("mobile-menu-backdrop");
+    const toggle = document.getElementById("mobile-menu-toggle");
+    if (!panel) return;
+
+    if (drawerCloseTimer) {
+      window.clearTimeout(drawerCloseTimer);
+      drawerCloseTimer = null;
+    }
+
+    reorganizeDrawerLayout();
+    setLangAccordionOpen(false);
+
+    const langMenu = document.getElementById("lang-menu");
+    if (langMenu) langMenu.classList.add("hidden");
+    const searchModal = document.getElementById("search-modal");
+    if (searchModal && !searchModal.classList.contains("hidden")) {
+      searchModal.classList.add("hidden");
+      searchModal.setAttribute("aria-hidden", "true");
+    }
+
+    panel.classList.remove("hidden", "is-closing", "closing");
+    panel.style.removeProperty("display");
+    panel.style.removeProperty("opacity");
+    panel.style.removeProperty("visibility");
+    panel.style.removeProperty("transform");
+    void panel.offsetWidth;
+    panel.classList.add("is-open", "open");
+    panel.setAttribute("aria-hidden", "false");
+
+    if (backdrop) {
+      backdrop.classList.remove("hidden", "is-closing", "closing");
+      backdrop.style.removeProperty("display");
+      backdrop.style.removeProperty("opacity");
+      backdrop.style.removeProperty("visibility");
+      backdrop.classList.add("is-open", "open");
+    }
+    if (toggle) toggle.setAttribute("aria-expanded", "true");
+
+    try {
+      if (typeof updateThemeButton === "function") updateThemeButton();
+      if (typeof syncPwaInstallButtons === "function") syncPwaInstallButtons();
+      if (typeof updateViewNavigation === "function") updateViewNavigation();
+      if (typeof syncMobileBottomNav === "function") {
+        syncMobileBottomNav("menu");
+      }
+    } catch (_) {}
+
+    document.documentElement.style.overflow = "hidden";
+    document.body.style.overflow = "hidden";
+    syncDockVisibility();
+    pulseHaptic(7);
+  }
+
+  function closeDrawer(skipNavSync = false) {
+    const panel = document.getElementById("mobile-menu-panel");
+    const backdrop = document.getElementById("mobile-menu-backdrop");
+    const toggle = document.getElementById("mobile-menu-toggle");
+
+    if (drawerCloseTimer) {
+      window.clearTimeout(drawerCloseTimer);
+      drawerCloseTimer = null;
+    }
+
+    setLangAccordionOpen(false);
+    if (toggle) toggle.setAttribute("aria-expanded", "false");
+
+    const finalize = () => {
+      if (panel) {
+        panel.classList.remove("is-open", "open", "is-closing");
+        panel.classList.add("hidden");
+        panel.setAttribute("aria-hidden", "true");
+      }
+      if (backdrop) {
+        backdrop.classList.remove("is-open", "open", "is-closing");
+        backdrop.classList.add("hidden");
+      }
+      drawerCloseTimer = null;
+      unlockScrollIfSafe();
+      syncDockVisibility(true);
+    };
+
+    if (!panel || panel.classList.contains("hidden") || prefersReducedMotion()) {
+      finalize();
+    } else {
+      panel.classList.add("is-closing");
+      if (backdrop) backdrop.classList.add("is-closing");
+      syncDockVisibility(true);
+      drawerCloseTimer = window.setTimeout(finalize, 200);
+    }
+
+    if (!skipNavSync) {
+      try {
+        if (typeof syncMobileBottomNav === "function") syncMobileBottomNav();
+      } catch (_) {}
     }
   }
 
-  document.addEventListener("click", (e) => {
-    const target = e.target;
-    if (!target || typeof target.closest !== "function") return;
-    if (target.closest("[data-language-choice]")) {
+  function toggleDrawer() {
+    if (isPanelVisible("mobile-menu-panel")) closeDrawer();
+    else openDrawer();
+  }
+
+  // Chan su kien ghost-click / pass-through lam thanh Tim kiem nhay roi tu tat
+  ["touchend", "pointerup", "mousedown", "click"].forEach((evtName) => {
+    document.addEventListener(
+      evtName,
+      (e) => {
+        if (performance.now() - lastSearchOpenedAt < 450) {
+          const modal = document.getElementById("search-modal");
+          const panel = document.getElementById("search-panel");
+          if (modal && !modal.classList.contains("hidden")) {
+            const target = e.target;
+            const insidePanel = panel && panel.contains(target);
+            const isCloseBtn =
+              target && target.closest && target.closest("#search-close");
+            if (!insidePanel && !isCloseBtn && target === modal) {
+              e.preventDefault();
+              e.stopImmediatePropagation();
+            }
+          }
+        }
+      },
+      true,
+    );
+  });
+
+  // Xu ly tap trung moi click cho Menu 3 gach, Tim kiem, Dien thoai & Sang/Toi
+  document.addEventListener(
+    "click",
+    (e) => {
+      const target = e.target;
+      if (!target || typeof target.closest !== "function") return;
+
+      // 1. Nut dong thanh tim kiem / bam nen mo sau 450ms
+      if (target.closest("#search-close")) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        closeSearchSafely();
+        return;
+      }
+      if (target === document.getElementById("search-modal")) {
+        if (performance.now() - lastSearchOpenedAt >= 450) {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          closeSearchSafely();
+        }
+        return;
+      }
+
+      // 2. Doi che do Sang / Toi -> bao dam thanh dieu huong day luon hien lai
+      if (
+        target.closest("#theme-toggle-btn") ||
+        target.closest("#drawer-theme-btn")
+      ) {
+        pulseHaptic(6);
+        triggerThemeIconPop();
+        window.setTimeout(() => syncDockVisibility(true), 40);
+        window.setTimeout(() => syncDockVisibility(true), 180);
+        window.setTimeout(() => syncDockVisibility(true), 360);
+        return;
+      }
+
+      // 3. Chon ngon ngu
+      if (target.closest("[data-language-choice]")) {
+        pulseHaptic(5);
+        window.setTimeout(() => {
+          refreshLanguageUi();
+          refreshLegalLinks();
+          upgradeMiddleDockTab();
+          setLangAccordionOpen(false);
+        }, 60);
+        window.setTimeout(() => {
+          refreshLanguageUi();
+          refreshLegalLinks();
+          upgradeMiddleDockTab();
+        }, 220);
+        return;
+      }
+
+      // 4. Nut dong / nen mo popup menu 3 gach
+      if (
+        target.closest("#mobile-menu-close") ||
+        target.closest("#mobile-menu-backdrop")
+      ) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        closeDrawer();
+        return;
+      }
+
+      // 5. Nut tai khoan hoac tim kiem trong menu
+      if (target.closest("#mobile-account-toggle")) {
+        pulseHaptic(7);
+        closeDrawer(true);
+        return;
+      }
+      if (target.closest("#drawer-search-btn")) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        pulseHaptic(7);
+        openSearchSafely();
+        return;
+      }
+
+      // 6. Chon link Trang chu / Dien thoai / Tin tuc trong menu
+      if (
+        target.closest(
+          "#mobile-menu-panel [data-mobile-view-link], #mobile-menu-panel [data-mobile-page-link]",
+        )
+      ) {
+        pulseHaptic(7);
+        window.setTimeout(() => closeDrawer(), 70);
+        return;
+      }
+
+      // 7. Nut 3 gach tren header
+      if (target.closest("#mobile-menu-toggle")) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        toggleDrawer();
+        return;
+      }
+
+      // 8. Nut tim kiem tren header
+      if (
+        target.closest("#search-toggle, #header-search-btn, [data-open-search]")
+      ) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        pulseHaptic(7);
+        openSearchSafely();
+        return;
+      }
+
+      // 9. Cac nut tren thanh Liquid Glass day
+      const items = getDockItems();
+      if (items.length === 0) return;
+      const clickedDockItem = items.find(
+        (el) => el === target || el.contains(target),
+      );
+      if (!clickedDockItem) return;
+
+      const phoneBtn = findMiddlePhoneTab(items);
+      if (phoneBtn && clickedDockItem === phoneBtn) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        pulseHaptic(8);
+        closeDrawer(true);
+        closeSearchSafely();
+        if (typeof switchView === "function") {
+          switchView("phones", true);
+        } else {
+          window.location.hash = "#dien-thoai";
+        }
+        const phoneIdx = items.indexOf(phoneBtn);
+        if (typeof window.setLiquidNavActive === "function" && phoneIdx >= 0) {
+          window.setLiquidNavActive(phoneIdx, { triggerAction: false });
+        }
+        window.setTimeout(upgradeMiddleDockTab, 0);
+        return;
+      }
+
+      const searchBtn = findDockSearchTab(items);
+      if (searchBtn && clickedDockItem === searchBtn) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        pulseHaptic(7);
+        openSearchSafely();
+        const searchIdx = items.indexOf(searchBtn);
+        if (
+          typeof window.setLiquidNavActive === "function" &&
+          searchIdx >= 0
+        ) {
+          window.setLiquidNavActive(searchIdx, { triggerAction: false });
+        }
+        return;
+      }
+
+      const menuBtn = findDockMenuTab(items);
+      if (menuBtn && clickedDockItem === menuBtn) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        toggleDrawer();
+        return;
+      }
+
+      pulseHaptic(6);
       window.setTimeout(() => {
-        refreshLanguageUi();
-        refreshLegalLinks();
-        setAccordionOpen("lang", false);
-      }, 60);
-      window.setTimeout(() => {
-        refreshLanguageUi();
-        refreshLegalLinks();
-      }, 220);
+        upgradeMiddleDockTab();
+        syncDockVisibility(true);
+      }, 20);
+    },
+    true,
+  );
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      if (isPanelVisible("search-modal")) closeSearchSafely();
+      else if (isPanelVisible("mobile-menu-panel")) closeDrawer();
     }
   });
 
-  window.__webttRefreshDrawerCompact = refreshDrawerCompact;
+  function initObserversAndUi() {
+    upgradeMiddleDockTab();
+    reorganizeDrawerLayout();
+    syncDockVisibility(true);
+
+    if (typeof MutationObserver === "function") {
+      const searchModal = document.getElementById("search-modal");
+      if (searchModal) {
+        let wasHidden = searchModal.classList.contains("hidden");
+        new MutationObserver(() => {
+          const isHidden = searchModal.classList.contains("hidden");
+          if (!isHidden && wasHidden) {
+            lastSearchOpenedAt = performance.now();
+          }
+          wasHidden = isHidden;
+          syncDockVisibility(true);
+        }).observe(searchModal, {
+          attributes: true,
+          attributeFilter: ["class", "aria-hidden"],
+        });
+      }
+
+      const drawerPanel = document.getElementById("mobile-menu-panel");
+      if (drawerPanel) {
+        new MutationObserver(() => {
+          syncDockVisibility(true);
+        }).observe(drawerPanel, {
+          attributes: true,
+          attributeFilter: ["class", "aria-hidden"],
+        });
+      }
+
+      // Theo doi doi Sang/Toi de ep cap nhat hien thi thanh day
+      new MutationObserver(() => {
+        syncDockVisibility(true);
+        window.setTimeout(() => syncDockVisibility(true), 120);
+      }).observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ["class"],
+      });
+
+      const installBtn = document.getElementById("mobile-pwa-install-btn");
+      if (installBtn) {
+        const body = document.querySelector("#mobile-menu-panel .mobile-drawer-body");
+        new MutationObserver(() => refreshEmptyWrappers(body)).observe(
+          installBtn,
+          { attributes: true, attributeFilter: ["class"] },
+        );
+      }
+    }
+  }
+
+  window.__webttSyncDock = syncDockVisibility;
+  window.__webttReorganizeDrawer = reorganizeDrawerLayout;
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initDrawerCompact);
+    document.addEventListener("DOMContentLoaded", () => {
+      initObserversAndUi();
+      window.setTimeout(initObserversAndUi, 200);
+      window.setTimeout(upgradeMiddleDockTab, 600);
+    });
   } else {
-    initDrawerCompact();
+    initObserversAndUi();
+    window.setTimeout(upgradeMiddleDockTab, 250);
+    window.setTimeout(upgradeMiddleDockTab, 700);
   }
-  window.addEventListener("load", refreshDrawerCompact);
-  window.setTimeout(refreshDrawerCompact, 400);
+  window.addEventListener("load", initObserversAndUi);
 })();
-// === WEB-TT DRAWER COMPACT ACCORDION JS END ===
+// === WEB-TT V2 FIX & DRAWER REDESIGN JS END ===

@@ -304,13 +304,6 @@ html.is-app .lg-dock-wrapper {
 }
 
 /* Chi an dock khi 2 lop chac chan dung class .hidden dang mo */
-html.is-app:has(#mobile-menu-panel:not(.hidden)) .lg-dock-wrapper,
-html.is-app:has(#search-modal:not(.hidden)) .lg-dock-wrapper {
-  opacity: 0 !important;
-  pointer-events: none !important;
-  transform: translateX(-50%) translateY(24px) !important;
-}
-
 /* Dam bao lop trang tri khong chan thao tac luot hoac cham */
 #xmas-backdrop,
 #xmas-night-actors,
@@ -872,13 +865,6 @@ img {
 }
 
 /* 3. Chi an dock khi Menu hoac Tim kiem chac chan dang mo */
-html.is-app:has(#mobile-menu-panel:not(.hidden)) .lg-dock-wrapper,
-html.is-app:has(#search-modal:not(.hidden)) .lg-dock-wrapper {
-  opacity: 0 !important;
-  pointer-events: none !important;
-  transform: translateX(-50%) translateY(24px) !important;
-}
-
 /* 4. Tren may tinh (>= 768px): luon giu nut header & an dock */
 @media (min-width: 768px) {
   html.is-app header .header-tools {
@@ -1084,13 +1070,6 @@ html.dark #mobile-menu-panel .mobile-menu-brands-list > a {
     white-space: nowrap;
     font-size: clamp(10px, 2.75vw, 11.5px);
   }
-}
-
-html.is-app:has(#mobile-menu-panel:not(.hidden)) .lg-dock-wrapper,
-html.is-app:has(#search-modal:not(.hidden)) .lg-dock-wrapper {
-  opacity: 0 !important;
-  pointer-events: none !important;
-  transform: translateX(-50%) translateY(24px) !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1404,12 +1383,148 @@ html.is-web main {
 }
 /* === WEB-TT DESKTOP WEBSITE-ONLY END === */
 
-/* === WEB-TT DRAWER COMPACT ACCORDION START === */
-/* Dung flex column de day khoi chinh sach xuong gon gang o day */
+/* === WEB-TT V2 FIX & DRAWER REDESIGN START === */
+/* 1. THU GON KHOANG TRONG TRANG CHU (WEBSITE & APP) */
+#home-section,
+#home-hero,
+.hero-section,
+.hero-stage,
+.hero-shell,
+.hero-carousel,
+.hero-slides {
+  min-height: 0 !important;
+  height: auto !important;
+}
+
+#home-section {
+  padding-top: 0.5rem !important;
+  padding-bottom: 1.5rem !important;
+}
+
+.hero-showcase-card {
+  min-height: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+#home-featured-section {
+  margin-top: 0.85rem !important;
+  padding-top: 0.5rem !important;
+}
+
+.hero-media-frame:empty,
+.hero-visual:empty {
+  display: none !important;
+}
+
+@media (max-width: 767px) {
+  #home-section {
+    padding-top: 0.35rem !important;
+    padding-bottom: 1.25rem !important;
+  }
+
+  #home-section > section,
+  #home-section > div {
+    margin-bottom: 0.75rem !important;
+    padding-bottom: 0.5rem !important;
+  }
+
+  .hero-showcase-card {
+    padding: 1.15rem 1.1rem !important;
+  }
+
+  .hero-media-frame,
+  .hero-visual {
+    min-height: 0 !important;
+    max-height: 220px;
+    margin-top: 0.6rem !important;
+    padding: 0 !important;
+  }
+
+  #home-featured-section {
+    margin-top: 0.5rem !important;
+    padding-top: 0.25rem !important;
+  }
+
+  #home-featured-section .featured-stage {
+    margin-top: 0.45rem !important;
+  }
+
+  /* Chua vung day vua du thay vi de khoang trang qua lon */
+  html.is-app main {
+    padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+}
+
+/* 2. FIX LOI THANH TIM KIEM NHAY & TU TAT TREN APP */
+html.is-app #search-modal:not(.hidden) {
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  z-index: 120 !important;
+  animation: none !important;
+}
+
+html.is-app #search-modal:not(.hidden) #search-panel {
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  transform: translate3d(0, 0, 0) !important;
+  animation: none !important;
+}
+
+/* 3. FIX LOI MAT THANH DIEU HUONG DAY KHI DOI SANG / TOI (BO :has() & TRANSITION GAY LOI GPU) */
+@media (max-width: 767px) {
+  html.is-app:not(.webtt-dock-hidden) .lg-dock-wrapper {
+    display: flex !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    transform: translate3d(-50%, 0, 0) !important;
+    z-index: 60 !important;
+    transition: opacity 0.18s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  }
+
+  html.is-app:not(.webtt-dock-hidden) .lg-glass--dock {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+  }
+
+  html.is-app.dark:not(.webtt-dock-hidden) .lg-glass--dock {
+    background: rgba(15, 23, 42, 0.88) !important;
+    border: 1px solid rgba(148, 163, 184, 0.28) !important;
+    color: #e2e8f0 !important;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.56) !important;
+  }
+
+  html.is-app.dark:not(.webtt-dock-hidden) .lg-glass--dock button,
+  html.is-app.dark:not(.webtt-dock-hidden) .lg-glass--dock a {
+    color: #cbd5e1 !important;
+  }
+
+  html.is-app.webtt-dock-hidden .lg-dock-wrapper {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    transform: translate3d(-50%, 24px, 0) !important;
+  }
+}
+
+/* Tat transition gay loi bien mat fixed-layer khi chuyen Light / Dark */
+html.webtt-theme-switching,
+html.webtt-theme-switching body,
+html.webtt-theme-switching header.lg-glass--header,
+html.webtt-theme-switching .lg-dock-wrapper,
+html.webtt-theme-switching .lg-glass--dock,
+html.webtt-theme-switching #mobile-menu-panel {
+  transition: none !important;
+}
+
+/* 4. REDESIGN MENU 3 GACH (WEBSITE DIEN THOAI & APP) */
 #mobile-menu-panel .mobile-drawer-body {
   display: flex !important;
   flex-direction: column !important;
-  gap: 0.7rem !important;
+  gap: 0.65rem !important;
 }
 
 #mobile-menu-panel .mobile-drawer-body > * {
@@ -1417,173 +1532,176 @@ html.is-web main {
   margin-bottom: 0 !important;
 }
 
-/* Khoi nut chinh & hang gon hon, can doi chieu cao */
-#mobile-menu-panel .mobile-menu-link {
-  min-height: 44px !important;
-  border-radius: 13px !important;
-  font-size: 0.9rem !important;
+/* An han muc 7 hang dien thoai tren ca website & app */
+#mobile-menu-panel .webtt-brands-hidden,
+#mobile-menu-panel #mobile-menu-brands,
+#mobile-menu-panel [data-i18n="nav.brandsHeading"],
+#mobile-menu-panel [data-webtt-acc-toggle="brands"],
+#mobile-menu-panel #webtt-acc-panel-brands {
+  display: none !important;
 }
 
-#mobile-menu-panel .mobile-menu-controls {
+/* An tim kiem nhanh tren app */
+html.is-app #mobile-menu-panel #drawer-search-btn {
+  display: none !important;
+}
+
+/* An cac khung boc cu da bi rong sau khi sap xep lai */
+#mobile-menu-panel .webtt-emptied-wrap {
+  display: none !important;
+}
+
+/* Muc Dang nhap ngay duoi logo & ten */
+#mobile-menu-panel #mobile-account-toggle {
+  width: 100% !important;
+  min-height: 46px !important;
+  padding: 0 0.9rem !important;
+  border-radius: 14px !important;
   display: flex !important;
-  flex-direction: column !important;
-  gap: 0.55rem !important;
-  padding-top: 0.65rem !important;
-  border-top: 1px solid rgba(15, 23, 42, 0.08) !important;
-}
-
-html.dark #mobile-menu-panel .mobile-menu-controls {
-  border-top-color: rgba(148, 163, 184, 0.16) !important;
-}
-
-#mobile-menu-panel .mobile-menu-account-toggle,
-#mobile-menu-panel .mobile-menu-install-btn {
-  min-height: 44px !important;
-  border-radius: 13px !important;
-}
-
-/* Accordion dung chung cho Hang dien thoai & Ngon ngu (ap dung ca Web mobile & App) */
-#mobile-menu-panel .webtt-acc-wrap {
-  padding-top: 0 !important;
-  border-top: none !important;
-}
-
-#mobile-menu-panel .webtt-acc-wrap--brands {
-  padding-top: 0.65rem !important;
-  border-top: 1px solid rgba(15, 23, 42, 0.08) !important;
-}
-
-html.dark #mobile-menu-panel .webtt-acc-wrap--brands {
-  border-top-color: rgba(148, 163, 184, 0.16) !important;
-}
-
-#mobile-menu-panel .webtt-acc-toggle {
-  width: 100%;
-  min-height: 46px;
-  padding: 0 0.85rem;
-  border-radius: 14px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.65rem;
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: #0f172a;
-  background: rgba(255, 255, 255, 0.72);
-  border: 1px solid rgba(15, 23, 42, 0.07);
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 0.65rem !important;
+  font-size: 0.92rem !important;
+  font-weight: 700 !important;
+  color: #0f172a !important;
+  background: rgba(255, 255, 255, 0.78) !important;
+  border: 1px solid rgba(15, 23, 42, 0.08) !important;
+  box-shadow: 0 4px 14px -10px rgba(15, 23, 42, 0.16) !important;
   cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.14s ease;
 }
 
-html.dark #mobile-menu-panel .webtt-acc-toggle {
-  color: #f1f5f9;
-  background: rgba(15, 23, 42, 0.64);
-  border-color: rgba(96, 165, 250, 0.2);
+html.dark #mobile-menu-panel #mobile-account-toggle {
+  color: #f1f5f9 !important;
+  background: rgba(15, 23, 42, 0.74) !important;
+  border-color: rgba(96, 165, 250, 0.24) !important;
+  box-shadow: none !important;
 }
 
-#mobile-menu-panel .webtt-acc-toggle:active {
+#mobile-menu-panel #mobile-account-toggle:active {
   transform: scale(0.985);
 }
 
-#mobile-menu-panel .webtt-acc-toggle[aria-expanded="true"] {
-  border-color: rgba(37, 99, 235, 0.32);
-  background: rgba(239, 246, 255, 0.88);
+/* Hang 2 nut gon dat canh nhau: [ Icon Sang/Toi ] | [ VN / EN / CN ] */
+#mobile-menu-panel .webtt-compact-controls-row {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 0.55rem !important;
+  width: 100% !important;
 }
 
-html.dark #mobile-menu-panel .webtt-acc-toggle[aria-expanded="true"] {
-  border-color: rgba(96, 165, 250, 0.4);
-  background: rgba(30, 58, 138, 0.28);
+#mobile-menu-panel .webtt-compact-controls-row #drawer-theme-btn,
+#mobile-menu-panel .webtt-compact-controls-row .webtt-lang-compact-btn {
+  width: 100% !important;
+  min-height: 46px !important;
+  height: 46px !important;
+  padding: 0 0.75rem !important;
+  border-radius: 14px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: rgba(255, 255, 255, 0.78) !important;
+  border: 1px solid rgba(15, 23, 42, 0.08) !important;
+  box-shadow: 0 4px 14px -10px rgba(15, 23, 42, 0.14) !important;
+  color: #0f172a !important;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.14s ease;
 }
 
-#mobile-menu-panel .webtt-acc-left {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  min-width: 0;
+html.dark #mobile-menu-panel .webtt-compact-controls-row #drawer-theme-btn,
+html.dark #mobile-menu-panel .webtt-compact-controls-row .webtt-lang-compact-btn {
+  background: rgba(15, 23, 42, 0.74) !important;
+  border-color: rgba(96, 165, 250, 0.24) !important;
+  color: #f1f5f9 !important;
+  box-shadow: none !important;
 }
 
-#mobile-menu-panel .webtt-acc-left > span {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+#mobile-menu-panel .webtt-compact-controls-row #drawer-theme-btn:active,
+#mobile-menu-panel .webtt-compact-controls-row .webtt-lang-compact-btn:active {
+  transform: scale(0.96);
 }
 
-#mobile-menu-panel .webtt-acc-icon {
-  width: 18px;
-  height: 18px;
-  flex-shrink: 0;
-  color: #475569;
+/* Nut Sang / Toi: CHi giu icon mat troi / mat trang, an sach chu */
+#mobile-menu-panel #drawer-theme-btn {
+  gap: 0 !important;
+  font-size: 0 !important;
+  line-height: 0 !important;
 }
 
-html.dark #mobile-menu-panel .webtt-acc-icon {
-  color: #93c5fd;
+#mobile-menu-panel #drawer-theme-btn > *:not(svg):not(:has(svg)),
+#mobile-menu-panel #drawer-theme-btn span:not(:has(svg)) {
+  display: none !important;
 }
 
-#mobile-menu-panel .webtt-acc-right {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  flex-shrink: 0;
+#mobile-menu-panel #drawer-theme-btn svg {
+  width: 22px !important;
+  height: 22px !important;
+  display: block !important;
+  flex-shrink: 0 !important;
 }
 
-#mobile-menu-panel .webtt-acc-badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 26px;
-  height: 22px;
-  padding: 0 0.5rem;
-  border-radius: 999px;
-  font-size: 11px;
-  font-weight: 700;
-  color: #1d4ed8;
-  background: rgba(37, 99, 235, 0.12);
+/* Nut Ngon ngu: CHi giu ma VN / EN / CN (+ mui ten nho), bo chu "Ngon ngu" */
+#mobile-menu-panel .webtt-lang-compact-btn {
+  gap: 0.35rem !important;
 }
 
-html.dark #mobile-menu-panel .webtt-acc-badge {
-  color: #93c5fd;
-  background: rgba(59, 130, 246, 0.24);
+#mobile-menu-panel .webtt-lang-compact-btn[aria-expanded="true"] {
+  border-color: rgba(37, 99, 235, 0.35) !important;
+  background: rgba(239, 246, 255, 0.9) !important;
+  color: #1d4ed8 !important;
+}
+
+html.dark #mobile-menu-panel .webtt-lang-compact-btn[aria-expanded="true"] {
+  border-color: rgba(96, 165, 250, 0.45) !important;
+  background: rgba(30, 58, 138, 0.34) !important;
+  color: #93c5fd !important;
+}
+
+#mobile-menu-panel .webtt-lang-code-pill {
+  font-size: 0.88rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 1;
 }
 
 #mobile-menu-panel .webtt-acc-chevron {
-  width: 16px;
-  height: 16px;
+  width: 15px;
+  height: 15px;
   color: #64748b;
-  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 html.dark #mobile-menu-panel .webtt-acc-chevron {
   color: #94a3b8;
 }
 
-#mobile-menu-panel .webtt-acc-toggle[aria-expanded="true"] .webtt-acc-chevron {
+#mobile-menu-panel .webtt-lang-compact-btn[aria-expanded="true"] .webtt-acc-chevron {
   transform: rotate(180deg);
 }
 
-/* Hieu ung dong/mo muot bang grid-template-rows */
+/* Khung chon 3 ngon ngu xo rong full-width ben duoi hang 2 nut */
 #mobile-menu-panel .webtt-acc-panel {
   display: grid;
   grid-template-rows: 0fr;
   opacity: 0;
   visibility: hidden;
   transition:
-    grid-template-rows 0.26s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.2s ease,
-    margin-top 0.24s ease,
-    visibility 0s linear 0.26s;
-  margin-top: 0;
+    grid-template-rows 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.18s ease,
+    margin-top 0.2s ease,
+    visibility 0s linear 0.24s;
+  margin-top: -0.35rem !important;
 }
 
 #mobile-menu-panel .webtt-acc-panel.is-open {
   grid-template-rows: 1fr;
   opacity: 1;
   visibility: visible;
-  margin-top: 0.45rem;
+  margin-top: 0 !important;
   transition:
-    grid-template-rows 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.22s ease,
-    margin-top 0.24s ease,
+    grid-template-rows 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.2s ease,
+    margin-top 0.2s ease,
     visibility 0s linear 0s;
 }
 
@@ -1592,43 +1710,20 @@ html.dark #mobile-menu-panel .webtt-acc-chevron {
   min-height: 0;
 }
 
-/* Danh sach hang ben trong muc thu gon: gon gang & dep mat */
-#mobile-menu-panel .webtt-acc-inner .mobile-menu-brands-list {
-  display: flex !important;
-  flex-direction: column !important;
-  gap: 0.35rem !important;
-  padding: 0.1rem 0.1rem 0.15rem !important;
-}
-
-#mobile-menu-panel .webtt-acc-inner .mobile-menu-brands-list > button,
-#mobile-menu-panel .webtt-acc-inner .mobile-menu-brands-list > a {
-  min-height: 40px !important;
-  padding: 0.4rem 0.7rem !important;
-  border-radius: 12px !important;
-  font-size: 0.85rem !important;
-}
-
-/* Lam mem nen trang quanh logo OnePlus o che do Sang */
-html:not(.dark) #mobile-menu-panel .mobile-menu-brands-list img {
-  mix-blend-mode: multiply;
-  border-radius: 5px;
-}
-
-/* Danh sach ngon ngu ben trong muc thu gon (thay kieu VN EN CN trai ngang) */
 #mobile-menu-panel .webtt-acc-inner .mobile-language-options {
   display: flex !important;
   flex-direction: column !important;
-  gap: 0.32rem !important;
+  gap: 0.3rem !important;
   width: 100% !important;
   padding: 0.25rem !important;
-  border-radius: 13px !important;
-  background: rgba(241, 245, 249, 0.86) !important;
+  border-radius: 14px !important;
+  background: rgba(241, 245, 249, 0.92) !important;
   border: 1px solid rgba(15, 23, 42, 0.06) !important;
 }
 
 html.dark #mobile-menu-panel .webtt-acc-inner .mobile-language-options {
-  background: rgba(15, 23, 42, 0.78) !important;
-  border-color: rgba(96, 165, 250, 0.18) !important;
+  background: rgba(15, 23, 42, 0.82) !important;
+  border-color: rgba(96, 165, 250, 0.2) !important;
 }
 
 #mobile-menu-panel .webtt-acc-inner .mobile-language-options button[data-language-choice] {
@@ -1646,7 +1741,6 @@ html.dark #mobile-menu-panel .webtt-acc-inner .mobile-language-options {
   border: none !important;
   box-shadow: none !important;
   cursor: pointer;
-  transition: background-color 0.16s ease, color 0.16s ease !important;
 }
 
 html.dark #mobile-menu-panel .webtt-acc-inner .mobile-language-options button[data-language-choice] {
@@ -1657,7 +1751,7 @@ html.dark #mobile-menu-panel .webtt-acc-inner .mobile-language-options button[da
 #mobile-menu-panel .webtt-acc-inner .mobile-language-options button[data-language-choice].active,
 #mobile-menu-panel .webtt-acc-inner .mobile-language-options button[data-language-choice][aria-pressed="true"] {
   color: #1d4ed8 !important;
-  background: rgba(37, 99, 235, 0.12) !important;
+  background: rgba(37, 99, 235, 0.13) !important;
   font-weight: 700 !important;
 }
 
@@ -1672,7 +1766,6 @@ html.dark #mobile-menu-panel .webtt-acc-inner .mobile-language-options button[da
   font-size: 13px;
   font-weight: 800;
   opacity: 0;
-  transition: opacity 0.15s ease;
 }
 
 #mobile-menu-panel button[data-language-choice].is-active .webtt-lang-check,
@@ -1681,7 +1774,23 @@ html.dark #mobile-menu-panel .webtt-acc-inner .mobile-language-options button[da
   opacity: 1;
 }
 
-/* Chinh sach o phia duoi: gon, nhe nhang, khong dinh chu in hoa */
+/* Tim kiem nhanh tren Website mobile gon gang khi khong nam chung voi nut Sang/Toi */
+html:not(.is-app) #mobile-menu-panel #drawer-search-btn {
+  width: 100% !important;
+  min-height: 44px !important;
+  border-radius: 13px !important;
+  justify-content: flex-start !important;
+  padding: 0 0.9rem !important;
+}
+
+/* Lien ket dieu huong */
+#mobile-menu-panel .mobile-menu-link {
+  min-height: 44px !important;
+  border-radius: 13px !important;
+  font-size: 0.92rem !important;
+}
+
+/* Chinh sach gon gang o day */
 #mobile-menu-panel .mobile-drawer-legal {
   margin-top: auto !important;
   padding: 0.9rem 0.25rem 0.15rem !important;
@@ -1706,36 +1815,14 @@ html.dark #mobile-menu-panel .mobile-drawer-legal {
   font-size: 11.5px !important;
   font-weight: 500 !important;
   line-height: 1.35 !important;
-  letter-spacing: 0.005em !important;
   text-transform: none !important;
   text-decoration: none !important;
   white-space: nowrap !important;
   color: #64748b !important;
   background: transparent !important;
-  transition: color 0.16s ease, background-color 0.16s ease !important;
 }
 
 html.dark #mobile-menu-panel .mobile-drawer-legal-link {
   color: #94a3b8 !important;
 }
-
-#mobile-menu-panel .mobile-drawer-legal-link:hover,
-#mobile-menu-panel .mobile-drawer-legal-link:active {
-  color: #1d4ed8 !important;
-  background: rgba(37, 99, 235, 0.08) !important;
-}
-
-html.dark #mobile-menu-panel .mobile-drawer-legal-link:hover,
-html.dark #mobile-menu-panel .mobile-drawer-legal-link:active {
-  color: #93c5fd !important;
-  background: rgba(59, 130, 246, 0.16) !important;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  #mobile-menu-panel .webtt-acc-panel,
-  #mobile-menu-panel .webtt-acc-chevron,
-  #mobile-menu-panel .webtt-acc-toggle {
-    transition: none !important;
-  }
-}
-/* === WEB-TT DRAWER COMPACT ACCORDION END === */
+/* === WEB-TT V2 FIX & DRAWER REDESIGN END === */
