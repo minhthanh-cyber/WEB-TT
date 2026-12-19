@@ -234,3 +234,58 @@ header.lg-glass--header {
     animation: none;
   }
 }
+
+/* === WEB-TT SANTA HAT FIX START === */
+#home-brand-link {
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  overflow: visible !important;
+}
+
+#home-brand-link .santa-hat, header .santa-hat,
+#home-brand-link .xmas-hat, header .xmas-hat,
+#home-brand-link .noel-hat, header .noel-hat,
+#home-brand-link .logo-hat, header .logo-hat,
+#home-brand-link #santa-hat, header #santa-hat,
+#home-brand-link #xmas-hat, header #xmas-hat,
+#home-brand-link .tw-logo-hat-wrap, header .tw-logo-hat-wrap,
+#home-brand-link .tw-santa-hat, header .tw-santa-hat,
+#home-brand-link #santa-hat-red-idx-h, header #santa-hat-red-idx-h,
+#home-brand-link #santa-hat-fur-idx-h, header #santa-hat-fur-idx-h,
+#home-brand-link #santa-hat-red-idx-f, header #santa-hat-red-idx-f,
+#home-brand-link #santa-hat-fur-idx-f, header #santa-hat-fur-idx-f {
+  position: absolute !important;
+  top: -10px !important;
+  left: -8px !important;
+  right: auto !important;
+  bottom: auto !important;
+  width: 28px !important;
+  height: auto !important;
+  margin: 0 !important;
+  transform: rotate(-22deg) !important;
+  transform-origin: center center !important;
+  pointer-events: none !important;
+  z-index: 5 !important;
+  display: block !important;
+}
+
+@media (max-width: 767px) {
+  #home-brand-link .santa-hat, header .santa-hat,
+#home-brand-link .xmas-hat, header .xmas-hat,
+#home-brand-link .noel-hat, header .noel-hat,
+#home-brand-link .logo-hat, header .logo-hat,
+#home-brand-link #santa-hat, header #santa-hat,
+#home-brand-link #xmas-hat, header #xmas-hat,
+#home-brand-link .tw-logo-hat-wrap, header .tw-logo-hat-wrap,
+#home-brand-link .tw-santa-hat, header .tw-santa-hat,
+#home-brand-link #santa-hat-red-idx-h, header #santa-hat-red-idx-h,
+#home-brand-link #santa-hat-fur-idx-h, header #santa-hat-fur-idx-h,
+#home-brand-link #santa-hat-red-idx-f, header #santa-hat-red-idx-f,
+#home-brand-link #santa-hat-fur-idx-f, header #santa-hat-fur-idx-f {
+    top: -9px !important;
+    left: -7px !important;
+    width: 24px !important;
+  }
+}
+/* === WEB-TT SANTA HAT FIX END === */
