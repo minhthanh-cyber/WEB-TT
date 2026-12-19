@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="vi">
   <head>
-    <script src="js/ui-mode.js?v=5"></script>
+    <script src="js/ui-mode.js?v=14"></script>
     <meta charset="UTF-8" />
     <meta
       name="viewport"
@@ -12,6 +12,7 @@
       content="Tra cứu thông số kỹ thuật chi tiết, tin tức công nghệ và cập nhật giá tham khảo điện thoại tại thị trường Việt Nam."
     />
     <meta id="meta-theme-color" name="theme-color" content="#f8fafc" />
+    <link rel="manifest" href="/manifest.webmanifest" />
     <link
       rel="apple-touch-icon"
       sizes="180x180"
@@ -127,9 +128,14 @@
           extend: {
             fontFamily: {
               sans: [
-                '"SF Pro Display"',
-                "system-ui",
                 "-apple-system",
+                "BlinkMacSystemFont",
+                '"SF Pro Text"',
+                '"SF Pro Display"',
+                '"PingFang SC"',
+                '"Hiragino Sans GB"',
+                '"Noto Sans SC"',
+                "system-ui",
                 '"Segoe UI"',
                 "Roboto",
                 "sans-serif",
@@ -141,10 +147,10 @@
     </script>
 
     <!-- Liên kết tệp CSS hiệu ứng trong thư mục con -->
-    <link rel="stylesheet" href="css/style.css?v=2" />
-    <link rel="stylesheet" href="css/liquid-glass.css?v=1" />
-    <link rel="stylesheet" href="css/app-shell.css?v=3" />
-    <link rel="stylesheet" href="css/theme-effects.css?v=13" />
+    <link rel="stylesheet" href="css/style.css?v=14" />
+    <link rel="stylesheet" href="css/liquid-glass.css?v=14" />
+    <link rel="stylesheet" href="css/app-shell.css?v=14" />
+    <link rel="stylesheet" href="css/theme-effects.css?v=14" />
   </head>
 
   <body
@@ -1429,118 +1435,397 @@
       </div>
     </footer>
 
-    <template id="app-dock-template">
-      <div class="lg-dock-wrapper" id="liquidDockWrapper">
+    <!-- Thanh điều hướng đáy Apple iOS 27 Clear Liquid Glass & FLIP Morphing Popups -->
+    <div id="lg27Root" class="lg27-root" data-lg-lang="vi">
+      <div
+        id="lg27Scrim"
+        class="lg27-scrim"
+        aria-hidden="true"
+        data-i18n-aria-label="lg.aria.closePopup"
+      ></div>
+
+      <div
+        id="lg27PopupPositioner"
+        class="lg27-popup-positioner is-hidden"
+        aria-hidden="true"
+      >
+        <div
+          id="lg27PopupCard"
+          class="lg27-popup-card"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Tìm kiếm"
+        >
+          <!-- Popup View 1: Tìm kiếm nhanh -->
+          <div id="lg27SearchView" class="lg27-popup-view is-hidden">
+            <form id="lg27SearchForm" autocomplete="off">
+              <div class="lg27-search-field">
+                <svg
+                  class="lg27-search-icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="10.75" cy="10.75" r="6.5"></circle>
+                  <path d="m15.6 15.6 4.65 4.65"></path>
+                </svg>
+
+                <input
+                  id="lg27SearchInput"
+                  type="search"
+                  class="lg27-search-input"
+                  placeholder="Tìm điện thoại, chip, tin tức..."
+                  data-i18n-placeholder="search.placeholder"
+                  aria-label="Tìm kiếm"
+                  data-i18n-aria-label="search.title"
+                  autocomplete="off"
+                />
+
+                <button
+                  id="lg27SearchClear"
+                  type="button"
+                  class="lg27-search-clear is-hidden"
+                  aria-label="Xóa từ khóa tìm kiếm"
+                  data-i18n-aria-label="search.clear"
+                >
+                  <svg
+                    width="12"
+                    height="12"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.4"
+                    stroke-linecap="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M18 6 6 18M6 6l12 12"></path>
+                  </svg>
+                </button>
+              </div>
+
+              <div id="lg27QuickSection">
+                <p
+                  class="lg27-search-section-title"
+                  data-i18n="lg.quickChipsTitle"
+                >
+                  Gợi ý nhanh
+                </p>
+                <div id="lg27SearchChips" class="lg27-search-chips"></div>
+              </div>
+
+              <div
+                id="lg27SearchResults"
+                class="lg27-search-results is-hidden"
+                role="listbox"
+                data-i18n-aria-label="search.suggestions"
+              ></div>
+            </form>
+          </div>
+
+          <!-- Popup View 2: Menu cài đặt với bong bóng highlight phụ -->
+          <div id="lg27MenuView" class="lg27-popup-view is-hidden">
+            <div id="lg27MenuList" class="lg27-menu-list">
+              <div
+                id="lg27MenuRowBubble"
+                class="lg27-menu-row-bubble"
+                aria-hidden="true"
+              ></div>
+
+              <button
+                id="lg27MenuLoginBtn"
+                type="button"
+                class="lg27-menu-row lg27-menu-row--button"
+                data-lg-menu-row="0"
+                data-i18n-aria-label="account.label"
+              >
+                <span class="lg27-menu-row-left">
+                  <svg
+                    class="lg27-menu-row-icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.85"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <circle cx="12" cy="8" r="3.75"></circle>
+                    <path d="M4.75 19.75a7.25 7.25 0 0 1 14.5 0"></path>
+                  </svg>
+                  <span class="lg27-menu-row-title" data-i18n="account.label"
+                    >Đăng nhập</span
+                  >
+                </span>
+                <svg
+                  class="lg27-menu-chevron"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6"></path>
+                </svg>
+              </button>
+
+              <div class="lg27-menu-row" data-lg-menu-row="1">
+                <span class="lg27-menu-row-left">
+                  <svg
+                    class="lg27-menu-row-icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.85"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M20.5 14.3A8.5 8.5 0 1 1 9.7 3.5a6.8 6.8 0 0 0 10.8 10.8Z"
+                    ></path>
+                  </svg>
+                  <span class="lg27-menu-row-title" data-i18n="lg.darkMode"
+                    >Chế độ tối</span
+                  >
+                </span>
+
+                <button
+                  id="lg27ThemeSwitch"
+                  type="button"
+                  role="switch"
+                  aria-checked="false"
+                  class="lg27-ios-switch"
+                  data-i18n-aria-label="theme.toggle"
+                >
+                  <span class="lg27-ios-switch-thumb"></span>
+                </button>
+              </div>
+
+              <div class="lg27-menu-row" data-lg-menu-row="2">
+                <span class="lg27-menu-row-left">
+                  <svg
+                    class="lg27-menu-row-icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.85"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <circle cx="12" cy="12" r="8.75"></circle>
+                    <path d="M3.5 12h17"></path>
+                    <path
+                      d="M12 3.25c2.4 2.35 3.75 5.45 3.75 8.75S14.4 18.4 12 20.75C9.6 18.4 8.25 15.3 8.25 12S9.6 5.6 12 3.25Z"
+                    ></path>
+                  </svg>
+                  <span class="lg27-menu-row-title" data-i18n="language.label"
+                    >Ngôn ngữ</span
+                  >
+                </span>
+
+                <div
+                  class="lg27-lang-pills"
+                  role="group"
+                  data-i18n-aria-label="language.menuLabel"
+                >
+                  <button
+                    type="button"
+                    class="lg27-lang-pill is-selected"
+                    data-lg-lang-btn="vi"
+                    aria-pressed="true"
+                  >
+                    VN
+                  </button>
+                  <button
+                    type="button"
+                    class="lg27-lang-pill"
+                    data-lg-lang-btn="en"
+                    aria-pressed="false"
+                  >
+                    EN
+                  </button>
+                  <button
+                    type="button"
+                    class="lg27-lang-pill"
+                    data-lg-lang-btn="zh"
+                    aria-pressed="false"
+                  >
+                    CN
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg27-dock-shell">
         <nav
-          id="liquidNav"
-          class="glass-bar"
+          id="lg27DockBar"
+          class="lg27-dock-bar"
           aria-label="Điều hướng nhanh dưới đáy"
           data-i18n-aria-label="nav.bottomNavLabel"
         >
-          <div class="glass-bubble" id="liquidBubble" aria-hidden="true"></div>
+          <div
+            id="lg27DockBubble"
+            class="lg27-dock-bubble"
+            aria-hidden="true"
+          ></div>
 
           <button
             type="button"
-            class="tab-item is-active"
-            data-tab-index="0"
-            data-liquid-action="home"
-            aria-label="Trang chủ"
-            data-i18n-aria-label="nav.home"
+            class="lg27-tab is-active"
+            data-lg-tab="home"
+            data-lg-index="0"
             aria-current="page"
+            data-i18n-aria-label="nav.home"
           >
             <svg
-              aria-hidden="true"
+              class="lg27-tab-icon"
               viewBox="0 0 24 24"
-              width="21"
-              height="21"
               fill="none"
               stroke="currentColor"
-              stroke-width="2.1"
+              stroke-width="1.85"
               stroke-linecap="round"
               stroke-linejoin="round"
+              aria-hidden="true"
             >
-              <path d="m3 10.5 9-7 9 7"></path>
-              <path d="M5 9.5V20h14V9.5"></path>
+              <path d="M3.5 10.6 12 3.75l8.5 6.85"></path>
+              <path
+                d="M5.75 9.25V19.5a1.25 1.25 0 0 0 1.25 1.25h10a1.25 1.25 0 0 0 1.25-1.25V9.25"
+              ></path>
+              <path
+                d="M9.75 20.75v-5.5a1 1 0 0 1 1-1h2.5a1 1 0 0 1 1 1v5.5"
+              ></path>
             </svg>
+            <span class="lg27-tab-label" data-i18n="nav.home">Trang chủ</span>
           </button>
 
           <button
             type="button"
-            class="tab-item"
-            data-tab-index="1"
-            data-liquid-action="products"
-            aria-label="Sản phẩm"
+            class="lg27-tab"
+            data-lg-tab="phones"
+            data-lg-index="1"
             data-i18n-aria-label="nav.phones"
           >
             <svg
-              aria-hidden="true"
+              class="lg27-tab-icon"
               viewBox="0 0 24 24"
-              width="21"
-              height="21"
               fill="none"
               stroke="currentColor"
-              stroke-width="2.1"
+              stroke-width="1.85"
               stroke-linecap="round"
               stroke-linejoin="round"
+              aria-hidden="true"
             >
-              <rect x="3.5" y="3.5" width="7" height="7" rx="2"></rect>
-              <rect x="13.5" y="3.5" width="7" height="7" rx="2"></rect>
-              <rect x="3.5" y="13.5" width="7" height="7" rx="2"></rect>
-              <rect x="13.5" y="13.5" width="7" height="7" rx="2"></rect>
+              <rect x="6.5" y="2.75" width="11" height="18.5" rx="2.6"></rect>
+              <path d="M10.5 5.5h3"></path>
+              <circle
+                cx="12"
+                cy="18.25"
+                r="0.85"
+                fill="currentColor"
+                stroke="none"
+              ></circle>
             </svg>
+            <span class="lg27-tab-label" data-i18n="nav.phones"
+              >Điện thoại</span
+            >
           </button>
 
           <button
             type="button"
-            class="tab-item"
-            data-tab-index="2"
-            data-liquid-action="search"
-            aria-label="Tìm kiếm"
+            class="lg27-tab"
+            data-lg-tab="news"
+            data-lg-index="2"
+            data-i18n-aria-label="nav.news"
+          >
+            <svg
+              class="lg27-tab-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path
+                d="M4.25 5.5A1.75 1.75 0 0 1 6 3.75h10.5A1.75 1.75 0 0 1 18.25 5.5v13a1.75 1.75 0 0 0 1.75 1.75H6.25a2 2 0 0 1-2-2V5.5Z"
+              ></path>
+              <path
+                d="M18.25 8.75h1.5A1.25 1.25 0 0 1 21 10v8.5a1.75 1.75 0 0 1-1.75 1.75"
+              ></path>
+              <path d="M8 8.25h6.5"></path>
+              <path d="M8 12h6.5"></path>
+              <path d="M8 15.75h4.25"></path>
+            </svg>
+            <span class="lg27-tab-label" data-i18n="nav.news">Tin tức</span>
+          </button>
+
+          <button
+            type="button"
+            class="lg27-tab"
+            data-lg-tab="search"
+            data-lg-index="3"
+            aria-haspopup="dialog"
+            aria-expanded="false"
             data-i18n-aria-label="search.title"
           >
             <svg
-              aria-hidden="true"
+              class="lg27-tab-icon"
               viewBox="0 0 24 24"
-              width="21"
-              height="21"
               fill="none"
               stroke="currentColor"
-              stroke-width="2.1"
+              stroke-width="1.85"
               stroke-linecap="round"
               stroke-linejoin="round"
+              aria-hidden="true"
             >
-              <circle cx="11" cy="11" r="7"></circle>
-              <path d="m20 20-4.2-4.2"></path>
+              <circle cx="10.75" cy="10.75" r="6.5"></circle>
+              <path d="m15.6 15.6 4.65 4.65"></path>
             </svg>
+            <span class="lg27-tab-label" data-i18n="search.title"
+              >Tìm kiếm</span
+            >
           </button>
 
           <button
             type="button"
-            class="tab-item"
-            data-tab-index="3"
-            data-liquid-action="menu"
-            aria-label="Menu"
-            data-i18n-aria-label="nav.openMenu"
+            class="lg27-tab"
+            data-lg-tab="menu"
+            data-lg-index="4"
+            aria-haspopup="dialog"
+            aria-expanded="false"
+            data-i18n-aria-label="nav.menuShort"
           >
             <svg
-              aria-hidden="true"
+              class="lg27-tab-icon"
               viewBox="0 0 24 24"
-              width="21"
-              height="21"
               fill="none"
               stroke="currentColor"
-              stroke-width="2.1"
+              stroke-width="1.85"
               stroke-linecap="round"
               stroke-linejoin="round"
+              aria-hidden="true"
             >
-              <path d="M4 7h16"></path>
-              <path d="M4 12h16"></path>
-              <path d="M4 17h16"></path>
+              <circle cx="6.25" cy="6.25" r="2.25"></circle>
+              <circle cx="17.75" cy="6.25" r="2.25"></circle>
+              <circle cx="6.25" cy="17.75" r="2.25"></circle>
+              <circle cx="17.75" cy="17.75" r="2.25"></circle>
             </svg>
+            <span class="lg27-tab-label" data-i18n="nav.menuShort">Menu</span>
           </button>
         </nav>
       </div>
-    </template>
+    </div>
 
     <!-- Popup hướng dẫn cài đặt ứng dụng (iOS Safari / trình duyệt di động) -->
     <div
@@ -1600,8 +1885,9 @@
       </div>
     </div>
 
-    <script src="js/security.js?v=1"></script>
-    <script src="js/app.js?v=9"></script>
+    <script src="js/security.js?v=14"></script>
+    <script src="js/app.js?v=14"></script>
+    <script src="js/liquid-glass.js?v=14"></script>
     <script src="js/legal-pages.js"></script>
 
     <!-- Popup Thông báo khi bấm vào tên / logo hãng điện thoại -->

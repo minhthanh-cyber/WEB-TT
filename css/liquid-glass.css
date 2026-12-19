@@ -372,3 +372,721 @@ html.dark .lg-nav-link.active {
     animation-duration: 0.01ms;
   }
 }
+
+/* ==========================================================================
+   APPLE iOS 27 CLEAR LIQUID GLASS 5-TAB BOTTOM DOCK & FLIP MORPHING POPUPS
+   Light & Dark Mode • 1px Specular Rim • 100% GPU Composited
+   ========================================================================== */
+
+:root {
+  --lg27-font-stack:
+    -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+    "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Inter", system-ui,
+    sans-serif;
+
+  /* Light Mode — Clear Liquid Glass Formula */
+  --lg27-clear-dock-bg: rgba(255, 255, 255, 0.52);
+  --lg27-clear-bubble-bg: rgba(255, 255, 255, 0.72);
+  --lg27-clear-popup-bg: rgba(250, 251, 255, 0.82);
+
+  /* 1px Specular Mirror Rim (Top & Bottom via inset box-shadow) */
+  --lg27-clear-dock-rim:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.94),
+    inset 0 -1px 0 0 rgba(255, 255, 255, 0.52),
+    inset 0 0 0 0.5px rgba(15, 23, 42, 0.085),
+    0 14px 34px -8px rgba(15, 23, 42, 0.18),
+    0 4px 12px -2px rgba(15, 23, 42, 0.07);
+
+  --lg27-clear-bubble-rim:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.98),
+    inset 0 -1px 0 0 rgba(15, 23, 42, 0.06),
+    0 3px 10px -2px rgba(15, 23, 42, 0.12);
+
+  --lg27-clear-popup-rim:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.96),
+    inset 0 -1px 0 0 rgba(255, 255, 255, 0.54),
+    inset 0 0 0 0.5px rgba(15, 23, 42, 0.085),
+    0 24px 56px -12px rgba(15, 23, 42, 0.24),
+    0 6px 18px -4px rgba(15, 23, 42, 0.08);
+
+  --lg27-text-primary: #0f172a;
+  --lg27-text-muted: rgba(15, 23, 42, 0.58);
+  --lg27-accent: #007aff;
+  --lg27-row-hover-bg: rgba(15, 23, 42, 0.06);
+  --lg27-field-bg: rgba(15, 23, 42, 0.055);
+  --lg27-chip-bg: rgba(15, 23, 42, 0.06);
+  --lg27-chip-hover-bg: rgba(0, 122, 255, 0.14);
+  --lg27-divider: rgba(15, 23, 42, 0.075);
+  --lg27-scrim-bg: rgba(15, 23, 42, 0.18);
+  --lg27-switch-off: rgba(120, 120, 128, 0.26);
+  --lg27-pill-group-bg: rgba(15, 23, 42, 0.065);
+  --lg27-pill-active-bg: rgba(255, 255, 255, 0.94);
+}
+
+html.dark {
+  /* Dark Mode — Clear Liquid Glass Formula */
+  --lg27-clear-dock-bg: rgba(26, 28, 34, 0.56);
+  --lg27-clear-bubble-bg: rgba(255, 255, 255, 0.16);
+  --lg27-clear-popup-bg: rgba(28, 30, 38, 0.80);
+
+  --lg27-clear-dock-rim:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.34),
+    inset 0 -1px 0 0 rgba(255, 255, 255, 0.12),
+    inset 0 0 0 0.5px rgba(255, 255, 255, 0.085),
+    0 18px 40px -8px rgba(0, 0, 0, 0.68),
+    0 4px 14px -2px rgba(0, 0, 0, 0.44);
+
+  --lg27-clear-bubble-rim:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.52),
+    inset 0 -1px 0 0 rgba(255, 255, 255, 0.14),
+    0 4px 12px -2px rgba(0, 0, 0, 0.38);
+
+  --lg27-clear-popup-rim:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.34),
+    inset 0 -1px 0 0 rgba(255, 255, 255, 0.11),
+    inset 0 0 0 0.5px rgba(255, 255, 255, 0.085),
+    0 26px 60px -12px rgba(0, 0, 0, 0.74),
+    0 8px 22px -4px rgba(0, 0, 0, 0.48);
+
+  --lg27-text-primary: #f8fafc;
+  --lg27-text-muted: rgba(248, 250, 252, 0.62);
+  --lg27-accent: #0a84ff;
+  --lg27-row-hover-bg: rgba(255, 255, 255, 0.09);
+  --lg27-field-bg: rgba(255, 255, 255, 0.085);
+  --lg27-chip-bg: rgba(255, 255, 255, 0.085);
+  --lg27-chip-hover-bg: rgba(10, 132, 255, 0.24);
+  --lg27-divider: rgba(255, 255, 255, 0.085);
+  --lg27-scrim-bg: rgba(2, 6, 23, 0.42);
+  --lg27-switch-off: rgba(120, 120, 128, 0.38);
+  --lg27-pill-group-bg: rgba(255, 255, 255, 0.085);
+  --lg27-pill-active-bg: rgba(255, 255, 255, 0.22);
+}
+
+.lg27-root {
+  font-family: var(--lg27-font-stack);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Backdrop Scrim behind Morphing Popups */
+.lg27-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 54;
+  background: var(--lg27-scrim-bg);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity;
+}
+
+.lg27-scrim.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Bottom Dock Shell (54px tall, 999px pill, max-width 440px) */
+.lg27-dock-shell {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  z-index: 56;
+  width: calc(100% - 20px);
+  max-width: 440px;
+  margin-inline: auto;
+  pointer-events: none;
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition:
+    opacity 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+}
+
+/* Smoothly hide dock when full-screen dialogs (Specs, Account, Notice, etc.) open */
+.lg27-root.is-occluded .lg27-dock-shell {
+  opacity: 0;
+  pointer-events: none !important;
+  transform: translate3d(0, 24px, 0);
+}
+
+.lg27-root.is-occluded .lg27-dock-bar {
+  pointer-events: none !important;
+}
+
+.lg27-dock-bar {
+  position: relative;
+  isolation: isolate;
+  pointer-events: auto;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: center;
+  width: 100%;
+  height: 54px;
+  padding: 3.5px;
+  border-radius: 999px;
+  background: var(--lg27-clear-dock-bg);
+  box-shadow: var(--lg27-clear-dock-rim);
+  -webkit-backdrop-filter: blur(22px) saturate(190%);
+  backdrop-filter: blur(22px) saturate(190%);
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.lg27-dock-bubble {
+  position: absolute;
+  top: 3.5px;
+  left: 0;
+  z-index: 1;
+  width: calc((100% - 7px) / 5);
+  height: calc(100% - 7px);
+  border-radius: 999px;
+  pointer-events: none;
+  background: var(--lg27-clear-bubble-bg);
+  box-shadow: var(--lg27-clear-bubble-rim);
+  transform-origin: 50% 50%;
+  transform: translate3d(3.5px, 0, 0) scale3d(1, 1, 1);
+  will-change: transform;
+}
+
+.lg27-tab {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2.5px;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  padding: 0 2px;
+  margin: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--lg27-text-muted);
+  font-family: inherit;
+  cursor: pointer;
+  outline: none;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 160ms ease;
+}
+
+.lg27-tab:not(:disabled):active {
+  transform: none !important;
+}
+
+.lg27-tab:focus-visible {
+  box-shadow: inset 0 0 0 1.5px var(--lg27-accent);
+}
+
+.lg27-tab.is-active,
+.lg27-tab.is-magnet {
+  color: var(--lg27-text-primary);
+}
+
+.lg27-tab.is-active .lg27-tab-icon {
+  color: var(--lg27-accent);
+}
+
+.lg27-tab-icon {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+  pointer-events: none;
+  transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+  transition:
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 160ms ease;
+  will-change: transform;
+}
+
+.lg27-tab.is-magnet .lg27-tab-icon {
+  transform: translate3d(0, -0.5px, 0) scale3d(1.08, 1.08, 1);
+}
+
+.lg27-tab-label {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  line-height: 1.15;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  pointer-events: none;
+}
+
+/* CJK / Simplified Chinese typography refinement */
+html[lang="zh-CN"] .lg27-tab-label,
+html[lang="zh"] .lg27-tab-label,
+.lg27-root[data-lg-lang="zh"] .lg27-tab-label {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+@media (max-width: 374px) {
+  .lg27-dock-shell,
+  .lg27-popup-positioner {
+    width: calc(100% - 14px);
+  }
+
+  .lg27-tab-label {
+    font-size: 10px;
+  }
+
+  html[lang="zh-CN"] .lg27-tab-label,
+  .lg27-root[data-lg-lang="zh"] .lg27-tab-label {
+    font-size: 10.5px;
+  }
+}
+
+/* ==========================================================================
+   FLIP MORPHING POPUP SHELL (SEARCH & MENU)
+   ========================================================================== */
+.lg27-popup-positioner {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+  z-index: 55;
+  width: calc(100% - 20px);
+  max-width: 440px;
+  margin-inline: auto;
+  pointer-events: none;
+}
+
+.lg27-popup-positioner.is-hidden {
+  visibility: hidden;
+  pointer-events: none !important;
+}
+
+.lg27-popup-card {
+  position: relative;
+  width: 100%;
+  border-radius: 26px;
+  padding: 14px;
+  background: var(--lg27-clear-popup-bg);
+  box-shadow: var(--lg27-clear-popup-rim);
+  -webkit-backdrop-filter: blur(22px) saturate(190%);
+  backdrop-filter: blur(22px) saturate(190%);
+  color: var(--lg27-text-primary);
+  transform-origin: 50% 50%;
+  transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+  opacity: 0;
+  pointer-events: auto;
+  will-change: transform, opacity;
+}
+
+.lg27-popup-card.is-closing {
+  pointer-events: none !important;
+}
+
+.lg27-popup-view.is-hidden {
+  display: none !important;
+}
+
+/* Search Popup View */
+.lg27-search-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  padding: 0 12px;
+  border-radius: 15px;
+  background: var(--lg27-field-bg);
+  box-shadow: inset 0 0 0 0.5px var(--lg27-divider);
+}
+
+.lg27-search-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  color: var(--lg27-text-muted);
+}
+
+.lg27-search-input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--lg27-text-primary);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.lg27-search-input::placeholder {
+  color: var(--lg27-text-muted);
+}
+
+.lg27-search-clear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--lg27-chip-bg);
+  color: var(--lg27-text-muted);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.lg27-search-clear.is-hidden {
+  display: none !important;
+}
+
+.lg27-search-clear:hover {
+  color: var(--lg27-text-primary);
+}
+
+.lg27-search-section-title {
+  margin: 11px 4px 8px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--lg27-text-muted);
+}
+
+.lg27-search-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.lg27-search-chip {
+  display: inline-flex;
+  align-items: center;
+  height: 31px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--lg27-chip-bg);
+  color: var(--lg27-text-primary);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease,
+    transform 130ms ease;
+}
+
+.lg27-search-chip:hover {
+  background: var(--lg27-chip-hover-bg);
+  color: var(--lg27-accent);
+}
+
+/* Live Search Product Results inside Morphing Popup */
+.lg27-search-results {
+  margin-top: 10px;
+  max-height: min(46dvh, 290px);
+  overflow-y: auto;
+  overscroll-contain: contain;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.lg27-search-results.is-hidden {
+  display: none !important;
+}
+
+.lg27-search-result-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 7px 9px;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  color: var(--lg27-text-primary);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.lg27-search-result-item:hover {
+  background: var(--lg27-row-hover-bg);
+}
+
+.lg27-search-result-thumb {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  object-fit: contain;
+  background: rgba(255, 255, 255, 0.85);
+  padding: 2px;
+  flex-shrink: 0;
+}
+
+html.dark .lg27-search-result-thumb {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.lg27-search-result-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.lg27-search-result-name {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lg27-search-result-name mark {
+  background: transparent;
+  color: var(--lg27-accent);
+  font-weight: 700;
+}
+
+.lg27-search-result-sub {
+  display: block;
+  margin-top: 1px;
+  font-size: 11.5px;
+  color: var(--lg27-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lg27-search-result-price {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--lg27-accent);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.lg27-search-empty {
+  padding: 12px 6px 4px;
+  font-size: 13px;
+  color: var(--lg27-text-muted);
+  text-align: center;
+}
+
+.lg27-search-view-all {
+  margin-top: 6px;
+  width: 100%;
+  height: 36px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--lg27-chip-hover-bg);
+  color: var(--lg27-accent);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Menu Popup View (with Secondary Gliding Row Highlight Bubble) */
+.lg27-menu-list {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.lg27-menu-row-bubble {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 0;
+  height: 48px;
+  border-radius: 16px;
+  background: var(--lg27-row-hover-bg);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.28);
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(0, 0, 0);
+  transition:
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 160ms ease;
+  will-change: transform, opacity;
+}
+
+.lg27-menu-row {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 48px;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 16px;
+  background: transparent;
+  color: var(--lg27-text-primary);
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 500;
+  text-align: left;
+}
+
+.lg27-menu-row--button {
+  width: 100%;
+  cursor: pointer;
+}
+
+.lg27-menu-row--button:not(:disabled):active {
+  transform: scale(0.99);
+}
+
+.lg27-menu-row-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.lg27-menu-row-icon {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+  color: var(--lg27-accent);
+}
+
+.lg27-menu-row-title {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lg27-menu-chevron {
+  width: 16px;
+  height: 16px;
+  color: var(--lg27-text-muted);
+  flex-shrink: 0;
+}
+
+/* Authentic iOS 27 Toggle Switch */
+.lg27-ios-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 48px;
+  height: 28px;
+  padding: 2px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--lg27-switch-off);
+  cursor: pointer;
+  flex-shrink: 0;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 200ms ease;
+}
+
+.lg27-ios-switch:not(:disabled):active {
+  transform: none !important;
+}
+
+.lg27-ios-switch[aria-checked="true"] {
+  background: #34c759;
+}
+
+.lg27-ios-switch-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.22),
+    0 0 0 0.5px rgba(0, 0, 0, 0.06);
+  transform: translate3d(0, 0, 0);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.lg27-ios-switch[aria-checked="true"] .lg27-ios-switch-thumb {
+  transform: translate3d(20px, 0, 0);
+}
+
+/* Segmented Language Pills (VN / EN / CN) */
+.lg27-lang-pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--lg27-pill-group-bg);
+  flex-shrink: 0;
+}
+
+.lg27-lang-pill {
+  height: 26px;
+  min-width: 36px;
+  padding: 0 9px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--lg27-text-muted);
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.lg27-lang-pill.is-selected {
+  background: var(--lg27-pill-active-bg);
+  color: var(--lg27-text-primary);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+@supports not (
+  (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
+) {
+  .lg27-dock-bar {
+    background: rgba(255, 255, 255, 0.94);
+  }
+
+  .lg27-popup-card {
+    background: rgba(250, 251, 255, 0.97);
+  }
+
+  html.dark .lg27-dock-bar,
+  html.dark .lg27-popup-card {
+    background: rgba(26, 28, 34, 0.95);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lg27-scrim,
+  .lg27-dock-shell,
+  .lg27-tab-icon,
+  .lg27-menu-row-bubble,
+  .lg27-ios-switch,
+  .lg27-ios-switch-thumb,
+  .lg27-search-chip {
+    transition-duration: 0.01ms !important;
+  }
+}

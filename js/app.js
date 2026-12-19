@@ -83,11 +83,14 @@ const TRANSLATIONS = {
     "account.label": "Đăng nhập",
     "account.updating": "Tính năng tài khoản đang được cập nhật.",
     "account.close": "Đóng",
+    "lg.darkMode": "Chế độ tối",
+    "lg.quickChipsTitle": "Gợi ý nhanh",
+    "lg.aria.closePopup": "Đóng hộp thoại đang mở",
     "search.open": "Mở tìm kiếm",
     "search.close": "Đóng tìm kiếm",
     "search.clear": "Xóa từ khóa tìm kiếm",
     "search.title": "Tìm kiếm",
-    "search.placeholder": "Tìm kiếm điện thoại, hãng sản xuất...",
+    "search.placeholder": "Tìm điện thoại, chip, tin tức...",
     "search.hint": "Kết quả được lọc trực tiếp trên danh sách sản phẩm.",
     "search.quickLinks": "Liên kết nhanh",
     "search.quickBrands": "Liên kết nhanh",
@@ -268,14 +271,17 @@ const TRANSLATIONS = {
     "language.toggle": "Change language",
     "language.label": "Language",
     "language.menuLabel": "Choose a language",
-    "account.label": "Login",
+    "account.label": "Sign in",
     "account.updating": "Account features are being updated.",
     "account.close": "Close",
+    "lg.darkMode": "Dark Mode",
+    "lg.quickChipsTitle": "Quick suggestions",
+    "lg.aria.closePopup": "Close active popup",
     "search.open": "Open search",
     "search.close": "Close search",
     "search.clear": "Clear search",
     "search.title": "Search",
-    "search.placeholder": "Search phones, brands...",
+    "search.placeholder": "Search phones, chips, news...",
     "search.hint": "Results are filtered directly in the product list.",
     "search.quickLinks": "Quick Links",
     "search.quickBrands": "Quick Links",
@@ -459,11 +465,14 @@ const TRANSLATIONS = {
     "account.label": "登录",
     "account.updating": "账户功能正在更新中。",
     "account.close": "关闭",
+    "lg.darkMode": "深色模式",
+    "lg.quickChipsTitle": "热门搜索",
+    "lg.aria.closePopup": "关闭当前弹窗",
     "search.open": "打开搜索",
     "search.close": "关闭搜索",
     "search.clear": "清除搜索内容",
     "search.title": "搜索",
-    "search.placeholder": "搜索手机、品牌...",
+    "search.placeholder": "搜索手机、芯片、资讯...",
     "search.hint": "搜索结果会直接在产品列表中筛选。",
     "search.quickLinks": "快速链接",
     "search.quickBrands": "快速链接",
@@ -2296,6 +2305,9 @@ function syncOverlayScrollLock() {
   document
     .getElementById("liquidDockWrapper")
     ?.classList.toggle("is-dock-hidden", anyOpen);
+  if (typeof window.setLiquidDockOccluded === "function") {
+    window.setLiquidDockOccluded(anyOpen);
+  }
 }
 
 let dockScrollLockUntil = 0;
@@ -2316,6 +2328,17 @@ function isAppModeActive() {
 }
 
 function syncMobileBottomNav(overrideKey = "") {
+  if (typeof window.setLiquidNavActiveView === "function") {
+    const viewForDock =
+      overrideKey === "products" || overrideKey === "phones"
+        ? "phones"
+        : overrideKey === "news"
+          ? "news"
+          : overrideKey === "home"
+            ? "home"
+            : currentView;
+    window.setLiquidNavActiveView(viewForDock);
+  }
   if (!isAppModeActive()) return;
 
   const keyToIndex = {
@@ -2503,6 +2526,9 @@ function setLanguage(language) {
   );
   renderHero();
   renderNewsPage();
+  if (typeof window.onLiquidGlassLangChange === "function") {
+    window.onLiquidGlassLangChange(currentLanguage);
+  }
   if (
     currentDetailProductId &&
     !document.getElementById("detail-modal")?.classList.contains("hidden")
@@ -3162,6 +3188,9 @@ function applyThemePreference() {
     metaThemeColor.setAttribute("content", isDark ? "#020617" : "#f8fafc");
   }
   updateThemeButton();
+  if (typeof window.onLiquidGlassThemeChange === "function") {
+    window.onLiquidGlassThemeChange(isDark);
+  }
 }
 
 function initTheme() {
@@ -3256,8 +3285,8 @@ function selectBrandWithNotice(brand, options = {}) {
   resetAllSeriesFilters();
   selectedBrand = targetBrand;
 
-  if (currentView === "blank") {
-    switchView("home", false);
+  if (currentView !== "phones") {
+    switchView("phones", false);
   }
 
   renderBrandButtons();
@@ -6640,676 +6669,123 @@ document.addEventListener("DOMContentLoaded", initApp);
   }
 })();
 // === WEB-TT STABLE LITE V11 JS END ===
-// === WEB-TT IOS 27 POPUP & BUBBLE V13 START ===
-try {
+// === WEB-TT CLEAR LIQUID GLASS iOS 27 BRIDGE ===
+window.WebTTBridge = {
+  getLanguage() {
+    return currentLanguage || "vi";
+  },
+  setLanguage(nextLang) {
+    if (typeof setLanguage === "function") {
+      setLanguage(nextLang);
+    }
+  },
+  translate(key, values = {}) {
+    return typeof t === "function" ? t(key, values) : key;
+  },
+  toggleTheme() {
+    const isDark = document.documentElement.classList.contains("dark");
+    themePreference = isDark ? "light" : "dark";
+    try {
+      localStorage.setItem("theme", themePreference);
+    } catch (_) {}
+    applyThemePreference();
+  },
+  openAccount() {
+    const btn = document.getElementById("account-toggle");
+    if (btn) {
+      btn.click();
+    }
+  },
+  navigateView(targetView) {
+    closeTransientLayers();
+    if (targetView === "home") {
+      selectedBrand = "ALL";
+      resetAllSeriesFilters();
+      selectedSort = "featured";
+      searchQuery = "";
+      const searchInput = document.getElementById("search-input");
+      if (searchInput) searchInput.value = "";
+      const lgSearchInput = document.getElementById("lg27SearchInput");
+      if (lgSearchInput) lgSearchInput.value = "";
+      const sortFilter = document.getElementById("sort-select");
+      if (sortFilter) sortFilter.value = "DEFAULT";
+      renderBrandButtons();
+      renderMobileDrawerBrands();
+      renderProducts();
+      switchView("home", true);
+      return;
+    }
+    if (targetView === "phones" || targetView === "news") {
+      switchView(targetView, true);
+    }
+  },
+  queryProducts(rawQuery) {
+    const q = String(rawQuery || "").trim();
+    const normalizedQuery = normalizeSearchText(q);
+    if (!normalizedQuery) {
+      return {
+        total: 0,
+        items: [],
+        emptyText: t("search.noSuggestions"),
+        viewAllText: "",
+      };
+    }
+    if (searchProductIndex.length !== allProducts.length) {
+      refreshSearchProductIndex();
+    }
+    const matches = searchProductIndex
+      .map((entry) => ({
+        entry,
+        score: getProductSearchScore(entry, normalizedQuery),
+      }))
+      .filter((m) => m.score >= 0)
+      .sort((a, b) => b.score - a.score);
 
-(function () {
-  if (window.__WEB_TT_IOS27_V13__) return;
-  window.__WEB_TT_IOS27_V13__ = true;
-  var isMobile = function () { return window.innerWidth <= 767; };
-
-  var scrim = document.getElementById("ios27PopupScrim");
-  var popup = document.getElementById("ios27Popup");
-  if (!scrim) { scrim = document.createElement("div"); scrim.id = "ios27PopupScrim"; document.body.appendChild(scrim); }
-  if (!popup) {
-    popup = document.createElement("section"); popup.id = "ios27Popup"; popup.setAttribute("aria-hidden","true");
-    popup.innerHTML = '<div class="ios27-pop-head"><span id="ios27PopTitle">Thư mục</span><button type="button" class="ios27-pop-close" id="ios27PopClose" aria-label="Đóng">✕</button></div><div class="ios27-pop-body" id="ios27PopBody"><div class="ios27-pop-bubble" id="ios27PopBubble"></div><div class="ios27-pop-grid" id="ios27PopGrid"></div></div>';
-    document.body.appendChild(popup);
-  }
-  var titleEl = document.getElementById("ios27PopTitle");
-  var bodyEl  = document.getElementById("ios27PopBody");
-  var gridEl  = document.getElementById("ios27PopGrid");
-  var bubEl   = document.getElementById("ios27PopBubble");
-  var closeEl = document.getElementById("ios27PopClose");
-
-  var st = { open:false, vis:false, x:0, y:0, tx:0, ty:0, vx:0, vy:0, s:0.3, ts:0.3, vs:0, op:0, w:290, h:180 };
-  var ib = { active:false, x:0, y:0, tx:0, ty:0, vx:0, vy:0, w:80, h:40, tw:80, th:40, vw:0, vh:0, op:0, top:0 };
-
-  function closePop() {
-    st.open = false; st.ts = 0.25; st.vs = -2.2;
-    popup.classList.remove("is-open"); popup.setAttribute("aria-hidden","true");
-    scrim.classList.remove("is-open"); ib.top = 0;
-  }
-  scrim.addEventListener("click", closePop);
-  closeEl.addEventListener("click", closePop);
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closePop(); });
-
-  popup.addEventListener("pointermove", function (e) {
-    var r = popup.getBoundingClientRect();
-    popup.style.setProperty("--gx", (e.clientX - r.left) + "px");
-    popup.style.setProperty("--gy", (e.clientY - r.top) + "px");
-    popup.style.setProperty("--go", "1");
-  });
-  popup.addEventListener("pointerleave", function () { popup.style.setProperty("--go","0"); ib.top = 0; });
-
-  function collectItems(card) {
-    var links = Array.prototype.slice.call(card.querySelectorAll("a[href], button[data-href]"));
-    var items = links.slice(0, 6).map(function (el) {
-      return { label: (el.textContent || el.getAttribute("aria-label") || "Mục").trim().slice(0,26), href: el.getAttribute("href") || "#" };
+    const visible = matches.slice(0, 6).map(({ entry }) => {
+      const specText = entry.description
+        ? translateProductText(entry.description)
+        : entry.storage.join(" / ");
+      const priceText = entry.price ? formatPriceByLang(entry.price) : "";
+      const nameQuery = entry.normalizedName.includes(normalizedQuery)
+        ? q
+        : entry.aliases.find((alias) => entry.normalizedName.includes(alias)) ||
+          q;
+      const subText = [entry.brand, entry.storage.join(" / "), specText]
+        .filter(Boolean)
+        .join(" • ");
+      return {
+        id: String(entry.id),
+        image: entry.image || fallbackPhoneSvg,
+        highlightedNameHtml: renderSearchHighlight(entry.name, nameQuery),
+        subText,
+        priceText,
+      };
     });
-    if (!items.length) {
-      var title = (card.querySelector("h2,h3,.title,[data-title]") || card).textContent || "Thư mục";
-      items = [{ label: "Mở " + title.trim().slice(0,18), href: card.getAttribute("data-href") || "#home" }];
+
+    return {
+      total: matches.length,
+      items: visible,
+      emptyText: t("search.noSuggestions"),
+      viewAllText: t("search.viewAll", { count: matches.length }),
+    };
+  },
+  openProductDetail(productId) {
+    if (typeof window.openDetailModal === "function") {
+      window.openDetailModal(productId);
     }
-    return items;
-  }
-
-  function openPop(anchor) {
-    if (!isMobile()) return;
-    var title = (anchor.getAttribute("data-folder-title") || (anchor.querySelector("h2,h3,.title")||{}).textContent || "Thư mục").trim();
-    titleEl.textContent = title;
-    var items = collectItems(anchor);
-    gridEl.innerHTML = items.map(function (it) {
-      return '<a class="ios27-pop-item" href="' + it.href.replace(/"/g,"&quot;") + '"><span>' + it.label.replace(/</g,"&lt;") + '</span></a>';
-    }).join("");
-    ib.top = 0;
-
-    gridEl.querySelectorAll(".ios27-pop-item").forEach(function (it) {
-      var moveB = function () {
-        var br = bodyEl.getBoundingClientRect(), ir = it.getBoundingClientRect();
-        var rx = ir.left - br.left, ry = ir.top - br.top;
-        if (!ib.active || ib.op < 0.05) { ib.x = rx; ib.y = ry; ib.w = ir.width; ib.h = ir.height; }
-        ib.active = true; ib.tx = rx; ib.ty = ry; ib.tw = ir.width; ib.th = ir.height; ib.top = 1;
-      };
-      it.addEventListener("pointerenter", moveB); it.addEventListener("pointerdown", moveB);
-    });
-
-    var w = Math.min(312, window.innerWidth - 24);
-    popup.style.width = w + "px";
-    var h = popup.offsetHeight || 190;
-    st.w = w; st.h = h;
-    var ar = anchor.getBoundingClientRect();
-    var left = Math.max(12, Math.min(window.innerWidth - w - 12, ar.left + ar.width/2 - w/2));
-    var top  = (ar.bottom + h + 90 < window.innerHeight) ? ar.bottom + 10 : Math.max(12, ar.top - h - 10);
-
-    if (!st.open) { st.x = ar.left + ar.width/2 - w/2; st.y = ar.top + ar.height/2 - h/2; st.s = 0.28; st.vs = 4.6; }
-    st.tx = left; st.ty = top; st.ts = 1; st.open = true; st.vis = true;
-    popup.classList.add("is-open"); popup.setAttribute("aria-hidden","false"); scrim.classList.add("is-open");
-  }
-
-  // Nhấn giữ + rê chuột/ngón tay trên thư mục (mobile)
-  var holdTimer = 0, activeCard = null;
-  document.addEventListener("pointerdown", function (e) {
-    if (!isMobile()) return;
-    var card = e.target.closest(".lg-folder, .folder-card, .category-card, .brand-card, [data-folder-card]");
-    if (!card) return;
-    activeCard = card;
-    clearTimeout(holdTimer);
-    holdTimer = setTimeout(function () {
-      if (!activeCard) return;
-      activeCard.classList.add("ios27-hold-active");
-      if (navigator.vibrate) { try { navigator.vibrate(12); } catch (_) {} }
-      openPop(activeCard);
-    }, 320);
-  }, { passive: true });
-
-  document.addEventListener("pointermove", function (e) {
-    if (!st.open || e.pointerType === "mouse") return;
-    var el = document.elementFromPoint(e.clientX, e.clientY);
-    var item = el && el.closest && el.closest(".ios27-pop-item");
-    if (item) {
-      var br = bodyEl.getBoundingClientRect(), ir = item.getBoundingClientRect();
-      ib.active = true; ib.tx = ir.left - br.left; ib.ty = ir.top - br.top; ib.tw = ir.width; ib.th = ir.height; ib.top = 1;
-    }
-  }, { passive: true });
-
-  function endHold() {
-    clearTimeout(holdTimer);
-    if (activeCard) { activeCard.classList.remove("ios27-hold-active"); activeCard = null; }
-  }
-  document.addEventListener("pointerup", endHold, { passive: true });
-  document.addEventListener("pointercancel", endHold, { passive: true });
-
-  // Bong bóng nẩy trên thanh điều hướng đáy khi nhấn giữ / rê
-  var dock = document.getElementById("webtt-mobile-bottom-nav");
-  if (dock) {
-    dock.addEventListener("pointermove", function (e) {
-      if (!isMobile()) return;
-      var el = document.elementFromPoint(e.clientX, e.clientY);
-      var btn = el && el.closest && el.closest(".wbn-item");
-      dock.querySelectorAll(".wbn-item.is-hold-hover").forEach(function (b) { if (b !== btn) b.classList.remove("is-hold-hover"); });
-      if (btn) btn.classList.add("is-hold-hover");
-    }, { passive: true });
-    dock.addEventListener("pointerup", function () {
-      dock.querySelectorAll(".wbn-item.is-hold-hover").forEach(function (b) { b.classList.remove("is-hold-hover"); });
-    }, { passive: true });
-  }
-
-  // Fixed-timestep 2.5ms GPU spring loop
-  var dtStep = 0.0025, last = 0, acc = 0, stiff = 365, damp = 24;
-  function step(dt) {
-    if (!st.vis) return;
-    st.vx += ((st.tx - st.x)*stiff - st.vx*damp)*dt; st.vy += ((st.ty - st.y)*stiff - st.vy*damp)*dt;
-    st.x += st.vx*dt; st.y += st.vy*dt;
-    st.vs += ((st.ts - st.s)*380 - st.vs*25)*dt; st.s += st.vs*dt;
-    st.op += ((st.open ? 1 : 0) - st.op)*(1 - Math.exp(-22*dt));
-    if (!st.open && st.op < 0.02) { st.vis = false; st.op = 0; }
-
-    ib.vx += ((ib.tx - ib.x)*420 - ib.vx*28)*dt; ib.vy += ((ib.ty - ib.y)*420 - ib.vy*28)*dt;
-    ib.x += ib.vx*dt; ib.y += ib.vy*dt;
-    ib.vw += ((ib.tw - ib.w)*420 - ib.vw*28)*dt; ib.vh += ((ib.th - ib.h)*420 - ib.vh*28)*dt;
-    ib.w += ib.vw*dt; ib.h += ib.vh*dt;
-    ib.op += (ib.top - ib.op)*(1 - Math.exp(-18*dt));
-  }
-  function loop(ts) {
-    if (!last) last = ts;
-    var dt = Math.min((ts - last)/1000, 0.032); last = ts; acc += dt;
-    while (acc >= dtStep) { step(dtStep); acc -= dtStep; }
-    if (st.vis) {
-      var sx = Math.max(0.15, st.s + Math.min(Math.abs(st.vx)*0.00012, 0.10));
-      var sy = Math.max(0.15, st.s + Math.min(Math.abs(st.vy)*0.00012, 0.10));
-      popup.style.opacity = st.op.toFixed(3);
-      popup.style.transform = "translate3d(" + st.x.toFixed(1) + "px," + st.y.toFixed(1) + "px,0) scale3d(" + sx.toFixed(3) + "," + sy.toFixed(3) + ",1)";
-      bubEl.style.width = Math.max(10, ib.w).toFixed(1) + "px";
-      bubEl.style.height = Math.max(10, ib.h).toFixed(1) + "px";
-      bubEl.style.opacity = ib.op.toFixed(3);
-      bubEl.style.transform = "translate3d(" + ib.x.toFixed(1) + "px," + ib.y.toFixed(1) + "px,0)";
-    } else { popup.style.opacity = "0"; }
-    requestAnimationFrame(loop);
-  }
-  requestAnimationFrame(loop);
-})();
-
-} catch (e) { console.warn('[WEB-TT iOS27 skipped]', e); }
-// === WEB-TT IOS 27 POPUP & BUBBLE V13 END ===
-
-// === WEB-TT PRODUCTS & SCROLL GUARD START ===
-(function () {
-  function unlockScroll() {
-    var scrim = document.getElementById("ios27PopupScrim");
-    var popup = document.getElementById("ios27Popup");
-    if (scrim && !scrim.classList.contains("is-open")) scrim.style.pointerEvents = "none";
-    if (popup && !popup.classList.contains("is-open")) popup.style.pointerEvents = "none";
-    document.documentElement.style.overflowY = "auto";
-    document.body.style.overflowY = "auto";
-  }
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", unlockScroll, { once: true });
-  } else {
-    unlockScroll();
-  }
-  window.addEventListener("pageshow", unlockScroll);
-})();
-// === WEB-TT PRODUCTS & SCROLL GUARD END ===
-
-// === WEB-TT V14 BOTTOM NAV & IOS27 MENU START ===
-(function () {
-  try {
-    if (window.__WEB_TT_NAV_V14__) return;
-    window.__WEB_TT_NAV_V14__ = true;
-
-    var LANGS = [
-      { code: "vi", label: "Tiếng Việt" },
-      { code: "en", label: "English" }
-    ];
-
-    function getCurrentLang() {
-      return document.documentElement.getAttribute("lang") || localStorage.getItem("lang") || "vi";
-    }
-
-    function applyLang(nextCode) {
-      document.documentElement.setAttribute("lang", nextCode);
-      try { localStorage.setItem("lang", nextCode); } catch (_) {}
-      var sel = document.querySelector("select[data-lang], #lang-select, #language-select");
-      if (sel) {
-        sel.value = nextCode;
-        sel.dispatchEvent(new Event("change", { bubbles: true }));
-      }
-      var btn = document.querySelector("[data-lang-toggle], #lang-toggle");
-      if (btn && btn.dataset.lang !== nextCode) btn.click();
-      window.dispatchEvent(new CustomEvent("webtt:lang-change", { detail: { lang: nextCode } }));
-    }
-
-    function triggerLogin() {
-      var loginEl =
-        document.getElementById("login-btn") ||
-        document.getElementById("auth-trigger") ||
-        document.querySelector('[data-auth="login"], [data-open-login], [href="#login"]');
-      if (loginEl) { loginEl.click(); return; }
-      var modal = document.getElementById("login-modal") || document.getElementById("auth-modal");
-      if (modal) { modal.classList.remove("hidden", "is-hidden"); modal.classList.add("is-open"); }
-    }
-
-    function triggerTheme() {
-      var existing =
-        document.getElementById("theme-toggle") ||
-        document.getElementById("theme-toggle-btn") ||
-        document.querySelector("[data-theme-toggle]");
-      if (existing) { existing.click(); return; }
-      var nextDark = !document.documentElement.classList.contains("dark");
-      document.documentElement.classList.toggle("dark", nextDark);
-      document.documentElement.setAttribute("data-theme", nextDark ? "dark" : "light");
-      try { localStorage.setItem("theme", nextDark ? "dark" : "light"); } catch (_) {}
-    }
-
-    function triggerSearch() {
-      var trigger =
-        document.getElementById("search-trigger") ||
-        document.querySelector('[data-search-trigger], input[type="search"]');
-      if (trigger) {
-        if (trigger.tagName === "INPUT") { trigger.scrollIntoView({ behavior: "smooth", block: "center" }); trigger.focus(); }
-        else trigger.click();
-        return;
-      }
-      var modal = document.getElementById("search-modal");
-      if (modal) { modal.classList.remove("hidden"); modal.classList.add("is-open"); }
-    }
-
-    function scrollToSection(selectors, fallbackY) {
-      for (var i = 0; i < selectors.length; i++) {
-        var el = document.querySelector(selectors[i]);
-        if (el) { el.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
-      }
-      window.scrollTo({ top: fallbackY || 0, behavior: "smooth" });
-    }
-
-    function mountV14() {
-      var legacy = document.getElementById("bottomDock");
-      if (legacy && legacy.parentElement) legacy.parentElement.style.display = "none";
-
-      var scrim = document.getElementById("webtt-more-scrim");
-      if (!scrim) {
-        scrim = document.createElement("div");
-        scrim.id = "webtt-more-scrim";
-        document.body.appendChild(scrim);
-      }
-
-      var popup = document.getElementById("webtt-more-popup");
-      if (!popup) {
-        popup = document.createElement("div");
-        popup.id = "webtt-more-popup";
-        popup.setAttribute("role", "menu");
-        popup.setAttribute("aria-hidden", "true");
-        popup.innerHTML =
-          '<button type="button" class="wbn14-pop-item" data-act="login"><span>Đăng nhập</span><span class="wbn14-pop-meta">Tài khoản</span></button>' +
-          '<button type="button" class="wbn14-pop-item" data-act="theme"><span>Chế độ sáng/tối</span><span class="wbn14-pop-meta" id="wbn14-theme-meta">Tự động</span></button>' +
-          '<button type="button" class="wbn14-pop-item" data-act="lang"><span>Ngôn ngữ</span><span class="wbn14-pop-meta" id="wbn14-lang-meta">VI</span></button>';
-        document.body.appendChild(popup);
-      }
-
-      var nav = document.getElementById("webtt-mobile-bottom-nav");
-      if (!nav) {
-        nav = document.createElement("nav");
-        nav.id = "webtt-mobile-bottom-nav";
-        nav.setAttribute("aria-label", "Thanh điều hướng chính");
-        nav.innerHTML =
-          '<div id="webtt-nav-scrub-bubble" aria-hidden="true"></div>' +
-          '<button type="button" class="wbn14-btn is-active" data-tab="home"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 9.5V20h14V9.5"></path></svg><span>Trang chủ</span></button>' +
-          '<button type="button" class="wbn14-btn" data-tab="phones"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg><span>Điện thoại</span></button>' +
-          '<button type="button" class="wbn14-btn" data-tab="news"><svg viewBox="0 0 24 24"><path d="M4 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5z"></path><path d="M8 9h8M8 13h8M8 17h5"></path></svg><span>Tin tức</span></button>' +
-          '<button type="button" class="wbn14-btn" data-tab="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><span>Tìm kiếm</span></button>' +
-          '<button type="button" class="wbn14-btn" data-tab="more" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"></path></svg><span>Menu</span></button>';
-        document.body.appendChild(nav);
-      }
-
-      var bubble = document.getElementById("webtt-nav-scrub-bubble");
-      var btns = Array.prototype.slice.call(nav.querySelectorAll(".wbn14-btn"));
-      var moreBtn = nav.querySelector('[data-tab="more"]');
-
-      function syncMeta() {
-        var tMeta = document.getElementById("wbn14-theme-meta");
-        var lMeta = document.getElementById("wbn14-lang-meta");
-        var isDark = document.documentElement.classList.contains("dark");
-        if (tMeta) tMeta.textContent = isDark ? "Tối" : "Sáng";
-        if (lMeta) lMeta.textContent = getCurrentLang().toUpperCase();
-      }
-
-      function closeMore() {
-        popup.classList.remove("is-open");
-        popup.setAttribute("aria-hidden", "true");
-        scrim.classList.remove("is-open");
-        if (moreBtn) moreBtn.setAttribute("aria-expanded", "false");
-      }
-
-      function toggleMore() {
-        var open = !popup.classList.contains("is-open");
-        syncMeta();
-        popup.classList.toggle("is-open", open);
-        popup.setAttribute("aria-hidden", open ? "false" : "true");
-        scrim.classList.toggle("is-open", open);
-        if (moreBtn) moreBtn.setAttribute("aria-expanded", open ? "true" : "false");
-      }
-
-      function setActiveTab(tabName) {
-        btns.forEach(function (b) { b.classList.toggle("is-active", b.dataset.tab === tabName); });
-      }
-
-      function runTab(tabName) {
-        if (tabName === "home") { closeMore(); setActiveTab("home"); window.scrollTo({ top: 0, behavior: "smooth" }); }
-        else if (tabName === "phones") { closeMore(); setActiveTab("phones"); scrollToSection(["#phones", "#dien-thoai", '[data-section="phones"]', "#products-grid"], 560); }
-        else if (tabName === "news") { closeMore(); setActiveTab("news"); scrollToSection(["#news", "#tin-tuc", '[data-section="news"]'], 1100); }
-        else if (tabName === "search") { closeMore(); setActiveTab("search"); triggerSearch(); }
-        else if (tabName === "more") { toggleMore(); }
-      }
-
-      function positionBubble(btn) {
-        if (!bubble || !btn) return;
-        var nr = nav.getBoundingClientRect();
-        var br = btn.getBoundingClientRect();
-        bubble.style.width = Math.max(40, br.width) + "px";
-        bubble.style.transform = "translate3d(" + (br.left - nr.left).toFixed(1) + "px, 0, 0) scale(1.03)";
-        bubble.classList.add("is-visible");
-      }
-
-      function clearScrub() {
-        nav.classList.remove("is-scrubbing");
-        btns.forEach(function (b) { b.classList.remove("is-scrub-target"); });
-        if (bubble) bubble.classList.remove("is-visible");
-      }
-
-      function findBtnAt(clientX) {
-        var hit = null;
-        btns.forEach(function (b) {
-          var r = b.getBoundingClientRect();
-          if (clientX >= r.left && clientX <= r.right) hit = b;
-        });
-        return hit;
-      }
-
-      var holdTimer = 0, scrubbing = false, pressedBtn = null, suppressClick = false;
-      nav.addEventListener("pointerdown", function (e) {
-        var btn = e.target.closest(".wbn14-btn");
-        if (!btn) return;
-        pressedBtn = btn;
-        scrubbing = false;
-        suppressClick = false;
-        clearTimeout(holdTimer);
-        holdTimer = setTimeout(function () {
-          if (!pressedBtn) return;
-          scrubbing = true;
-          suppressClick = true;
-          nav.classList.add("is-scrubbing");
-          btns.forEach(function (b) { b.classList.toggle("is-scrub-target", b === pressedBtn); });
-          positionBubble(pressedBtn);
-        }, 260);
-      }, { passive: true });
-
-      nav.addEventListener("pointermove", function (e) {
-        if (!scrubbing) return;
-        var hit = findBtnAt(e.clientX);
-        if (hit) {
-          pressedBtn = hit;
-          btns.forEach(function (b) { b.classList.toggle("is-scrub-target", b === hit); });
-          positionBubble(hit);
-        }
-      }, { passive: true });
-
-      function finishPointer() {
-        clearTimeout(holdTimer);
-        if (scrubbing && pressedBtn) {
-          runTab(pressedBtn.dataset.tab);
-        }
-        scrubbing = false;
-        pressedBtn = null;
-        clearScrub();
-      }
-      nav.addEventListener("pointerup", finishPointer, { passive: true });
-      nav.addEventListener("pointercancel", finishPointer, { passive: true });
-
-      btns.forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          if (suppressClick) { suppressClick = false; return; }
-          runTab(btn.dataset.tab);
-        });
-      });
-
-      popup.addEventListener("click", function (e) {
-        var item = e.target.closest(".wbn14-pop-item");
-        if (!item) return;
-        var act = item.dataset.act;
-        if (act === "login") { closeMore(); triggerLogin(); }
-        else if (act === "theme") { triggerTheme(); setTimeout(syncMeta, 40); }
-        else if (act === "lang") {
-          var cur = getCurrentLang();
-          var idx = LANGS.findIndex(function (x) { return x.code === cur; });
-          var next = LANGS[(idx + 1) % LANGS.length].code;
-          applyLang(next);
-          syncMeta();
-        }
-      });
-
-      scrim.addEventListener("click", closeMore);
-      document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeMore(); });
-      syncMeta();
-    }
-
-    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mountV14, { once: true });
-    else mountV14();
-  } catch (err) {
-    console.warn("[WEB-TT V14 nav skipped]", err);
-  }
-})();
-// === WEB-TT V14 BOTTOM NAV & IOS27 MENU END ===
-
-// === WEB-TT V15 IOS27 FOLDERS & MENU START ===
-(function () {
-  try {
-    if (window.__WEB_TT_NAV_V15__) return;
-    window.__WEB_TT_NAV_V15__ = true;
-
-    var BRANDS = ["Apple", "Samsung", "Xiaomi", "OPPO", "Vivo", "Google Pixel", "OnePlus"];
-    var LANGS = ["VN", "EN", "CN"];
-
-    function getLang() {
-      var v = (localStorage.getItem("webtt_lang") || document.documentElement.getAttribute("lang") || "VN").toUpperCase();
-      if (v === "VI") return "VN";
-      if (v === "ZH") return "CN";
-      return LANGS.indexOf(v) >= 0 ? v : "VN";
-    }
-
-    function setLang(code) {
-      var u = LANGS.indexOf(code) >= 0 ? code : "VN";
-      try { localStorage.setItem("webtt_lang", u); } catch (_) {}
-      document.documentElement.setAttribute("lang", u === "VN" ? "vi" : (u === "CN" ? "zh" : "en"));
-      var sel = document.querySelector("select[data-lang], #lang-select, #language-select");
-      if (sel) {
-        var opt = Array.prototype.find.call(sel.options || [], function (o) {
-          var val = (o.value || "").toUpperCase();
-          return val === u || (u === "VN" && (val === "VI" || val === "VN")) || (u === "CN" && (val === "ZH" || val === "CN"));
-        });
-        if (opt) { sel.value = opt.value; sel.dispatchEvent(new Event("change", { bubbles: true })); }
-      }
-      window.dispatchEvent(new CustomEvent("webtt:lang-change", { detail: { lang: u } }));
-    }
-
-    function findExistingLink(patterns) {
-      var links = Array.prototype.slice.call(document.querySelectorAll("a[href], button[data-href], [data-route], [data-page], [data-tab]"));
-      for (var i = 0; i < patterns.length; i++) {
-        var re = patterns[i];
-        for (var j = 0; j < links.length; j++) {
-          var el = links[j];
-          if (el.closest("#webtt-mobile-bottom-nav, #webtt-v15-folder-pop, #webtt-more-popup")) continue;
-          var target = (el.getAttribute("href") || el.getAttribute("data-href") || el.getAttribute("data-route") || el.getAttribute("data-page") || el.getAttribute("data-tab") || "").toLowerCase();
-          var txt = (el.textContent || "").toLowerCase();
-          if (re.test(target) || re.test(txt)) return el;
-        }
-      }
-      return null;
-    }
-
-    function navigateSection(kind, brand) {
-      var isPhone = kind === "phones";
-      var patterns = isPhone
-        ? [/dien-thoai|phones|smartphone|mobile|san-pham/i]
-        : [/tin-tuc|news|blog|bai-viet|articles/i];
-
-      var matched = findExistingLink(patterns);
-      var href = matched ? (matched.getAttribute("href") || matched.getAttribute("data-href") || "") : "";
-
-      // Neu co trang/route rieng (vi du news.html, phones.html, #tin-tuc, #dien-thoai)
-      if (href && href !== "#" && !href.startsWith("javascript:")) {
-        if (href.startsWith("#")) {
-          window.location.hash = href;
-        } else if (href.indexOf(".html") >= 0 || href.indexOf("/") === 0) {
-          var url = href + (brand ? (href.indexOf("?") >= 0 ? "&" : "?") + "brand=" + encodeURIComponent(brand) : "");
-          window.location.href = url;
-          return;
-        }
-      }
-
-      if (matched && matched.tagName === "BUTTON") matched.click();
-
-      // Kich hoat hash / event cho SPA neu co
-      if (brand) {
-        try { sessionStorage.setItem("webtt_selected_brand", brand); } catch (_) {}
-        var filterEl = document.querySelector('[data-brand="' + brand + '"], [data-filter="' + brand.toLowerCase() + '"]');
-        if (filterEl) filterEl.click();
-        window.dispatchEvent(new CustomEvent("webtt:select-brand", { detail: { brand: brand } }));
-      } else {
-        window.dispatchEvent(new CustomEvent("webtt:navigate", { detail: { section: kind } }));
-      }
-
-      var ids = isPhone
-        ? ["#phones", "#dien-thoai", "#products", "#products-section", "#products-grid", "[data-section='phones']"]
-        : ["#news", "#tin-tuc", "#articles", "#news-section", "[data-section='news']"];
-      for (var i = 0; i < ids.length; i++) {
-        var sec = document.querySelector(ids[i]);
-        if (sec) {
-          sec.classList.remove("hidden", "is-hidden");
-          sec.scrollIntoView({ behavior: "smooth", block: "start" });
-          return;
-        }
-      }
-    }
-
-    function ensureFolderPop() {
-      var scrim = document.getElementById("webtt-v15-scrim");
-      if (!scrim) { scrim = document.createElement("div"); scrim.id = "webtt-v15-scrim"; document.body.appendChild(scrim); }
-      var pop = document.getElementById("webtt-v15-folder-pop");
-      if (!pop) {
-        pop = document.createElement("section");
-        pop.id = "webtt-v15-folder-pop";
-        pop.setAttribute("aria-hidden", "true");
-        document.body.appendChild(pop);
-      }
-      return { scrim: scrim, pop: pop };
-    }
-
-    function closeAllV15() {
-      var fp = ensureFolderPop();
-      fp.pop.classList.remove("is-open"); fp.pop.setAttribute("aria-hidden", "true");
-      fp.scrim.classList.remove("is-open");
-      var more = document.getElementById("webtt-more-popup");
-      var mScrim = document.getElementById("webtt-more-scrim");
-      if (more) { more.classList.remove("is-open"); more.setAttribute("aria-hidden", "true"); }
-      if (mScrim) mScrim.classList.remove("is-open");
-    }
-
-    function openBrandsFolder() {
-      closeAllV15();
-      var fp = ensureFolderPop();
-      var phonePage = findExistingLink([/dien-thoai|phones|smartphone/i]);
-      var phoneHref = phonePage ? (phonePage.getAttribute("href") || "#dien-thoai") : "#dien-thoai";
-      fp.pop.innerHTML =
-        '<div class="v15-pop-head"><span>Hãng điện thoại</span><button type="button" class="v15-pop-close" id="v15CloseBtn">✕</button></div>' +
-        '<div class="v15-brand-grid">' +
-        BRANDS.map(function (b) { return '<button type="button" class="v15-brand-btn" data-brand="' + b + '"><span>' + b + '</span></button>'; }).join("") +
-        '</div>' +
-        '<div style="margin-top:8px;"><a class="v15-news-link" href="' + phoneHref.replace(/"/g, "&quot;") + '"><span>Mở toàn bộ trang Điện thoại</span><span>→</span></a></div>';
-      fp.pop.classList.add("is-open"); fp.pop.setAttribute("aria-hidden", "false"); fp.scrim.classList.add("is-open");
-      fp.pop.querySelector("#v15CloseBtn").onclick = closeAllV15;
-      fp.pop.querySelectorAll(".v15-brand-btn").forEach(function (btn) {
-        btn.onclick = function () {
-          var brand = btn.dataset.brand;
-          closeAllV15();
-          navigateSection("phones", brand);
-        };
-      });
-    }
-
-    function openNewsFolder() {
-      closeAllV15();
-      var fp = ensureFolderPop();
-      var links = Array.prototype.slice.call(document.querySelectorAll('a[href*="news"], a[href*="tin-tuc"], a[href*="article"], a[href*="blog"], [data-section="news"] a'));
-      var items = [];
-      var seen = {};
-      for (var i = 0; i < links.length && items.length < 4; i++) {
-        var a = links[i];
-        var href = a.getAttribute("href") || "";
-        if (!href || seen[href]) continue;
-        seen[href] = true;
-        items.push({ label: (a.textContent || "Bài báo mới").trim().slice(0, 44), href: href });
-      }
-      if (!items.length) {
-        items = [
-          { label: "Mở trang Tin tức mới nhất", href: "news.html" },
-          { label: "Xem khu vực Tin tức (#tin-tuc)", href: "#tin-tuc" }
-        ];
-      }
-      fp.pop.innerHTML =
-        '<div class="v15-pop-head"><span>Tin tức mới nhất</span><button type="button" class="v15-pop-close" id="v15CloseBtn">✕</button></div>' +
-        '<div class="v15-news-list">' +
-        items.map(function (it) { return '<a class="v15-news-link" href="' + it.href.replace(/"/g, "&quot;") + '"><span>' + it.label.replace(/</g, "&lt;") + '</span><span>→</span></a>'; }).join("") +
-        '</div>';
-      fp.pop.classList.add("is-open"); fp.pop.setAttribute("aria-hidden", "false"); fp.scrim.classList.add("is-open");
-      fp.pop.querySelector("#v15CloseBtn").onclick = closeAllV15;
-    }
-
-    function upgradeMorePopup() {
-      var more = document.getElementById("webtt-more-popup");
-      if (!more) return;
-      var curLang = getLang();
-      var isDark = document.documentElement.classList.contains("dark");
-      more.innerHTML =
-        '<button type="button" class="v15-menu-row" data-v15="login"><span class="v15-menu-ico">👤</span><span>Đăng nhập</span></button>' +
-        '<button type="button" class="v15-menu-row" data-v15="theme"><span class="v15-menu-ico">' + (isDark ? "☀️" : "🌙") + '</span><span>' + (isDark ? "Chế độ sáng (Light Mode)" : "Chế độ tối (Dark Mode)") + '</span></button>' +
-        '<div class="v15-lang-box"><span style="display:flex;align-items:center;gap:10px;"><span class="v15-menu-ico">🌐</span><span>Ngôn ngữ</span></span>' +
-        '<span class="v15-lang-pills">' +
-        LANGS.map(function (c) { return '<button type="button" class="v15-lang-pill' + (c === curLang ? " is-active" : "") + '" data-lang-code="' + c + '">' + c + '</button>'; }).join("") +
-        '</span></div>';
-
-      more.querySelector('[data-v15="login"]').onclick = function () {
-        closeAllV15();
-        var t = document.getElementById("login-btn") || document.getElementById("auth-trigger") || document.querySelector('[data-auth="login"], [data-open-login]');
-        if (t) t.click();
-      };
-      more.querySelector('[data-v15="theme"]').onclick = function () {
-        var t = document.getElementById("theme-toggle") || document.getElementById("theme-toggle-btn") || document.querySelector("[data-theme-toggle]");
-        if (t) t.click();
-        else {
-          var next = !document.documentElement.classList.contains("dark");
-          document.documentElement.classList.toggle("dark", next);
-          try { localStorage.setItem("theme", next ? "dark" : "light"); } catch (_) {}
-        }
-        setTimeout(upgradeMorePopup, 40);
-      };
-      more.querySelectorAll("[data-lang-code]").forEach(function (pill) {
-        pill.onclick = function () { setLang(pill.dataset.langCode); upgradeMorePopup(); };
-      });
-    }
-
-    function bindV15() {
-      var fp = ensureFolderPop();
-      fp.scrim.onclick = closeAllV15;
-      var nav = document.getElementById("webtt-mobile-bottom-nav");
-      if (!nav) return;
-
-      nav.addEventListener("click", function (e) {
-        var btn = e.target.closest(".wbn14-btn");
-        if (!btn) return;
-        var tab = btn.dataset.tab;
-        if (tab === "home") {
-          closeAllV15();
-          var resetBtn = document.querySelector('[data-filter="all"], #reset-filters, [data-brand="all"]');
-          if (resetBtn) resetBtn.click();
-          if (window.location.hash) window.location.hash = "";
-          window.scrollTo({ top: 0, behavior: "smooth" });
-        } else if (tab === "phones") {
-          e.preventDefault();
-          e.stopImmediatePropagation();
-          openBrandsFolder();
-        } else if (tab === "news") {
-          e.preventDefault();
-          e.stopImmediatePropagation();
-          openNewsFolder();
-        } else if (tab === "more") {
-          setTimeout(upgradeMorePopup, 10);
-        }
-      }, true);
-    }
-
-    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bindV15, { once: true });
-    else bindV15();
-  } catch (e) { console.warn("[WEB-TT V15.1 skipped]", e); }
-})();
-// === WEB-TT V15 IOS27 FOLDERS & MENU END ===
+  },
+  commitSearchToPhones(rawQuery) {
+    const q = String(rawQuery || "").trim();
+    if (!q) return;
+    selectedBrand = "ALL";
+    resetAllSeriesFilters();
+    searchQuery = q;
+    const searchInput = document.getElementById("search-input");
+    if (searchInput) searchInput.value = q;
+    closeTransientLayers();
+    switchView("phones", true);
+    renderBrandButtons();
+    renderMobileDrawerBrands();
+    renderProducts();
+  },
+};
