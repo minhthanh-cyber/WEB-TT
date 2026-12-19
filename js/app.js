@@ -6640,3 +6640,150 @@ document.addEventListener("DOMContentLoaded", initApp);
   }
 })();
 // === WEB-TT STABLE LITE V11 JS END ===
+
+// === WEB-TT MOBILE BOTTOM NAV JS START ===
+(function () {
+  if (window.__WEB_TT_BOTTOM_NAV__) return;
+  window.__WEB_TT_BOTTOM_NAV__ = true;
+
+  function setThemeIcon(btn) {
+    if (!btn) return;
+    var isDark = document.documentElement.classList.contains("dark");
+    var icon = btn.querySelector(".wbn-theme-icon");
+    var label = btn.querySelector(".wbn-theme-label");
+    if (icon) {
+      icon.innerHTML = isDark
+        ? '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>'
+        : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+    }
+    if (label) label.textContent = isDark ? "Sang" : "Toi";
+  }
+
+  function triggerSearch() {
+    var trigger =
+      document.getElementById("search-trigger") ||
+      document.querySelector('[data-search-trigger], [aria-label*="Tìm kiếm" i], [aria-label*="Search" i]');
+    if (trigger) {
+      trigger.click();
+      return;
+    }
+    var modal = document.getElementById("search-modal");
+    if (modal) {
+      modal.classList.remove("hidden");
+      modal.classList.add("is-open");
+      modal.setAttribute("aria-hidden", "false");
+      var inp = modal.querySelector("input");
+      if (inp) setTimeout(function () { inp.focus(); }, 60);
+    }
+  }
+
+  function triggerMenu() {
+    var toggle =
+      document.getElementById("mobile-menu-toggle") ||
+      document.querySelector('[aria-controls="mobile-menu-panel"]');
+    if (toggle) {
+      toggle.click();
+      return;
+    }
+    var panel = document.getElementById("mobile-menu-panel");
+    var backdrop = document.getElementById("mobile-menu-backdrop");
+    if (panel) {
+      var open = panel.classList.contains("hidden");
+      panel.classList.toggle("hidden", !open);
+      panel.classList.toggle("is-open", open);
+      panel.setAttribute("aria-hidden", open ? "false" : "true");
+      if (backdrop) backdrop.classList.toggle("hidden", !open);
+    }
+  }
+
+  function triggerTheme() {
+    var existing =
+      document.getElementById("theme-toggle") ||
+      document.getElementById("theme-toggle-btn") ||
+      document.querySelector('[data-theme-toggle], [aria-label*="giao diện" i], [aria-label*="theme" i]');
+    if (existing && existing.id !== "wbn-btn-theme") {
+      existing.click();
+      return;
+    }
+    var nextDark = !document.documentElement.classList.contains("dark");
+    document.documentElement.classList.toggle("dark", nextDark);
+    try { localStorage.setItem("theme", nextDark ? "dark" : "light"); } catch (_) {}
+  }
+
+  function mountBottomNav() {
+    if (document.getElementById("webtt-mobile-bottom-nav")) return;
+    var nav = document.createElement("nav");
+    nav.id = "webtt-mobile-bottom-nav";
+    nav.setAttribute("aria-label", "Dieu huong dien thoai");
+    nav.innerHTML =
+      '<button type="button" class="wbn-item is-active" id="wbn-btn-home" aria-label="Trang chu">' +
+        '<svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 9.5V20h14V9.5"></path></svg>' +
+        '<span>Trang chu</span>' +
+      '</button>' +
+      '<button type="button" class="wbn-item" id="wbn-btn-search" aria-label="Tim kiem">' +
+        '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>' +
+        '<span>Tim kiem</span>' +
+      '</button>' +
+      '<button type="button" class="wbn-item" id="wbn-btn-theme" aria-label="Doi giao dien">' +
+        '<svg class="wbn-theme-icon" viewBox="0 0 24 24"></svg>' +
+        '<span class="wbn-theme-label">Toi</span>' +
+      '</button>' +
+      '<button type="button" class="wbn-item" id="wbn-btn-menu" aria-label="Menu">' +
+        '<svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>' +
+        '<span>Menu</span>' +
+      '</button>';
+
+    document.body.appendChild(nav);
+
+    var btnHome   = document.getElementById("wbn-btn-home");
+    var btnSearch = document.getElementById("wbn-btn-search");
+    var btnTheme  = document.getElementById("wbn-btn-theme");
+    var btnMenu   = document.getElementById("wbn-btn-menu");
+
+    function setActive(el) {
+      var all = nav.querySelectorAll(".wbn-item");
+      for (var i = 0; i < all.length; i++) all[i].classList.remove("is-active");
+      if (el) el.classList.add("is-active");
+    }
+
+    if (btnHome) {
+      btnHome.addEventListener("click", function () {
+        setActive(btnHome);
+        if (typeof window.__WEB_TT_CLOSE_OVERLAYS__ === "function") window.__WEB_TT_CLOSE_OVERLAYS__();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+    if (btnSearch) {
+      btnSearch.addEventListener("click", function () {
+        setActive(btnSearch);
+        triggerSearch();
+      });
+    }
+    if (btnTheme) {
+      setThemeIcon(btnTheme);
+      btnTheme.addEventListener("click", function () {
+        triggerTheme();
+        setTimeout(function () { setThemeIcon(btnTheme); }, 20);
+      });
+    }
+    if (btnMenu) {
+      btnMenu.addEventListener("click", function () {
+        setActive(btnMenu);
+        triggerMenu();
+      });
+    }
+
+    if (typeof MutationObserver === "function") {
+      new MutationObserver(function () {
+        setThemeIcon(btnTheme);
+      }).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", mountBottomNav, { once: true });
+  } else {
+    mountBottomNav();
+  }
+})();
+// === WEB-TT MOBILE BOTTOM NAV JS END ===

@@ -289,3 +289,95 @@ header.lg-glass--header {
   }
 }
 /* === WEB-TT SANTA HAT FIX END === */
+
+/* === WEB-TT MOBILE BOTTOM NAV START === */
+#webtt-mobile-bottom-nav {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  body {
+    padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  #webtt-mobile-bottom-nav {
+    position: fixed;
+    left: 14px;
+    right: 14px;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    height: 62px;
+    padding: 6px 8px;
+    display: flex !important;
+    align-items: center;
+    justify-content: space-around;
+    gap: 4px;
+    border-radius: 9999px;
+    background-color: var(--wt-glass-bg-strong, rgba(255, 255, 255, 0.88));
+    backdrop-filter: blur(22px) saturate(185%);
+    -webkit-backdrop-filter: blur(22px) saturate(185%);
+    border: 1px solid var(--wt-glass-border, rgba(255, 255, 255, 0.72));
+    box-shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    z-index: 38;
+  }
+
+  html.dark #webtt-mobile-bottom-nav {
+    background-color: var(--wt-glass-bg-strong, rgba(20, 24, 33, 0.88));
+    border-color: var(--wt-glass-border, rgba(255, 255, 255, 0.14));
+    box-shadow: 0 14px 36px -12px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  }
+
+  #webtt-mobile-bottom-nav .wbn-item {
+    flex: 1;
+    height: 48px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    border: none;
+    background: transparent;
+    color: #475569;
+    font-size: 10.5px;
+    font-weight: 600;
+    line-height: 1;
+    border-radius: 9999px;
+    cursor: pointer;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 0.18s ease, color 0.18s ease, transform 0.14s ease;
+  }
+
+  html.dark #webtt-mobile-bottom-nav .wbn-item {
+    color: #cbd5e1;
+  }
+
+  #webtt-mobile-bottom-nav .wbn-item:active {
+    transform: scale(0.94);
+  }
+
+  #webtt-mobile-bottom-nav .wbn-item.is-active {
+    color: #0071e3;
+    background-color: rgba(0, 113, 227, 0.12);
+  }
+
+  html.dark #webtt-mobile-bottom-nav .wbn-item.is-active {
+    color: #60a5fa;
+    background-color: rgba(96, 165, 250, 0.16);
+  }
+
+  #webtt-mobile-bottom-nav svg {
+    width: 20px;
+    height: 20px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* Chuyen toast bao mat len cao hon de khong de len thanh dieu huong day */
+  #webtt-sec-toast {
+    bottom: calc(88px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+}
+/* === WEB-TT MOBILE BOTTOM NAV END === */
