@@ -1,7 +1,5 @@
-/* WEB-TT UNIFIED UI MODE (V8)
- * - Chinh nguong man hinh dien thoai tai MOBILE_BREAKPOINT (mac dinh 767px).
- * - Ca website dien thoai lan app cai dat deu dung chung class: html.is-app
- * - Rieng app da cai dat co them class: html.is-standalone (chi de an nut Tai app o day trang)
+/* WEB-TT UNIFIED SINGLE WEBSITE MODE (V11 LITE)
+ * - Trinh duyet dien thoai va shortcut man hinh chinh (PWA) dung chung 1 che do: html.is-web html.is-mobile
  * - May tinh giu nguyen: html.is-web html.is-desktop
  */
 (function () {
@@ -18,13 +16,7 @@
     return /Android.*Mobile|iPhone|iPod|Windows Phone|IEMobile|Opera Mini/i.test(ua);
   }
 
-  function detectTouchDevice() {
-    var ua = navigator.userAgent || "";
-    var ipad = navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1;
-    return /Android|iPhone|iPad|iPod|Mobile|Tablet|webOS|BlackBerry|IEMobile|Opera Mini/i.test(ua) || ipad;
-  }
-
-  function isStandaloneApp() {
+  function isStandalone() {
     try {
       return Boolean(
         (mmStandalone && mmStandalone.matches) ||
@@ -37,42 +29,57 @@
   }
 
   var syncing = false;
+  var lastWidth = window.innerWidth || 0;
+
   function syncMode() {
-    if (syncing) return Boolean(window.__WEB_TT_IS_APP__);
+    if (syncing) return;
     syncing = true;
     try {
       var root = document.documentElement;
-      var standalone = isStandaloneApp();
-      var mobileViewport = mmMobile ? mmMobile.matches : window.innerWidth <= MOBILE_BREAKPOINT;
-      var useAppUi = mobileViewport || detectPhoneUA() || (standalone && detectTouchDevice());
-      var modeName = useAppUi ? "mobile-app" : "desktop-web";
+      var mobileViewport = mmMobile
+        ? mmMobile.matches
+        : (window.innerWidth || 0) <= MOBILE_BREAKPOINT;
+      var isMobile = mobileViewport || detectPhoneUA();
+      var standalone = isStandalone();
+      var modeName = isMobile ? "mobile-web" : "desktop-web";
 
+      window.__WEB_TT_IS_APP__ = false;
+      window.__WEB_TT_IS_WEB__ = true;
+      window.__WEB_TT_IS_MOBILE__ = isMobile;
       window.__WEB_TT_IS_STANDALONE__ = standalone;
-      window.__WEB_TT_IS_APP__ = useAppUi;
       window.__WEB_TT_UI_MODE__ = modeName;
 
-      if (root.classList.contains("is-standalone") !== standalone) {
-        root.classList.toggle("is-standalone", standalone);
+      if (root.classList.contains("is-app")) root.classList.remove("is-app");
+      if (root.classList.contains("is-standalone")) root.classList.remove("is-standalone");
+      if (!root.classList.contains("is-web")) root.classList.add("is-web");
+      if (root.classList.contains("is-mobile") !== isMobile) {
+        root.classList.toggle("is-mobile", isMobile);
       }
-      if (root.classList.contains("is-app") !== useAppUi) {
-        root.classList.toggle("is-app", useAppUi);
-      }
-      if (root.classList.contains("is-web") !== !useAppUi) {
-        root.classList.toggle("is-web", !useAppUi);
-      }
-      if (root.classList.contains("is-desktop") !== !useAppUi) {
-        root.classList.toggle("is-desktop", !useAppUi);
+      if (root.classList.contains("is-desktop") !== !isMobile) {
+        root.classList.toggle("is-desktop", !isMobile);
       }
       if (root.getAttribute("data-ui-mode") !== modeName) {
         root.setAttribute("data-ui-mode", modeName);
       }
-      return useAppUi;
+      if (standalone) {
+        if (root.getAttribute("data-standalone") !== "1") {
+          root.setAttribute("data-standalone", "1");
+        }
+      } else if (root.hasAttribute("data-standalone")) {
+        root.removeAttribute("data-standalone");
+      }
     } finally {
       syncing = false;
     }
   }
 
-  window.__WEB_TT_IS_STANDALONE_FN__ = isStandaloneApp;
+  function onResize() {
+    var w = window.innerWidth || 0;
+    if (Math.abs(w - lastWidth) < 4) return;
+    lastWidth = w;
+    syncMode();
+  }
+
   window.__WEB_TT_SYNC_MODE__ = syncMode;
   syncMode();
 
@@ -83,6 +90,23 @@
   if (mmStandalone && mmStandalone.addEventListener) {
     mmStandalone.addEventListener("change", syncMode);
   }
-  window.addEventListener("resize", syncMode, { passive: true });
-  window.addEventListener("orientationchange", syncMode, { passive: true });
+  window.addEventListener("resize", onResize, { passive: true });
+  window.addEventListener("orientationchange", function () {
+    lastWidth = window.innerWidth || 0;
+    syncMode();
+  }, { passive: true });
+
+  if (typeof MutationObserver === "function") {
+    new MutationObserver(function () {
+      var root = document.documentElement;
+      if (
+        !syncing &&
+        (root.classList.contains("is-app") ||
+          root.classList.contains("is-standalone") ||
+          !root.classList.contains("is-web"))
+      ) {
+        syncMode();
+      }
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+  }
 })();

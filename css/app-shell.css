@@ -908,66 +908,59 @@ html.is-web main {
 }
 /* === WEB-TT DESKTOP WEBSITE-ONLY END === */
 
-/* === WEB-TT UNIFIED MOBILE V8 START === */
-/* Muon chinh mau sac / giao dien chung cho ca Web dien thoai & App: chi can sua ben duoi html.is-app */
-
-/* 1. Bien mau toi gian Apple (Light: Trang Xanh / Dark: Den Xam Xanh) */
+/* === WEB-TT STABLE LITE V11 START === */
 :root {
-  --apple-bg: #ffffff;
-  --apple-bg-glow: transparent;
-  --apple-surface: rgba(255, 255, 255, 0.92);
-  --apple-surface-alt: rgba(239, 245, 255, 0.85);
-  --apple-border: rgba(15, 36, 72, 0.08);
-  --apple-border-accent: rgba(0, 113, 227, 0.2);
-  --apple-text: #141c2b;
-  --apple-muted: #52627a;
-  --apple-accent: #0071e3;
-  --apple-accent-hover: #0062c4;
-  --apple-accent-soft: rgba(0, 113, 227, 0.11);
-  --apple-shadow: 0 10px 28px -18px rgba(15, 42, 86, 0.18);
-  --apple-drawer-bg: rgba(246, 249, 255, 0.97);
-  --apple-card-bg: rgba(255, 255, 255, 0.86);
-  --apple-card-soft: rgba(255, 255, 255, 0.68);
-  --apple-backdrop: rgba(15, 23, 42, 0.4);
-  --apple-legal-line: rgba(15, 23, 42, 0.08);
+  --wt-bg: #ffffff;
+  --wt-surface: #f8fafc;
+  --wt-elevated: #ffffff;
+  --wt-text: #111827;
+  --wt-muted: #4b5563;
+  --wt-border: rgba(15, 23, 42, 0.12);
+  --wt-accent: #0071e3;
+  --wt-backdrop: rgba(15, 23, 42, 0.45);
 }
 
 html.dark {
-  --apple-bg: #121417;
-  --apple-bg-glow: transparent;
-  --apple-surface: rgba(18, 26, 40, 0.9);
-  --apple-surface-alt: rgba(26, 37, 56, 0.88);
-  --apple-border: rgba(147, 197, 253, 0.14);
-  --apple-border-accent: rgba(96, 165, 250, 0.3);
-  --apple-text: #f3f6fb;
-  --apple-muted: #94a6be;
-  --apple-accent: #0a84ff;
-  --apple-accent-hover: #2d96ff;
-  --apple-accent-soft: rgba(10, 132, 255, 0.18);
-  --apple-shadow: 0 14px 34px -18px rgba(0, 0, 0, 0.68);
-  --apple-drawer-bg: rgba(12, 18, 29, 0.97);
-  --apple-card-bg: rgba(22, 31, 47, 0.88);
-  --apple-card-soft: rgba(26, 36, 54, 0.66);
-  --apple-backdrop: rgba(2, 6, 23, 0.62);
-  --apple-legal-line: rgba(148, 163, 184, 0.14);
+  --wt-bg: #121417;
+  --wt-surface: #1b1e24;
+  --wt-elevated: #1e2229;
+  --wt-text: #f3f4f6;
+  --wt-muted: #9ca3af;
+  --wt-border: rgba(255, 255, 255, 0.12);
+  --wt-accent: #3b9eff;
+  --wt-backdrop: rgba(0, 0, 0, 0.62);
+}
+
+*,
+*::before,
+*::after {
+  animation-duration: 0.001ms !important;
+  animation-delay: 0ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  transition-delay: 0ms !important;
+  scroll-behavior: auto !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
 }
 
 html,
 body {
-  background-color: var(--apple-bg) !important;
-  color: var(--apple-text);
+  background-color: var(--wt-bg) !important;
+  background-image: none !important;
+  color: var(--wt-text);
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-body {
-  background-image: none !important;
-}
-
-img {
-  -webkit-user-drag: none;
-  user-drag: none;
-  -webkit-touch-callout: none;
+html::before,
+html::after,
+body::before,
+body::after {
+  content: none !important;
+  display: none !important;
+  background: none !important;
 }
 
 button,
@@ -976,752 +969,52 @@ a {
   -webkit-tap-highlight-color: transparent;
 }
 
-footer {
-  border-color: var(--apple-border) !important;
-}
-
-.webtt-splash-dismissed {
-  opacity: 0 !important;
-  visibility: hidden !important;
-  pointer-events: none !important;
-  transition: opacity 0.2s ease !important;
-}
-
-html.webtt-theme-switching,
-html.webtt-theme-switching body,
-html.webtt-theme-switching header,
-html.webtt-theme-switching .lg-dock-wrapper,
-html.webtt-theme-switching .lg-glass--dock,
-html.webtt-theme-switching #mobile-menu-panel {
-  transition: none !important;
-}
-
-header.lg-glass--header {
-  background: rgba(255, 255, 255, 0.84) !important;
-  border-color: var(--apple-border) !important;
-  box-shadow: 0 6px 22px -18px rgba(15, 42, 86, 0.2) !important;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-}
-
-html.dark header.lg-glass--header {
-  background: rgba(13, 19, 31, 0.86) !important;
-  box-shadow: 0 10px 26px -18px rgba(0, 0, 0, 0.72) !important;
-}
-
-[data-webtt-hero-card="1"],
-.hero-showcase-card,
-[data-webtt-featured-card="1"] {
-  background-color: var(--apple-surface) !important;
-  border: 1px solid var(--apple-border) !important;
-  box-shadow: var(--apple-shadow) !important;
-  contain: layout style;
-}
-
-.bg-blue-600 {
-  background-color: var(--apple-accent) !important;
-}
-
-.bg-blue-600:hover,
-.hover\:bg-blue-700:hover {
-  background-color: var(--apple-accent-hover) !important;
-}
-
-html:not(.dark) .text-blue-600,
-html:not(.dark) .text-blue-700 {
-  color: #0071e3 !important;
-}
-
-html.dark .text-blue-400,
-html.dark .dark\:text-blue-400 {
-  color: #5eb0ff !important;
-}
-
-html.dark .dark\:bg-slate-950,
-html.dark .dark\:bg-gray-950 {
-  background-color: #121417 !important;
-}
-
-html.dark .dark\:bg-slate-900,
-html.dark .dark\:bg-gray-900 {
-  background-color: #1a1d22 !important;
-}
-
-html.dark .dark\:bg-slate-800,
-html.dark .dark\:bg-gray-800 {
-  background-color: #23272e !important;
-}
-
-/* 2. Nut / banner Tai ung dung gon o DUOI CUNG trang (tu an khi da cai app: html.is-standalone) */
-#webtt-bottom-install-section {
-  width: 100%;
-  max-width: 960px;
-  margin: 14px auto 0;
-  padding: 12px 16px 4px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  border-top: 1px solid var(--apple-legal-line);
-  position: static !important;
-  z-index: auto !important;
-  box-sizing: border-box;
-}
-
-html.is-standalone #webtt-bottom-install-section,
-#webtt-bottom-install-section.is-empty {
+#webtt-fx-canvas,
+#webtt-santa-layer,
+#webtt-santa-bubble,
+.webtt-santa-float-plus,
+.theme-bg-animation,
+.bg-animated-gradient,
+[class*="aurora-bg" i],
+[class*="christmas-light" i],
+[class*="holiday-light" i],
+[id*="aurora" i],
+[id*="christmas-lights" i],
+[id*="holiday-lights" i] {
   display: none !important;
 }
 
-#webtt-bottom-install-section .webtt-bottom-install-item,
-#webtt-bottom-install-section #mobile-pwa-install-btn {
-  position: static !important;
-  inset: auto !important;
-  transform: none !important;
-  z-index: auto !important;
-  margin: 0 !important;
-  width: auto !important;
-  max-width: 100% !important;
-  min-height: 40px !important;
-  padding: 8px 18px !important;
-  border-radius: 999px !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  gap: 8px !important;
-  font-size: 13px !important;
-  font-weight: 600 !important;
-  color: var(--apple-accent) !important;
-  background: var(--apple-accent-soft) !important;
-  border: 1px solid var(--apple-border-accent) !important;
-  box-shadow: none !important;
-  cursor: pointer !important;
-  white-space: nowrap !important;
+header.lg-glass--header,
+.lg-glass--dock {
+  background-color: var(--wt-elevated) !important;
+  background-image: none !important;
+  border-color: var(--wt-border) !important;
+  box-shadow: 0 2px 10px -6px rgba(15, 23, 42, 0.14) !important;
 }
 
-#webtt-bottom-install-section .hidden {
-  display: none !important;
-}
-
-/* 3. Thanh tieu de trang con (an mac dinh tren may tinh & Trang chu) */
-#webtt-mobile-subpage-bar {
-  display: none;
-}
-
-/* 4. Keyframes nhe GPU */
-@keyframes webttFadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@keyframes webttDrawerIn {
-  from { opacity: 0.4; transform: translate3d(26px, 0, 0); }
-  to { opacity: 1; transform: translate3d(0, 0, 0); }
-}
-
-@keyframes webttDrawerOut {
-  from { opacity: 1; transform: translate3d(0, 0, 0); }
-  to { opacity: 0.25; transform: translate3d(28px, 0, 0); }
-}
-
-/* 5. GIAO DIEN DUY NHAT CHO CA WEBSITE DIEN THOAI LAN APP (html.is-app)
- *    May tinh (html.is-desktop / html.is-web) KHONG bao gio bi tac dong boi khoi nay.
- */
-html.is-app[data-webtt-route-ready="1"] .webtt-page-hidden {
-  display: none !important;
-}
-
-html.is-app[data-webtt-route-ready="1"][data-webtt-route="phones"] #webtt-mobile-subpage-bar,
-html.is-app[data-webtt-route-ready="1"][data-webtt-route="news"] #webtt-mobile-subpage-bar {
-  display: flex !important;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin: 4px 0 12px;
-  padding: 8px 12px;
-  border-radius: 14px;
-  background: var(--apple-surface);
-  border: 1px solid var(--apple-border);
-  box-shadow: 0 6px 18px -14px rgba(15, 42, 86, 0.2);
-}
-
-html.is-app #webtt-mobile-subpage-bar .webtt-subpage-back {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  min-height: 32px;
-  padding: 0 12px 0 8px;
-  border-radius: 999px;
-  border: 1px solid var(--apple-border-accent);
-  background: var(--apple-accent-soft);
-  color: var(--apple-accent);
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
-  flex-shrink: 0;
-}
-
-html.is-app #webtt-mobile-subpage-bar .webtt-subpage-title {
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--apple-text);
-  letter-spacing: -0.01em;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-html.is-app main {
-  padding-bottom: 18px !important;
-}
-
-html.is-app footer {
-  padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)) !important;
-}
-
-html.is-app #webtt-bottom-install-section {
-  margin-top: 12px;
-  padding: 14px 12px 6px;
-}
-
-html.is-app #webtt-bottom-install-section .webtt-bottom-install-item,
-html.is-app #webtt-bottom-install-section #mobile-pwa-install-btn {
-  width: 100% !important;
-  max-width: 340px !important;
-  min-height: 44px !important;
-}
-
-/* Thanh dieu huong day Liquid Glass — hien giong het tren ca Web dien thoai & App */
-html.is-app:not(.webtt-dock-hidden) .lg-dock-wrapper {
-  display: flex !important;
-  opacity: 1 !important;
-  visibility: visible !important;
-  pointer-events: auto !important;
-  transform: translate3d(-50%, 0, 0) !important;
-  z-index: 60 !important;
-}
-
-html.is-app:not(.webtt-dock-hidden) .lg-glass--dock {
-  opacity: 1 !important;
-  visibility: visible !important;
-  pointer-events: auto !important;
-  background: rgba(255, 255, 255, 0.88) !important;
-  border: 1px solid rgba(0, 113, 227, 0.12) !important;
-  box-shadow: 0 12px 28px -16px rgba(15, 42, 86, 0.24) !important;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-}
-
-html.is-app.dark:not(.webtt-dock-hidden) .lg-glass--dock {
-  background: rgba(16, 23, 36, 0.92) !important;
-  border: 1px solid rgba(147, 197, 253, 0.2) !important;
-  color: #e2e8f0 !important;
-  box-shadow: 0 12px 30px -14px rgba(0, 0, 0, 0.65) !important;
-}
-
-html.is-app.dark:not(.webtt-dock-hidden) .lg-glass--dock button,
-html.is-app.dark:not(.webtt-dock-hidden) .lg-glass--dock a {
-  color: #cbd5e1 !important;
-}
-
-html.is-app.webtt-dock-hidden .lg-dock-wrapper {
-  opacity: 0 !important;
-  visibility: hidden !important;
-  pointer-events: none !important;
-  transform: translate3d(-50%, 18px, 0) !important;
-}
-
-/* Nut giua thanh day: chi giu icon dien thoai can giua */
-html.is-app [data-webtt-phone-tab="1"] {
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  gap: 0 !important;
-}
-
-html.is-app [data-webtt-phone-tab="1"] svg {
-  width: 22px !important;
-  height: 22px !important;
-  margin: 0 auto !important;
-  flex-shrink: 0 !important;
-}
-
-html.is-app [data-webtt-phone-tab="1"] .webtt-dock-label-hidden,
-html.is-app [data-webtt-phone-tab="1"] > span[data-i18n="nav.phones"],
-html.is-app [data-webtt-phone-tab="1"] > span[data-i18n="nav.brandsShort"] {
-  display: none !important;
-}
-
-/* Bo cuc Trang chu gon & thumbnail ngang tren html.is-app */
-html.is-app #home-section,
-html.is-app #home-hero,
-html.is-app .hero-section,
-html.is-app .hero-stage,
-html.is-app .hero-shell,
-html.is-app .hero-carousel,
-html.is-app .hero-slides {
-  min-height: 0 !important;
-  height: auto !important;
-}
-
-html.is-app [data-webtt-home-root="1"] {
-  display: flex !important;
-  flex-direction: column !important;
-  justify-content: flex-start !important;
-  min-height: 0 !important;
-  height: auto !important;
-  gap: 14px !important;
-  padding-top: 8px !important;
-  padding-bottom: 16px !important;
-}
-
-html.is-app [data-webtt-home-root="1"] > :not([hidden]) ~ :not([hidden]) {
-  margin-top: 0 !important;
-}
-
-html.is-app [data-webtt-hero-section="1"],
-html.is-app [data-webtt-featured-section="1"],
-html.is-app [data-webtt-home-actions="1"],
-html.is-app #home-section,
-html.is-app #home-featured-section {
-  min-height: 0 !important;
-  height: auto !important;
-  margin: 0 !important;
-  padding-top: 0 !important;
-  padding-bottom: 0 !important;
-}
-
-html.is-app [data-webtt-hero-wrap="1"]:not([data-webtt-abs="1"]),
-html.is-app [data-webtt-featured-wrap="1"]:not([data-webtt-abs="1"]) {
-  min-height: 0 !important;
-  height: auto !important;
-  margin: 0 !important;
-  padding-top: 0 !important;
-  padding-bottom: 0 !important;
-}
-
-html.is-app [data-webtt-empty-gap="1"] {
-  display: none !important;
-}
-
-html.is-app [data-webtt-hero-card="1"],
-html.is-app .hero-showcase-card {
-  min-height: 0 !important;
-  height: auto !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  gap: 0 !important;
-  overflow: hidden !important;
-}
-
-html.is-app [data-webtt-hero-media="1"],
-html.is-app .hero-media-frame,
-html.is-app .hero-visual {
-  width: 100% !important;
-  height: auto !important;
-  min-height: 0 !important;
-  max-height: 185px !important;
-  aspect-ratio: 2 / 1 !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  overflow: hidden !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-}
-
-html.is-app [data-webtt-hero-media-inner="1"] {
-  width: 100% !important;
-  height: 100% !important;
-  min-height: 0 !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  overflow: hidden !important;
-}
-
-html.is-app [data-webtt-hero-img="1"] {
-  width: 100% !important;
-  height: 100% !important;
-  max-width: 100% !important;
-  max-height: 100% !important;
-  object-fit: cover !important;
-  object-position: center !important;
-  display: block !important;
-}
-
-html.is-app [data-webtt-hero-img="1"][data-webtt-fit="contain"] {
-  object-fit: contain !important;
-  padding: 6px !important;
-  box-sizing: border-box !important;
-}
-
-html.is-app [data-webtt-hero-body="1"] {
-  padding: 12px 14px 14px !important;
-  gap: 8px !important;
-  margin: 0 !important;
-}
-
-html.is-app [data-webtt-hero-body="1"] h1,
-html.is-app [data-webtt-hero-body="1"] h2 {
-  margin: 2px 0 !important;
-  line-height: 1.18 !important;
-}
-
-html.is-app [data-webtt-hero-body="1"] p {
-  margin: 0 !important;
-  line-height: 1.38 !important;
-}
-
-html.is-app [data-webtt-featured-header="1"] {
-  display: flex !important;
-  flex-direction: row !important;
-  flex-wrap: wrap !important;
-  align-items: center !important;
-  justify-content: space-between !important;
-  gap: 6px 8px !important;
-  margin: 2px 0 10px !important;
-}
-
-html.is-app [data-webtt-featured-header="1"] h2,
-html.is-app [data-webtt-featured-header="1"] h3 {
-  font-size: clamp(1.08rem, 4.6vw, 1.28rem) !important;
-  line-height: 1.2 !important;
-  margin: 0 !important;
-  white-space: nowrap !important;
-}
-
-html.is-app [data-webtt-featured-controls="1"] {
-  display: inline-flex !important;
-  align-items: center !important;
-  gap: 5px !important;
-  flex-shrink: 0 !important;
-}
-
-html.is-app [data-webtt-featured-controls="1"] button {
-  width: 30px !important;
-  height: 30px !important;
-  min-width: 30px !important;
-  min-height: 30px !important;
-  padding: 0 !important;
-}
-
-html.is-app [data-webtt-featured-card="1"] {
-  padding: 10px 12px !important;
-  gap: 12px !important;
-  min-height: 0 !important;
-}
-
-html.is-app [data-webtt-featured-card="1"] img {
-  max-width: 72px !important;
-  max-height: 86px !important;
-  width: auto !important;
-  height: auto !important;
-  object-fit: contain !important;
-  flex-shrink: 0 !important;
-}
-
-html.is-app [data-webtt-home-actions="1"] {
-  gap: 10px !important;
-  padding-top: 6px !important;
-}
-
-/* 6. Khung Tim kiem mo muot, khong nhay / tu tat */
-html #search-modal:not(.hidden) {
-  opacity: 1 !important;
-  visibility: visible !important;
-  pointer-events: auto !important;
-  z-index: 120 !important;
-  animation: none !important;
-  overscroll-behavior: contain;
-}
-
-html #search-modal:not(.hidden) #search-panel {
-  opacity: 1 !important;
-  visibility: visible !important;
-  pointer-events: auto !important;
-  transform: translate3d(0, 0, 0) !important;
-  animation: none !important;
-  background: var(--apple-surface) !important;
-  border-color: var(--apple-border-accent) !important;
-  color: var(--apple-text) !important;
-}
-
-/* 7. Ngan keo Menu 3 gach dong bo 100% Web dien thoai & App */
+#mobile-menu-panel.hidden,
 #mobile-menu-backdrop.hidden,
-#mobile-menu-panel.hidden {
+#search-modal.hidden {
   display: none !important;
 }
 
 #mobile-menu-backdrop:not(.hidden) {
-  display: block !important;
-  position: fixed !important;
-  inset: 0 !important;
-  z-index: 98 !important;
-  background: var(--apple-backdrop) !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-  animation: webttFadeIn 0.14s ease both;
+  background-color: var(--wt-backdrop) !important;
 }
 
-#mobile-menu-panel:not(.hidden) {
-  display: flex !important;
-  flex-direction: column !important;
-  position: fixed !important;
-  inset: 0 0 0 auto !important;
-  width: min(86vw, 344px) !important;
-  max-width: 100vw !important;
-  height: 100dvh !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  z-index: 99 !important;
-  border-radius: 24px 0 0 24px !important;
-  overflow: hidden !important;
-  contain: layout style;
-  background: var(--apple-drawer-bg) !important;
-  border: none !important;
-  border-left: 1px solid var(--apple-border) !important;
-  box-shadow: -14px 0 34px rgba(0, 0, 0, 0.18) !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-  animation: webttDrawerIn 0.18s cubic-bezier(0.22, 1, 0.36, 1) both;
+#mobile-menu-panel:not(.hidden),
+#search-modal:not(.hidden) #search-panel,
+#phones-notice-modal > div {
+  background-color: var(--wt-elevated) !important;
+  background-image: none !important;
+  border-color: var(--wt-border) !important;
+  color: var(--wt-text);
+  box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.28) !important;
 }
 
-html.dark #mobile-menu-panel:not(.hidden) {
-  box-shadow: -16px 0 38px rgba(0, 0, 0, 0.56) !important;
-}
-
-#mobile-menu-panel:not(.hidden).is-closing {
-  animation: webttDrawerOut 0.14s ease forwards !important;
-  pointer-events: none !important;
-}
-
-#mobile-menu-panel .mobile-drawer-header {
-  display: flex !important;
-  align-items: center !important;
-  justify-content: space-between !important;
-  gap: 0.75rem !important;
-  padding: max(0.95rem, env(safe-area-inset-top, 0px)) 1rem 0.85rem !important;
-  border-bottom: 1px solid var(--apple-legal-line) !important;
-  flex-shrink: 0 !important;
-}
-
-#mobile-menu-panel .mobile-drawer-body {
-  flex: 1 1 auto !important;
-  overflow-y: auto !important;
-  -webkit-overflow-scrolling: touch;
-  overscroll-behavior: contain;
-  display: flex !important;
-  flex-direction: column !important;
-  gap: 0.6rem !important;
-  padding: 0.85rem 1rem max(1rem, env(safe-area-inset-bottom, 0px)) !important;
-}
-
-#mobile-menu-panel .mobile-drawer-body > * {
-  margin: 0 !important;
-}
-
-#mobile-menu-panel .webtt-brands-hidden,
-#mobile-menu-panel #mobile-menu-brands,
-#mobile-menu-panel [data-i18n="nav.brandsHeading"],
-#mobile-menu-panel [data-webtt-acc-toggle="brands"],
-#mobile-menu-panel #webtt-acc-panel-brands,
-#mobile-menu-panel .webtt-emptied-wrap,
-#mobile-menu-panel .webtt-theme-label-hidden,
-#mobile-menu-panel #drawer-search-btn {
+html[data-standalone="1"] #mobile-pwa-install-btn,
+html[data-standalone="1"] [data-pwa-install],
+html[data-standalone="1"] #webtt-bottom-install-section {
   display: none !important;
 }
-
-#mobile-menu-panel #mobile-account-toggle {
-  width: 100% !important;
-  min-height: 46px !important;
-  padding: 0 0.9rem !important;
-  border-radius: 14px !important;
-  display: flex !important;
-  align-items: center !important;
-  gap: 0.65rem !important;
-  font-size: 0.92rem !important;
-  font-weight: 700 !important;
-  color: var(--apple-text) !important;
-  background: var(--apple-card-bg) !important;
-  border: 1px solid var(--apple-border) !important;
-  box-shadow: none !important;
-  cursor: pointer;
-}
-
-#mobile-menu-panel .webtt-compact-controls-row {
-  display: grid !important;
-  grid-template-columns: 1fr 1fr !important;
-  gap: 0.55rem !important;
-}
-
-#mobile-menu-panel .webtt-compact-controls-row #drawer-theme-btn,
-#mobile-menu-panel .webtt-compact-controls-row .webtt-lang-compact-btn {
-  width: 100% !important;
-  height: 46px !important;
-  padding: 0 0.75rem !important;
-  border-radius: 14px !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  background: var(--apple-card-bg) !important;
-  border: 1px solid var(--apple-border) !important;
-  box-shadow: none !important;
-  color: var(--apple-text) !important;
-  cursor: pointer;
-}
-
-#mobile-menu-panel #drawer-theme-btn {
-  gap: 0 !important;
-  font-size: 0 !important;
-  line-height: 0 !important;
-}
-
-#mobile-menu-panel #drawer-theme-btn svg {
-  width: 21px !important;
-  height: 21px !important;
-  display: block !important;
-  flex-shrink: 0 !important;
-}
-
-#mobile-menu-panel .webtt-lang-compact-btn {
-  gap: 0.35rem !important;
-}
-
-#mobile-menu-panel .webtt-lang-compact-btn[aria-expanded="true"] {
-  border-color: var(--apple-border-accent) !important;
-  background: var(--apple-accent-soft) !important;
-  color: var(--apple-accent) !important;
-}
-
-#mobile-menu-panel .webtt-lang-code-pill {
-  font-size: 0.88rem;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  line-height: 1;
-}
-
-#mobile-menu-panel .webtt-acc-chevron {
-  width: 15px;
-  height: 15px;
-  color: var(--apple-muted);
-  transition: transform 0.18s ease;
-}
-
-#mobile-menu-panel .webtt-lang-compact-btn[aria-expanded="true"] .webtt-acc-chevron {
-  transform: rotate(180deg);
-}
-
-#mobile-menu-panel .webtt-acc-panel {
-  display: none;
-}
-
-#mobile-menu-panel .webtt-acc-panel.is-open {
-  display: block;
-  animation: webttFadeIn 0.12s ease both;
-}
-
-#mobile-menu-panel .mobile-language-options {
-  display: flex !important;
-  flex-direction: column !important;
-  gap: 0.25rem !important;
-  padding: 0.25rem !important;
-  border-radius: 14px !important;
-  background: var(--apple-surface-alt) !important;
-  border: 1px solid var(--apple-border) !important;
-}
-
-#mobile-menu-panel .mobile-language-options button[data-language-choice] {
-  width: 100% !important;
-  min-height: 40px !important;
-  padding: 0 0.75rem !important;
-  border-radius: 10px !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: space-between !important;
-  font-size: 0.85rem !important;
-  font-weight: 600 !important;
-  color: var(--apple-text) !important;
-  background: transparent !important;
-  border: none !important;
-  box-shadow: none !important;
-  cursor: pointer;
-}
-
-#mobile-menu-panel .mobile-language-options button[data-language-choice].is-active,
-#mobile-menu-panel .mobile-language-options button[data-language-choice][aria-pressed="true"] {
-  color: var(--apple-accent) !important;
-  background: var(--apple-accent-soft) !important;
-  font-weight: 700 !important;
-}
-
-#mobile-menu-panel .webtt-lang-check {
-  font-size: 13px;
-  font-weight: 800;
-  opacity: 0;
-}
-
-#mobile-menu-panel button[data-language-choice].is-active .webtt-lang-check,
-#mobile-menu-panel button[data-language-choice][aria-pressed="true"] .webtt-lang-check {
-  opacity: 1;
-}
-
-#mobile-menu-panel .mobile-menu-link {
-  display: flex !important;
-  align-items: center !important;
-  width: 100% !important;
-  min-height: 44px !important;
-  padding: 0 0.9rem !important;
-  border-radius: 13px !important;
-  font-size: 0.92rem !important;
-  font-weight: 700 !important;
-  color: var(--apple-text) !important;
-  background: var(--apple-card-soft) !important;
-  border: 1px solid var(--apple-border) !important;
-  box-shadow: none !important;
-  text-decoration: none !important;
-}
-
-#mobile-menu-panel .mobile-menu-link.is-current,
-#mobile-menu-panel .mobile-menu-link.active,
-#mobile-menu-panel .mobile-menu-link[aria-current="page"] {
-  color: var(--apple-accent) !important;
-  background: var(--apple-accent-soft) !important;
-  border-color: var(--apple-border-accent) !important;
-}
-
-#mobile-menu-panel .mobile-drawer-legal {
-  margin-top: auto !important;
-  padding: 0.85rem 0.25rem 0.15rem !important;
-  border-top: 1px solid var(--apple-legal-line) !important;
-  display: flex !important;
-  flex-wrap: wrap !important;
-  align-items: center !important;
-  justify-content: center !important;
-  gap: 0.2rem 0.65rem !important;
-}
-
-#mobile-menu-panel .mobile-drawer-legal-link {
-  display: inline-flex !important;
-  align-items: center !important;
-  padding: 0.26rem 0.42rem !important;
-  border-radius: 8px !important;
-  font-size: 11.5px !important;
-  font-weight: 500 !important;
-  line-height: 1.35 !important;
-  text-transform: none !important;
-  text-decoration: none !important;
-  white-space: nowrap !important;
-  color: var(--apple-muted) !important;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-/* === WEB-TT UNIFIED MOBILE V8 END === */
+/* === WEB-TT STABLE LITE V11 END === */
