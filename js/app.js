@@ -6787,3 +6787,172 @@ document.addEventListener("DOMContentLoaded", initApp);
   }
 })();
 // === WEB-TT MOBILE BOTTOM NAV JS END ===
+
+// === WEB-TT IOS 27 POPUP & BUBBLE V13 START ===
+(function () {
+  if (window.__WEB_TT_IOS27_V13__) return;
+  window.__WEB_TT_IOS27_V13__ = true;
+  var isMobile = function () { return window.innerWidth <= 767; };
+
+  var scrim = document.getElementById("ios27PopupScrim");
+  var popup = document.getElementById("ios27Popup");
+  if (!scrim) { scrim = document.createElement("div"); scrim.id = "ios27PopupScrim"; document.body.appendChild(scrim); }
+  if (!popup) {
+    popup = document.createElement("section"); popup.id = "ios27Popup"; popup.setAttribute("aria-hidden","true");
+    popup.innerHTML = '<div class="ios27-pop-head"><span id="ios27PopTitle">Thư mục</span><button type="button" class="ios27-pop-close" id="ios27PopClose" aria-label="Đóng">✕</button></div><div class="ios27-pop-body" id="ios27PopBody"><div class="ios27-pop-bubble" id="ios27PopBubble"></div><div class="ios27-pop-grid" id="ios27PopGrid"></div></div>';
+    document.body.appendChild(popup);
+  }
+  var titleEl = document.getElementById("ios27PopTitle");
+  var bodyEl  = document.getElementById("ios27PopBody");
+  var gridEl  = document.getElementById("ios27PopGrid");
+  var bubEl   = document.getElementById("ios27PopBubble");
+  var closeEl = document.getElementById("ios27PopClose");
+
+  var st = { open:false, vis:false, x:0, y:0, tx:0, ty:0, vx:0, vy:0, s:0.3, ts:0.3, vs:0, op:0, w:290, h:180 };
+  var ib = { active:false, x:0, y:0, tx:0, ty:0, vx:0, vy:0, w:80, h:40, tw:80, th:40, vw:0, vh:0, op:0, top:0 };
+
+  function closePop() {
+    st.open = false; st.ts = 0.25; st.vs = -2.2;
+    popup.classList.remove("is-open"); popup.setAttribute("aria-hidden","true");
+    scrim.classList.remove("is-open"); ib.top = 0;
+  }
+  scrim.addEventListener("click", closePop);
+  closeEl.addEventListener("click", closePop);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closePop(); });
+
+  popup.addEventListener("pointermove", function (e) {
+    var r = popup.getBoundingClientRect();
+    popup.style.setProperty("--gx", (e.clientX - r.left) + "px");
+    popup.style.setProperty("--gy", (e.clientY - r.top) + "px");
+    popup.style.setProperty("--go", "1");
+  });
+  popup.addEventListener("pointerleave", function () { popup.style.setProperty("--go","0"); ib.top = 0; });
+
+  function collectItems(card) {
+    var links = Array.prototype.slice.call(card.querySelectorAll("a[href], button[data-href]"));
+    var items = links.slice(0, 6).map(function (el) {
+      return { label: (el.textContent || el.getAttribute("aria-label") || "Mục").trim().slice(0,26), href: el.getAttribute("href") || "#" };
+    });
+    if (!items.length) {
+      var title = (card.querySelector("h2,h3,.title,[data-title]") || card).textContent || "Thư mục";
+      items = [{ label: "Mở " + title.trim().slice(0,18), href: card.getAttribute("data-href") || "#home" }];
+    }
+    return items;
+  }
+
+  function openPop(anchor) {
+    if (!isMobile()) return;
+    var title = (anchor.getAttribute("data-folder-title") || (anchor.querySelector("h2,h3,.title")||{}).textContent || "Thư mục").trim();
+    titleEl.textContent = title;
+    var items = collectItems(anchor);
+    gridEl.innerHTML = items.map(function (it) {
+      return '<a class="ios27-pop-item" href="' + it.href.replace(/"/g,"&quot;") + '"><span>' + it.label.replace(/</g,"&lt;") + '</span></a>';
+    }).join("");
+    ib.top = 0;
+
+    gridEl.querySelectorAll(".ios27-pop-item").forEach(function (it) {
+      var moveB = function () {
+        var br = bodyEl.getBoundingClientRect(), ir = it.getBoundingClientRect();
+        var rx = ir.left - br.left, ry = ir.top - br.top;
+        if (!ib.active || ib.op < 0.05) { ib.x = rx; ib.y = ry; ib.w = ir.width; ib.h = ir.height; }
+        ib.active = true; ib.tx = rx; ib.ty = ry; ib.tw = ir.width; ib.th = ir.height; ib.top = 1;
+      };
+      it.addEventListener("pointerenter", moveB); it.addEventListener("pointerdown", moveB);
+    });
+
+    var w = Math.min(312, window.innerWidth - 24);
+    popup.style.width = w + "px";
+    var h = popup.offsetHeight || 190;
+    st.w = w; st.h = h;
+    var ar = anchor.getBoundingClientRect();
+    var left = Math.max(12, Math.min(window.innerWidth - w - 12, ar.left + ar.width/2 - w/2));
+    var top  = (ar.bottom + h + 90 < window.innerHeight) ? ar.bottom + 10 : Math.max(12, ar.top - h - 10);
+
+    if (!st.open) { st.x = ar.left + ar.width/2 - w/2; st.y = ar.top + ar.height/2 - h/2; st.s = 0.28; st.vs = 4.6; }
+    st.tx = left; st.ty = top; st.ts = 1; st.open = true; st.vis = true;
+    popup.classList.add("is-open"); popup.setAttribute("aria-hidden","false"); scrim.classList.add("is-open");
+  }
+
+  // Nhấn giữ + rê chuột/ngón tay trên thư mục (mobile)
+  var holdTimer = 0, activeCard = null;
+  document.addEventListener("pointerdown", function (e) {
+    if (!isMobile()) return;
+    var card = e.target.closest(".lg-folder, .folder-card, .category-card, .brand-card, [data-folder-card]");
+    if (!card) return;
+    activeCard = card;
+    clearTimeout(holdTimer);
+    holdTimer = setTimeout(function () {
+      if (!activeCard) return;
+      activeCard.classList.add("ios27-hold-active");
+      if (navigator.vibrate) { try { navigator.vibrate(12); } catch (_) {} }
+      openPop(activeCard);
+    }, 320);
+  }, { passive: true });
+
+  document.addEventListener("pointermove", function (e) {
+    if (!st.open || e.pointerType === "mouse") return;
+    var el = document.elementFromPoint(e.clientX, e.clientY);
+    var item = el && el.closest && el.closest(".ios27-pop-item");
+    if (item) {
+      var br = bodyEl.getBoundingClientRect(), ir = item.getBoundingClientRect();
+      ib.active = true; ib.tx = ir.left - br.left; ib.ty = ir.top - br.top; ib.tw = ir.width; ib.th = ir.height; ib.top = 1;
+    }
+  }, { passive: true });
+
+  function endHold() {
+    clearTimeout(holdTimer);
+    if (activeCard) { activeCard.classList.remove("ios27-hold-active"); activeCard = null; }
+  }
+  document.addEventListener("pointerup", endHold, { passive: true });
+  document.addEventListener("pointercancel", endHold, { passive: true });
+
+  // Bong bóng nẩy trên thanh điều hướng đáy khi nhấn giữ / rê
+  var dock = document.getElementById("webtt-mobile-bottom-nav");
+  if (dock) {
+    dock.addEventListener("pointermove", function (e) {
+      if (!isMobile()) return;
+      var el = document.elementFromPoint(e.clientX, e.clientY);
+      var btn = el && el.closest && el.closest(".wbn-item");
+      dock.querySelectorAll(".wbn-item.is-hold-hover").forEach(function (b) { if (b !== btn) b.classList.remove("is-hold-hover"); });
+      if (btn) btn.classList.add("is-hold-hover");
+    }, { passive: true });
+    dock.addEventListener("pointerup", function () {
+      dock.querySelectorAll(".wbn-item.is-hold-hover").forEach(function (b) { b.classList.remove("is-hold-hover"); });
+    }, { passive: true });
+  }
+
+  // Fixed-timestep 2.5ms GPU spring loop
+  var dtStep = 0.0025, last = 0, acc = 0, stiff = 365, damp = 24;
+  function step(dt) {
+    if (!st.vis) return;
+    st.vx += ((st.tx - st.x)*stiff - st.vx*damp)*dt; st.vy += ((st.ty - st.y)*stiff - st.vy*damp)*dt;
+    st.x += st.vx*dt; st.y += st.vy*dt;
+    st.vs += ((st.ts - st.s)*380 - st.vs*25)*dt; st.s += st.vs*dt;
+    st.op += ((st.open ? 1 : 0) - st.op)*(1 - Math.exp(-22*dt));
+    if (!st.open && st.op < 0.02) { st.vis = false; st.op = 0; }
+
+    ib.vx += ((ib.tx - ib.x)*420 - ib.vx*28)*dt; ib.vy += ((ib.ty - ib.y)*420 - ib.vy*28)*dt;
+    ib.x += ib.vx*dt; ib.y += ib.vy*dt;
+    ib.vw += ((ib.tw - ib.w)*420 - ib.vw*28)*dt; ib.vh += ((ib.th - ib.h)*420 - ib.vh*28)*dt;
+    ib.w += ib.vw*dt; ib.h += ib.vh*dt;
+    ib.op += (ib.top - ib.op)*(1 - Math.exp(-18*dt));
+  }
+  function loop(ts) {
+    if (!last) last = ts;
+    var dt = Math.min((ts - last)/1000, 0.032); last = ts; acc += dt;
+    while (acc >= dtStep) { step(dtStep); acc -= dtStep; }
+    if (st.vis) {
+      var sx = Math.max(0.15, st.s + Math.min(Math.abs(st.vx)*0.00012, 0.10));
+      var sy = Math.max(0.15, st.s + Math.min(Math.abs(st.vy)*0.00012, 0.10));
+      popup.style.opacity = st.op.toFixed(3);
+      popup.style.transform = "translate3d(" + st.x.toFixed(1) + "px," + st.y.toFixed(1) + "px,0) scale3d(" + sx.toFixed(3) + "," + sy.toFixed(3) + ",1)";
+      bubEl.style.width = Math.max(10, ib.w).toFixed(1) + "px";
+      bubEl.style.height = Math.max(10, ib.h).toFixed(1) + "px";
+      bubEl.style.opacity = ib.op.toFixed(3);
+      bubEl.style.transform = "translate3d(" + ib.x.toFixed(1) + "px," + ib.y.toFixed(1) + "px,0)";
+    } else { popup.style.opacity = "0"; }
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+// === WEB-TT IOS 27 POPUP & BUBBLE V13 END ===

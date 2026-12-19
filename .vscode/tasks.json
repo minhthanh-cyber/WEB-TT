@@ -1,0 +1,11 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "WEB-TT: Push Git + Vercel iOS27",
+      "type": "shell",
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/deploy-ios27.ps1",
+      "group": { "kind": "build", "isDefault": true }
+    }
+  ]
+}
