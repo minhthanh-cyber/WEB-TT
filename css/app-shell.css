@@ -1544,3 +1544,220 @@ html.dark #mobile-menu-panel .mobile-drawer-legal-link {
   }
 }
 /* === WEB-TT UNIFIED DRAWER V4 END === */
+
+/* === WEB-TT MOBILE HOME & THUMBNAIL V5 START === */
+@media (max-width: 767px) {
+  /* 1. Xoa khoang trong lon giua Hero va Noi bat gan day (ca Website & App mobile) */
+  [data-webtt-home-root="1"] {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    align-content: flex-start !important;
+    min-height: 0 !important;
+    height: auto !important;
+    gap: 14px !important;
+    row-gap: 14px !important;
+    padding-top: 8px !important;
+    padding-bottom: 16px !important;
+  }
+
+  [data-webtt-home-root="1"] > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 0 !important;
+  }
+
+  [data-webtt-hero-section="1"],
+  [data-webtt-featured-section="1"],
+  [data-webtt-home-actions="1"],
+  #home-section,
+  #home-hero,
+  .hero-section,
+  #home-featured-section {
+    min-height: 0 !important;
+    height: auto !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+
+  [data-webtt-hero-wrap="1"],
+  [data-webtt-featured-wrap="1"],
+  .hero-stage,
+  .hero-shell,
+  .hero-carousel,
+  .hero-slides {
+    min-height: 0 !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+
+  [data-webtt-hero-wrap="1"]:not([data-webtt-abs="1"]),
+  [data-webtt-featured-wrap="1"]:not([data-webtt-abs="1"]) {
+    height: auto !important;
+  }
+
+  [data-webtt-empty-gap="1"] {
+    display: none !important;
+    min-height: 0 !important;
+    height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* 2. The Hero gon gang, sat thanh tren nhu ban may tinh */
+  [data-webtt-hero-card="1"],
+  .hero-showcase-card {
+    min-height: 0 !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    gap: 0 !important;
+  }
+
+  /* 3. Khung thumbnail ngang gon nhe, khong du khoang trong tren/duoi */
+  [data-webtt-hero-media="1"],
+  .hero-media-frame,
+  .hero-visual {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: 185px !important;
+    aspect-ratio: 2 / 1 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  [data-webtt-hero-media-inner="1"] {
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    max-height: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    overflow: hidden !important;
+  }
+
+  /* Anh ngang (banner): lap kin khung khong du vien */
+  [data-webtt-hero-img="1"],
+  [data-webtt-hero-img="1"][data-webtt-fit="cover"] {
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    object-fit: cover !important;
+    object-position: center !important;
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Anh vuong/dung (may don le): giu tron may khong bi cat */
+  [data-webtt-hero-img="1"][data-webtt-fit="contain"] {
+    object-fit: contain !important;
+    object-position: center !important;
+    padding: 6px !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Phan chu & nut ben duoi thumbnail gon gang */
+  [data-webtt-hero-body="1"] {
+    padding: 12px 14px 14px !important;
+    gap: 8px !important;
+    row-gap: 8px !important;
+    margin: 0 !important;
+  }
+
+  [data-webtt-hero-body="1"] h1,
+  [data-webtt-hero-body="1"] h2 {
+    margin-top: 2px !important;
+    margin-bottom: 2px !important;
+    line-height: 1.18 !important;
+  }
+
+  [data-webtt-hero-body="1"] p {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    line-height: 1.38 !important;
+  }
+
+  /* 4. Muc Noi bat gan day: tieu de + nut dieu huong gon tren 1 hang ngang */
+  [data-webtt-featured-header="1"] {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 6px 8px !important;
+    margin-top: 2px !important;
+    margin-bottom: 10px !important;
+  }
+
+  [data-webtt-featured-header="1"] h2,
+  [data-webtt-featured-header="1"] h3 {
+    font-size: clamp(1.08rem, 4.7vw, 1.3rem) !important;
+    line-height: 1.2 !important;
+    margin: 0 !important;
+    white-space: nowrap !important;
+  }
+
+  [data-webtt-featured-controls="1"] {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 5px !important;
+    margin: 0 !important;
+    flex-shrink: 0 !important;
+  }
+
+  [data-webtt-featured-controls="1"] button {
+    width: 30px !important;
+    height: 30px !important;
+    min-width: 30px !important;
+    min-height: 30px !important;
+    padding: 0 !important;
+  }
+
+  /* The san pham noi bat gon chieu doc, giu thumbnail doc ben trai nhu ban may tinh */
+  [data-webtt-featured-card="1"] {
+    padding-top: 10px !important;
+    padding-bottom: 10px !important;
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+    gap: 12px !important;
+    min-height: 0 !important;
+  }
+
+  [data-webtt-featured-card="1"] img {
+    max-width: 72px !important;
+    max-height: 86px !important;
+    width: auto !important;
+    height: auto !important;
+    object-fit: contain !important;
+    flex-shrink: 0 !important;
+  }
+
+  /* Hai nut Xem tat ca dien thoai & Xem tin tuc cong nghe gon gang */
+  [data-webtt-home-actions="1"] {
+    gap: 10px !important;
+    padding-top: 6px !important;
+  }
+
+  /* Giu vung dem day tren App de thanh Liquid Glass khong che noi dung */
+  html.is-app main {
+    padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  html.is-web main {
+    padding-bottom: 24px !important;
+  }
+}
+/* === WEB-TT MOBILE HOME & THUMBNAIL V5 END === */

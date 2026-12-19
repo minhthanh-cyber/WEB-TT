@@ -7456,3 +7456,349 @@ document.addEventListener("DOMContentLoaded", initApp);
   );
 })();
 // === WEB-TT UNIFIED DRAWER V4 JS END ===
+
+// === WEB-TT MOBILE HOME & THUMBNAIL V5 JS START ===
+(() => {
+  if (window.__WEB_TT_HOME_V5__) return;
+  window.__WEB_TT_HOME_V5__ = true;
+
+  const FEATURED_RE = /nổi bật gần đây|recently featured|featured|近期精选/i;
+  const DECOR_RE =
+    /logo|icon|santa|hat|snow|tree|decor|badge|avatar|qr|sparkle|ornament/i;
+  const CTA_RE = /khám phá|explore|discover|探索/i;
+  const ACTIONS_RE = /xem tất cả điện thoại|all phones|查看全部手机/i;
+  let retries = 0;
+
+  function findFeaturedHeading() {
+    const byI18n = document.querySelector(
+      '[data-i18n*="featured.title"], [data-i18n*="featuredHeading"], #featured-heading',
+    );
+    if (byI18n) return byI18n;
+    const headings = document.querySelectorAll("main h2, main h3, section h2, section h3");
+    for (const h of headings) {
+      if (FEATURED_RE.test((h.textContent || "").trim())) return h;
+    }
+    return null;
+  }
+
+  function findHeroCta(excludeRoot) {
+    const btns = document.querySelectorAll("main a, main button, section a, section button");
+    for (const el of btns) {
+      if (excludeRoot && excludeRoot.contains(el)) continue;
+      if (el.closest("header, footer, nav, #mobile-menu-panel, #search-modal")) continue;
+      if (CTA_RE.test((el.textContent || "").trim())) return el;
+    }
+    return null;
+  }
+
+  function findLowestCommonAncestor(a, b) {
+    if (!a || !b) return null;
+    const chain = new Set();
+    let cur = a;
+    while (cur && cur !== document.body) {
+      chain.add(cur);
+      cur = cur.parentElement;
+    }
+    cur = b;
+    while (cur && cur !== document.body) {
+      if (chain.has(cur)) return cur;
+      cur = cur.parentElement;
+    }
+    return null;
+  }
+
+  function directChildOf(parent, node) {
+    let cur = node;
+    while (cur && cur.parentElement && cur.parentElement !== parent) {
+      cur = cur.parentElement;
+    }
+    return cur && cur.parentElement === parent ? cur : null;
+  }
+
+  function markAbsoluteIfNeeded(el) {
+    try {
+      const pos = window.getComputedStyle(el).position;
+      if (pos === "absolute" || pos === "fixed") {
+        el.setAttribute("data-webtt-abs", "1");
+      }
+    } catch (_) {}
+  }
+
+  function applyHeroImageFit(img) {
+    if (!img || !img.complete || !img.naturalWidth || !img.naturalHeight) return;
+    const ratio = img.naturalWidth / img.naturalHeight;
+    img.setAttribute("data-webtt-fit", ratio >= 1.3 ? "cover" : "contain");
+  }
+
+  function isDecorativeHeroImg(img) {
+    if (!img) return true;
+    if (img.getAttribute("aria-hidden") === "true") return true;
+    if (
+      img.closest(
+        ".theme-effect, [data-theme-effect], .holiday-decor, .logo-wrap, header, footer, #mobile-menu-panel",
+      )
+    ) {
+      return true;
+    }
+    const meta = (
+      (img.getAttribute("src") || "") +
+      " " +
+      (img.className || "") +
+      " " +
+      (img.id || "") +
+      " " +
+      (img.getAttribute("alt") || "")
+    ).toLowerCase();
+    if (DECOR_RE.test(meta)) return true;
+    if (
+      img.complete &&
+      img.naturalWidth > 0 &&
+      img.naturalWidth < 140 &&
+      img.naturalHeight < 140
+    ) {
+      return true;
+    }
+    return false;
+  }
+
+  function tagHeroMediaAndBody(heroBlock, heroCta) {
+    if (!heroBlock) return false;
+    let foundMedia = false;
+
+    // Tim the hero card bao quanh nut CTA (khong cham den ca section rong hon can thiet)
+    let heroCard = null;
+    if (heroCta && heroBlock.contains(heroCta)) {
+      let cur = heroCta;
+      while (cur && cur !== heroBlock) {
+        const imgs = Array.from(cur.querySelectorAll("img")).filter(
+          (im) => !isDecorativeHeroImg(im),
+        );
+        const hasTitle = Boolean(cur.querySelector("h1, h2, h3"));
+        if (imgs.length > 0 && hasTitle) {
+          heroCard = cur;
+          break;
+        }
+        cur = cur.parentElement;
+      }
+      if (!heroCard) heroCard = heroBlock;
+    } else {
+      heroCard = heroBlock;
+    }
+
+    // Gan tag card + cac wrapper trung gian giua heroCard va heroBlock
+    if (heroCard && heroCard !== heroBlock) {
+      heroCard.setAttribute("data-webtt-hero-card", "1");
+      let p = heroCard.parentElement;
+      while (p && p !== heroBlock) {
+        p.setAttribute("data-webtt-hero-wrap", "1");
+        markAbsoluteIfNeeded(p);
+        p = p.parentElement;
+      }
+    } else {
+      heroBlock.setAttribute("data-webtt-hero-card", "1");
+    }
+
+    // Gan tag khung chu/nut ben trong card
+    if (heroCta) {
+      let bodyEl = heroCta.parentElement;
+      while (bodyEl && bodyEl !== heroCard && bodyEl !== heroBlock) {
+        if (bodyEl.querySelector("h1, h2, h3")) {
+          const hasHeroImg = Array.from(bodyEl.querySelectorAll("img")).some(
+            (im) => !isDecorativeHeroImg(im),
+          );
+          if (!hasHeroImg) {
+            bodyEl.setAttribute("data-webtt-hero-body", "1");
+          }
+          break;
+        }
+        bodyEl = bodyEl.parentElement;
+      }
+    }
+
+    // Gan tag khung thumbnail ngang cho tung anh trong heroBlock
+    heroBlock.querySelectorAll("img").forEach((img) => {
+      if (isDecorativeHeroImg(img)) return;
+      foundMedia = true;
+      img.setAttribute("data-webtt-hero-img", "1");
+
+      if (img.complete && img.naturalWidth > 0) {
+        applyHeroImageFit(img);
+      } else if (img.dataset.webttFitBound !== "1") {
+        img.dataset.webttFitBound = "1";
+        img.addEventListener("load", () => applyHeroImageFit(img), { once: true });
+      }
+
+      const pureWrappers = [];
+      let cur = img.parentElement;
+      while (cur && cur !== heroCard && cur !== heroBlock) {
+        if (cur.querySelector("h1, h2, h3")) break;
+        const textLen = (cur.textContent || "").trim().length;
+        const hasTextCta = Array.from(cur.querySelectorAll("button, a")).some(
+          (el) => (el.textContent || "").trim().length > 2,
+        );
+        if (textLen > 24 || hasTextCta) break;
+        pureWrappers.push(cur);
+        cur = cur.parentElement;
+      }
+
+      if (pureWrappers.length > 0) {
+        const outerMedia = pureWrappers[pureWrappers.length - 1];
+        outerMedia.setAttribute("data-webtt-hero-media", "1");
+        for (let i = 0; i < pureWrappers.length - 1; i++) {
+          pureWrappers[i].setAttribute("data-webtt-hero-media-inner", "1");
+        }
+      }
+    });
+
+    return foundMedia;
+  }
+
+  function tagFeaturedInternals(featuredBlock, featuredHeading) {
+    if (!featuredBlock || !featuredHeading) return false;
+    let foundCards = false;
+
+    // Header row gom tieu de + nut < . . . >
+    let p = featuredHeading.parentElement;
+    while (p && p !== featuredBlock) {
+      const btns = p.querySelectorAll("button");
+      const hasProductImg = p.querySelectorAll("img").length > 0;
+      if (btns.length >= 2 && !hasProductImg) {
+        p.setAttribute("data-webtt-featured-header", "1");
+        const ctrlWrap = btns[0].parentElement;
+        if (ctrlWrap && ctrlWrap !== p && p.contains(ctrlWrap)) {
+          ctrlWrap.setAttribute("data-webtt-featured-controls", "1");
+        }
+        break;
+      }
+      p = p.parentElement;
+    }
+
+    // The san pham noi bat ben trong featuredBlock
+    featuredBlock.querySelectorAll("img").forEach((img) => {
+      if (isDecorativeHeroImg(img)) return;
+      let card = img.parentElement;
+      while (card && card !== featuredBlock) {
+        const txt = (card.textContent || "").trim();
+        if (txt.length >= 12 && (card.tagName === "A" || card.tagName === "ARTICLE" || txt.includes("đ") || /thông số|specs|规格/i.test(txt))) {
+          if (card.querySelectorAll("img").length === 1) {
+            card.setAttribute("data-webtt-featured-card", "1");
+            foundCards = true;
+            break;
+          }
+        }
+        card = card.parentElement;
+      }
+    });
+
+    // Cum 2 nut Xem tat ca dien thoai / Xem tin tuc cong nghe
+    const actionLinks = document.querySelectorAll("main a, main button");
+    for (const el of actionLinks) {
+      if (ACTIONS_RE.test((el.textContent || "").trim())) {
+        const row = el.parentElement;
+        if (row && row !== document.body && row.querySelectorAll("a, button").length >= 2) {
+          row.setAttribute("data-webtt-home-actions", "1");
+        }
+        break;
+      }
+    }
+
+    return foundCards;
+  }
+
+  function tagHomeLayout() {
+    const featuredHeading = findFeaturedHeading();
+    if (!featuredHeading) return false;
+
+    const heroCta = findHeroCta(null);
+    let heroFound = false;
+    let featuredBlock = null;
+
+    if (heroCta) {
+      const lca = findLowestCommonAncestor(heroCta, featuredHeading);
+      if (lca && lca !== document.body && lca !== document.documentElement) {
+        const heroBlock = directChildOf(lca, heroCta);
+        featuredBlock = directChildOf(lca, featuredHeading);
+        if (heroBlock && featuredBlock && heroBlock !== featuredBlock) {
+          lca.setAttribute("data-webtt-home-root", "1");
+          heroBlock.setAttribute("data-webtt-hero-section", "1");
+          featuredBlock.setAttribute("data-webtt-featured-section", "1");
+
+          // Go spacer rong nam giua Hero va Noi bat gan day
+          const kids = Array.from(lca.children);
+          const hi = kids.indexOf(heroBlock);
+          const fi = kids.indexOf(featuredBlock);
+          if (hi >= 0 && fi > hi + 1) {
+            for (let i = hi + 1; i < fi; i++) {
+              const el = kids[i];
+              if (el.tagName === "SCRIPT" || el.tagName === "STYLE" || el.tagName === "CANVAS") continue;
+              const pos = window.getComputedStyle(el).position;
+              if (pos === "fixed") continue;
+              const hasMedia = el.querySelector("img, svg, canvas, video, button, a, input");
+              if (!hasMedia && (el.textContent || "").trim() === "") {
+                el.setAttribute("data-webtt-empty-gap", "1");
+              }
+            }
+          }
+
+          let fw = featuredHeading.parentElement;
+          while (fw && fw !== featuredBlock) {
+            fw.setAttribute("data-webtt-featured-wrap", "1");
+            markAbsoluteIfNeeded(fw);
+            fw = fw.parentElement;
+          }
+
+          heroFound = tagHeroMediaAndBody(heroBlock, heroCta);
+        }
+      }
+    }
+
+    if (!featuredBlock) {
+      featuredBlock =
+        featuredHeading.closest("section") || featuredHeading.parentElement;
+      if (featuredBlock) {
+        featuredBlock.setAttribute("data-webtt-featured-section", "1");
+      }
+    }
+
+    const cardsFound = tagFeaturedInternals(featuredBlock, featuredHeading);
+    return heroFound && cardsFound;
+  }
+
+  function scheduleBoundedTag() {
+    if (tagHomeLayout()) return;
+    retries += 1;
+    if (retries === 1) window.setTimeout(scheduleBoundedTag, 350);
+    else if (retries === 2) window.setTimeout(scheduleBoundedTag, 900);
+    else if (retries === 3) window.setTimeout(scheduleBoundedTag, 1800);
+  }
+
+  function initHomeV5() {
+    retries = 0;
+    scheduleBoundedTag();
+  }
+
+  // Cap nhat lai khi bam nut chuyen slide hoac doi hash #trang-chu
+  document.addEventListener("click", (e) => {
+    const t = e.target;
+    if (!t || typeof t.closest !== "function") return;
+    if (t.closest('[data-webtt-hero-section="1"], [data-webtt-featured-controls="1"]')) {
+      window.setTimeout(tagHomeLayout, 180);
+    }
+  });
+
+  window.addEventListener("hashchange", () => {
+    if (!location.hash || /trang-chu|home/i.test(location.hash)) {
+      window.setTimeout(initHomeV5, 120);
+    }
+  });
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initHomeV5, { once: true });
+  } else {
+    initHomeV5();
+  }
+  window.addEventListener("load", () => {
+    window.setTimeout(tagHomeLayout, 80);
+  }, { once: true });
+})();
+// === WEB-TT MOBILE HOME & THUMBNAIL V5 JS END ===
