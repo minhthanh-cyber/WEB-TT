@@ -458,3 +458,35 @@ html.dark {
   #ios27Popup, #ios27PopupScrim, .ios27-pop-bubble { transition: none !important; }
 }
 /* === WEB-TT IOS 27 POPUP & BUBBLE V13 END === */
+
+/* === WEB-TT SCROLL & PRODUCTS FIX START === */
+html, body {
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  height: auto !important;
+  min-height: 100dvh;
+  touch-action: pan-y pinch-zoom;
+  -webkit-overflow-scrolling: touch;
+}
+body.modal-open, body.is-locked {
+  overflow: auto !important;
+}
+#webtt-snow-canvas,
+#webtt-santa-flyer,
+#ios27PopupScrim:not(.is-open),
+#ios27Popup:not(.is-open),
+.popup-scrim:not(.is-visible) {
+  pointer-events: none !important;
+}
+#ios27PopupScrim:not(.is-open),
+#ios27Popup:not(.is-open) {
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+#products-grid, #product-list, [data-products-container], .products-grid {
+  display: grid !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  min-height: 120px;
+}
+/* === WEB-TT SCROLL & PRODUCTS FIX END === */

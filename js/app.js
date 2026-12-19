@@ -6789,6 +6789,8 @@ document.addEventListener("DOMContentLoaded", initApp);
 // === WEB-TT MOBILE BOTTOM NAV JS END ===
 
 // === WEB-TT IOS 27 POPUP & BUBBLE V13 START ===
+try {
+
 (function () {
   if (window.__WEB_TT_IOS27_V13__) return;
   window.__WEB_TT_IOS27_V13__ = true;
@@ -6955,4 +6957,25 @@ document.addEventListener("DOMContentLoaded", initApp);
   }
   requestAnimationFrame(loop);
 })();
+
+} catch (e) { console.warn('[WEB-TT iOS27 skipped]', e); }
 // === WEB-TT IOS 27 POPUP & BUBBLE V13 END ===
+
+// === WEB-TT PRODUCTS & SCROLL GUARD START ===
+(function () {
+  function unlockScroll() {
+    var scrim = document.getElementById("ios27PopupScrim");
+    var popup = document.getElementById("ios27Popup");
+    if (scrim && !scrim.classList.contains("is-open")) scrim.style.pointerEvents = "none";
+    if (popup && !popup.classList.contains("is-open")) popup.style.pointerEvents = "none";
+    document.documentElement.style.overflowY = "auto";
+    document.body.style.overflowY = "auto";
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", unlockScroll, { once: true });
+  } else {
+    unlockScroll();
+  }
+  window.addEventListener("pageshow", unlockScroll);
+})();
+// === WEB-TT PRODUCTS & SCROLL GUARD END ===
