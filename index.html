@@ -57,22 +57,36 @@
           const isAndroidTwa =
             typeof document.referrer === "string" &&
             document.referrer.startsWith("android-app://");
-          const isAppQuery =
-            new URLSearchParams(window.location.search).get("mode") === "app";
-          if (isAppQuery) {
-            try {
-              sessionStorage.setItem("web_tt_mode", "app");
-            } catch (_) {}
+                  const modeParam = new URLSearchParams(window.location.search).get("mode");
+        const isAppQuery = modeParam === "app";
+        const isWebQuery = modeParam === "web";
+        const isDesktopViewport = window.innerWidth >= 768;
+        if (
+          isWebQuery ||
+          (isDesktopViewport &&
+            !isAppQuery &&
+            !isStandaloneMedia &&
+            !isIosStandalone &&
+            !isAndroidTwa)
+        ) {
+          try {
+            sessionStorage.removeItem("web_tt_mode");
+          } catch (_) {}
+        } else if (isAppQuery) {
+          try {
+            sessionStorage.setItem("web_tt_mode", "app");
+          } catch (_) {}
+        }
+        const isAppSession = (() => {
+          try {
+            return sessionStorage.getItem("web_tt_mode") === "app";
+          } catch (_) {
+            return false;
           }
-          const isAppSession = (() => {
-            try {
-              return sessionStorage.getItem("web_tt_mode") === "app";
-            } catch (_) {
-              return false;
-            }
-          })();
-          isApp =
-            isStandaloneMedia ||
+        })();
+        isApp = isWebQuery
+          ? false
+          : isStandaloneMedia ||
             isIosStandalone ||
             isAndroidTwa ||
             isAppQuery ||

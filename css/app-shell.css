@@ -274,102 +274,51 @@ html.is-app .glass-bar .tab-item:focus-visible {
   }
 }
 /* ===== APP MODE: Ẩn toàn bộ công cụ góc trên phải, chừa vùng an toàn ===== */
-html.is-app header.lg-glass--header {
-  padding-top: env(safe-area-inset-top, 0px);
-}
-
-html.is-app header .header-tools {
-  display: none !important;
-}
-
-html.is-app header .app-header-brand-title {
-  display: inline-block !important;
-}
-
-html.is-app main {
-  padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
-}
-
-/* Đảm bảo Website Mode không bị thừa đáy và không hiện dock */
-html.is-web .lg-dock-wrapper {
-  display: none !important;
-}
-
-/* Khối nút Tìm kiếm nhanh & Sáng/Tối trong ngăn kéo Menu */
-.drawer-quick-tools {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.5rem;
-}
-
-.drawer-quick-tool-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  min-height: 44px;
-  padding: 0.625rem 0.75rem;
-  border-radius: 0.875rem;
-  font-size: 0.8125rem;
-  font-weight: 700;
-  color: #0f172a;
-  background: rgba(241, 245, 249, 0.92);
-  border: 1px solid rgba(15, 23, 42, 0.08);
-  transition:
-    transform 0.15s ease,
-    background-color 0.2s ease;
-}
-
-.drawer-quick-tool-btn:active {
-  transform: scale(0.97);
-}
-
-html.dark .drawer-quick-tool-btn {
-  color: #f8fafc;
-  background: rgba(15, 23, 42, 0.82);
-  border-color: rgba(59, 130, 246, 0.28);
-}
-/* =====================================================================
-   WEB-TT: APP SHELL, HEADER CLEANUP, HERO 2-PART & HOME FEATURED STAGE
-   ===================================================================== */
-
-/* 1. APP MODE: Ẩn 3+ nút góc trên phải, chừa vùng an toàn tai thỏ / Home */
-html.is-app header.lg-glass--header {
-  padding-top: env(safe-area-inset-top, 0px);
-}
-
-html.is-app header .header-tools {
-  display: none !important;
-}
-
-html.is-app header .app-header-brand-title {
-  display: inline-block !important;
-}
-
-html.is-app main {
-  padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
-}
-
 html.is-app .lg-dock-wrapper {
   transition:
     opacity 0.22s ease,
     transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Tự ẩn mượt thanh Liquid Glass khi mở Menu, Tìm kiếm hoặc Popup */
+/* Chi an nut goc tren phai & chua day tren man hinh DIEN THOAI (< 768px) */
+@media (max-width: 767px) {
+  html.is-app header.lg-glass--header {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+
+  html.is-app header .header-tools {
+    display: none !important;
+  }
+
+  html.is-app header .app-header-brand-title {
+    display: inline-block !important;
+  }
+
+  html.is-app main {
+    padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+  }
+
+  html.is-app .lg-dock-wrapper {
+    pointer-events: auto;
+  }
+}
+
+/* Chi an dock khi 2 lop chac chan dung class .hidden dang mo */
 html.is-app:has(#mobile-menu-panel:not(.hidden)) .lg-dock-wrapper,
-html.is-app:has(#search-modal:not(.hidden)) .lg-dock-wrapper,
-html.is-app:has(#detail-modal:not(.hidden)) .lg-dock-wrapper,
-html.is-app:has(#product-modal:not(.hidden)) .lg-dock-wrapper,
-html.is-app:has(#news-modal:not(.hidden)) .lg-dock-wrapper,
-html.is-app:has(#account-modal:not(.hidden)) .lg-dock-wrapper,
-html.is-app:has(#phones-notice-modal:not(.hidden)) .lg-dock-wrapper,
-html.is-app:has(#brand-notice-modal:not(.hidden)) .lg-dock-wrapper {
+html.is-app:has(#search-modal:not(.hidden)) .lg-dock-wrapper {
   opacity: 0 !important;
   pointer-events: none !important;
   transform: translateX(-50%) translateY(24px) !important;
 }
 
+/* Dam bao lop trang tri khong chan thao tac luot hoac cham */
+#xmas-backdrop,
+#xmas-night-actors,
+#xmas-snow-canvas,
+#xmas-snow-ground,
+#xmas-tree-wrap {
+  pointer-events: none !important;
+}
 /* 2. WEBSITE MODE: Ẩn hẳn thanh dock đáy, không thừa khoảng trống */
 html.is-web .lg-dock-wrapper {
   display: none !important;
