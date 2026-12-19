@@ -1224,91 +1224,107 @@
       </div>
     </footer>
 
-    <!-- Thanh điều hướng đáy chuẩn App trên Điện thoại (< 768px) -->
-    <nav
-      id="mobile-bottom-nav"
-      aria-label="Điều hướng nhanh dưới đáy"
-      data-i18n-aria-label="nav.bottomNavLabel"
-      class="mobile-bottom-nav fixed left-0 right-0 bottom-0 z-[48] md:hidden"
-    >
-      <div class="mobile-bottom-nav-grid">
+    <!-- Thanh điều hướng viên thuốc Liquid Glass iOS 27 trên Mobile / App PWA (< 768px) -->
+    <div class="lg-dock-wrapper" id="liquidDockWrapper">
+      <nav
+        id="liquidNav"
+        class="glass-bar"
+        aria-label="Điều hướng nhanh dưới đáy"
+        data-i18n-aria-label="nav.bottomNavLabel"
+      >
+        <div class="glass-bubble" id="liquidBubble" aria-hidden="true"></div>
+
         <button
           type="button"
-          data-bottom-nav="home"
-          class="mobile-bottom-nav-btn is-active"
+          class="tab-item is-active"
+          data-tab-index="0"
+          data-liquid-action="home"
+          aria-label="Trang chủ"
+          data-i18n-aria-label="nav.home"
+          aria-current="page"
         >
           <svg
             aria-hidden="true"
             viewBox="0 0 24 24"
-            class="mobile-bottom-nav-icon"
+            width="21"
+            height="21"
             fill="none"
             stroke="currentColor"
-            stroke-width="1.9"
+            stroke-width="2.1"
             stroke-linecap="round"
             stroke-linejoin="round"
           >
             <path d="m3 10.5 9-7 9 7"></path>
             <path d="M5 9.5V20h14V9.5"></path>
           </svg>
-          <span data-i18n="nav.home">Trang chủ</span>
         </button>
 
         <button
           type="button"
-          data-bottom-nav="search"
-          class="mobile-bottom-nav-btn"
+          class="tab-item"
+          data-tab-index="1"
+          data-liquid-action="products"
+          aria-label="Sản phẩm"
+          data-i18n-aria-label="nav.phones"
         >
           <svg
             aria-hidden="true"
             viewBox="0 0 24 24"
-            class="mobile-bottom-nav-icon"
+            width="21"
+            height="21"
             fill="none"
             stroke="currentColor"
-            stroke-width="1.9"
+            stroke-width="2.1"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <rect x="3.5" y="3.5" width="7" height="7" rx="2"></rect>
+            <rect x="13.5" y="3.5" width="7" height="7" rx="2"></rect>
+            <rect x="3.5" y="13.5" width="7" height="7" rx="2"></rect>
+            <rect x="13.5" y="13.5" width="7" height="7" rx="2"></rect>
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          class="tab-item"
+          data-tab-index="2"
+          data-liquid-action="search"
+          aria-label="Tìm kiếm"
+          data-i18n-aria-label="search.title"
+        >
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            width="21"
+            height="21"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.1"
             stroke-linecap="round"
             stroke-linejoin="round"
           >
             <circle cx="11" cy="11" r="7"></circle>
-            <path d="m20 20-4-4"></path>
+            <path d="m20 20-4.2-4.2"></path>
           </svg>
-          <span data-i18n="search.title">Tìm kiếm</span>
         </button>
 
         <button
           type="button"
-          data-bottom-nav="brands"
-          class="mobile-bottom-nav-btn"
+          class="tab-item"
+          data-tab-index="3"
+          data-liquid-action="menu"
+          aria-label="Menu"
+          data-i18n-aria-label="nav.openMenu"
         >
           <svg
             aria-hidden="true"
             viewBox="0 0 24 24"
-            class="mobile-bottom-nav-icon"
+            width="21"
+            height="21"
             fill="none"
             stroke="currentColor"
-            stroke-width="1.9"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <rect x="3" y="3" width="7.5" height="7.5" rx="2"></rect>
-            <rect x="13.5" y="3" width="7.5" height="7.5" rx="2"></rect>
-            <rect x="3" y="13.5" width="7.5" height="7.5" rx="2"></rect>
-            <rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"></rect>
-          </svg>
-          <span data-i18n="nav.brandsShort">Hãng</span>
-        </button>
-
-        <button
-          type="button"
-          data-bottom-nav="menu"
-          class="mobile-bottom-nav-btn"
-        >
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 24 24"
-            class="mobile-bottom-nav-icon"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.9"
+            stroke-width="2.1"
             stroke-linecap="round"
             stroke-linejoin="round"
           >
@@ -1316,10 +1332,9 @@
             <path d="M4 12h16"></path>
             <path d="M4 17h16"></path>
           </svg>
-          <span data-i18n="nav.menuShort">Menu</span>
         </button>
-      </div>
-    </nav>
+      </nav>
+    </div>
 
     <!-- Popup hướng dẫn cài đặt ứng dụng (iOS Safari / trình duyệt di động) -->
     <div

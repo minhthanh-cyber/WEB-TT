@@ -2266,13 +2266,29 @@ function syncOverlayScrollLock() {
     return el && !el.classList.contains("hidden");
   });
   setDetailModalScrollLock(anyOpen);
+  document
+    .getElementById("liquidDockWrapper")
+    ?.classList.toggle("is-dock-hidden", anyOpen);
+}
+
+let dockScrollLockUntil = 0;
+
+function isViewportInProductsZone() {
+  if (currentView === "blank") return false;
+  const phonesEl = document.getElementById("phones-section");
+  if (!phonesEl || phonesEl.classList.contains("hidden")) return false;
+  const rect = phonesEl.getBoundingClientRect();
+  return rect.top <= window.innerHeight * 0.42;
 }
 
 function syncMobileBottomNav(overrideKey = "") {
-  const buttons = document.querySelectorAll(
-    "#mobile-bottom-nav [data-bottom-nav]",
-  );
-  if (!buttons.length) return;
+  const keyToIndex = {
+    home: 0,
+    products: 1,
+    brands: 1,
+    search: 2,
+    menu: 3,
+  };
 
   let activeKey = overrideKey;
   if (!activeKey) {
@@ -2282,15 +2298,27 @@ function syncMobileBottomNav(overrideKey = "") {
       !document.getElementById("mobile-menu-panel")?.classList.contains("hidden");
     if (menuOpen) activeKey = "menu";
     else if (searchOpen) activeKey = "search";
-    else if (selectedBrand !== "ALL") activeKey = "brands";
-    else activeKey = "home";
+    else if (
+      selectedBrand !== "ALL" ||
+      searchQuery.trim() !== "" ||
+      isViewportInProductsZone()
+    ) {
+      activeKey = "products";
+    } else {
+      activeKey = "home";
+    }
   }
 
-  buttons.forEach((btn) => {
-    const isActive = btn.dataset.bottomNav === activeKey;
-    btn.classList.toggle("is-active", isActive);
-    btn.setAttribute("aria-current", isActive ? "true" : "false");
-  });
+  const targetIndex = Object.prototype.hasOwnProperty.call(
+    keyToIndex,
+    activeKey,
+  )
+    ? keyToIndex[activeKey]
+    : 0;
+
+  if (typeof window.setLiquidNavActive === "function") {
+    window.setLiquidNavActive(targetIndex, { triggerAction: false });
+  }
 }
 
 function closeTransientLayers(except = "") {
@@ -3842,41 +3870,53 @@ function initHeaderControls() {
     );
   });
 
-  // Thanh điều hướng đáy trên điện thoại (< 768px)
-  const bottomNav = document.getElementById("mobile-bottom-nav");
-  if (bottomNav) {
-    bottomNav.addEventListener("click", (event) => {
-      const target = event.target instanceof Element ? event.target : null;
-      const btn = target?.closest("[data-bottom-nav]");
-      if (!(btn instanceof HTMLElement)) return;
-      const action = btn.dataset.bottomNav;
-
-      if (action === "home") {
-        resetHomeView();
-        syncMobileBottomNav("home");
-      } else if (action === "search") {
-        if (!searchModal?.classList.contains("hidden")) {
-          closeSearch();
-        } else {
-          openSearchOverlay();
-        }
-      } else if (action === "brands") {
-        closeTransientLayers();
-        if (currentView === "blank") switchView("home", false);
-        syncMobileBottomNav("brands");
-        const filterEl =
-          document.getElementById("filter-panel") ||
-          document.getElementById("phones-section");
-        filterEl?.scrollIntoView({ behavior: "smooth", block: "start" });
-      } else if (action === "menu") {
-        if (mobileMenuToggle?.getAttribute("aria-expanded") === "true") {
-          closeMobileMenu();
-        } else {
-          openMobileMenu();
-        }
+  // Kết nối thanh điều hướng viên thuốc Liquid Glass iOS 27 (#liquidNav) trên Mobile (< 768px)
+  window.onLiquidNavSelect = (index, action) => {
+    if (action === "home" || index === 0) {
+      dockScrollLockUntil = performance.now() + 720;
+      resetHomeView();
+      syncMobileBottomNav("home");
+    } else if (action === "products" || index === 1) {
+      dockScrollLockUntil = performance.now() + 720;
+      closeTransientLayers();
+      if (currentView === "blank") switchView("home", false);
+      syncMobileBottomNav("products");
+      const targetSection =
+        document.getElementById("filter-panel") ||
+        document.getElementById("phones-section");
+      targetSection?.scrollIntoView({ behavior: "smooth", block: "start" });
+    } else if (action === "search" || index === 2) {
+      if (!searchModal?.classList.contains("hidden")) {
+        closeSearch();
+      } else {
+        openSearchOverlay();
       }
-    });
-  }
+    } else if (action === "menu" || index === 3) {
+      if (mobileMenuToggle?.getAttribute("aria-expanded") === "true") {
+        closeMobileMenu();
+      } else {
+        openMobileMenu();
+      }
+    }
+  };
+
+  let dockScrollTicking = false;
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (dockScrollTicking || window.innerWidth >= 768) return;
+      dockScrollTicking = true;
+      window.requestAnimationFrame(() => {
+        dockScrollTicking = false;
+        if (performance.now() < dockScrollLockUntil) return;
+        if (document.documentElement.classList.contains("detail-modal-open")) {
+          return;
+        }
+        syncMobileBottomNav();
+      });
+    },
+    { passive: true },
+  );
 }
 
 function getHeroSlides() {
@@ -4310,6 +4350,7 @@ function renderBrandButtons() {
         renderBrandButtons();
         renderMobileDrawerBrands();
         renderProducts();
+        syncMobileBottomNav();
       } else {
         selectBrandWithNotice(brand, { scrollToPhones: false });
       }

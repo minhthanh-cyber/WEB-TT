@@ -2,14 +2,16 @@
 // THANH WIND - SERVICE WORKER PWA (ANDROID & iOS)
 // ============================================================
 
-const CORE_CACHE = "web-tt-v1";
-const ASSETS_CACHE = "web-tt-assets-v1";
+const CORE_CACHE = "web-tt-v2";
+const ASSETS_CACHE = "web-tt-assets-v2";
 const ACTIVE_CACHES = [CORE_CACHE, ASSETS_CACHE];
 const MAX_ASSET_ENTRIES = 140;
 
 const CRITICAL_PRECACHE_URLS = [
   "/offline.html",
   "/manifest.webmanifest",
+  "/css/liquid-glass.css",
+  "/js/liquid-glass.js",
   "/assets/icons/icon-192.png",
   "/assets/icons/icon-512.png",
   "/assets/icons/icon-maskable-512.png",

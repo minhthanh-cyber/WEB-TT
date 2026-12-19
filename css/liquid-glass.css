@@ -1,15 +1,305 @@
+/* ============================================================
+   LIQUID GLASS iOS 27 — LIGHT / DARK TOKENS, DOCK & SURFACES
+   Đồng bộ với class `html.dark` của dự án WEB-TT
+   ============================================================ */
+
+:root {
+  --lg27-blur: blur(22px) saturate(185%);
+
+  /* Light Mode — Thanh viên thuốc Liquid Glass iOS 27 */
+  --lg27-bar-bg: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(235, 240, 248, 0.62) 100%
+  );
+  --lg27-bar-shadow:
+    inset 0 1px 0.8px rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0.8px rgba(15, 23, 42, 0.08),
+    0 12px 30px -6px rgba(15, 23, 42, 0.18),
+    0 0 0 0.5px rgba(15, 23, 42, 0.08);
+  --lg27-bubble-bg: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.96) 0%,
+    rgba(255, 255, 255, 0.74) 100%
+  );
+  --lg27-bubble-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 1),
+    inset 0 -1px 0.8px rgba(15, 23, 42, 0.06),
+    0 3px 10px rgba(15, 23, 42, 0.12);
+  --lg27-icon-color: rgba(15, 23, 42, 0.58);
+  --lg27-icon-active: #0f172a;
+  --lg27-pointer-glow: rgba(255, 255, 255, 0.78);
+  --lg27-glint-color: rgba(255, 255, 255, 0.95);
+
+  /* Light Mode — Các bề mặt kính lỏng chính (Header, Search, Drawer, Popup) */
+  --lg27-header-bg: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.78) 0%,
+    rgba(240, 245, 252, 0.68) 100%
+  );
+  --lg27-header-shadow:
+    inset 0 1px 0.8px rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0.8px rgba(15, 23, 42, 0.07),
+    0 10px 28px -6px rgba(15, 23, 42, 0.1);
+  --lg27-surface-bg: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.86) 0%,
+    rgba(241, 245, 252, 0.78) 100%
+  );
+  --lg27-surface-strong-bg: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.94) 0%,
+    rgba(243, 247, 253, 0.88) 100%
+  );
+  --lg27-surface-border: rgba(255, 255, 255, 0.88);
+  --lg27-surface-shadow:
+    inset 0 1px 0.9px rgba(255, 255, 255, 0.98),
+    inset 0 -1px 0.8px rgba(15, 23, 42, 0.07),
+    0 24px 60px -10px rgba(15, 23, 42, 0.22),
+    0 0 0 0.5px rgba(15, 23, 42, 0.08);
+  --lg27-subbar-bg: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.84) 0%,
+    rgba(244, 247, 252, 0.76) 100%
+  );
+}
+
+html.dark {
+  /* Dark Mode — Giữ nguyên tinh thần bản gốc Liquid Glass iOS 27 */
+  --lg27-bar-bg: linear-gradient(
+    180deg,
+    rgba(52, 54, 62, 0.56) 0%,
+    rgba(24, 25, 30, 0.68) 100%
+  );
+  --lg27-bar-shadow:
+    inset 0 1px 0.6px rgba(255, 255, 255, 0.45),
+    inset 0 -1px 0.8px rgba(255, 255, 255, 0.14),
+    0 14px 34px -6px rgba(0, 0, 0, 0.65);
+  --lg27-bubble-bg: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.26) 0%,
+    rgba(255, 255, 255, 0.11) 55%,
+    rgba(255, 255, 255, 0.07) 100%
+  );
+  --lg27-bubble-shadow:
+    inset 0 1px 0.8px rgba(255, 255, 255, 0.72),
+    inset 0 -1px 0.8px rgba(255, 255, 255, 0.25),
+    0 4px 12px rgba(0, 0, 0, 0.28);
+  --lg27-icon-color: rgba(255, 255, 255, 0.65);
+  --lg27-icon-active: #ffffff;
+  --lg27-pointer-glow: rgba(255, 255, 255, 0.24);
+  --lg27-glint-color: rgba(255, 255, 255, 0.62);
+
+  /* Dark Mode — Các bề mặt kính lỏng chính */
+  --lg27-header-bg: linear-gradient(
+    180deg,
+    rgba(26, 33, 52, 0.68) 0%,
+    rgba(10, 15, 29, 0.78) 100%
+  );
+  --lg27-header-shadow:
+    inset 0 1px 0.6px rgba(255, 255, 255, 0.28),
+    inset 0 -1px 0.8px rgba(255, 255, 255, 0.1),
+    0 12px 32px -6px rgba(0, 0, 0, 0.58);
+  --lg27-surface-bg: linear-gradient(
+    180deg,
+    rgba(30, 38, 58, 0.74) 0%,
+    rgba(12, 18, 34, 0.84) 100%
+  );
+  --lg27-surface-strong-bg: linear-gradient(
+    180deg,
+    rgba(26, 34, 54, 0.88) 0%,
+    rgba(10, 15, 29, 0.94) 100%
+  );
+  --lg27-surface-border: rgba(255, 255, 255, 0.18);
+  --lg27-surface-shadow:
+    inset 0 1px 0.7px rgba(255, 255, 255, 0.38),
+    inset 0 -1px 0.8px rgba(255, 255, 255, 0.12),
+    0 26px 66px -10px rgba(0, 0, 0, 0.72);
+  --lg27-subbar-bg: linear-gradient(
+    180deg,
+    rgba(22, 30, 49, 0.82) 0%,
+    rgba(11, 17, 33, 0.88) 100%
+  );
+}
+
+/* ============================================================
+   1. THANH ĐIỀU HƯỚNG ĐÁY LIQUID GLASS DOCK (< 768px)
+   ============================================================ */
+.lg-dock-wrapper {
+  position: fixed;
+  left: 50%;
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%) translateY(0);
+  width: calc(100% - 28px);
+  max-width: 340px;
+  z-index: 48;
+  opacity: 1;
+  transition:
+    opacity 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+}
+
+/* Ẩn trên Desktop (>= 768px) vì đã có Header chính */
+@media (min-width: 768px) {
+  .lg-dock-wrapper {
+    display: none !important;
+  }
+}
+
+/* Tự ẩn mượt thanh dock khi bất kỳ overlay / popup / drawer nào đang mở */
+html.detail-modal-open .lg-dock-wrapper,
+body.detail-modal-open .lg-dock-wrapper,
+.lg-dock-wrapper.is-dock-hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%) translateY(20px);
+}
+
+.glass-bar {
+  --pointer-x: 50%;
+  --pointer-y: 50%;
+  --glow-opacity: 0;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  align-items: center;
+  width: 100%;
+  height: 48px;
+  padding: 3.5px;
+  border-radius: 999px;
+  overflow: hidden;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  background: var(--lg27-bar-bg);
+  box-shadow: var(--lg27-bar-shadow);
+  -webkit-backdrop-filter: var(--lg27-blur);
+  backdrop-filter: var(--lg27-blur);
+}
+
+/* Vệt sáng radial 110px chạy theo --pointer-x, --pointer-y */
+.glass-bar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    110px circle at var(--pointer-x, 50%) var(--pointer-y, 50%),
+    var(--lg27-pointer-glow),
+    transparent 72%
+  );
+  opacity: var(--glow-opacity, 0);
+  transition: opacity 200ms ease;
+}
+
+/* Bong bóng kính lỏng trượt bằng vật lý lò xo */
+.glass-bubble {
+  --glint-x: 50%;
+  --glint-y: 22%;
+  position: absolute;
+  top: 3.5px;
+  left: 3.5px;
+  z-index: 1;
+  width: calc((100% - 7px) / 4);
+  height: calc(100% - 7px);
+  border-radius: 999px;
+  pointer-events: none;
+  background: var(--lg27-bubble-bg);
+  box-shadow: var(--lg27-bubble-shadow);
+  transform-origin: center center;
+  transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+  will-change: transform;
+}
+
+/* Điểm lóe sáng gương trên bong bóng */
+.glass-bubble::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    38px circle at var(--glint-x, 50%) var(--glint-y, 22%),
+    var(--lg27-glint-color),
+    transparent 70%
+  );
+  opacity: 0.72;
+}
+
+/* 4 nút tab bên trong thanh viên thuốc */
+.glass-bar .tab-item {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--lg27-icon-color);
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 180ms ease;
+}
+
+.glass-bar .tab-item:active {
+  transform: none;
+}
+
+.glass-bar .tab-item svg {
+  width: 21px;
+  height: 21px;
+  stroke-width: 2.1;
+  pointer-events: none;
+  transform: scale(1);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.glass-bar .tab-item.is-active,
+.glass-bar .tab-item.is-hovered {
+  color: var(--lg27-icon-active);
+}
+
+.glass-bar .tab-item.is-hovered svg {
+  transform: scale(1.12);
+}
+
+.glass-bar .tab-item:focus-visible {
+  box-shadow: inset 0 0 0 1.5px rgba(59, 130, 246, 0.85);
+}
+
+/* ============================================================
+   2. ĐỒNG BỘ CHẤT LIỆU LIQUID GLASS CHO CÁC BỀ MẶT CHÍNH
+   (KHÔNG gắn blur(22px) lên từng thẻ .product-card để giữ 60/120 FPS)
+   ============================================================ */
 .lg-glass {
   --lg-pointer-x: 50%;
   --lg-pointer-y: 50%;
   position: relative;
   isolation: isolate;
-  border: 1px solid rgba(255, 255, 255, 0.62);
-  background: rgba(255, 255, 255, 0.64);
-  -webkit-backdrop-filter: blur(20px) saturate(155%);
-  backdrop-filter: blur(20px) saturate(155%);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  background: rgba(255, 255, 255, 0.86);
   box-shadow:
-    0 12px 36px rgba(15, 23, 42, 0.1),
-    inset 0 1px 0 rgba(255, 255, 255, 0.72);
+    0 12px 34px rgba(15, 23, 42, 0.08),
+    inset 0 1px 0.8px rgba(255, 255, 255, 0.92);
+}
+
+html.dark .lg-glass {
+  border-color: rgba(148, 163, 184, 0.22);
+  background: rgba(15, 23, 42, 0.84);
+  box-shadow:
+    0 14px 38px rgba(2, 6, 23, 0.38),
+    inset 0 1px 0.6px rgba(255, 255, 255, 0.16);
 }
 
 .lg-glass::after {
@@ -19,7 +309,7 @@
   border-radius: inherit;
   background: radial-gradient(
     180px circle at var(--lg-pointer-x) var(--lg-pointer-y),
-    rgba(255, 255, 255, 0.28),
+    rgba(255, 255, 255, 0.26),
     transparent 72%
   );
   content: "";
@@ -28,37 +318,105 @@
   transition: opacity 220ms ease;
 }
 
-.lg-glass--header {
-  border-right: 0;
-  border-left: 0;
-  border-top: 0;
-  border-radius: 0;
-  box-shadow: 0 8px 26px rgba(15, 23, 42, 0.08);
+.lg-glass > * {
+  position: relative;
+  z-index: 1;
 }
 
-.lg-glass--card {
+/* Header Sticky kính lỏng iOS 27 */
+.lg-glass--header {
+  border-top: 0;
+  border-left: 0;
+  border-right: 0;
+  border-bottom: 1px solid rgba(226, 232, 240, 0.65);
+  border-radius: 0;
+  background: var(--lg27-header-bg);
+  box-shadow: var(--lg27-header-shadow);
+  -webkit-backdrop-filter: var(--lg27-blur);
+  backdrop-filter: var(--lg27-blur);
+}
+
+html.dark .lg-glass--header {
+  border-top: 0;
+  border-left: 0;
+  border-right: 0;
+  border-bottom-color: rgba(148, 163, 184, 0.18);
+  background: var(--lg27-header-bg);
+  box-shadow: var(--lg27-header-shadow);
+}
+
+/* Thẻ sản phẩm: giữ nhẹ tuyệt đối (KHÔNG dùng blur(22px) trên danh sách 126 thẻ) */
+.lg-glass--card,
+.product-card.lg-glass {
   overflow: hidden;
   border-radius: 1.5rem;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
   transition:
     border-color 220ms ease,
     box-shadow 220ms ease,
     background-color 220ms ease;
 }
 
-.lg-glass--panel,
+/* Các bề mặt chính: Menu ngôn ngữ, Popup Thông báo, Popup Thông số 2 cột, Drawer, Apple Search */
 .lg-glass--menu,
-.lg-glass--dialog {
-  border-radius: 1rem;
-  box-shadow:
-    0 18px 48px rgba(15, 23, 42, 0.16),
-    inset 0 1px 0 rgba(255, 255, 255, 0.72);
+.lg-glass--panel,
+.lg-glass--dialog,
+.lg-glass--popup,
+.modal-glass-panel,
+.notice-modal-panel,
+.detail-modal-panel {
+  background: var(--lg27-surface-bg);
+  border: 1px solid var(--lg27-surface-border);
+  box-shadow: var(--lg27-surface-shadow);
+  -webkit-backdrop-filter: var(--lg27-blur);
+  backdrop-filter: var(--lg27-blur);
 }
 
-.lg-glass--popup {
-  border-radius: 1rem;
+html.dark .lg-glass--menu,
+html.dark .lg-glass--panel,
+html.dark .lg-glass--dialog,
+html.dark .lg-glass--popup,
+html.dark .modal-glass-panel,
+html.dark .notice-modal-panel,
+html.dark .detail-modal-panel {
+  background: var(--lg27-surface-bg);
+  border-color: var(--lg27-surface-border);
+  box-shadow: var(--lg27-surface-shadow);
+}
+
+.mobile-menu-drawer,
+.apple-search-panel {
+  background: var(--lg27-surface-strong-bg);
+  box-shadow: var(--lg27-surface-shadow);
+  -webkit-backdrop-filter: var(--lg27-blur);
+  backdrop-filter: var(--lg27-blur);
+}
+
+html.dark .mobile-menu-drawer,
+html.dark .apple-search-panel {
+  background: var(--lg27-surface-strong-bg);
+  box-shadow: var(--lg27-surface-shadow);
+}
+
+.detail-modal-topbar,
+.detail-modal-tabs-shell {
+  background: var(--lg27-subbar-bg);
+  box-shadow: inset 0 1px 0.6px rgba(255, 255, 255, 0.55);
+  -webkit-backdrop-filter: var(--lg27-blur);
+  backdrop-filter: var(--lg27-blur);
+}
+
+html.dark .detail-modal-topbar,
+html.dark .detail-modal-tabs-shell {
+  background: var(--lg27-subbar-bg);
+  box-shadow: inset 0 1px 0.6px rgba(255, 255, 255, 0.16);
+}
+
+.detail-modal-tab-btn.is-active {
   box-shadow:
-    0 24px 70px rgba(15, 23, 42, 0.22),
-    inset 0 1px 0 rgba(255, 255, 255, 0.72);
+    inset 0 1px 0.8px rgba(255, 255, 255, 0.45),
+    0 4px 12px rgba(37, 99, 235, 0.28);
 }
 
 .lg-glass--menu {
@@ -76,23 +434,29 @@
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  border: 1px solid rgba(255, 255, 255, 0.46);
+  border: 1px solid rgba(255, 255, 255, 0.48);
   border-radius: 0.9rem;
   color: #fff;
   background: linear-gradient(
     135deg,
     rgba(59, 130, 246, 0.92),
-    rgba(37, 99, 235, 0.8)
+    rgba(37, 99, 235, 0.82)
   );
   box-shadow:
-    0 8px 22px rgba(37, 99, 235, 0.24),
-    inset 0 1px 0 rgba(255, 255, 255, 0.36);
-  -webkit-backdrop-filter: blur(14px) saturate(155%);
-  backdrop-filter: blur(14px) saturate(155%);
+    0 8px 22px rgba(37, 99, 235, 0.26),
+    inset 0 1px 0.8px rgba(255, 255, 255, 0.45);
+  -webkit-backdrop-filter: blur(14px) saturate(165%);
+  backdrop-filter: blur(14px) saturate(165%);
 }
 
-.lg-glass--button::after {
-  border-radius: inherit;
+html.dark .lg-glass--button {
+  border-color: rgba(191, 219, 254, 0.32);
+  color: #fff;
+  background: linear-gradient(
+    135deg,
+    rgba(37, 99, 235, 0.94),
+    rgba(29, 78, 216, 0.86)
+  );
 }
 
 .lg-nav-link {
@@ -103,42 +467,8 @@
   border-radius: 0.85rem;
   transition:
     background-color 180ms ease,
-    color 180ms ease;
-}
-
-.lg-glass > * {
-  position: relative;
-  z-index: 1;
-}
-
-html.dark .lg-glass {
-  border-color: rgba(148, 163, 184, 0.24);
-  background: rgba(10, 18, 38, 0.7);
-  box-shadow:
-    0 14px 40px rgba(2, 6, 23, 0.36),
-    inset 0 1px 0 rgba(226, 232, 240, 0.12);
-}
-
-html.dark .lg-glass--header {
-  border-top: 0;
-  border-right: 0;
-  border-left: 0;
-}
-
-html.dark .lg-glass--button {
-  border-color: rgba(191, 219, 254, 0.3);
-  color: #fff;
-  background: linear-gradient(
-    135deg,
-    rgba(37, 99, 235, 0.94),
-    rgba(29, 78, 216, 0.86)
-  );
-}
-
-html.dark .lg-glass--popup {
-  box-shadow:
-    0 24px 70px rgba(2, 6, 23, 0.58),
-    inset 0 1px 0 rgba(226, 232, 240, 0.12);
+    color 180ms ease,
+    box-shadow 180ms ease;
 }
 
 html.dark .lg-nav-link:hover,
@@ -146,10 +476,16 @@ html.dark .lg-nav-link:hover,
   background: rgba(148, 163, 184, 0.14);
 }
 
-html.dark .lg-nav-link.active,
 .lg-nav-link.active {
-  color: #60a5fa;
-  background: rgba(59, 130, 246, 0.14);
+  color: #2563eb;
+  background: rgba(37, 99, 235, 0.12);
+  box-shadow: inset 0 1px 0.6px rgba(255, 255, 255, 0.7);
+}
+
+html.dark .lg-nav-link.active {
+  color: #93c5fd;
+  background: rgba(59, 130, 246, 0.2);
+  box-shadow: inset 0 1px 0.6px rgba(255, 255, 255, 0.22);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -160,22 +496,22 @@ html.dark .lg-nav-link.active,
   .lg-glass--card:hover {
     border-color: rgba(96, 165, 250, 0.52);
     box-shadow:
-      0 22px 48px rgba(15, 23, 42, 0.16),
-      inset 0 1px 0 rgba(255, 255, 255, 0.76);
+      0 22px 48px rgba(15, 23, 42, 0.14),
+      inset 0 1px 0.8px rgba(255, 255, 255, 0.92);
   }
 
   html.dark .lg-glass--card:hover {
     border-color: rgba(96, 165, 250, 0.5);
     box-shadow:
       0 24px 54px rgba(2, 6, 23, 0.52),
-      inset 0 1px 0 rgba(226, 232, 240, 0.14);
+      inset 0 1px 0.6px rgba(226, 232, 240, 0.18);
   }
 
   .lg-glass--button:hover {
     filter: brightness(1.08);
     box-shadow:
       0 12px 28px rgba(37, 99, 235, 0.3),
-      inset 0 1px 0 rgba(255, 255, 255, 0.4);
+      inset 0 1px 0.8px rgba(255, 255, 255, 0.5);
   }
 
   .lg-nav-link:hover {
@@ -185,260 +521,6 @@ html.dark .lg-nav-link.active,
   html.dark .lg-nav-link:hover {
     color: #bfdbfe;
   }
-}
-
-@media (max-width: 640px) {
-  .lg-glass {
-    -webkit-backdrop-filter: blur(12px) saturate(165%);
-    backdrop-filter: blur(12px) saturate(165%);
-  }
-
-  .lg-glass--button,
-  .lg-glass-control {
-    min-width: 44px;
-    min-height: 44px;
-  }
-
-  .lg-content {
-    padding-bottom: max(16px, env(safe-area-inset-bottom, 0px));
-  }
-
-  .modal-glass-panel {
-    -webkit-backdrop-filter: blur(12px) saturate(165%);
-    backdrop-filter: blur(12px) saturate(165%);
-  }
-}
-
-@media (hover: none) and (pointer: coarse) {
-  .lg-glass.is-pointed::after,
-  .lg-glass:active::after {
-    opacity: 1;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .lg-glass,
-  .lg-glass::after,
-  .lg-nav-link {
-    scroll-behavior: auto;
-    transition-duration: 0.01ms;
-  }
-}
-
-#search-modal .lg-glass--dialog {
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  -webkit-overflow-scrolling: touch;
-}
-
-#search-modal.is-closing {
-  opacity: 0;
-  transition: opacity 180ms ease;
-}
-
-#search-modal .lg-glass--dialog {
-  transition:
-    opacity 180ms ease,
-    transform 180ms ease;
-}
-
-#search-modal.is-closing .lg-glass--dialog {
-  opacity: 0;
-  transform: scale(0.96);
-}
-
-.lg-search-suggestions {
-  min-width: 0;
-}
-
-.lg-search-quick-brands {
-  display: flex;
-  gap: 0.5rem;
-  overflow-x: auto;
-  padding: 0.125rem 0 0.375rem;
-  scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
-}
-
-.lg-search-quick-brands::-webkit-scrollbar {
-  display: none;
-}
-
-.lg-search-brand-chip {
-  position: relative;
-  isolation: isolate;
-  min-height: 44px;
-  flex: 0 0 auto;
-  padding: 0.55rem 0.85rem;
-  border: 1px solid rgba(148, 163, 184, 0.26);
-  border-radius: 9999px;
-  color: #334155;
-  background: rgba(255, 255, 255, 0.56);
-  font-size: 0.8rem;
-  font-weight: 700;
-  transition:
-    border-color 160ms ease,
-    background-color 160ms ease,
-    color 160ms ease;
-}
-
-.lg-search-results {
-  display: flex;
-  max-height: min(320px, 42dvh);
-  flex-direction: column;
-  gap: 0.4rem;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  padding: 0.25rem 0.125rem;
-  scrollbar-color: rgba(100, 116, 139, 0.5) transparent;
-  scrollbar-width: thin;
-  -webkit-overflow-scrolling: touch;
-}
-
-.lg-search-quick-brands.hidden,
-.lg-search-results.hidden {
-  display: none;
-}
-
-.lg-search-suggestion {
-  display: grid;
-  min-height: 56px;
-  flex: 0 0 auto;
-  grid-template-columns: 40px minmax(0, 1fr);
-  align-items: center;
-  gap: 0.65rem;
-  padding: 0.45rem 0.55rem;
-  border: 1px solid transparent;
-  border-radius: 0.9rem;
-  text-align: left;
-  color: #0f172a;
-  background: rgba(255, 255, 255, 0.34);
-}
-
-.lg-glass--search-result {
-  border-radius: 0.9rem;
-  box-shadow:
-    0 4px 14px rgba(15, 23, 42, 0.06),
-    inset 0 1px 0 rgba(255, 255, 255, 0.54);
-}
-
-.lg-glass--search-action {
-  position: relative;
-  isolation: isolate;
-}
-
-.lg-search-suggestion-image {
-  width: 40px;
-  height: 40px;
-  border-radius: 0.65rem;
-  object-fit: contain;
-  background: rgba(255, 255, 255, 0.66);
-}
-
-.lg-search-suggestion-copy {
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
-  gap: 0.12rem;
-}
-
-.lg-search-suggestion-name {
-  overflow: hidden;
-  font-size: 0.82rem;
-  font-weight: 800;
-  line-height: 1.25;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.lg-search-suggestion-meta {
-  display: flex;
-  min-width: 0;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  font-size: 0.7rem;
-  line-height: 1.25;
-}
-
-.lg-search-suggestion-brand {
-  overflow: hidden;
-  color: #64748b;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.lg-search-suggestion-price {
-  flex: 0 0 auto;
-  color: #dc2626;
-  font-weight: 800;
-}
-
-.lg-search-suggestion-spec {
-  overflow: hidden;
-  color: #64748b;
-  font-size: 0.65rem;
-  line-height: 1.25;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.lg-search-suggestion mark {
-  border-radius: 0.2rem;
-  color: #1d4ed8;
-  background: rgba(96, 165, 250, 0.24);
-}
-
-.lg-search-empty {
-  padding: 0.75rem 0.25rem;
-  color: #64748b;
-  font-size: 0.82rem;
-}
-
-.lg-search-view-all {
-  width: 100%;
-  min-height: 44px;
-  margin-top: 0.35rem;
-  padding: 0.6rem 0.75rem;
-  border: 1px solid rgba(59, 130, 246, 0.22);
-  border-radius: 0.85rem;
-  color: #1d4ed8;
-  background: rgba(59, 130, 246, 0.09);
-  font-size: 0.82rem;
-  font-weight: 800;
-  text-align: center;
-}
-
-html.dark .lg-search-brand-chip,
-html.dark .lg-search-suggestion {
-  border-color: rgba(148, 163, 184, 0.2);
-  color: #f8fafc;
-  background: rgba(15, 23, 42, 0.48);
-}
-
-html.dark .lg-search-suggestion-image {
-  background: rgba(2, 6, 23, 0.68);
-}
-
-html.dark .lg-search-suggestion-brand,
-html.dark .lg-search-suggestion-spec,
-html.dark .lg-search-empty {
-  color: #cbd5e1;
-}
-
-html.dark .lg-search-suggestion-price {
-  color: #fda4af;
-}
-
-html.dark .lg-search-suggestion mark {
-  color: #bfdbfe;
-  background: rgba(37, 99, 235, 0.38);
-}
-
-html.dark .lg-search-view-all {
-  border-color: rgba(96, 165, 250, 0.3);
-  color: #bfdbfe;
-  background: rgba(37, 99, 235, 0.2);
 }
 
 .search-product-highlight {
@@ -461,32 +543,70 @@ html.dark .lg-search-view-all {
   }
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .lg-search-brand-chip:hover,
-  .lg-search-suggestion:hover {
-    border-color: rgba(59, 130, 246, 0.42);
-    background: rgba(219, 234, 254, 0.52);
+/* ============================================================
+   3. FALLBACK CHO TRÌNH DUYỆT CŨ KHÔNG HỖ TRỢ BACKDROP-FILTER
+   ============================================================ */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass-bar {
+    background: rgba(255, 255, 255, 0.96);
   }
 
-  html.dark .lg-search-brand-chip:hover,
-  html.dark .lg-search-suggestion:hover {
-    border-color: rgba(96, 165, 250, 0.48);
-    background: rgba(30, 58, 138, 0.34);
+  .glass-bubble {
+    background: #eff6ff;
   }
 
-  .lg-search-view-all:hover {
-    background: rgba(59, 130, 246, 0.16);
+  .lg-glass--header,
+  .lg-glass--menu,
+  .lg-glass--panel,
+  .lg-glass--dialog,
+  .lg-glass--popup,
+  .modal-glass-panel,
+  .notice-modal-panel,
+  .detail-modal-panel,
+  .detail-modal-topbar,
+  .detail-modal-tabs-shell,
+  .mobile-menu-drawer,
+  .apple-search-panel {
+    background: rgba(255, 255, 255, 0.97);
   }
 
-  html.dark .lg-search-view-all:hover {
-    background: rgba(37, 99, 235, 0.3);
+  html.dark .glass-bar {
+    background: rgba(22, 24, 32, 0.96);
+  }
+
+  html.dark .glass-bubble {
+    background: rgba(255, 255, 255, 0.2);
+  }
+
+  html.dark .lg-glass--header,
+  html.dark .lg-glass--menu,
+  html.dark .lg-glass--panel,
+  html.dark .lg-glass--dialog,
+  html.dark .lg-glass--popup,
+  html.dark .modal-glass-panel,
+  html.dark .notice-modal-panel,
+  html.dark .detail-modal-panel,
+  html.dark .detail-modal-topbar,
+  html.dark .detail-modal-tabs-shell,
+  html.dark .mobile-menu-drawer,
+  html.dark .apple-search-panel {
+    background: rgba(13, 19, 36, 0.97);
   }
 }
 
+/* ============================================================
+   4. HỖ TRỢ GIẢM CHUYỂN ĐỘNG (PREFERS-REDUCED-MOTION)
+   ============================================================ */
 @media (prefers-reduced-motion: reduce) {
-  #search-modal.is-closing,
-  #search-modal .lg-glass--dialog {
-    transition-duration: 0.01ms;
+  .lg-dock-wrapper,
+  .glass-bar::before,
+  .glass-bar .tab-item,
+  .glass-bar .tab-item svg,
+  .lg-glass,
+  .lg-glass::after,
+  .lg-nav-link {
+    scroll-behavior: auto;
+    transition-duration: 0.01ms !important;
   }
 
   .search-product-highlight {
