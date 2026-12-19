@@ -7092,6 +7092,8 @@ try {
 
     function getLang() {
       var v = (localStorage.getItem("webtt_lang") || document.documentElement.getAttribute("lang") || "VN").toUpperCase();
+      if (v === "VI") return "VN";
+      if (v === "ZH") return "CN";
       return LANGS.indexOf(v) >= 0 ? v : "VN";
     }
 
@@ -7102,11 +7104,72 @@ try {
       var sel = document.querySelector("select[data-lang], #lang-select, #language-select");
       if (sel) {
         var opt = Array.prototype.find.call(sel.options || [], function (o) {
-          return (o.value || "").toUpperCase().indexOf(u) === 0 || (u === "VN" && o.value === "vi") || (u === "CN" && (o.value === "zh" || o.value === "cn"));
+          var val = (o.value || "").toUpperCase();
+          return val === u || (u === "VN" && (val === "VI" || val === "VN")) || (u === "CN" && (val === "ZH" || val === "CN"));
         });
         if (opt) { sel.value = opt.value; sel.dispatchEvent(new Event("change", { bubbles: true })); }
       }
       window.dispatchEvent(new CustomEvent("webtt:lang-change", { detail: { lang: u } }));
+    }
+
+    function findExistingLink(patterns) {
+      var links = Array.prototype.slice.call(document.querySelectorAll("a[href], button[data-href], [data-route], [data-page], [data-tab]"));
+      for (var i = 0; i < patterns.length; i++) {
+        var re = patterns[i];
+        for (var j = 0; j < links.length; j++) {
+          var el = links[j];
+          if (el.closest("#webtt-mobile-bottom-nav, #webtt-v15-folder-pop, #webtt-more-popup")) continue;
+          var target = (el.getAttribute("href") || el.getAttribute("data-href") || el.getAttribute("data-route") || el.getAttribute("data-page") || el.getAttribute("data-tab") || "").toLowerCase();
+          var txt = (el.textContent || "").toLowerCase();
+          if (re.test(target) || re.test(txt)) return el;
+        }
+      }
+      return null;
+    }
+
+    function navigateSection(kind, brand) {
+      var isPhone = kind === "phones";
+      var patterns = isPhone
+        ? [/dien-thoai|phones|smartphone|mobile|san-pham/i]
+        : [/tin-tuc|news|blog|bai-viet|articles/i];
+
+      var matched = findExistingLink(patterns);
+      var href = matched ? (matched.getAttribute("href") || matched.getAttribute("data-href") || "") : "";
+
+      // Neu co trang/route rieng (vi du news.html, phones.html, #tin-tuc, #dien-thoai)
+      if (href && href !== "#" && !href.startsWith("javascript:")) {
+        if (href.startsWith("#")) {
+          window.location.hash = href;
+        } else if (href.indexOf(".html") >= 0 || href.indexOf("/") === 0) {
+          var url = href + (brand ? (href.indexOf("?") >= 0 ? "&" : "?") + "brand=" + encodeURIComponent(brand) : "");
+          window.location.href = url;
+          return;
+        }
+      }
+
+      if (matched && matched.tagName === "BUTTON") matched.click();
+
+      // Kich hoat hash / event cho SPA neu co
+      if (brand) {
+        try { sessionStorage.setItem("webtt_selected_brand", brand); } catch (_) {}
+        var filterEl = document.querySelector('[data-brand="' + brand + '"], [data-filter="' + brand.toLowerCase() + '"]');
+        if (filterEl) filterEl.click();
+        window.dispatchEvent(new CustomEvent("webtt:select-brand", { detail: { brand: brand } }));
+      } else {
+        window.dispatchEvent(new CustomEvent("webtt:navigate", { detail: { section: kind } }));
+      }
+
+      var ids = isPhone
+        ? ["#phones", "#dien-thoai", "#products", "#products-section", "#products-grid", "[data-section='phones']"]
+        : ["#news", "#tin-tuc", "#articles", "#news-section", "[data-section='news']"];
+      for (var i = 0; i < ids.length; i++) {
+        var sec = document.querySelector(ids[i]);
+        if (sec) {
+          sec.classList.remove("hidden", "is-hidden");
+          sec.scrollIntoView({ behavior: "smooth", block: "start" });
+          return;
+        }
+      }
     }
 
     function ensureFolderPop() {
@@ -7135,22 +7198,21 @@ try {
     function openBrandsFolder() {
       closeAllV15();
       var fp = ensureFolderPop();
+      var phonePage = findExistingLink([/dien-thoai|phones|smartphone/i]);
+      var phoneHref = phonePage ? (phonePage.getAttribute("href") || "#dien-thoai") : "#dien-thoai";
       fp.pop.innerHTML =
         '<div class="v15-pop-head"><span>Hãng điện thoại</span><button type="button" class="v15-pop-close" id="v15CloseBtn">✕</button></div>' +
         '<div class="v15-brand-grid">' +
         BRANDS.map(function (b) { return '<button type="button" class="v15-brand-btn" data-brand="' + b + '"><span>' + b + '</span></button>'; }).join("") +
-        '</div>';
+        '</div>' +
+        '<div style="margin-top:8px;"><a class="v15-news-link" href="' + phoneHref.replace(/"/g, "&quot;") + '"><span>Mở toàn bộ trang Điện thoại</span><span>→</span></a></div>';
       fp.pop.classList.add("is-open"); fp.pop.setAttribute("aria-hidden", "false"); fp.scrim.classList.add("is-open");
       fp.pop.querySelector("#v15CloseBtn").onclick = closeAllV15;
       fp.pop.querySelectorAll(".v15-brand-btn").forEach(function (btn) {
         btn.onclick = function () {
           var brand = btn.dataset.brand;
           closeAllV15();
-          var filterEl = document.querySelector('[data-brand="' + brand + '"], [data-filter="' + brand.toLowerCase() + '"]');
-          if (filterEl) filterEl.click();
-          var grid = document.querySelector("#products-grid, #product-list, .products-grid");
-          if (grid) grid.scrollIntoView({ behavior: "smooth", block: "start" });
-          window.dispatchEvent(new CustomEvent("webtt:select-brand", { detail: { brand: brand } }));
+          navigateSection("phones", brand);
         };
       });
     }
@@ -7158,14 +7220,20 @@ try {
     function openNewsFolder() {
       closeAllV15();
       var fp = ensureFolderPop();
-      var links = Array.prototype.slice.call(document.querySelectorAll('a[href*="news"], a[href*="tin-tuc"], [data-section="news"] a'));
-      var items = links.slice(0, 4).map(function (a) {
-        return { label: (a.textContent || "Bài báo mới").trim().slice(0, 42), href: a.getAttribute("href") || "#tin-tuc" };
-      });
+      var links = Array.prototype.slice.call(document.querySelectorAll('a[href*="news"], a[href*="tin-tuc"], a[href*="article"], a[href*="blog"], [data-section="news"] a'));
+      var items = [];
+      var seen = {};
+      for (var i = 0; i < links.length && items.length < 4; i++) {
+        var a = links[i];
+        var href = a.getAttribute("href") || "";
+        if (!href || seen[href]) continue;
+        seen[href] = true;
+        items.push({ label: (a.textContent || "Bài báo mới").trim().slice(0, 44), href: href });
+      }
       if (!items.length) {
         items = [
-          { label: "Xem trang Tin tức mới nhất", href: "#tin-tuc" },
-          { label: "Tin công nghệ & đánh giá", href: "#news" }
+          { label: "Mở trang Tin tức mới nhất", href: "news.html" },
+          { label: "Xem khu vực Tin tức (#tin-tuc)", href: "#tin-tuc" }
         ];
       }
       fp.pop.innerHTML =
@@ -7224,11 +7292,14 @@ try {
           closeAllV15();
           var resetBtn = document.querySelector('[data-filter="all"], #reset-filters, [data-brand="all"]');
           if (resetBtn) resetBtn.click();
+          if (window.location.hash) window.location.hash = "";
           window.scrollTo({ top: 0, behavior: "smooth" });
         } else if (tab === "phones") {
+          e.preventDefault();
           e.stopImmediatePropagation();
           openBrandsFolder();
         } else if (tab === "news") {
+          e.preventDefault();
           e.stopImmediatePropagation();
           openNewsFolder();
         } else if (tab === "more") {
@@ -7239,6 +7310,6 @@ try {
 
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bindV15, { once: true });
     else bindV15();
-  } catch (e) { console.warn("[WEB-TT V15 skipped]", e); }
+  } catch (e) { console.warn("[WEB-TT V15.1 skipped]", e); }
 })();
 // === WEB-TT V15 IOS27 FOLDERS & MENU END ===
