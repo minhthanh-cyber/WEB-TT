@@ -908,8 +908,8 @@ html.is-web main {
 }
 /* === WEB-TT DESKTOP WEBSITE-ONLY END === */
 
-/* === WEB-TT CORE LEAN V6 START === */
-/* 1. Bien mau toi gian phong cach Apple (Light: Trang Xanh / Dark: Den Xam Xanh) */
+/* === WEB-TT UNIFIED MOBILE V7 START === */
+/* 1. Bien mau toi gian Apple (Light: Trang Xanh / Dark: Den Xam Xanh) */
 :root {
   --apple-bg: #f4f7fc;
   --apple-bg-glow: rgba(0, 113, 227, 0.075);
@@ -976,11 +976,8 @@ a {
 
 footer {
   border-color: var(--apple-border) !important;
-  content-visibility: auto;
-  contain-intrinsic-size: 1px 160px;
 }
 
-/* 2. Chong treo man hinh logo & giam lag khi chuyen Light/Dark */
 .webtt-splash-dismissed {
   opacity: 0 !important;
   visibility: hidden !important;
@@ -997,7 +994,6 @@ html.webtt-theme-switching #mobile-menu-panel {
   transition: none !important;
 }
 
-/* 3. Be mat Apple toi gian (nhe GPU, giam blur qua muc) */
 header.lg-glass--header {
   background: rgba(255, 255, 255, 0.84) !important;
   border-color: var(--apple-border) !important;
@@ -1054,7 +1050,67 @@ html.dark .dark\:bg-gray-800 {
   background-color: #182233 !important;
 }
 
-/* 4. Keyframes nhe GPU (chi transform & opacity) */
+/* 2. Khu vuc Tai ung dung duoc dat gon o DUOI CUNG trang (khong noi, khong lam phien) */
+#webtt-bottom-install-section {
+  width: 100%;
+  max-width: 960px;
+  margin: 14px auto 0;
+  padding: 12px 16px 4px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-top: 1px solid var(--apple-legal-line);
+  position: static !important;
+  z-index: auto !important;
+  box-sizing: border-box;
+}
+
+#webtt-bottom-install-section.is-empty {
+  display: none !important;
+}
+
+#webtt-bottom-install-section .webtt-bottom-install-item,
+#webtt-bottom-install-section #mobile-pwa-install-btn {
+  position: static !important;
+  inset: auto !important;
+  top: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  left: auto !important;
+  transform: none !important;
+  z-index: auto !important;
+  margin: 0 !important;
+  width: auto !important;
+  max-width: 100% !important;
+  min-height: 40px !important;
+  padding: 8px 18px !important;
+  border-radius: 999px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  color: var(--apple-accent) !important;
+  background: var(--apple-accent-soft) !important;
+  border: 1px solid var(--apple-border-accent) !important;
+  box-shadow: none !important;
+  cursor: pointer !important;
+  white-space: nowrap !important;
+}
+
+#webtt-bottom-install-section .hidden {
+  display: none !important;
+}
+
+/* 3. Thanh tieu de trang con (an mac dinh tren may tinh & Trang chu) */
+#webtt-mobile-subpage-bar {
+  display: none;
+}
+
+/* 4. Keyframes nhe GPU */
 @keyframes webttFadeIn {
   from { opacity: 0; }
   to { opacity: 1; }
@@ -1070,34 +1126,160 @@ html.dark .dark\:bg-gray-800 {
   to { opacity: 0.25; transform: translate3d(28px, 0, 0); }
 }
 
-/* 5. Trang chu gon gang & thumbnail ngang tren dien thoai (giu nguyen ban may tinh) */
-#home-section,
-#home-hero,
-.hero-section,
-.hero-stage,
-.hero-shell,
-.hero-carousel,
-.hero-slides {
-  min-height: 0 !important;
-  height: auto !important;
-}
-
-#home-section {
-  padding-top: 0.45rem !important;
-  padding-bottom: 1.25rem !important;
-}
-
-#home-featured-section {
-  margin-top: 0.7rem !important;
-  padding-top: 0.35rem !important;
-}
-
-.hero-media-frame:empty,
-.hero-visual:empty {
-  display: none !important;
-}
-
+/* 5. Hop nhat Website & App TREN DIEN THOAI (<= 767px) — may tinh giu nguyen 100% */
 @media (max-width: 767px) {
+  /* Tach rieng Trang chu / Dien thoai / Tin tuc */
+  html.webtt-mobile-unified[data-webtt-route-ready="1"] .webtt-page-hidden {
+    display: none !important;
+  }
+
+  html.webtt-mobile-unified[data-webtt-route-ready="1"][data-webtt-route="phones"] #webtt-mobile-subpage-bar,
+  html.webtt-mobile-unified[data-webtt-route-ready="1"][data-webtt-route="news"] #webtt-mobile-subpage-bar {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 4px 0 12px;
+    padding: 8px 12px;
+    border-radius: 14px;
+    background: var(--apple-surface);
+    border: 1px solid var(--apple-border);
+    box-shadow: 0 6px 18px -14px rgba(15, 42, 86, 0.2);
+  }
+
+  #webtt-mobile-subpage-bar .webtt-subpage-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 32px;
+    padding: 0 12px 0 8px;
+    border-radius: 999px;
+    border: 1px solid var(--apple-border-accent);
+    background: var(--apple-accent-soft);
+    color: var(--apple-accent);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  #webtt-mobile-subpage-bar .webtt-subpage-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--apple-text);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Khoang cach duoi cung dong nhat cho ca Web dien thoai & App */
+  html.webtt-mobile-unified main,
+  html.is-app main {
+    padding-bottom: 18px !important;
+  }
+
+  html.webtt-mobile-unified footer,
+  html.is-app footer {
+    padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  #webtt-bottom-install-section {
+    margin-top: 12px;
+    padding: 14px 12px 6px;
+  }
+
+  #webtt-bottom-install-section .webtt-bottom-install-item,
+  #webtt-bottom-install-section #mobile-pwa-install-btn {
+    width: 100% !important;
+    max-width: 340px !important;
+    min-height: 44px !important;
+  }
+
+  /* Thanh dieu huong day Liquid Glass DONG NHAT tren ca Web dien thoai & App */
+  html.webtt-mobile-unified:not(.webtt-dock-hidden) .lg-dock-wrapper,
+  html.is-app:not(.webtt-dock-hidden) .lg-dock-wrapper {
+    display: flex !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    transform: translate3d(-50%, 0, 0) !important;
+    z-index: 60 !important;
+  }
+
+  html.webtt-mobile-unified:not(.webtt-dock-hidden) .lg-glass--dock,
+  html.is-app:not(.webtt-dock-hidden) .lg-glass--dock {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    background: rgba(255, 255, 255, 0.88) !important;
+    border: 1px solid rgba(0, 113, 227, 0.12) !important;
+    box-shadow: 0 12px 28px -16px rgba(15, 42, 86, 0.24) !important;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  html.webtt-mobile-unified.dark:not(.webtt-dock-hidden) .lg-glass--dock,
+  html.is-app.dark:not(.webtt-dock-hidden) .lg-glass--dock {
+    background: rgba(16, 23, 36, 0.92) !important;
+    border: 1px solid rgba(147, 197, 253, 0.2) !important;
+    color: #e2e8f0 !important;
+    box-shadow: 0 12px 30px -14px rgba(0, 0, 0, 0.65) !important;
+  }
+
+  html.webtt-mobile-unified.dark:not(.webtt-dock-hidden) .lg-glass--dock button,
+  html.webtt-mobile-unified.dark:not(.webtt-dock-hidden) .lg-glass--dock a,
+  html.is-app.dark:not(.webtt-dock-hidden) .lg-glass--dock button,
+  html.is-app.dark:not(.webtt-dock-hidden) .lg-glass--dock a {
+    color: #cbd5e1 !important;
+  }
+
+  html.webtt-mobile-unified.webtt-dock-hidden .lg-dock-wrapper,
+  html.is-app.webtt-dock-hidden .lg-dock-wrapper {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    transform: translate3d(-50%, 18px, 0) !important;
+  }
+
+  /* Nut giua thanh day: chi giu icon dien thoai can giua */
+  html.webtt-mobile-unified [data-webtt-phone-tab="1"],
+  html.is-app [data-webtt-phone-tab="1"] {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 0 !important;
+  }
+
+  html.webtt-mobile-unified [data-webtt-phone-tab="1"] svg,
+  html.is-app [data-webtt-phone-tab="1"] svg {
+    width: 22px !important;
+    height: 22px !important;
+    margin: 0 auto !important;
+    flex-shrink: 0 !important;
+  }
+
+  html.webtt-mobile-unified [data-webtt-phone-tab="1"] .webtt-dock-label-hidden,
+  html.webtt-mobile-unified [data-webtt-phone-tab="1"] > span[data-i18n="nav.phones"],
+  html.webtt-mobile-unified [data-webtt-phone-tab="1"] > span[data-i18n="nav.brandsShort"],
+  html.is-app [data-webtt-phone-tab="1"] .webtt-dock-label-hidden,
+  html.is-app [data-webtt-phone-tab="1"] > span[data-i18n="nav.phones"],
+  html.is-app [data-webtt-phone-tab="1"] > span[data-i18n="nav.brandsShort"] {
+    display: none !important;
+  }
+
+  /* Trang chu gon gang & thumbnail ngang tren dien thoai */
+  #home-section,
+  #home-hero,
+  .hero-section,
+  .hero-stage,
+  .hero-shell,
+  .hero-carousel,
+  .hero-slides {
+    min-height: 0 !important;
+    height: auto !important;
+  }
+
   [data-webtt-home-root="1"] {
     display: flex !important;
     flex-direction: column !important;
@@ -1259,75 +1441,6 @@ html.dark .dark\:bg-gray-800 {
     gap: 10px !important;
     padding-top: 6px !important;
   }
-
-  html.is-app main {
-    padding-bottom: calc(86px + env(safe-area-inset-bottom, 0px)) !important;
-  }
-
-  html.is-web main {
-    padding-bottom: 24px !important;
-  }
-
-  /* Thanh dieu huong day Liquid Glass tren app (on dinh Sang/Toi, nhe GPU) */
-  html.is-app:not(.webtt-dock-hidden) .lg-dock-wrapper {
-    display: flex !important;
-    opacity: 1 !important;
-    visibility: visible !important;
-    pointer-events: auto !important;
-    transform: translate3d(-50%, 0, 0) !important;
-    z-index: 60 !important;
-  }
-
-  html.is-app:not(.webtt-dock-hidden) .lg-glass--dock {
-    opacity: 1 !important;
-    visibility: visible !important;
-    pointer-events: auto !important;
-    background: rgba(255, 255, 255, 0.88) !important;
-    border: 1px solid rgba(0, 113, 227, 0.12) !important;
-    box-shadow: 0 12px 28px -16px rgba(15, 42, 86, 0.24) !important;
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-  }
-
-  html.is-app.dark:not(.webtt-dock-hidden) .lg-glass--dock {
-    background: rgba(16, 23, 36, 0.92) !important;
-    border: 1px solid rgba(147, 197, 253, 0.2) !important;
-    color: #e2e8f0 !important;
-    box-shadow: 0 12px 30px -14px rgba(0, 0, 0, 0.65) !important;
-  }
-
-  html.is-app.dark:not(.webtt-dock-hidden) .lg-glass--dock button,
-  html.is-app.dark:not(.webtt-dock-hidden) .lg-glass--dock a {
-    color: #cbd5e1 !important;
-  }
-
-  html.is-app.webtt-dock-hidden .lg-dock-wrapper {
-    opacity: 0 !important;
-    visibility: hidden !important;
-    pointer-events: none !important;
-    transform: translate3d(-50%, 18px, 0) !important;
-  }
-}
-
-/* Nut giua thanh day app: chi giu icon dien thoai can giua */
-html.is-app [data-webtt-phone-tab="1"] {
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  gap: 0 !important;
-}
-
-html.is-app [data-webtt-phone-tab="1"] svg {
-  width: 22px !important;
-  height: 22px !important;
-  margin: 0 auto !important;
-  flex-shrink: 0 !important;
-}
-
-html.is-app [data-webtt-phone-tab="1"] .webtt-dock-label-hidden,
-html.is-app [data-webtt-phone-tab="1"] > span[data-i18n="nav.phones"],
-html.is-app [data-webtt-phone-tab="1"] > span[data-i18n="nav.brandsShort"] {
-  display: none !important;
 }
 
 /* 6. Khung Tim kiem mo muot, khong nhay / tu tat */
@@ -1351,7 +1464,7 @@ html #search-modal:not(.hidden) #search-panel {
   color: var(--apple-text) !important;
 }
 
-/* 7. Ngan keo Menu 3 gach dong bo 100% Web dien thoai & App (khong blur nang GPU) */
+/* 7. Ngan keo Menu 3 gach dong bo 100% Web dien thoai & App */
 #mobile-menu-backdrop.hidden,
 #mobile-menu-panel.hidden {
   display: none !important;
@@ -1434,21 +1547,6 @@ html.dark #mobile-menu-panel:not(.hidden) {
 #mobile-menu-panel .webtt-theme-label-hidden,
 #mobile-menu-panel #drawer-search-btn {
   display: none !important;
-}
-
-html:not(.is-app) #mobile-menu-panel.webtt-show-drawer-search #drawer-search-btn:not(.hidden) {
-  display: flex !important;
-  align-items: center !important;
-  gap: 0.65rem !important;
-  width: 100% !important;
-  min-height: 44px !important;
-  padding: 0 0.9rem !important;
-  border-radius: 13px !important;
-  font-size: 0.9rem !important;
-  font-weight: 700 !important;
-  color: var(--apple-text) !important;
-  background: var(--apple-card-bg) !important;
-  border: 1px solid var(--apple-border) !important;
 }
 
 #mobile-menu-panel #mobile-account-toggle {
@@ -1609,22 +1707,6 @@ html:not(.is-app) #mobile-menu-panel.webtt-show-drawer-search #drawer-search-btn
   border-color: var(--apple-border-accent) !important;
 }
 
-html:not(.is-desktop) #mobile-menu-panel #mobile-pwa-install-btn:not(.hidden) {
-  width: 100% !important;
-  min-height: 44px !important;
-  padding: 0 0.9rem !important;
-  border-radius: 13px !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  gap: 0.5rem !important;
-  font-size: 0.88rem !important;
-  font-weight: 700 !important;
-  color: var(--apple-accent) !important;
-  background: var(--apple-accent-soft) !important;
-  border: 1px solid var(--apple-border-accent) !important;
-}
-
 #mobile-menu-panel .mobile-drawer-legal {
   margin-top: auto !important;
   padding: 0.85rem 0.25rem 0.15rem !important;
@@ -1658,4 +1740,4 @@ html:not(.is-desktop) #mobile-menu-panel #mobile-pwa-install-btn:not(.hidden) {
     transition-duration: 0.01ms !important;
   }
 }
-/* === WEB-TT CORE LEAN V6 END === */
+/* === WEB-TT UNIFIED MOBILE V7 END === */

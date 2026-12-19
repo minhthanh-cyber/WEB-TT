@@ -534,25 +534,517 @@
   }
 })();
 
-// === WEB-TT LEAN EFFECTS V6 JS START ===
+// === WEB-TT WINTER EFFECTS V7 JS START ===
 (() => {
-  if (window.__WEB_TT_LEAN_FX_V6__) return;
-  window.__WEB_TT_LEAN_FX_V6__ = true;
-  if (document.documentElement.classList.contains("webtt-seasonal-on")) return;
+  if (window.__WEB_TT_WINTER_V7__) return;
+  window.__WEB_TT_WINTER_V7__ = true;
 
-  const cleanHeavyDecor = () => {
-    document.querySelectorAll(
-      '#webtt-apple-snow, #webtt-santa-layer, canvas[id*="snow" i], canvas[class*="snow" i], .snowflake, .snowflakes, #snowfall, .snowfall, #snow-canvas, .holiday-decor',
-    ).forEach((el) => {
-      if (/^(HTML|BODY|MAIN|HEADER|FOOTER)$/i.test(el.tagName)) return;
-      el.remove();
-    });
+  const REDUCED_MOTION =
+    Boolean(window.matchMedia) &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const MESSAGES = {
+    vi: [
+      "Ho ho ho! Giáng sinh an lành!",
+      "Chúc bạn mùa đông thật ấm áp!",
+      "Cảm ơn bạn đã ghé Thanh Wind!",
+      "Chạm tiếp để gọi thêm tuyết lấp lánh!",
+      "Quà Noel đang bay tới rồi đây!",
+    ],
+    en: [
+      "Ho ho ho! Merry Christmas!",
+      "Wishing you a cozy winter!",
+      "Thanks for visiting Thanh Wind!",
+      "Tap again for extra sparkles!",
+      "Holiday magic is on the way!",
+    ],
+    zh: [
+      "呵呵呵！圣诞快乐！",
+      "祝你这个冬天温暖愉快！",
+      "感谢访问 Thanh Wind！",
+      "再点一次召唤雪花魔法！",
+      "圣诞礼物正在派送中！",
+    ],
   };
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", cleanHeavyDecor, { once: true });
-  } else {
-    cleanHeavyDecor();
+  const SANTA_SVG = `
+    <span class="webtt-santa-svg-wrap" aria-hidden="true">
+      <svg viewBox="0 0 214 74" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="webttSleighGrad" x1="28" y1="28" x2="96" y2="56" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#f43f5e"/>
+            <stop offset="55%" stop-color="#e11d48"/>
+            <stop offset="100%" stop-color="#be123c"/>
+          </linearGradient>
+          <linearGradient id="webttHatGrad" x1="48" y1="8" x2="66" y2="24" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#fb7185"/>
+            <stop offset="100%" stop-color="#dc2626"/>
+          </linearGradient>
+        </defs>
+        <circle cx="10" cy="40" r="2.2" fill="#93c5fd" opacity="0.8"/>
+        <circle cx="19" cy="34" r="1.5" fill="#fde047" opacity="0.9"/>
+        <circle cx="24" cy="46" r="1.8" fill="#bfdbfe" opacity="0.75"/>
+        <rect x="33" y="24" width="13" height="12" rx="2.5" fill="#0ea5e9"/>
+        <rect x="38.5" y="24" width="2.2" height="12" fill="#fde047"/>
+        <rect x="33" y="28.8" width="13" height="2.2" fill="#fde047"/>
+        <rect x="40" y="19" width="10" height="9" rx="2" fill="#22c55e" transform="rotate(-12 45 23.5)"/>
+        <rect x="44" y="19" width="1.8" height="9" fill="#fef08a" transform="rotate(-12 45 23.5)"/>
+        <circle cx="62" cy="24" r="6.8" fill="#fed7aa"/>
+        <path d="M55.5 26.5c0 4.8 3.2 8.2 6.8 8.2 3.7 0 6.7-3.2 6.7-8.2-2.2 1.2-4.4 1.6-6.7 1.6-2.4 0-4.6-.4-6.8-1.6z" fill="#ffffff"/>
+        <circle cx="64.5" cy="23.2" r="0.95" fill="#1e293b"/>
+        <circle cx="60.4" cy="23.2" r="0.9" fill="#1e293b"/>
+        <circle cx="67.2" cy="25.2" r="1.3" fill="#fda4af" opacity="0.8"/>
+        <path d="M54.5 19.8c1-7 6.8-11 12.2-10.2-1.8 2.4-2.4 5.2-2 10.2H54.5z" fill="url(#webttHatGrad)"/>
+        <rect x="53.5" y="18.2" width="15.5" height="4" rx="2" fill="#ffffff"/>
+        <circle cx="48.5" cy="14" r="2.7" fill="#ffffff"/>
+        <path d="M65.8 9.8c-5.8-1.2-12.5.4-16 3.7" stroke="#dc2626" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M52 38c1.2-6 5-9.5 10.5-9.5s9.2 3.5 10 9.5H52z" fill="#dc2626"/>
+        <rect x="60.5" y="29" width="3.5" height="9" rx="1" fill="#ffffff"/>
+        <path d="M70 33l8-6" stroke="#dc2626" stroke-width="4.2" stroke-linecap="round"/>
+        <circle cx="79.2" cy="26.2" r="2.4" fill="#ffffff"/>
+        <path d="M89 41c18-2 36 0 60-6" stroke="#fbbf24" stroke-width="1.6" stroke-linecap="round" opacity="0.9"/>
+        <path d="M89 44c22-1 45 0 74-5" stroke="#fcd34d" stroke-width="1.2" stroke-linecap="round" opacity="0.72"/>
+        <path d="M29 36c6 0 11 1 18 1h36c6 0 10-3.5 11.5-8.5 2.5 5 1 19.5-7 22.5H41c-8.5 0-12.5-6-12-15z" fill="url(#webttSleighGrad)"/>
+        <path d="M30 36h53c5.5 0 9.5-2.6 11-7" stroke="#fde68a" stroke-width="2" stroke-linecap="round"/>
+        <path d="M24 58h65c7 0 11.5-3.2 12-8.2" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
+        <path d="M40 50.5v7.5M74 50.5v7.5" stroke="#f59e0b" stroke-width="2.6" stroke-linecap="round"/>
+        <g transform="translate(115, 22)" opacity="0.88">
+          <ellipse cx="18" cy="20" rx="11.5" ry="6.4" fill="#92400e"/>
+          <path d="M26 17l5-8.5" stroke="#92400e" stroke-width="5.2" stroke-linecap="round"/>
+          <ellipse cx="34" cy="9" rx="5.2" ry="3.5" fill="#92400e"/>
+          <path d="M31 6l-2.5-5M32.5 5.5l1.5-5.5" stroke="#78350f" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M10 25l-4.5 9M25 25l5.5 9.5" stroke="#78350f" stroke-width="2.4" stroke-linecap="round"/>
+        </g>
+        <g transform="translate(152, 20)">
+          <path d="M5 17c-2-1-4 0-3 2.5" stroke="#fef3c7" stroke-width="2" stroke-linecap="round"/>
+          <ellipse cx="18" cy="20.5" rx="12.5" ry="7" fill="#b45309"/>
+          <path d="M27 17.5l5.5-9" stroke="#b45309" stroke-width="5.8" stroke-linecap="round"/>
+          <ellipse cx="36" cy="8.5" rx="6" ry="3.8" fill="#b45309"/>
+          <circle cx="42" cy="8.5" r="2.7" fill="#fb7185"/>
+          <circle cx="42" cy="8.5" r="5.2" fill="#fb7185" opacity="0.24"/>
+          <circle cx="37.2" cy="7.2" r="0.9" fill="#0f172a"/>
+          <path d="M33.2 5.2l-2.8-6.5M32 1.8l-3.4-.8M35 5.2l1.8-6.5M36.1 1.5l3.2-.6" stroke="#78350f" stroke-width="1.7" stroke-linecap="round"/>
+          <path d="M26 14.5l5.8 3.2" stroke="#e11d48" stroke-width="2.6" stroke-linecap="round"/>
+          <circle cx="32.2" cy="18" r="1.7" fill="#fde047"/>
+          <path d="M10 26l-6.5 9.5M14 27l-2.5 9M25 26l6 9.5M28 24.5l9 6.5" stroke="#92400e" stroke-width="2.7" stroke-linecap="round"/>
+        </g>
+      </svg>
+    </span>
+  `;
+
+  function getLang() {
+    const htmlLang = (document.documentElement.lang || "vi").toLowerCase();
+    if (htmlLang.startsWith("en")) return "en";
+    if (htmlLang.startsWith("zh")) return "zh";
+    return "vi";
   }
+
+  function isDarkMode() {
+    return document.documentElement.classList.contains("dark");
+  }
+
+  function isOverlayOpen() {
+    return document.documentElement.classList.contains("webtt-dock-hidden");
+  }
+
+  function getHeaderClearance() {
+    const header = document.querySelector("header");
+    if (header) {
+      const rect = header.getBoundingClientRect();
+      if (rect.height > 20 && rect.height < 140) return Math.max(rect.bottom, rect.height) + 8;
+    }
+    return window.innerWidth <= 767 ? 68 : 82;
+  }
+
+  function playGentleBell() {
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      const ctx = new AudioCtx();
+      const now = ctx.currentTime;
+      [1318.5, 1760].forEach((freq, idx) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, now + idx * 0.085);
+        gain.gain.setValueAtTime(0.0001, now + idx * 0.085);
+        gain.gain.exponentialRampToValueAtTime(0.045, now + idx * 0.085 + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.085 + 0.34);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + idx * 0.085);
+        osc.stop(now + idx * 0.085 + 0.36);
+      });
+      window.setTimeout(() => { try { ctx.close(); } catch (_) {} }, 650);
+    } catch (_) {}
+  }
+
+  function hideLegacySnowElements() {
+    try {
+      document.querySelectorAll(
+        'canvas[id*="snow" i]:not(#webtt-apple-snow), canvas[class*="snow" i]:not(#webtt-apple-snow), .snowflake, .snowflakes, .snow-flake, .snow-layer, .snow-overlay, .snow-container, #snowfall, .snowfall, #snow-canvas',
+      ).forEach((el) => {
+        if (/^(HTML|BODY|MAIN|HEADER|FOOTER)$/i.test(el.tagName)) return;
+        el.style.setProperty("display", "none", "important");
+      });
+    } catch (_) {}
+  }
+
+  function initWinterEffects() {
+    if (!document.body || document.getElementById("webtt-apple-snow")) return;
+    hideLegacySnowElements();
+
+    const canvas = document.createElement("canvas");
+    canvas.id = "webtt-apple-snow";
+    canvas.setAttribute("aria-hidden", "true");
+    document.body.appendChild(canvas);
+
+    const ctx = canvas.getContext("2d", { alpha: true });
+    if (!ctx) return;
+
+    let vw = window.innerWidth || 360;
+    let vh = window.innerHeight || 640;
+    let dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    let flakes = [];
+    let sparkles = [];
+    let rafId = 0;
+    let lastTs = 0;
+    let lastTrailTs = 0;
+    let toastTimer = null;
+    let msgCursor = 0;
+    let resizeTimer = null;
+
+    function createFlake(randomY) {
+      const isMobile = vw <= 767;
+      const r = isMobile ? 1.3 + Math.random() * 2.4 : 1.5 + Math.random() * 3.0;
+      return {
+        x: Math.random() * vw,
+        y: randomY ? Math.random() * vh : -10 - Math.random() * 28,
+        r,
+        vy: (isMobile ? 22 : 28) + Math.random() * (isMobile ? 32 : 40) + r * 4,
+        driftAmp: 10 + Math.random() * 18,
+        driftFreq: 0.4 + Math.random() * 0.65,
+        phase: Math.random() * Math.PI * 2,
+        alpha: 0.45 + Math.random() * 0.48,
+        isStar: Math.random() < 0.16 && r > 2.1,
+        tintBlue: Math.random() < 0.42,
+      };
+    }
+
+    function resizeCanvas() {
+      vw = window.innerWidth || 360;
+      vh = window.innerHeight || 640;
+      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      canvas.width = Math.round(vw * dpr);
+      canvas.height = Math.round(vh * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const targetCount = vw <= 767 ? 26 : vw <= 1180 ? 38 : 50;
+      while (flakes.length < targetCount) flakes.push(createFlake(true));
+      if (flakes.length > targetCount) flakes.length = targetCount;
+    }
+
+    let santaLayer = null;
+    let santaBtn = null;
+    let santaToast = null;
+
+    const santa = {
+      active: false,
+      dir: 1,
+      x: -240,
+      y: 90,
+      baseY: 90,
+      w: vw <= 767 ? 122 : 158,
+      h: vw <= 767 ? 46 : 60,
+      startTs: 0,
+      duration: 14000,
+      nextPassAt: performance.now() + 2000,
+      hopUntil: 0,
+    };
+
+    function spawnBurst(cx, cy, count, isGiftBurst) {
+      const dark = isDarkMode();
+      const palette = dark
+        ? ["#ffffff", "#93c5fd", "#fde047", "#fb7185"]
+        : ["#0071e3", "#38bdf8", "#f59e0b", "#e11d48"];
+
+      for (let i = 0; i < count; i++) {
+        if (sparkles.length > 90) sparkles.shift();
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
+        const speed = 38 + Math.random() * 115;
+        sparkles.push({
+          x: cx,
+          y: cy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 22,
+          life: 0,
+          maxLife: 0.65 + Math.random() * 0.55,
+          size: 2.2 + Math.random() * 2.8,
+          color: palette[i % palette.length],
+          kind: "spark",
+        });
+      }
+
+      if (isGiftBurst) {
+        for (let g = 0; g < 2; g++) {
+          if (sparkles.length > 90) sparkles.shift();
+          sparkles.push({
+            x: cx + (g === 0 ? -12 : 14),
+            y: cy + 6,
+            vx: (g === 0 ? -1 : 1) * (18 + Math.random() * 24),
+            vy: 35 + Math.random() * 25,
+            life: 0,
+            maxLife: 1.85,
+            size: 9,
+            color: g === 0 ? "#e11d48" : "#0071e3",
+            kind: "gift",
+          });
+        }
+      }
+    }
+
+    function showGreetingToast(anchorX, anchorY) {
+      if (!santaToast) return;
+      const list = MESSAGES[getLang()] || MESSAGES.vi;
+      const text = list[msgCursor % list.length];
+      msgCursor += 1;
+      santaToast.textContent = text;
+
+      const approxW = Math.min(280, Math.max(185, text.length * 7.6 + 28));
+      const minX = 14;
+      const maxX = Math.max(minX, vw - approxW - 14);
+      const tx = Math.min(maxX, Math.max(minX, anchorX - approxW / 2));
+      const ty = Math.min(vh - 110, Math.max(getHeaderClearance(), anchorY + 8));
+
+      santaToast.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) scale(1)`;
+      santaToast.classList.add("is-visible");
+
+      if (toastTimer) window.clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(() => {
+        if (!santaToast) return;
+        santaToast.classList.remove("is-visible");
+        santaToast.style.transform = `translate3d(${tx.toFixed(1)}px, ${(ty - 8).toFixed(1)}px, 0) scale(0.94)`;
+      }, 2500);
+    }
+
+    function startSantaPass(nowTs) {
+      if (!santaBtn || REDUCED_MOTION) return;
+      santa.w = vw <= 767 ? 122 : 158;
+      santa.h = vw <= 767 ? 46 : 60;
+      santa.dir = Math.random() < 0.6 ? 1 : -1;
+      const topMin = getHeaderClearance();
+      const band = vw <= 767 ? Math.min(72, vh * 0.1) : Math.min(110, vh * 0.14);
+      santa.baseY = topMin + Math.random() * band;
+      santa.startTs = nowTs;
+      santa.duration = vw <= 767 ? 10500 + Math.random() * 2500 : 14500 + Math.random() * 3500;
+      santa.active = true;
+      santaBtn.setAttribute("data-dir", String(santa.dir));
+      santaBtn.classList.add("is-flying");
+    }
+
+    if (!REDUCED_MOTION) {
+      santaLayer = document.createElement("div");
+      santaLayer.id = "webtt-santa-layer";
+
+      santaBtn = document.createElement("button");
+      santaBtn.id = "webtt-santa-btn";
+      santaBtn.type = "button";
+      santaBtn.setAttribute("aria-label", "Santa Claus");
+      santaBtn.setAttribute("data-dir", "1");
+      santaBtn.innerHTML = SANTA_SVG;
+
+      santaToast = document.createElement("div");
+      santaToast.id = "webtt-santa-toast";
+      santaToast.setAttribute("role", "status");
+      santaToast.setAttribute("aria-live", "polite");
+
+      santaLayer.appendChild(santaBtn);
+      santaLayer.appendChild(santaToast);
+      document.body.appendChild(santaLayer);
+
+      santaBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        if (!santa.active || isOverlayOpen()) return;
+        const cx = santa.x + santa.w * 0.5;
+        const cy = santa.y + santa.h * 0.48;
+        santa.hopUntil = performance.now() + 440;
+        spawnBurst(cx, cy, 18, true);
+        showGreetingToast(cx, santa.y + santa.h);
+        playGentleBell();
+        try { if (typeof navigator.vibrate === "function") navigator.vibrate(10); } catch (_) {}
+      });
+    }
+
+    function drawSnowflakeShape(x, y, r, color) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.strokeStyle = color;
+      ctx.lineWidth = Math.max(1, r * 0.34);
+      ctx.lineCap = "round";
+      for (let i = 0; i < 3; i++) {
+        ctx.beginPath();
+        ctx.moveTo(-r * 1.15, 0);
+        ctx.lineTo(r * 1.15, 0);
+        ctx.stroke();
+        ctx.rotate(Math.PI / 3);
+      }
+      ctx.restore();
+    }
+
+    function renderFrame(ts, dt, animate) {
+      ctx.clearRect(0, 0, vw, vh);
+      const dark = isDarkMode();
+
+      for (let i = 0; i < flakes.length; i++) {
+        const f = flakes[i];
+        if (animate) {
+          f.y += f.vy * dt;
+          f.x += Math.sin(ts * 0.001 * f.driftFreq + f.phase) * f.driftAmp * dt;
+          if (f.y > vh + 12) { f.y = -10; f.x = Math.random() * vw; }
+          if (f.x > vw + 14) f.x = -12;
+          else if (f.x < -14) f.x = vw + 12;
+        }
+
+        if (dark) {
+          const core = f.tintBlue
+            ? `rgba(147, 197, 253, ${(f.alpha * 0.78).toFixed(2)})`
+            : `rgba(241, 245, 249, ${(f.alpha * 0.85).toFixed(2)})`;
+          if (f.isStar) drawSnowflakeShape(f.x, f.y, f.r, core);
+          else {
+            ctx.beginPath();
+            ctx.fillStyle = core;
+            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        } else {
+          const halo = `rgba(125, 185, 248, ${(f.alpha * 0.42).toFixed(2)})`;
+          const core = f.tintBlue
+            ? `rgba(96, 165, 250, ${(f.alpha * 0.56).toFixed(2)})`
+            : `rgba(255, 255, 255, ${Math.min(1, f.alpha + 0.1).toFixed(2)})`;
+          if (f.isStar) drawSnowflakeShape(f.x, f.y, f.r, `rgba(59, 130, 246, ${(f.alpha * 0.52).toFixed(2)})`);
+          else {
+            ctx.beginPath();
+            ctx.fillStyle = halo;
+            ctx.arc(f.x, f.y, f.r + 1.15, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.beginPath();
+            ctx.fillStyle = core;
+            ctx.arc(f.x, f.y, f.r * 0.85, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+      }
+
+      if (animate && santaBtn && !REDUCED_MOTION) {
+        if (!santa.active) {
+          if (ts >= santa.nextPassAt && !isOverlayOpen()) startSantaPass(ts);
+        } else {
+          const progress = (ts - santa.startTs) / santa.duration;
+          if (progress >= 1) {
+            santa.active = false;
+            santaBtn.classList.remove("is-flying");
+            santaBtn.style.transform = "translate3d(-320px, -120px, 0)";
+            santa.nextPassAt = ts + 16000 + Math.random() * 8000;
+          } else {
+            const startX = santa.dir === 1 ? -santa.w - 30 : vw + 30;
+            const endX = santa.dir === 1 ? vw + 30 : -santa.w - 30;
+            santa.x = startX + (endX - startX) * progress;
+
+            let hopOffset = 0;
+            if (ts < santa.hopUntil) {
+              const hp = 1 - (santa.hopUntil - ts) / 440;
+              hopOffset = -Math.sin(hp * Math.PI) * 18;
+            }
+            const wave = Math.sin(progress * Math.PI * 5) * (vw <= 767 ? 5 : 8);
+            santa.y = santa.baseY + wave + hopOffset;
+            santaBtn.style.transform = `translate3d(${santa.x.toFixed(1)}px, ${santa.y.toFixed(1)}px, 0)`;
+
+            if (!isOverlayOpen() && ts - lastTrailTs > 130 && sparkles.length < 85) {
+              lastTrailTs = ts;
+              const tailX = santa.dir === 1 ? santa.x + 12 : santa.x + santa.w - 12;
+              const tailY = santa.y + santa.h * 0.56 + (Math.random() - 0.5) * 12;
+              sparkles.push({
+                x: tailX,
+                y: tailY,
+                vx: -santa.dir * (10 + Math.random() * 14),
+                vy: 8 + Math.random() * 14,
+                life: 0,
+                maxLife: 0.72,
+                size: 1.6 + Math.random() * 1.6,
+                color: dark ? "#93c5fd" : "#38bdf8",
+                kind: "trail",
+              });
+            }
+          }
+        }
+      }
+
+      for (let i = sparkles.length - 1; i >= 0; i--) {
+        const p = sparkles[i];
+        p.life += dt;
+        if (p.life >= p.maxLife) { sparkles.splice(i, 1); continue; }
+        const ratio = 1 - p.life / p.maxLife;
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        if (p.kind === "spark") p.vy += 120 * dt;
+        if (p.kind === "gift") {
+          p.vy += 45 * dt;
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, ratio);
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.life * 2.4);
+          const s = p.size;
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-s / 2, -s / 2, s, s);
+          ctx.fillStyle = "#fde047";
+          ctx.fillRect(-s / 2, -1, s, 2);
+          ctx.fillRect(-1, -s / 2, 2, s);
+          ctx.restore();
+        } else {
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, ratio);
+          ctx.beginPath();
+          ctx.fillStyle = p.color;
+          ctx.arc(p.x, p.y, p.size * Math.max(0.35, ratio), 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+    }
+
+    function loop(ts) {
+      if (document.hidden) { rafId = 0; return; }
+      const dt = lastTs ? Math.min(0.05, (ts - lastTs) / 1000) : 0.016;
+      lastTs = ts;
+      renderFrame(ts, dt, true);
+      rafId = window.requestAnimationFrame(loop);
+    }
+
+    function startLoop() {
+      if (REDUCED_MOTION) { renderFrame(performance.now(), 0.016, false); return; }
+      if (!rafId && !document.hidden) { lastTs = 0; rafId = window.requestAnimationFrame(loop); }
+    }
+
+    resizeCanvas();
+    startLoop();
+    window.addEventListener("load", hideLegacySnowElements, { once: true });
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden && rafId) { window.cancelAnimationFrame(rafId); rafId = 0; }
+      else if (!document.hidden) startLoop();
+    });
+
+    window.addEventListener("resize", () => {
+      if (resizeTimer) window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(() => {
+        resizeCanvas();
+        if (REDUCED_MOTION) renderFrame(performance.now(), 0.016, false);
+      }, 150);
+    });
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initWinterEffects, { once: true });
+  else initWinterEffects();
 })();
-// === WEB-TT LEAN EFFECTS V6 JS END ===
+// === WEB-TT WINTER EFFECTS V7 JS END ===
