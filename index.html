@@ -11,7 +11,8 @@
       name="description"
       content="Tra cứu thông số kỹ thuật chi tiết, tin tức công nghệ và cập nhật giá tham khảo điện thoại tại thị trường Việt Nam."
     />
-    <meta id="meta-theme-color" name="theme-color" content="#f8fafc" />
+    <meta name="color-scheme" content="light" />
+    <meta id="meta-theme-color" name="theme-color" content="#f4f7fb" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <link
       rel="apple-touch-icon"
@@ -21,26 +22,10 @@
     <script>
       (() => {
         const root = document.documentElement;
-        let savedTheme = null;
-        try {
-          savedTheme = localStorage.getItem("theme");
-          if (
-            !savedTheme ||
-            savedTheme === "system" ||
-            (savedTheme !== "light" && savedTheme !== "dark")
-          ) {
-            savedTheme = "light";
-            localStorage.setItem("theme", "light");
-          }
-        } catch (error) {
-          savedTheme = "light";
-        }
-        const isDark = savedTheme === "dark";
-        root.classList.toggle("dark", isDark);
+        try { localStorage.removeItem("theme"); } catch (_) {}
+        root.classList.remove("dark");
         const themeMeta = document.getElementById("meta-theme-color");
-        if (themeMeta) {
-          themeMeta.setAttribute("content", isDark ? "#020617" : "#f8fafc");
-        }
+        if (themeMeta) themeMeta.setAttribute("content", "#f4f7fb");
 
         let isApp = false;
         let isDesktopPlatformHead = true;
@@ -148,10 +133,10 @@
     </script>
 
     <!-- Liên kết tệp CSS hiệu ứng trong thư mục con -->
-    <link rel="stylesheet" href="css/style.css?v=19" />
-    <link rel="stylesheet" href="css/liquid-glass.css?v=19" />
-    <link rel="stylesheet" href="css/app-shell.css?v=19" />
-    <link rel="stylesheet" href="css/theme-effects.css?v=19" />
+    <link rel="stylesheet" href="css/style.css?v=22" />
+    <link rel="stylesheet" href="css/liquid-glass.css?v=22" />
+    <link rel="stylesheet" href="css/app-shell.css?v=22" />
+    <link rel="stylesheet" href="css/theme-effects.css?v=22" />
   </head>
 
   <body
@@ -159,8 +144,6 @@
   >
     <div id="xmas-backdrop" aria-hidden="true">
       <div id="xmas-light-sky"></div>
-      <div id="xmas-dark-sky">
-        <div id="xmas-stars"></div>
       </div>
     </div>
 
@@ -190,67 +173,23 @@
               alt="Thanh Wind"
               class="w-9 h-9 rounded-xl object-contain shadow-sm"
             />
-            <svg
-              class="tw-santa-hat"
-              viewBox="0 0 48 36"
-              fill="none"
-              aria-hidden="true"
-            >
-              <defs>
-                <linearGradient
-                  id="santa-hat-red-idx-h"
-                  x1="12"
-                  y1="4"
-                  x2="34"
-                  y2="28"
-                  gradientUnits="userSpaceOnUse"
-                >
-                  <stop offset="0%" stop-color="#ef4444" />
-                  <stop offset="55%" stop-color="#dc2626" />
-                  <stop offset="100%" stop-color="#991b1b" />
-                </linearGradient>
-                <linearGradient
-                  id="santa-hat-fur-idx-h"
-                  x1="6"
-                  y1="24"
-                  x2="36"
-                  y2="32"
-                  gradientUnits="userSpaceOnUse"
-                >
-                  <stop offset="0%" stop-color="#ffffff" />
-                  <stop offset="100%" stop-color="#e2e8f0" />
-                </linearGradient>
-              </defs>
-              <path
-                d="M8 25 C10 11 21 3 32 7 C37 9 41 13 42 17 C38 15 35 16 34 25 Z"
-                fill="url(#santa-hat-red-idx-h)"
-              />
-              <path
-                d="M15 11 C20 7 27 6 32 9"
-                stroke="#fca5a5"
-                stroke-width="1.6"
-                stroke-linecap="round"
-                stroke-opacity="0.55"
-              />
-              <rect
-                x="5"
-                y="23"
-                width="31"
-                height="8.5"
-                rx="4.25"
-                fill="url(#santa-hat-fur-idx-h)"
-                stroke="#cbd5e1"
-                stroke-width="0.7"
-              />
-              <circle
-                cx="42"
-                cy="18.5"
-                r="4.8"
-                fill="url(#santa-hat-fur-idx-h)"
-                stroke="#cbd5e1"
-                stroke-width="0.7"
-              />
-            </svg>
+            <svg class="tw-santa-hat" viewBox="0 0 56 44" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="twHatRedNew" x1="14" y1="6" x2="40" y2="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f87171"/>
+      <stop offset="45%" stop-color="#dc2626"/>
+      <stop offset="100%" stop-color="#991b1b"/>
+    </linearGradient>
+    <linearGradient id="twHatFurNew" x1="6" y1="26" x2="42" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#e2e8f0"/>
+    </linearGradient>
+  </defs>
+  <path d="M9 30 C11 12 24 4 38 9 C44 11 49 16 50 21 C45 18 41 19 39 30 Z" fill="url(#twHatRedNew)"/>
+  <path d="M16 16 C22 10 30 9 37 12" stroke="#fecaca" stroke-width="2" stroke-linecap="round" stroke-opacity="0.65"/>
+  <path d="M5 30 C5 26 9 24 14 25 C17 24 21 24 24 25 C28 24 32 24 35 25 C40 24 43 26 43 30 C43 34 39 36 34 35 C30 36 26 36 22 35 C17 36 12 36 8 34 C6 33 5 32 5 30 Z" fill="url(#twHatFurNew)" stroke="#cbd5e1" stroke-width="0.9"/>
+  <circle cx="50" cy="22" r="5.6" fill="url(#twHatFurNew)" stroke="#cbd5e1" stroke-width="0.9"/>
+</svg>
           </span>
           <span
             class="app-header-brand-title hidden text-base font-extrabold tracking-wide text-slate-900 dark:text-white"
@@ -314,13 +253,6 @@
             </svg>
             <span data-i18n="pwa.install">Cài đặt ứng dụng</span>
           </button>
-          <button
-            id="theme-toggle-btn"
-            type="button"
-            aria-label="Chuyển sang giao diện tối"
-            title="Chuyển sang giao diện tối"
-            class="w-10 h-10 inline-flex items-center justify-center rounded-xl bg-zinc-100 dark:bg-slate-950/75 hover:bg-zinc-200 dark:hover:bg-blue-950/80 active:scale-95 transition-all duration-200"
-          ></button>
           <div class="header-language-control relative">
             <button
               id="lang-toggle-btn"
@@ -506,16 +438,7 @@
             </svg>
             <span data-i18n="drawer.quickSearch">Tìm kiếm nhanh</span>
           </button>
-          <button
-            id="drawer-theme-btn"
-            type="button"
-            class="drawer-quick-tool-btn"
-            aria-pressed="false"
-          >
-            <span id="drawer-theme-icon" class="inline-flex shrink-0"></span>
-            <span id="drawer-theme-label">Giao diện: Sáng</span>
-          </button>
-        </div>
+          </div>
 
         <div class="space-y-1">
           <a
@@ -655,125 +578,70 @@
         class="home-view"
       >
         <section
-          id="home-hero-section"
-          class="hero-showcase"
-          aria-label="Sản phẩm nổi bật Thanh Wind"
-          data-i18n-aria-label="hero.sectionLabel"
+          id="featured-2026-hub"
+          class="hub-2026-section"
+          aria-label="Sản phẩm nổi bật 2026"
+          data-i18n-aria-label="hub.sectionLabel"
         >
-          <div class="hero-showcase-card max-w-7xl mx-auto">
-            <div class="hero-media-frame">
-              <div id="hero-slides" class="hero-slides"></div>
-              <div class="hero-progress-track" aria-hidden="true">
-                <div id="hero-progress" class="hero-progress-bar"></div>
-              </div>
-            </div>
-            <div class="hero-caption-bar">
-              <div class="hero-caption-copy">
-                <span
-                  id="hero-badge"
-                  data-i18n="hero.badge.xiaomi18"
-                  class="hero-badge"
-                ></span>
-                <h1 id="hero-title" class="hero-title"></h1>
-                <p
-                  id="hero-description"
-                  data-i18n="hero.description.xiaomi18"
-                  class="hero-description"
-                ></p>
-              </div>
-              <div class="hero-caption-actions">
-                <button id="hero-cta" type="button" class="hero-cta-btn">
-                  <span data-i18n="hero.explore">Khám phá ngay</span>
-                  <span aria-hidden="true">→</span>
-                </button>
-                <div id="hero-dots" class="hero-dots"></div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section
-          id="home-featured-section"
-          class="max-w-7xl mx-auto px-4 sm:px-6 pt-7 pb-10"
-          aria-labelledby="featured-heading"
-        >
-          <div class="featured-header">
-            <div>
-              <span class="featured-badge" data-i18n="featured.badge"
-                >Mới cập nhật</span
-              >
-              <h2
-                id="featured-heading"
-                class="mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white"
-                data-i18n="featured.title"
-              >
-                Nổi bật gần đây
-              </h2>
-            </div>
-            <div class="featured-controls">
-              <button
-                id="featured-prev-btn"
-                type="button"
-                class="featured-nav-btn"
-                aria-label="Mẫu trước"
-                data-i18n-aria-label="featured.prev"
-              >
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 24 24"
-                  class="w-5 h-5"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="m15 18-6-6 6-6"></path>
-                </svg>
-              </button>
-              <div id="featured-dots" class="featured-dots"></div>
-              <button
-                id="featured-next-btn"
-                type="button"
-                class="featured-nav-btn"
-                aria-label="Mẫu tiếp theo"
-                data-i18n-aria-label="featured.next"
-              >
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 24 24"
-                  class="w-5 h-5"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="m9 18 6-6-6-6"></path>
-                </svg>
-              </button>
-            </div>
+          <!-- Banner Hero TO ở đầu trang (5 ảnh thực tế trong assets/images/banner/) -->
+          <div id="banner-hero-slider" class="banner-hero-wrap mb-5" aria-label="Banner nổi bật Thanh Wind">
+            <div class="banner-hero-viewport"></div>
+            <button type="button" class="banner-hero-nav banner-hero-nav--prev" aria-label="Banner trước">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <button type="button" class="banner-hero-nav banner-hero-nav--next" aria-label="Banner sau">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+            <div class="banner-hero-dots" aria-label="Chọn banner"></div>
           </div>
 
+          <!-- Thông tin nổi bật sản phẩm khi lướt xuống ngay bên dưới -->
           <div
-            id="featured-stage"
-            class="featured-stage"
+            id="hub-hero-stage"
+            class="hub-hero-card"
             aria-live="polite"
           ></div>
 
-          <div class="home-gateway">
-            <a
-              href="#dien-thoai"
-              data-view-link="phones"
-              class="home-gateway-btn home-gateway-btn--primary"
-            >
-              <span data-i18n="home.gotoPhones">Xem tất cả điện thoại</span>
-              <span aria-hidden="true">→</span>
-            </a>
-            <a href="#tin-tuc" data-view-link="news" class="home-gateway-btn">
-              <span data-i18n="home.gotoNews">Xem tin tức công nghệ</span>
-              <span aria-hidden="true">→</span>
-            </a>
+          <!-- Phần 2: Dải Thumbnail điều khiển sát ngay dưới Hero -->
+          <div
+            id="hub-thumb-strip"
+            class="hub-thumb-strip"
+            role="tablist"
+            aria-label="Chọn mẫu nổi bật 2026"
+            data-i18n-aria-label="hub.thumbStripLabel"
+          ></div>
+
+          <!-- Phần 3: Lưới xem nhanh 2026 liền kề -->
+          <div class="hub-quick-2026">
+            <div class="hub-quick-header">
+              <div>
+                <h2
+                  class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 dark:text-white"
+                  data-i18n="hub.quickHeading"
+                >
+                  Mới ra mắt 2026
+                </h2>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button
+                  id="hub-view-all-2026"
+                  type="button"
+                  class="inline-flex items-center gap-1.5 min-h-[38px] px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold text-white bg-blue-600 hover:bg-blue-500 transition cursor-pointer"
+                >
+                  <span data-i18n="hub.viewAll2026">Xem tất cả model 2026</span>
+                  <span aria-hidden="true">→</span>
+                </button>
+                <a
+                  href="#tin-tuc"
+                  data-view-link="news"
+                  class="inline-flex items-center gap-1 min-h-[38px] px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200 bg-white/80 dark:bg-slate-900/80 border border-slate-200/80 dark:border-blue-500/25 hover:border-blue-400 transition"
+                >
+                  <span data-i18n="home.gotoNews">Xem tin tức công nghệ</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </div>
+            <div id="hub-2026-grid" class="hub-quick-grid"></div>
           </div>
         </section>
       </div>
@@ -806,31 +674,14 @@
               <!-- Các nút hãng được tạo từ js/app.js -->
             </div>
 
-            <!-- Sắp xếp -->
-            <div
-              class="grid w-full grid-cols-1 gap-3 md:gap-5 pt-3 border-t border-zinc-100/80 dark:border-blue-500/20"
-            >
-              <div
-                class="min-w-0 flex flex-col gap-1.5 text-xs sm:text-sm md:flex-row md:items-center md:gap-3"
-              >
-                <span
-                  class="text-zinc-500 dark:text-white font-medium"
-                  data-i18n="filters.sort"
-                  >Sắp xếp:</span
-                >
-                <select
-                  id="sort-select"
-                  class="min-w-0 w-full flex-1 px-3 py-2 rounded-xl bg-zinc-100/90 dark:bg-slate-900/80 font-medium outline-none cursor-pointer"
-                >
-                  <option value="DEFAULT" data-i18n="filters.featured">
-                    Nổi bật nhất
-                  </option>
-                  <option value="PRICE_ASC" data-i18n="filters.priceLowHigh">
-                    Giá thấp → cao
-                  </option>
-                  <option value="PRICE_DESC" data-i18n="filters.priceHighLow">
-                    Giá cao → thấp
-                  </option>
+            <!-- Thanh sắp xếp gọn gàng dạng pill căn phải -->
+            <div class="sort-toolbar-row">
+              <div class="sort-pill-wrap">
+                <span class="sort-pill-label" data-i18n="filters.sort">Sắp xếp:</span>
+                <select id="sort-select" class="sort-pill-select">
+                  <option value="DEFAULT" data-i18n="filters.featured">Nổi bật nhất</option>
+                  <option value="PRICE_ASC" data-i18n="filters.priceLowHigh">Giá thấp → cao</option>
+                  <option value="PRICE_DESC" data-i18n="filters.priceHighLow">Giá cao → thấp</option>
                 </select>
               </div>
             </div>
@@ -1592,39 +1443,6 @@
                 </svg>
               </button>
 
-              <div class="lg27-menu-row" data-lg-menu-row="1">
-                <span class="lg27-menu-row-left">
-                  <svg
-                    class="lg27-menu-row-icon"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.85"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M20.5 14.3A8.5 8.5 0 1 1 9.7 3.5a6.8 6.8 0 0 0 10.8 10.8Z"
-                    ></path>
-                  </svg>
-                  <span class="lg27-menu-row-title" data-i18n="lg.darkMode"
-                    >Chế độ tối</span
-                  >
-                </span>
-
-                <button
-                  id="lg27ThemeSwitch"
-                  type="button"
-                  role="switch"
-                  aria-checked="false"
-                  class="lg27-ios-switch"
-                  data-i18n-aria-label="theme.toggle"
-                >
-                  <span class="lg27-ios-switch-thumb"></span>
-                </button>
-              </div>
-
               <div class="lg27-menu-row" data-lg-menu-row="2">
                 <span class="lg27-menu-row-left">
                   <svg
@@ -1915,50 +1733,45 @@
       </div>
     </div>
 
-    <!-- Popup Chính sách Cookie & trải nghiệm Thanh Wind (Liquid Glass) -->
+    <!-- Popup Chính sách Cookie đầy đủ (Light Mode, Icon Ngôi Nhà SVG, KHÔNG cắt chữ) -->
     <div
       id="webtt-cookie-modal"
       class="tw-cookie-backdrop hidden"
-      role="dialog"
-      aria-modal="true"
+      role="region"
       aria-labelledby="tw-cookie-title"
       aria-describedby="tw-cookie-desc"
     >
       <div class="tw-cookie-panel" role="document">
-        <button
-          id="tw-cookie-close-btn"
-          type="button"
-          class="tw-cookie-close"
-          aria-label="Đóng"
-          data-i18n-aria-label="cookie.close"
-        >
-          &times;
-        </button>
-
-        <h2
-          id="tw-cookie-title"
-          class="tw-cookie-title"
-          data-i18n="cookie.title"
-        >
-          🍪 Cookie &amp; trải nghiệm Thanh Wind
-        </h2>
+        <div class="tw-cookie-head-row">
+          <div class="tw-cookie-title-wrap">
+            <svg class="tw-cookie-home-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3.5 10.5 12 3.5l8.5 7"></path>
+              <path d="M5.5 9.5V19a1.5 1.5 0 0 0 1.5 1.5h10a1.5 1.5 0 0 0 1.5-1.5V9.5"></path>
+              <path d="M9.5 20.5v-5.5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v5.5"></path>
+            </svg>
+            <h2 id="tw-cookie-title" class="tw-cookie-title" data-i18n="cookie.title">
+              Chính sách &amp; trải nghiệm Thanh Wind
+            </h2>
+          </div>
+          <button
+            id="tw-cookie-close-btn"
+            type="button"
+            class="tw-cookie-close"
+            aria-label="Đóng"
+            data-i18n-aria-label="cookie.close"
+          >&times;</button>
+        </div>
 
         <p id="tw-cookie-desc" class="tw-cookie-desc" data-i18n="cookie.desc">
-          Cookie của chúng tôi được sử dụng nhằm ghi nhận các thiết lập cần
-          thiết để website hoạt động ổn định và hỗ trợ trải nghiệm tham khảo
-          công nghệ thuận tiện hơn.
+          Website sử dụng thiết lập và cookie nhằm ghi nhớ lựa chọn của bạn, đảm bảo hoạt động ổn định và hỗ trợ trải nghiệm tra cứu công nghệ tốt hơn.
         </p>
 
-        <h3 class="tw-cookie-list-title" data-i18n="cookie.listTitle">
-          Danh sách Cookies
-        </h3>
-
+        <h3 class="tw-cookie-list-title" data-i18n="cookie.listTitle">Danh sách Cookies</h3>
         <p class="tw-cookie-note" data-i18n="cookie.note">
-          Việc từ chối một số loại cookie sẽ có thể ảnh hưởng đến hoạt động của
-          một số chức năng trên website.
+          Việc từ chối một số loại cookie có thể ảnh hưởng đến một số chức năng trên website.
         </p>
 
-        <div class="tw-cookie-options">
+        <div id="tw-cookie-expand" class="tw-cookie-options">
           <div class="tw-cookie-row">
             <span class="tw-cookie-row-text" data-i18n="cookie.prefLabel">
               Ghi nhớ cài đặt và tùy chọn cá nhân
@@ -1971,16 +1784,12 @@
               data-cookie-key="preferences"
               data-i18n-aria-label="cookie.prefLabel"
               class="tw-cookie-switch"
-            >
-              <span class="tw-cookie-switch-thumb"></span>
-            </button>
+            ><span class="tw-cookie-switch-thumb"></span></button>
           </div>
 
           <div class="tw-cookie-row">
             <span class="tw-cookie-row-text" data-i18n="cookie.analyticsLabel">
-              Nâng cao chất lượng dịch vụ và cá nhân hóa trải nghiệm, gồm phân
-              tích lượt truy cập và ghi nhận hành vi xem sản phẩm vào tài khoản
-              bạn đã đăng nhập
+              Nâng cao chất lượng dịch vụ và phân tích lượt truy cập
             </span>
             <button
               id="tw-cookie-toggle-analytics"
@@ -1990,15 +1799,12 @@
               data-cookie-key="analytics"
               data-i18n-aria-label="cookie.analyticsLabel"
               class="tw-cookie-switch"
-            >
-              <span class="tw-cookie-switch-thumb"></span>
-            </button>
+            ><span class="tw-cookie-switch-thumb"></span></button>
           </div>
 
           <div class="tw-cookie-row">
             <span class="tw-cookie-row-text" data-i18n="cookie.marketingLabel">
-              Cung cấp thông tin sản phẩm, dịch vụ, ưu đãi công nghệ phù hợp với
-              sở thích của bạn
+              Gợi ý thông tin sản phẩm và công nghệ phù hợp với bạn
             </span>
             <button
               id="tw-cookie-toggle-marketing"
@@ -2008,47 +1814,36 @@
               data-cookie-key="marketing"
               data-i18n-aria-label="cookie.marketingLabel"
               class="tw-cookie-switch"
-            >
-              <span class="tw-cookie-switch-thumb"></span>
-            </button>
+            ><span class="tw-cookie-switch-thumb"></span></button>
           </div>
         </div>
 
         <p class="tw-cookie-policy-line">
           <span data-i18n="cookie.learnMorePrefix">Tìm hiểu thêm tại</span>
-          <a
-            href="./privacy-policy.html"
-            class="tw-cookie-policy-link"
-            data-i18n="cookie.learnMoreLink"
-            >Chính sách thu thập và xử lý dữ liệu cá nhân.</a
-          >
+          <a href="./privacy-policy.html" class="tw-cookie-policy-link" data-i18n="cookie.learnMoreLink">Chính sách thu thập và xử lý dữ liệu cá nhân.</a>
         </p>
 
-        <div class="tw-cookie-actions">
+        <div class="tw-cookie-actions--grid">
           <button
             id="tw-cookie-reject-btn"
             type="button"
             class="tw-cookie-btn tw-cookie-btn--reject"
             data-i18n="cookie.reject"
-          >
-            Từ chối
-          </button>
+          >Từ chối</button>
           <button
             id="tw-cookie-accept-btn"
             type="button"
             class="tw-cookie-btn tw-cookie-btn--accept"
             data-i18n="cookie.acceptAll"
-          >
-            Đồng ý tất cả
-          </button>
+          >Đồng ý tất cả</button>
         </div>
       </div>
     </div>
 
-    <script src="js/security.js?v=19"></script>
-    <script src="js/app.js?v=19"></script>
-    <script src="js/liquid-glass.js?v=19"></script>
-    <script src="js/legal-pages.js?v=19"></script>
+    <script src="js/security.js?v=22"></script>
+    <script src="js/app.js?v=22"></script>
+    <script src="js/liquid-glass.js?v=22"></script>
+    <script src="js/legal-pages.js?v=22"></script>
 
     <!-- Popup Thông báo khi bấm vào tên / logo hãng điện thoại -->
     <div
@@ -2120,6 +1915,6 @@
         </div>
       </div>
     </div>
-    <script src="js/theme-effects.js?v=6" defer></script>
+    <script src="js/theme-effects.js?v=22" defer></script>
   </body>
 </html>

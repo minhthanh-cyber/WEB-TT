@@ -8,16 +8,6 @@
   --legal-header-bg: rgba(244, 247, 252, 0.76);
 }
 
-html.dark {
-  color-scheme: dark;
-  --legal-text: #f3f6fb;
-  --legal-muted: #aab4c4;
-  --legal-line: rgba(232, 240, 255, 0.13);
-  --legal-surface: rgba(22, 29, 42, 0.68);
-  --legal-accent: #76adff;
-  --legal-header-bg: rgba(13, 18, 28, 0.78);
-}
-
 * {
   box-sizing: border-box;
 }
@@ -41,13 +31,6 @@ body {
   line-height: 1.75;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
-}
-
-html.dark body {
-  background:
-    radial-gradient(ellipse at 12% 0%, rgba(52, 104, 196, 0.19), transparent 38rem),
-    radial-gradient(ellipse at 95% 35%, rgba(110, 75, 181, 0.14), transparent 34rem),
-    #090d14;
 }
 
 a {
@@ -233,10 +216,6 @@ button {
   box-shadow: 0 20px 70px rgba(27, 46, 79, 0.08);
 }
 
-html.dark .legal-hero {
-  box-shadow: 0 20px 70px rgba(0, 0, 0, 0.19);
-}
-
 .legal-kicker {
   margin: 0 0 13px;
   color: var(--legal-accent);
@@ -280,10 +259,6 @@ html.dark .legal-hero {
   transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
 }
 
-html.dark .lg-button {
-  background: rgba(255, 255, 255, 0.08);
-}
-
 .lg-button:hover {
   transform: translateY(-1px);
   border-color: rgba(91, 150, 255, 0.58);
@@ -303,10 +278,6 @@ html.dark .lg-button {
   border: 1px solid var(--legal-line);
   border-radius: 17px;
   background: rgba(255, 255, 255, 0.36);
-}
-
-html.dark .legal-summary-card {
-  background: rgba(255, 255, 255, 0.045);
 }
 
 .legal-summary-card span {

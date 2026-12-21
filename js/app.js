@@ -31,7 +31,7 @@ let searchDebounceTimer = null;
 let searchCloseTimer = null;
 let detailModalCloseTimer = null;
 let mobileMenuCloseTimer = null;
-let activeDetailTabKey = "config";
+let activeDetailTabKey = "performance";
 let searchProductIndex = [];
 let activeSearchSuggestionIndex = -1;
 let heroSlides = [];
@@ -86,10 +86,20 @@ const TRANSLATIONS = {
     "product.priceSource": "Nguồn giá",
     "product.verifiedNote": "Ghi chú thực tế",
     "product.outOfStock": "Hết hàng",
-    "brandPage.back": "← Quay lại",
+    "brandPage.back": "← Tất cả model",
     "brandPage.allSeries": "Tất cả dòng máy",
     "brandPage.notFound": "Không tìm thấy thương hiệu.",
     "brandPage.pageTitle": "{brand} | Thanh Wind",
+    "filters.new2026": "Mới ra mắt 2026",
+    "filters.newest2026": "Mới nhất 2026",
+    "hub.sectionLabel": "Sản phẩm nổi bật 2026",
+    "hub.thumbStripLabel": "Chọn mẫu nổi bật 2026",
+    "hub.quickHeading": "Mới ra mắt 2026",
+    "hub.viewAll2026": "Xem tất cả model 2026",
+    "hub.viewDetails": "Xem chi tiết",
+    "hub.newBadge": "Mới {date}",
+    "cookie.shortDesc": "Chúng tôi dùng cookie để ghi nhớ cài đặt và cải thiện trải nghiệm tra cứu.",
+    "cookie.customize": "Tùy chỉnh",
     "pages.generic": "Thông tin",
     "theme.toggle": "Chuyển giao diện sáng hoặc tối",
     "theme.toDark": "Chuyển sang giao diện tối",
@@ -233,6 +243,59 @@ const TRANSLATIONS = {
     "modal.spec.dimensions": "Kích thước",
     "modal.spec.weight": "Khối lượng",
     "modal.spec.releaseDate": "Thời điểm ra mắt",
+    "specs.updating": "đang cập nhật!",
+    "specs.source": "Nguồn thông số",
+    "specs.updatedAt": "Cập nhật lúc",
+    "specs.noSource": "Chưa xác minh trực tuyến (đang bổ sung)",
+    "specs.group.performance": "Cấu hình & Bộ nhớ",
+    "specs.group.display": "Màn hình",
+    "specs.group.camera": "Camera",
+    "specs.group.battery": "Pin & Sạc",
+    "specs.group.connectivity": "Kết nối & SIM",
+    "specs.group.features": "Tiện ích & Độ bền",
+    "specs.group.design": "Thiết kế & Phiên bản",
+    "specs.field.os": "Hệ điều hành & giao diện",
+    "specs.field.updatePolicy": "Chính sách cập nhật OS",
+    "specs.field.chipset": "Chipset & tiến trình",
+    "specs.field.cpu": "CPU (số nhân & xung nhịp)",
+    "specs.field.gpu": "Chip đồ họa (GPU)",
+    "specs.field.ram": "RAM",
+    "specs.field.storage": "Bộ nhớ trong (ROM)",
+    "specs.field.availableStorage": "Bộ nhớ khả dụng",
+    "specs.field.externalMemory": "Khe thẻ nhớ ngoài",
+    "specs.field.size": "Kích thước & tỉ lệ",
+    "specs.field.technology": "Công nghệ tấm nền",
+    "specs.field.resolution": "Độ phân giải",
+    "specs.field.refreshRate": "Tần số quét",
+    "specs.field.brightness": "Độ sáng",
+    "specs.field.colorAndDimming": "Gam màu & giảm nháy PWM",
+    "specs.field.protection": "Mặt kính bảo vệ",
+    "specs.field.rear": "Camera sau",
+    "specs.field.rearFeatures": "Tính năng chụp sau & đèn flash",
+    "specs.field.rearVideo": "Quay video sau",
+    "specs.field.front": "Camera trước",
+    "specs.field.frontVideoAndFeatures": "Quay video trước & tính năng selfie",
+    "specs.field.capacity": "Dung lượng & loại pin",
+    "specs.field.wiredCharging": "Sạc nhanh có dây",
+    "specs.field.wirelessCharging": "Sạc không dây",
+    "specs.field.reverseCharging": "Sạc ngược",
+    "specs.field.port": "Cổng sạc & kết nối",
+    "specs.field.network": "Mạng di động",
+    "specs.field.sim": "SIM",
+    "specs.field.wifi": "Wi-Fi",
+    "specs.field.bluetooth": "Bluetooth",
+    "specs.field.gps": "Hệ thống định vị (GPS)",
+    "specs.field.other": "NFC / IR / Jack 3.5mm / Khác",
+    "specs.field.security": "Bảo mật sinh trắc học",
+    "specs.field.sensors": "Cảm biến",
+    "specs.field.waterDustRating": "Kháng nước & bụi",
+    "specs.field.audio": "Âm thanh & loa",
+    "specs.field.specialFeatures": "Tính năng đặc biệt",
+    "specs.field.dimensions": "Kích thước (D × R × C)",
+    "specs.field.weight": "Trọng lượng",
+    "specs.field.materials": "Chất liệu khung & mặt lưng",
+    "specs.field.colors": "Tùy chọn màu sắc",
+    "specs.field.variantNote": "Phiên bản thị trường",
     "product.official": "Chính hãng",
     "product.specs": "Thông số kỹ thuật →",
     "product.colors": "Các màu sắc",
@@ -250,13 +313,13 @@ const TRANSLATIONS = {
     "footer.cookies": "CHÍNH SÁCH COOKIE",
     "footer.cookieSettings": "TÙY CHỌN COOKIE",
     "footer.backToTop": "Cuộn lên đầu trang",
-    "cookie.title": "🍪 Cookie & trải nghiệm Thanh Wind",
-    "cookie.desc": "Cookie của chúng tôi được sử dụng nhằm ghi nhận các thiết lập cần thiết để website hoạt động ổn định và hỗ trợ trải nghiệm tham khảo công nghệ thuận tiện hơn.",
+    "cookie.title": "Chính sách & trải nghiệm Thanh Wind",
+    "cookie.desc": "Website sử dụng thiết lập và cookie nhằm ghi nhớ lựa chọn của bạn, đảm bảo hoạt động ổn định và hỗ trợ trải nghiệm tra cứu công nghệ tốt hơn.",
     "cookie.listTitle": "Danh sách Cookies",
-    "cookie.note": "Việc từ chối một số loại cookie sẽ có thể ảnh hưởng đến hoạt động của một số chức năng trên website.",
+    "cookie.note": "Việc từ chối một số loại cookie có thể ảnh hưởng đến một số chức năng trên website.",
     "cookie.prefLabel": "Ghi nhớ cài đặt và tùy chọn cá nhân",
-    "cookie.analyticsLabel": "Nâng cao chất lượng dịch vụ và cá nhân hóa trải nghiệm, gồm phân tích lượt truy cập và ghi nhận hành vi xem sản phẩm vào tài khoản bạn đã đăng nhập",
-    "cookie.marketingLabel": "Cung cấp thông tin sản phẩm, dịch vụ, ưu đãi công nghệ phù hợp với sở thích của bạn",
+    "cookie.analyticsLabel": "Nâng cao chất lượng dịch vụ và phân tích lượt truy cập",
+    "cookie.marketingLabel": "Gợi ý thông tin sản phẩm và công nghệ phù hợp với bạn",
     "cookie.learnMorePrefix": "Tìm hiểu thêm tại",
     "cookie.learnMoreLink": "Chính sách thu thập và xử lý dữ liệu cá nhân.",
     "cookie.reject": "Từ chối",
@@ -309,10 +372,20 @@ const TRANSLATIONS = {
     "product.priceSource": "Price source",
     "product.verifiedNote": "Verified note",
     "product.outOfStock": "Out of stock",
-    "brandPage.back": "← Back to brands",
+    "brandPage.back": "← All models",
     "brandPage.allSeries": "All series",
     "brandPage.notFound": "Brand not found.",
     "brandPage.pageTitle": "{brand} | Thanh Wind",
+    "filters.new2026": "New in 2026",
+    "filters.newest2026": "Newest 2026",
+    "hub.sectionLabel": "Featured 2026 Smartphones",
+    "hub.thumbStripLabel": "Select featured 2026 model",
+    "hub.quickHeading": "New in 2026",
+    "hub.viewAll2026": "View all 2026 models",
+    "hub.viewDetails": "View details",
+    "hub.newBadge": "New {date}",
+    "cookie.shortDesc": "We use cookies to remember your preferences and improve browsing.",
+    "cookie.customize": "Customize",
     "pages.generic": "Information",
     "theme.toggle": "Toggle light or dark mode",
     "theme.toDark": "Switch to dark mode",
@@ -456,6 +529,59 @@ const TRANSLATIONS = {
     "modal.spec.dimensions": "Dimensions",
     "modal.spec.weight": "Weight",
     "modal.spec.releaseDate": "Release Date",
+    "specs.updating": "Updating!",
+    "specs.source": "Specs source",
+    "specs.updatedAt": "Updated",
+    "specs.noSource": "Pending online verification",
+    "specs.group.performance": "Performance & Memory",
+    "specs.group.display": "Display",
+    "specs.group.camera": "Camera",
+    "specs.group.battery": "Battery & Charging",
+    "specs.group.connectivity": "Connectivity & SIM",
+    "specs.group.features": "Features & Durability",
+    "specs.group.design": "Design & Variant",
+    "specs.field.os": "OS & Interface",
+    "specs.field.updatePolicy": "OS Update Policy",
+    "specs.field.chipset": "Chipset & Process",
+    "specs.field.cpu": "CPU Cores & Clocks",
+    "specs.field.gpu": "Graphics (GPU)",
+    "specs.field.ram": "RAM",
+    "specs.field.storage": "Internal Storage",
+    "specs.field.availableStorage": "Available Storage",
+    "specs.field.externalMemory": "External Memory Card",
+    "specs.field.size": "Size & Aspect Ratio",
+    "specs.field.technology": "Panel Technology",
+    "specs.field.resolution": "Resolution",
+    "specs.field.refreshRate": "Refresh Rate",
+    "specs.field.brightness": "Brightness",
+    "specs.field.colorAndDimming": "Color Gamut & PWM Dimming",
+    "specs.field.protection": "Glass Protection",
+    "specs.field.rear": "Rear Camera",
+    "specs.field.rearFeatures": "Rear Features & Flash",
+    "specs.field.rearVideo": "Rear Video",
+    "specs.field.front": "Front Camera",
+    "specs.field.frontVideoAndFeatures": "Front Video & Selfie Features",
+    "specs.field.capacity": "Battery Capacity & Type",
+    "specs.field.wiredCharging": "Wired Charging",
+    "specs.field.wirelessCharging": "Wireless Charging",
+    "specs.field.reverseCharging": "Reverse Charging",
+    "specs.field.port": "Charging Port",
+    "specs.field.network": "Mobile Network",
+    "specs.field.sim": "SIM",
+    "specs.field.wifi": "Wi-Fi",
+    "specs.field.bluetooth": "Bluetooth",
+    "specs.field.gps": "Positioning (GPS)",
+    "specs.field.other": "NFC / IR / 3.5mm Jack / Other",
+    "specs.field.security": "Biometric Security",
+    "specs.field.sensors": "Sensors",
+    "specs.field.waterDustRating": "Water & Dust Resistance",
+    "specs.field.audio": "Audio & Speakers",
+    "specs.field.specialFeatures": "Special Features",
+    "specs.field.dimensions": "Dimensions (H × W × D)",
+    "specs.field.weight": "Weight",
+    "specs.field.materials": "Materials & Build",
+    "specs.field.colors": "Color Options",
+    "specs.field.variantNote": "Market Variant",
     "product.official": "Official",
     "product.specs": "Specifications →",
     "product.colors": "Available colors",
@@ -473,13 +599,13 @@ const TRANSLATIONS = {
     "footer.cookies": "COOKIE POLICY",
     "footer.cookieSettings": "COOKIE PREFERENCES",
     "footer.backToTop": "Back to top",
-    "cookie.title": "🍪 Cookies & Thanh Wind Experience",
-    "cookie.desc": "Our cookies help remember essential settings so the website runs reliably and provide a smoother technology reference experience.",
+    "cookie.title": "Cookies & Thanh Wind Experience",
+    "cookie.desc": "This website uses settings and cookies to remember your preferences, keep things running smoothly, and enhance your tech browsing experience.",
     "cookie.listTitle": "Cookie List",
-    "cookie.note": "Declining certain types of cookies may affect the functionality of some features on this website.",
+    "cookie.note": "Declining certain cookies may affect some features on this website.",
     "cookie.prefLabel": "Remember personal settings and preferences",
-    "cookie.analyticsLabel": "Improve service quality and personalize your experience, including visit analytics and recording product views for your signed-in account",
-    "cookie.marketingLabel": "Provide relevant product updates, services, and technology offers tailored to your interests",
+    "cookie.analyticsLabel": "Improve service quality and analyze site traffic",
+    "cookie.marketingLabel": "Suggest products and tech updates tailored to you",
     "cookie.learnMorePrefix": "Learn more in our",
     "cookie.learnMoreLink": "Personal Data Collection and Processing Policy.",
     "cookie.reject": "Decline",
@@ -532,10 +658,20 @@ const TRANSLATIONS = {
     "product.priceSource": "价格来源",
     "product.verifiedNote": "实测说明",
     "product.outOfStock": "暂时缺货",
-    "brandPage.back": "← 返回品牌列表",
+    "brandPage.back": "← 全部机型",
     "brandPage.allSeries": "全部系列",
     "brandPage.notFound": "未找到该品牌。",
     "brandPage.pageTitle": "{brand} | Thanh Wind",
+    "filters.new2026": "2026 新款",
+    "filters.newest2026": "2026 最新",
+    "hub.sectionLabel": "2026 精选新机",
+    "hub.thumbStripLabel": "选择 2026 精选机型",
+    "hub.quickHeading": "2026 新款",
+    "hub.viewAll2026": "查看全部 2026 机型",
+    "hub.viewDetails": "查看详情",
+    "hub.newBadge": "新品 {date}",
+    "cookie.shortDesc": "我们使用 Cookie 记住您的设置并提升浏览体验。",
+    "cookie.customize": "自定义",
     "pages.generic": "信息",
     "theme.toggle": "切换浅色或深色模式",
     "theme.toDark": "切换到深色模式",
@@ -679,6 +815,59 @@ const TRANSLATIONS = {
     "modal.spec.dimensions": "机身尺寸",
     "modal.spec.weight": "机身重量",
     "modal.spec.releaseDate": "发布时间",
+    "specs.updating": "更新中！",
+    "specs.source": "参数来源",
+    "specs.updatedAt": "更新于",
+    "specs.noSource": "待在线核实",
+    "specs.group.performance": "性能与存储",
+    "specs.group.display": "屏幕",
+    "specs.group.camera": "影像系统",
+    "specs.group.battery": "电池与充电",
+    "specs.group.connectivity": "连接与 SIM 卡",
+    "specs.group.features": "功能与防护",
+    "specs.group.design": "设计与版本",
+    "specs.field.os": "操作系统与界面",
+    "specs.field.updatePolicy": "系统更新策略",
+    "specs.field.chipset": "芯片与工艺",
+    "specs.field.cpu": "CPU 核心与主频",
+    "specs.field.gpu": "图形处理器 (GPU)",
+    "specs.field.ram": "运行内存 (RAM)",
+    "specs.field.storage": "机身存储 (ROM)",
+    "specs.field.availableStorage": "可用存储空间",
+    "specs.field.externalMemory": "扩展存储卡",
+    "specs.field.size": "尺寸与比例",
+    "specs.field.technology": "面板技术",
+    "specs.field.resolution": "分辨率",
+    "specs.field.refreshRate": "刷新率",
+    "specs.field.brightness": "亮度",
+    "specs.field.colorAndDimming": "色域与 PWM 调光",
+    "specs.field.protection": "屏幕保护玻璃",
+    "specs.field.rear": "后置摄像头",
+    "specs.field.rearFeatures": "后置拍照功能与闪光灯",
+    "specs.field.rearVideo": "后置视频录制",
+    "specs.field.front": "前置摄像头",
+    "specs.field.frontVideoAndFeatures": "前置视频与自拍功能",
+    "specs.field.capacity": "电池容量与类型",
+    "specs.field.wiredCharging": "有线快充",
+    "specs.field.wirelessCharging": "无线充电",
+    "specs.field.reverseCharging": "反向充电",
+    "specs.field.port": "充电与数据接口",
+    "specs.field.network": "移动网络",
+    "specs.field.sim": "SIM 卡",
+    "specs.field.wifi": "Wi-Fi",
+    "specs.field.bluetooth": "蓝牙",
+    "specs.field.gps": "定位导航 (GPS)",
+    "specs.field.other": "NFC / 红外 / 3.5mm 耳机孔 / 其他",
+    "specs.field.security": "生物识别安全",
+    "specs.field.sensors": "传感器",
+    "specs.field.waterDustRating": "防尘防水等级",
+    "specs.field.audio": "音频与扬声器",
+    "specs.field.specialFeatures": "特色功能",
+    "specs.field.dimensions": "机身尺寸（长 × 宽 × 厚）",
+    "specs.field.weight": "机身重量",
+    "specs.field.materials": "机身材质",
+    "specs.field.colors": "可选颜色",
+    "specs.field.variantNote": "市场版本说明",
     "product.official": "正品",
     "product.specs": "参数配置 →",
     "product.colors": "可选颜色",
@@ -696,13 +885,13 @@ const TRANSLATIONS = {
     "footer.cookies": "网站数据使用政策",
     "footer.cookieSettings": "COOKIE 偏好设置",
     "footer.backToTop": "返回顶部",
-    "cookie.title": "🍪 Cookie 与 Thanh Wind 体验",
-    "cookie.desc": "我们使用 Cookie 记录必要设置，确保网站稳定运行，并为您提供更便捷的科技产品浏览体验。",
+    "cookie.title": "Cookie 与 Thanh Wind 体验",
+    "cookie.desc": "本网站使用设置与 Cookie 以记住您的偏好、确保稳定运行，并提供更优质的科技产品浏览体验。",
     "cookie.listTitle": "Cookie 列表",
-    "cookie.note": "拒绝某些类型的 Cookie 可能会影响网站部分功能的正常使用。",
+    "cookie.note": "拒绝部分 Cookie 可能会影响网站的某些功能。",
     "cookie.prefLabel": "记住个人设置与偏好选项",
-    "cookie.analyticsLabel": "提升服务质量并实现个性化体验，包括访问分析以及在您已登录账号中记录产品浏览行为",
-    "cookie.marketingLabel": "根据您的兴趣推荐相关产品信息、服务与科技优惠资讯",
+    "cookie.analyticsLabel": "提升服务质量并分析网站访问数据",
+    "cookie.marketingLabel": "为您推荐适合的产品与科技资讯",
     "cookie.learnMorePrefix": "详情请参阅",
     "cookie.learnMoreLink": "个人数据收集与处理政策。",
     "cookie.reject": "拒绝",
@@ -2493,7 +2682,6 @@ function syncOverlayScrollLock() {
     "news-modal",
     "phones-notice-modal",
     "pwa-install-guide-modal",
-    "webtt-cookie-modal",
   ];
   const anyOpen = overlayIds.some((id) => {
     const el = document.getElementById(id);
@@ -2730,7 +2918,7 @@ function setLanguage(language) {
     renderBrandPageHeader();
   }
   renderProducts();
-  renderFeaturedStage();
+  renderFeatured2026Hub();
   syncMobileBottomNav();
   renderSearchSuggestions(
     document.getElementById("search-input")?.value || "",
@@ -3052,21 +3240,29 @@ function createProductSearchEntry(product, card = null) {
   const highlights = Array.isArray(product.highlights)
     ? product.highlights
     : [];
-  const mergedSpecs = {
-    ...(product.specs && typeof product.specs === "object" ? product.specs : {}),
-    ...(product.detailedSpecs && typeof product.detailedSpecs === "object"
-      ? product.detailedSpecs
-      : {}),
-  };
-  const specEntries = Object.entries(mergedSpecs);
-  const formatSpecSearchValue = (value) =>
-    Array.isArray(value) ? value.join(" ") : String(value ?? "");
-  const specs = specEntries.map(([, value]) => formatSpecSearchValue(value));
-  const specSearchTerms = specEntries.flatMap(([key, value]) => [
+  const rawSpecs =
+    product.specs && typeof product.specs === "object" ? product.specs : {};
+  const specPairs = [];
+  for (const [k, v] of Object.entries(rawSpecs)) {
+    if (v && typeof v === "object" && !Array.isArray(v)) {
+      for (const [subK, subV] of Object.entries(v)) {
+        const s = String(subV ?? "").trim();
+        if (s && !/^đang cập nhật!?$/i.test(s)) {
+          specPairs.push([subK, s]);
+        }
+      }
+    } else if (v !== null && v !== undefined) {
+      const s = Array.isArray(v) ? v.join(" ") : String(v);
+      if (s && !/^đang cập nhật!?$/i.test(s.trim())) {
+        specPairs.push([k, s]);
+      }
+    }
+  }
+  const specs = specPairs.map(([, value]) => value);
+  const specSearchTerms = specPairs.flatMap(([key, value]) => [
     key,
-    t(`modal.${key}`),
-    t(`modal.spec.${key}`),
-    formatSpecSearchValue(value),
+    t(`specs.field.${key}`),
+    value,
   ]);
   const colorNames = Array.isArray(product.colors)
     ? product.colors.map((color) => color?.name || "")
@@ -3480,53 +3676,26 @@ function updateThemeButton() {
 }
 
 function applyThemePreference() {
-  const isDark = themePreference === "dark";
-  document.documentElement.classList.toggle("dark", isDark);
+  document.documentElement.classList.remove("dark");
   const metaThemeColor = document.getElementById("meta-theme-color");
   if (metaThemeColor) {
-    metaThemeColor.setAttribute("content", isDark ? "#020617" : "#f8fafc");
+    metaThemeColor.setAttribute("content", "#f4f7fb");
   }
   updateThemeButton();
-  if (typeof window.onLiquidGlassThemeChange === "function") {
-    window.onLiquidGlassThemeChange(isDark);
-  }
 }
 
 function initTheme() {
-  let savedTheme = null;
+  themePreference = "light";
   try {
-    savedTheme = localStorage.getItem("theme");
+    localStorage.removeItem("theme");
   } catch (error) {
-    savedTheme = null;
+    // Ignore storage errors
   }
-  themePreference = savedTheme === "dark" ? "dark" : "light";
-  try {
-    localStorage.setItem("theme", themePreference);
-  } catch (error) {
-    // Ignore storage write errors in restricted contexts
+  document.documentElement.classList.remove("dark");
+  const themeMeta = document.getElementById("meta-theme-color");
+  if (themeMeta) {
+    themeMeta.setAttribute("content", "#f4f7fb");
   }
-
-  applyThemePreference();
-  const themeButton = document.getElementById("theme-toggle-btn");
-  if (themeButton) {
-    themeButton.addEventListener("click", () => {
-      const isDark = document.documentElement.classList.contains("dark");
-      themePreference = isDark ? "light" : "dark";
-      try {
-        localStorage.setItem("theme", themePreference);
-      } catch (error) {
-        // Ignore storage write errors in restricted contexts
-      }
-      applyThemePreference();
-    });
-  }
-
-  window.addEventListener("storage", (event) => {
-    if (event.key === "theme") {
-      themePreference = event.newValue === "dark" ? "dark" : "light";
-      applyThemePreference();
-    }
-  });
 }
 
 function resetAllSeriesFilters() {
@@ -5453,7 +5622,13 @@ function getFilteredProducts() {
     );
   }
 
-  if (selectedSort === "price-asc" || selectedSort === "PRICE_ASC") {
+  if (selectedSort === "NEWEST_2026") {
+    list.sort((a, b) => {
+      const da = String(a.releaseDate || "");
+      const db = String(b.releaseDate || "");
+      return db.localeCompare(da);
+    });
+  } else if (selectedSort === "price-asc" || selectedSort === "PRICE_ASC") {
     list.sort((a, b) => {
       const pa = parseNumericPrice(a.variants?.[0]?.price);
       const pb = parseNumericPrice(b.variants?.[0]?.price);
@@ -5520,8 +5695,8 @@ function renderProductCardHtml(product, index) {
           >
             ${
               hasBrandLogoImage
-                ? getBrandLogo(product.brand)
-                : `<span class="text-[11px] font-bold text-slate-700 dark:text-blue-200">${escapeHtml(displayBrand)}</span>`
+                ? `<span class="inline-flex items-center gap-1 min-w-0">${getBrandLogo(product.brand)}<span class="product-card-brand-pill hidden sm:inline-flex">${escapeHtml(displayBrand)}</span></span>`
+                : `<span class="product-card-brand-pill">${escapeHtml(displayBrand)}</span>`
             }
           </button>
         </div>
@@ -5741,11 +5916,15 @@ const svgIcon = (paths, size = 17) =>
   `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
 
 const DETAIL_SPEC_GROUP_ICONS = {
-  config: svgIcon(
+  performance: svgIcon(
     '<rect x="7" y="7" width="10" height="10" rx="2"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/>',
     17,
   ),
-  cameraDisplay: svgIcon(
+  display: svgIcon(
+    '<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M9 18h6"/>',
+    17,
+  ),
+  camera: svgIcon(
     '<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3Z"/><circle cx="12" cy="13" r="3"/>',
     17,
   ),
@@ -5753,180 +5932,149 @@ const DETAIL_SPEC_GROUP_ICONS = {
     '<rect x="2" y="7" width="18" height="10" rx="2"/><path d="M22 11v2"/><path d="m11 9-2 3h3l-1 3 3-4h-3l1-2Z"/>',
     17,
   ),
-  utilities: svgIcon(
-    '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/>',
-    17,
-  ),
   connectivity: svgIcon(
     '<path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><path d="M12 20h.01"/>',
     17,
   ),
+  features: svgIcon(
+    '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/>',
+    17,
+  ),
   design: svgIcon(
-    '<rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10 18h4"/>',
+    '<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>',
     17,
   ),
 };
 
 const DETAIL_FIELD_ICONS = {
   os: svgIcon('<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 20h8M12 18v2"/>', 16),
+  updatePolicy: svgIcon('<path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/>', 16),
   chipset: svgIcon('<rect x="7" y="7" width="10" height="10" rx="2"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/>', 16),
   cpu: svgIcon('<circle cx="12" cy="12" r="9"/><path d="M12 12 16 8"/><path d="M8 15h8"/>', 16),
   gpu: svgIcon('<rect x="4" y="6" width="16" height="12" rx="2"/><circle cx="9" cy="12" r="2"/><path d="M14 10h3M14 14h3"/>', 16),
   ram: svgIcon('<rect x="3" y="8" width="18" height="8" rx="1.5"/><path d="M7 8v8M11 8v8M15 8v8M19 16v2M5 16v2"/>', 16),
   storage: svgIcon('<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 11v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"/>', 16),
-  sdCard: svgIcon('<path d="M6 3h8l4 4v14H6V3Z"/><path d="M10 7v3M13 7v3"/>', 16),
-  contacts: svgIcon('<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M20 8v6M23 11h-6"/>', 16),
-  rearCamera: svgIcon('<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3Z"/><circle cx="12" cy="13" r="3"/>', 16),
-  rearVideo: svgIcon('<rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3v-4Z"/>', 16),
-  frontCamera: svgIcon('<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/>', 16),
-  secondaryCamera: svgIcon('<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="12" r="2.5"/><path d="M15 10h2"/>', 16),
-  frontVideo: svgIcon('<rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3v-4Z"/>', 16),
-  screenTech: svgIcon('<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M9 7h6M9 11h4"/>', 16),
-  screenResolution: svgIcon('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="m8 9-2 2 2 2M16 9l2 2-2 2"/>', 16),
-  screenSize: svgIcon('<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>', 16),
+  availableStorage: svgIcon('<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/>', 16),
+  externalMemory: svgIcon('<path d="M6 3h8l4 4v14H6V3Z"/><path d="M10 7v3M13 7v3"/>', 16),
+  size: svgIcon('<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>', 16),
+  technology: svgIcon('<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M9 7h6M9 11h4"/>', 16),
+  resolution: svgIcon('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="m8 9-2 2 2 2M16 9l2 2-2 2"/>', 16),
   refreshRate: svgIcon('<path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/>', 16),
-  maxBrightness: svgIcon('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>', 16),
-  screenGlass: svgIcon('<path d="M12 3 4 7v5c0 5 3.5 8.5 8 10 4.5-1.5 8-5 8-10V7l-8-4Z"/>', 16),
-  batteryCapacity: svgIcon('<rect x="2" y="7" width="18" height="10" rx="2"/><path d="M22 11v2"/><path d="M6 10v4M10 10v4"/>', 16),
-  batteryType: svgIcon('<rect x="2" y="7" width="18" height="10" rx="2"/><path d="M22 11v2"/><circle cx="11" cy="12" r="2"/>', 16),
-  chargingPort: svgIcon('<rect x="7" y="9" width="10" height="6" rx="3"/><path d="M12 5v4M12 15v4"/>', 16),
-  chargingTech: svgIcon('<path d="M13 2 4 14h7l-1 8 10-12h-7l0-8Z"/>', 16),
-  security: svgIcon('<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>', 16),
-  waterResistance: svgIcon('<path d="M12 2.69 6.34 9.35a7 7 0 1 0 11.32 0L12 2.69Z"/>', 16),
-  specialFeatures: svgIcon('<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>', 16),
-  sensors: svgIcon('<circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49M7.76 16.24a6 6 0 0 1 0-8.49M19.07 4.93a10 10 0 0 1 0 14.14M4.93 19.07a10 10 0 0 1 0-14.14"/>', 16),
-  audio: svgIcon('<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>', 16),
+  brightness: svgIcon('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>', 16),
+  colorAndDimming: svgIcon('<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z"/>', 16),
+  protection: svgIcon('<path d="M12 3 4 7v5c0 5 3.5 8.5 8 10 4.5-1.5 8-5 8-10V7l-8-4Z"/>', 16),
+  rear: svgIcon('<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3Z"/><circle cx="12" cy="13" r="3"/>', 16),
+  rearFeatures: svgIcon('<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>', 16),
+  rearVideo: svgIcon('<rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3v-4Z"/>', 16),
+  front: svgIcon('<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/>', 16),
+  frontVideoAndFeatures: svgIcon('<rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3v-4Z"/>', 16),
+  capacity: svgIcon('<rect x="2" y="7" width="18" height="10" rx="2"/><path d="M22 11v2"/><path d="M6 10v4M10 10v4"/>', 16),
+  wiredCharging: svgIcon('<path d="M13 2 4 14h7l-1 8 10-12h-7l0-8Z"/>', 16),
+  wirelessCharging: svgIcon('<path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M12 17v4"/>', 16),
+  reverseCharging: svgIcon('<path d="M7 7h10l-3-3M17 17H7l3 3"/>', 16),
+  port: svgIcon('<rect x="7" y="9" width="10" height="6" rx="3"/><path d="M12 5v4M12 15v4"/>', 16),
   network: svgIcon('<path d="M2 20h.01M7 20v-4M12 20v-8M17 20V8M22 20V4"/>', 16),
   sim: svgIcon('<path d="M6 3h9l5 5v13H6V3Z"/><rect x="9" y="11" width="6" height="6" rx="1"/>', 16),
   wifi: svgIcon('<path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><path d="M12 20h.01"/>', 16),
-  gps: svgIcon('<path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10Z"/><circle cx="12" cy="11" r="2"/>', 16),
   bluetooth: svgIcon('<path d="m7 7 10 10-5 5V2l5 5L7 17"/>', 16),
-  nfc: svgIcon('<rect x="5" y="4" width="14" height="16" rx="2"/><path d="M9 9a4 4 0 0 1 6 0M10.5 12a2 2 0 0 1 3 0"/>', 16),
-  ports: svgIcon('<path d="M12 2v7M9 5h6M7 9h10v4a5 5 0 0 1-10 0V9Z"/>', 16),
-  designStyle: svgIcon('<rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 6h2"/>', 16),
-  material: svgIcon('<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>', 16),
+  gps: svgIcon('<path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10Z"/><circle cx="12" cy="11" r="2"/>', 16),
+  other: svgIcon('<rect x="5" y="4" width="14" height="16" rx="2"/><path d="M9 9a4 4 0 0 1 6 0M10.5 12a2 2 0 0 1 3 0"/>', 16),
+  security: svgIcon('<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>', 16),
+  sensors: svgIcon('<circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49M7.76 16.24a6 6 0 0 1 0-8.49"/>', 16),
+  waterDustRating: svgIcon('<path d="M12 2.69 6.34 9.35a7 7 0 1 0 11.32 0L12 2.69Z"/>', 16),
+  audio: svgIcon('<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>', 16),
+  specialFeatures: svgIcon('<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>', 16),
   dimensions: svgIcon('<path d="M21 6H3v12h18V6Z"/><path d="M7 6v4M11 6v2M15 6v4M19 6v2"/>', 16),
   weight: svgIcon('<path d="M6 9h12l2 12H4L6 9Z"/><path d="M9 9a3 3 0 0 1 6 0"/>', 16),
-  releaseDate: svgIcon('<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>', 16),
+  materials: svgIcon('<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>', 16),
+  colors: svgIcon('<circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="1.2"/><circle cx="15" cy="10" r="1.2"/><circle cx="12" cy="15" r="1.2"/>', 16),
+  variantNote: svgIcon('<path d="M4 6h16M4 12h16M4 18h10"/>', 16),
 };
 
 const DETAIL_SPEC_GROUPS = [
   {
-    key: "config",
-    titleKey: "modal.group.config",
+    key: "performance",
+    titleKey: "specs.group.performance",
     fields: [
-      { key: "os", labelKey: "modal.spec.os" },
-      { key: "chipset", labelKey: "modal.spec.chipset" },
-      { key: "cpu", labelKey: "modal.spec.cpu" },
-      { key: "gpu", labelKey: "modal.spec.gpu" },
-      { key: "ram", labelKey: "modal.spec.ram" },
-      { key: "storage", labelKey: "modal.spec.storage" },
-      { key: "sdCard", labelKey: "modal.spec.sdCard" },
-      { key: "contacts", labelKey: "modal.spec.contacts" },
+      { key: "os", labelKey: "specs.field.os" },
+      { key: "updatePolicy", labelKey: "specs.field.updatePolicy" },
+      { key: "chipset", labelKey: "specs.field.chipset" },
+      { key: "cpu", labelKey: "specs.field.cpu" },
+      { key: "gpu", labelKey: "specs.field.gpu" },
+      { key: "ram", labelKey: "specs.field.ram" },
+      { key: "storage", labelKey: "specs.field.storage" },
+      { key: "availableStorage", labelKey: "specs.field.availableStorage" },
+      { key: "externalMemory", labelKey: "specs.field.externalMemory" },
     ],
-    legacyFallback: (specs, product) => {
-      const rows = [];
-      if (specs.chip) {
-        rows.push({ key: "chipset", labelKey: "modal.spec.chipset", value: specs.chip });
-      }
-      const storages = (product.variants || [])
-        .map((variant) => String(variant?.storage || "").trim().replace(/(\d)(GB|TB)\b/gi, "$1 $2"))
-        .filter(Boolean);
-      if (storages.length) {
-        rows.push({
-          key: "storage",
-          labelKey: "modal.spec.storage",
-          value: [...new Set(storages)].join(" / "),
-        });
-      }
-      if (normalizeBrand(product.brand) === "Apple") {
-        rows.push({
-          key: "sdCard",
-          labelKey: "modal.spec.sdCard",
-          value: t("modal.notSupported"),
-        });
-      }
-      return rows;
-    },
   },
   {
-    key: "cameraDisplay",
-    titleKey: "modal.group.cameraDisplay",
+    key: "display",
+    titleKey: "specs.group.display",
     fields: [
-      { key: "rearCamera", labelKey: "modal.spec.rearCamera" },
-      { key: "rearVideo", labelKey: "modal.spec.rearVideo" },
-      { key: "frontCamera", labelKey: "modal.spec.frontCamera" },
-      { key: "secondaryCamera", labelKey: "modal.spec.secondaryCamera" },
-      { key: "frontVideo", labelKey: "modal.spec.frontVideo" },
-      { key: "screenTech", labelKey: "modal.spec.screenTech" },
-      { key: "screenResolution", labelKey: "modal.spec.screenResolution" },
-      { key: "screenSize", labelKey: "modal.spec.screenSize" },
-      { key: "refreshRate", labelKey: "modal.spec.refreshRate" },
-      { key: "maxBrightness", labelKey: "modal.spec.maxBrightness" },
-      { key: "screenGlass", labelKey: "modal.spec.screenGlass" },
+      { key: "size", labelKey: "specs.field.size" },
+      { key: "technology", labelKey: "specs.field.technology" },
+      { key: "resolution", labelKey: "specs.field.resolution" },
+      { key: "refreshRate", labelKey: "specs.field.refreshRate" },
+      { key: "brightness", labelKey: "specs.field.brightness" },
+      { key: "colorAndDimming", labelKey: "specs.field.colorAndDimming" },
+      { key: "protection", labelKey: "specs.field.protection" },
     ],
-    legacyFallback: (specs) => {
-      const rows = [];
-      if (specs.camera) {
-        rows.push({ key: "rearCamera", labelKey: "modal.spec.rearCamera", value: specs.camera });
-      }
-      if (specs.screen) {
-        rows.push({ key: "screenTech", labelKey: "modal.spec.screenTech", value: specs.screen });
-      }
-      return rows;
-    },
+  },
+  {
+    key: "camera",
+    titleKey: "specs.group.camera",
+    fields: [
+      { key: "rear", labelKey: "specs.field.rear" },
+      { key: "rearFeatures", labelKey: "specs.field.rearFeatures" },
+      { key: "rearVideo", labelKey: "specs.field.rearVideo" },
+      { key: "front", labelKey: "specs.field.front" },
+      { key: "frontVideoAndFeatures", labelKey: "specs.field.frontVideoAndFeatures" },
+    ],
   },
   {
     key: "battery",
-    titleKey: "modal.group.battery",
+    titleKey: "specs.group.battery",
     fields: [
-      { key: "batteryCapacity", labelKey: "modal.spec.batteryCapacity" },
-      { key: "batteryType", labelKey: "modal.spec.batteryType" },
-      { key: "chargingPort", labelKey: "modal.spec.chargingPort" },
-      { key: "chargingTech", labelKey: "modal.spec.chargingTech" },
+      { key: "capacity", labelKey: "specs.field.capacity" },
+      { key: "wiredCharging", labelKey: "specs.field.wiredCharging" },
+      { key: "wirelessCharging", labelKey: "specs.field.wirelessCharging" },
+      { key: "reverseCharging", labelKey: "specs.field.reverseCharging" },
+      { key: "port", labelKey: "specs.field.port" },
     ],
-    legacyFallback: (specs) =>
-      specs.battery
-        ? [{ key: "batteryCapacity", labelKey: "modal.spec.batteryCapacity", value: specs.battery }]
-        : [],
-  },
-  {
-    key: "utilities",
-    titleKey: "modal.group.utilities",
-    fields: [
-      { key: "security", labelKey: "modal.spec.security" },
-      { key: "waterResistance", labelKey: "modal.spec.waterResistance" },
-      { key: "specialFeatures", labelKey: "modal.spec.specialFeatures" },
-      { key: "sensors", labelKey: "modal.spec.sensors" },
-      { key: "audio", labelKey: "modal.spec.audio" },
-    ],
-    legacyFallback: () => [],
   },
   {
     key: "connectivity",
-    titleKey: "modal.group.connectivity",
+    titleKey: "specs.group.connectivity",
     fields: [
-      { key: "network", labelKey: "modal.spec.network" },
-      { key: "sim", labelKey: "modal.spec.sim" },
-      { key: "wifi", labelKey: "modal.spec.wifi" },
-      { key: "gps", labelKey: "modal.spec.gps" },
-      { key: "bluetooth", labelKey: "modal.spec.bluetooth" },
-      { key: "nfc", labelKey: "modal.spec.nfc" },
-      { key: "ports", labelKey: "modal.spec.ports" },
+      { key: "network", labelKey: "specs.field.network" },
+      { key: "sim", labelKey: "specs.field.sim" },
+      { key: "wifi", labelKey: "specs.field.wifi" },
+      { key: "bluetooth", labelKey: "specs.field.bluetooth" },
+      { key: "gps", labelKey: "specs.field.gps" },
+      { key: "other", labelKey: "specs.field.other" },
     ],
-    legacyFallback: () => [],
+  },
+  {
+    key: "features",
+    titleKey: "specs.group.features",
+    fields: [
+      { key: "security", labelKey: "specs.field.security" },
+      { key: "sensors", labelKey: "specs.field.sensors" },
+      { key: "waterDustRating", labelKey: "specs.field.waterDustRating" },
+      { key: "audio", labelKey: "specs.field.audio" },
+      { key: "specialFeatures", labelKey: "specs.field.specialFeatures" },
+    ],
   },
   {
     key: "design",
-    titleKey: "modal.group.design",
+    titleKey: "specs.group.design",
     fields: [
-      { key: "designStyle", labelKey: "modal.spec.designStyle" },
-      { key: "material", labelKey: "modal.spec.material" },
-      { key: "dimensions", labelKey: "modal.spec.dimensions" },
-      { key: "weight", labelKey: "modal.spec.weight" },
-      { key: "releaseDate", labelKey: "modal.spec.releaseDate" },
+      { key: "dimensions", labelKey: "specs.field.dimensions" },
+      { key: "weight", labelKey: "specs.field.weight" },
+      { key: "materials", labelKey: "specs.field.materials" },
+      { key: "colors", labelKey: "specs.field.colors" },
+      { key: "variantNote", labelKey: "specs.field.variantNote" },
     ],
-    legacyFallback: () => [],
   },
 ];
 
@@ -5953,8 +6101,11 @@ function formatSpecLineHtml(line) {
 }
 
 function renderSpecValueHtml(lines) {
-  if (lines.length === 0) {
-    return `<span class="text-slate-400 dark:text-slate-500">${escapeHtml(t("modal.updating"))}</span>`;
+  if (
+    lines.length === 0 ||
+    (lines.length === 1 && /^đang cập nhật!?$/i.test(lines[0]))
+  ) {
+    return `<span class="spec-value-updating">${escapeHtml(t("specs.updating"))}</span>`;
   }
   if (lines.length === 1) {
     return formatSpecLineHtml(lines[0]);
@@ -5966,64 +6117,47 @@ function renderSpecValueHtml(lines) {
   `;
 }
 
-function getDetailTabRows(group, product, combinedSpecs) {
-  const explicitRows = group.fields
-    .map((field) => ({
-      key: field.key,
-      labelKey: field.labelKey,
-      lines: normalizeSpecValueLines(combinedSpecs[field.key]),
-    }))
-    .filter((row) => row.lines.length > 0);
+function getDetailTabRows(group, product) {
+  const groupData =
+    product?.specs?.[group.key] && typeof product.specs[group.key] === "object"
+      ? product.specs[group.key]
+      : {};
+  return group.fields.map((field) => ({
+    key: field.key,
+    labelKey: field.labelKey,
+    lines: normalizeSpecValueLines(groupData[field.key]),
+  }));
+}
 
-  if (typeof group.legacyFallback === "function") {
-    const existingKeys = new Set(explicitRows.map((row) => row.key));
-    const fallbackRows = group
-      .legacyFallback(combinedSpecs, product)
-      .filter((row) => !existingKeys.has(row.key))
-      .map((row) => ({
-        key: row.key,
-        labelKey: row.labelKey,
-        lines: normalizeSpecValueLines(row.value),
-      }))
-      .filter((row) => row.lines.length > 0);
-    return [...explicitRows, ...fallbackRows];
-  }
-
-  return explicitRows;
+function renderSpecsMetaFooter(product) {
+  const sources = Array.isArray(product?.specsSource)
+    ? product.specsSource.filter(Boolean)
+    : [];
+  const sourceHtml = sources.length
+    ? sources
+        .map((s) => `<span class="spec-meta-badge">${escapeHtml(s)}</span>`)
+        .join(" ")
+    : `<span>${escapeHtml(t("specs.noSource"))}</span>`;
+  const updatedAt = product?.specsUpdatedAt || "2026-12-21";
+  return `
+    <footer class="spec-meta-footer">
+      <div class="inline-flex flex-wrap items-center gap-1.5">
+        <span class="font-semibold">${escapeHtml(t("specs.source"))}:</span>
+        ${sourceHtml}
+      </div>
+      <div>
+        <span class="font-semibold">${escapeHtml(t("specs.updatedAt"))}:</span>
+        <span>${escapeHtml(updatedAt)}</span>
+      </div>
+    </footer>
+  `;
 }
 
 function renderDetailSpecTabPanel(product, tabKey = activeDetailTabKey) {
-  const combinedSpecs = {
-    ...(product.specs && typeof product.specs === "object" ? product.specs : {}),
-    ...(product.detailedSpecs && typeof product.detailedSpecs === "object"
-      ? product.detailedSpecs
-      : {}),
-  };
-
   const group =
     DETAIL_SPEC_GROUPS.find((item) => item.key === tabKey) ||
     DETAIL_SPEC_GROUPS[0];
-  const rows = getDetailTabRows(group, product, combinedSpecs);
-
-  if (rows.length === 0) {
-    return `
-      <section class="spec-tab-panel spec-group-card" role="tabpanel" id="modal-tabpanel-${escapeHtml(group.key)}" aria-labelledby="modal-tab-${escapeHtml(group.key)}">
-        <header class="spec-group-header">
-          <span class="spec-group-icon">${DETAIL_SPEC_GROUP_ICONS[group.key] || ""}</span>
-          <h3 class="spec-group-title">${escapeHtml(t(group.titleKey))}</h3>
-        </header>
-        <div class="spec-table" role="table">
-          <div class="spec-table-row" role="row">
-            <div class="spec-row-label-wrap" role="rowheader">
-              <span class="spec-row-icon">${DETAIL_SPEC_GROUP_ICONS[group.key] || ""}</span>
-              <span class="spec-row-label">${escapeHtml(t(group.titleKey))}</span>
-            </div>
-            <div class="spec-row-value text-slate-500 dark:text-slate-400" role="cell">${escapeHtml(t("modal.updating"))}</div>
-          </div>
-        </div>
-      </section>
-    `;
-  }
+  const rows = getDetailTabRows(group, product);
 
   return `
     <section class="spec-tab-panel spec-group-card" role="tabpanel" id="modal-tabpanel-${escapeHtml(group.key)}" aria-labelledby="modal-tab-${escapeHtml(group.key)}">
@@ -6046,6 +6180,7 @@ function renderDetailSpecTabPanel(product, tabKey = activeDetailTabKey) {
           )
           .join("")}
       </div>
+      ${renderSpecsMetaFooter(product)}
     </section>
   `;
 }
@@ -6191,7 +6326,7 @@ window.openDetailModal = function (productId, resetScroll = true, preserveTab = 
     detailModalCloseTimer = null;
   }
   if (!preserveTab) {
-    activeDetailTabKey = "config";
+    activeDetailTabKey = "performance";
   }
   closeTransientLayers("detail");
   currentDetailProductId = product.id;
@@ -6764,6 +6899,8 @@ function initWebttCookieModal() {
   const closeBtn = document.getElementById("tw-cookie-close-btn");
   const rejectBtn = document.getElementById("tw-cookie-reject-btn");
   const acceptBtn = document.getElementById("tw-cookie-accept-btn");
+  const customizeBtn = document.getElementById("tw-cookie-customize-btn");
+  const expandBox = document.getElementById("tw-cookie-expand");
   const switches = Array.from(modal.querySelectorAll("[data-cookie-key]"));
 
   let state = readWebttCookieConsent() || { ...DEFAULT_COOKIE_PREFS };
@@ -6777,7 +6914,12 @@ function initWebttCookieModal() {
     });
   };
 
-  const openModal = () => {
+  const setExpanded = (expanded) => {
+    if (expandBox) expandBox.classList.toggle("hidden", !expanded);
+    if (customizeBtn) customizeBtn.setAttribute("aria-expanded", expanded ? "true" : "false");
+  };
+
+  const openModal = (expanded = false) => {
     if (closeTimer) {
       window.clearTimeout(closeTimer);
       closeTimer = null;
@@ -6791,10 +6933,9 @@ function initWebttCookieModal() {
         }
       : { ...DEFAULT_COOKIE_PREFS };
     syncSwitches();
+    setExpanded(expanded);
     modal.classList.remove("hidden");
     modal.setAttribute("aria-hidden", "false");
-    syncOverlayScrollLock();
-    syncBackgroundEffectsPause();
     window.requestAnimationFrame(() => {
       if (!modal.classList.contains("hidden")) {
         modal.classList.add("is-open");
@@ -6812,9 +6953,8 @@ function initWebttCookieModal() {
       : 220;
     closeTimer = window.setTimeout(() => {
       modal.classList.add("hidden");
+      setExpanded(false);
       closeTimer = null;
-      syncOverlayScrollLock();
-      syncBackgroundEffectsPause();
     }, delay);
   };
 
@@ -6824,6 +6964,11 @@ function initWebttCookieModal() {
       state[key] = !state[key];
       syncSwitches();
     });
+  });
+
+  customizeBtn?.addEventListener("click", () => {
+    const isHidden = expandBox?.classList.contains("hidden");
+    setExpanded(Boolean(isHidden));
   });
 
   rejectBtn?.addEventListener("click", () => {
@@ -6845,13 +6990,6 @@ function initWebttCookieModal() {
     closeModal();
   });
 
-  modal.addEventListener("click", (event) => {
-    if (event.target === modal) {
-      saveWebttCookieConsent(state, "custom");
-      closeModal();
-    }
-  });
-
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && !modal.classList.contains("hidden")) {
       saveWebttCookieConsent(state, "custom");
@@ -6867,12 +7005,17 @@ function initWebttCookieModal() {
     if (!trigger) return;
     event.preventDefault();
     closeTransientLayers();
-    openModal();
+    openModal(true);
   });
 
-  // Hiển thị tự động mỗi lần mở website (lần tải trang mới)
+  // Luôn mở đầy đủ popup Cookie ở lần tải trang mới trên Trang chủ (index.html)
+  const isHomePage =
+    !isBrandPageMode() &&
+    /(?:^\/$|\/index\.html$)/i.test(window.location.pathname || "/");
   syncSwitches();
-  window.setTimeout(openModal, 260);
+  if (isHomePage && currentView === "home") {
+    window.setTimeout(() => openModal(true), 320);
+  }
 }
 
 // ============================================================
@@ -6924,6 +7067,11 @@ async function initApp() {
       selectedSort = e.target.value;
       renderProducts();
     });
+  }
+
+  const filter2026Btn = document.getElementById("filter-new-2026-btn");
+  if (filter2026Btn) {
+    filter2026Btn.remove();
   }
 
   try {
@@ -7040,6 +7188,10 @@ function restartFeaturedTimer() {
 }
 
 function renderFeaturedStage() {
+  renderFeatured2026Hub();
+}
+
+function renderLegacyFeaturedStageUnused() {
   const section = document.getElementById("home-featured-section");
   const stage = document.getElementById("featured-stage");
   const dots = document.getElementById("featured-dots");
@@ -7145,26 +7297,534 @@ function showFeaturedSlide(index) {
   renderFeaturedStage();
 }
 
-function initFeaturedShowcase() {
-  featuredProducts = buildFeaturedProductsList();
-  featuredIndex = 0;
-  renderFeaturedStage();
+// ============================================================
+// HUB TRANG CHỦ HỢP NHẤT: HERO + THUMBNAIL STRIP + LƯỚI XEM NHANH 2026
+// ============================================================
+let hub2026Spotlight = [];
+let hub2026Index = 0;
+let hub2026Timer = null;
+const HUB_2026_AUTOPLAY_MS = 4500;
 
-  const prevBtn = document.getElementById("featured-prev-btn");
-  const nextBtn = document.getElementById("featured-next-btn");
-  if (prevBtn) {
-    prevBtn.onclick = () => {
-      showFeaturedSlide(featuredIndex - 1);
-      restartFeaturedTimer();
+function formatShortReleaseMonth(releaseDate) {
+  const m = String(releaseDate || "").match(/^(\d{4})-(\d{2})/);
+  return m ? `${m[2]}/${m[1]}` : "2026";
+}
+
+function getHubSummaryPills(product) {
+  const pills = [];
+  const chip = product?.specs?.performance?.chipset;
+  const disp = product?.specs?.display?.size || product?.specs?.display?.technology;
+  const batOrCam =
+    product?.specs?.battery?.capacity && product.specs.battery.capacity !== "đang cập nhật!"
+      ? product.specs.battery.capacity
+      : product?.specs?.camera?.rear;
+  [chip, disp, batOrCam].forEach((val) => {
+    const s = String(val || "").split(/\r?\n/)[0].trim();
+    if (s && s !== "đang cập nhật!") {
+      pills.push(s.length > 34 ? s.slice(0, 32).trim() + "…" : s);
+    }
+  });
+  return pills.slice(0, 3);
+}
+
+function buildHub2026Spotlight() {
+  const list2026 = allProducts
+    .filter((p) => p?.isNew2026 === true && p?.image)
+    .sort((a, b) => String(b.releaseDate || "").localeCompare(String(a.releaseDate || "")));
+  const picked = [];
+  const seenBrands = new Set();
+  for (const p of list2026) {
+    const b = normalizeBrand(p.brand);
+    if (!seenBrands.has(b)) {
+      seenBrands.add(b);
+      picked.push(p);
+    }
+    if (picked.length >= 6) break;
+  }
+  if (picked.length < 6) {
+    for (const p of list2026) {
+      if (!picked.includes(p)) picked.push(p);
+      if (picked.length >= 6) break;
+    }
+  }
+  return picked;
+}
+
+function stopHub2026Timer() {
+  if (hub2026Timer) {
+    window.clearInterval(hub2026Timer);
+    hub2026Timer = null;
+  }
+}
+
+function restartHub2026Timer() {
+  stopHub2026Timer();
+  if (
+    hub2026Spotlight.length <= 1 ||
+    currentView !== "home" ||
+    document.hidden ||
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  ) {
+    return;
+  }
+  hub2026Timer = window.setInterval(() => {
+    if (currentView !== "home" || document.hidden) {
+      stopHub2026Timer();
+      return;
+    }
+    hub2026Index = (hub2026Index + 1) % hub2026Spotlight.length;
+    renderHub2026HeroOnly();
+  }, HUB_2026_AUTOPLAY_MS);
+}
+
+function renderHub2026HeroOnly() {
+  const heroStage = document.getElementById("hub-hero-stage");
+  const thumbStrip = document.getElementById("hub-thumb-strip");
+  if (!heroStage || !hub2026Spotlight.length) return;
+
+  const product = hub2026Spotlight[hub2026Index] || hub2026Spotlight[0];
+  const brandName = getBrandDisplayName(product.brand);
+  const relLabel = formatShortReleaseMonth(product.releaseDate);
+  const pills = getHubSummaryPills(product);
+  const rawPrice = product.variants?.[0]?.price;
+  const priceText = formatProductPrice(rawPrice);
+  const isUpdating = parseNumericPrice(rawPrice) === null;
+
+  heroStage.innerHTML = `
+    <div class="hub-hero-media">
+      <img
+        src="${escapeHtml(product.image)}"
+        alt="${escapeHtml(product.name)}"
+        loading="${hub2026Index === 0 ? "eager" : "lazy"}"
+        decoding="async"
+        onerror="this.onerror=null; this.src='${fallbackPhoneSvg}';"
+        class="hub-hero-img"
+      />
+    </div>
+    <div class="hub-hero-info">
+      <div class="hub-badge-row">
+        <span class="hub-new-badge">${escapeHtml(t("hub.newBadge", { date: relLabel }))}</span>
+        <span class="hub-brand-badge">${escapeHtml(brandName)}</span>
+      </div>
+      <h1 class="hub-hero-title">${escapeHtml(product.name)}</h1>
+      ${
+        pills.length
+          ? `<div class="hub-spec-pills">${pills
+              .map((pl) => `<span class="hub-spec-pill">${escapeHtml(pl)}</span>`)
+              .join("")}</div>`
+          : ""
+      }
+      <div class="${isUpdating ? "price-updating-badge w-fit" : "hub-hero-price"}">${escapeHtml(priceText)}</div>
+      <div class="hub-hero-actions">
+        <button type="button" id="hub-hero-detail-btn" class="hub-cta-primary">
+          <span>${escapeHtml(t("hub.viewDetails"))}</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      </div>
+    </div>
+  `;
+
+  document.getElementById("hub-hero-detail-btn")?.addEventListener("click", () => {
+    window.openDetailModal(product.id);
+  });
+
+  if (thumbStrip) {
+    thumbStrip.querySelectorAll("[data-hub-idx]").forEach((btn) => {
+      const active = Number(btn.dataset.hubIdx) === hub2026Index;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-selected", String(active));
+    });
+  }
+}
+
+function renderFeatured2026Hub() {
+  const hubSection = document.getElementById("featured-2026-hub");
+  const thumbStrip = document.getElementById("hub-thumb-strip");
+  const quickGrid = document.getElementById("hub-2026-grid");
+  if (!hubSection) return;
+
+  if (!hub2026Spotlight.length) {
+    hub2026Spotlight = buildHub2026Spotlight();
+  }
+  if (!hub2026Spotlight.length) return;
+
+  renderHub2026HeroOnly();
+
+  if (thumbStrip) {
+    thumbStrip.innerHTML = hub2026Spotlight
+      .map((p, idx) => {
+        const relLabel = formatShortReleaseMonth(p.releaseDate);
+        return `
+          <button
+            type="button"
+            role="tab"
+            data-hub-idx="${idx}"
+            aria-selected="${idx === hub2026Index}"
+            class="hub-thumb-btn${idx === hub2026Index ? " is-active" : ""}"
+          >
+            <span class="hub-thumb-img-wrap">
+              <img
+                src="${escapeHtml(p.image)}"
+                alt="${escapeHtml(p.name)}"
+                loading="lazy"
+                decoding="async"
+                onerror="this.onerror=null; this.src='${fallbackPhoneSvg}';"
+                class="hub-thumb-img"
+              />
+            </span>
+            <span class="hub-thumb-name">${escapeHtml(p.name)}</span>
+            <span class="hub-thumb-date">${escapeHtml(relLabel)}</span>
+          </button>
+        `;
+      })
+      .join("");
+
+    thumbStrip.querySelectorAll("[data-hub-idx]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        hub2026Index = Number(btn.dataset.hubIdx) || 0;
+        renderHub2026HeroOnly();
+        restartHub2026Timer();
+      });
+    });
+  }
+
+  if (quickGrid) {
+    const quickList = allProducts
+      .filter((p) => p?.isNew2026 === true && p?.image)
+      .sort((a, b) => String(b.releaseDate || "").localeCompare(String(a.releaseDate || "")))
+      .slice(0, 8);
+
+    quickGrid.innerHTML = quickList
+      .map((p) => {
+        const brandName = getBrandDisplayName(p.brand);
+        const rawPrice = p.variants?.[0]?.price;
+        const priceText = formatProductPrice(rawPrice);
+        const isUpdating = parseNumericPrice(rawPrice) === null;
+        return `
+          <button type="button" class="hub-quick-card" data-hub-quick-id="${escapeHtml(String(p.id))}">
+            <div class="hub-quick-card-img-wrap">
+              <img
+                src="${escapeHtml(p.image)}"
+                alt="${escapeHtml(p.name)}"
+                loading="lazy"
+                decoding="async"
+                onerror="this.onerror=null; this.src='${fallbackPhoneSvg}';"
+                class="hub-quick-card-img"
+              />
+            </div>
+            <span class="product-card-brand-pill mt-2 w-fit">${escapeHtml(brandName)}</span>
+            <span class="mt-1.5 text-[13px] font-extrabold leading-snug text-slate-900 dark:text-white line-clamp-2">${escapeHtml(p.name)}</span>
+            <span class="mt-auto pt-1.5 ${isUpdating ? "price-updating-badge" : "text-[13px] font-extrabold text-red-600 dark:text-rose-400"}">${escapeHtml(priceText)}</span>
+          </button>
+        `;
+      })
+      .join("");
+
+    quickGrid.querySelectorAll("[data-hub-quick-id]").forEach((card) => {
+      card.addEventListener("click", () => {
+        window.openDetailModal(card.dataset.hubQuickId);
+      });
+    });
+  }
+
+  const viewAllBtn = document.getElementById("hub-view-all-2026");
+  if (viewAllBtn) {
+    viewAllBtn.onclick = () => {
+      selectedBrand = "ALL";
+      selectedSort = "NEWEST_2026";
+      const sortEl = document.getElementById("sort-select");
+      if (sortEl) sortEl.value = "NEWEST_2026";
+      resetAllSeriesFilters();
+      renderBrandButtons();
+      renderProducts();
+      switchView("phones", true);
     };
   }
-  if (nextBtn) {
-    nextBtn.onclick = () => {
-      showFeaturedSlide(featuredIndex + 1);
-      restartFeaturedTimer();
-    };
+
+  hubSection.onmouseenter = () => stopHub2026Timer();
+  hubSection.onmouseleave = () => restartHub2026Timer();
+  hubSection.ontouchstart = () => stopHub2026Timer();
+  hubSection.ontouchend = () => restartHub2026Timer();
+  restartHub2026Timer();
+}
+
+// ============================================================
+// TASK 5: BANNER HERO TO (5 ẢNH TRONG assets/images/banner/)
+// ============================================================
+const BANNER_HERO_ITEMS = [
+  {
+    image: "assets/images/banner/Xiaomi 18 Pro.jpg",
+    title: "Xiaomi 18 Pro",
+    brand: "Xiaomi",
+  },
+  {
+    image: "assets/images/banner/iPhone Duo.jpg",
+    title: "iPhone Duo",
+    brand: "Apple",
+  },
+  {
+    image: "assets/images/banner/OPPO Find X10 series.jpg",
+    title: "OPPO Find X10 Series",
+    brand: "OPPO",
+  },
+  {
+    image: "assets/images/banner/OPPO Find X9s.jpg",
+    title: "OPPO Find X9s",
+    brand: "OPPO",
+  },
+  {
+    image: "assets/images/banner/Vivo X500 series.jpg",
+    title: "Vivo X500 Series",
+    brand: "vivo",
+  },
+];
+
+let bannerHeroIndex = 0;
+let bannerHeroTimer = null;
+
+function initBannerHeroSlider() {
+  const wrap = document.getElementById("banner-hero-slider");
+  if (!wrap) return;
+
+  const viewport = wrap.querySelector(".banner-hero-viewport");
+  const dotsWrap = wrap.querySelector(".banner-hero-dots");
+  const prevBtn = wrap.querySelector(".banner-hero-nav--prev");
+  const nextBtn = wrap.querySelector(".banner-hero-nav--next");
+  if (!viewport) return;
+
+  viewport.innerHTML = BANNER_HERO_ITEMS.map((item, idx) => {
+    const encoded = item.image.replace(/ /g, "%20");
+    return `
+      <div class="banner-hero-slide${idx === 0 ? " is-active" : ""}" data-banner-idx="${idx}" style="--banner-bg: url('${encoded}')">
+        <img
+          src="${escapeHtml(item.image)}"
+          alt="${escapeHtml(item.title)}"
+          loading="${idx === 0 ? "eager" : "lazy"}"
+          decoding="async"
+          onerror="this.onerror=null; this.src='${fallbackPhoneSvg}';"
+        />
+      </div>
+    `;
+  }).join("");
+
+  if (dotsWrap) {
+    dotsWrap.innerHTML = BANNER_HERO_ITEMS.map(
+      (item, idx) => `
+        <button
+          type="button"
+          class="banner-hero-dot${idx === 0 ? " is-active" : ""}"
+          data-banner-dot="${idx}"
+          aria-label="${escapeHtml(item.title)}"
+        ></button>
+      `,
+    ).join("");
   }
-  restartFeaturedTimer();
+
+  const showBanner = (nextIdx) => {
+    bannerHeroIndex = (nextIdx + BANNER_HERO_ITEMS.length) % BANNER_HERO_ITEMS.length;
+    viewport.querySelectorAll(".banner-hero-slide").forEach((s) => {
+      s.classList.toggle("is-active", Number(s.dataset.bannerIdx) === bannerHeroIndex);
+    });
+    dotsWrap?.querySelectorAll(".banner-hero-dot").forEach((d) => {
+      d.classList.toggle("is-active", Number(d.dataset.bannerDot) === bannerHeroIndex);
+    });
+  };
+
+  const stopTimer = () => {
+    if (bannerHeroTimer) {
+      window.clearInterval(bannerHeroTimer);
+      bannerHeroTimer = null;
+    }
+  };
+  const startTimer = () => {
+    stopTimer();
+    if (document.hidden || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    bannerHeroTimer = window.setInterval(() => {
+      if (currentView !== "home" || document.hidden) return;
+      showBanner(bannerHeroIndex + 1);
+    }, 4200);
+  };
+
+  prevBtn?.addEventListener("click", () => {
+    showBanner(bannerHeroIndex - 1);
+    startTimer();
+  });
+  nextBtn?.addEventListener("click", () => {
+    showBanner(bannerHeroIndex + 1);
+    startTimer();
+  });
+  dotsWrap?.querySelectorAll("[data-banner-dot]").forEach((dot) => {
+    dot.addEventListener("click", () => {
+      showBanner(Number(dot.dataset.bannerDot));
+      startTimer();
+    });
+  });
+
+  // Swipe trên điện thoại
+  let sx = 0;
+  let sy = 0;
+  viewport.addEventListener("pointerdown", (e) => {
+    if (e.pointerType !== "touch") return;
+    sx = e.clientX;
+    sy = e.clientY;
+    stopTimer();
+  }, { passive: true });
+  viewport.addEventListener("pointerup", (e) => {
+    if (e.pointerType !== "touch") return;
+    const dx = e.clientX - sx;
+    const dy = e.clientY - sy;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+      showBanner(bannerHeroIndex + (dx < 0 ? 1 : -1));
+    }
+    startTimer();
+  }, { passive: true });
+
+  wrap.addEventListener("mouseenter", stopTimer);
+  wrap.addEventListener("mouseleave", startTimer);
+  startTimer();
+}
+
+// ============================================================
+// TASK 7: THANH CHỌN HÃNG MOBILE NHẤN GIỮ & RÊ (SCRUBBING)
+// ============================================================
+let brandScrubBound = false;
+function initMobileBrandScrubbing() {
+  if (brandScrubBound) return;
+  const bar = document.getElementById("brand-filters");
+  if (!bar) return;
+  brandScrubBound = true;
+
+  let preview = document.getElementById("brand-scrub-preview");
+  if (!preview) {
+    preview = document.createElement("div");
+    preview.id = "brand-scrub-preview";
+    preview.className = "brand-scrub-preview";
+    preview.setAttribute("aria-hidden", "true");
+    document.body.appendChild(preview);
+  }
+
+  let holdTimer = null;
+  let scrubbing = false;
+  let startX = 0;
+  let startY = 0;
+  let activeBtn = null;
+  let autoScrollRaf = 0;
+  let lastClientX = 0;
+
+  const stopAutoScroll = () => {
+    if (autoScrollRaf) {
+      window.cancelAnimationFrame(autoScrollRaf);
+      autoScrollRaf = 0;
+    }
+  };
+
+  const clearHover = () => {
+    bar.querySelectorAll(".is-scrub-hover").forEach((el) => el.classList.remove("is-scrub-hover"));
+    activeBtn = null;
+    preview.classList.remove("is-visible");
+  };
+
+  const updateAtPoint = (clientX, clientY) => {
+    lastClientX = clientX;
+    const el = document.elementFromPoint(clientX, clientY);
+    const btn = el instanceof Element ? el.closest("#brand-filters .brand-btn") : null;
+    if (btn && btn !== activeBtn) {
+      bar.querySelectorAll(".is-scrub-hover").forEach((x) => x.classList.remove("is-scrub-hover"));
+      btn.classList.add("is-scrub-hover");
+      activeBtn = btn;
+      const label = btn.getAttribute("aria-label") || btn.getAttribute("title") || btn.dataset.brand || "";
+      preview.textContent = label;
+    }
+    if (activeBtn) {
+      const r = activeBtn.getBoundingClientRect();
+      preview.style.left = `${Math.max(48, Math.min(window.innerWidth - 48, r.left + r.width / 2))}px`;
+      preview.style.top = `${Math.max(42, r.top - 10)}px`;
+      preview.classList.add("is-visible");
+    }
+
+    const br = bar.getBoundingClientRect();
+    if (!autoScrollRaf) {
+      const step = () => {
+        if (!scrubbing) { stopAutoScroll(); return; }
+        if (lastClientX < br.left + 44) {
+          bar.scrollLeft -= 6;
+          autoScrollRaf = window.requestAnimationFrame(step);
+        } else if (lastClientX > br.right - 44) {
+          bar.scrollLeft += 6;
+          autoScrollRaf = window.requestAnimationFrame(step);
+        } else {
+          autoScrollRaf = 0;
+        }
+      };
+      if (lastClientX < br.left + 44 || lastClientX > br.right - 44) {
+        autoScrollRaf = window.requestAnimationFrame(step);
+      }
+    }
+  };
+
+  bar.addEventListener("touchstart", (e) => {
+    if (window.innerWidth > 767 || e.touches.length !== 1) return;
+    const t0 = e.touches[0];
+    startX = t0.clientX;
+    startY = t0.clientY;
+    holdTimer = window.setTimeout(() => {
+      scrubbing = true;
+      updateAtPoint(startX, startY);
+    }, 120);
+  }, { passive: true });
+
+  bar.addEventListener("touchmove", (e) => {
+    if (e.touches.length !== 1) return;
+    const t0 = e.touches[0];
+    if (!scrubbing) {
+      if (Math.abs(t0.clientY - startY) > 10) {
+        window.clearTimeout(holdTimer);
+        holdTimer = null;
+      }
+      return;
+    }
+    e.preventDefault();
+    updateAtPoint(t0.clientX, t0.clientY);
+  }, { passive: false });
+
+  const endScrub = () => {
+    window.clearTimeout(holdTimer);
+    holdTimer = null;
+    stopAutoScroll();
+    if (!scrubbing) return;
+    const chosen = activeBtn;
+    scrubbing = false;
+    clearHover();
+    if (chosen) {
+      const brand = chosen.dataset.brand || "ALL";
+      if (brand === "ALL") {
+        selectedBrand = "ALL";
+        resetAllSeriesFilters();
+        renderBrandButtons();
+        renderMobileDrawerBrands();
+        renderProducts();
+      } else {
+        navigateToBrandPage(brand);
+      }
+    }
+  };
+
+  bar.addEventListener("touchend", endScrub);
+  bar.addEventListener("touchcancel", () => {
+    window.clearTimeout(holdTimer);
+    holdTimer = null;
+    scrubbing = false;
+    stopAutoScroll();
+    clearHover();
+  });
+}
+
+function initFeaturedShowcase() {
+  initBannerHeroSlider();
+  initMobileBrandScrubbing();
+  hub2026Spotlight = buildHub2026Spotlight();
+  hub2026Index = 0;
+  renderFeatured2026Hub();
 }
 
 function syncNewsGridIfEmpty() {
@@ -7242,9 +7902,11 @@ function initAppEnhancements() {
         heroTimer = null;
       }
       stopFeaturedTimer();
+      stopHub2026Timer();
     } else if (currentView === "home") {
       restartHeroTimer();
       restartFeaturedTimer();
+      restartHub2026Timer();
     }
   });
 
@@ -7472,12 +8134,8 @@ window.WebTTBridge = {
     return typeof t === "function" ? t(key, values) : key;
   },
   toggleTheme() {
-    const isDark = document.documentElement.classList.contains("dark");
-    themePreference = isDark ? "light" : "dark";
-    try {
-      localStorage.setItem("theme", themePreference);
-    } catch (_) {}
-    applyThemePreference();
+    // Light Mode only
+    initTheme();
   },
   openAccount() {
     const btn = document.getElementById("account-toggle");

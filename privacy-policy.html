@@ -18,7 +18,7 @@
         } catch (error) {
           console.error("Unable to read saved appearance and language preferences.", error);
         }
-        document.documentElement.classList.toggle("dark", savedTheme === "dark");
+        document.documentElement.classList.remove("dark");
         document.documentElement.lang =
           language === "en" ? "en" : language === "zh" ? "zh-CN" : "vi";
       })();
@@ -28,6 +28,7 @@
     <link rel="stylesheet" href="css/liquid-glass.css?v=15" />
     <link rel="stylesheet" href="css/theme-effects.css?v=15" />
     <link rel="stylesheet" href="css/legal-pages.css?v=15" />
+      <meta name="color-scheme" content="light" />
   </head>
   <body>
     <header class="lg-glass lg-glass--header legal-header">

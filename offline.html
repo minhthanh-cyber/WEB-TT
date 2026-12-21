@@ -22,7 +22,7 @@
         } catch (e) {
           dark = false;
         }
-        document.documentElement.classList.toggle("dark", dark);
+        document.documentElement.classList.remove("dark");
         const meta = document.getElementById("offline-theme-color");
         if (meta) meta.setAttribute("content", dark ? "#020617" : "#f8fafc");
       })();
@@ -144,6 +144,7 @@
         transform: scale(0.97);
       }
     </style>
+      <meta name="color-scheme" content="light" />
   </head>
   <body>
     <main class="offline-card">
