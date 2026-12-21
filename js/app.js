@@ -77,6 +77,7 @@ const TRANSLATIONS = {
     "brands.google": "Google Pixel",
     "brands.oneplus": "OnePlus",
     "brands.rogphone": "ROG Phone",
+    "brands.honor": "Honor",
     "pages.generic": "Thông tin",
     "theme.toggle": "Chuyển giao diện sáng hoặc tối",
     "theme.toDark": "Chuyển sang giao diện tối",
@@ -285,6 +286,7 @@ const TRANSLATIONS = {
     "brands.google": "Google Pixel",
     "brands.oneplus": "OnePlus",
     "brands.rogphone": "ROG Phone",
+    "brands.honor": "Honor",
     "pages.generic": "Information",
     "theme.toggle": "Toggle light or dark mode",
     "theme.toDark": "Switch to dark mode",
@@ -493,6 +495,7 @@ const TRANSLATIONS = {
     "brands.google": "Google Pixel",
     "brands.oneplus": "OnePlus",
     "brands.rogphone": "ROG Phone",
+    "brands.honor": "Honor",
     "pages.generic": "信息",
     "theme.toggle": "切换浅色或深色模式",
     "theme.toDark": "切换到深色模式",
@@ -2695,7 +2698,7 @@ function initLanguageControl() {
   });
 }
 
-// 8 hãng hiển thị trên bộ lọc theo đúng thứ tự
+// 9 hãng hiển thị trên bộ lọc theo đúng thứ tự
 const ALLOWED_BRANDS = [
   "Apple",
   "Samsung",
@@ -2705,9 +2708,10 @@ const ALLOWED_BRANDS = [
   "Google",
   "OnePlus",
   "ROG Phone",
+  "Honor",
 ];
 
-// Chuẩn hóa tên hãng (hỗ trợ cả "iPhone" lẫn "Apple", "Google Pixel" lẫn "Google", "ASUS ROG" lẫn "ROG Phone")
+// Chuẩn hóa tên hãng (hỗ trợ cả "iPhone" lẫn "Apple", "Google Pixel" lẫn "Google", "ASUS ROG" lẫn "ROG Phone", "HONOR" lẫn "Honor")
 function normalizeBrand(brand) {
   const b = String(brand || "")
     .trim()
@@ -2728,6 +2732,7 @@ function normalizeBrand(brand) {
   ) {
     return "ROG Phone";
   }
+  if (b === "honor") return "Honor";
   return "";
 }
 
@@ -2745,7 +2750,7 @@ const fallbackPhoneSvg =
   </svg>
 `);
 
-// Logo 8 hãng điện thoại (nhỏ gọn đều hàng, bỏ chữ & số thừa bên ngoài nút hãng)
+// Logo 9 hãng điện thoại (nhỏ gọn đều hàng, bỏ chữ & số thừa bên ngoài nút hãng)
 const BRAND_LOGO_IMAGES = {
   Apple: "assets/brands/apple-iphone.png",
   Samsung: "assets/brands/samsung.png",
@@ -2755,6 +2760,7 @@ const BRAND_LOGO_IMAGES = {
   Google: "assets/brands/google-pixel.webp",
   OnePlus: "assets/brands/one-plus.jpg",
   "ROG Phone": "assets/brands/rogphone.jpg",
+  Honor: "assets/brands/honor.jpg",
 };
 
 const BRAND_FALLBACK_SVGS = {
@@ -2767,6 +2773,7 @@ const BRAND_FALLBACK_SVGS = {
   Google: `<svg class="h-3.5 w-auto max-w-[58px] shrink-0" viewBox="0 0 72 20" fill="none"><text x="36" y="14" text-anchor="middle" fill="currentColor" font-size="11" font-weight="800">Pixel</text></svg>`,
   OnePlus: `<svg class="h-3.5 w-auto max-w-[58px] shrink-0" viewBox="0 0 76 20" fill="none"><text x="38" y="14" text-anchor="middle" fill="currentColor" font-size="10" font-weight="800" letter-spacing="0.8">ONEPLUS</text></svg>`,
   "ROG Phone": `<svg class="h-3.5 w-auto max-w-[58px] shrink-0" viewBox="0 0 76 20" fill="none"><text x="38" y="14" text-anchor="middle" fill="currentColor" font-size="10" font-weight="800" letter-spacing="0.9">ROG</text></svg>`,
+  Honor: `<svg class="h-3.5 w-auto max-w-[58px] shrink-0" viewBox="0 0 76 20" fill="none"><text x="38" y="14" text-anchor="middle" fill="currentColor" font-size="10.5" font-weight="800" letter-spacing="1.2">HONOR</text></svg>`,
 };
 
 const BRAND_LOGOS = Object.fromEntries(
@@ -2799,6 +2806,7 @@ function getBrandDisplayName(brand) {
     Google: "brands.google",
     OnePlus: "brands.oneplus",
     "ROG Phone": "brands.rogphone",
+    Honor: "brands.honor",
   }[norm];
   if (translationKey) return t(translationKey);
   return norm || brand;
@@ -2860,6 +2868,7 @@ function getBrandSearchAliases(brand) {
     Google: ["google", "pixel", "google pixel"],
     OnePlus: ["oneplus", "one plus", "1+", "ace", "nord", "turbo"],
     "ROG Phone": ["rog phone", "rogphone", "rog", "asus", "asus rog", "gaming"],
+    Honor: ["honor", "magic", "magic8", "magic7", "win", "power", "gt"],
   }[normalizedBrand] || [];
 
   return [...new Set(
@@ -2996,6 +3005,7 @@ const SEARCH_QUICK_LINKS = [
   },
   { brand: "OnePlus", label: { vi: "OnePlus", en: "OnePlus", zh: "OnePlus" } },
   { brand: "ROG Phone", label: { vi: "ROG Phone", en: "ROG Phone", zh: "ROG Phone" } },
+  { brand: "Honor", label: { vi: "Honor", en: "Honor", zh: "荣耀 Honor" } },
 ];
 
 function renderSearchSuggestions(query = "") {
