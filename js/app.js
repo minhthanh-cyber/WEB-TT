@@ -108,7 +108,7 @@ const TRANSLATIONS = {
     "language.label": "Ngôn ngữ",
     "language.menuLabel": "Chọn ngôn ngữ",
     "account.label": "Đăng nhập",
-    "account.updating": "Tính năng tài khoản đang được cập nhật.",
+    "account.updating": "",
     "account.close": "Đóng",
     "lg.darkMode": "Chế độ tối",
     "lg.quickChipsTitle": "Gợi ý nhanh",
