@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#f4f7fb" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Quản lý đánh giá — Admin Thanh Wind</title>
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png" />
+    <link rel="stylesheet" href="/css/supabase-pages.css?v=1" />
+  </head>
+  <body class="tws-body">
+    <header class="tws-header">
+      <div class="tws-header-inner">
+        <a href="/admin/products.html" class="tws-brand">
+          <img src="/assets/images/logo.png" alt="Thanh Wind" />
+          <span>ADMIN</span>
+        </a>
+        <nav class="tws-nav" aria-label="Điều hướng quản trị">
+          <a href="/admin/products.html" class="tws-nav-link">Sản phẩm</a>
+          <a href="/admin/reviews.html" class="tws-nav-link is-active">Đánh giá</a>
+          <a href="/" class="tws-nav-link">Xem web</a>
+          <button type="button" id="admin-logout" class="tws-nav-link" style="color:#b91c1c;">Đăng xuất</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="tws-main">
+      <div id="config-banner" class="tws-alert tws-alert--warn">
+        Chưa cấu hình Supabase (<code>js/supabase-config.js</code>). Sau khi điền key và chạy <code>supabase/schema.sql</code> bạn sẽ kiểm duyệt toàn bộ đánh giá tại đây.
+      </div>
+      <div id="rev-alert" class="tws-alert" role="status" aria-live="polite"></div>
+
+      <section class="tws-card">
+        <div class="tws-toolbar">
+          <div class="tws-tabs tws-tabs--auto" role="tablist" aria-label="Loại đánh giá">
+            <button type="button" class="tws-tab is-active" data-tab="product" role="tab" aria-selected="true">
+              Đánh giá sản phẩm (<span id="cnt-prod">0</span>)
+            </button>
+            <button type="button" class="tws-tab" data-tab="service" role="tab" aria-selected="false">
+              Đánh giá dịch vụ (<span id="cnt-svc">0</span>)
+            </button>
+          </div>
+          <select id="status-filter" class="tws-select" style="width:auto;min-width:155px;">
+            <option value="all">Mọi trạng thái</option>
+            <option value="published">Đang hiển thị</option>
+            <option value="hidden">Đang ẩn</option>
+          </select>
+        </div>
+
+        <div id="reviews-list" class="tws-review-list">
+          <div class="tws-empty">Đang tải danh sách đánh giá...</div>
+        </div>
+      </section>
+    </main>
+
+    <script src="/js/supabase-config.js?v=1"></script>
+    <script src="/js/supabase-client.js?v=1"></script>
+    <script src="/js/security.js?v=25"></script>
+    <script>
+      (() => {
+        "use strict";
+        const sb = window.ThanhWindSupabase;
+        const { escapeHtml, formatDateTime, renderStars } = sb.utils;
+
+        const alertBox = document.getElementById("rev-alert");
+        const listEl = document.getElementById("reviews-list");
+        const statusFilter = document.getElementById("status-filter");
+
+        let activeTab = "product";
+        let prodReviews = [];
+        let svcReviews = [];
+
+        function showAlert(type, msg) {
+          alertBox.className = `tws-alert is-show tws-alert--${type}`;
+          alertBox.textContent = msg;
+        }
+
+        function render() {
+          const source = activeTab === "product" ? prodReviews : svcReviews;
+          const st = statusFilter.value;
+          const items = source.filter((r) => st === "all" || r.status === st);
+
+          if (!items.length) {
+            listEl.innerHTML = `<div class="tws-empty">Không có đánh giá nào khớp bộ lọc.</div>`;
+            return;
+          }
+
+          listEl.innerHTML = items
+            .map((r) => {
+              const target =
+                activeTab === "product"
+                  ? r.products?.name || r.product_id
+                  : sb.REVIEW_CATEGORIES[r.category] || r.category;
+              const isHidden = r.status === "hidden";
+              return `
+                <article class="tws-review-item">
+                  <div class="tws-review-head">
+                    <div>
+                      <div class="tws-review-author">
+                        ${escapeHtml(r.author_name)}
+                        <span style="font-weight:500;color:#64748b;"> · ${escapeHtml(target)}</span>
+                      </div>
+                      <div class="tws-review-meta">
+                        <span class="tws-stars-static">${renderStars(r.rating)}</span>
+                        · ${escapeHtml(formatDateTime(r.created_at))}
+                      </div>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:0.4rem;flex-wrap:wrap;">
+                      ${isHidden ? `<span class="tws-badge tws-badge--hidden">Đang ẩn</span>` : `<span class="tws-badge tws-badge--ok">Hiển thị</span>`}
+                      <button type="button" class="tws-btn tws-btn--secondary tws-btn--sm" data-toggle-id="${escapeHtml(r.id)}" data-next-status="${isHidden ? "published" : "hidden"}">
+                        ${isHidden ? "Hiện lại" : "Ẩn"}
+                      </button>
+                      <button type="button" class="tws-btn tws-btn--danger tws-btn--sm" data-del-id="${escapeHtml(r.id)}">
+                        Xóa spam
+                      </button>
+                    </div>
+                  </div>
+                  <p class="tws-review-body">${escapeHtml(r.comment)}</p>
+                </article>
+              `;
+            })
+            .join("");
+
+          listEl.querySelectorAll("[data-toggle-id]").forEach((btn) => {
+            btn.addEventListener("click", async () => {
+              btn.disabled = true;
+              const id = btn.dataset.toggleId;
+              const nextStatus = btn.dataset.nextStatus;
+              try {
+                if (activeTab === "product") await sb.adminSetProductReviewStatus(id, nextStatus);
+                else await sb.adminSetServiceReviewStatus(id, nextStatus);
+                await loadAll();
+                showAlert("ok", `Đã chuyển trạng thái sang ${nextStatus === "hidden" ? "Đang ẩn" : "Hiển thị"}.`);
+              } catch (err) {
+                showAlert("err", err?.message || "Không thể cập nhật trạng thái.");
+                btn.disabled = false;
+              }
+            });
+          });
+
+          listEl.querySelectorAll("[data-del-id]").forEach((btn) => {
+            btn.addEventListener("click", async () => {
+              if (!window.confirm("Xóa vĩnh viễn đánh giá này?")) return;
+              btn.disabled = true;
+              const id = btn.dataset.delId;
+              try {
+                if (activeTab === "product") await sb.adminDeleteProductReview(id);
+                else await sb.adminDeleteServiceReview(id);
+                await loadAll();
+                showAlert("ok", "Đã xóa đánh giá spam.");
+              } catch (err) {
+                showAlert("err", err?.message || "Không thể xóa đánh giá.");
+                btn.disabled = false;
+              }
+            });
+          });
+        }
+
+        async function loadAll() {
+          const [p, s] = await Promise.all([
+            sb.adminFetchAllProductReviews(),
+            sb.adminFetchAllServiceReviews(),
+          ]);
+          prodReviews = p;
+          svcReviews = s;
+          document.getElementById("cnt-prod").textContent = String(p.length);
+          document.getElementById("cnt-svc").textContent = String(s.length);
+          render();
+        }
+
+        document.querySelectorAll("[data-tab]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            activeTab = btn.dataset.tab;
+            document.querySelectorAll("[data-tab]").forEach((b) => {
+              const active = b.dataset.tab === activeTab;
+              b.classList.toggle("is-active", active);
+              b.setAttribute("aria-selected", String(active));
+            });
+            render();
+          });
+        });
+
+        statusFilter.addEventListener("change", render);
+
+        document.getElementById("admin-logout").addEventListener("click", async () => {
+          await sb.signOut().catch(() => {});
+          window.location.replace("/admin/login.html");
+        });
+
+        async function init() {
+          const auth = await sb.requireAdmin({ redirectTo: "/admin/login.html" });
+          if (!auth.ok) {
+            if (auth.reason === "unconfigured") {
+              document.getElementById("config-banner").classList.add("is-show");
+              listEl.innerHTML = `<div class="tws-empty">Chưa kết nối Supabase — hãy điền key vào js/supabase-config.js.</div>`;
+            }
+            return;
+          }
+          try {
+            await loadAll();
+          } catch (err) {
+            showAlert("err", err?.message || "Không tải được danh sách đánh giá.");
+          }
+        }
+
+        init();
+      })();
+    </script>
+  </body>
+</html>

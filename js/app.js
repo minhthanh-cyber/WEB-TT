@@ -6872,6 +6872,7 @@ window.openDetailModal = function (productId, resetScroll = true, preserveTab = 
   if (modalBody) {
     modalBody.innerHTML = renderDetailSpecTabPanel(product, activeDetailTabKey);
   }
+  renderDetailProductReviews(product);
 
   const wasHidden = modal.classList.contains("hidden");
   modal.classList.remove("hidden", "is-closing");
@@ -6894,6 +6895,163 @@ window.openDetailModal = function (productId, resetScroll = true, preserveTab = 
     if (modalLayout) modalLayout.scrollTop = 0;
   }
 };
+
+let activeDetailReviewRating = 5;
+
+async function renderDetailProductReviews(product) {
+  const container = document.getElementById("detail-reviews-section");
+  if (!container || !product?.id) return;
+
+  const sb = window.ThanhWindSupabase;
+  if (!sb) {
+    container.innerHTML = "";
+    return;
+  }
+
+  const { escapeHtml: esc, formatDateTime, renderStars } = sb.utils;
+  const productId = String(product.id);
+
+  if (!sb.isConfigured()) {
+    container.innerHTML = `
+      <div class="tw-detail-reviews-head">
+        <h4 class="tw-detail-reviews-title">Đánh giá từ người dùng</h4>
+        <a href="/feedback.html" class="tws-nav-link" style="padding:0 0.5rem;min-height:28px;font-size:0.78rem;">Góp ý web</a>
+      </div>
+      <div class="tw-detail-reviews-cta">
+        <span>Tính năng đánh giá sản phẩm sẽ hoạt động ngay sau khi kết nối Supabase (<code>js/supabase-config.js</code>).</span>
+      </div>
+    `;
+    return;
+  }
+
+  container.innerHTML = `
+    <div class="tw-detail-reviews-head">
+      <h4 class="tw-detail-reviews-title">Đánh giá từ người dùng</h4>
+      <a href="/feedback.html" class="tws-nav-link" style="padding:0 0.5rem;min-height:28px;font-size:0.78rem;">Góp ý web</a>
+    </div>
+    <div id="detail-reviews-form-slot"></div>
+    <div id="detail-reviews-list" class="tws-review-list">
+      <div class="tws-empty" style="padding:0.9rem;">Đang tải đánh giá...</div>
+    </div>
+  `;
+
+  try {
+    const [session, rows] = await Promise.all([
+      sb.getSession().catch(() => null),
+      sb.fetchProductReviews(productId),
+    ]);
+
+    // Guard nếu người dùng đã chuyển sang xem máy khác trong lúc đang tải
+    if (String(currentDetailProductId) !== productId) return;
+
+    const formSlot = container.querySelector("#detail-reviews-form-slot");
+    const listSlot = container.querySelector("#detail-reviews-list");
+    if (!formSlot || !listSlot) return;
+
+    if (session?.user) {
+      activeDetailReviewRating = 5;
+      formSlot.innerHTML = `
+        <form class="tw-detail-reviews-form" id="detail-review-form">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.45rem;">
+            <span style="font-size:0.8rem;font-weight:700;color:#334155;">Đánh giá của bạn</span>
+            <div class="tws-stars-picker" id="detail-review-stars"></div>
+          </div>
+          <textarea
+            id="detail-review-comment"
+            class="tws-textarea"
+            style="min-height:74px;font-size:0.84rem;"
+            required
+            minlength="3"
+            maxlength="2000"
+            placeholder="Chia sẻ cảm nhận về màn hình, camera, pin của ${esc(product.name)}..."
+          ></textarea>
+          <div id="detail-review-alert" class="tws-alert" style="margin:0.5rem 0 0;padding:0.55rem 0.75rem;font-size:0.8rem;"></div>
+          <div style="display:flex;justify-content:flex-end;margin-top:0.55rem;">
+            <button type="submit" class="tws-btn tws-btn--primary tws-btn--sm" id="detail-review-submit">Gửi đánh giá</button>
+          </div>
+        </form>
+      `;
+
+      const paintStars = () => {
+        const starsWrap = formSlot.querySelector("#detail-review-stars");
+        if (!starsWrap) return;
+        starsWrap.innerHTML = [1, 2, 3, 4, 5]
+          .map(
+            (n) =>
+              `<button type="button" class="tws-star-btn ${n <= activeDetailReviewRating ? "is-active" : ""}" style="width:28px;height:28px;font-size:1.2rem;" data-dstar="${n}" aria-label="${n} sao">★</button>`,
+          )
+          .join("");
+        starsWrap.querySelectorAll("[data-dstar]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            activeDetailReviewRating = Number(btn.dataset.dstar);
+            paintStars();
+          });
+        });
+      };
+      paintStars();
+
+      const reviewForm = formSlot.querySelector("#detail-review-form");
+      reviewForm?.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const submitBtn = formSlot.querySelector("#detail-review-submit");
+        const alertEl = formSlot.querySelector("#detail-review-alert");
+        const commentEl = formSlot.querySelector("#detail-review-comment");
+        submitBtn.disabled = true;
+        alertEl.className = "tws-alert";
+        try {
+          await sb.submitProductReview({
+            productId,
+            rating: activeDetailReviewRating,
+            comment: commentEl.value,
+          });
+          await renderDetailProductReviews(product);
+        } catch (err) {
+          alertEl.className = "tws-alert is-show tws-alert--err";
+          alertEl.textContent = err?.message || "Không thể gửi đánh giá.";
+          submitBtn.disabled = false;
+        }
+      });
+    } else {
+      const nextParam = encodeURIComponent(window.location.pathname + window.location.search + window.location.hash);
+      formSlot.innerHTML = `
+        <div class="tw-detail-reviews-cta">
+          <span>Đăng nhập để chia sẻ đánh giá về mẫu máy này.</span>
+          <a href="/login.html?next=${nextParam}" class="tws-btn tws-btn--primary tws-btn--sm">Đăng nhập</a>
+        </div>
+      `;
+    }
+
+    if (!rows.length) {
+      listSlot.innerHTML = `<div class="tws-empty" style="padding:0.9rem;">Chưa có đánh giá nào cho ${esc(product.name)}.</div>`;
+      return;
+    }
+
+    listSlot.innerHTML = rows
+      .map(
+        (r) => `
+          <article class="tws-review-item" style="padding:0.75rem 0.85rem;">
+            <div class="tws-review-head">
+              <div>
+                <div class="tws-review-author" style="font-size:0.83rem;">${esc(r.author_name)}</div>
+                <div class="tws-review-meta" style="font-size:0.72rem;">
+                  <span class="tws-stars-static">${renderStars(r.rating)}</span>
+                  · ${esc(formatDateTime(r.created_at))}
+                </div>
+              </div>
+              ${r.status === "hidden" ? `<span class="tws-badge tws-badge--hidden">Đang ẩn</span>` : ""}
+            </div>
+            <p class="tws-review-body" style="font-size:0.83rem;">${esc(r.comment)}</p>
+          </article>
+        `,
+      )
+      .join("");
+  } catch (err) {
+    const listSlot = container.querySelector("#detail-reviews-list");
+    if (listSlot) {
+      listSlot.innerHTML = `<div class="tws-empty" style="padding:0.9rem;">Không tải được đánh giá: ${esc(err?.message || "")}</div>`;
+    }
+  }
+}
 
 window.selectProductColor = function (productId, colorIndex) {
   const product = allProducts.find((item) => item.id === productId);
@@ -7431,11 +7589,21 @@ async function initApp() {
   }
 
   try {
-    const res = await fetch(`data/products.json?v=${Date.now()}`);
-    if (!res.ok) throw new Error("Không thể tải data/products.json");
-    const rawProducts = await res.json();
+    let rawProducts = null;
+    if (window.ThanhWindSupabase?.isConfigured?.() && window.ThanhWindSupabase?.fetchPublishedProducts) {
+      try {
+        rawProducts = await window.ThanhWindSupabase.fetchPublishedProducts();
+      } catch (sbErr) {
+        console.warn("[Supabase] Fallback sang data/products.json:", sbErr?.message || sbErr);
+      }
+    }
+    if (!Array.isArray(rawProducts) || rawProducts.length === 0) {
+      const res = await fetch(`data/products.json?v=${Date.now()}`);
+      if (!res.ok) throw new Error("Không thể tải data/products.json");
+      rawProducts = await res.json();
+    }
 
-    // Giữ lại sản phẩm thuộc 7 hãng: iPhone (Apple), Samsung, Xiaomi, vivo, OPPO, Google Pixel, OnePlus
+    // Giữ lại sản phẩm thuộc 10 hãng đang bật (ẩn legacy Huawei / Sony)
     allProducts = Array.isArray(rawProducts)
       ? rawProducts.filter((p) =>
           ALLOWED_BRANDS.includes(normalizeBrand(p.brand)),

@@ -370,7 +370,94 @@
     showProfileView(who);
   }
 
-  function openModal(tab = 'login') {
+  function closeSupabasePopover() {
+    const pop = $('#tw-supabase-account-pop');
+    if (pop) pop.remove();
+  }
+
+  async function openSupabasePopover(anchorEl) {
+    const existing = $('#tw-supabase-account-pop');
+    if (existing) {
+      closeSupabasePopover();
+      return;
+    }
+
+    const sb = window.ThanhWindSupabase;
+    const session = await sb.getSession().catch(() => null);
+    let profile = null;
+    if (session?.user) {
+      profile = await sb.getCurrentProfile().catch(() => null);
+    }
+
+    const pop = document.createElement('div');
+    pop.id = 'tw-supabase-account-pop';
+    pop.className = 'tw-account-menu-popover';
+    pop.setAttribute('role', 'menu');
+
+    const safeName = sb.utils.escapeHtml(
+      profile?.display_name || session?.user?.email?.split('@')[0] || 'Thành viên Thanh Wind',
+    );
+    const safeRole = profile?.role === 'admin' ? 'Quản trị viên' : 'Thành viên';
+
+    if (session?.user) {
+      pop.innerHTML = `
+        <div class="tw-account-menu-head">
+          <div class="tw-account-menu-name">${safeName}</div>
+          <div class="tw-account-menu-sub">${safeRole}</div>
+        </div>
+        <a href="/account.html" class="tw-account-menu-item" role="menuitem">Hồ sơ & Đánh giá của tôi</a>
+        <a href="/feedback.html" class="tw-account-menu-item" role="menuitem">Góp ý & Đánh giá website</a>
+        <button type="button" class="tw-account-menu-item tw-account-menu-item--danger" id="tw-sb-logout" role="menuitem">Đăng xuất</button>
+      `;
+    } else {
+      pop.innerHTML = `
+        <div class="tw-account-menu-head">
+          <div class="tw-account-menu-name">Tài khoản Thanh Wind</div>
+          <div class="tw-account-menu-sub">Lướt xem tự do · Đăng nhập để đánh giá</div>
+        </div>
+        <a href="/login.html" class="tw-account-menu-item" role="menuitem">Đăng nhập</a>
+        <a href="/login.html?tab=register" class="tw-account-menu-item" role="menuitem">Tạo tài khoản mới</a>
+        <a href="/feedback.html" class="tw-account-menu-item" role="menuitem">Góp ý & Đánh giá website</a>
+      `;
+    }
+
+    document.body.appendChild(pop);
+
+    const rect = anchorEl?.getBoundingClientRect?.();
+    if (rect) {
+      const popWidth = 248;
+      const left = Math.max(12, Math.min(window.innerWidth - popWidth - 12, rect.right - popWidth));
+      const top = Math.min(window.innerHeight - 220, rect.bottom + 8);
+      pop.style.left = `${left}px`;
+      pop.style.top = `${top}px`;
+    } else {
+      pop.style.right = '16px';
+      pop.style.top = '68px';
+    }
+
+    const logoutBtn = pop.querySelector('#tw-sb-logout');
+    if (logoutBtn) {
+      logoutBtn.addEventListener('click', async () => {
+        await sb.signOut().catch(() => {});
+        closeSupabasePopover();
+        refreshTriggerUI();
+      });
+    }
+
+    const onOutside = (ev) => {
+      if (!pop.contains(ev.target) && (!anchorEl || !anchorEl.contains(ev.target))) {
+        closeSupabasePopover();
+        document.removeEventListener('click', onOutside, true);
+      }
+    };
+    setTimeout(() => document.addEventListener('click', onOutside, true), 0);
+  }
+
+  function openModal(tab = 'login', anchorEl = null) {
+    if (window.ThanhWindSupabase?.isConfigured?.()) {
+      openSupabasePopover(anchorEl);
+      return;
+    }
     buildModal();
     const s = loadSession();
     const users = loadUsers();
@@ -415,16 +502,29 @@
     return [...matches];
   }
 
-  function refreshTriggerUI() {
-    const s = loadSession();
-    const valid = s && loadUsers()[s.username];
+  async function refreshTriggerUI() {
+    let valid = false;
+    let label = 'Đăng nhập / Tạo tài khoản';
+
+    if (window.ThanhWindSupabase?.isConfigured?.()) {
+      const session = await window.ThanhWindSupabase.getSession().catch(() => null);
+      if (session?.user) {
+        valid = true;
+        label = `Tài khoản: ${session.user.email?.split('@')[0] || 'Thành viên'}`;
+      }
+    } else {
+      const s = loadSession();
+      valid = Boolean(s && loadUsers()[s.username]);
+      if (valid) label = `Tài khoản: ${s.username}`;
+    }
+
     document.querySelectorAll('.tw-user-bound').forEach((el) => {
-      el.classList.toggle('is-signed-in', Boolean(valid));
-      el.title = valid ? `Tài khoản: ${s.username}` : 'Đăng nhập / Tạo tài khoản';
+      el.classList.toggle('is-signed-in', valid);
+      el.title = label;
     });
     document.querySelectorAll('.tw-auth-trigger').forEach((btn) => {
       btn.innerHTML = valid
-        ? `<span class="tw-dot"></span><span>${s.username}</span>`
+        ? `<span class="tw-dot"></span><span>Tài khoản</span>`
         : `<span>Đăng nhập</span>`;
     });
   }
@@ -441,7 +541,7 @@
         btn.addEventListener('click', (e) => {
           e.preventDefault();
           e.stopPropagation();
-          openModal('login');
+          openModal('login', btn);
         });
       });
       refreshTriggerUI();
@@ -454,17 +554,20 @@
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'tw-auth-trigger';
-    btn.addEventListener('click', () => openModal('login'));
+    btn.addEventListener('click', () => openModal('login', btn));
     const target = header.querySelector('.header-actions, .flex.items-center.gap-2, .flex.items-center.gap-3') || header;
     target.appendChild(btn);
     refreshTriggerUI();
   }
 
-  window.ThanhWindAuth = { open: openModal, close: closeModal };
+  window.ThanhWindAuth = { open: openModal, close: closeModal, refresh: refreshTriggerUI };
 
   function init() {
     buildModal();
     bindHeaderUserIcons();
+    if (window.ThanhWindSupabase?.onAuthStateChange) {
+      window.ThanhWindSupabase.onAuthStateChange(() => refreshTriggerUI());
+    }
     // Chờ header render xong nếu app.js dựng nút động
     setTimeout(bindHeaderUserIcons, 300);
     setTimeout(bindHeaderUserIcons, 1200);

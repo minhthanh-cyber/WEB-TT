@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#f4f7fb" />
+    <title>Góp ý & Đánh giá dịch vụ — Thanh Wind</title>
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png" />
+    <link rel="stylesheet" href="/css/supabase-pages.css?v=1" />
+  </head>
+  <body class="tws-body">
+    <header class="tws-header">
+      <div class="tws-header-inner">
+        <a href="/" class="tws-brand">
+          <img src="/assets/images/logo.png" alt="Thanh Wind" />
+          <span>THANH WIND</span>
+        </a>
+        <nav class="tws-nav" aria-label="Điều hướng">
+          <a href="/" class="tws-nav-link">Trang chủ</a>
+          <a href="/feedback.html" class="tws-nav-link is-active">Góp ý</a>
+          <a href="/account.html" class="tws-nav-link" id="nav-account-link">Đăng nhập</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="tws-main tws-main--medium">
+      <section class="tws-card" style="margin-bottom: 1.25rem;">
+        <span class="tws-badge">Phản hồi cộng đồng</span>
+        <h1 class="tws-title">Góp ý & Đánh giá website</h1>
+        <p class="tws-subtitle">
+          Mọi góp ý về độ chính xác thông số, giá tham khảo hay trải nghiệm giao diện giúp Thanh Wind hoàn thiện hơn mỗi ngày.
+        </p>
+
+        <div id="config-banner" class="tws-alert tws-alert--warn">
+          Chưa kết nối Supabase. Hãy cấu hình <code>js/supabase-config.js</code> để xem và gửi góp ý trực tuyến.
+        </div>
+        <div id="fb-alert" class="tws-alert" role="status" aria-live="polite"></div>
+
+        <div id="fb-login-cta" class="tw-detail-reviews-cta" hidden>
+          <span>Bạn cần đăng nhập để gửi góp ý dịch vụ mới.</span>
+          <a href="/login.html?next=/feedback.html" class="tws-btn tws-btn--primary tws-btn--sm">Đăng nhập ngay</a>
+        </div>
+
+        <form id="fb-form" hidden>
+          <div class="tws-grid-2">
+            <div class="tws-field">
+              <label class="tws-label" for="fb-category">Chủ đề góp ý</label>
+              <select id="fb-category" class="tws-select">
+                <option value="general">Góp ý chung</option>
+                <option value="ui_ux">Giao diện & trải nghiệm</option>
+                <option value="specs_accuracy">Độ chính xác thông số</option>
+                <option value="price_data">Dữ liệu giá tham khảo</option>
+                <option value="feature_request">Đề xuất tính năng mới</option>
+              </select>
+            </div>
+            <div class="tws-field">
+              <label class="tws-label">Đánh giá sao</label>
+              <div class="tws-stars-picker" id="fb-stars" role="radiogroup" aria-label="Chọn số sao"></div>
+            </div>
+          </div>
+
+          <div class="tws-field">
+            <label class="tws-label" for="fb-comment">Nội dung góp ý</label>
+            <textarea
+              id="fb-comment"
+              class="tws-textarea"
+              required
+              minlength="3"
+              maxlength="2000"
+              placeholder="Chia sẻ trải nghiệm của bạn hoặc báo thông số/giá cần cập nhật..."
+            ></textarea>
+          </div>
+
+          <button type="submit" id="fb-submit" class="tws-btn tws-btn--primary">Gửi góp ý</button>
+        </form>
+      </section>
+
+      <section class="tws-card">
+        <div class="tws-toolbar">
+          <h2 style="margin:0;font-size:1.05rem;font-weight:800;">Các góp ý đã đăng</h2>
+          <select id="fb-filter" class="tws-select" style="width:auto;min-width:210px;">
+            <option value="all">Tất cả chủ đề</option>
+            <option value="general">Góp ý chung</option>
+            <option value="ui_ux">Giao diện & trải nghiệm</option>
+            <option value="specs_accuracy">Độ chính xác thông số</option>
+            <option value="price_data">Dữ liệu giá tham khảo</option>
+            <option value="feature_request">Đề xuất tính năng mới</option>
+          </select>
+        </div>
+
+        <div id="fb-list" class="tws-review-list">
+          <div class="tws-empty">Đang tải danh sách góp ý...</div>
+        </div>
+      </section>
+    </main>
+
+    <script src="/js/supabase-config.js?v=1"></script>
+    <script src="/js/supabase-client.js?v=1"></script>
+    <script src="/js/security.js?v=25"></script>
+    <script>
+      (() => {
+        "use strict";
+        const sb = window.ThanhWindSupabase;
+        const { escapeHtml, formatDateTime, renderStars } = sb.utils;
+
+        const starsEl = document.getElementById("fb-stars");
+        const alertBox = document.getElementById("fb-alert");
+        const listEl = document.getElementById("fb-list");
+        const filterEl = document.getElementById("fb-filter");
+        const formEl = document.getElementById("fb-form");
+        const ctaEl = document.getElementById("fb-login-cta");
+        let selectedRating = 5;
+
+        function showAlert(type, msg) {
+          alertBox.className = `tws-alert is-show tws-alert--${type}`;
+          alertBox.textContent = msg;
+        }
+
+        function renderStarPicker() {
+          starsEl.innerHTML = [1, 2, 3, 4, 5]
+            .map(
+              (n) =>
+                `<button type="button" class="tws-star-btn ${n <= selectedRating ? "is-active" : ""}" data-star="${n}" aria-label="${n} sao">★</button>`,
+            )
+            .join("");
+          starsEl.querySelectorAll("[data-star]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              selectedRating = Number(btn.dataset.star);
+              renderStarPicker();
+            });
+          });
+        }
+
+        async function loadList() {
+          if (!sb.isConfigured()) {
+            listEl.innerHTML = `<div class="tws-empty">Chưa kết nối Supabase nên chưa có dữ liệu góp ý trực tuyến.</div>`;
+            return;
+          }
+          try {
+            const rows = await sb.fetchServiceReviews({ category: filterEl.value });
+            if (!rows.length) {
+              listEl.innerHTML = `<div class="tws-empty">Chưa có góp ý nào trong mục này. Hãy là người đầu tiên chia sẻ!</div>`;
+              return;
+            }
+            listEl.innerHTML = rows
+              .map(
+                (r) => `
+                  <article class="tws-review-item">
+                    <div class="tws-review-head">
+                      <div>
+                        <div class="tws-review-author">${escapeHtml(r.author_name)}</div>
+                        <div class="tws-review-meta">
+                          <span class="tws-stars-static">${renderStars(r.rating)}</span>
+                          · ${escapeHtml(sb.REVIEW_CATEGORIES[r.category] || r.category)}
+                          · ${escapeHtml(formatDateTime(r.created_at))}
+                        </div>
+                      </div>
+                      ${r.status === "hidden" ? `<span class="tws-badge tws-badge--hidden">Đang ẩn</span>` : ""}
+                    </div>
+                    <p class="tws-review-body">${escapeHtml(r.comment)}</p>
+                  </article>
+                `,
+              )
+              .join("");
+          } catch (err) {
+            listEl.innerHTML = `<div class="tws-empty">Không tải được góp ý: ${escapeHtml(err?.message || "")}</div>`;
+          }
+        }
+
+        filterEl.addEventListener("change", loadList);
+
+        formEl.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const btn = document.getElementById("fb-submit");
+          const commentEl = document.getElementById("fb-comment");
+          btn.disabled = true;
+          try {
+            await sb.submitServiceReview({
+              category: document.getElementById("fb-category").value,
+              rating: selectedRating,
+              comment: commentEl.value,
+            });
+            commentEl.value = "";
+            selectedRating = 5;
+            renderStarPicker();
+            showAlert("ok", "Cảm ơn bạn đã gửi góp ý!");
+            await loadList();
+          } catch (err) {
+            showAlert("err", err?.message || "Không thể gửi góp ý.");
+          } finally {
+            btn.disabled = false;
+          }
+        });
+
+        async function init() {
+          renderStarPicker();
+          if (!sb.isConfigured()) {
+            document.getElementById("config-banner").classList.add("is-show");
+            ctaEl.hidden = false;
+            await loadList();
+            return;
+          }
+          const session = await sb.getSession();
+          const navAcc = document.getElementById("nav-account-link");
+          if (session?.user) {
+            formEl.hidden = false;
+            ctaEl.hidden = true;
+            navAcc.textContent = "Tài khoản";
+            navAcc.href = "/account.html";
+          } else {
+            formEl.hidden = true;
+            ctaEl.hidden = false;
+            navAcc.textContent = "Đăng nhập";
+            navAcc.href = "/login.html?next=/feedback.html";
+          }
+          await loadList();
+        }
+
+        init();
+      })();
+    </script>
+  </body>
+</html>

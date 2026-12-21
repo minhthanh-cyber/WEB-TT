@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#f4f7fb" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Quản lý sản phẩm — Admin Thanh Wind</title>
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png" />
+    <link rel="stylesheet" href="/css/supabase-pages.css?v=1" />
+  </head>
+  <body class="tws-body">
+    <header class="tws-header">
+      <div class="tws-header-inner">
+        <a href="/admin/products.html" class="tws-brand">
+          <img src="/assets/images/logo.png" alt="Thanh Wind" />
+          <span>ADMIN</span>
+        </a>
+        <nav class="tws-nav" aria-label="Điều hướng quản trị">
+          <a href="/admin/products.html" class="tws-nav-link is-active">Sản phẩm</a>
+          <a href="/admin/reviews.html" class="tws-nav-link">Đánh giá</a>
+          <a href="/" class="tws-nav-link">Xem web</a>
+          <button type="button" id="admin-logout" class="tws-nav-link" style="color:#b91c1c;">Đăng xuất</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="tws-main">
+      <div id="config-banner" class="tws-alert tws-alert--warn">
+        Chưa cấu hình Supabase (<code>js/supabase-config.js</code>). Đây là giao diện xem trước; sau khi điền key và chạy <code>supabase/schema.sql</code> bạn sẽ quản lý toàn bộ sản phẩm tại đây.
+      </div>
+      <div id="prod-alert" class="tws-alert" role="status" aria-live="polite"></div>
+
+      <section class="tws-stats" aria-label="Thống kê sản phẩm">
+        <div class="tws-stat">
+          <div class="tws-stat-label">Tổng sản phẩm</div>
+          <div class="tws-stat-value" id="stat-total">—</div>
+        </div>
+        <div class="tws-stat">
+          <div class="tws-stat-label">Đang hiển thị</div>
+          <div class="tws-stat-value" id="stat-pub" style="color:#059669;">—</div>
+        </div>
+        <div class="tws-stat">
+          <div class="tws-stat-label">Đang ẩn</div>
+          <div class="tws-stat-value" id="stat-hidden" style="color:#d97706;">—</div>
+        </div>
+        <div class="tws-stat">
+          <div class="tws-stat-label">Legacy (Huawei/Sony)</div>
+          <div class="tws-stat-value" id="stat-legacy" style="color:#475569;">—</div>
+        </div>
+      </section>
+
+      <section class="tws-card">
+        <div class="tws-toolbar">
+          <div class="tws-toolbar-left">
+            <input id="search-box" class="tws-input" style="max-width:290px;" type="search" placeholder="Tìm theo tên hoặc ID..." />
+            <select id="brand-filter" class="tws-select" style="width:auto;min-width:140px;">
+              <option value="all">Tất cả hãng</option>
+            </select>
+            <select id="status-filter" class="tws-select" style="width:auto;min-width:140px;">
+              <option value="all">Mọi trạng thái</option>
+              <option value="published">Đang hiển thị</option>
+              <option value="hidden">Đang ẩn</option>
+              <option value="legacy">Chỉ legacy</option>
+            </select>
+          </div>
+          <button type="button" id="add-product-btn" class="tws-btn tws-btn--primary">+ Thêm sản phẩm</button>
+        </div>
+
+        <div class="tws-table-wrap">
+          <table class="tws-table">
+            <thead>
+              <tr>
+                <th>Sản phẩm</th>
+                <th>Hãng / Dòng</th>
+                <th>Trạng thái</th>
+                <th>Thứ tự</th>
+                <th>Hành động</th>
+              </tr>
+            </thead>
+            <tbody id="products-tbody">
+              <tr><td colspan="5" style="text-align:center;color:#64748b;padding:1.5rem;">Đang tải dữ liệu...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <!-- Modal Thêm / Sửa sản phẩm -->
+    <div id="prod-modal" class="tws-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="prod-modal-title">
+      <div class="tws-modal-panel">
+        <div class="tws-modal-head">
+          <h2 id="prod-modal-title" style="margin:0;font-size:1.1rem;font-weight:800;">Thêm sản phẩm mới</h2>
+          <button type="button" id="prod-modal-close" class="tws-modal-close" aria-label="Đóng">&times;</button>
+        </div>
+
+        <form id="prod-form">
+          <div class="tws-grid-2">
+            <div class="tws-field">
+              <label class="tws-label" for="f-id">ID (slug duy nhất) *</label>
+              <input id="f-id" class="tws-input" required placeholder="iphone-18-pro-max" />
+            </div>
+            <div class="tws-field">
+              <label class="tws-label" for="f-name">Tên sản phẩm *</label>
+              <input id="f-name" class="tws-input" required placeholder="iPhone 18 Pro Max" />
+            </div>
+          </div>
+
+          <div class="tws-grid-2">
+            <div class="tws-field">
+              <label class="tws-label" for="f-brand">Hãng *</label>
+              <input id="f-brand" class="tws-input" required placeholder="iPhone / Samsung / Xiaomi..." />
+            </div>
+            <div class="tws-field">
+              <label class="tws-label" for="f-series">Dòng (series)</label>
+              <input id="f-series" class="tws-input" placeholder="Galaxy S Series..." />
+            </div>
+          </div>
+
+          <div class="tws-grid-2">
+            <div class="tws-field">
+              <label class="tws-label" for="f-image">Đường dẫn ảnh</label>
+              <input id="f-image" class="tws-input" placeholder="assets/images/phones/..." />
+            </div>
+            <div class="tws-field">
+              <label class="tws-label" for="f-badge">Nhãn (badge)</label>
+              <input id="f-badge" class="tws-input" placeholder="Mới 2026" />
+            </div>
+          </div>
+
+          <div class="tws-grid-2">
+            <div class="tws-field">
+              <label class="tws-label" for="f-variant-type">Loại phiên bản</label>
+              <select id="f-variant-type" class="tws-select">
+                <option value="official_vn">Chính hãng VN (official_vn)</option>
+                <option value="cn_domestic">Nội địa / Xách tay (cn_domestic)</option>
+                <option value="">Không xác định</option>
+              </select>
+            </div>
+            <div class="tws-field">
+              <label class="tws-label" for="f-variant-label">Nhãn phiên bản</label>
+              <input id="f-variant-label" class="tws-input" placeholder="Chính hãng / Nội địa" />
+            </div>
+          </div>
+
+          <div class="tws-grid-2">
+            <div class="tws-field">
+              <label class="tws-label" for="f-sort">Thứ tự hiển thị</label>
+              <input id="f-sort" class="tws-input" type="number" value="0" />
+            </div>
+            <div class="tws-field" style="display:flex;align-items:center;gap:1rem;padding-top:1.55rem;">
+              <label style="display:inline-flex;align-items:center;gap:0.4rem;font-size:0.84rem;font-weight:700;cursor:pointer;">
+                <input id="f-published" type="checkbox" checked /> Hiển thị công khai
+              </label>
+              <label style="display:inline-flex;align-items:center;gap:0.4rem;font-size:0.84rem;font-weight:700;cursor:pointer;">
+                <input id="f-legacy" type="checkbox" /> Legacy
+              </label>
+            </div>
+          </div>
+
+          <div class="tws-field">
+            <label class="tws-label" for="f-variants">Variants (JSON array: storage, price, oldPrice, discount)</label>
+            <textarea id="f-variants" class="tws-textarea" style="font-family:monospace;font-size:0.8rem;" placeholder='[{"storage":"256 GB","price":29990000}]'></textarea>
+          </div>
+
+          <div class="tws-field">
+            <label class="tws-label" for="f-highlights">Highlights (JSON array)</label>
+            <textarea id="f-highlights" class="tws-textarea" style="min-height:66px;font-family:monospace;font-size:0.8rem;" placeholder='["6.9 inch OLED 120 Hz"]'></textarea>
+          </div>
+
+          <div class="tws-field">
+            <label class="tws-label" for="f-colors">Colors (JSON array)</label>
+            <textarea id="f-colors" class="tws-textarea" style="min-height:66px;font-family:monospace;font-size:0.8rem;" placeholder='[{"name":"Đen","hex":"#111827","image":"..."}]'></textarea>
+          </div>
+
+          <div class="tws-field">
+            <label class="tws-label" for="f-specs">Specs (JSON object 6 nhóm: config, cameraDisplay, battery, features, connectivity, design)</label>
+            <textarea id="f-specs" class="tws-textarea" style="min-height:130px;font-family:monospace;font-size:0.8rem;" placeholder='{"config":{},"cameraDisplay":{},"battery":{},"features":{},"connectivity":{},"design":{}}'></textarea>
+          </div>
+
+          <div style="display:flex;justify-content:flex-end;gap:0.55rem;margin-top:1rem;">
+            <button type="button" id="prod-cancel-btn" class="tws-btn tws-btn--secondary">Hủy</button>
+            <button type="submit" id="prod-save-btn" class="tws-btn tws-btn--primary">Lưu sản phẩm</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="/js/supabase-config.js?v=1"></script>
+    <script src="/js/supabase-client.js?v=1"></script>
+    <script src="/js/security.js?v=25"></script>
+    <script>
+      (() => {
+        "use strict";
+        const sb = window.ThanhWindSupabase;
+        const { escapeHtml } = sb.utils;
+
+        const alertBox = document.getElementById("prod-alert");
+        const tbody = document.getElementById("products-tbody");
+        const modal = document.getElementById("prod-modal");
+        const brandFilter = document.getElementById("brand-filter");
+        const statusFilter = document.getElementById("status-filter");
+        const searchBox = document.getElementById("search-box");
+
+        let allRows = [];
+        let editingRow = null;
+
+        function showAlert(type, msg) {
+          alertBox.className = `tws-alert is-show tws-alert--${type}`;
+          alertBox.textContent = msg;
+        }
+
+        function updateStats() {
+          document.getElementById("stat-total").textContent = String(allRows.length);
+          document.getElementById("stat-pub").textContent = String(allRows.filter((r) => r.is_published).length);
+          document.getElementById("stat-hidden").textContent = String(allRows.filter((r) => !r.is_published).length);
+          document.getElementById("stat-legacy").textContent = String(allRows.filter((r) => r.is_legacy).length);
+        }
+
+        function populateBrands() {
+          const current = brandFilter.value;
+          const brands = [...new Set(allRows.map((r) => r.brand).filter(Boolean))].sort();
+          brandFilter.innerHTML =
+            `<option value="all">Tất cả hãng</option>` +
+            brands.map((b) => `<option value="${escapeHtml(b)}">${escapeHtml(b)}</option>`).join("");
+          if (brands.includes(current)) brandFilter.value = current;
+        }
+
+        function renderTable() {
+          const q = searchBox.value.trim().toLowerCase();
+          const b = brandFilter.value;
+          const st = statusFilter.value;
+
+          const filtered = allRows.filter((r) => {
+            if (b !== "all" && r.brand !== b) return false;
+            if (st === "published" && !r.is_published) return false;
+            if (st === "hidden" && r.is_published) return false;
+            if (st === "legacy" && !r.is_legacy) return false;
+            if (q && !`${r.name} ${r.id} ${r.brand} ${r.series || ""}`.toLowerCase().includes(q)) return false;
+            return true;
+          });
+
+          if (!filtered.length) {
+            tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:#64748b;padding:1.5rem;">Không tìm thấy sản phẩm phù hợp.</td></tr>`;
+            return;
+          }
+
+          tbody.innerHTML = filtered
+            .map((r) => {
+              const imgSrc = r.image ? (r.image.startsWith("http") || r.image.startsWith("/") ? r.image : `/${r.image}`) : "/assets/icons/icon-192.png";
+              return `
+                <tr>
+                  <td>
+                    <div class="tws-product-cell">
+                      <img class="tws-product-thumb" src="${escapeHtml(imgSrc)}" alt="" loading="lazy" />
+                      <div style="min-width:0;">
+                        <div style="font-weight:700;color:#0f172a;">${escapeHtml(r.name)}</div>
+                        <div style="font-size:0.74rem;color:#64748b;">${escapeHtml(r.id)}</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td>
+                    <div style="font-weight:600;">${escapeHtml(r.brand)}</div>
+                    <div style="font-size:0.74rem;color:#64748b;">${escapeHtml(r.series || "—")}</div>
+                  </td>
+                  <td>
+                    <div style="display:flex;gap:0.3rem;flex-wrap:wrap;">
+                      ${r.is_published ? `<span class="tws-badge tws-badge--ok">Hiển thị</span>` : `<span class="tws-badge tws-badge--hidden">Đang ẩn</span>`}
+                      ${r.is_legacy ? `<span class="tws-badge tws-badge--legacy">Legacy</span>` : ""}
+                    </div>
+                  </td>
+                  <td>${Number(r.sort_order || 0)}</td>
+                  <td>
+                    <div class="tws-actions">
+                      <button type="button" class="tws-btn tws-btn--secondary tws-btn--sm" data-edit="${escapeHtml(r.id)}">Sửa</button>
+                      <button type="button" class="tws-btn tws-btn--secondary tws-btn--sm" data-toggle="${escapeHtml(r.id)}">${r.is_published ? "Ẩn" : "Hiện"}</button>
+                      <button type="button" class="tws-btn tws-btn--danger tws-btn--sm" data-del="${escapeHtml(r.id)}">Xóa</button>
+                    </div>
+                  </td>
+                </tr>
+              `;
+            })
+            .join("");
+
+          tbody.querySelectorAll("[data-edit]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const row = allRows.find((x) => x.id === btn.dataset.edit);
+              if (row) openModal(row);
+            });
+          });
+          tbody.querySelectorAll("[data-toggle]").forEach((btn) => {
+            btn.addEventListener("click", async () => {
+              const row = allRows.find((x) => x.id === btn.dataset.toggle);
+              if (!row) return;
+              btn.disabled = true;
+              try {
+                await sb.adminToggleProductPublish(row.id, !row.is_published);
+                await loadProducts();
+                showAlert("ok", `Đã ${!row.is_published ? "bật hiển thị" : "ẩn"} sản phẩm ${row.name}.`);
+              } catch (err) {
+                showAlert("err", err?.message || "Không thể đổi trạng thái.");
+                btn.disabled = false;
+              }
+            });
+          });
+          tbody.querySelectorAll("[data-del]").forEach((btn) => {
+            btn.addEventListener("click", async () => {
+              const row = allRows.find((x) => x.id === btn.dataset.del);
+              if (!row || !window.confirm(`Xóa vĩnh viễn "${row.name}" (${row.id})?`)) return;
+              btn.disabled = true;
+              try {
+                await sb.adminDeleteProduct(row.id);
+                await loadProducts();
+                showAlert("ok", `Đã xóa sản phẩm ${row.name}.`);
+              } catch (err) {
+                showAlert("err", err?.message || "Không thể xóa sản phẩm.");
+                btn.disabled = false;
+              }
+            });
+          });
+        }
+
+        function openModal(row = null) {
+          editingRow = row;
+          document.getElementById("prod-modal-title").textContent = row ? `Chỉnh sửa: ${row.name}` : "Thêm sản phẩm mới";
+          const idEl = document.getElementById("f-id");
+          idEl.value = row?.id || "";
+          idEl.readOnly = Boolean(row);
+          document.getElementById("f-name").value = row?.name || "";
+          document.getElementById("f-brand").value = row?.brand || "";
+          document.getElementById("f-series").value = row?.series || "";
+          document.getElementById("f-image").value = row?.image || "";
+          document.getElementById("f-badge").value = row?.badge || "";
+          document.getElementById("f-variant-type").value = row?.variant_type ?? "official_vn";
+          document.getElementById("f-variant-label").value = row?.variant_label || "";
+          document.getElementById("f-sort").value = String(row?.sort_order ?? 0);
+          document.getElementById("f-published").checked = row ? row.is_published !== false : true;
+          document.getElementById("f-legacy").checked = Boolean(row?.is_legacy);
+          document.getElementById("f-variants").value = JSON.stringify(row?.variants || [], null, 2);
+          document.getElementById("f-highlights").value = JSON.stringify(row?.highlights || [], null, 2);
+          document.getElementById("f-colors").value = JSON.stringify(row?.colors || [], null, 2);
+          document.getElementById("f-specs").value = JSON.stringify(row?.specs || {}, null, 2);
+          modal.classList.add("is-open");
+        }
+
+        function closeModal() {
+          modal.classList.remove("is-open");
+          editingRow = null;
+        }
+
+        function parseJsonField(id, label, expectArray) {
+          const raw = document.getElementById(id).value.trim();
+          if (!raw) return expectArray ? [] : {};
+          const parsed = JSON.parse(raw);
+          if (expectArray && !Array.isArray(parsed)) {
+            throw new Error(`${label} phải là mảng JSON [...]`);
+          }
+          if (!expectArray && (Array.isArray(parsed) || typeof parsed !== "object" || parsed === null)) {
+            throw new Error(`${label} phải là đối tượng JSON {...}`);
+          }
+          return parsed;
+        }
+
+        document.getElementById("add-product-btn").addEventListener("click", () => openModal(null));
+        document.getElementById("prod-modal-close").addEventListener("click", closeModal);
+        document.getElementById("prod-cancel-btn").addEventListener("click", closeModal);
+        modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+
+        document.getElementById("prod-form").addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const btn = document.getElementById("prod-save-btn");
+          btn.disabled = true;
+          try {
+            const payload = {
+              id: document.getElementById("f-id").value,
+              name: document.getElementById("f-name").value,
+              brand: document.getElementById("f-brand").value,
+              series: document.getElementById("f-series").value,
+              image: document.getElementById("f-image").value,
+              badge: document.getElementById("f-badge").value,
+              variant_type: document.getElementById("f-variant-type").value,
+              variant_label: document.getElementById("f-variant-label").value,
+              sort_order: Number(document.getElementById("f-sort").value || 0),
+              is_published: document.getElementById("f-published").checked,
+              is_legacy: document.getElementById("f-legacy").checked,
+              variants: parseJsonField("f-variants", "Variants", true),
+              highlights: parseJsonField("f-highlights", "Highlights", true),
+              colors: parseJsonField("f-colors", "Colors", true),
+              specs: parseJsonField("f-specs", "Specs", false),
+              meta: editingRow?.meta || {},
+              rating: editingRow?.rating ?? null,
+              sold: editingRow?.sold ?? null,
+              price_source: editingRow?.price_source ?? null,
+              release_date: editingRow?.release_date ?? null,
+            };
+            await sb.adminUpsertProduct(payload);
+            closeModal();
+            await loadProducts();
+            showAlert("ok", `Đã lưu sản phẩm ${payload.name}.`);
+          } catch (err) {
+            showAlert("err", err?.message || "Không thể lưu sản phẩm.");
+          } finally {
+            btn.disabled = false;
+          }
+        });
+
+        searchBox.addEventListener("input", renderTable);
+        brandFilter.addEventListener("change", renderTable);
+        statusFilter.addEventListener("change", renderTable);
+
+        document.getElementById("admin-logout").addEventListener("click", async () => {
+          await sb.signOut().catch(() => {});
+          window.location.replace("/admin/login.html");
+        });
+
+        async function loadProducts() {
+          allRows = await sb.adminFetchAllProducts();
+          updateStats();
+          populateBrands();
+          renderTable();
+        }
+
+        async function init() {
+          const auth = await sb.requireAdmin({ redirectTo: "/admin/login.html" });
+          if (!auth.ok) {
+            if (auth.reason === "unconfigured") {
+              document.getElementById("config-banner").classList.add("is-show");
+              document.getElementById("add-product-btn").disabled = true;
+              tbody.innerHTML = `<tr><td colspan="5" style="text-align:left;color:#64748b;padding:1.1rem 0.95rem;">Chưa kết nối Supabase — hãy điền key vào js/supabase-config.js.</td></tr>`;
+            }
+            return;
+          }
+          try {
+            await loadProducts();
+          } catch (err) {
+            showAlert("err", err?.message || "Không tải được danh sách sản phẩm.");
+          }
+        }
+
+        init();
+      })();
+    </script>
+  </body>
+</html>

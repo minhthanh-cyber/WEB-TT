@@ -138,6 +138,7 @@
     <link rel="stylesheet" href="css/app-shell.css?v=25" />
     <link rel="stylesheet" href="css/theme-effects.css?v=25" />
     <link rel="stylesheet" href="./css/auth-modal.css?v=3" />
+    <link rel="stylesheet" href="./css/supabase-pages.css?v=1" />
 </head>
 
   <body data-page="brand" class="min-h-screen bg-slate-50 text-zinc-950 transition-colors duration-300"
@@ -924,6 +925,7 @@
               <div id="modal-body" class="text-sm">
                 <!-- Bảng thông số 2 cột của tab đang chọn -->
               </div>
+              <section id="detail-reviews-section" class="tw-detail-reviews" aria-label="Đánh giá sản phẩm"></section>
             </div>
           </div>
         </div>
@@ -1131,6 +1133,11 @@
           <div
             class="flex flex-wrap items-center justify-center gap-4 sm:gap-6"
           >
+            <a
+              href="./feedback.html"
+              class="font-semibold tracking-wide hover:text-blue-600 transition"
+              >GÓP Ý</a
+            >
             <a
               href="./privacy-policy.html"
               data-i18n="footer.privacy"
@@ -1709,7 +1716,7 @@
     </div>
 
     <script src="js/security.js?v=25"></script>
-    <script src="js/app.js?v=26"></script>
+    <script src="js/app.js?v=27"></script>
     <script src="js/liquid-glass.js?v=25"></script>
     <script src="js/legal-pages.js?v=25"></script>
 
@@ -1784,6 +1791,8 @@
       </div>
     </div>
     <script src="js/theme-effects.js?v=27" defer></script>
-    <script src="./js/auth-modal.js?v=3" defer></script>
+    <script src="./js/supabase-config.js?v=1"></script>
+    <script src="./js/supabase-client.js?v=1"></script>
+    <script src="./js/auth-modal.js?v=4" defer></script>
 </body>
 </html>

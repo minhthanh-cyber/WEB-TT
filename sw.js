@@ -1,10 +1,11 @@
 // ============================================================================
-// THANH WIND — SERVICE WORKER PWA (CACHE VERSION: web-tt-v22)
+// THANH WIND — SERVICE WORKER PWA (CACHE VERSION: web-tt-v34)
 // Network-First cho HTML/CSS/JS/JSON (nhận giao diện mới ngay sau khi deploy)
+// KHÔNG cache Supabase API, /admin/*, /account, /login, /feedback
 // ============================================================================
 
-const CACHE_NAME = "web-tt-v33";
-const ASSETS_CACHE = "web-tt-assets-v24";
+const CACHE_NAME = "web-tt-v34";
+const ASSETS_CACHE = "web-tt-assets-v25";
 const ACTIVE_CACHES = [CACHE_NAME, ASSETS_CACHE];
 const MAX_ASSET_ENTRIES = 140;
 
@@ -70,8 +71,11 @@ self.addEventListener("fetch", (event) => {
   if (request.method !== "GET") return;
 
   const url = new URL(request.url);
+  if (/\.supabase\.co$/i.test(url.hostname)) return;
   if (url.origin !== self.location.origin) return;
   if (url.pathname === "/sw.js") return;
+  if (/^\/admin(?:\/|$)/i.test(url.pathname)) return;
+  if (/^\/(?:account|login|feedback)(?:\.html)?(?:\/|$)/i.test(url.pathname)) return;
 
   const isAssetFile =
     url.pathname.startsWith("/assets/") ||
