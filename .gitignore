@@ -11,3 +11,4 @@
 Thumbs.db
 .env*
 _raw_specs/
+.env.local
