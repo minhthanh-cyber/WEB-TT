@@ -3082,3 +3082,109 @@ footer {
   }
 }
 /* === WEB-TT COMPACT VERTICAL NEWS END === */
+
+/* === WEB-TT FORCE VVS NEWS START === */
+#news-view-container,
+#news-section,
+[data-view="news"],
+section[id*="news"],
+div[id*="news-view"] {
+  max-width: 920px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+#news-list,
+.news-list,
+#news-grid,
+.news-grid,
+.news-feed,
+[id*="news-list"],
+[id*="news-grid"] {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0 !important;
+  max-width: 860px !important;
+  margin: 0 auto !important;
+  grid-template-columns: 1fr !important;
+}
+
+.news-card,
+.news-item,
+article.news-card,
+[id*="news-list"] > article,
+[id*="news-list"] > div,
+[id*="news-grid"] > article,
+[id*="news-grid"] > div {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: flex-start !important;
+  gap: 20px !important;
+  width: 100% !important;
+  padding: 18px 4px !important;
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.09) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+.news-card img,
+.news-item img,
+[id*="news-list"] img,
+[id*="news-grid"] img,
+#news-view-container img,
+section[id*="news"] img {
+  flex: 0 0 240px !important;
+  width: 240px !important;
+  min-width: 240px !important;
+  max-width: 240px !important;
+  height: 150px !important;
+  max-height: 150px !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  border-radius: 10px !important;
+  display: block !important;
+  margin: 0 !important;
+}
+
+/* Giữ ảnh nhỏ gọn trong cả modal/trang chi tiết bài viết */
+#news-modal img,
+.news-modal img,
+.news-detail img,
+[id*="news-detail"] img {
+  width: auto !important;
+  max-width: min(100%, 560px) !important;
+  max-height: 320px !important;
+  height: auto !important;
+  margin: 12px auto !important;
+  object-fit: contain !important;
+  border-radius: 10px !important;
+}
+
+@media (max-width: 767px) {
+  .news-card,
+  .news-item,
+  [id*="news-list"] > article,
+  [id*="news-list"] > div,
+  [id*="news-grid"] > article,
+  [id*="news-grid"] > div {
+    gap: 12px !important;
+    padding: 14px 2px !important;
+  }
+  .news-card img,
+  .news-item img,
+  [id*="news-list"] img,
+  [id*="news-grid"] img,
+  #news-view-container img,
+  section[id*="news"] img {
+    flex: 0 0 116px !important;
+    width: 116px !important;
+    min-width: 116px !important;
+    max-width: 116px !important;
+    height: 78px !important;
+    max-height: 78px !important;
+    border-radius: 8px !important;
+  }
+}
+/* === WEB-TT FORCE VVS NEWS END === */
