@@ -13959,7 +13959,7 @@
         "frontVideo": "đang cập nhật!"
       },
       "battery": {
-        "capacity": "100W dây + 50W không dây",
+        "capacity": "100 W dây + 50 W không dây",
         "chargingPort": "đang cập nhật!",
         "chargingTech": "Có dây: Sạc nhanh có dây 100 W\nKhông dây: Sạc không dây 50 W"
       },
@@ -14038,7 +14038,7 @@
       },
       "cameraDisplay": {
         "screenSize": "đang cập nhật!",
-        "displayTech": "144Hz, 144 Hz",
+        "displayTech": "144 Hz, 144 Hz",
         "resolution": "đang cập nhật!",
         "glassProtection": "đang cập nhật!",
         "rearCamera": "đang cập nhật!",
@@ -14047,7 +14047,7 @@
         "frontVideo": "đang cập nhật!"
       },
       "battery": {
-        "capacity": "Sạc 150W / 240W",
+        "capacity": "Sạc 150 W / 240 W",
         "chargingPort": "đang cập nhật!",
         "chargingTech": "Có dây: Sạc nhanh 150 W / 240 W"
       },
@@ -15471,7 +15471,7 @@
         "cpu": "đang cập nhật!",
         "gpu": "đang cập nhật!",
         "ram": "đang cập nhật!",
-        "storage": "6GB/128GB",
+        "storage": "6 GB/128 GB",
         "availableStorage": "đang cập nhật!",
         "externalMemory": "đang cập nhật!"
       },
@@ -15495,7 +15495,7 @@
         "security": "đang cập nhật!",
         "waterDust": "đang cập nhật!",
         "audio": "đang cập nhật!",
-        "special": "6/128GB, sẵn Tiếng Việt"
+        "special": "6/128 GB, sẵn Tiếng Việt"
       },
       "connectivity": {
         "network": "Hỗ trợ 5G",
@@ -16374,7 +16374,7 @@
         "cpu": "đang cập nhật!",
         "gpu": "đang cập nhật!",
         "ram": "đang cập nhật!",
-        "storage": "16GB/256GB",
+        "storage": "16 GB/256 GB",
         "availableStorage": "đang cập nhật!",
         "externalMemory": "đang cập nhật!"
       },
@@ -17901,7 +17901,7 @@
         "cpu": "đang cập nhật!",
         "gpu": "đang cập nhật!",
         "ram": "đang cập nhật!",
-        "storage": "12GB/256GB",
+        "storage": "12 GB/256 GB",
         "availableStorage": "đang cập nhật!",
         "externalMemory": "đang cập nhật!"
       },

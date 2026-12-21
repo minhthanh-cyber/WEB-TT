@@ -251,6 +251,7 @@ const TRANSLATIONS = {
     "tgdd.group.features": "Tiện ích",
     "tgdd.group.connectivity": "Kết nối",
     "tgdd.group.design": "Thiết kế & Chất liệu",
+    "tgdd.groupUpdating": "Đang cập nhật thông số chi tiết",
     "tgdd.field.os": "Hệ điều hành",
     "tgdd.field.chipset": "Chip xử lý (CPU)",
     "tgdd.field.cpu": "Tốc độ CPU",
@@ -578,6 +579,7 @@ const TRANSLATIONS = {
     "tgdd.group.features": "Utilities",
     "tgdd.group.connectivity": "Connectivity",
     "tgdd.group.design": "Design & Materials",
+    "tgdd.groupUpdating": "Detailed specifications are updating",
     "tgdd.field.os": "Operating System",
     "tgdd.field.chipset": "Chipset",
     "tgdd.field.cpu": "CPU Speed & Cores",
@@ -905,6 +907,7 @@ const TRANSLATIONS = {
     "tgdd.group.features": "实用功能",
     "tgdd.group.connectivity": "连接与网络",
     "tgdd.group.design": "设计与材质",
+    "tgdd.groupUpdating": "详细参数更新中",
     "tgdd.field.os": "操作系统",
     "tgdd.field.chipset": "处理器芯片",
     "tgdd.field.cpu": "CPU 核心与主频",
@@ -6256,27 +6259,57 @@ function formatTgddValueHtml(key, rawValue, product) {
   return escapeHtml(s);
 }
 
+function isUpdatingSpecValue(rawValue) {
+  const s = String(rawValue ?? "").trim();
+  if (!s) return true;
+  return /^(?:đang cập nhật!?|updating!?|更新中[！!]?)$/i.test(s);
+}
+
 function renderDetailSpecTabPanel(product) {
   return DETAIL_SPEC_GROUPS.map((group) => {
     const groupData =
       product?.specs?.[group.key] && typeof product.specs[group.key] === "object"
         ? product.specs[group.key]
         : {};
-    const rowsHtml = group.fields
+    const visibleRows = group.fields
       .map((field) => {
-        const valHtml = formatTgddValueHtml(field.key, groupData[field.key], product);
-        return `
-          <div class="tgdd-spec-row" role="row">
-            <div class="tgdd-spec-label" role="rowheader">${escapeHtml(t(field.labelKey))}</div>
-            <div class="tgdd-spec-value" role="cell">${valHtml}</div>
-          </div>
-        `;
+        if (field.key === "variantNote" && product?.variantType) {
+          return {
+            label: t(field.labelKey),
+            valueHtml: escapeHtml(t("variant." + product.variantType)),
+          };
+        }
+        const raw = groupData[field.key];
+        if (isUpdatingSpecValue(raw)) return null;
+        return {
+          label: t(field.labelKey),
+          valueHtml: escapeHtml(String(raw).trim()),
+        };
       })
-      .join("");
+      .filter(Boolean);
+
+    const tableBodyHtml =
+      visibleRows.length > 0
+        ? visibleRows
+            .map(
+              (row) => `
+                <div class="tgdd-spec-row" role="row">
+                  <div class="tgdd-spec-label" role="rowheader">${escapeHtml(row.label)}</div>
+                  <div class="tgdd-spec-value" role="cell">${row.valueHtml}</div>
+                </div>
+              `,
+            )
+            .join("")
+        : `
+            <div class="tgdd-spec-row" role="row">
+              <div class="tgdd-spec-value tgdd-spec-updating" role="cell" style="grid-column: 1 / -1;">${escapeHtml(t("tgdd.groupUpdating"))}</div>
+            </div>
+          `;
+
     return `
       <section class="tgdd-spec-section" id="tgdd-group-${escapeHtml(group.key)}" data-tgdd-section="${escapeHtml(group.key)}">
         <h3 class="tgdd-spec-heading">${escapeHtml(t(group.titleKey))}</h3>
-        <div class="tgdd-spec-table" role="table">${rowsHtml}</div>
+        <div class="tgdd-spec-table" role="table">${tableBodyHtml}</div>
       </section>
     `;
   }).join("");
