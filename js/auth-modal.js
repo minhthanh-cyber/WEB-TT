@@ -6,7 +6,7 @@
   const MAX_AGE_DAYS = 30;
   const DAY_MS = 24 * 60 * 60 * 1000;
 
-  let currentTab = 'login'; // 'login' | 'register'
+  let currentTab = 'login';
   let forcedChangeUser = null;
 
   const $ = (sel, root = document) => root.querySelector(sel);
@@ -77,16 +77,6 @@
           <h2 class="tw-auth-title" id="tw-auth-title">Đăng nhập tài khoản</h2>
           <p class="tw-auth-sub" id="tw-auth-sub">Đăng nhập để lưu thiết bị yêu thích và quản lý tài khoản của bạn. Mỗi tài khoản bắt buộc đổi mật khẩu định kỳ sau <strong>30 ngày</strong>.</p>
 
-          <button type="button" class="tw-auth-google" id="tw-auth-google">
-            <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
-              <path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.6 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.1 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/>
-              <path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.1 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/>
-              <path fill="#4CAF50" d="M24 44c5.2 0 10-2 13.6-5.2l-6.3-5.2C29.4 35.1 26.8 36 24 36c-5.3 0-9.7-3.4-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/>
-              <path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.1-4.1 5.6l6.3 5.2C37.1 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/>
-            </svg>
-            <span>Tiếp tục sử dụng dịch vụ bằng Google</span>
-          </button>
-
           <div class="tw-auth-tabs" role="tablist">
             <button type="button" class="tw-auth-tab active" data-tab="login">Đăng nhập</button>
             <button type="button" class="tw-auth-tab" data-tab="register">Tạo tài khoản</button>
@@ -127,6 +117,18 @@
 
             <button type="submit" class="tw-auth-submit" id="tw-auth-submit">Đăng nhập ↗</button>
           </form>
+
+          <div class="tw-auth-social">
+            <span class="tw-auth-social-label">Hoặc tiếp tục với Google / Gmail</span>
+            <button type="button" class="tw-auth-google-icon" id="tw-auth-google" title="Đăng nhập bằng Google / Gmail" aria-label="Đăng nhập bằng Google hoặc Gmail">
+              <svg width="22" height="22" viewBox="0 0 48 48" aria-hidden="true">
+                <path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.6 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.1 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/>
+                <path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.1 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/>
+                <path fill="#4CAF50" d="M24 44c5.2 0 10-2 13.6-5.2l-6.3-5.2C29.4 35.1 26.8 36 24 36c-5.3 0-9.7-3.4-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/>
+                <path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.1-4.1 5.6l6.3 5.2C37.1 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/>
+              </svg>
+            </button>
+          </div>
         </div>
 
         <div id="tw-auth-change-pw" style="display:none;">
@@ -182,7 +184,7 @@
     });
 
     $('#tw-auth-google').addEventListener('click', () => {
-      showAlert('#tw-auth-alert', 'warn', 'Đăng nhập Google cần kết nối backend OAuth (Firebase/Supabase). Hiện bạn có thể tạo tài khoản trực tiếp ở tab bên dưới.');
+      showAlert('#tw-auth-alert', 'warn', 'Đăng nhập Google/Gmail cần kết nối backend OAuth (Firebase/Supabase). Hiện bạn có thể đăng nhập hoặc tạo tài khoản trực tiếp ở trên.');
     });
 
     $('#tw-toggle-pw').addEventListener('click', () => {
@@ -242,12 +244,7 @@
       b.className = 'tw-strength-bar';
       if (idx <= r.score && r.score > 0) b.classList.add(`s${r.score}`);
     });
-    const labels = {
-      len: '12+ ký tự',
-      letter: 'Chữ cái',
-      digit: 'Chữ số',
-      special: 'Ký tự đặc biệt'
-    };
+    const labels = { len: '12+ ký tự', letter: 'Chữ cái', digit: 'Chữ số', special: 'Ký tự đặc biệt' };
     Object.keys(labels).forEach((k) => {
       const el = $(`[data-${ruleAttr}="${k}"]`);
       if (!el) return;
@@ -275,7 +272,7 @@
     clearAlert('#tw-cpw-alert');
     $('#tw-cpw-title').textContent = expired ? 'Mật khẩu đã hết hạn (30 ngày)' : 'Đổi mật khẩu bảo mật';
     $('#tw-cpw-sub').textContent = expired
-      ? `Tài khoản "${forcedChangeUser}" đã sử dụng mật khẩu quá 30 ngày. Vui lòng cập nhật mật khẩu mới để tăng cường bảo mật.`
+      ? `Tài khoản "${forcedChangeUser}" đã sử dụng mật khẩu quá 30 ngày. Vui lòng cập nhật mật khẩu mới để tiếp tục sử dụng.`
       : `Cập nhật mật khẩu mới cho tài khoản "${forcedChangeUser}".`;
     $('#tw-cpw-old').value = '';
     $('#tw-cpw-new').value = '';
@@ -286,8 +283,7 @@
     const users = loadUsers();
     const u = users[username];
     if (!u) return openModal('login');
-    const used = daysSince(u.passwordUpdatedAt);
-    const remain = Math.max(0, MAX_AGE_DAYS - used);
+    const remain = Math.max(0, MAX_AGE_DAYS - daysSince(u.passwordUpdatedAt));
     $('#tw-auth-body-forms').style.display = 'none';
     $('#tw-auth-change-pw').style.display = 'none';
     $('#tw-auth-profile').style.display = 'block';
@@ -329,13 +325,11 @@
       return;
     }
 
-    // Đăng nhập
     const user = users[username];
     if (!user) return showAlert('#tw-auth-alert', 'err', 'Tài khoản không tồn tại hoặc chưa được đăng ký.');
     const hash = await hashPassword(password, user.salt);
     if (hash !== user.hash) return showAlert('#tw-auth-alert', 'err', 'Mật khẩu chưa chính xác.');
 
-    // Kiểm tra chính sách đổi mật khẩu 30 ngày
     if (daysSince(user.passwordUpdatedAt) >= MAX_AGE_DAYS) {
       forcedChangeUser = username;
       showChangePwView(true);
@@ -401,9 +395,33 @@
     if (bd) bd.classList.remove('open');
   }
 
+  function findUserIconButtons() {
+    const matches = new Set();
+    document.querySelectorAll('header button, header a, nav button, nav a, [role="banner"] button, [role="banner"] a').forEach((el) => {
+      if (el.classList.contains('tw-auth-trigger')) return;
+      const aria = (el.getAttribute('aria-label') || el.getAttribute('title') || el.dataset.action || '').toLowerCase();
+      if (/account|profile|user|login|auth|tài khoản|đăng nhập/i.test(aria)) {
+        matches.add(el);
+        return;
+      }
+      const svg = el.querySelector('svg');
+      if (svg && el.textContent.trim().length === 0) {
+        const paths = svg.querySelectorAll('path, circle');
+        if (paths.length >= 2 && svg.querySelector('circle')) {
+          matches.add(el);
+        }
+      }
+    });
+    return [...matches];
+  }
+
   function refreshTriggerUI() {
     const s = loadSession();
     const valid = s && loadUsers()[s.username];
+    document.querySelectorAll('.tw-user-bound').forEach((el) => {
+      el.classList.toggle('is-signed-in', Boolean(valid));
+      el.title = valid ? `Tài khoản: ${s.username}` : 'Đăng nhập / Tạo tài khoản';
+    });
     document.querySelectorAll('.tw-auth-trigger').forEach((btn) => {
       btn.innerHTML = valid
         ? `<span class="tw-dot"></span><span>${s.username}</span>`
@@ -411,27 +429,50 @@
     });
   }
 
-  function mountTriggerButton() {
+  function bindHeaderUserIcons() {
+    const btns = findUserIconButtons();
+    if (btns.length > 0) {
+      // Xóa nút chữ "Đăng nhập" rời nếu đã có icon người
+      document.querySelectorAll('.tw-auth-trigger').forEach((b) => b.remove());
+      btns.forEach((btn) => {
+        if (btn.dataset.twAuthBound) return;
+        btn.dataset.twAuthBound = '1';
+        btn.classList.add('tw-user-bound');
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          openModal('login');
+        });
+      });
+      refreshTriggerUI();
+      return;
+    }
+    // Fallback nếu trang không có icon hình người trên header
     if ($('.tw-auth-trigger')) return;
     const header = $('header') || $('.site-header') || $('nav');
     if (!header) return;
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'tw-auth-trigger';
-    btn.setAttribute('aria-label', 'Đăng nhập hoặc tạo tài khoản');
     btn.addEventListener('click', () => openModal('login'));
     const target = header.querySelector('.header-actions, .flex.items-center.gap-2, .flex.items-center.gap-3') || header;
     target.appendChild(btn);
     refreshTriggerUI();
   }
 
-  // Cho phép gọi từ nơi khác (ví dụ Menu mobile)
   window.ThanhWindAuth = { open: openModal, close: closeModal };
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => { buildModal(); mountTriggerButton(); });
-  } else {
+  function init() {
     buildModal();
-    mountTriggerButton();
+    bindHeaderUserIcons();
+    // Chờ header render xong nếu app.js dựng nút động
+    setTimeout(bindHeaderUserIcons, 300);
+    setTimeout(bindHeaderUserIcons, 1200);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
   }
 })();
