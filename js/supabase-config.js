@@ -12,8 +12,8 @@
   "use strict";
 
   window.SUPABASE_CONFIG = {
-    url: "YOUR_SUPABASE_URL",
-    anonKey: "YOUR_SUPABASE_ANON_KEY",
+    url: "https://iwzobythpyrpamrvvgle.supabase.co",
+    anonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Iml3em9ieXRocHlycGFtcnZ2Z2xlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc4MzgxMzAsImV4cCI6MjExMzQxNDEzMH0.12B3YqZWghPinTxbszO_ydf8lpzbJBz0n0PwGr_dnNM",
     // Tùy chọn: đường dẫn redirect mặc định sau khi đăng nhập Google OAuth
     oauthRedirectPath: "/account.html",
   };
