@@ -3,7 +3,7 @@
 // Network-First cho HTML/CSS/JS/JSON (nhận giao diện mới ngay sau khi deploy)
 // ============================================================================
 
-const CACHE_NAME = "web-tt-v32";
+const CACHE_NAME = "web-tt-v33";
 const ASSETS_CACHE = "web-tt-assets-v24";
 const ACTIVE_CACHES = [CACHE_NAME, ASSETS_CACHE];
 const MAX_ASSET_ENTRIES = 140;
