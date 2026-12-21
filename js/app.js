@@ -12,6 +12,7 @@ let selectedOppoSeries = "all";
 let selectedVivoSeries = "all";
 let selectedGoogleSeries = "all";
 let selectedOnePlusSeries = "all";
+let selectedHonorSeries = "all";
 let selectedRealmeSeries = "all";
 let selectedSort = "featured";
 let searchQuery = "";
@@ -80,6 +81,15 @@ const TRANSLATIONS = {
     "brands.rogphone": "ROG Phone",
     "brands.honor": "Honor",
     "brands.realme": "Realme",
+    "price.updating": "đang cập nhật!",
+    "product.noReviews": "Chưa có đánh giá xác thực",
+    "product.priceSource": "Nguồn giá",
+    "product.verifiedNote": "Ghi chú thực tế",
+    "product.outOfStock": "Hết hàng",
+    "brandPage.back": "← Quay lại",
+    "brandPage.allSeries": "Tất cả dòng máy",
+    "brandPage.notFound": "Không tìm thấy thương hiệu.",
+    "brandPage.pageTitle": "{brand} | Thanh Wind",
     "pages.generic": "Thông tin",
     "theme.toggle": "Chuyển giao diện sáng hoặc tối",
     "theme.toDark": "Chuyển sang giao diện tối",
@@ -140,6 +150,8 @@ const TRANSLATIONS = {
     "filters.googleSeriesAll": "Tất cả",
     "filters.oneplusSeriesGroup": "Lọc dòng OnePlus",
     "filters.oneplusSeriesAll": "Tất cả",
+    "filters.honorSeriesGroup": "Lọc dòng Honor",
+    "filters.honorSeriesAll": "Tất cả dòng máy",
     "filters.realmeSeriesGroup": "Lọc dòng Realme",
     "filters.realmeSeriesAll": "Tất cả",
     "filters.sort": "Sắp xếp:",
@@ -292,6 +304,15 @@ const TRANSLATIONS = {
     "brands.rogphone": "ROG Phone",
     "brands.honor": "Honor",
     "brands.realme": "Realme",
+    "price.updating": "Price updating!",
+    "product.noReviews": "No verified reviews yet",
+    "product.priceSource": "Price source",
+    "product.verifiedNote": "Verified note",
+    "product.outOfStock": "Out of stock",
+    "brandPage.back": "← Back to brands",
+    "brandPage.allSeries": "All series",
+    "brandPage.notFound": "Brand not found.",
+    "brandPage.pageTitle": "{brand} | Thanh Wind",
     "pages.generic": "Information",
     "theme.toggle": "Toggle light or dark mode",
     "theme.toDark": "Switch to dark mode",
@@ -352,6 +373,8 @@ const TRANSLATIONS = {
     "filters.googleSeriesAll": "All",
     "filters.oneplusSeriesGroup": "Filter OnePlus lineup",
     "filters.oneplusSeriesAll": "All",
+    "filters.honorSeriesGroup": "Filter Honor series",
+    "filters.honorSeriesAll": "All series",
     "filters.realmeSeriesGroup": "Filter Realme series",
     "filters.realmeSeriesAll": "All",
     "filters.sort": "Sort by:",
@@ -502,8 +525,17 @@ const TRANSLATIONS = {
     "brands.google": "Google Pixel",
     "brands.oneplus": "OnePlus",
     "brands.rogphone": "ROG Phone",
-    "brands.honor": "Honor",
+    "brands.honor": "HONOR / 荣耀",
     "brands.realme": "Realme",
+    "price.updating": "价格更新中！",
+    "product.noReviews": "暂无已验证评价",
+    "product.priceSource": "价格来源",
+    "product.verifiedNote": "实测说明",
+    "product.outOfStock": "暂时缺货",
+    "brandPage.back": "← 返回品牌列表",
+    "brandPage.allSeries": "全部系列",
+    "brandPage.notFound": "未找到该品牌。",
+    "brandPage.pageTitle": "{brand} | Thanh Wind",
     "pages.generic": "信息",
     "theme.toggle": "切换浅色或深色模式",
     "theme.toDark": "切换到深色模式",
@@ -564,6 +596,8 @@ const TRANSLATIONS = {
     "filters.googleSeriesAll": "全部",
     "filters.oneplusSeriesGroup": "筛选 OnePlus 系列",
     "filters.oneplusSeriesAll": "全部",
+    "filters.honorSeriesGroup": "筛选荣耀系列",
+    "filters.honorSeriesAll": "全部系列",
     "filters.realmeSeriesGroup": "筛选 Realme 系列",
     "filters.realmeSeriesAll": "全部",
     "filters.sort": "排序：",
@@ -1593,6 +1627,7 @@ const PRODUCT_COLOR_TRANSLATIONS = {
     "Xanh lá": "Green",
     "Xanh Đen": "Blue Black",
     "Xanh đen": "Blue Black",
+    "Mặc định": "Default",
   },
   zh: {
     "Titan Tự Nhiên": "原色钛金属",
@@ -1685,6 +1720,7 @@ const PRODUCT_COLOR_TRANSLATIONS = {
     "Xanh lá": "绿色",
     "Xanh Đen": "蓝黑色",
     "Xanh đen": "蓝黑色",
+    "Mặc định": "默认",
   },
 };
 
@@ -1804,6 +1840,30 @@ const PRODUCT_BADGE_TRANSLATIONS = {
 
 const PRODUCT_TERM_TRANSLATIONS = {
   en: {
+    "Nguồn giá:": "Price source:",
+    "Đánh giá:": "Note:",
+    "Lưu ý:": "Note:",
+    "Phiên bản giới hạn": "Limited Edition",
+    "Hai phiên bản": "Two variants",
+    "Phiên bản 5G màu Vàng Gold": "5G Gold Edition",
+    "Phiên bản": "Variant",
+    "Hỗ trợ kết nối 5G": "5G connectivity",
+    "Flagship gập siêu mỏng": "Ultra-thin foldable flagship",
+    "zoom tốt hơn Fold 7": "better zoom than Fold 7",
+    "Thiết kế gập ngoài thời trang": "Stylish outward-fold design",
+    "Màn hình OLED gập": "Foldable OLED display",
+    "hơi nóng khi chơi game lâu": "may run warm during long gaming",
+    "chơi game vỏ mát": "cool gaming shell",
+    "Thiết kế cụm camera ngang đặc trưng": "Signature horizontal camera bar",
+    "Thiết kế viên thuốc màn hình trước": "Pill-shaped front cutout",
+    "Dòng pin siêu bền": "Ultra-endurance battery series",
+    "Dòng pin lớn": "Large battery series",
+    "X Series bền bỉ": "Durable X Series",
+    "Dòng Honor Play phổ thông": "Entry-level Honor Play series",
+    "Màu xanh ngọc nổi bật": "Vibrant jade green",
+    "Pin siêu khủng": "Massive battery",
+    "LTPS phẳng": "Flat LTPS",
+    "quạt tản nhiệt": "cooling fan",
     "tản nhiệt buồng hơi": "vapor chamber cooling",
     "khung nhôm nguyên khối": "unibody aluminum frame",
     "pin dung lượng lớn": "large-capacity battery",
@@ -1927,6 +1987,30 @@ const PRODUCT_TERM_TRANSLATIONS = {
     "sạc ngược": "反向充电",
     "sạc nhánh": "旁路供电",
     "quạt tản nhiệt chủ động": "主动散热风扇",
+    "Nguồn giá:": "价格来源：",
+    "Đánh giá:": "实测：",
+    "Lưu ý:": "提示：",
+    "Phiên bản giới hạn": "限定版",
+    "Hai phiên bản": "两个版本",
+    "Phiên bản 5G màu Vàng Gold": "5G 金色版",
+    "Phiên bản": "版本",
+    "Hỗ trợ kết nối 5G": "支持 5G 网络",
+    "Flagship gập siêu mỏng": "超薄折叠旗舰",
+    "zoom tốt hơn Fold 7": "变焦优于 Fold 7",
+    "Thiết kế gập ngoài thời trang": "时尚外折设计",
+    "Màn hình OLED gập": "OLED 折叠屏",
+    "hơi nóng khi chơi game lâu": "长时间游戏可能略热",
+    "chơi game vỏ mát": "游戏机身清凉",
+    "Thiết kế cụm camera ngang đặc trưng": "标志性横向镜头模组",
+    "Thiết kế viên thuốc màn hình trước": "前置药丸挖孔设计",
+    "Dòng pin siêu bền": "超长续航系列",
+    "Dòng pin lớn": "大电池系列",
+    "X Series bền bỉ": "耐用 X 系列",
+    "Dòng Honor Play phổ thông": "Honor Play 入门系列",
+    "Màu xanh ngọc nổi bật": "醒目玉绿色",
+    "Pin siêu khủng": "超大电池",
+    "LTPS phẳng": "直屏 LTPS",
+    "quạt tản nhiệt": "散热风扇",
     "màn hình trong gập": "折叠内屏",
     "màn hình ngoài": "外屏",
     "chống rung OIS": "OIS 光学防抖",
@@ -2565,7 +2649,9 @@ function closeTransientLayers(except = "") {
 }
 
 function applyTranslations() {
-  const siteTitle = t("site.title");
+  const siteTitle = isBrandPageMode() && selectedBrand && selectedBrand !== "ALL"
+    ? t("brandPage.pageTitle", { brand: getBrandDisplayName(selectedBrand) })
+    : t("site.title");
   if (siteTitle) document.title = siteTitle;
   const metaDesc = document.querySelector('meta[name="description"]');
   const descText = t("site.description");
@@ -2640,6 +2726,9 @@ function setLanguage(language) {
   applyTranslations();
   renderBrandButtons();
   renderMobileDrawerBrands();
+  if (isBrandPageMode()) {
+    renderBrandPageHeader();
+  }
   renderProducts();
   renderFeaturedStage();
   syncMobileBottomNav();
@@ -2732,10 +2821,25 @@ function normalizeBrand(brand) {
   if (b === "xiaomi") return "Xiaomi";
   if (b === "vivo") return "vivo";
   if (b === "oppo") return "OPPO";
-  if (b === "google" || b === "google pixel" || b === "pixel") return "Google";
-  if (b === "oneplus" || b === "one plus" || b === "1+") return "OnePlus";
+  if (
+    b === "google" ||
+    b === "google pixel" ||
+    b === "google-pixel" ||
+    b === "pixel"
+  ) {
+    return "Google";
+  }
+  if (
+    b === "oneplus" ||
+    b === "one plus" ||
+    b === "one-plus" ||
+    b === "1+"
+  ) {
+    return "OnePlus";
+  }
   if (
     b === "rog phone" ||
+    b === "rog-phone" ||
     b === "rogphone" ||
     b === "rog" ||
     b === "asus" ||
@@ -2746,6 +2850,36 @@ function normalizeBrand(brand) {
   if (b === "honor") return "Honor";
   if (b === "realme") return "Realme";
   return "";
+}
+
+const BRAND_SLUG_MAP = {
+  Apple: "apple",
+  Samsung: "samsung",
+  Xiaomi: "xiaomi",
+  vivo: "vivo",
+  OPPO: "oppo",
+  Google: "google",
+  OnePlus: "oneplus",
+  "ROG Phone": "rog-phone",
+  Honor: "honor",
+  Realme: "realme",
+};
+
+function getBrandSlug(brand) {
+  const norm = normalizeBrand(brand);
+  return BRAND_SLUG_MAP[norm] || String(brand || "").trim().toLowerCase().replace(/\s+/g, "-");
+}
+
+function isBrandPageMode() {
+  return document.body?.dataset?.page === "brand";
+}
+
+function navigateToBrandPage(brand) {
+  const norm = normalizeBrand(brand);
+  if (!norm) return;
+  const slug = getBrandSlug(norm);
+  const url = `brand.html?brand=${encodeURIComponent(slug)}`;
+  window.location.href = url;
 }
 
 // Ảnh dự phòng nếu tệp ảnh chưa tồn tại
@@ -2827,8 +2961,6 @@ function getBrandDisplayName(brand) {
   return norm || brand;
 }
 
-const PRICE_UPDATING_LABEL = "đang cập nhật!";
-
 function parseNumericPrice(price) {
   if (price === null || price === undefined) return null;
   const raw = String(price).trim().toLowerCase();
@@ -2838,7 +2970,9 @@ function parseNumericPrice(price) {
     raw.includes("liên hệ") ||
     raw.includes("lien he") ||
     raw.includes("contact") ||
-    raw.includes("đang cập nhật")
+    raw.includes("đang cập nhật") ||
+    raw.includes("price updating") ||
+    raw.includes("价格更新中")
   ) {
     return null;
   }
@@ -2851,7 +2985,7 @@ function parseNumericPrice(price) {
 
 function formatProductPrice(price) {
   const vndAmount = parseNumericPrice(price);
-  if (vndAmount === null) return PRICE_UPDATING_LABEL;
+  if (vndAmount === null) return t("price.updating");
 
   if (currentLanguage === "vi") {
     return `${new Intl.NumberFormat("vi-VN").format(vndAmount)}đ`;
@@ -3402,6 +3536,7 @@ function resetAllSeriesFilters() {
   selectedVivoSeries = "all";
   selectedGoogleSeries = "all";
   selectedOnePlusSeries = "all";
+  selectedHonorSeries = "all";
   selectedRealmeSeries = "all";
 }
 
@@ -3435,40 +3570,49 @@ function renderMobileDrawerBrands() {
 }
 
 function selectBrandWithNotice(brand, options = {}) {
-  const { scrollToPhones = false } = options;
   const targetBrand =
     String(brand || "").toUpperCase() === "ALL"
       ? "ALL"
       : normalizeBrand(brand) || "ALL";
 
-  if (searchDebounceTimer !== null) {
-    window.clearTimeout(searchDebounceTimer);
-    searchDebounceTimer = null;
+  if (targetBrand === "ALL") {
+    if (isBrandPageMode()) {
+      window.location.href = "index.html#dien-thoai";
+      return;
+    }
+    if (searchDebounceTimer !== null) {
+      window.clearTimeout(searchDebounceTimer);
+      searchDebounceTimer = null;
+    }
+    searchQuery = "";
+    const searchInput = document.getElementById("search-input");
+    if (searchInput) searchInput.value = "";
+    resetAllSeriesFilters();
+    selectedBrand = "ALL";
+    if (currentView !== "phones") {
+      switchView("phones", false);
+    }
+    renderBrandButtons();
+    renderMobileDrawerBrands();
+    renderProducts();
+    syncMobileBottomNav();
+    return;
   }
-  searchQuery = "";
-  const searchInput = document.getElementById("search-input");
-  if (searchInput) searchInput.value = "";
-  resetAllSeriesFilters();
-  selectedBrand = targetBrand;
 
-  if (currentView !== "phones") {
-    switchView("phones", false);
+  // On dedicated brand page for the same brand, just refresh in place without scrolling
+  if (
+    isBrandPageMode() &&
+    normalizeBrand(selectedBrand) === targetBrand &&
+    options.forceNavigate !== true
+  ) {
+    renderBrandPageHeader();
+    renderBrandButtons();
+    renderProducts();
+    return;
   }
 
-  renderBrandButtons();
-  renderMobileDrawerBrands();
-  renderProducts();
-  syncMobileBottomNav();
-
-  if (scrollToPhones) {
-    document
-      .getElementById("phones-section")
-      ?.scrollIntoView({ behavior: "smooth", block: "start" });
-  }
-
-  if (targetBrand !== "ALL") {
-    openPhonesNoticeModal();
-  }
+  // Navigate to dedicated brand page (no scrollIntoView!)
+  navigateToBrandPage(targetBrand);
 }
 
 let phonesNoticeCloseTimer = null;
@@ -3876,6 +4020,10 @@ function initHeaderControls() {
   if (homeLink) {
     homeLink.addEventListener("click", (event) => {
       event.preventDefault();
+      if (isBrandPageMode()) {
+        window.location.href = "index.html#trang-chu";
+        return;
+      }
       resetHomeView();
     });
   }
@@ -3895,7 +4043,7 @@ function initHeaderControls() {
       if (quickBrand instanceof HTMLElement) {
         const brand = quickBrand.dataset.searchQuickBrand || "";
         closeSearch(() => {
-          selectBrandWithNotice(brand, { scrollToPhones: true });
+          navigateToBrandPage(brand);
         });
         return;
       }
@@ -3980,7 +4128,7 @@ function initHeaderControls() {
   document.querySelectorAll("[data-brand-link]").forEach((link) => {
     link.addEventListener("click", () => {
       closeTransientLayers();
-      selectBrandWithNotice(link.dataset.brandLink, { scrollToPhones: true });
+      navigateToBrandPage(link.dataset.brandLink);
     });
   });
 
@@ -4000,7 +4148,7 @@ function initHeaderControls() {
       if (!(brandBtn instanceof HTMLElement)) return;
       const brand = brandBtn.dataset.mobileBrand || "";
       closeMobileMenu(() => {
-        selectBrandWithNotice(brand, { scrollToPhones: true });
+        navigateToBrandPage(brand);
       });
     });
 
@@ -4018,6 +4166,16 @@ function initHeaderControls() {
         event.preventDefault();
         const view = link.dataset.mobileViewLink;
         closeMobileMenu(() => {
+          if (isBrandPageMode()) {
+            const targetHash =
+              view === "phones"
+                ? "#dien-thoai"
+                : view === "news"
+                  ? "#tin-tuc"
+                  : "#trang-chu";
+            window.location.href = `index.html${targetHash}`;
+            return;
+          }
           if (view === "home") {
             resetHomeView();
           } else {
@@ -4034,7 +4192,7 @@ function initHeaderControls() {
       link.addEventListener("click", () => {
         const brand = link.dataset.mobileBrandLink;
         closeMobileMenu(() => {
-          selectBrandWithNotice(brand, { scrollToPhones: true });
+          navigateToBrandPage(brand);
         });
       });
     });
@@ -4055,6 +4213,16 @@ function initHeaderControls() {
       event.preventDefault();
       closeTransientLayers();
       const view = link.dataset.viewLink;
+      if (isBrandPageMode()) {
+        const targetHash =
+          view === "phones"
+            ? "#dien-thoai"
+            : view === "news"
+              ? "#tin-tuc"
+              : "#trang-chu";
+        window.location.href = `index.html${targetHash}`;
+        return;
+      }
       if (view === "home") {
         resetHomeView();
       } else {
@@ -4353,9 +4521,10 @@ function renderHero() {
   if (cta) {
     cta.onclick = () => {
       const targetBrand = heroSlides[heroIndex]?.brand;
-      switchView("phones", true);
       if (targetBrand) {
-        selectBrandWithNotice(targetBrand, { scrollToPhones: true });
+        navigateToBrandPage(targetBrand);
+      } else {
+        switchView("phones", true);
       }
     };
   }
@@ -4606,6 +4775,9 @@ function renderBrandButtons() {
   if (normalizeBrand(selectedBrand) !== "OnePlus") {
     selectedOnePlusSeries = "all";
   }
+  if (normalizeBrand(selectedBrand) !== "Honor") {
+    selectedHonorSeries = "all";
+  }
   if (normalizeBrand(selectedBrand) !== "Realme") {
     selectedRealmeSeries = "all";
   }
@@ -4671,12 +4843,17 @@ function renderBrandButtons() {
   renderVivoSeriesButtons();
   renderGoogleSeriesButtons();
   renderOnePlusSeriesButtons();
+  renderHonorSeriesButtons();
   renderRealmeSeriesButtons();
 
   container.querySelectorAll(".brand-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       const brand = btn.dataset.brand || "ALL";
       if (brand === "ALL") {
+        if (isBrandPageMode()) {
+          window.location.href = "index.html#dien-thoai";
+          return;
+        }
         selectedBrand = "ALL";
         resetAllSeriesFilters();
         renderBrandButtons();
@@ -4684,10 +4861,51 @@ function renderBrandButtons() {
         renderProducts();
         syncMobileBottomNav();
       } else {
-        selectBrandWithNotice(brand, { scrollToPhones: false });
+        navigateToBrandPage(brand);
       }
     });
   });
+}
+
+function insertSeriesContainer(container, productGrid) {
+  const slot = document.getElementById("brand-series-slot");
+  if (slot) {
+    slot.appendChild(container);
+  } else if (productGrid) {
+    productGrid.parentNode.insertBefore(container, productGrid);
+  }
+}
+
+function renderBrandPageHeader() {
+  if (!isBrandPageMode()) return;
+  const brand = normalizeBrand(selectedBrand);
+  if (!brand) return;
+  const displayBrand = getBrandDisplayName(brand);
+  document.title = t("brandPage.pageTitle", { brand: displayBrand });
+
+  const logoWrap = document.getElementById("brand-page-logo");
+  const titleEl = document.getElementById("brand-page-title");
+  const countEl = document.getElementById("brand-page-count");
+  const noticeEl = document.getElementById("brand-page-notice");
+
+  if (logoWrap) {
+    const logoSrc = BRAND_LOGO_IMAGES[brand];
+    if (logoSrc) {
+      logoWrap.innerHTML = `<img src="${escapeHtml(logoSrc)}" alt="${escapeHtml(displayBrand)}" class="h-8 sm:h-10 w-auto max-w-[140px] object-contain block" />`;
+    } else {
+      logoWrap.innerHTML = getBrandLogo(brand);
+    }
+  }
+  if (titleEl) {
+    titleEl.textContent = displayBrand;
+  }
+  if (countEl) {
+    const filteredCount = getFilteredProducts().length;
+    countEl.textContent = t("phones.brandCount", { count: filteredCount });
+  }
+  if (noticeEl) {
+    noticeEl.textContent = t("phones.notice");
+  }
 }
 
 function renderSamsungSeriesButtons() {
@@ -4736,12 +4954,13 @@ function renderSamsungSeriesButtons() {
     })
     .join("");
 
-  productGrid.parentNode.insertBefore(container, productGrid);
+  insertSeriesContainer(container, productGrid);
   container.querySelectorAll("[data-samsung-series]").forEach((button) => {
     button.addEventListener("click", () => {
       selectedSamsungSeries = button.dataset.samsungSeries;
       renderSamsungSeriesButtons();
       renderProducts();
+      if (isBrandPageMode()) renderBrandPageHeader();
     });
   });
 }
@@ -4793,12 +5012,13 @@ function renderXiaomiSeriesButtons() {
     })
     .join("");
 
-  productGrid.parentNode.insertBefore(container, productGrid);
+  insertSeriesContainer(container, productGrid);
   container.querySelectorAll("[data-xiaomi-series]").forEach((button) => {
     button.addEventListener("click", () => {
       selectedXiaomiSeries = button.dataset.xiaomiSeries;
       renderXiaomiSeriesButtons();
       renderProducts();
+      if (isBrandPageMode()) renderBrandPageHeader();
     });
   });
 }
@@ -4850,12 +5070,13 @@ function renderOppoSeriesButtons() {
     })
     .join("");
 
-  productGrid.parentNode.insertBefore(container, productGrid);
+  insertSeriesContainer(container, productGrid);
   container.querySelectorAll("[data-oppo-series]").forEach((button) => {
     button.addEventListener("click", () => {
       selectedOppoSeries = button.dataset.oppoSeries;
       renderOppoSeriesButtons();
       renderProducts();
+      if (isBrandPageMode()) renderBrandPageHeader();
     });
   });
 }
@@ -4906,12 +5127,13 @@ function renderVivoSeriesButtons() {
     })
     .join("");
 
-  productGrid.parentNode.insertBefore(container, productGrid);
+  insertSeriesContainer(container, productGrid);
   container.querySelectorAll("[data-vivo-series]").forEach((button) => {
     button.addEventListener("click", () => {
       selectedVivoSeries = button.dataset.vivoSeries;
       renderVivoSeriesButtons();
       renderProducts();
+      if (isBrandPageMode()) renderBrandPageHeader();
     });
   });
 }
@@ -4962,12 +5184,13 @@ function renderGoogleSeriesButtons() {
     })
     .join("");
 
-  productGrid.parentNode.insertBefore(container, productGrid);
+  insertSeriesContainer(container, productGrid);
   container.querySelectorAll("[data-google-series]").forEach((button) => {
     button.addEventListener("click", () => {
       selectedGoogleSeries = button.dataset.googleSeries;
       renderGoogleSeriesButtons();
       renderProducts();
+      if (isBrandPageMode()) renderBrandPageHeader();
     });
   });
 }
@@ -5019,13 +5242,77 @@ function renderOnePlusSeriesButtons() {
     })
     .join("");
 
-  productGrid.parentNode.insertBefore(container, productGrid);
+  insertSeriesContainer(container, productGrid);
   container.querySelectorAll("[data-oneplus-series]").forEach((button) => {
     button.addEventListener("click", () => {
       selectedOnePlusSeries = button.dataset.oneplusSeries;
       renderOnePlusSeriesButtons();
-  renderRealmeSeriesButtons();
       renderProducts();
+      if (isBrandPageMode()) renderBrandPageHeader();
+    });
+  });
+}
+
+function renderHonorSeriesButtons() {
+  const productGrid = document.getElementById("product-grid");
+  const slot = document.getElementById("brand-series-slot");
+  let container = document.getElementById("honor-series-filters");
+
+  if (normalizeBrand(selectedBrand) !== "Honor") {
+    container?.remove();
+    return;
+  }
+
+  if (!productGrid && !slot) return;
+
+  if (!container) {
+    container = document.createElement("div");
+    container.id = "honor-series-filters";
+    container.className = "flex flex-wrap items-center gap-2";
+    container.setAttribute("role", "group");
+  }
+  container.setAttribute("aria-label", t("filters.honorSeriesGroup"));
+
+  const seriesOptions = [
+    { value: "all", label: t("filters.honorSeriesAll") },
+    { value: "Magic Series", label: "Magic Series" },
+    { value: "Number Series", label: "Number Series" },
+    { value: "Win, GT & Power Series", label: "Win, GT & Power Series" },
+    { value: "X Series", label: "X Series" },
+    { value: "Play Series", label: "Play Series" },
+  ];
+  const baseClasses =
+    "inline-flex min-h-8 items-center justify-center rounded-full border px-3 py-1 text-xs font-semibold transition-colors whitespace-nowrap";
+  const activeClasses =
+    "border-blue-600 bg-blue-600 text-white shadow-sm";
+  const inactiveClasses =
+    "border-slate-200 bg-white/70 text-slate-700 hover:border-blue-300 hover:bg-blue-50 dark:border-blue-500/25 dark:bg-slate-900/70 dark:text-slate-200 dark:hover:border-blue-400";
+
+  container.innerHTML = seriesOptions
+    .map(({ value, label }) => {
+      const isActive = selectedHonorSeries === value;
+      return `
+        <button
+          type="button"
+          data-honor-series="${escapeHtml(value)}"
+          aria-pressed="${isActive}"
+          class="${baseClasses} ${isActive ? activeClasses : inactiveClasses}"
+        >${escapeHtml(label)}</button>
+      `;
+    })
+    .join("");
+
+  if (slot) {
+    slot.appendChild(container);
+  } else if (productGrid) {
+    productGrid.parentNode.insertBefore(container, productGrid);
+  }
+  container.querySelectorAll("[data-honor-series]").forEach((button) => {
+    button.addEventListener("click", () => {
+      selectedHonorSeries = button.dataset.honorSeries;
+      renderHonorSeriesButtons();
+      renderProducts();
+      if (isBrandPageMode()) renderBrandPageHeader();
     });
   });
 }
@@ -5077,12 +5364,13 @@ function renderRealmeSeriesButtons() {
     })
     .join("");
 
-  productGrid.parentNode.insertBefore(container, productGrid);
+  insertSeriesContainer(container, productGrid);
   container.querySelectorAll("[data-realme-series]").forEach((button) => {
     button.addEventListener("click", () => {
       selectedRealmeSeries = button.dataset.realmeSeries;
       renderRealmeSeriesButtons();
       renderProducts();
+      if (isBrandPageMode()) renderBrandPageHeader();
     });
   });
 }
@@ -5141,6 +5429,13 @@ function getFilteredProducts() {
   }
 
   if (
+    normalizeBrand(selectedBrand) === "Honor" &&
+    selectedHonorSeries !== "all"
+  ) {
+    list = list.filter((p) => p.series === selectedHonorSeries);
+  }
+
+  if (
     normalizeBrand(selectedBrand) === "Realme" &&
     selectedRealmeSeries !== "all"
   ) {
@@ -5191,18 +5486,27 @@ function renderProductCardHtml(product, index) {
   const displayBrand = getBrandDisplayName(product.brand);
   const hasBrandLogoImage = Boolean(normBrand && BRAND_LOGO_IMAGES[normBrand]);
   const delayMs = Math.min(index, 11) * 40;
+  const visibleHighlights = (product.highlights || []).filter(
+    (tag) => !/^nguồn giá\s*:/i.test(String(tag || "").trim()),
+  );
+  const numericPrice = parseNumericPrice(currentVariant.price);
+  const hasVerifiedRating =
+    typeof product.rating === "number" &&
+    Number.isFinite(product.rating) &&
+    product.rating > 0;
+  const priceSourceText = product.priceSource ? String(product.priceSource).trim() : "";
 
   return `
     <article
       data-product-id="${escapeHtml(String(product.id))}"
       tabindex="-1"
       style="animation-delay: ${delayMs}ms"
-      class="lg-glass lg-glass--card product-card animate-card opacity-0 group cursor-pointer p-4 hover:-translate-y-1.5 active:scale-[0.98] transition-all duration-300 flex flex-col justify-between"
+      class="lg-glass lg-glass--card product-card animate-card opacity-0 group cursor-pointer p-3 sm:p-4 hover:-translate-y-1.5 active:scale-[0.98] transition-all duration-300 flex flex-col h-full min-w-0"
     >
-      <div>
+      <div class="product-card-top min-w-0">
         <!-- Nhãn nổi bật & Logo hãng đơn lẻ (không lặp tên hãng) -->
-        <div class="flex items-center justify-between gap-2 mb-3">
-          <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-blue-50 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300">
+        <div class="flex items-center justify-between gap-1.5 sm:gap-2 mb-2 sm:mb-3 min-w-0">
+          <span class="product-card-badge px-2 py-0.5 rounded-md text-[10px] sm:text-[11px] font-bold bg-blue-50 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300 truncate max-w-[68%]">
             ${escapeHtml(
               translateProductText(product.badge || t("product.official")),
             )}
@@ -5212,7 +5516,7 @@ function renderProductCardHtml(product, index) {
             data-brand-select="${escapeHtml(normBrand || product.brand)}"
             aria-label="${escapeHtml(displayBrand)}"
             title="${escapeHtml(displayBrand)}"
-            class="product-card-brand-btn"
+            class="product-card-brand-btn shrink-0"
           >
             ${
               hasBrandLogoImage
@@ -5222,12 +5526,12 @@ function renderProductCardHtml(product, index) {
           </button>
         </div>
 
-        <!-- Khung ảnh sản phẩm responsive -->
+        <!-- Khung ảnh sản phẩm responsive (1:1 trên mobile) -->
         <div
           class="product-card-image-wrap w-full rounded-2xl bg-white border border-slate-100 dark:border-blue-500/20 flex items-center justify-center cursor-pointer"
         >
           <img
-            src="${product.image}"
+            src="${escapeHtml(product.image)}"
             alt="${escapeHtml(product.name)}"
             loading="lazy"
             decoding="async"
@@ -5237,11 +5541,12 @@ function renderProductCardHtml(product, index) {
         </div>
 
         <!-- Điểm nhấn thông số -->
-        <div class="flex flex-wrap gap-1.5 mt-3">
-          ${(product.highlights || [])
+        <div class="product-card-highlights flex flex-wrap gap-1 sm:gap-1.5 mt-2 sm:mt-3">
+          ${visibleHighlights
+            .slice(0, 2)
             .map(
               (tag) => `
-              <span class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-100 text-slate-800 dark:bg-slate-900 dark:text-slate-200 border border-slate-200/70 dark:border-blue-500/20">
+              <span class="product-card-tag px-1.5 sm:px-2 py-0.5 rounded-md text-[10px] sm:text-[11px] font-medium bg-slate-100 text-slate-800 dark:bg-slate-900 dark:text-slate-200 border border-slate-200/70 dark:border-blue-500/20">
                 ${escapeHtml(translateProductText(tag))}
               </span>
             `,
@@ -5249,15 +5554,15 @@ function renderProductCardHtml(product, index) {
             .join("")}
         </div>
 
-        <!-- Tên điện thoại -->
+        <!-- Tên điện thoại (tối đa 2 dòng gọn gàng) -->
         <h3
-          class="mt-2.5 font-extrabold text-base text-black dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors line-clamp-1 cursor-pointer"
+          class="product-card-title mt-2 sm:mt-2.5 font-extrabold text-[13.5px] sm:text-base leading-snug text-black dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors line-clamp-2 cursor-pointer"
           title="${escapeHtml(product.name)}"
         >
           ${escapeHtml(product.name)}
         </h3>
 
-        <div class="product-color-swatches mt-2" aria-label="${escapeHtml(t("product.colors"))}">
+        <div class="product-color-swatches mt-1.5 sm:mt-2" aria-label="${escapeHtml(t("product.colors"))}">
           ${getProductColors(product)
             .map(
               (color) => `
@@ -5273,7 +5578,7 @@ function renderProductCardHtml(product, index) {
         </div>
 
         <!-- Nút chọn dung lượng bộ nhớ -->
-        <div class="flex flex-wrap gap-1.5 mt-2.5">
+        <div class="flex flex-wrap gap-1 sm:gap-1.5 mt-2">
           ${(product.variants || [])
             .map((v, idx) => {
               const isSelected = idx === activeIdx;
@@ -5284,7 +5589,7 @@ function renderProductCardHtml(product, index) {
                 <button
                   type="button"
                   onclick="selectVariant('${escapeHtml(String(product.id))}', ${idx})"
-                  class="px-2.5 py-1 rounded-lg text-xs font-bold border transition-all duration-200 active:scale-90 cursor-pointer ${vClass}"
+                  class="product-card-variant px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg text-[10px] sm:text-xs font-bold border transition-all duration-200 active:scale-90 cursor-pointer ${vClass}"
                 >
                   ${escapeHtml(v.storage)}
                 </button>
@@ -5294,15 +5599,20 @@ function renderProductCardHtml(product, index) {
         </div>
       </div>
 
-      <!-- Giá tham khảo & Đánh giá -->
-      <div class="mt-4 pt-3 border-t border-slate-100 dark:border-blue-500/15">
-        <div class="${parseNumericPrice(currentVariant.price) === null ? "price-updating-badge" : "text-lg font-extrabold text-red-600 dark:text-rose-400 leading-tight"}">
+      <!-- Giá tham khảo & Đánh giá (ghim đáy để các thẻ thẳng hàng) -->
+      <div class="product-card-footer mt-auto pt-2.5 sm:pt-3 border-t border-slate-100 dark:border-blue-500/15">
+        <div class="${numericPrice === null ? "price-updating-badge" : "product-card-price text-sm sm:text-lg font-extrabold text-red-600 dark:text-rose-400 leading-tight"}">
           ${escapeHtml(formatProductPrice(currentVariant.price))}
         </div>
-        <div class="flex items-center gap-2 mt-0.5 min-h-[20px]">
+        ${
+          priceSourceText
+            ? `<p class="product-price-source" title="${escapeHtml(t("product.priceSource"))}: ${escapeHtml(priceSourceText)}">${escapeHtml(t("product.priceSource"))}: ${escapeHtml(priceSourceText)}</p>`
+            : ""
+        }
+        <div class="flex items-center gap-1.5 sm:gap-2 mt-0.5 min-h-[16px]">
           ${
             currentVariant.oldPrice && parseNumericPrice(currentVariant.oldPrice) !== null
-              ? `<span class="text-xs text-slate-400 line-through">${escapeHtml(formatProductPrice(currentVariant.oldPrice))}</span>`
+              ? `<span class="text-[10px] sm:text-xs text-slate-400 line-through">${escapeHtml(formatProductPrice(currentVariant.oldPrice))}</span>`
               : ""
           }
           ${
@@ -5312,15 +5622,16 @@ function renderProductCardHtml(product, index) {
           }
         </div>
 
-        <div class="flex items-center justify-between mt-3 text-xs">
-          <span class="font-semibold text-amber-500">
-            ★ ${product.rating || 4.9}
-            <span class="text-slate-500 dark:text-slate-400 font-normal">(${escapeHtml(product.sold || "1,0k")})</span>
-          </span>
+        <div class="product-card-meta-row flex flex-wrap items-center justify-between gap-x-2 gap-y-1 mt-2 sm:mt-3 text-[10.5px] sm:text-xs">
+          ${
+            hasVerifiedRating
+              ? `<span class="font-semibold text-amber-500">★ ${escapeHtml(String(product.rating))}${product.sold ? ` <span class="text-slate-500 dark:text-slate-400 font-normal">(${escapeHtml(product.sold)})</span>` : ""}</span>`
+              : `<span class="product-no-review">${escapeHtml(t("product.noReviews"))}</span>`
+          }
           <button
             type="button"
             onclick="openDetailModal('${escapeHtml(String(product.id))}')"
-            class="font-bold text-blue-600 dark:text-blue-400 hover:underline cursor-pointer"
+            class="product-card-spec-btn font-bold text-blue-600 dark:text-blue-400 hover:underline cursor-pointer whitespace-nowrap"
           >
             ${escapeHtml(t("product.specs"))}
           </button>
@@ -5347,6 +5658,7 @@ function renderProducts() {
   }
 
   const shouldGroupByBrand =
+    !isBrandPageMode() &&
     selectedBrand === "ALL" &&
     !searchQuery.trim() &&
     (selectedSort === "featured" || selectedSort === "DEFAULT");
@@ -5398,7 +5710,7 @@ function renderProducts() {
       event.stopPropagation();
       const brand = btn.dataset.brandSelect;
       if (brand) {
-        selectBrandWithNotice(brand, { scrollToPhones: false });
+        navigateToBrandPage(brand);
       }
     });
   });
@@ -6036,7 +6348,33 @@ window.openDetailModal = function (productId, resetScroll = true, preserveTab = 
     }
   }
   if (modalPriceNote) {
-    modalPriceNote.textContent = t("modal.priceNote");
+    const sourceText = product.priceSource
+      ? `${t("product.priceSource")}: ${product.priceSource} • `
+      : "";
+    modalPriceNote.textContent = `${sourceText}${t("modal.priceNote")}`;
+  }
+
+  let verifiedNoteEl = document.getElementById("modal-verified-note");
+  const noteObj = product.verifiedNote;
+  const noteText =
+    noteObj && typeof noteObj === "object"
+      ? noteObj[currentLanguage] || noteObj.vi || noteObj.en || ""
+      : typeof noteObj === "string"
+        ? noteObj
+        : "";
+  const priceBox = modalPriceNote?.closest(".detail-modal-price-box");
+  if (noteText && priceBox) {
+    if (!verifiedNoteEl) {
+      verifiedNoteEl = document.createElement("p");
+      verifiedNoteEl.id = "modal-verified-note";
+      verifiedNoteEl.className = "modal-verified-note";
+      priceBox.appendChild(verifiedNoteEl);
+    }
+    verifiedNoteEl.textContent = noteText;
+    verifiedNoteEl.classList.remove("hidden");
+  } else if (verifiedNoteEl) {
+    verifiedNoteEl.textContent = "";
+    verifiedNoteEl.classList.add("hidden");
   }
 
   renderDetailTabsNav();
@@ -6547,13 +6885,25 @@ async function initApp() {
   initPwaInstallControls();
   initWebttCookieModal();
   registerPwaServiceWorker();
-  const initialRoute = readViewFromLocation();
-  switchView(
-    initialRoute.view,
-    initialRoute.view !== "home",
-    initialRoute.blankTitle,
-    initialRoute.known ? "replace" : "none",
-  );
+  if (isBrandPageMode()) {
+    window.scrollTo(0, 0);
+    const params = new URLSearchParams(window.location.search);
+    const requestedBrand = normalizeBrand(params.get("brand") || "");
+    if (!requestedBrand || !ALLOWED_BRANDS.includes(requestedBrand)) {
+      window.location.replace("index.html#dien-thoai");
+      return;
+    }
+    selectedBrand = requestedBrand;
+    currentView = "phones";
+  } else {
+    const initialRoute = readViewFromLocation();
+    switchView(
+      initialRoute.view,
+      initialRoute.view !== "home",
+      initialRoute.blankTitle,
+      initialRoute.known ? "replace" : "none",
+    );
+  }
   initHeroSwipe();
   initModalEvents();
   initAppEnhancements();
@@ -6590,11 +6940,18 @@ async function initApp() {
 
     renderBrandButtons();
     renderMobileDrawerBrands();
-    initFeaturedShowcase();
-    renderProducts();
-    renderSearchSuggestions(searchInput?.value || "");
-    switchView(currentView, false, currentBlankTitle, "none");
-    syncNewsGridIfEmpty();
+    if (isBrandPageMode()) {
+      renderBrandPageHeader();
+      renderProducts();
+      renderSearchSuggestions(searchInput?.value || "");
+      window.scrollTo(0, 0);
+    } else {
+      initFeaturedShowcase();
+      renderProducts();
+      renderSearchSuggestions(searchInput?.value || "");
+      switchView(currentView, false, currentBlankTitle, "none");
+      syncNewsGridIfEmpty();
+    }
   } catch (err) {
     console.error(err);
     const grid = document.getElementById("product-grid");
@@ -6850,11 +7207,22 @@ function initAppEnhancements() {
       "a[data-view-link], a[data-mobile-view-link], #home-brand-link",
     );
     if (!link) return;
-    event.preventDefault();
     const targetView =
       link.id === "home-brand-link"
         ? "home"
         : link.dataset.viewLink || link.dataset.mobileViewLink || "home";
+    if (isBrandPageMode()) {
+      event.preventDefault();
+      const targetHash =
+        targetView === "phones"
+          ? "#dien-thoai"
+          : targetView === "news"
+            ? "#tin-tuc"
+            : "#trang-chu";
+      window.location.href = `index.html${targetHash}`;
+      return;
+    }
+    event.preventDefault();
     const menuPanel = document.getElementById("mobile-menu-panel");
     if (menuPanel && !menuPanel.classList.contains("hidden")) {
       document.getElementById("mobile-menu-close")?.click();
@@ -7119,6 +7487,16 @@ window.WebTTBridge = {
   },
   navigateView(targetView) {
     closeTransientLayers();
+    if (isBrandPageMode()) {
+      if (targetView === "home") {
+        window.location.href = "index.html#trang-chu";
+      } else if (targetView === "phones") {
+        window.location.href = "index.html#dien-thoai";
+      } else if (targetView === "news") {
+        window.location.href = "index.html#tin-tuc";
+      }
+      return;
+    }
     if (targetView === "home") {
       selectedBrand = "ALL";
       resetAllSeriesFilters();
@@ -7197,7 +7575,7 @@ window.WebTTBridge = {
   },
   selectBrand(brand) {
     closeTransientLayers();
-    selectBrandWithNotice(brand, { scrollToPhones: true });
+    navigateToBrandPage(brand);
   },
   commitSearchToPhones(rawQuery) {
     const q = String(rawQuery || "").trim();

@@ -108,16 +108,16 @@
   };
 
   const MENU_BRANDS = [
-    { brand: "Apple", label: "iPhone", logo: "assets/brands/apple-iphone.png" },
-    { brand: "Samsung", label: "Samsung", logo: "assets/brands/samsung.png" },
-    { brand: "Xiaomi", label: "Xiaomi", logo: "assets/brands/xiaomi.png" },
-    { brand: "vivo", label: "vivo", logo: "assets/brands/vivo.png" },
-    { brand: "OPPO", label: "OPPO", logo: "assets/brands/oppo.png" },
-    { brand: "Google", label: "Pixel", logo: "assets/brands/google-pixel.webp" },
-    { brand: "OnePlus", label: "OnePlus", logo: "assets/brands/one-plus.jpg" },
-    { brand: "ROG Phone", label: "ROG Phone", logo: "assets/brands/rogphone.jpg" },
-    { brand: "Honor", label: "Honor", logo: "assets/brands/honor.png" },
-    { brand: "Realme", label: "Realme", logo: "assets/brands/realme.jpg" },
+    { brand: "Apple", slug: "apple", label: "iPhone", logo: "assets/brands/apple-iphone.png" },
+    { brand: "Samsung", slug: "samsung", label: "Samsung", logo: "assets/brands/samsung.png" },
+    { brand: "Xiaomi", slug: "xiaomi", label: "Xiaomi", logo: "assets/brands/xiaomi.png" },
+    { brand: "vivo", slug: "vivo", label: "vivo", logo: "assets/brands/vivo.png" },
+    { brand: "OPPO", slug: "oppo", label: "OPPO", logo: "assets/brands/oppo.png" },
+    { brand: "Google", slug: "google", label: "Pixel", logo: "assets/brands/google-pixel.webp" },
+    { brand: "OnePlus", slug: "oneplus", label: "OnePlus", logo: "assets/brands/one-plus.jpg" },
+    { brand: "ROG Phone", slug: "rog-phone", label: "ROG Phone", logo: "assets/brands/rogphone.jpg" },
+    { brand: "Honor", slug: "honor", label: "Honor", logo: "assets/brands/honor.png" },
+    { brand: "Realme", slug: "realme", label: "Realme", logo: "assets/brands/realme.jpg" },
   ];
 
   const TAB_KEYS = ["home", "phones", "news", "search", "menu"];
@@ -924,7 +924,7 @@
     if (menuBrandsEl) {
       menuBrandsEl.innerHTML = MENU_BRANDS.map(
         (item) => `
-          <button type="button" class="lg27-menu-brand-chip" data-lg-brand="${escapeHtml(item.brand)}" aria-label="${escapeHtml(item.label)}">
+          <button type="button" class="lg27-menu-brand-chip" data-lg-brand="${escapeHtml(item.brand)}" data-lg-slug="${escapeHtml(item.slug)}" aria-label="${escapeHtml(item.label)}">
             <img src="${escapeHtml(item.logo)}" alt="" loading="lazy" decoding="async" class="lg27-menu-brand-logo" />
             <span class="lg27-menu-brand-name">${escapeHtml(item.label)}</span>
           </button>
@@ -936,12 +936,11 @@
             ? e.target.closest("[data-lg-brand]")
             : null;
         if (!btn) return;
+        const slug = btn.getAttribute("data-lg-slug");
         const brand = btn.getAttribute("data-lg-brand");
-        if (!brand) return;
+        if (!slug && !brand) return;
         closeMorphPopup();
-        currentRouteTab = "phones";
-        syncDockToActiveTab(false);
-        window.WebTTBridge?.selectBrand?.(brand);
+        window.location.href = `brand.html?brand=${encodeURIComponent(slug || brand.toLowerCase())}`;
       });
     }
 

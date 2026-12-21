@@ -7458,846 +7458,6 @@
     ]
   },
   {
-    "id": "honor-magic8-pro-5g",
-    "name": "Honor Magic8 Pro 5G",
-    "brand": "Honor",
-    "series": "Honor Magic",
-    "badge": "Mới 2026",
-    "image": "assets/images/phones/honor/honor-magic8-pro-5g.png",
-    "highlights": [
-      "6.71 inch LTPO OLED 120 Hz, 6000 nits",
-      "Snapdragon 8 Elite Gen 5 (3 nm), pin 7200 mAh"
-    ],
-    "rating": 5,
-    "sold": "1,5k",
-    "variants": [
-      {
-        "storage": "256 GB",
-        "price": 20190000,
-        "oldPrice": 21990000,
-        "discount": "-8%"
-      },
-      {
-        "storage": "512 GB",
-        "price": 22990000,
-        "discount": ""
-      },
-      {
-        "storage": "1 TB",
-        "price": 26490000,
-        "discount": ""
-      }
-    ],
-    "specs": {
-      "screen": "6.71 inch LTPO OLED 120 Hz, 6000 nits, Dolby Vision",
-      "camera": "50 MP OIS + 200 MP Tele tiềm vọng 3.7x OIS + 50 MP góc rộng, Selfie 50 MP + ToF 3D",
-      "chip": "Qualcomm Snapdragon 8 Elite Gen 5 (3 nm), RAM 12 GB / 16 GB",
-      "battery": "7200 mAh, sạc nhanh 100 W + không dây 80 W",
-      "os": "Android 16, MagicOS 10",
-      "chipset": "Qualcomm Snapdragon 8 Elite Gen 5 (3 nm)",
-      "ram": "12 GB / 16 GB LPDDR5X",
-      "storage": "256 GB / 512 GB / 1 TB UFS 4.0",
-      "sdCard": "Không hỗ trợ",
-      "rearCamera": [
-        "Chính 50 MP, OIS",
-        "Tele tiềm vọng 200 MP, zoom quang 3.7x, OIS",
-        "Góc siêu rộng 50 MP"
-      ],
-      "frontCamera": "50 MP + cảm biến ToF 3D",
-      "screenTech": "LTPO OLED, Dolby Vision, 6000 nits (peak)",
-      "screenSize": "6.71 inch",
-      "refreshRate": "120 Hz",
-      "batteryCapacity": "7200 mAh",
-      "chargingPort": "USB Type-C, OTG",
-      "chargingTech": [
-        "Sạc nhanh có dây 100 W",
-        "Sạc không dây 80 W"
-      ],
-      "waterResistance": "IP68 / IP69",
-      "network": "Hỗ trợ 5G"
-    },
-    "colors": [
-      {
-        "name": "Vàng Cát",
-        "hex": "#E5DAC6",
-        "image": "assets/images/phones/honor/honor-magic8-pro-5g.png"
-      }
-    ]
-  },
-  {
-    "id": "honor-700-pro-5g",
-    "name": "Honor 700 Pro 5G",
-    "brand": "Honor",
-    "series": "Honor Number",
-    "badge": "Màn hình phụ 1.72 inch",
-    "image": "assets/images/phones/honor/anh-thum-honor-700-pro.png",
-    "highlights": [
-      "6.57 inch AMOLED 1.5K 120 Hz, 8000 nits",
-      "Snapdragon 8 Gen 5 (3 nm), pin 9000 mAh"
-    ],
-    "rating": 4.9,
-    "sold": "1,1k",
-    "variants": [
-      {
-        "storage": "256 GB",
-        "price": 17840000,
-        "oldPrice": 19490000,
-        "discount": "-8%"
-      },
-      {
-        "storage": "512 GB",
-        "price": 19990000,
-        "discount": ""
-      }
-    ],
-    "specs": {
-      "screen": "6.57 inch AMOLED 1.5K 120 Hz (8000 nits) + màn hình phụ mặt lưng 1.72 inch",
-      "camera": "200 MP OIS + 50 MP Tele OIS + 12 MP góc rộng, Selfie 50 MP",
-      "chip": "Qualcomm Snapdragon 8 Gen 5 (3 nm), RAM 12 GB / 16 GB",
-      "battery": "9000 mAh, sạc nhanh 80 W + không dây 50 W",
-      "os": "MagicOS 11",
-      "chipset": "Qualcomm Snapdragon 8 Gen 5 (3 nm)",
-      "ram": "12 GB / 16 GB",
-      "storage": "256 GB / 512 GB",
-      "sdCard": "Không hỗ trợ",
-      "rearCamera": [
-        "Chính 200 MP, OIS",
-        "Tele 50 MP, OIS",
-        "Góc siêu rộng 12 MP"
-      ],
-      "frontCamera": "50 MP",
-      "screenTech": "AMOLED 1.5K, 8000 nits + màn phụ mặt lưng 1.72 inch",
-      "screenSize": "6.57 inch",
-      "refreshRate": "120 Hz",
-      "batteryCapacity": "9000 mAh",
-      "chargingPort": "USB Type-C, OTG",
-      "chargingTech": [
-        "Sạc nhanh có dây 80 W",
-        "Sạc không dây 50 W"
-      ],
-      "waterResistance": "IP68 / IP69K",
-      "network": "Hỗ trợ 5G"
-    },
-    "colors": [
-      {
-        "name": "Trắng Sáng",
-        "hex": "#EDF2F7",
-        "image": "assets/images/phones/honor/anh-thum-honor-700-pro.png"
-      }
-    ]
-  },
-  {
-    "id": "honor-magic8-5g",
-    "name": "Honor Magic8 5G",
-    "brand": "Honor",
-    "series": "Honor Magic",
-    "badge": "Snapdragon 8 Elite Gen 5",
-    "image": "assets/images/phones/honor/honor-magic8-5g.png",
-    "highlights": [
-      "6.58 inch LTPO OLED 120 Hz, 6000 nits",
-      "Snapdragon 8 Elite Gen 5 (3 nm), pin 7000 mAh"
-    ],
-    "rating": 4.9,
-    "sold": "1,3k",
-    "variants": [
-      {
-        "storage": "256 GB",
-        "price": 16190000,
-        "oldPrice": 17490000,
-        "discount": "-7%"
-      },
-      {
-        "storage": "512 GB",
-        "price": 18490000,
-        "discount": ""
-      }
-    ],
-    "specs": {
-      "screen": "6.58 inch LTPO OLED 120 Hz, 6000 nits, Dolby Vision",
-      "camera": "50 MP OIS + 64 MP Tele + 50 MP góc rộng, Selfie 50 MP",
-      "chip": "Qualcomm Snapdragon 8 Elite Gen 5 (3 nm), RAM 12 GB / 16 GB",
-      "battery": "7000 mAh, sạc nhanh 90 W",
-      "os": "Android 16, MagicOS 10",
-      "chipset": "Qualcomm Snapdragon 8 Elite Gen 5 (3 nm)",
-      "ram": "12 GB / 16 GB",
-      "storage": "256 GB / 512 GB",
-      "sdCard": "Không hỗ trợ",
-      "rearCamera": [
-        "Chính 50 MP, OIS",
-        "Tele 64 MP",
-        "Góc siêu rộng 50 MP"
-      ],
-      "frontCamera": "50 MP",
-      "screenTech": "LTPO OLED, Dolby Vision, 6000 nits (peak)",
-      "screenSize": "6.58 inch",
-      "refreshRate": "120 Hz",
-      "batteryCapacity": "7000 mAh",
-      "chargingPort": "USB Type-C, OTG",
-      "chargingTech": [
-        "Sạc nhanh có dây 90 W"
-      ],
-      "security": "Cảm biến vân tay siêu âm dưới màn hình",
-      "waterResistance": "IP68 / IP69",
-      "network": "Hỗ trợ 5G"
-    },
-    "colors": [
-      {
-        "name": "Xanh Ngọc",
-        "hex": "#B9DED8",
-        "image": "assets/images/phones/honor/honor-magic8-5g.png"
-      }
-    ]
-  },
-  {
-    "id": "honor-win-rt2-5g",
-    "name": "Honor WIN RT2 5G",
-    "brand": "Honor",
-    "series": "Honor WIN",
-    "badge": "Pin 12.070 mAh",
-    "image": "assets/images/phones/honor/anh-thum-honor-win-rt2-5g.png",
-    "highlights": [
-      "6.89 inch AMOLED 2K+ 185 Hz, 10.000 nits",
-      "Quạt tản nhiệt chủ động, pin 12.070 mAh"
-    ],
-    "rating": 4.9,
-    "sold": "960",
-    "variants": [
-      {
-        "storage": "256 GB",
-        "price": 15990000,
-        "oldPrice": 17490000,
-        "discount": "-9%"
-      },
-      {
-        "storage": "512 GB",
-        "price": 17990000,
-        "discount": ""
-      }
-    ],
-    "specs": {
-      "screen": "6.89 inch AMOLED 2K+ 185 Hz, 10.000 nits, PWM 5920 Hz",
-      "camera": "200 MP OIS + 12 MP góc rộng, Selfie 50 MP",
-      "chip": "Qualcomm Snapdragon 8 Elite Gen 5 (3 nm), RAM 12 GB / 16 GB",
-      "battery": "12.070 mAh, sạc nhanh 90 W",
-      "chipset": "Qualcomm Snapdragon 8 Elite Gen 5 (3 nm)",
-      "ram": "12 GB / 16 GB",
-      "storage": "256 GB / 512 GB UFS 4.1",
-      "sdCard": "Không hỗ trợ",
-      "rearCamera": [
-        "Chính 200 MP, OIS",
-        "Góc siêu rộng 12 MP"
-      ],
-      "frontCamera": "50 MP",
-      "screenTech": "AMOLED 2K+, 10.000 nits, PWM 5920 Hz",
-      "screenSize": "6.89 inch",
-      "refreshRate": "185 Hz",
-      "batteryCapacity": "12070 mAh",
-      "chargingPort": "USB Type-C, OTG",
-      "chargingTech": [
-        "Sạc nhanh có dây 90 W"
-      ],
-      "waterResistance": "IP68 / IP69K",
-      "specialFeatures": "Quạt tản nhiệt chủ động",
-      "network": "Hỗ trợ 5G"
-    },
-    "colors": [
-      {
-        "name": "Đen Gaming",
-        "hex": "#1F232B",
-        "image": "assets/images/phones/honor/anh-thum-honor-win-rt2-5g.png"
-      }
-    ]
-  },
-  {
-    "id": "honor-win-5g",
-    "name": "Honor WIN 5G",
-    "brand": "Honor",
-    "series": "Honor WIN",
-    "badge": "Màn hình 185 Hz",
-    "image": "assets/images/phones/honor/honor-win-3.png",
-    "highlights": [
-      "6.89 inch AMOLED 185 Hz, quạt tản nhiệt",
-      "Snapdragon 8 Elite Gen 5, pin 10.000 mAh"
-    ],
-    "rating": 4.9,
-    "sold": "890",
-    "variants": [
-      {
-        "storage": "256 GB",
-        "price": 15490000,
-        "oldPrice": 16990000,
-        "discount": "-9%"
-      },
-      {
-        "storage": "512 GB",
-        "price": 17490000,
-        "discount": ""
-      }
-    ],
-    "specs": {
-      "screen": "6.89 inch AMOLED 185 Hz",
-      "camera": "50 MP OIS + 12 MP góc rộng, Selfie 50 MP",
-      "chip": "Qualcomm Snapdragon 8 Elite Gen 5 (3 nm), RAM 12 GB / 16 GB",
-      "battery": "10.000 mAh, sạc nhanh 100 W",
-      "chipset": "Qualcomm Snapdragon 8 Elite Gen 5 (3 nm)",
-      "ram": "12 GB / 16 GB",
-      "storage": "256 GB / 512 GB",
-      "sdCard": "Không hỗ trợ",
-      "rearCamera": [
-        "Chính 50 MP, OIS",
-        "Góc siêu rộng 12 MP"
-      ],
-      "frontCamera": "50 MP",
-      "screenTech": "AMOLED",
-      "screenSize": "6.89 inch",
-      "refreshRate": "185 Hz",
-      "batteryCapacity": "10000 mAh",
-      "chargingPort": "USB Type-C, OTG",
-      "chargingTech": [
-        "Sạc nhanh có dây 100 W"
-      ],
-      "waterResistance": "IP68 / IP69K",
-      "specialFeatures": "Quạt tản nhiệt chủ động",
-      "network": "Hỗ trợ 5G"
-    },
-    "colors": [
-      {
-        "name": "Đen",
-        "hex": "#20242A",
-        "image": "assets/images/phones/honor/honor-win-3.png"
-      }
-    ]
-  },
-  {
-    "id": "honor-magic7-5g",
-    "name": "Honor Magic7 5G",
-    "brand": "Honor",
-    "series": "Honor Magic",
-    "badge": "Snapdragon 8 Elite",
-    "image": "assets/images/phones/honor/honor-magic7-5g.png",
-    "highlights": [
-      "6.78 inch LTPO OLED 120 Hz, 5000 nits",
-      "Snapdragon 8 Elite (3 nm), sạc 100 W"
-    ],
-    "rating": 4.9,
-    "sold": "1,7k",
-    "variants": [
-      {
-        "storage": "256 GB",
-        "price": 14490000,
-        "oldPrice": 15990000,
-        "discount": "-9%"
-      },
-      {
-        "storage": "512 GB",
-        "price": 16490000,
-        "discount": ""
-      }
-    ],
-    "specs": {
-      "screen": "6.78 inch LTPO OLED 120 Hz, 5000 nits, Dolby Vision",
-      "camera": "50 MP OIS + 50 MP Tele 3x OIS + 50 MP góc rộng, Selfie 50 MP",
-      "chip": "Qualcomm Snapdragon 8 Elite (3 nm), RAM 12 GB / 16 GB",
-      "battery": "5650 mAh, sạc nhanh 100 W + không dây 80 W",
-      "chipset": "Qualcomm Snapdragon 8 Elite (3 nm)",
-      "ram": "12 GB / 16 GB",
-      "storage": "256 GB / 512 GB UFS 4.0",
-      "sdCard": "Không hỗ trợ",
-      "rearCamera": [
-        "Chính 50 MP, OIS",
-        "Tele 50 MP, zoom quang 3x, OIS",
-        "Góc siêu rộng 50 MP"
-      ],
-      "frontCamera": "50 MP",
-      "screenTech": "LTPO OLED, Dolby Vision, 5000 nits (peak)",
-      "screenSize": "6.78 inch",
-      "refreshRate": "120 Hz",
-      "batteryCapacity": "5650 mAh",
-      "chargingPort": "USB Type-C, OTG",
-      "chargingTech": [
-        "Sạc nhanh có dây 100 W",
-        "Sạc không dây 80 W"
-      ],
-      "waterResistance": "IP68 / IP69",
-      "network": "Hỗ trợ 5G"
-    },
-    "colors": [
-      {
-        "name": "Xanh Băng",
-        "hex": "#BBD6EE",
-        "image": "assets/images/phones/honor/honor-magic7-5g.png"
-      }
-    ]
-  },
-  {
-    "id": "honor-win-rt-5g",
-    "name": "Honor WIN RT 5G",
-    "brand": "Honor",
-    "series": "Honor WIN",
-    "badge": "Pin 10.000 mAh",
-    "image": "assets/images/phones/honor/honor-win-rt.png",
-    "highlights": [
-      "6.83 inch AMOLED 185 Hz, 6000 nits",
-      "Snapdragon 8 Elite (3 nm), sạc 100 W"
-    ],
-    "rating": 4.8,
-    "sold": "820",
-    "variants": [
-      {
-        "storage": "256 GB",
-        "price": 11990000,
-        "oldPrice": 13490000,
-        "discount": "-11%"
-      },
-      {
-        "storage": "512 GB",
-        "price": 13990000,
-        "discount": ""
-      }
-    ],
-    "specs": {
-      "screen": "6.83 inch AMOLED 185 Hz, 6000 nits, HDR Vivid",
-      "camera": "50 MP OIS + 12 MP góc rộng, Selfie 50 MP",
-      "chip": "Qualcomm Snapdragon 8 Elite (3 nm), RAM 12 GB / 16 GB",
-      "battery": "10.000 mAh, sạc nhanh 100 W",
-      "chipset": "Qualcomm Snapdragon 8 Elite (3 nm)",
-      "ram": "12 GB / 16 GB",
-      "storage": "256 GB / 512 GB UFS 4.1",
-      "sdCard": "Không hỗ trợ",
-      "rearCamera": [
-        "Chính 50 MP, OIS",
-        "Góc siêu rộng 12 MP"
-      ],
-      "frontCamera": "50 MP",
-      "screenTech": "AMOLED, HDR Vivid, 6000 nits",
-      "screenSize": "6.83 inch",
-      "refreshRate": "185 Hz",
-      "batteryCapacity": "10000 mAh",
-      "chargingPort": "USB Type-C, OTG",
-      "chargingTech": [
-        "Sạc nhanh có dây 100 W"
-      ],
-      "waterResistance": "IP68 / IP69K",
-      "specialFeatures": "Quạt tản nhiệt chủ động",
-      "network": "Hỗ trợ 5G"
-    },
-    "colors": [
-      {
-        "name": "Xanh Đen",
-        "hex": "#232B38",
-        "image": "assets/images/phones/honor/honor-win-rt.png"
-      }
-    ]
-  },
-  {
-    "id": "honor-500-5g",
-    "name": "Honor 500 5G",
-    "brand": "Honor",
-    "series": "Honor Number",
-    "badge": "Siêu mỏng 7.75 mm",
-    "image": "assets/images/phones/honor/honor-500-5g.png",
-    "highlights": [
-      "6.55 inch AMOLED 1.5K 120 Hz, pin 8000 mAh",
-      "Snapdragon 8s Gen 4 (4 nm), camera 200 MP"
-    ],
-    "rating": 4.8,
-    "sold": "1,2k",
-    "variants": [
-      {
-        "storage": "256 GB",
-        "price": 11290000,
-        "oldPrice": 12490000,
-        "discount": "-10%"
-      },
-      {
-        "storage": "512 GB",
-        "price": 12990000,
-        "discount": ""
-      }
-    ],
-    "specs": {
-      "screen": "6.55 inch AMOLED 1.5K 120 Hz, 6000 nits",
-      "camera": "200 MP OIS + 12 MP góc rộng, Selfie 50 MP",
-      "chip": "Qualcomm Snapdragon 8s Gen 4 (4 nm), RAM 12 GB / 16 GB",
-      "battery": "8000 mAh, sạc nhanh 80 W",
-      "chipset": "Qualcomm Snapdragon 8s Gen 4 (4 nm)",
-      "ram": "12 GB / 16 GB",
-      "storage": "256 GB / 512 GB",
-      "sdCard": "Không hỗ trợ",
-      "rearCamera": [
-        "Chính 200 MP, OIS",
-        "Góc siêu rộng 12 MP"
-      ],
-      "frontCamera": "50 MP",
-      "screenTech": "AMOLED 1.5K, 6000 nits",
-      "screenSize": "6.55 inch",
-      "refreshRate": "120 Hz",
-      "batteryCapacity": "8000 mAh",
-      "chargingPort": "USB Type-C, OTG",
-      "chargingTech": [
-        "Sạc nhanh có dây 80 W"
-      ],
-      "waterResistance": "IP68 / IP69K",
-      "dimensions": "Độ mỏng 7.75 mm",
-      "network": "Hỗ trợ 5G"
-    },
-    "colors": [
-      {
-        "name": "Bạc",
-        "hex": "#DDE3EC",
-        "image": "assets/images/phones/honor/honor-500-5g.png"
-      }
-    ]
-  },
-  {
-    "id": "honor-x90-pro-max-5g",
-    "name": "Honor X90 Pro Max 5G",
-    "brand": "Honor",
-    "series": "Honor X",
-    "badge": "Pin 10.000 mAh",
-    "image": "assets/images/phones/honor/anh-thum-honor-x90-pro-max-1.png",
-    "highlights": [
-      "6.79 inch AMOLED 1.5K 120 Hz",
-      "Camera 108 MP OIS, pin 10.000 mAh"
-    ],
-    "rating": 4.8,
-    "sold": "760",
-    "variants": [
-      {
-        "storage": "256 GB",
-        "price": 9490000,
-        "oldPrice": 10490000,
-        "discount": "-10%"
-      },
-      {
-        "storage": "512 GB",
-        "price": 10990000,
-        "discount": ""
-      }
-    ],
-    "specs": {
-      "screen": "6.79 inch AMOLED 1.5K 120 Hz",
-      "camera": "108 MP OIS + 8 MP góc rộng, Selfie 16 MP",
-      "chip": "Qualcomm Snapdragon 7 series (4 nm), RAM 12 GB",
-      "battery": "10.000 mAh, sạc nhanh 80 W",
-      "chipset": "Qualcomm Snapdragon 7 series (4 nm)",
-      "ram": "12 GB",
-      "storage": "256 GB / 512 GB",
-      "sdCard": "Không hỗ trợ",
-      "rearCamera": [
-        "Chính 108 MP, OIS",
-        "Góc siêu rộng 8 MP"
-      ],
-      "frontCamera": "16 MP",
-      "screenTech": "AMOLED 1.5K",
-      "screenSize": "6.79 inch",
-      "refreshRate": "120 Hz",
-      "batteryCapacity": "10000 mAh",
-      "chargingPort": "USB Type-C, OTG",
-      "chargingTech": [
-        "Sạc nhanh có dây 80 W"
-      ],
-      "waterResistance": "IP68 / IP69K",
-      "network": "Hỗ trợ 5G"
-    },
-    "colors": [
-      {
-        "name": "Đen",
-        "hex": "#1F2329",
-        "image": "assets/images/phones/honor/anh-thum-honor-x90-pro-max-1.png"
-      }
-    ]
-  },
-  {
-    "id": "honor-power-3-5g",
-    "name": "Honor Power 3 5G",
-    "brand": "Honor",
-    "series": "Honor Power",
-    "badge": "Pin 12.000 mAh",
-    "image": "assets/images/phones/honor/anh-thum-honor-power-3-1.png",
-    "highlights": [
-      "6.8 inch LTPS phẳng 1.5K 120 Hz",
-      "Dimensity 8600 (4 nm), pin 12.000 mAh"
-    ],
-    "rating": 4.9,
-    "sold": "680",
-    "variants": [
-      {
-        "storage": "256 GB",
-        "price": 8990000,
-        "oldPrice": 9990000,
-        "discount": "-10%"
-      },
-      {
-        "storage": "512 GB",
-        "price": 10290000,
-        "discount": ""
-      }
-    ],
-    "specs": {
-      "screen": "6.8 inch LTPS phẳng 1.5K 120 Hz",
-      "camera": "50 MP OIS + 8 MP góc rộng, Selfie 16 MP",
-      "chip": "MediaTek Dimensity 8600 (4 nm), RAM 12 GB",
-      "battery": "12.000 mAh, sạc nhanh 80 W",
-      "chipset": "MediaTek Dimensity 8600 (4 nm)",
-      "ram": "12 GB",
-      "storage": "256 GB / 512 GB",
-      "sdCard": "Không hỗ trợ",
-      "rearCamera": [
-        "Chính 50 MP, OIS",
-        "Góc siêu rộng 8 MP"
-      ],
-      "frontCamera": "16 MP",
-      "screenTech": "LTPS phẳng 1.5K",
-      "screenSize": "6.8 inch",
-      "refreshRate": "120 Hz",
-      "batteryCapacity": "12000 mAh",
-      "chargingPort": "USB Type-C, OTG",
-      "chargingTech": [
-        "Sạc nhanh có dây 80 W"
-      ],
-      "waterResistance": "IP68 / IP69",
-      "network": "Hỗ trợ 5G"
-    },
-    "colors": [
-      {
-        "name": "Xanh",
-        "hex": "#4D6D7B",
-        "image": "assets/images/phones/honor/anh-thum-honor-power-3-1.png"
-      }
-    ]
-  },
-  {
-    "id": "honor-x9d-5g",
-    "name": "Honor X9d 5G",
-    "brand": "Honor",
-    "series": "Honor X",
-    "badge": "Siêu bền IP69K",
-    "image": "assets/images/phones/honor/honor-x9d.png",
-    "highlights": [
-      "6.79 inch AMOLED 120 Hz, 6000 nits",
-      "Snapdragon 6 Gen 4, pin 8300 mAh, chống rơi 2.5 m"
-    ],
-    "rating": 4.8,
-    "sold": "2,1k",
-    "variants": [
-      {
-        "storage": "256 GB",
-        "price": 8590000,
-        "oldPrice": 9490000,
-        "discount": "-9%"
-      },
-      {
-        "storage": "512 GB",
-        "price": 9690000,
-        "discount": ""
-      }
-    ],
-    "specs": {
-      "screen": "6.79 inch AMOLED 120 Hz, 6000 nits, PWM 3840 Hz",
-      "camera": "108 MP OIS + 5 MP góc rộng, Selfie 16 MP",
-      "chip": "Qualcomm Snapdragon 6 Gen 4 (4 nm), RAM 8 GB / 12 GB",
-      "battery": "8300 mAh, sạc nhanh 66 W",
-      "chipset": "Qualcomm Snapdragon 6 Gen 4 (4 nm)",
-      "ram": "8 GB / 12 GB",
-      "storage": "256 GB / 512 GB",
-      "sdCard": "Không hỗ trợ",
-      "rearCamera": [
-        "Chính 108 MP, OIS",
-        "Góc siêu rộng 5 MP"
-      ],
-      "frontCamera": "16 MP",
-      "screenTech": "AMOLED, 6000 nits, PWM 3840 Hz",
-      "screenSize": "6.79 inch",
-      "refreshRate": "120 Hz",
-      "batteryCapacity": "8300 mAh",
-      "chargingPort": "USB Type-C, OTG",
-      "chargingTech": [
-        "Sạc nhanh có dây 66 W"
-      ],
-      "waterResistance": "IP68 / IP69K",
-      "specialFeatures": "Chống rơi độ cao 2.5 m",
-      "network": "Hỗ trợ 5G"
-    },
-    "colors": [
-      {
-        "name": "Đen",
-        "hex": "#202328",
-        "image": "assets/images/phones/honor/honor-x9d.png"
-      }
-    ]
-  },
-  {
-    "id": "honor-x80-pro-max-5g",
-    "name": "Honor X80 Pro Max 5G",
-    "brand": "Honor",
-    "series": "Honor X",
-    "badge": "Pin 11.000 mAh",
-    "image": "assets/images/phones/honor/anh-thum-honor-x80-pro-max.png",
-    "highlights": [
-      "6.8 inch AMOLED 120 Hz",
-      "Pin siêu khủng 11.000 mAh, sạc 66 W"
-    ],
-    "rating": 4.8,
-    "sold": "610",
-    "variants": [
-      {
-        "storage": "256 GB",
-        "price": 7990000,
-        "oldPrice": 8990000,
-        "discount": "-11%"
-      }
-    ],
-    "specs": {
-      "screen": "6.8 inch AMOLED 120 Hz",
-      "camera": "50 MP OIS + 5 MP góc rộng, Selfie 16 MP",
-      "chip": "Qualcomm Snapdragon 6/7 series (4 nm), RAM 8 GB / 12 GB",
-      "battery": "11.000 mAh, sạc nhanh 66 W",
-      "chipset": "Qualcomm Snapdragon 6/7 series (4 nm)",
-      "ram": "8 GB / 12 GB",
-      "storage": "256 GB",
-      "sdCard": "Không hỗ trợ",
-      "rearCamera": [
-        "Chính 50 MP, OIS",
-        "Góc siêu rộng 5 MP"
-      ],
-      "frontCamera": "16 MP",
-      "screenTech": "AMOLED",
-      "screenSize": "6.8 inch",
-      "refreshRate": "120 Hz",
-      "batteryCapacity": "11000 mAh",
-      "chargingPort": "USB Type-C, OTG",
-      "chargingTech": [
-        "Sạc nhanh có dây 66 W"
-      ],
-      "waterResistance": "IP68 / IP69",
-      "network": "Hỗ trợ 5G"
-    },
-    "colors": [
-      {
-        "name": "Bạc",
-        "hex": "#CBD5E1",
-        "image": "assets/images/phones/honor/anh-thum-honor-x80-pro-max.png"
-      }
-    ]
-  },
-  {
-    "id": "honor-gt-5g",
-    "name": "Honor GT 5G",
-    "brand": "Honor",
-    "series": "Honor GT",
-    "badge": "Snapdragon 8 Gen 3",
-    "image": "assets/images/phones/honor/honor-gt-5g.png",
-    "highlights": [
-      "6.7 inch AMOLED 120 Hz",
-      "Snapdragon 8 Gen 3 (4 nm), sạc nhanh 100 W"
-    ],
-    "rating": 4.8,
-    "sold": "1,4k",
-    "variants": [
-      {
-        "storage": "256 GB",
-        "price": 6990000,
-        "oldPrice": 7990000,
-        "discount": "-13%"
-      },
-      {
-        "storage": "512 GB",
-        "price": 7990000,
-        "discount": ""
-      }
-    ],
-    "specs": {
-      "screen": "6.7 inch AMOLED 120 Hz",
-      "camera": "50 MP OIS + 12 MP góc rộng, Selfie 16 MP",
-      "chip": "Qualcomm Snapdragon 8 Gen 3 (4 nm), RAM 12 GB / 16 GB",
-      "battery": "5300 mAh, sạc nhanh 100 W",
-      "chipset": "Qualcomm Snapdragon 8 Gen 3 (4 nm)",
-      "ram": "12 GB / 16 GB",
-      "storage": "256 GB / 512 GB",
-      "sdCard": "Không hỗ trợ",
-      "rearCamera": [
-        "Chính 50 MP, OIS",
-        "Góc siêu rộng 12 MP"
-      ],
-      "frontCamera": "16 MP",
-      "screenTech": "AMOLED",
-      "screenSize": "6.7 inch",
-      "refreshRate": "120 Hz",
-      "batteryCapacity": "5300 mAh",
-      "chargingPort": "USB Type-C, OTG",
-      "chargingTech": [
-        "Sạc siêu nhanh 100 W"
-      ],
-      "network": "Hỗ trợ 5G"
-    },
-    "colors": [
-      {
-        "name": "Trắng Bạc",
-        "hex": "#E2E8F0",
-        "image": "assets/images/phones/honor/honor-gt-5g.png"
-      }
-    ]
-  },
-  {
-    "id": "honor-x70-5g",
-    "name": "Honor X70 5G",
-    "brand": "Honor",
-    "series": "Honor X",
-    "badge": "Pin 8300 mAh",
-    "image": "assets/images/phones/honor/honor-x70-1.png",
-    "highlights": [
-      "6.79 inch AMOLED 1.5K 120 Hz, 6000 nits",
-      "Snapdragon 6 Gen 4, pin 8300 mAh, sạc 80 W"
-    ],
-    "rating": 4.8,
-    "sold": "1,0k",
-    "variants": [
-      {
-        "storage": "128 GB",
-        "price": 6590000,
-        "oldPrice": 7490000,
-        "discount": "-12%"
-      },
-      {
-        "storage": "256 GB",
-        "price": 7390000,
-        "discount": ""
-      }
-    ],
-    "specs": {
-      "screen": "6.79 inch AMOLED 1.5K 120 Hz, 6000 nits",
-      "camera": "50 MP OIS, Selfie 8 MP",
-      "chip": "Qualcomm Snapdragon 6 Gen 4 (4 nm), RAM 8 GB / 12 GB",
-      "battery": "8300 mAh, sạc nhanh 80 W",
-      "chipset": "Qualcomm Snapdragon 6 Gen 4 (4 nm)",
-      "ram": "8 GB / 12 GB",
-      "storage": "128 GB / 256 GB",
-      "sdCard": "Không hỗ trợ",
-      "rearCamera": [
-        "Chính 50 MP, OIS"
-      ],
-      "frontCamera": "8 MP",
-      "screenTech": "AMOLED 1.5K, 6000 nits",
-      "screenSize": "6.79 inch",
-      "refreshRate": "120 Hz",
-      "batteryCapacity": "8300 mAh",
-      "chargingPort": "USB Type-C, OTG",
-      "chargingTech": [
-        "Sạc nhanh có dây 80 W"
-      ],
-      "waterResistance": "IP69",
-      "network": "Hỗ trợ 5G"
-    },
-    "colors": [
-      {
-        "name": "Xanh Ngọc",
-        "hex": "#9ECBC4",
-        "image": "assets/images/phones/honor/honor-x70-1.png"
-      }
-    ]
-  },
-  {
     "id": "realme-gt8-pro-5g",
     "name": "Realme GT8 Pro 5G",
     "brand": "Realme",
@@ -9589,6 +8749,1784 @@
         "name": "Mặc định",
         "hex": "#1E293B",
         "image": "assets/images/phones/realme/realme-v30-gia-re.jpg"
+      }
+    ]
+  },
+  {
+    "id": "honor-magic-9-pro-max",
+    "name": "Honor Magic 9 Pro Max",
+    "brand": "Honor",
+    "series": "Magic Series",
+    "badge": "Magic Series",
+    "image": "assets/images/phones/honor/honor-magic9-pro-max-20.webp",
+    "highlights": [
+      "Flagship Honor Magic 9",
+      "Nguồn giá: Showroom123"
+    ],
+    "priceSource": "Showroom123",
+    "rating": null,
+    "sold": null,
+    "variants": [
+      {
+        "storage": "12GB/256GB",
+        "price": 25490000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "Đang cập nhật",
+      "camera": "Đang cập nhật",
+      "chip": "Đang cập nhật",
+      "battery": "Đang cập nhật",
+      "ram": "12 GB",
+      "storage": "256 GB",
+      "network": "Hỗ trợ 5G"
+    },
+    "colors": [
+      {
+        "name": "Mặc định",
+        "hex": "#E2E8F0",
+        "image": "assets/images/phones/honor/honor-magic9-pro-max-20.webp"
+      }
+    ]
+  },
+  {
+    "id": "honor-magic-8-pro-air",
+    "name": "Honor Magic 8 Pro Air",
+    "brand": "Honor",
+    "series": "Magic Series",
+    "badge": "Mỏng nhẹ",
+    "image": "assets/images/phones/honor/honor-magic8-pro-air.webp",
+    "highlights": [
+      "Thiết kế mỏng nhẹ",
+      "Nguồn giá: Viettablet"
+    ],
+    "priceSource": "Viettablet",
+    "rating": null,
+    "sold": null,
+    "variants": [
+      {
+        "storage": "12GB/256GB",
+        "price": 18899000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "Đang cập nhật",
+      "camera": "Đang cập nhật",
+      "chip": "Đang cập nhật",
+      "battery": "Đang cập nhật",
+      "ram": "12 GB",
+      "storage": "256 GB",
+      "network": "Hỗ trợ 5G"
+    },
+    "colors": [
+      {
+        "name": "Mặc định",
+        "hex": "#CBD5E1",
+        "image": "assets/images/phones/honor/honor-magic8-pro-air.webp"
+      }
+    ]
+  },
+  {
+    "id": "honor-magic8-pro-5g",
+    "name": "Honor Magic 8 Pro 5G",
+    "brand": "Honor",
+    "series": "Magic Series",
+    "badge": "Mới 2026",
+    "image": "assets/images/phones/honor/honor-magic-8-pro.webp",
+    "highlights": [
+      "6.71 inch LTPO OLED 120 Hz, 6000 nits",
+      "Snapdragon 8 Elite Gen 5, pin 7200 mAh"
+    ],
+    "priceSource": "HungMobile",
+    "rating": null,
+    "sold": null,
+    "variants": [
+      {
+        "storage": "12GB/256GB",
+        "price": 20190000,
+        "discount": ""
+      },
+      {
+        "storage": "16GB/512GB",
+        "price": 22990000,
+        "discount": ""
+      },
+      {
+        "storage": "16GB/1TB",
+        "price": 26490000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "6.71 inch LTPO OLED 120 Hz, 6000 nits, Dolby Vision",
+      "camera": "50 MP OIS + 200 MP Tele tiềm vọng 3.7x OIS + 50 MP góc rộng, Selfie 50 MP + ToF 3D",
+      "chip": "Qualcomm Snapdragon 8 Elite Gen 5 (3 nm), RAM 12 GB / 16 GB",
+      "battery": "7200 mAh, sạc nhanh 100 W + không dây 80 W",
+      "os": "Android 16, MagicOS 10",
+      "chipset": "Qualcomm Snapdragon 8 Elite Gen 5 (3 nm)",
+      "ram": "12 GB / 16 GB LPDDR5X",
+      "storage": "256 GB / 512 GB / 1 TB UFS 4.0",
+      "sdCard": "Không hỗ trợ",
+      "rearCamera": [
+        "Chính 50 MP, OIS",
+        "Tele tiềm vọng 200 MP, zoom quang 3.7x, OIS",
+        "Góc siêu rộng 50 MP"
+      ],
+      "frontCamera": "50 MP + cảm biến ToF 3D",
+      "screenTech": "LTPO OLED, Dolby Vision, 6000 nits (peak)",
+      "screenSize": "6.71 inch",
+      "refreshRate": "120 Hz",
+      "batteryCapacity": "7200 mAh",
+      "chargingPort": "USB Type-C, OTG",
+      "chargingTech": [
+        "Sạc nhanh có dây 100 W",
+        "Sạc không dây 80 W"
+      ],
+      "waterResistance": "IP68 / IP69",
+      "network": "Hỗ trợ 5G"
+    },
+    "colors": [
+      {
+        "name": "Vàng Cát",
+        "hex": "#E5DAC6",
+        "image": "assets/images/phones/honor/honor-magic-8-pro.webp"
+      }
+    ]
+  },
+  {
+    "id": "honor-magic8-5g",
+    "name": "Honor Magic 8 5G",
+    "brand": "Honor",
+    "series": "Magic Series",
+    "badge": "Snapdragon 8 Elite Gen 5",
+    "image": "assets/images/phones/honor/honor-magic-8.webp",
+    "highlights": [
+      "6.58 inch LTPO OLED 120 Hz, 6000 nits",
+      "Snapdragon 8 Elite Gen 5, pin 7000 mAh"
+    ],
+    "priceSource": "HungMobile",
+    "rating": null,
+    "sold": null,
+    "variants": [
+      {
+        "storage": "12GB/256GB",
+        "price": 16190000,
+        "discount": ""
+      },
+      {
+        "storage": "16GB/512GB",
+        "price": 18490000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "6.58 inch LTPO OLED 120 Hz, 6000 nits, Dolby Vision",
+      "camera": "50 MP OIS + 64 MP Tele + 50 MP góc rộng, Selfie 50 MP",
+      "chip": "Qualcomm Snapdragon 8 Elite Gen 5 (3 nm), RAM 12 GB / 16 GB",
+      "battery": "7000 mAh, sạc nhanh 90 W",
+      "os": "Android 16, MagicOS 10",
+      "chipset": "Qualcomm Snapdragon 8 Elite Gen 5 (3 nm)",
+      "ram": "12 GB / 16 GB",
+      "storage": "256 GB / 512 GB",
+      "sdCard": "Không hỗ trợ",
+      "rearCamera": [
+        "Chính 50 MP, OIS",
+        "Tele 64 MP",
+        "Góc siêu rộng 50 MP"
+      ],
+      "frontCamera": "50 MP",
+      "screenTech": "LTPO OLED, Dolby Vision, 6000 nits (peak)",
+      "screenSize": "6.58 inch",
+      "refreshRate": "120 Hz",
+      "batteryCapacity": "7000 mAh",
+      "chargingPort": "USB Type-C, OTG",
+      "chargingTech": [
+        "Sạc nhanh có dây 90 W"
+      ],
+      "security": "Cảm biến vân tay siêu âm dưới màn hình",
+      "waterResistance": "IP68 / IP69",
+      "network": "Hỗ trợ 5G"
+    },
+    "colors": [
+      {
+        "name": "Xanh Ngọc",
+        "hex": "#B9DED8",
+        "image": "assets/images/phones/honor/honor-magic-8.webp"
+      }
+    ]
+  },
+  {
+    "id": "honor-magic-7-pro",
+    "name": "Honor Magic 7 Pro",
+    "brand": "Honor",
+    "series": "Magic Series",
+    "badge": "Magic Series",
+    "image": "assets/images/phones/honor/honor-magic7-pro-10.webp",
+    "highlights": [
+      "Flagship Honor Magic 7 Pro",
+      "Nguồn giá: Vio Store"
+    ],
+    "priceSource": "Vio Store",
+    "rating": null,
+    "sold": null,
+    "variants": [
+      {
+        "storage": "12GB/256GB",
+        "price": 16990000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "6.8 inch LTPO OLED 120 Hz, Dolby Vision",
+      "camera": "50 MP OIS + 200 MP Tele tiềm vọng 3x OIS + 50 MP góc rộng",
+      "chip": "Qualcomm Snapdragon 8 Elite (3 nm)",
+      "battery": "5850 mAh, sạc nhanh 100 W + không dây 80 W",
+      "chipset": "Qualcomm Snapdragon 8 Elite (3 nm)",
+      "ram": "12 GB",
+      "storage": "256 GB",
+      "waterResistance": "IP68 / IP69",
+      "network": "Hỗ trợ 5G"
+    },
+    "colors": [
+      {
+        "name": "Xám",
+        "hex": "#64748B",
+        "image": "assets/images/phones/honor/honor-magic7-pro-10.webp"
+      }
+    ]
+  },
+  {
+    "id": "honor-magic7-5g",
+    "name": "Honor Magic 7 5G",
+    "brand": "Honor",
+    "series": "Magic Series",
+    "badge": "Snapdragon 8 Elite",
+    "image": "assets/images/phones/honor/honor-magic-7-10.webp",
+    "highlights": [
+      "6.78 inch LTPO OLED 120 Hz, 5000 nits",
+      "Snapdragon 8 Elite, sạc 100 W"
+    ],
+    "priceSource": "Shopee",
+    "rating": null,
+    "sold": null,
+    "variants": [
+      {
+        "storage": "12GB/256GB",
+        "price": 15600000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "6.78 inch LTPO OLED 120 Hz, 5000 nits, Dolby Vision",
+      "camera": "50 MP OIS + 50 MP Tele 3x OIS + 50 MP góc rộng, Selfie 50 MP",
+      "chip": "Qualcomm Snapdragon 8 Elite (3 nm), RAM 12 GB / 16 GB",
+      "battery": "5650 mAh, sạc nhanh 100 W + không dây 80 W",
+      "chipset": "Qualcomm Snapdragon 8 Elite (3 nm)",
+      "ram": "12 GB / 16 GB",
+      "storage": "256 GB / 512 GB UFS 4.0",
+      "sdCard": "Không hỗ trợ",
+      "rearCamera": [
+        "Chính 50 MP, OIS",
+        "Tele 50 MP, zoom quang 3x, OIS",
+        "Góc siêu rộng 50 MP"
+      ],
+      "frontCamera": "50 MP",
+      "screenTech": "LTPO OLED, Dolby Vision, 5000 nits (peak)",
+      "screenSize": "6.78 inch",
+      "refreshRate": "120 Hz",
+      "batteryCapacity": "5650 mAh",
+      "chargingPort": "USB Type-C, OTG",
+      "chargingTech": [
+        "Sạc nhanh có dây 100 W",
+        "Sạc không dây 80 W"
+      ],
+      "waterResistance": "IP68 / IP69",
+      "network": "Hỗ trợ 5G"
+    },
+    "colors": [
+      {
+        "name": "Xanh Băng",
+        "hex": "#BBD6EE",
+        "image": "assets/images/phones/honor/honor-magic-7-10.webp"
+      }
+    ]
+  },
+  {
+    "id": "honor-magic-v5",
+    "name": "Honor Magic V5",
+    "brand": "Honor",
+    "series": "Magic Series",
+    "badge": "Màn hình gập",
+    "image": "assets/images/phones/honor/honor-magic-v5.webp",
+    "highlights": [
+      "Flagship gập siêu mỏng",
+      "Đánh giá: zoom tốt hơn Fold 7"
+    ],
+    "priceSource": "Đức Huy Mobile",
+    "verifiedNote": {
+      "vi": "Đánh giá thực tế: khả năng zoom được khen tốt hơn Galaxy Z Fold 7.",
+      "en": "Verified note: camera zoom is praised as better than Galaxy Z Fold 7.",
+      "zh": "实测评价：变焦能力获评优于 Galaxy Z Fold 7。"
+    },
+    "rating": null,
+    "sold": null,
+    "variants": [
+      {
+        "storage": "16GB/512GB",
+        "price": 33999000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "Màn hình gập LTPO OLED 120 Hz",
+      "camera": "Cụm camera tele zoom nổi bật (khen tốt hơn Fold 7)",
+      "chip": "Đang cập nhật",
+      "battery": "Đang cập nhật",
+      "ram": "16 GB",
+      "storage": "512 GB",
+      "specialFeatures": "Đánh giá thực tế: khả năng zoom được khen tốt hơn Galaxy Z Fold 7.",
+      "network": "Hỗ trợ 5G"
+    },
+    "colors": [
+      {
+        "name": "Mặc định",
+        "hex": "#E5E7EB",
+        "image": "assets/images/phones/honor/honor-magic-v5.webp"
+      }
+    ]
+  },
+  {
+    "id": "honor-v-purse",
+    "name": "Honor V Purse",
+    "brand": "Honor",
+    "series": "Magic Series",
+    "badge": "Gập thời trang",
+    "image": "assets/images/phones/honor/honor-v-purse.jpg",
+    "highlights": [
+      "Thiết kế gập ngoài thời trang",
+      "Màn hình OLED gập"
+    ],
+    "priceSource": "",
+    "rating": null,
+    "sold": null,
+    "variants": [
+      {
+        "storage": "16GB/256GB",
+        "price": "đang cập nhật!",
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "Màn hình OLED gập ngoài 120 Hz",
+      "camera": "50 MP chính + 12 MP góc siêu rộng",
+      "chip": "Qualcomm Snapdragon 778G 5G",
+      "battery": "4500 mAh, sạc nhanh 35 W",
+      "network": "Hỗ trợ 5G"
+    },
+    "colors": [
+      {
+        "name": "Mặc định",
+        "hex": "#E2DACB",
+        "image": "assets/images/phones/honor/honor-v-purse.jpg"
+      }
+    ]
+  },
+  {
+    "id": "honor-700-pro-5g",
+    "name": "Honor 700 Pro",
+    "brand": "Honor",
+    "series": "Number Series",
+    "badge": "Màn hình phụ 1.72 inch",
+    "image": "assets/images/phones/honor/anh-thum-honor-700-pro.png",
+    "highlights": [
+      "6.57 inch AMOLED 1.5K 120 Hz, 8000 nits",
+      "Snapdragon 8 Gen 5, pin 9000 mAh"
+    ],
+    "priceSource": "HungMobile",
+    "rating": null,
+    "sold": null,
+    "variants": [
+      {
+        "storage": "12GB/256GB",
+        "price": 17840000,
+        "discount": ""
+      },
+      {
+        "storage": "16GB/512GB",
+        "price": 19990000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "6.57 inch AMOLED 1.5K 120 Hz (8000 nits) + màn phụ mặt lưng 1.72 inch",
+      "camera": "200 MP OIS + 50 MP Tele OIS + 12 MP góc rộng, Selfie 50 MP",
+      "chip": "Qualcomm Snapdragon 8 Gen 5 (3 nm), RAM 12 GB / 16 GB",
+      "battery": "9000 mAh, sạc nhanh 80 W + không dây 50 W",
+      "os": "MagicOS 11",
+      "chipset": "Qualcomm Snapdragon 8 Gen 5 (3 nm)",
+      "ram": "12 GB / 16 GB",
+      "storage": "256 GB / 512 GB",
+      "sdCard": "Không hỗ trợ",
+      "rearCamera": [
+        "Chính 200 MP, OIS",
+        "Tele 50 MP, OIS",
+        "Góc siêu rộng 12 MP"
+      ],
+      "frontCamera": "50 MP",
+      "screenTech": "AMOLED 1.5K, 8000 nits + màn phụ 1.72 inch",
+      "screenSize": "6.57 inch",
+      "refreshRate": "120 Hz",
+      "batteryCapacity": "9000 mAh",
+      "chargingPort": "USB Type-C, OTG",
+      "chargingTech": [
+        "Sạc nhanh có dây 80 W",
+        "Sạc không dây 50 W"
+      ],
+      "waterResistance": "IP68 / IP69K",
+      "network": "Hỗ trợ 5G"
+    },
+    "colors": [
+      {
+        "name": "Trắng Sáng",
+        "hex": "#EDF2F7",
+        "image": "assets/images/phones/honor/anh-thum-honor-700-pro.png"
+      }
+    ]
+  },
+  {
+    "id": "honor-600-pro-molly",
+    "name": "Honor 600 Pro Molly",
+    "brand": "Honor",
+    "series": "Number Series",
+    "badge": "Bản giới hạn Molly",
+    "image": "assets/images/phones/honor/honor-600-pro-molly-12gb-512gb-thumb-639165315982574935-600x600.jpg",
+    "highlights": [
+      "Phiên bản giới hạn Molly 12/512 GB",
+      "Nguồn giá: Thế Giới Di Động"
+    ],
+    "priceSource": "Thế Giới Di Động",
+    "rating": null,
+    "sold": null,
+    "variants": [
+      {
+        "storage": "12GB/512GB",
+        "price": 22940000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "Đang cập nhật",
+      "camera": "Đang cập nhật",
+      "chip": "Đang cập nhật",
+      "battery": "Đang cập nhật",
+      "ram": "12 GB",
+      "storage": "512 GB",
+      "specialFeatures": "Phiên bản giới hạn Molly",
+      "network": "Hỗ trợ 5G"
+    },
+    "colors": [
+      {
+        "name": "Molly Limited",
+        "hex": "#F472B6",
+        "image": "assets/images/phones/honor/honor-600-pro-molly-12gb-512gb-thumb-639165315982574935-600x600.jpg"
+      }
+    ]
+  },
+  {
+    "id": "honor-600-pro",
+    "name": "Honor 600 Pro",
+    "brand": "Honor",
+    "series": "Number Series",
+    "badge": "Number Series",
+    "image": "assets/images/phones/honor/honor-600-pro.webp",
+    "highlights": [
+      "Phiên bản 12/256 GB",
+      "Nguồn giá: Viettablet"
+    ],
+    "priceSource": "Viettablet",
+    "rating": null,
+    "sold": null,
+    "variants": [
+      {
+        "storage": "12GB/256GB",
+        "price": 15199000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "Đang cập nhật",
+      "camera": "Đang cập nhật",
+      "chip": "Đang cập nhật",
+      "battery": "Đang cập nhật",
+      "ram": "12 GB",
+      "storage": "256 GB",
+      "network": "Hỗ trợ 5G"
+    },
+    "colors": [
+      {
+        "name": "Cam",
+        "hex": "#EA580C",
+        "image": "assets/images/phones/honor/honor-600-pro.webp"
+      }
+    ]
+  },
+  {
+    "id": "honor-600-super",
+    "name": "Honor 600 Super",
+    "brand": "Honor",
+    "series": "Number Series",
+    "badge": "Number Series",
+    "image": "assets/images/phones/honor/honor-600-super.webp",
+    "highlights": [
+      "Phiên bản 12/256 GB",
+      "Nguồn giá: Viettablet"
+    ],
+    "priceSource": "Viettablet",
+    "rating": null,
+    "sold": null,
+    "variants": [
+      {
+        "storage": "12GB/256GB",
+        "price": 12799000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "Đang cập nhật",
+      "camera": "Đang cập nhật",
+      "chip": "Đang cập nhật",
+      "battery": "Đang cập nhật",
+      "ram": "12 GB",
+      "storage": "256 GB",
+      "network": "Hỗ trợ 5G"
+    },
+    "colors": [
+      {
+        "name": "Mặc định",
+        "hex": "#94A3B8",
+        "image": "assets/images/phones/honor/honor-600-super.webp"
+      }
+    ]
+  },
+  {
+    "id": "honor-600-5g",
+    "name": "Honor 600 5G",
+    "brand": "Honor",
+    "series": "Number Series",
+    "badge": "Number Series",
+    "image": "assets/images/phones/honor/honor-600-trang-thumb.jpg",
+    "highlights": [
+      "Phiên bản 8/256 GB",
+      "Nguồn giá: Hoàng Hà Mobile"
+    ],
+    "priceSource": "Hoàng Hà Mobile",
+    "rating": null,
+    "sold": null,
+    "variants": [
+      {
+        "storage": "8GB/256GB",
+        "price": 15250000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "Đang cập nhật",
+      "camera": "Đang cập nhật",
+      "chip": "Đang cập nhật",
+      "battery": "Đang cập nhật",
+      "ram": "8 GB",
+      "storage": "256 GB",
+      "network": "Hỗ trợ 5G"
+    },
+    "colors": [
+      {
+        "name": "Trắng",
+        "hex": "#F8FAFC",
+        "image": "assets/images/phones/honor/honor-600-trang-thumb.jpg"
+      }
+    ]
+  },
+  {
+    "id": "honor-600-lite",
+    "name": "Honor 600 Lite",
+    "brand": "Honor",
+    "series": "Number Series",
+    "badge": "Number Series",
+    "image": "assets/images/phones/honor/honor-600-lite-den-thumb.jpg",
+    "highlights": [
+      "Phiên bản 8/256 GB",
+      "Nguồn giá: Điện máy XANH"
+    ],
+    "priceSource": "Điện máy XANH",
+    "rating": null,
+    "sold": null,
+    "variants": [
+      {
+        "storage": "8GB/256GB",
+        "price": 8990000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "Đang cập nhật",
+      "camera": "Đang cập nhật",
+      "chip": "Đang cập nhật",
+      "battery": "Đang cập nhật",
+      "ram": "8 GB",
+      "storage": "256 GB",
+      "network": "Hỗ trợ 5G"
+    },
+    "colors": [
+      {
+        "name": "Đen",
+        "hex": "#1F2937",
+        "image": "assets/images/phones/honor/honor-600-lite-den-thumb.jpg"
+      }
+    ]
+  },
+  {
+    "id": "honor-600s-5g",
+    "name": "Honor 600s 5G",
+    "brand": "Honor",
+    "series": "Number Series",
+    "badge": "Number Series",
+    "image": "assets/images/phones/honor/honor-600s-vang-thumb140840.jpg",
+    "highlights": [
+      "Phiên bản 6/128 GB",
+      "Lưu ý: hơi nóng khi chơi game lâu"
+    ],
+    "priceSource": "Hoàng Hà Mobile",
+    "verifiedNote": {
+      "vi": "Lưu ý thực tế: máy có thể hơi nóng khi chơi game liên tục trong thời gian dài.",
+      "en": "Verified note: may run warm during extended gaming sessions.",
+      "zh": "实测提示：长时间连续游戏时可能略微发热。"
+    },
+    "rating": null,
+    "sold": null,
+    "variants": [
+      {
+        "storage": "6GB/128GB",
+        "price": 8590000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "Đang cập nhật",
+      "camera": "Đang cập nhật",
+      "chip": "Đang cập nhật",
+      "battery": "Đang cập nhật",
+      "ram": "6 GB",
+      "storage": "128 GB",
+      "specialFeatures": "Lưu ý thực tế: dễ nóng khi chơi game lâu.",
+      "network": "Hỗ trợ 5G"
+    },
+    "colors": [
+      {
+        "name": "Vàng",
+        "hex": "#EAB308",
+        "image": "assets/images/phones/honor/honor-600s-vang-thumb140840.jpg"
+      }
+    ]
+  },
+  {
+    "id": "honor-500-pro",
+    "name": "Honor 500 Pro",
+    "brand": "Honor",
+    "series": "Number Series",
+    "badge": "Number Series",
+    "image": "assets/images/phones/honor/honor-500-pro.webp",
+    "highlights": [
+      "Phiên bản 12/256 GB",
+      "Nguồn giá: Viettablet"
+    ],
+    "priceSource": "Viettablet",
+    "rating": null,
+    "sold": null,
+    "variants": [
+      {
+        "storage": "12GB/256GB",
+        "price": 13399000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "Đang cập nhật",
+      "camera": "Đang cập nhật",
+      "chip": "Đang cập nhật",
+      "battery": "Đang cập nhật",
+      "ram": "12 GB",
+      "storage": "256 GB",
+      "network": "Hỗ trợ 5G"
+    },
+    "colors": [
+      {
+        "name": "Mặc định",
+        "hex": "#CBD5E1",
+        "image": "assets/images/phones/honor/honor-500-pro.webp"
+      }
+    ]
+  },
+  {
+    "id": "honor-500-5g",
+    "name": "Honor 500 5G",
+    "brand": "Honor",
+    "series": "Number Series",
+    "badge": "Siêu mỏng 7.75 mm",
+    "image": "assets/images/phones/honor/honor-500-27.webp",
+    "highlights": [
+      "6.55 inch AMOLED 1.5K 120 Hz, pin 8000 mAh",
+      "Snapdragon 8s Gen 4, camera 200 MP"
+    ],
+    "priceSource": "HungMobile",
+    "rating": null,
+    "sold": null,
+    "variants": [
+      {
+        "storage": "12GB/256GB",
+        "price": 11290000,
+        "discount": ""
+      },
+      {
+        "storage": "16GB/512GB",
+        "price": 12990000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "6.55 inch AMOLED 1.5K 120 Hz, 6000 nits",
+      "camera": "200 MP OIS + 12 MP góc rộng, Selfie 50 MP",
+      "chip": "Qualcomm Snapdragon 8s Gen 4 (4 nm), RAM 12 GB / 16 GB",
+      "battery": "8000 mAh, sạc nhanh 80 W",
+      "chipset": "Qualcomm Snapdragon 8s Gen 4 (4 nm)",
+      "ram": "12 GB / 16 GB",
+      "storage": "256 GB / 512 GB",
+      "sdCard": "Không hỗ trợ",
+      "rearCamera": [
+        "Chính 200 MP, OIS",
+        "Góc siêu rộng 12 MP"
+      ],
+      "frontCamera": "50 MP",
+      "screenTech": "AMOLED 1.5K, 6000 nits",
+      "screenSize": "6.55 inch",
+      "refreshRate": "120 Hz",
+      "batteryCapacity": "8000 mAh",
+      "chargingPort": "USB Type-C, OTG",
+      "chargingTech": [
+        "Sạc nhanh có dây 80 W"
+      ],
+      "waterResistance": "IP68 / IP69K",
+      "dimensions": "Độ mỏng 7.75 mm",
+      "network": "Hỗ trợ 5G"
+    },
+    "colors": [
+      {
+        "name": "Bạc",
+        "hex": "#DDE3EC",
+        "image": "assets/images/phones/honor/honor-500-27.webp"
+      }
+    ]
+  },
+  {
+    "id": "honor-400-5g",
+    "name": "Honor 400 5G",
+    "brand": "Honor",
+    "series": "Number Series",
+    "badge": "Number Series",
+    "image": "assets/images/phones/honor/honor-400-5g-12gb-256gb-den-thumb.jpg",
+    "highlights": [
+      "Phiên bản 12/256 GB",
+      "Nguồn giá: Thế Giới Di Động"
+    ],
+    "priceSource": "Thế Giới Di Động",
+    "rating": null,
+    "sold": null,
+    "variants": [
+      {
+        "storage": "12GB/256GB",
+        "price": 12350000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "Đang cập nhật",
+      "camera": "Đang cập nhật",
+      "chip": "Đang cập nhật",
+      "battery": "Đang cập nhật",
+      "ram": "12 GB",
+      "storage": "256 GB",
+      "network": "Hỗ trợ 5G"
+    },
+    "colors": [
+      {
+        "name": "Đen",
+        "hex": "#1E293B",
+        "image": "assets/images/phones/honor/honor-400-5g-12gb-256gb-den-thumb.jpg"
+      }
+    ]
+  },
+  {
+    "id": "honor-win-5g",
+    "name": "Honor Win 5G",
+    "brand": "Honor",
+    "series": "Win, GT & Power Series",
+    "badge": "Màn hình 185 Hz",
+    "image": "assets/images/phones/honor/honor-win.webp",
+    "highlights": [
+      "6.89 inch AMOLED 185 Hz, quạt tản nhiệt",
+      "Snapdragon 8 Elite Gen 5, pin 10.000 mAh"
+    ],
+    "priceSource": "Đức Huy Mobile",
+    "rating": null,
+    "sold": null,
+    "variants": [
+      {
+        "storage": "12GB/256GB",
+        "price": 14959000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "6.89 inch AMOLED 185 Hz",
+      "camera": "50 MP OIS + 12 MP góc rộng, Selfie 50 MP",
+      "chip": "Qualcomm Snapdragon 8 Elite Gen 5 (3 nm), RAM 12 GB / 16 GB",
+      "battery": "10.000 mAh, sạc nhanh 100 W",
+      "chipset": "Qualcomm Snapdragon 8 Elite Gen 5 (3 nm)",
+      "ram": "12 GB / 16 GB",
+      "storage": "256 GB / 512 GB",
+      "sdCard": "Không hỗ trợ",
+      "rearCamera": [
+        "Chính 50 MP, OIS",
+        "Góc siêu rộng 12 MP"
+      ],
+      "frontCamera": "50 MP",
+      "screenTech": "AMOLED",
+      "screenSize": "6.89 inch",
+      "refreshRate": "185 Hz",
+      "batteryCapacity": "10000 mAh",
+      "chargingPort": "USB Type-C, OTG",
+      "chargingTech": [
+        "Sạc nhanh có dây 100 W"
+      ],
+      "waterResistance": "IP68 / IP69K",
+      "specialFeatures": "Quạt tản nhiệt chủ động",
+      "network": "Hỗ trợ 5G"
+    },
+    "colors": [
+      {
+        "name": "Bạc Xanh",
+        "hex": "#CBD5E1",
+        "image": "assets/images/phones/honor/honor-win.webp"
+      }
+    ]
+  },
+  {
+    "id": "honor-win-rt2-5g",
+    "name": "Honor Win RT2",
+    "brand": "Honor",
+    "series": "Win, GT & Power Series",
+    "badge": "Pin 12.070 mAh",
+    "image": "assets/images/phones/honor/honor-win-rt2.webp",
+    "highlights": [
+      "6.89 inch AMOLED 2K+ 185 Hz, 10.000 nits",
+      "Quạt tản nhiệt chủ động, pin 12.070 mAh"
+    ],
+    "priceSource": "HungMobile",
+    "rating": null,
+    "sold": null,
+    "variants": [
+      {
+        "storage": "12GB/256GB",
+        "price": 15990000,
+        "discount": ""
+      },
+      {
+        "storage": "16GB/512GB",
+        "price": 17990000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "6.89 inch AMOLED 2K+ 185 Hz, 10.000 nits, PWM 5920 Hz",
+      "camera": "200 MP OIS + 12 MP góc rộng, Selfie 50 MP",
+      "chip": "Qualcomm Snapdragon 8 Elite Gen 5 (3 nm), RAM 12 GB / 16 GB",
+      "battery": "12.070 mAh, sạc nhanh 90 W",
+      "chipset": "Qualcomm Snapdragon 8 Elite Gen 5 (3 nm)",
+      "ram": "12 GB / 16 GB",
+      "storage": "256 GB / 512 GB UFS 4.1",
+      "sdCard": "Không hỗ trợ",
+      "rearCamera": [
+        "Chính 200 MP, OIS",
+        "Góc siêu rộng 12 MP"
+      ],
+      "frontCamera": "50 MP",
+      "screenTech": "AMOLED 2K+, 10.000 nits, PWM 5920 Hz",
+      "screenSize": "6.89 inch",
+      "refreshRate": "185 Hz",
+      "batteryCapacity": "12070 mAh",
+      "chargingPort": "USB Type-C, OTG",
+      "chargingTech": [
+        "Sạc nhanh có dây 90 W"
+      ],
+      "waterResistance": "IP68 / IP69K",
+      "specialFeatures": "Quạt tản nhiệt chủ động",
+      "network": "Hỗ trợ 5G"
+    },
+    "colors": [
+      {
+        "name": "Đen Gaming",
+        "hex": "#1F232B",
+        "image": "assets/images/phones/honor/honor-win-rt2.webp"
+      }
+    ]
+  },
+  {
+    "id": "honor-win-rt-5g",
+    "name": "Honor Win RT",
+    "brand": "Honor",
+    "series": "Win, GT & Power Series",
+    "badge": "Pin 10.000 mAh",
+    "image": "assets/images/phones/honor/honor-win-rt.webp",
+    "highlights": [
+      "6.83 inch AMOLED 185 Hz, pin 10.000 mAh",
+      "Đánh giá: chơi game vỏ mát 34–35°C"
+    ],
+    "priceSource": "HungMobile",
+    "verifiedNote": {
+      "vi": "Đánh giá thực tế: pin 10.000 mAh, chơi game giữ nhiệt độ vỏ khoảng 34–35°C.",
+      "en": "Verified note: 10,000 mAh battery; shell stays around 34–35°C during gaming.",
+      "zh": "实测评价：10000mAh 大电池，游戏时机身温度保持约 34–35°C。"
+    },
+    "rating": null,
+    "sold": null,
+    "variants": [
+      {
+        "storage": "12GB/256GB",
+        "price": 12490000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "6.83 inch AMOLED 185 Hz, 6000 nits, HDR Vivid",
+      "camera": "50 MP OIS + 12 MP góc rộng, Selfie 50 MP",
+      "chip": "Qualcomm Snapdragon 8 Elite (3 nm), RAM 12 GB / 16 GB",
+      "battery": "10.000 mAh, sạc nhanh 100 W",
+      "chipset": "Qualcomm Snapdragon 8 Elite (3 nm)",
+      "ram": "12 GB / 16 GB",
+      "storage": "256 GB / 512 GB UFS 4.1",
+      "sdCard": "Không hỗ trợ",
+      "rearCamera": [
+        "Chính 50 MP, OIS",
+        "Góc siêu rộng 12 MP"
+      ],
+      "frontCamera": "50 MP",
+      "screenTech": "AMOLED, HDR Vivid, 6000 nits",
+      "screenSize": "6.83 inch",
+      "refreshRate": "185 Hz",
+      "batteryCapacity": "10000 mAh",
+      "chargingPort": "USB Type-C, OTG",
+      "chargingTech": [
+        "Sạc nhanh có dây 100 W"
+      ],
+      "waterResistance": "IP68 / IP69K",
+      "specialFeatures": "Quạt tản nhiệt chủ động, chơi game vỏ giữ ~34–35°C",
+      "network": "Hỗ trợ 5G"
+    },
+    "colors": [
+      {
+        "name": "Xanh Đen",
+        "hex": "#232B38",
+        "image": "assets/images/phones/honor/honor-win-rt.webp"
+      }
+    ]
+  },
+  {
+    "id": "honor-gt-5g",
+    "name": "Honor GT 5G",
+    "brand": "Honor",
+    "series": "Win, GT & Power Series",
+    "badge": "Snapdragon 8 Gen 3",
+    "image": "assets/images/phones/honor/honor-gt-5g.png",
+    "highlights": [
+      "6.7 inch AMOLED 120 Hz",
+      "Snapdragon 8 Gen 3 (4 nm), sạc 100 W"
+    ],
+    "priceSource": "HungMobile",
+    "rating": null,
+    "sold": null,
+    "variants": [
+      {
+        "storage": "12GB/256GB",
+        "price": 6990000,
+        "discount": ""
+      },
+      {
+        "storage": "16GB/512GB",
+        "price": 7990000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "6.7 inch AMOLED 120 Hz",
+      "camera": "50 MP OIS + 12 MP góc rộng, Selfie 16 MP",
+      "chip": "Qualcomm Snapdragon 8 Gen 3 (4 nm), RAM 12 GB / 16 GB",
+      "battery": "5300 mAh, sạc nhanh 100 W",
+      "chipset": "Qualcomm Snapdragon 8 Gen 3 (4 nm)",
+      "ram": "12 GB / 16 GB",
+      "storage": "256 GB / 512 GB",
+      "sdCard": "Không hỗ trợ",
+      "rearCamera": [
+        "Chính 50 MP, OIS",
+        "Góc siêu rộng 12 MP"
+      ],
+      "frontCamera": "16 MP",
+      "screenTech": "AMOLED",
+      "screenSize": "6.7 inch",
+      "refreshRate": "120 Hz",
+      "batteryCapacity": "5300 mAh",
+      "chargingPort": "USB Type-C, OTG",
+      "chargingTech": [
+        "Sạc siêu nhanh 100 W"
+      ],
+      "network": "Hỗ trợ 5G"
+    },
+    "colors": [
+      {
+        "name": "Trắng Bạc",
+        "hex": "#E2E8F0",
+        "image": "assets/images/phones/honor/honor-gt-5g.png"
+      }
+    ]
+  },
+  {
+    "id": "honor-power-3-5g",
+    "name": "Honor Power 3",
+    "brand": "Honor",
+    "series": "Win, GT & Power Series",
+    "badge": "Pin 12.000 mAh",
+    "image": "assets/images/phones/honor/anh-thum-honor-power-3-1.png",
+    "highlights": [
+      "6.8 inch LTPS phẳng 1.5K 120 Hz",
+      "Dimensity 8600 (4 nm), pin 12.000 mAh"
+    ],
+    "priceSource": "HungMobile",
+    "rating": null,
+    "sold": null,
+    "variants": [
+      {
+        "storage": "12GB/256GB",
+        "price": 8990000,
+        "discount": ""
+      },
+      {
+        "storage": "12GB/512GB",
+        "price": 10290000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "6.8 inch LTPS phẳng 1.5K 120 Hz",
+      "camera": "50 MP OIS + 8 MP góc rộng, Selfie 16 MP",
+      "chip": "MediaTek Dimensity 8600 (4 nm), RAM 12 GB",
+      "battery": "12.000 mAh, sạc nhanh 80 W",
+      "chipset": "MediaTek Dimensity 8600 (4 nm)",
+      "ram": "12 GB",
+      "storage": "256 GB / 512 GB",
+      "sdCard": "Không hỗ trợ",
+      "rearCamera": [
+        "Chính 50 MP, OIS",
+        "Góc siêu rộng 8 MP"
+      ],
+      "frontCamera": "16 MP",
+      "screenTech": "LTPS phẳng 1.5K",
+      "screenSize": "6.8 inch",
+      "refreshRate": "120 Hz",
+      "batteryCapacity": "12000 mAh",
+      "chargingPort": "USB Type-C, OTG",
+      "chargingTech": [
+        "Sạc nhanh có dây 80 W"
+      ],
+      "waterResistance": "IP68 / IP69",
+      "network": "Hỗ trợ 5G"
+    },
+    "colors": [
+      {
+        "name": "Xanh",
+        "hex": "#4D6D7B",
+        "image": "assets/images/phones/honor/anh-thum-honor-power-3-1.png"
+      }
+    ]
+  },
+  {
+    "id": "honor-power-2",
+    "name": "Honor Power 2",
+    "brand": "Honor",
+    "series": "Win, GT & Power Series",
+    "badge": "Power Series",
+    "image": "assets/images/phones/honor/honor-power.webp",
+    "highlights": [
+      "Thiết kế cụm camera ngang đặc trưng",
+      "Dòng pin siêu bền Honor Power 2"
+    ],
+    "priceSource": "",
+    "rating": null,
+    "sold": null,
+    "variants": [
+      {
+        "storage": "12GB/256GB",
+        "price": "đang cập nhật!",
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "Đang cập nhật",
+      "camera": "Đang cập nhật",
+      "chip": "Đang cập nhật",
+      "battery": "Đang cập nhật",
+      "network": "Hỗ trợ 5G"
+    },
+    "colors": [
+      {
+        "name": "Cam",
+        "hex": "#F97316",
+        "image": "assets/images/phones/honor/honor-power.webp"
+      }
+    ]
+  },
+  {
+    "id": "honor-power",
+    "name": "Honor Power",
+    "brand": "Honor",
+    "series": "Win, GT & Power Series",
+    "badge": "Power Series",
+    "image": "assets/images/phones/honor/honor-power-1.webp",
+    "highlights": [
+      "Thiết kế viên thuốc màn hình trước",
+      "Dòng pin lớn Honor Power"
+    ],
+    "priceSource": "",
+    "rating": null,
+    "sold": null,
+    "variants": [
+      {
+        "storage": "12GB/256GB",
+        "price": "đang cập nhật!",
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "Đang cập nhật",
+      "camera": "Đang cập nhật",
+      "chip": "Đang cập nhật",
+      "battery": "Đang cập nhật",
+      "network": "Hỗ trợ 5G"
+    },
+    "colors": [
+      {
+        "name": "Vàng Kem",
+        "hex": "#EBDCC8",
+        "image": "assets/images/phones/honor/honor-power-1.webp"
+      }
+    ]
+  },
+  {
+    "id": "honor-x90-pro-max-5g",
+    "name": "Honor X90 Pro Max",
+    "brand": "Honor",
+    "series": "X Series",
+    "badge": "Pin 10.000 mAh",
+    "image": "assets/images/phones/honor/anh-thum-honor-x90-pro-max-1.png",
+    "highlights": [
+      "6.79 inch AMOLED 1.5K 120 Hz",
+      "Camera 108 MP OIS, pin 10.000 mAh"
+    ],
+    "priceSource": "HungMobile",
+    "rating": null,
+    "sold": null,
+    "variants": [
+      {
+        "storage": "12GB/256GB",
+        "price": 9490000,
+        "discount": ""
+      },
+      {
+        "storage": "12GB/512GB",
+        "price": 10990000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "6.79 inch AMOLED 1.5K 120 Hz",
+      "camera": "108 MP OIS + 8 MP góc rộng, Selfie 16 MP",
+      "chip": "Qualcomm Snapdragon 7 series (4 nm), RAM 12 GB",
+      "battery": "10.000 mAh, sạc nhanh 80 W",
+      "chipset": "Qualcomm Snapdragon 7 series (4 nm)",
+      "ram": "12 GB",
+      "storage": "256 GB / 512 GB",
+      "sdCard": "Không hỗ trợ",
+      "rearCamera": [
+        "Chính 108 MP, OIS",
+        "Góc siêu rộng 8 MP"
+      ],
+      "frontCamera": "16 MP",
+      "screenTech": "AMOLED 1.5K",
+      "screenSize": "6.79 inch",
+      "refreshRate": "120 Hz",
+      "batteryCapacity": "10000 mAh",
+      "chargingPort": "USB Type-C, OTG",
+      "chargingTech": [
+        "Sạc nhanh có dây 80 W"
+      ],
+      "waterResistance": "IP68 / IP69K",
+      "network": "Hỗ trợ 5G"
+    },
+    "colors": [
+      {
+        "name": "Đen",
+        "hex": "#1F2329",
+        "image": "assets/images/phones/honor/anh-thum-honor-x90-pro-max-1.png"
+      }
+    ]
+  },
+  {
+    "id": "honor-x80-pro-max-5g",
+    "name": "Honor X80 Pro Max",
+    "brand": "Honor",
+    "series": "X Series",
+    "badge": "Pin 11.000 mAh",
+    "image": "assets/images/phones/honor/honor-x80-pro-max-1.webp",
+    "highlights": [
+      "6.8 inch AMOLED 120 Hz",
+      "Pin siêu khủng 11.000 mAh, sạc 66 W"
+    ],
+    "priceSource": "HungMobile",
+    "rating": null,
+    "sold": null,
+    "variants": [
+      {
+        "storage": "8GB/256GB",
+        "price": 7990000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "6.8 inch AMOLED 120 Hz",
+      "camera": "50 MP OIS + 5 MP góc rộng, Selfie 16 MP",
+      "chip": "Qualcomm Snapdragon 6/7 series (4 nm), RAM 8 GB / 12 GB",
+      "battery": "11.000 mAh, sạc nhanh 66 W",
+      "chipset": "Qualcomm Snapdragon 6/7 series (4 nm)",
+      "ram": "8 GB / 12 GB",
+      "storage": "256 GB",
+      "sdCard": "Không hỗ trợ",
+      "rearCamera": [
+        "Chính 50 MP, OIS",
+        "Góc siêu rộng 5 MP"
+      ],
+      "frontCamera": "16 MP",
+      "screenTech": "AMOLED",
+      "screenSize": "6.8 inch",
+      "refreshRate": "120 Hz",
+      "batteryCapacity": "11000 mAh",
+      "chargingPort": "USB Type-C, OTG",
+      "chargingTech": [
+        "Sạc nhanh có dây 66 W"
+      ],
+      "waterResistance": "IP68 / IP69",
+      "network": "Hỗ trợ 5G"
+    },
+    "colors": [
+      {
+        "name": "Bạc",
+        "hex": "#CBD5E1",
+        "image": "assets/images/phones/honor/honor-x80-pro-max-1.webp"
+      }
+    ]
+  },
+  {
+    "id": "honor-x70-5g",
+    "name": "Honor X70",
+    "brand": "Honor",
+    "series": "X Series",
+    "badge": "Pin 8300 mAh",
+    "image": "assets/images/phones/honor/honor-x70.webp",
+    "highlights": [
+      "6.79 inch AMOLED 1.5K 120 Hz, 6000 nits",
+      "Snapdragon 6 Gen 4, pin 8300 mAh, sạc 80 W"
+    ],
+    "priceSource": "HungMobile",
+    "rating": null,
+    "sold": null,
+    "variants": [
+      {
+        "storage": "8GB/128GB",
+        "price": 6590000,
+        "discount": ""
+      },
+      {
+        "storage": "12GB/256GB",
+        "price": 7390000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "6.79 inch AMOLED 1.5K 120 Hz, 6000 nits",
+      "camera": "50 MP OIS, Selfie 8 MP",
+      "chip": "Qualcomm Snapdragon 6 Gen 4 (4 nm), RAM 8 GB / 12 GB",
+      "battery": "8300 mAh, sạc nhanh 80 W",
+      "chipset": "Qualcomm Snapdragon 6 Gen 4 (4 nm)",
+      "ram": "8 GB / 12 GB",
+      "storage": "128 GB / 256 GB",
+      "sdCard": "Không hỗ trợ",
+      "rearCamera": [
+        "Chính 50 MP, OIS"
+      ],
+      "frontCamera": "8 MP",
+      "screenTech": "AMOLED 1.5K, 6000 nits",
+      "screenSize": "6.79 inch",
+      "refreshRate": "120 Hz",
+      "batteryCapacity": "8300 mAh",
+      "chargingPort": "USB Type-C, OTG",
+      "chargingTech": [
+        "Sạc nhanh có dây 80 W"
+      ],
+      "waterResistance": "IP69",
+      "network": "Hỗ trợ 5G"
+    },
+    "colors": [
+      {
+        "name": "Xanh Ngọc",
+        "hex": "#9ECBC4",
+        "image": "assets/images/phones/honor/honor-x70.webp"
+      }
+    ]
+  },
+  {
+    "id": "honor-x9e-pro-5g",
+    "name": "Honor X9e Pro 5G",
+    "brand": "Honor",
+    "series": "X Series",
+    "badge": "X Series",
+    "image": "assets/images/phones/honor/honor-x9e-pro-nau-do-thumb-sat-600x600.webp",
+    "highlights": [
+      "Hai phiên bản 6/128 & 6/256 GB",
+      "Nguồn giá: Thế Giới Di Động"
+    ],
+    "priceSource": "Thế Giới Di Động",
+    "rating": null,
+    "sold": null,
+    "variants": [
+      {
+        "storage": "6GB/128GB",
+        "price": 12990000,
+        "discount": ""
+      },
+      {
+        "storage": "6GB/256GB",
+        "price": 14490000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "Đang cập nhật",
+      "camera": "Đang cập nhật",
+      "chip": "Đang cập nhật",
+      "battery": "Đang cập nhật",
+      "ram": "6 GB",
+      "storage": "128 GB / 256 GB",
+      "network": "Hỗ trợ 5G"
+    },
+    "colors": [
+      {
+        "name": "Nâu Đỏ",
+        "hex": "#7C2D12",
+        "image": "assets/images/phones/honor/honor-x9e-pro-nau-do-thumb-sat-600x600.webp"
+      }
+    ]
+  },
+  {
+    "id": "honor-x9e",
+    "name": "Honor X9e",
+    "brand": "Honor",
+    "series": "X Series",
+    "badge": "X Series",
+    "image": "assets/images/phones/honor/honor-x9e-6gb-128gb-031026-093822-447145306.webp",
+    "highlights": [
+      "Phiên bản 6/128 GB",
+      "X Series bền bỉ"
+    ],
+    "priceSource": "",
+    "rating": null,
+    "sold": null,
+    "variants": [
+      {
+        "storage": "6GB/128GB",
+        "price": "đang cập nhật!",
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "Đang cập nhật",
+      "camera": "Đang cập nhật",
+      "chip": "Đang cập nhật",
+      "battery": "Đang cập nhật",
+      "ram": "6 GB",
+      "storage": "128 GB",
+      "network": "Hỗ trợ 5G"
+    },
+    "colors": [
+      {
+        "name": "Mặc định",
+        "hex": "#94A3B8",
+        "image": "assets/images/phones/honor/honor-x9e-6gb-128gb-031026-093822-447145306.webp"
+      }
+    ]
+  },
+  {
+    "id": "honor-x9d-5g",
+    "name": "Honor X9d 5G",
+    "brand": "Honor",
+    "series": "X Series",
+    "badge": "Siêu bền IP69K",
+    "image": "assets/images/phones/honor/honor-x9d-5g-12gb-256gb-do-thumb-1-2.jpg",
+    "highlights": [
+      "6.79 inch AMOLED 120 Hz, 6000 nits",
+      "Snapdragon 6 Gen 4, pin 8300 mAh"
+    ],
+    "priceSource": "Viettel Store",
+    "rating": null,
+    "sold": null,
+    "variants": [
+      {
+        "storage": "12GB/256GB",
+        "price": 12490000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "6.79 inch AMOLED 120 Hz, 6000 nits, PWM 3840 Hz",
+      "camera": "108 MP OIS + 5 MP góc rộng, Selfie 16 MP",
+      "chip": "Qualcomm Snapdragon 6 Gen 4 (4 nm), RAM 8 GB / 12 GB",
+      "battery": "8300 mAh, sạc nhanh 66 W",
+      "chipset": "Qualcomm Snapdragon 6 Gen 4 (4 nm)",
+      "ram": "12 GB",
+      "storage": "256 GB",
+      "sdCard": "Không hỗ trợ",
+      "rearCamera": [
+        "Chính 108 MP, OIS",
+        "Góc siêu rộng 5 MP"
+      ],
+      "frontCamera": "16 MP",
+      "screenTech": "AMOLED, 6000 nits, PWM 3840 Hz",
+      "screenSize": "6.79 inch",
+      "refreshRate": "120 Hz",
+      "batteryCapacity": "8300 mAh",
+      "chargingPort": "USB Type-C, OTG",
+      "chargingTech": [
+        "Sạc nhanh có dây 66 W"
+      ],
+      "waterResistance": "IP68 / IP69K",
+      "specialFeatures": "Chống rơi độ cao 2.5 m",
+      "network": "Hỗ trợ 5G"
+    },
+    "colors": [
+      {
+        "name": "Đỏ",
+        "hex": "#991B1B",
+        "image": "assets/images/phones/honor/honor-x9d-5g-12gb-256gb-do-thumb-1-2.jpg"
+      }
+    ]
+  },
+  {
+    "id": "honor-x8d",
+    "name": "Honor X8d",
+    "brand": "Honor",
+    "series": "X Series",
+    "badge": "X Series",
+    "image": "assets/images/phones/honor/honor-x8d.webp",
+    "highlights": [
+      "Phiên bản 8/128 GB",
+      "Nguồn giá: Viettel Store"
+    ],
+    "priceSource": "Viettel Store",
+    "rating": null,
+    "sold": null,
+    "variants": [
+      {
+        "storage": "8GB/128GB",
+        "price": 6640000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "Đang cập nhật",
+      "camera": "Đang cập nhật",
+      "chip": "Đang cập nhật",
+      "battery": "Đang cập nhật",
+      "ram": "8 GB",
+      "storage": "128 GB"
+    },
+    "colors": [
+      {
+        "name": "Xanh",
+        "hex": "#38BDF8",
+        "image": "assets/images/phones/honor/honor-x8d.webp"
+      }
+    ]
+  },
+  {
+    "id": "honor-x7d-5g",
+    "name": "Honor X7d 5G",
+    "brand": "Honor",
+    "series": "X Series",
+    "badge": "X Series 5G",
+    "image": "assets/images/phones/honor/honor-x7d-5g-gold-thumb.jpg",
+    "highlights": [
+      "Phiên bản 5G màu Vàng Gold",
+      "Hỗ trợ kết nối 5G"
+    ],
+    "priceSource": "",
+    "rating": null,
+    "sold": null,
+    "variants": [
+      {
+        "storage": "5G",
+        "price": "đang cập nhật!",
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "Đang cập nhật",
+      "camera": "Đang cập nhật",
+      "chip": "Đang cập nhật",
+      "battery": "Đang cập nhật",
+      "network": "Hỗ trợ 5G"
+    },
+    "colors": [
+      {
+        "name": "Vàng Gold",
+        "hex": "#D4AF37",
+        "image": "assets/images/phones/honor/honor-x7d-5g-gold-thumb.jpg"
+      }
+    ]
+  },
+  {
+    "id": "honor-x7d-8-128",
+    "name": "Honor X7d (8/128)",
+    "brand": "Honor",
+    "series": "X Series",
+    "badge": "X Series",
+    "image": "assets/images/phones/honor/honor-x7d-8gb-128gb-den-thumb.jpg",
+    "highlights": [
+      "Phiên bản 8/128 GB",
+      "Nguồn giá: Viettel Store / Phong Vũ"
+    ],
+    "priceSource": "Viettel Store / Phong Vũ",
+    "rating": null,
+    "sold": null,
+    "variants": [
+      {
+        "storage": "8GB/128GB",
+        "price": 5990000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "Đang cập nhật",
+      "camera": "Đang cập nhật",
+      "chip": "Đang cập nhật",
+      "battery": "Đang cập nhật",
+      "ram": "8 GB",
+      "storage": "128 GB"
+    },
+    "colors": [
+      {
+        "name": "Đen",
+        "hex": "#1F2937",
+        "image": "assets/images/phones/honor/honor-x7d-8gb-128gb-den-thumb.jpg"
+      }
+    ]
+  },
+  {
+    "id": "honor-x6e",
+    "name": "Honor X6e",
+    "brand": "Honor",
+    "series": "X Series",
+    "badge": "X Series",
+    "image": "assets/images/phones/honor/honor-x6e-4gb-256gb-vang-thumb154603.jpg",
+    "highlights": [
+      "Phiên bản 4/256 GB",
+      "Nguồn giá: CellphoneS"
+    ],
+    "priceSource": "CellphoneS",
+    "rating": null,
+    "sold": null,
+    "variants": [
+      {
+        "storage": "4GB/256GB",
+        "price": 5490000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "Đang cập nhật",
+      "camera": "Đang cập nhật",
+      "chip": "Đang cập nhật",
+      "battery": "Đang cập nhật",
+      "ram": "4 GB",
+      "storage": "256 GB"
+    },
+    "colors": [
+      {
+        "name": "Vàng",
+        "hex": "#EAB308",
+        "image": "assets/images/phones/honor/honor-x6e-4gb-256gb-vang-thumb154603.jpg"
+      }
+    ]
+  },
+  {
+    "id": "honor-x6c",
+    "name": "Honor X6c",
+    "brand": "Honor",
+    "series": "X Series",
+    "badge": "X Series",
+    "image": "assets/images/phones/honor/honor-x6c-6gb-128gb-trang-thumb.jpg",
+    "highlights": [
+      "Phiên bản 6/128 GB",
+      "Nguồn giá: Fone Smart"
+    ],
+    "priceSource": "Fone Smart",
+    "rating": null,
+    "sold": null,
+    "variants": [
+      {
+        "storage": "6GB/128GB",
+        "price": 3950000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "Đang cập nhật",
+      "camera": "Đang cập nhật",
+      "chip": "Đang cập nhật",
+      "battery": "Đang cập nhật",
+      "ram": "6 GB",
+      "storage": "128 GB"
+    },
+    "colors": [
+      {
+        "name": "Trắng",
+        "hex": "#F8FAFC",
+        "image": "assets/images/phones/honor/honor-x6c-6gb-128gb-trang-thumb.jpg"
+      }
+    ]
+  },
+  {
+    "id": "honor-x5c-plus",
+    "name": "Honor X5c Plus",
+    "brand": "Honor",
+    "series": "X Series",
+    "badge": "X Series",
+    "image": "assets/images/phones/honor/honor-x5c-plus-4gb-64gb-den-thumb.jpg",
+    "highlights": [
+      "Phiên bản 4/64 GB",
+      "Nguồn giá: FPT Shop"
+    ],
+    "priceSource": "FPT Shop",
+    "rating": null,
+    "sold": null,
+    "variants": [
+      {
+        "storage": "4GB/64GB",
+        "price": 3490000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "Đang cập nhật",
+      "camera": "Đang cập nhật",
+      "chip": "Đang cập nhật",
+      "battery": "Đang cập nhật",
+      "ram": "4 GB",
+      "storage": "64 GB"
+    },
+    "colors": [
+      {
+        "name": "Đen",
+        "hex": "#111827",
+        "image": "assets/images/phones/honor/honor-x5c-plus-4gb-64gb-den-thumb.jpg"
+      }
+    ]
+  },
+  {
+    "id": "honor-play-10",
+    "name": "Honor Play 10",
+    "brand": "Honor",
+    "series": "Play Series",
+    "badge": "Play Series",
+    "image": "assets/images/phones/honor/honor-play-10-3gb-64gb-den-thumb.jpg",
+    "highlights": [
+      "Phiên bản 3/64 GB",
+      "Nguồn giá: Viettel Store"
+    ],
+    "priceSource": "Viettel Store",
+    "rating": null,
+    "sold": null,
+    "variants": [
+      {
+        "storage": "3GB/64GB",
+        "price": 3190000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "Đang cập nhật",
+      "camera": "Đang cập nhật",
+      "chip": "Đang cập nhật",
+      "battery": "Đang cập nhật",
+      "ram": "3 GB",
+      "storage": "64 GB"
+    },
+    "colors": [
+      {
+        "name": "Đen",
+        "hex": "#1E293B",
+        "image": "assets/images/phones/honor/honor-play-10-3gb-64gb-den-thumb.jpg"
+      }
+    ]
+  },
+  {
+    "id": "honor-play",
+    "name": "Honor Play",
+    "brand": "Honor",
+    "series": "Play Series",
+    "badge": "Play Series",
+    "image": "assets/images/phones/honor/honor-play.jpg",
+    "highlights": [
+      "Dòng Honor Play phổ thông",
+      "Màu xanh ngọc nổi bật"
+    ],
+    "priceSource": "",
+    "rating": null,
+    "sold": null,
+    "variants": [
+      {
+        "storage": "Tiêu chuẩn",
+        "price": "đang cập nhật!",
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "Đang cập nhật",
+      "camera": "Đang cập nhật",
+      "chip": "Đang cập nhật",
+      "battery": "Đang cập nhật"
+    },
+    "colors": [
+      {
+        "name": "Xanh Mint",
+        "hex": "#86EFAC",
+        "image": "assets/images/phones/honor/honor-play.jpg"
       }
     ]
   }

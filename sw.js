@@ -1,14 +1,15 @@
 // ============================================================================
-// THANH WIND — SERVICE WORKER PWA (CACHE VERSION: web-tt-v17)
+// THANH WIND — SERVICE WORKER PWA (CACHE VERSION: web-tt-v18)
 // Network-First cho HTML/CSS/JS/JSON (nhận giao diện mới ngay sau khi deploy)
 // ============================================================================
 
-const CACHE_NAME = "web-tt-v17";
-const ASSETS_CACHE = "web-tt-assets-v17";
+const CACHE_NAME = "web-tt-v18";
+const ASSETS_CACHE = "web-tt-assets-v18";
 const ACTIVE_CACHES = [CACHE_NAME, ASSETS_CACHE];
 const MAX_ASSET_ENTRIES = 140;
 
 const CRITICAL_PRECACHE_URLS = [
+  "/brand.html",
   "/offline.html",
   "/manifest.webmanifest",
   "/assets/icons/icon-192.png",

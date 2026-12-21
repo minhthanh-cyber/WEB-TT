@@ -1,0 +1,1925 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <script src="js/ui-mode.js?v=14"></script>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta
+      name="description"
+      content="Tra cứu thông số kỹ thuật chi tiết, tin tức công nghệ và cập nhật giá tham khảo điện thoại tại thị trường Việt Nam."
+    />
+    <meta id="meta-theme-color" name="theme-color" content="#f8fafc" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="/assets/icons/apple-touch-icon.png"
+    />
+    <script>
+      (() => {
+        const root = document.documentElement;
+        let savedTheme = null;
+        try {
+          savedTheme = localStorage.getItem("theme");
+          if (
+            !savedTheme ||
+            savedTheme === "system" ||
+            (savedTheme !== "light" && savedTheme !== "dark")
+          ) {
+            savedTheme = "light";
+            localStorage.setItem("theme", "light");
+          }
+        } catch (error) {
+          savedTheme = "light";
+        }
+        const isDark = savedTheme === "dark";
+        root.classList.toggle("dark", isDark);
+        const themeMeta = document.getElementById("meta-theme-color");
+        if (themeMeta) {
+          themeMeta.setAttribute("content", isDark ? "#020617" : "#f8fafc");
+        }
+
+        let isApp = false;
+        let isDesktopPlatformHead = true;
+        try {
+          const ua = navigator.userAgent || "";
+          const isIpadOs =
+            navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1;
+          const isAndroid = /Android/i.test(ua);
+          const isIos = /iPhone|iPad|iPod/i.test(ua) || isIpadOs;
+          const isMobileUa =
+            /Mobile|Tablet|webOS|BlackBerry|IEMobile|Opera Mini/i.test(ua) ||
+            Boolean(
+              navigator.userAgentData &&
+              navigator.userAgentData.mobile === true,
+            );
+          isDesktopPlatformHead = !isAndroid && !isIos && !isMobileUa;
+
+          if (isDesktopPlatformHead) {
+            isApp = false;
+            try {
+              sessionStorage.removeItem("web_tt_mode");
+            } catch (_) {}
+          } else {
+            const isStandaloneMedia =
+              Boolean(window.matchMedia) &&
+              window.matchMedia("(display-mode: standalone)").matches;
+            const isIosStandalone = window.navigator.standalone === true;
+            const isAndroidTwa =
+              typeof document.referrer === "string" &&
+              document.referrer.startsWith("android-app://");
+            const modeParam = new URLSearchParams(window.location.search).get(
+              "mode",
+            );
+            const isAppQuery = modeParam === "app";
+            const isWebQuery = modeParam === "web";
+            if (isWebQuery) {
+              try {
+                sessionStorage.removeItem("web_tt_mode");
+              } catch (_) {}
+            } else if (isAppQuery) {
+              try {
+                sessionStorage.setItem("web_tt_mode", "app");
+              } catch (_) {}
+            }
+            const isAppSession = (() => {
+              try {
+                return sessionStorage.getItem("web_tt_mode") === "app";
+              } catch (_) {
+                return false;
+              }
+            })();
+            isApp = isWebQuery
+              ? false
+              : isStandaloneMedia ||
+                isIosStandalone ||
+                isAndroidTwa ||
+                isAppQuery ||
+                isAppSession;
+          }
+        } catch (_) {
+          isApp = false;
+        }
+        root.classList.toggle("is-app", isApp);
+        root.classList.toggle("is-web", !isApp);
+        root.classList.toggle("is-desktop", isDesktopPlatformHead);
+        window.__WEB_TT_IS_APP__ = isApp;
+        window.setLiquidNavActive = window.setLiquidNavActive || function () {};
+      })();
+    </script>
+    <title data-i18n="site.title">Thanh Wind - Danh mục Công nghệ</title>
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="192x192"
+      href="assets/icons/icon-192.png"
+    />
+    <link rel="alternate icon" type="image/png" href="assets/images/logo.png" />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: [
+                "-apple-system",
+                "BlinkMacSystemFont",
+                '"SF Pro Text"',
+                '"SF Pro Display"',
+                '"PingFang SC"',
+                '"Microsoft YaHei"',
+                '"Hiragino Sans GB"',
+                '"Noto Sans SC"',
+                "system-ui",
+                '"Segoe UI"',
+                "Roboto",
+                "sans-serif",
+              ],
+            },
+          },
+        },
+      };
+    </script>
+
+    <!-- Liên kết tệp CSS hiệu ứng trong thư mục con -->
+    <link rel="stylesheet" href="css/style.css?v=19" />
+    <link rel="stylesheet" href="css/liquid-glass.css?v=19" />
+    <link rel="stylesheet" href="css/app-shell.css?v=19" />
+    <link rel="stylesheet" href="css/theme-effects.css?v=19" />
+  </head>
+
+  <body data-page="brand" class="min-h-screen bg-slate-50 text-zinc-950 dark:bg-[#020617] dark:text-white transition-colors duration-300"
+  >
+    <div id="xmas-backdrop" aria-hidden="true">
+      <div id="xmas-light-sky"></div>
+      <div id="xmas-dark-sky">
+        <div id="xmas-stars"></div>
+      </div>
+    </div>
+
+    <!-- Hiệu ứng Giáng Sinh đồng bộ Sáng / Tối -->
+    <div id="xmas-night-actors" aria-hidden="true"></div>
+    <canvas id="xmas-snow-canvas" aria-hidden="true"></canvas>
+    <div id="xmas-snow-ground" aria-hidden="true"></div>
+    <div id="xmas-tree-wrap" aria-hidden="true"></div>
+
+    <!-- 1. Thanh Header tối giản kính mờ -->
+    <header
+      class="lg-glass lg-glass--header sticky top-0 z-40 transition-colors duration-300"
+    >
+      <div
+        class="relative max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center gap-4"
+      >
+        <a
+          id="home-brand-link"
+          href="index.html#trang-chu"
+          aria-label="Về trang chủ Thanh Wind"
+          data-i18n-aria-label="brand.homeLabel"
+          class="shrink-0 inline-flex items-center gap-2.5"
+        >
+          <span class="tw-logo-hat-wrap">
+            <img
+              src="assets/images/logo.png"
+              alt="Thanh Wind"
+              class="w-9 h-9 rounded-xl object-contain shadow-sm"
+            />
+            <svg
+              class="tw-santa-hat"
+              viewBox="0 0 48 36"
+              fill="none"
+              aria-hidden="true"
+            >
+              <defs>
+                <linearGradient
+                  id="santa-hat-red-idx-h"
+                  x1="12"
+                  y1="4"
+                  x2="34"
+                  y2="28"
+                  gradientUnits="userSpaceOnUse"
+                >
+                  <stop offset="0%" stop-color="#ef4444" />
+                  <stop offset="55%" stop-color="#dc2626" />
+                  <stop offset="100%" stop-color="#991b1b" />
+                </linearGradient>
+                <linearGradient
+                  id="santa-hat-fur-idx-h"
+                  x1="6"
+                  y1="24"
+                  x2="36"
+                  y2="32"
+                  gradientUnits="userSpaceOnUse"
+                >
+                  <stop offset="0%" stop-color="#ffffff" />
+                  <stop offset="100%" stop-color="#e2e8f0" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M8 25 C10 11 21 3 32 7 C37 9 41 13 42 17 C38 15 35 16 34 25 Z"
+                fill="url(#santa-hat-red-idx-h)"
+              />
+              <path
+                d="M15 11 C20 7 27 6 32 9"
+                stroke="#fca5a5"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-opacity="0.55"
+              />
+              <rect
+                x="5"
+                y="23"
+                width="31"
+                height="8.5"
+                rx="4.25"
+                fill="url(#santa-hat-fur-idx-h)"
+                stroke="#cbd5e1"
+                stroke-width="0.7"
+              />
+              <circle
+                cx="42"
+                cy="18.5"
+                r="4.8"
+                fill="url(#santa-hat-fur-idx-h)"
+                stroke="#cbd5e1"
+                stroke-width="0.7"
+              />
+            </svg>
+          </span>
+          <span
+            class="app-header-brand-title hidden text-base font-extrabold tracking-wide text-slate-900 dark:text-white"
+            >THANH WIND</span
+          >
+        </a>
+
+        <nav
+          id="desktop-main-nav"
+          aria-label="Điều hướng chính"
+          data-i18n-aria-label="nav.mainLabel"
+          class="hidden md:flex items-center gap-1 ml-auto text-sm font-semibold text-zinc-600 dark:text-zinc-200"
+        >
+          <a
+            href="index.html#trang-chu"
+            data-view-link="home"
+            data-nav-view="home"
+            class="lg-nav-link px-3 py-2"
+            data-i18n="nav.home"
+            >Trang chủ</a
+          >
+          <a
+            href="index.html#dien-thoai"
+            data-view-link="phones"
+            data-nav-view="phones"
+            class="lg-nav-link px-3 py-2"
+            data-i18n="nav.phones"
+            >Điện thoại</a
+          >
+          <a
+            href="index.html#tin-tuc"
+            data-view-link="news"
+            data-nav-view="news"
+            class="lg-nav-link px-3 py-2"
+            data-i18n="nav.news"
+            >Tin tức</a
+          >
+        </nav>
+
+        <div class="header-tools ml-auto md:ml-0 flex items-center gap-2">
+          <button
+            id="header-pwa-install-btn"
+            type="button"
+            aria-label="Cài đặt ứng dụng"
+            data-i18n-aria-label="pwa.install"
+            class="pwa-header-install-btn hidden items-center gap-1.5 h-10 px-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold shadow-sm shadow-blue-600/20 active:scale-95 transition-all duration-200"
+          >
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              class="w-4 h-4 shrink-0"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M12 3v12"></path>
+              <path d="m7 10 5 5 5-5"></path>
+              <path d="M5 21h14"></path>
+            </svg>
+            <span data-i18n="pwa.install">Cài đặt ứng dụng</span>
+          </button>
+          <button
+            id="theme-toggle-btn"
+            type="button"
+            aria-label="Chuyển sang giao diện tối"
+            title="Chuyển sang giao diện tối"
+            class="w-10 h-10 inline-flex items-center justify-center rounded-xl bg-zinc-100 dark:bg-slate-950/75 hover:bg-zinc-200 dark:hover:bg-blue-950/80 active:scale-95 transition-all duration-200"
+          ></button>
+          <div class="header-language-control relative">
+            <button
+              id="lang-toggle-btn"
+              type="button"
+              aria-label="Đổi ngôn ngữ"
+              data-i18n-aria-label="language.toggle"
+              aria-expanded="false"
+              aria-controls="lang-menu"
+              class="w-10 h-10 inline-flex items-center justify-center rounded-xl bg-zinc-100 dark:bg-slate-950/75 hover:bg-zinc-200 dark:hover:bg-blue-950/80 active:scale-95 transition-all duration-200 text-sm font-extrabold"
+            >
+              VN
+            </button>
+            <div
+              id="lang-menu"
+              class="lg-glass lg-glass--menu lang-menu hidden absolute right-0 top-full mt-2 w-48 p-1.5"
+              role="menu"
+              aria-label="Chọn ngôn ngữ"
+              data-i18n-aria-label="language.menuLabel"
+            >
+              <button type="button" data-language-choice="vi" role="menuitem">
+                VN • Tiếng Việt
+              </button>
+              <button type="button" data-language-choice="en" role="menuitem">
+                EN • English
+              </button>
+              <button type="button" data-language-choice="zh" role="menuitem">
+                CN • 简体中文
+              </button>
+            </div>
+          </div>
+          <button
+            id="account-toggle"
+            type="button"
+            aria-label="Tài khoản"
+            data-i18n-aria-label="account.label"
+            aria-haspopup="dialog"
+            aria-expanded="false"
+            aria-controls="account-modal"
+            class="w-10 h-10 inline-flex items-center justify-center rounded-xl bg-zinc-100 dark:bg-slate-950/75 hover:bg-zinc-200 dark:hover:bg-blue-950/80 active:scale-95 transition-all duration-200"
+          >
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              class="w-5 h-5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            >
+              <circle cx="12" cy="8" r="4"></circle>
+              <path d="M4 21a8 8 0 0 1 16 0"></path>
+            </svg>
+          </button>
+          <button
+            id="search-toggle"
+            type="button"
+            aria-label="Mở tìm kiếm"
+            data-i18n-aria-label="search.open"
+            aria-expanded="false"
+            aria-controls="search-modal"
+            class="w-10 h-10 inline-flex items-center justify-center rounded-xl bg-zinc-100 dark:bg-slate-950/75 hover:bg-zinc-200 dark:hover:bg-blue-950/80 active:scale-95 transition-all duration-200"
+          >
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              class="w-5 h-5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            >
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="m20 20-4-4"></path>
+            </svg>
+          </button>
+          <button
+            id="mobile-menu-toggle"
+            type="button"
+            aria-label="Mở menu điều hướng"
+            data-i18n-aria-label="nav.openMenu"
+            aria-expanded="false"
+            aria-controls="mobile-menu-panel"
+            class="md:hidden w-10 h-10 inline-flex items-center justify-center rounded-xl bg-zinc-100 dark:bg-slate-950/75 hover:bg-zinc-200 dark:hover:bg-blue-950/80 active:scale-95 transition-all duration-200"
+          >
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              class="w-5 h-5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            >
+              <path
+                class="mobile-menu-line mobile-menu-line-top"
+                d="M4 7h16"
+              ></path>
+              <path
+                class="mobile-menu-line mobile-menu-line-middle"
+                d="M4 12h16"
+              ></path>
+              <path
+                class="mobile-menu-line mobile-menu-line-bottom"
+                d="M4 17h16"
+              ></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div
+      id="mobile-menu-backdrop"
+      class="mobile-menu-backdrop fixed inset-0 z-[58] hidden"
+      aria-hidden="true"
+    ></div>
+
+    <div
+      id="mobile-menu-panel"
+      data-pause-background-effects
+      class="mobile-menu-drawer modal-glass-panel hidden fixed top-0 right-0 bottom-0 z-[59] flex flex-col overflow-hidden shadow-2xl"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Menu điều hướng trên điện thoại"
+      data-i18n-aria-label="nav.mobileMenuLabel"
+    >
+      <div
+        class="mobile-drawer-header flex items-center justify-between gap-3 px-4 pt-[calc(0.85rem+env(safe-area-inset-top,0px))] pb-3.5 border-b border-slate-200/80 dark:border-blue-500/20"
+      >
+        <div class="flex items-center gap-2.5 min-w-0">
+          <img
+            src="assets/images/logo.png"
+            alt="Thanh Wind"
+            class="w-9 h-9 rounded-xl object-contain bg-white dark:bg-slate-900 p-1 border border-slate-200/80 dark:border-blue-500/25 shadow-sm shrink-0"
+          />
+          <div class="min-w-0">
+            <p
+              class="text-sm font-extrabold tracking-wide text-slate-900 dark:text-white truncate"
+            >
+              THANH WIND
+            </p>
+            <p
+              class="text-[11px] font-medium text-slate-500 dark:text-slate-400 truncate"
+              data-i18n="nav.drawerSubtitle"
+            >
+              Danh mục điện thoại
+            </p>
+          </div>
+        </div>
+        <button
+          id="mobile-menu-close"
+          type="button"
+          aria-label="Đóng menu điều hướng"
+          data-i18n-aria-label="nav.closeMenu"
+          class="mobile-drawer-close-btn w-11 h-11 min-w-[44px] min-h-[44px] shrink-0 inline-flex items-center justify-center rounded-full bg-slate-100/90 dark:bg-slate-900/85 hover:bg-slate-200 dark:hover:bg-blue-950/90 text-2xl font-bold leading-none text-slate-700 dark:text-slate-200 transition"
+        >
+          &times;
+        </button>
+      </div>
+
+      <nav
+        class="mobile-drawer-body flex-1 overflow-y-auto overscroll-contain px-3.5 py-3.5 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] text-sm font-semibold space-y-4"
+      >
+        <div class="drawer-quick-tools">
+          <button
+            id="drawer-search-btn"
+            type="button"
+            class="drawer-quick-tool-btn"
+            aria-label="Tìm kiếm nhanh"
+            data-i18n-aria-label="drawer.quickSearch"
+          >
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              class="w-5 h-5 shrink-0"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            >
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="m20 20-4-4"></path>
+            </svg>
+            <span data-i18n="drawer.quickSearch">Tìm kiếm nhanh</span>
+          </button>
+          <button
+            id="drawer-theme-btn"
+            type="button"
+            class="drawer-quick-tool-btn"
+            aria-pressed="false"
+          >
+            <span id="drawer-theme-icon" class="inline-flex shrink-0"></span>
+            <span id="drawer-theme-label">Giao diện: Sáng</span>
+          </button>
+        </div>
+
+        <div class="space-y-1">
+          <a
+            href="index.html#trang-chu"
+            data-mobile-view-link="home"
+            class="mobile-menu-link"
+            data-i18n="nav.home"
+            >Trang chủ</a
+          >
+          <a
+            href="index.html#dien-thoai"
+            data-mobile-view-link="phones"
+            class="mobile-menu-link"
+            data-i18n="nav.phones"
+            >Điện thoại</a
+          >
+          <a
+            href="index.html#tin-tuc"
+            data-mobile-view-link="news"
+            class="mobile-menu-link"
+            data-i18n="nav.news"
+            >Tin tức</a
+          >
+        </div>
+
+        <div class="pt-3 border-t border-slate-200/75 dark:border-blue-500/20">
+          <p
+            class="px-2 mb-2 text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400"
+            data-i18n="nav.brandsHeading"
+          >
+            Hãng điện thoại
+          </p>
+          <div
+            id="mobile-menu-brands"
+            class="mobile-menu-brands-list space-y-1"
+          ></div>
+        </div>
+
+        <div class="mobile-menu-controls">
+          <button
+            id="mobile-pwa-install-btn"
+            type="button"
+            aria-label="Cài đặt ứng dụng"
+            data-i18n-aria-label="pwa.install"
+            class="mobile-menu-install-btn"
+          >
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              class="w-5 h-5 shrink-0"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M12 3v12"></path>
+              <path d="m7 10 5 5 5-5"></path>
+              <path d="M5 21h14"></path>
+            </svg>
+            <span data-i18n="pwa.install">Cài đặt ứng dụng</span>
+          </button>
+          <button
+            id="mobile-account-toggle"
+            type="button"
+            aria-label="Đăng nhập"
+            data-i18n-aria-label="account.label"
+            aria-haspopup="dialog"
+            aria-expanded="false"
+            aria-controls="account-modal"
+            class="mobile-menu-account-toggle"
+          >
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              class="w-5 h-5 shrink-0"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            >
+              <circle cx="12" cy="8" r="4"></circle>
+              <path d="M4 21a8 8 0 0 1 16 0"></path>
+            </svg>
+            <span data-i18n="account.label">Đăng nhập</span>
+          </button>
+          <div class="mobile-menu-language-row">
+            <span data-i18n="language.label">Ngôn ngữ</span>
+            <div
+              class="mobile-language-options"
+              role="group"
+              aria-label="Chọn ngôn ngữ"
+              data-i18n-aria-label="language.menuLabel"
+            >
+              <button type="button" data-language-choice="vi">VN</button>
+              <button type="button" data-language-choice="en">EN</button>
+              <button type="button" data-language-choice="zh">CN</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="mobile-drawer-legal">
+          <a
+            href="./privacy-policy.html"
+            class="mobile-drawer-legal-link"
+            data-i18n="footer.privacy"
+            >CHÍNH SÁCH BẢO MẬT</a
+          >
+          <a
+            href="./terms-of-use.html"
+            class="mobile-drawer-legal-link"
+            data-i18n="footer.terms"
+            >ĐIỀU KHOẢN SỬ DỤNG</a
+          >
+          <button
+            type="button"
+            class="mobile-drawer-legal-link text-left w-full"
+            data-open-webtt-cookie
+            data-i18n="footer.cookieSettings"
+          >
+            TÙY CHỌN COOKIE
+          </button>
+          <a
+            href="./cookie-policy.html"
+            class="mobile-drawer-legal-link"
+            data-i18n="footer.cookies"
+            >CHÍNH SÁCH COOKIE</a
+          >
+        </div>
+      </nav>
+    </div>
+
+    <main class="relative z-10 w-full">
+      <div
+        id="phones-section"
+        data-view-transition="phones"
+        class="max-w-7xl mx-auto px-3 sm:px-6 pt-5 pb-12 sm:py-8"
+      >
+        <div class="mb-4">
+          <a
+            href="index.html#dien-thoai"
+            class="brand-page-back-btn"
+            data-i18n="brandPage.back"
+          >← Quay lại</a>
+        </div>
+
+        <section class="brand-page-hero mb-5">
+          <div class="flex flex-wrap items-center gap-3.5 sm:gap-4">
+            <div id="brand-page-logo" class="brand-page-logo-box shrink-0"></div>
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <h1
+                  id="brand-page-title"
+                  class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white"
+                ></h1>
+                <span
+                  id="brand-page-count"
+                  class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-600/10 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300"
+                ></span>
+              </div>
+              <p
+                id="brand-page-notice"
+                class="mt-1.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed"
+                data-i18n="phones.notice"
+              >Đây là trang thông tin dùng để cập nhật giá thị trường tại Việt Nam, không phải trang bán hàng. Trân trọng cảm ơn quý khách.</p>
+            </div>
+          </div>
+        </section>
+
+        <section
+          id="filter-panel"
+          class="relative overflow-hidden rounded-[22px] p-3 sm:p-4 mb-5 bg-white/80 dark:bg-slate-950/75 border border-zinc-200/80 dark:border-blue-500/25 shadow-sm"
+        >
+          <div class="filter-content relative z-10 space-y-3">
+            <div id="brand-series-slot" class="empty:hidden"></div>
+
+            <div class="flex flex-col gap-1.5 text-xs sm:text-sm md:flex-row md:items-center md:gap-3">
+              <span
+                class="text-zinc-500 dark:text-white font-medium shrink-0"
+                data-i18n="filters.sort"
+              >Sắp xếp:</span>
+              <select
+                id="sort-select"
+                class="min-w-0 w-full flex-1 px-3 py-2 rounded-xl bg-zinc-100/90 dark:bg-slate-900/80 font-medium outline-none cursor-pointer"
+              >
+                <option value="DEFAULT" data-i18n="filters.featured">Nổi bật nhất</option>
+                <option value="PRICE_ASC" data-i18n="filters.priceLowHigh">Giá thấp → cao</option>
+                <option value="PRICE_DESC" data-i18n="filters.priceHighLow">Giá cao → thấp</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <section
+          id="product-grid"
+          class="mt-4 sm:mt-6 grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-[10px] sm:gap-4"
+        ></section>
+      </div>
+    </main>
+
+    <div
+      id="search-modal"
+      data-pause-background-effects
+      class="apple-search-backdrop fixed inset-0 z-[85] hidden flex-col justify-start"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="search-modal-title"
+    >
+      <div id="search-panel" class="apple-search-panel w-full">
+        <div
+          class="max-w-4xl mx-auto px-4 sm:px-8 pt-[calc(1rem+env(safe-area-inset-top,0px))] pb-6 sm:py-7"
+        >
+          <h2 id="search-modal-title" class="sr-only" data-i18n="search.title">
+            Tìm kiếm
+          </h2>
+
+          <div class="apple-search-bar flex items-center gap-3 sm:gap-4">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              class="w-6 h-6 sm:w-7 sm:h-7 shrink-0 text-slate-400 dark:text-slate-400"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.1"
+              stroke-linecap="round"
+            >
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="m20 20-4-4"></path>
+            </svg>
+
+            <input
+              id="search-input"
+              type="search"
+              placeholder="Tìm kiếm điện thoại, hãng sản xuất..."
+              data-i18n-placeholder="search.placeholder"
+              role="combobox"
+              aria-autocomplete="list"
+              aria-expanded="false"
+              aria-controls="search-suggestion-results"
+              autocomplete="off"
+              class="apple-search-input flex-1 min-w-0 bg-transparent text-lg sm:text-2xl font-semibold text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 outline-none"
+            />
+
+            <button
+              id="search-clear"
+              type="button"
+              aria-label="Xóa từ khóa tìm kiếm"
+              data-i18n-aria-label="search.clear"
+              class="hidden w-8 h-8 shrink-0 items-center justify-center rounded-full bg-slate-200/80 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700 text-sm font-bold transition"
+            >
+              &times;
+            </button>
+
+            <button
+              id="search-close"
+              type="button"
+              aria-label="Đóng tìm kiếm"
+              data-i18n-aria-label="search.close"
+              class="w-11 h-11 min-w-[44px] min-h-[44px] shrink-0 inline-flex items-center justify-center rounded-full bg-slate-100 dark:bg-slate-900/90 hover:bg-slate-200 dark:hover:bg-blue-950/90 text-2xl font-bold leading-none text-slate-700 dark:text-slate-200 transition"
+            >
+              &times;
+            </button>
+          </div>
+
+          <div
+            id="search-suggestions"
+            class="apple-search-body mt-5 sm:mt-6 max-h-[68dvh] overflow-y-auto overscroll-contain pr-1"
+          >
+            <div id="search-quick-section">
+              <p
+                id="search-quick-heading"
+                class="apple-search-section-label"
+                data-i18n="search.quickLinks"
+              >
+                Liên kết nhanh
+              </p>
+              <div
+                id="search-quick-brands"
+                class="apple-search-quick-list mt-2"
+                role="group"
+                aria-labelledby="search-quick-heading"
+              ></div>
+            </div>
+
+            <div
+              id="search-suggestion-results"
+              class="apple-search-results hidden"
+              role="listbox"
+              aria-label="Sản phẩm gợi ý"
+              data-i18n-aria-label="search.suggestions"
+            ></div>
+
+            <p
+              id="search-suggestion-empty"
+              class="apple-search-empty hidden"
+              data-i18n="search.noSuggestions"
+            >
+              Không tìm thấy sản phẩm phù hợp.
+            </p>
+
+            <button
+              id="search-view-all"
+              type="button"
+              class="apple-search-view-all hidden"
+            ></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div
+      id="account-modal"
+      data-pause-background-effects
+      class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-black/60 backdrop-blur-[10px]"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="account-modal-title"
+      aria-describedby="account-modal-description"
+    >
+      <div
+        class="animate-modal modal-glass-panel relative w-full max-w-sm overflow-hidden rounded-[28px] p-6 shadow-2xl"
+      >
+        <div class="relative z-10 text-center">
+          <button
+            id="account-modal-close"
+            type="button"
+            aria-label="Đóng"
+            data-i18n-aria-label="account.close"
+            class="absolute right-0 top-0 w-9 h-9 inline-flex items-center justify-center rounded-full bg-zinc-100/80 dark:bg-slate-900/80 hover:bg-zinc-200 dark:hover:bg-blue-950/80 font-bold transition"
+          >
+            ✕
+          </button>
+          <div
+            class="mx-auto mb-4 w-14 h-14 inline-flex items-center justify-center rounded-2xl bg-blue-600/10 text-blue-600 dark:bg-blue-500/15 dark:text-blue-300"
+            aria-hidden="true"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              class="w-7 h-7"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+            >
+              <circle cx="12" cy="8" r="4"></circle>
+              <path d="M4 21a8 8 0 0 1 16 0"></path>
+            </svg>
+          </div>
+          <h2
+            id="account-modal-title"
+            class="text-xl font-extrabold"
+            data-i18n="account.label"
+          >
+            Đăng nhập
+          </h2>
+          <p
+            id="account-modal-description"
+            class="mt-2 text-sm text-zinc-600 dark:text-zinc-300"
+            data-i18n="account.updating"
+          >
+            Tính năng tài khoản đang được cập nhật.
+          </p>
+          <button
+            id="account-modal-done"
+            type="button"
+            class="mt-6 min-h-11 w-full rounded-xl bg-blue-600 px-4 py-2.5 font-bold text-white transition hover:bg-blue-500 active:scale-[0.98]"
+            data-i18n="account.close"
+          >
+            Đóng
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. Cửa sổ xem thông số kỹ thuật chi tiết (2 cột Trái - Phải) -->
+    <div
+      id="detail-modal"
+      data-pause-background-effects
+      class="detail-modal-backdrop fixed inset-0 z-[70] hidden h-[100dvh] items-end justify-center p-0 md:items-center md:p-4 bg-slate-950/60"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="detail-modal-title"
+    >
+      <div
+        id="detail-modal-panel"
+        class="detail-modal-panel modal-glass-panel relative flex w-full flex-col overflow-hidden rounded-t-[28px] md:rounded-[28px] shadow-2xl"
+      >
+        <!-- Thanh tiêu đề mảnh ở trên -->
+        <div
+          class="modal-header detail-modal-topbar relative z-20 shrink-0 flex items-center justify-between gap-3 px-4 py-3 sm:px-6 sm:py-3.5 border-b border-slate-200/80 dark:border-blue-500/20"
+        >
+          <h2
+            id="detail-modal-title"
+            data-i18n="modal.title"
+            class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white"
+          >
+            Thông số kỹ thuật
+          </h2>
+          <button
+            id="close-modal"
+            type="button"
+            aria-label="Đóng bảng thông số"
+            data-i18n-aria-label="modal.close"
+            class="detail-modal-close-btn w-10 h-10 min-w-[40px] min-h-[40px] shrink-0 inline-flex items-center justify-center rounded-full bg-slate-100/90 dark:bg-slate-900/85 hover:bg-slate-200 dark:hover:bg-blue-950/90 text-2xl font-bold leading-none text-slate-700 dark:text-slate-200 active:scale-95 transition"
+          >
+            &times;
+          </button>
+        </div>
+
+        <!-- Khung nội dung 2 cột trên Desktop / 1 cột trên Mobile -->
+        <div id="detail-modal-layout" class="detail-modal-layout">
+          <!-- Cột trái (~40%, giữ cố định trên Desktop) -->
+          <aside id="modal-product-summary" class="detail-modal-left">
+            <div class="detail-modal-hero-card">
+              <div
+                id="modal-product-glow"
+                class="modal-product-glow"
+                style="--product-glow: transparent"
+                aria-hidden="true"
+              ></div>
+              <img
+                id="modal-header-image"
+                src=""
+                alt=""
+                loading="lazy"
+                class="detail-modal-hero-img"
+              />
+            </div>
+
+            <div class="detail-modal-meta">
+              <!-- 1. Nhãn/logo hãng duy nhất (không lặp) -->
+              <div id="modal-brand" class="detail-modal-brand-single"></div>
+
+              <!-- 2. Tên sản phẩm cỡ lớn, in đậm -->
+              <h3 id="modal-name" class="detail-modal-product-name">
+                Tên sản phẩm
+              </h3>
+
+              <!-- 3. Cụm chọn Dung lượng -->
+              <div
+                id="modal-storage-group"
+                class="detail-modal-option-group hidden"
+              ></div>
+
+              <!-- 4. Cụm chọn Màu sắc -->
+              <div
+                id="modal-color-group"
+                class="detail-modal-option-group hidden"
+              ></div>
+
+              <!-- 5. Giá tham khảo VNĐ nổi bật -->
+              <div class="detail-modal-price-box">
+                <div
+                  id="modal-summary-price"
+                  class="detail-modal-price-value"
+                ></div>
+                <div
+                  id="modal-old-price-row"
+                  class="detail-modal-old-price-row hidden"
+                ></div>
+                <p
+                  id="modal-price-note"
+                  data-i18n="modal.priceNote"
+                  class="detail-modal-price-note"
+                >
+                  Giá tham khảo tại Việt Nam
+                </p>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Cột phải (~60%, cuộn dọc độc lập mượt mà trên Desktop) -->
+          <div class="detail-modal-right">
+            <div id="modal-tabs-shell" class="detail-modal-tabs-shell">
+              <div
+                id="modal-tabs-track"
+                role="tablist"
+                aria-label="Nhóm thông số kỹ thuật"
+                data-i18n-aria-label="modal.tabsLabel"
+                class="detail-modal-tabs-track no-scrollbar"
+              ></div>
+            </div>
+
+            <div
+              id="modal-scroll-content"
+              class="modal-scroll-content detail-modal-scroll"
+            >
+              <div id="modal-body" class="text-sm">
+                <!-- Bảng thông số 2 cột của tab đang chọn -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer
+      class="relative z-10 border-t border-zinc-200/80 dark:border-blue-500/20 bg-white/75 dark:bg-slate-950/75 backdrop-blur-md"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 sm:gap-12">
+          <div>
+            <div class="flex items-center gap-3">
+              <div
+                class="tw-logo-hat-wrap w-12 h-12 rounded-xl bg-white dark:bg-slate-900 border border-zinc-200 dark:border-blue-500/25 p-1.5 shadow-sm"
+              >
+                <img
+                  src="assets/images/logo.png"
+                  alt="Thanh Wind"
+                  class="w-full h-full object-contain"
+                />
+                <svg
+                  class="tw-santa-hat"
+                  viewBox="0 0 48 36"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <defs>
+                    <linearGradient
+                      id="santa-hat-red-idx-f"
+                      x1="12"
+                      y1="4"
+                      x2="34"
+                      y2="28"
+                      gradientUnits="userSpaceOnUse"
+                    >
+                      <stop offset="0%" stop-color="#ef4444" />
+                      <stop offset="55%" stop-color="#dc2626" />
+                      <stop offset="100%" stop-color="#991b1b" />
+                    </linearGradient>
+                    <linearGradient
+                      id="santa-hat-fur-idx-f"
+                      x1="6"
+                      y1="24"
+                      x2="36"
+                      y2="32"
+                      gradientUnits="userSpaceOnUse"
+                    >
+                      <stop offset="0%" stop-color="#ffffff" />
+                      <stop offset="100%" stop-color="#e2e8f0" />
+                    </linearGradient>
+                  </defs>
+                  <path
+                    d="M8 25 C10 11 21 3 32 7 C37 9 41 13 42 17 C38 15 35 16 34 25 Z"
+                    fill="url(#santa-hat-red-idx-f)"
+                  />
+                  <path
+                    d="M15 11 C20 7 27 6 32 9"
+                    stroke="#fca5a5"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-opacity="0.55"
+                  />
+                  <rect
+                    x="5"
+                    y="23"
+                    width="31"
+                    height="8.5"
+                    rx="4.25"
+                    fill="url(#santa-hat-fur-idx-f)"
+                    stroke="#cbd5e1"
+                    stroke-width="0.7"
+                  />
+                  <circle
+                    cx="42"
+                    cy="18.5"
+                    r="4.8"
+                    fill="url(#santa-hat-fur-idx-f)"
+                    stroke="#cbd5e1"
+                    stroke-width="0.7"
+                  />
+                </svg>
+              </div>
+              <h2 class="text-xl font-extrabold tracking-wide">THANH WIND</h2>
+            </div>
+            <p
+              class="mt-4 max-w-md text-sm leading-relaxed text-zinc-600 dark:text-zinc-300"
+              data-i18n="footer.about"
+            >
+              Thanh Wind mang đến thông tin công nghệ, điện thoại nổi bật và
+              trải nghiệm lựa chọn sản phẩm trực quan, dễ dàng.
+            </p>
+          </div>
+
+          <div class="sm:text-right">
+            <h2
+              class="text-sm font-extrabold tracking-widest"
+              data-i18n="footer.connect"
+            >
+              KẾT NỐI
+            </h2>
+            <p class="mt-2 text-sm text-zinc-600 dark:text-zinc-300">
+              <span data-i18n="footer.follow"
+                >Theo dõi các kênh chính thức của Thanh Wind.</span
+              >
+            </p>
+            <p class="mt-3 text-sm text-zinc-600 dark:text-zinc-300">
+              <span data-i18n="footer.contactEmail">Email liên hệ:</span>
+              <a
+                href="mailto:thanhwindofficial@gmail.com"
+                class="font-semibold text-blue-600 hover:underline dark:text-blue-300"
+                >thanhwindofficial@gmail.com</a
+              >
+            </p>
+            <div class="mt-4 flex sm:justify-end gap-3">
+              <!-- Thay href="#" bằng đường dẫn Facebook chính thức. -->
+              <a
+                href="#"
+                data-page-link="Facebook Thanh Wind"
+                aria-label="Facebook"
+                data-i18n-aria-label="footer.facebook"
+                class="footer-social-link w-10 h-10 inline-flex items-center justify-center rounded-full bg-zinc-100 dark:bg-slate-900 border border-zinc-200 dark:border-blue-500/25 hover:bg-blue-600 hover:text-white hover:border-blue-600"
+              >
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  class="w-5 h-5"
+                  fill="currentColor"
+                >
+                  <path
+                    d="M14 8h3V4h-3c-3.3 0-5 2-5 5v3H6v4h3v5h4v-5h3l1-4h-4V9c0-.7.3-1 1-1Z"
+                  ></path>
+                </svg>
+              </a>
+              <!-- Thay href="#" bằng đường dẫn TikTok chính thức. -->
+              <a
+                href="#"
+                data-page-link="TikTok Thanh Wind"
+                aria-label="TikTok"
+                data-i18n-aria-label="footer.tiktok"
+                class="footer-social-link w-10 h-10 inline-flex items-center justify-center rounded-full bg-zinc-100 dark:bg-slate-900 border border-zinc-200 dark:border-blue-500/25 hover:bg-blue-600 hover:text-white hover:border-blue-600"
+              >
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  class="w-5 h-5"
+                  fill="currentColor"
+                >
+                  <path
+                    d="M16.7 5.1c-.8-.8-1.3-1.9-1.3-3.1h-3v13.2a2.8 2.8 0 1 1-2.4-2.8V9.3a5.8 5.8 0 1 0 5.4 5.8V8.7a7.7 7.7 0 0 0 4.6 1.5V7.2a4.7 4.7 0 0 1-3.3-2.1Z"
+                  ></path>
+                </svg>
+              </a>
+              <!-- Thay href="#" bằng đường dẫn YouTube chính thức. -->
+              <a
+                href="#"
+                data-page-link="YouTube Thanh Wind"
+                aria-label="YouTube"
+                data-i18n-aria-label="footer.youtube"
+                class="footer-social-link w-10 h-10 inline-flex items-center justify-center rounded-full bg-zinc-100 dark:bg-slate-900 border border-zinc-200 dark:border-blue-500/25 hover:bg-blue-600 hover:text-white hover:border-blue-600"
+              >
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  class="w-5 h-5"
+                  fill="currentColor"
+                >
+                  <path
+                    d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 23.5 12 31 31 0 0 0 23 7.2ZM9.8 15.2V8.8l6 3.2-6 3.2Z"
+                  ></path>
+                </svg>
+              </a>
+              <!-- Thay href="#" bằng địa chỉ email liên hệ. -->
+              <a
+                href="mailto:thanhwindofficial@gmail.com"
+                aria-label="Email"
+                data-i18n-aria-label="footer.email"
+                class="footer-social-link w-10 h-10 inline-flex items-center justify-center rounded-full bg-zinc-100 dark:bg-slate-900 border border-zinc-200 dark:border-blue-500/25 hover:bg-blue-600 hover:text-white hover:border-blue-600"
+              >
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  class="w-5 h-5"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                  <path d="m3 7 9 6 9-6"></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="mt-10 pt-6 border-t border-zinc-200/80 dark:border-blue-500/20 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs"
+        >
+          <p
+            class="text-zinc-500 dark:text-zinc-400"
+            data-i18n="footer.copyright"
+          >
+            © 2026 Thanh Wind. Đã đăng ký bản quyền.
+          </p>
+          <div
+            class="flex flex-wrap items-center justify-center gap-4 sm:gap-6"
+          >
+            <a
+              href="./privacy-policy.html"
+              data-i18n="footer.privacy"
+              class="font-semibold tracking-wide hover:text-blue-600 transition"
+              >CHÍNH SÁCH BẢO MẬT</a
+            >
+            <a
+              href="./terms-of-use.html"
+              data-i18n="footer.terms"
+              class="font-semibold tracking-wide hover:text-blue-600 transition"
+              >ĐIỀU KHOẢN SỬ DỤNG</a
+            >
+            <a
+              href="./cookie-policy.html"
+              data-i18n="footer.cookies"
+              class="font-semibold tracking-wide hover:text-blue-600 transition"
+              >CHÍNH SÁCH COOKIE</a
+            >
+            <button
+              id="footer-cookie-settings-btn"
+              type="button"
+              data-open-webtt-cookie
+              data-i18n="footer.cookieSettings"
+              class="font-semibold tracking-wide hover:text-blue-600 transition cursor-pointer"
+            >
+              TÙY CHỌN COOKIE
+            </button>
+            <button
+              id="back-to-top"
+              type="button"
+              aria-label="Cuộn lên đầu trang"
+              data-i18n-aria-label="footer.backToTop"
+              class="w-9 h-9 inline-flex items-center justify-center rounded-full bg-blue-600 text-white hover:bg-blue-500 transition"
+            >
+              ↑
+            </button>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Thanh điều hướng đáy Apple iOS 27 Clear Liquid Glass & FLIP Morphing Popups -->
+    <div id="lg27Root" class="lg27-root" data-lg-lang="vi">
+      <div
+        id="lg27Scrim"
+        class="lg27-scrim"
+        aria-hidden="true"
+        data-i18n-aria-label="lg.aria.closePopup"
+      ></div>
+
+      <div
+        id="lg27PopupPositioner"
+        class="lg27-popup-positioner is-hidden"
+        aria-hidden="true"
+      >
+        <div
+          id="lg27PopupCard"
+          class="lg27-popup-card"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Tìm kiếm"
+        >
+          <!-- Popup View 1: Tìm kiếm nhanh -->
+          <div id="lg27SearchView" class="lg27-popup-view is-hidden">
+            <form id="lg27SearchForm" autocomplete="off">
+              <div class="lg27-search-field">
+                <svg
+                  class="lg27-search-icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="10.75" cy="10.75" r="6.5"></circle>
+                  <path d="m15.6 15.6 4.65 4.65"></path>
+                </svg>
+
+                <input
+                  id="lg27SearchInput"
+                  type="search"
+                  class="lg27-search-input"
+                  placeholder="Tìm điện thoại, chip, tin tức..."
+                  data-i18n-placeholder="search.placeholder"
+                  aria-label="Tìm kiếm"
+                  data-i18n-aria-label="search.title"
+                  autocomplete="off"
+                />
+
+                <button
+                  id="lg27SearchClear"
+                  type="button"
+                  class="lg27-search-clear is-hidden"
+                  aria-label="Xóa từ khóa tìm kiếm"
+                  data-i18n-aria-label="search.clear"
+                >
+                  <svg
+                    width="12"
+                    height="12"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.4"
+                    stroke-linecap="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M18 6 6 18M6 6l12 12"></path>
+                  </svg>
+                </button>
+              </div>
+
+              <div id="lg27QuickSection">
+                <p
+                  class="lg27-search-section-title"
+                  data-i18n="lg.quickChipsTitle"
+                >
+                  Gợi ý nhanh
+                </p>
+                <div id="lg27SearchChips" class="lg27-search-chips"></div>
+              </div>
+
+              <div
+                id="lg27SearchResults"
+                class="lg27-search-results is-hidden"
+                role="listbox"
+                data-i18n-aria-label="search.suggestions"
+              ></div>
+            </form>
+          </div>
+
+          <!-- Popup View 2: Menu cài đặt với bong bóng highlight phụ -->
+          <div id="lg27MenuView" class="lg27-popup-view is-hidden">
+            <div id="lg27MenuList" class="lg27-menu-list">
+              <div
+                id="lg27MenuRowBubble"
+                class="lg27-menu-row-bubble"
+                aria-hidden="true"
+              ></div>
+
+              <button
+                id="lg27MenuLoginBtn"
+                type="button"
+                class="lg27-menu-row lg27-menu-row--button"
+                data-lg-menu-row="0"
+                data-i18n-aria-label="account.label"
+              >
+                <span class="lg27-menu-row-left">
+                  <svg
+                    class="lg27-menu-row-icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.85"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <circle cx="12" cy="8" r="3.75"></circle>
+                    <path d="M4.75 19.75a7.25 7.25 0 0 1 14.5 0"></path>
+                  </svg>
+                  <span class="lg27-menu-row-title" data-i18n="account.label"
+                    >Đăng nhập</span
+                  >
+                </span>
+                <svg
+                  class="lg27-menu-chevron"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6"></path>
+                </svg>
+              </button>
+
+              <div class="lg27-menu-row" data-lg-menu-row="1">
+                <span class="lg27-menu-row-left">
+                  <svg
+                    class="lg27-menu-row-icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.85"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M20.5 14.3A8.5 8.5 0 1 1 9.7 3.5a6.8 6.8 0 0 0 10.8 10.8Z"
+                    ></path>
+                  </svg>
+                  <span class="lg27-menu-row-title" data-i18n="lg.darkMode"
+                    >Chế độ tối</span
+                  >
+                </span>
+
+                <button
+                  id="lg27ThemeSwitch"
+                  type="button"
+                  role="switch"
+                  aria-checked="false"
+                  class="lg27-ios-switch"
+                  data-i18n-aria-label="theme.toggle"
+                >
+                  <span class="lg27-ios-switch-thumb"></span>
+                </button>
+              </div>
+
+              <div class="lg27-menu-row" data-lg-menu-row="2">
+                <span class="lg27-menu-row-left">
+                  <svg
+                    class="lg27-menu-row-icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.85"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <circle cx="12" cy="12" r="8.75"></circle>
+                    <path d="M3.5 12h17"></path>
+                    <path
+                      d="M12 3.25c2.4 2.35 3.75 5.45 3.75 8.75S14.4 18.4 12 20.75C9.6 18.4 8.25 15.3 8.25 12S9.6 5.6 12 3.25Z"
+                    ></path>
+                  </svg>
+                  <span class="lg27-menu-row-title" data-i18n="language.label"
+                    >Ngôn ngữ</span
+                  >
+                </span>
+
+                <div
+                  class="lg27-lang-pills"
+                  role="group"
+                  data-i18n-aria-label="language.menuLabel"
+                >
+                  <button
+                    type="button"
+                    class="lg27-lang-pill is-selected"
+                    data-lg-lang-btn="vi"
+                    aria-pressed="true"
+                  >
+                    VN
+                  </button>
+                  <button
+                    type="button"
+                    class="lg27-lang-pill"
+                    data-lg-lang-btn="en"
+                    aria-pressed="false"
+                  >
+                    EN
+                  </button>
+                  <button
+                    type="button"
+                    class="lg27-lang-pill"
+                    data-lg-lang-btn="zh"
+                    aria-pressed="false"
+                  >
+                    CN
+                  </button>
+                </div>
+              </div>
+
+              <div class="lg27-menu-brands-block">
+                <p class="lg27-menu-brands-title" data-i18n="nav.brandsHeading">
+                  Hãng điện thoại
+                </p>
+                <div
+                  id="lg27MenuBrands"
+                  class="lg27-menu-brands-grid"
+                  role="group"
+                  data-i18n-aria-label="nav.brandsHeading"
+                ></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg27-dock-shell">
+        <nav
+          id="lg27DockBar"
+          class="lg27-dock-bar"
+          aria-label="Điều hướng nhanh dưới đáy"
+          data-i18n-aria-label="nav.bottomNavLabel"
+        >
+          <div
+            id="lg27DockBubble"
+            class="lg27-dock-bubble"
+            aria-hidden="true"
+          ></div>
+
+          <button
+            type="button"
+            class="lg27-tab is-active"
+            data-lg-tab="home"
+            data-lg-index="0"
+            aria-current="page"
+            data-i18n-aria-label="nav.home"
+          >
+            <svg
+              class="lg27-tab-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M3.5 10.6 12 3.75l8.5 6.85"></path>
+              <path
+                d="M5.75 9.25V19.5a1.25 1.25 0 0 0 1.25 1.25h10a1.25 1.25 0 0 0 1.25-1.25V9.25"
+              ></path>
+              <path
+                d="M9.75 20.75v-5.5a1 1 0 0 1 1-1h2.5a1 1 0 0 1 1 1v5.5"
+              ></path>
+            </svg>
+            <span class="lg27-tab-label" data-i18n="nav.home">Trang chủ</span>
+          </button>
+
+          <button
+            type="button"
+            class="lg27-tab"
+            data-lg-tab="phones"
+            data-lg-index="1"
+            data-i18n-aria-label="nav.phones"
+          >
+            <svg
+              class="lg27-tab-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <rect x="6.5" y="2.75" width="11" height="18.5" rx="2.6"></rect>
+              <path d="M10.5 5.5h3"></path>
+              <circle
+                cx="12"
+                cy="18.25"
+                r="0.85"
+                fill="currentColor"
+                stroke="none"
+              ></circle>
+            </svg>
+            <span class="lg27-tab-label" data-i18n="nav.phones"
+              >Điện thoại</span
+            >
+          </button>
+
+          <button
+            type="button"
+            class="lg27-tab"
+            data-lg-tab="news"
+            data-lg-index="2"
+            data-i18n-aria-label="nav.news"
+          >
+            <svg
+              class="lg27-tab-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path
+                d="M4.25 5.5A1.75 1.75 0 0 1 6 3.75h10.5A1.75 1.75 0 0 1 18.25 5.5v13a1.75 1.75 0 0 0 1.75 1.75H6.25a2 2 0 0 1-2-2V5.5Z"
+              ></path>
+              <path
+                d="M18.25 8.75h1.5A1.25 1.25 0 0 1 21 10v8.5a1.75 1.75 0 0 1-1.75 1.75"
+              ></path>
+              <path d="M8 8.25h6.5"></path>
+              <path d="M8 12h6.5"></path>
+              <path d="M8 15.75h4.25"></path>
+            </svg>
+            <span class="lg27-tab-label" data-i18n="nav.news">Tin tức</span>
+          </button>
+
+          <button
+            type="button"
+            class="lg27-tab"
+            data-lg-tab="search"
+            data-lg-index="3"
+            aria-haspopup="dialog"
+            aria-expanded="false"
+            data-i18n-aria-label="search.title"
+          >
+            <svg
+              class="lg27-tab-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="10.75" cy="10.75" r="6.5"></circle>
+              <path d="m15.6 15.6 4.65 4.65"></path>
+            </svg>
+            <span class="lg27-tab-label" data-i18n="search.title"
+              >Tìm kiếm</span
+            >
+          </button>
+
+          <button
+            type="button"
+            class="lg27-tab"
+            data-lg-tab="menu"
+            data-lg-index="4"
+            aria-haspopup="dialog"
+            aria-expanded="false"
+            data-i18n-aria-label="nav.menuShort"
+          >
+            <svg
+              class="lg27-tab-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="6.25" cy="6.25" r="2.25"></circle>
+              <circle cx="17.75" cy="6.25" r="2.25"></circle>
+              <circle cx="6.25" cy="17.75" r="2.25"></circle>
+              <circle cx="17.75" cy="17.75" r="2.25"></circle>
+            </svg>
+            <span class="lg27-tab-label" data-i18n="nav.menuShort">Menu</span>
+          </button>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Popup hướng dẫn cài đặt ứng dụng (iOS Safari / trình duyệt di động) -->
+    <div
+      id="pwa-install-guide-modal"
+      data-pause-background-effects
+      class="notice-modal-backdrop fixed inset-0 z-[105] hidden items-center justify-center bg-slate-950/55 p-4 backdrop-blur-md"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="pwa-guide-title"
+      aria-describedby="pwa-guide-desc"
+    >
+      <div
+        class="notice-modal-panel modal-glass-panel relative w-[92%] max-w-sm rounded-[26px] p-5 sm:p-6 shadow-2xl"
+      >
+        <button
+          id="close-pwa-guide-btn"
+          type="button"
+          aria-label="Đóng hướng dẫn"
+          data-i18n-aria-label="account.close"
+          class="absolute right-3 top-3 z-20 inline-flex h-10 w-10 min-w-[40px] min-h-[40px] items-center justify-center rounded-full bg-slate-100/90 dark:bg-slate-900/85 text-2xl font-bold leading-none text-slate-600 transition hover:bg-slate-200 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-blue-950/90 dark:hover:text-white"
+        >
+          &times;
+        </button>
+
+        <div class="relative z-10 flex flex-col items-center text-center pt-1">
+          <img
+            src="assets/icons/icon-192.png"
+            alt="Thanh Wind"
+            class="w-14 h-14 rounded-2xl object-contain shadow-md"
+          />
+
+          <h2
+            id="pwa-guide-title"
+            data-i18n="pwa.install"
+            class="mt-3.5 text-lg font-extrabold text-slate-900 dark:text-white"
+          >
+            Cài đặt ứng dụng
+          </h2>
+
+          <p
+            id="pwa-guide-desc"
+            class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-200"
+          >
+            Trên Safari: nhấn <strong>Chia sẻ</strong> → chọn
+            <strong>Thêm vào MH chính</strong> → nhấn <strong>Thêm</strong>.
+          </p>
+
+          <button
+            id="confirm-pwa-guide-btn"
+            type="button"
+            data-i18n="phones.noticeConfirm"
+            class="mt-5 min-h-[44px] w-full rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-bold text-white shadow-md shadow-blue-600/20 transition hover:bg-blue-500 active:scale-[0.98]"
+          >
+            Đã hiểu
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Popup Chính sách Cookie & trải nghiệm Thanh Wind (Liquid Glass) -->
+    <div
+      id="webtt-cookie-modal"
+      class="tw-cookie-backdrop hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="tw-cookie-title"
+      aria-describedby="tw-cookie-desc"
+    >
+      <div class="tw-cookie-panel" role="document">
+        <button
+          id="tw-cookie-close-btn"
+          type="button"
+          class="tw-cookie-close"
+          aria-label="Đóng"
+          data-i18n-aria-label="cookie.close"
+        >
+          &times;
+        </button>
+
+        <h2
+          id="tw-cookie-title"
+          class="tw-cookie-title"
+          data-i18n="cookie.title"
+        >
+          🍪 Cookie &amp; trải nghiệm Thanh Wind
+        </h2>
+
+        <p id="tw-cookie-desc" class="tw-cookie-desc" data-i18n="cookie.desc">
+          Cookie của chúng tôi được sử dụng nhằm ghi nhận các thiết lập cần
+          thiết để website hoạt động ổn định và hỗ trợ trải nghiệm tham khảo
+          công nghệ thuận tiện hơn.
+        </p>
+
+        <h3 class="tw-cookie-list-title" data-i18n="cookie.listTitle">
+          Danh sách Cookies
+        </h3>
+
+        <p class="tw-cookie-note" data-i18n="cookie.note">
+          Việc từ chối một số loại cookie sẽ có thể ảnh hưởng đến hoạt động của
+          một số chức năng trên website.
+        </p>
+
+        <div class="tw-cookie-options">
+          <div class="tw-cookie-row">
+            <span class="tw-cookie-row-text" data-i18n="cookie.prefLabel">
+              Ghi nhớ cài đặt và tùy chọn cá nhân
+            </span>
+            <button
+              id="tw-cookie-toggle-preferences"
+              type="button"
+              role="switch"
+              aria-checked="true"
+              data-cookie-key="preferences"
+              data-i18n-aria-label="cookie.prefLabel"
+              class="tw-cookie-switch"
+            >
+              <span class="tw-cookie-switch-thumb"></span>
+            </button>
+          </div>
+
+          <div class="tw-cookie-row">
+            <span class="tw-cookie-row-text" data-i18n="cookie.analyticsLabel">
+              Nâng cao chất lượng dịch vụ và cá nhân hóa trải nghiệm, gồm phân
+              tích lượt truy cập và ghi nhận hành vi xem sản phẩm vào tài khoản
+              bạn đã đăng nhập
+            </span>
+            <button
+              id="tw-cookie-toggle-analytics"
+              type="button"
+              role="switch"
+              aria-checked="true"
+              data-cookie-key="analytics"
+              data-i18n-aria-label="cookie.analyticsLabel"
+              class="tw-cookie-switch"
+            >
+              <span class="tw-cookie-switch-thumb"></span>
+            </button>
+          </div>
+
+          <div class="tw-cookie-row">
+            <span class="tw-cookie-row-text" data-i18n="cookie.marketingLabel">
+              Cung cấp thông tin sản phẩm, dịch vụ, ưu đãi công nghệ phù hợp với
+              sở thích của bạn
+            </span>
+            <button
+              id="tw-cookie-toggle-marketing"
+              type="button"
+              role="switch"
+              aria-checked="true"
+              data-cookie-key="marketing"
+              data-i18n-aria-label="cookie.marketingLabel"
+              class="tw-cookie-switch"
+            >
+              <span class="tw-cookie-switch-thumb"></span>
+            </button>
+          </div>
+        </div>
+
+        <p class="tw-cookie-policy-line">
+          <span data-i18n="cookie.learnMorePrefix">Tìm hiểu thêm tại</span>
+          <a
+            href="./privacy-policy.html"
+            class="tw-cookie-policy-link"
+            data-i18n="cookie.learnMoreLink"
+            >Chính sách thu thập và xử lý dữ liệu cá nhân.</a
+          >
+        </p>
+
+        <div class="tw-cookie-actions">
+          <button
+            id="tw-cookie-reject-btn"
+            type="button"
+            class="tw-cookie-btn tw-cookie-btn--reject"
+            data-i18n="cookie.reject"
+          >
+            Từ chối
+          </button>
+          <button
+            id="tw-cookie-accept-btn"
+            type="button"
+            class="tw-cookie-btn tw-cookie-btn--accept"
+            data-i18n="cookie.acceptAll"
+          >
+            Đồng ý tất cả
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/security.js?v=19"></script>
+    <script src="js/app.js?v=19"></script>
+    <script src="js/liquid-glass.js?v=19"></script>
+    <script src="js/legal-pages.js?v=19"></script>
+
+    <!-- Popup Thông báo khi bấm vào tên / logo hãng điện thoại -->
+    <div
+      id="phones-notice-modal"
+      data-pause-background-effects
+      class="notice-modal-backdrop fixed inset-0 z-[100] hidden items-center justify-center bg-slate-950/55 p-4 backdrop-blur-md"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="phones-notice-title"
+      aria-describedby="phones-notice-text"
+    >
+      <div
+        class="notice-modal-panel modal-glass-panel relative w-[92%] max-w-md rounded-[26px] p-5 sm:p-6 shadow-2xl"
+      >
+        <button
+          id="close-phones-notice-btn"
+          type="button"
+          aria-label="Đóng thông báo"
+          data-i18n-aria-label="phones.noticeClose"
+          class="absolute right-3 top-3 z-20 inline-flex h-10 w-10 min-w-[40px] min-h-[40px] items-center justify-center rounded-full bg-slate-100/90 dark:bg-slate-900/85 text-2xl font-bold leading-none text-slate-600 transition hover:bg-slate-200 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-blue-950/90 dark:hover:text-white"
+        >
+          &times;
+        </button>
+
+        <div class="relative z-10 flex flex-col items-center text-center pt-1">
+          <span
+            class="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-blue-600/12 text-blue-600 dark:bg-blue-500/20 dark:text-blue-300 shadow-sm"
+            aria-hidden="true"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              class="h-6 w-6"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.9"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M12 11v5M12 8h.01"></path>
+            </svg>
+          </span>
+
+          <h2
+            id="phones-notice-title"
+            data-i18n="phones.noticeTitle"
+            class="mt-3.5 text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white"
+          >
+            Thông báo
+          </h2>
+
+          <p
+            id="phones-notice-text"
+            data-i18n="phones.notice"
+            class="mt-2.5 text-sm sm:text-[15px] leading-relaxed text-slate-700 dark:text-slate-200"
+          >
+            Đây là trang thông tin dùng để cập nhật giá thị trường tại Việt Nam,
+            không phải trang bán hàng. Trân trọng cảm ơn quý khách.
+          </p>
+
+          <button
+            id="confirm-phones-notice-btn"
+            type="button"
+            data-i18n="phones.noticeConfirm"
+            class="mt-5 min-h-[44px] w-full rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-bold text-white shadow-md shadow-blue-600/20 transition hover:bg-blue-500 active:scale-[0.98]"
+          >
+            Đã hiểu
+          </button>
+        </div>
+      </div>
+    </div>
+    <script src="js/theme-effects.js?v=6" defer></script>
+  </body>
+</html>
