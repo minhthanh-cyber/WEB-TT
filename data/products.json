@@ -12565,49 +12565,49 @@
     ],
     "specs": {
       "config": {
-        "os": "Android 15 / ROG UI",
-        "chipset": "Qualcomm Snapdragon 8 Elite (3 nm)",
-        "cpu": "8 nhân (2×4.32 GHz Oryon V2 + 6×3.53 GHz Oryon V2)",
+        "os": "Android 15, ROG UI",
+        "chipset": "Qualcomm SM8750-AB Snapdragon 8 Elite (3 nm)",
+        "cpu": "8 nhân (2×4.32 GHz Oryon V2 Phoenix L + 6×3.53 GHz Oryon V2 Phoenix M)",
         "gpu": "Adreno 830",
         "ram": "16 GB / 24 GB",
         "storage": "512 GB / 1 TB UFS 4.0",
         "availableStorage": "đang cập nhật!",
-        "externalMemory": "Không hỗ trợ"
+        "externalMemory": "Không"
       },
       "cameraDisplay": {
-        "screenSize": "6.78 inch",
-        "displayTech": "LTPO AMOLED, 1 tỷ màu, Lên đến 185 Hz, 1600 nits (HBM) / 2500 nits (peak)",
-        "resolution": "1080 × 2400 pixels",
+        "screenSize": "6.78 inch (20:9)",
+        "displayTech": "LTPO AMOLED, 1 tỷ màu, 185 Hz, HDR10, 1600 nits (HBM), 2500 nits (peak)",
+        "resolution": "1080 × 2400 pixels (~388 ppi)",
         "glassProtection": "Corning Gorilla Glass Victus 2",
-        "rearCamera": "50 MP f/1.9 (Gimbal OIS) + 32 MP f/2.4 tele (zoom quang 3x, OIS) + 13 MP f/2.2 góc rộng",
-        "rearVideo": "đang cập nhật!",
-        "frontCamera": "32 MP f/2.5",
-        "frontVideo": "đang cập nhật!"
+        "rearCamera": "50 MP, f/1.9, 24 mm (wide, 1/1.56\", 1.0 µm, PDAF, gimbal OIS)\n32 MP, f/2.4 (telephoto, 1/3.2\", 0.7 µm, PDAF, OIS, 3x optical zoom)\n13 MP, f/2.2, 13 mm, 120° (ultrawide)",
+        "rearVideo": "8K@30fps, 4K@30/60/120fps, 1080p@30/60/120/240fps, 720p@480fps; gyro-EIS, HDR10+",
+        "frontCamera": "32 MP, f/2.5, 22 mm (wide, 1/3.2\", 0.7 µm)",
+        "frontVideo": "1080p@30fps"
       },
       "battery": {
-        "capacity": "5.800 mAh",
-        "chargingPort": "USB Type-C (2 cổng), OTG",
-        "chargingTech": "Có dây: 65 W\nKhông dây: Sạc không dây 15 W (Qi)"
+        "capacity": "5800 mAh",
+        "chargingPort": "USB Type-C",
+        "chargingTech": "Có dây: 65 W\nKhông dây: 15 W\nSạc ngược có dây: 10 W"
       },
       "features": {
         "sensors": "đang cập nhật!",
-        "security": "đang cập nhật!",
-        "waterDust": "IP68",
+        "security": "Vân tay quang học dưới màn hình",
+        "waterDust": "IP68 (tối đa 1.5 m trong 30 phút)",
         "audio": "đang cập nhật!",
-        "special": "Đèn LED ma trận mặt lưng, nút trigger cảm ứng siêu âm chơi game"
+        "special": "Ma trận lập trình Mini-LED (648 chấm) ở mặt sau, vùng cảm ứng siêu âm chơi game (AirTriggers)"
       },
       "connectivity": {
-        "network": "Hỗ trợ 5G",
-        "sim": "đang cập nhật!",
-        "wifi": "đang cập nhật!",
-        "bluetooth": "đang cập nhật!",
-        "gps": "đang cập nhật!",
+        "network": "5G",
+        "sim": "2 Nano-SIM / eSIM (tùy phiên bản)",
+        "wifi": "Wi-Fi 802.11 a/b/g/n/ac/6e/7, tri-band, Wi-Fi Direct",
+        "bluetooth": "5.4, A2DP, LE, aptX HD, aptX Adaptive, aptX Lossless",
+        "gps": "GPS (L1+L5), BDS (B1I+B1c+B2a), GALILEO (E1+E5a), QZSS (L1+L5), NavIC (L5), GLONASS",
         "other": "đang cập nhật!"
       },
       "design": {
-        "dimensions": "đang cập nhật!",
-        "weight": "đang cập nhật!",
-        "materials": "Khung nhôm, mặt lưng kính cường lực",
+        "dimensions": "163.8 × 76.8 × 8.9 mm",
+        "weight": "227 g",
+        "materials": "Mặt trước kính Gorilla Glass Victus 2, mặt lưng kính Gorilla Glass, khung nhôm",
         "releaseDate": "11/2024",
         "variantNote": "Nội địa"
       }
@@ -12659,49 +12659,49 @@
     ],
     "specs": {
       "config": {
-        "os": "Android 15, ROG UI",
-        "chipset": "Qualcomm Snapdragon 8 Elite (3 nm)",
-        "cpu": "8 nhân (2×4.32 GHz Oryon V2 + 6×3.53 GHz Oryon V2)",
+        "os": "Android 15, ROG UI (hỗ trợ 2 bản cập nhật Android lớn)",
+        "chipset": "Qualcomm SM8750-AB Snapdragon 8 Elite (3 nm)",
+        "cpu": "8 nhân (2×4.32 GHz Oryon V2 Phoenix L + 6×3.53 GHz Oryon V2 Phoenix M)",
         "gpu": "Adreno 830",
-        "ram": "12 GB / 16 GB LPDDR5X",
+        "ram": "12 GB / 16 GB",
         "storage": "256 GB / 512 GB UFS 4.0",
         "availableStorage": "đang cập nhật!",
-        "externalMemory": "Không hỗ trợ"
+        "externalMemory": "Không"
       },
       "cameraDisplay": {
-        "screenSize": "6.78 inch",
-        "displayTech": "LTPO AMOLED, HDR10+, 2500 nits (peak), 185 Hz",
+        "screenSize": "6.78 inch (20:9)",
+        "displayTech": "LTPO AMOLED, 1 tỷ màu, 185 Hz, HDR10+, 1600 nits (HBM), 2500 nits (peak)",
         "resolution": "1080 × 2400 pixels",
         "glassProtection": "Corning Gorilla Glass Victus 2",
-        "rearCamera": "Chính 50 MP, Gimbal OIS\nGóc siêu rộng 13 MP\nMacro 5 MP",
-        "rearVideo": "đang cập nhật!",
-        "frontCamera": "32 MP",
-        "frontVideo": "đang cập nhật!"
+        "rearCamera": "50 MP, f/1.9, 24 mm (wide, 1/1.56\", 1.0 µm, PDAF, gimbal OIS)\n13 MP, f/2.2, 13 mm, 120° (ultrawide)\n5 MP, f/2.4 (macro)",
+        "rearVideo": "8K@30fps, 4K@30/60/120fps, 1080p@30/60/120/240fps, 720p@480fps; gyro-EIS, HDR10+",
+        "frontCamera": "32 MP, f/2.5, 22 mm (wide, 1/3.2\", 0.7 µm)",
+        "frontVideo": "1080p@30fps"
       },
       "battery": {
         "capacity": "5800 mAh",
-        "chargingPort": "USB Type-C (2 cổng), OTG",
-        "chargingTech": "Có dây: Sạc nhanh có dây 65 W\nKhông dây: Sạc không dây 15 W (Qi)"
+        "chargingPort": "USB Type-C",
+        "chargingTech": "Có dây: 65 W (100% trong 46 phút theo hãng)\nKhông dây: 15 W\nSạc ngược có dây: 10 W\nSạc ngược không dây: 10 W"
       },
       "features": {
         "sensors": "đang cập nhật!",
-        "security": "đang cập nhật!",
-        "waterDust": "IP68",
-        "audio": "đang cập nhật!",
-        "special": "AirTriggers, loa kép stereo, jack 3.5 mm"
+        "security": "Vân tay quang học dưới màn hình",
+        "waterDust": "IP68 (tối đa 1.5 m trong 30 phút)",
+        "audio": "Loa kép stereo, Hi-Res Audio, jack 3.5 mm",
+        "special": "Ma trận lập trình Mini-LED (85 chấm) ở mặt sau, vùng cảm ứng AirTriggers"
       },
       "connectivity": {
-        "network": "Hỗ trợ 5G",
-        "sim": "đang cập nhật!",
-        "wifi": "đang cập nhật!",
-        "bluetooth": "đang cập nhật!",
-        "gps": "đang cập nhật!",
+        "network": "5G",
+        "sim": "2 Nano-SIM",
+        "wifi": "Wi-Fi 802.11 a/b/g/n/ac/6e/7, tri-band, Wi-Fi Direct",
+        "bluetooth": "5.4, A2DP, LE, aptX HD, aptX Adaptive, aptX Lossless",
+        "gps": "GPS (L1+L5), BDS (B1I+B1c+B2a), GALILEO (E1+E5a), QZSS (L1+L5), NavIC (L5), GLONASS",
         "other": "đang cập nhật!"
       },
       "design": {
-        "dimensions": "đang cập nhật!",
-        "weight": "đang cập nhật!",
-        "materials": "đang cập nhật!",
+        "dimensions": "163.8 × 76.8 × 8.9 mm",
+        "weight": "227 g",
+        "materials": "Mặt trước kính Gorilla Glass Victus 2, mặt lưng kính Gorilla Glass, khung nhôm",
         "releaseDate": "11/2024",
         "variantNote": "Nội địa"
       }
@@ -12753,49 +12753,49 @@
     ],
     "specs": {
       "config": {
-        "os": "Android 14 / ROG UI",
-        "chipset": "Qualcomm Snapdragon 8 Gen 3 (4 nm)",
-        "cpu": "8 nhân (1×3.3 GHz + 3×3.2 GHz + 2×3.0 GHz + 2×2.3 GHz)",
+        "os": "Android 14, ROG UI",
+        "chipset": "Qualcomm SM8650-AB Snapdragon 8 Gen 3 (4 nm)",
+        "cpu": "8 nhân (1×3.3 GHz Cortex-X4 + 5×3.2 GHz Cortex-A720 + 2×2.3 GHz Cortex-A520)",
         "gpu": "Adreno 750",
-        "ram": "12 GB / 16 GB",
-        "storage": "256 GB / 512 GB UFS 4.0",
+        "ram": "12 GB",
+        "storage": "256 GB UFS 4.0",
         "availableStorage": "đang cập nhật!",
-        "externalMemory": "Không hỗ trợ"
+        "externalMemory": "Không"
       },
       "cameraDisplay": {
         "screenSize": "6.78 inch",
-        "displayTech": "LTPO AMOLED, 1 tỷ màu, 165 Hz (khi chơi game), 1600 nits (HBM) / 2500 nits (peak)",
-        "resolution": "1080 × 2400 pixels",
+        "displayTech": "LTPO AMOLED, 1 tỷ màu, 165 Hz, HDR10+, 1600 nits (HBM), 2500 nits (peak)",
+        "resolution": "1080 × 2448 pixels",
         "glassProtection": "Corning Gorilla Glass Victus 2",
-        "rearCamera": "50 MP (Sony IMX890, OIS) + 32 MP tele (zoom quang 3x, OIS) + 13 MP góc rộng",
-        "rearVideo": "đang cập nhật!",
-        "frontCamera": "32 MP",
+        "rearCamera": "50 MP, f/1.9, 24 mm (chính, PDAF)\n32 MP, f/2.4 (tele)\n13 MP, f/2.2 (góc siêu rộng)",
+        "rearVideo": "8K@24fps, 4K@30/60fps, 1080p@30/60/120/240fps, 720p@480fps; gyro-EIS, HDR10+",
+        "frontCamera": "32 MP, f/2.5",
         "frontVideo": "đang cập nhật!"
       },
       "battery": {
-        "capacity": "5.500 mAh",
-        "chargingPort": "USB Type-C (2 cổng), OTG",
-        "chargingTech": "Có dây: 65 W\nKhông dây: Sạc không dây 15 W"
+        "capacity": "5500 mAh",
+        "chargingPort": "USB Type-C",
+        "chargingTech": "Có dây: 65 W\nKhông dây: 15 W"
       },
       "features": {
         "sensors": "đang cập nhật!",
-        "security": "đang cập nhật!",
+        "security": "Vân tay trong màn hình",
         "waterDust": "IP68",
         "audio": "đang cập nhật!",
-        "special": "Logo LED RGB phía sau, nút trigger cảm ứng siêu âm"
+        "special": "Logo RGB chiếu sáng mặt lưng"
       },
       "connectivity": {
-        "network": "Hỗ trợ 5G",
-        "sim": "đang cập nhật!",
-        "wifi": "đang cập nhật!",
-        "bluetooth": "đang cập nhật!",
-        "gps": "đang cập nhật!",
+        "network": "3G / 4G / 5G",
+        "sim": "2 Nano-SIM",
+        "wifi": "Wi-Fi 802.11 a/b/g/n/ac, dual-band, DLNA, Wi-Fi Direct, hotspot",
+        "bluetooth": "5.0, aptX, A2DP, LE, EDR",
+        "gps": "BDS, A-GPS, GLONASS",
         "other": "đang cập nhật!"
       },
       "design": {
-        "dimensions": "đang cập nhật!",
-        "weight": "đang cập nhật!",
-        "materials": "Khung nhôm, mặt lưng kính cường lực",
+        "dimensions": "163.8 × 76.8 × 8.9 mm",
+        "weight": "225 g",
+        "materials": "Mặt trước kính Gorilla Glass Victus 2, mặt lưng kính Gorilla Glass, khung nhôm",
         "releaseDate": "01/2024",
         "variantNote": "Nội địa"
       }
@@ -13035,49 +13035,49 @@
     ],
     "specs": {
       "config": {
-        "os": "Android 11 (nâng cấp ROG UI)",
-        "chipset": "Qualcomm Snapdragon 888 (5 nm)",
-        "cpu": "8 nhân (1×2.84 GHz + 3×2.42 GHz + 4×1.80 GHz)",
+        "os": "Android 11, ROG UI",
+        "chipset": "Qualcomm SM8350 Snapdragon 888 5G (5 nm)",
+        "cpu": "8 nhân (1×2.84 GHz Kryo 680 + 3×2.42 GHz Kryo 680 + 4×1.80 GHz Kryo 680)",
         "gpu": "Adreno 660",
-        "ram": "8 GB / 12 GB / 16 GB LPDDR5",
-        "storage": "128 GB / 256 GB UFS 3.1",
+        "ram": "8 GB",
+        "storage": "128 GB",
         "availableStorage": "đang cập nhật!",
-        "externalMemory": "Không hỗ trợ"
+        "externalMemory": "Không"
       },
       "cameraDisplay": {
         "screenSize": "6.78 inch",
-        "displayTech": "AMOLED, 1 tỷ màu, HDR10+, 144 Hz",
+        "displayTech": "AMOLED, 1 tỷ màu, 144 Hz, HDR10+, 800 nits (typ), 1200 nits (peak)",
         "resolution": "1080 × 2448 pixels",
         "glassProtection": "Corning Gorilla Glass Victus",
-        "rearCamera": "Chính 64 MP\nGóc siêu rộng 13 MP\nMacro 5 MP",
-        "rearVideo": "đang cập nhật!",
-        "frontCamera": "24 MP",
+        "rearCamera": "64 MP, f/1.8 (chính)\n13 MP, f/2.4 (góc rộng)\n5 MP, f/2.0 (macro)",
+        "rearVideo": "8K@30fps, 4K@30/60/120fps, 1080p@30/60/120/240fps, 720p@480fps; gyro-EIS",
+        "frontCamera": "24 MP, f/2.5",
         "frontVideo": "đang cập nhật!"
       },
       "battery": {
         "capacity": "6000 mAh",
-        "chargingPort": "USB Type-C (2 cổng), OTG",
-        "chargingTech": "Có dây: Sạc nhanh có dây 65 W"
+        "chargingPort": "USB Type-C",
+        "chargingTech": "Có dây: 65 W (70% trong 30 phút, 100% trong 52 phút)"
       },
       "features": {
         "sensors": "đang cập nhật!",
-        "security": "đang cập nhật!",
+        "security": "Vân tay trong màn hình",
         "waterDust": "đang cập nhật!",
         "audio": "đang cập nhật!",
         "special": "AirTrigger 5, jack 3.5 mm, loa kép mặt trước"
       },
       "connectivity": {
-        "network": "Hỗ trợ 5G",
-        "sim": "đang cập nhật!",
-        "wifi": "đang cập nhật!",
-        "bluetooth": "đang cập nhật!",
-        "gps": "đang cập nhật!",
+        "network": "3G / 4G / 5G",
+        "sim": "2 Nano-SIM",
+        "wifi": "Wi-Fi 802.11 a/b/g/n/ac, dual-band, DLNA, Wi-Fi Direct, hotspot",
+        "bluetooth": "5.0, aptX, A2DP, LE, EDR",
+        "gps": "BDS, A-GPS, GLONASS",
         "other": "đang cập nhật!"
       },
       "design": {
-        "dimensions": "đang cập nhật!",
-        "weight": "đang cập nhật!",
-        "materials": "đang cập nhật!",
+        "dimensions": "172.8 × 77.3 × 10.3 mm",
+        "weight": "238 g",
+        "materials": "Mặt trước kính Gorilla Glass Victus, mặt lưng kính Gorilla Glass 3, khung nhôm",
         "releaseDate": "03/2021",
         "variantNote": "Nội địa"
       }
@@ -13139,49 +13139,49 @@
     ],
     "specs": {
       "config": {
-        "os": "Android 10 (nâng cấp ROG UI)",
-        "chipset": "Qualcomm Snapdragon 865+ (5 nm)",
-        "cpu": "8 nhân (1×3.1 GHz + 3×2.42 GHz + 4×1.8 GHz)",
+        "os": "Android 11, ROG UI",
+        "chipset": "Qualcomm SM8250 Snapdragon 865 5G (7 nm+)",
+        "cpu": "8 nhân (1×2.84 GHz Kryo 585 + 3×2.42 GHz Kryo 585 + 4×1.8 GHz Kryo 585)",
         "gpu": "Adreno 650",
-        "ram": "12 GB / 16 GB LPDDR5",
-        "storage": "128 GB / 256 GB / 512 GB UFS 3.1",
+        "ram": "8 GB",
+        "storage": "128 GB",
         "availableStorage": "đang cập nhật!",
-        "externalMemory": "Không hỗ trợ"
+        "externalMemory": "Không"
       },
       "cameraDisplay": {
-        "screenSize": "6.59 inch",
-        "displayTech": "AMOLED, 1 tỷ màu, HDR10+, 144 Hz",
+        "screenSize": "6.59 inch (19.5:9)",
+        "displayTech": "AMOLED",
         "resolution": "1080 × 2340 pixels",
         "glassProtection": "Corning Gorilla Glass 6",
-        "rearCamera": "Chính 64 MP\nGóc siêu rộng 13 MP\nMacro 5 MP",
-        "rearVideo": "đang cập nhật!",
-        "frontCamera": "24 MP",
+        "rearCamera": "64 MP, f/1.8 (chính)\n13 MP, f/2.4 (góc rộng)\n5 MP, f/2.0 (macro)",
+        "rearVideo": "8K@30fps, 4K@30/60/120fps, 1080p@30/60/240fps, 720p@480fps; gyro-EIS",
+        "frontCamera": "24 MP, f/2.0",
         "frontVideo": "đang cập nhật!"
       },
       "battery": {
         "capacity": "6000 mAh",
-        "chargingPort": "USB Type-C (2 cổng), OTG",
-        "chargingTech": "Có dây: Sạc nhanh có dây 30 W"
+        "chargingPort": "USB Type-C",
+        "chargingTech": "Có dây: 30 W"
       },
       "features": {
         "sensors": "đang cập nhật!",
-        "security": "đang cập nhật!",
+        "security": "Vân tay trong màn hình",
         "waterDust": "đang cập nhật!",
         "audio": "đang cập nhật!",
         "special": "AirTrigger 3, loa kép mặt trước"
       },
       "connectivity": {
-        "network": "Hỗ trợ 5G",
-        "sim": "đang cập nhật!",
-        "wifi": "đang cập nhật!",
-        "bluetooth": "đang cập nhật!",
-        "gps": "đang cập nhật!",
+        "network": "3G / 4G LTE Cat 18",
+        "sim": "2 Nano-SIM",
+        "wifi": "Wi-Fi 802.11 a/b/g/n/ac, dual-band, DLNA, Wi-Fi Direct, hotspot",
+        "bluetooth": "5.0, aptX, A2DP, LE, EDR",
+        "gps": "BDS, A-GPS, GLONASS",
         "other": "đang cập nhật!"
       },
       "design": {
-        "dimensions": "đang cập nhật!",
-        "weight": "đang cập nhật!",
-        "materials": "đang cập nhật!",
+        "dimensions": "172.8 × 77.3 × 10.3 mm",
+        "weight": "238 g",
+        "materials": "Mặt trước kính Gorilla Glass 6, mặt lưng kính Gorilla Glass 3, khung nhôm",
         "releaseDate": "07/2020",
         "variantNote": "Nội địa"
       }

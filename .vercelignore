@@ -9,3 +9,4 @@ scripts/
 *.map
 .env
 .env.*
+_raw_specs/

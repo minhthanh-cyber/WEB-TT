@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import readline from "node:readline";
 import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -19,6 +20,19 @@ const ERRORS_PATH = path.join(RAW_DIR, `errors-${brandArg}.txt`);
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const randomDelay = (minMs = 2500, maxMs = 4000) =>
   Math.floor(minMs + Math.random() * (maxMs - minMs));
+
+function promptUserDecision(message) {
+  const rl = readline.createInterface({
+    input: process.stdin,
+    output: process.stdout,
+  });
+  return new Promise((resolve) => {
+    rl.question(message, (answer) => {
+      rl.close();
+      resolve(String(answer || "").trim().toLowerCase());
+    });
+  });
+}
 
 function logError(url, reason) {
   const line = `[${new Date().toISOString()}] ${url} | ${String(reason).replace(/\r?\n/g, " ")}`;
@@ -107,22 +121,51 @@ async function main() {
       await page.goto(url, { waitUntil: "domcontentloaded", timeout: 30000 });
       await sleep(1400);
 
-      // Phát hiện sớm CAPTCHA / anti-bot (KHÔNG tự vượt qua, chỉ ghi log và bỏ qua)
-      const guardText = await page.evaluate(() => {
-        const bodyText = (document.body?.innerText || "").slice(0, 2000).toLowerCase();
-        const hasCaptchaFrame = Boolean(
-          document.querySelector('iframe[src*="captcha"], iframe[src*="recaptcha"], iframe[src*="turnstile"], iframe[src*="hcaptcha"]'),
+      // Chỉ coi là trang thử thách khi title/nội dung chính thực sự là trang chặn & thiếu nội dung sản phẩm
+      // KHÔNG coi là bị chặn chỉ vì form bình luận/đặt hàng có script hoặc iframe reCAPTCHA ẩn
+      const detectRealChallenge = () =>
+        page.evaluate(() => {
+          const title = (document.title || "").trim();
+          const bodyText = (document.body?.innerText || "").trim();
+          const h1Text = (document.querySelector("h1")?.innerText || "").trim();
+          const lowTitle = title.toLowerCase();
+          const lowHead = bodyText.slice(0, 1200).toLowerCase();
+
+          const titleIsChallenge =
+            /just a moment|checking your browser|attention required|verify you are human|access denied|ddos-guard/i.test(
+              lowTitle,
+            );
+          const bodyIsChallenge =
+            /just a moment|checking your browser|verify you are human|xác minh bạn là con người|attention required|enable javascript and cookies to continue/i.test(
+              lowHead,
+            );
+          const lacksProductContent = !h1Text || bodyText.length < 700;
+
+          return {
+            blocked: titleIsChallenge || (bodyIsChallenge && lacksProductContent),
+            title,
+            bodyLen: bodyText.length,
+          };
+        });
+
+      let check = await detectRealChallenge();
+      if (check.blocked) {
+        console.warn(`\n  [PAUSED] Phát hiện trang xác minh/chặn tại: ${url}`);
+        console.warn(`           Title: "${check.title}" (${check.bodyLen} ký tự)`);
+        const ans = await promptUserDecision(
+          '  >>> Hãy tự hoàn tất xác minh trên cửa sổ Chromium, sau đó nhấn Enter để tiếp tục (hoặc gõ "s" + Enter để bỏ qua URL này): ',
         );
-        return {
-          blocked:
-            hasCaptchaFrame ||
-            /verify you are human|xác minh bạn là con người|attention required|checking your browser/i.test(bodyText),
-        };
-      });
-      if (guardText.blocked) {
-        logError(url, "CAPTCHA / anti-bot challenge detected (skipped)");
-        await sleep(randomDelay());
-        continue;
+        if (ans === "s") {
+          logError(url, "Skipped by user during verification challenge");
+          await sleep(randomDelay(1000, 1800));
+          continue;
+        }
+        await sleep(1200);
+        check = await detectRealChallenge();
+        if (check.blocked) {
+          logError(url, `Still blocked after manual confirmation: title="${check.title}"`);
+          continue;
+        }
       }
 
       // Thử tìm và bấm các nút mở rộng bảng thông số kỹ thuật
@@ -190,8 +233,9 @@ async function main() {
         return { title, rawSpecsText };
       });
 
+      const shortTitle = (extracted.title || "(không có title)").slice(0, 80);
       if (!extracted.rawSpecsText || extracted.rawSpecsText.length < 40) {
-        logError(url, "Empty specs content");
+        logError(url, `Empty specs content | title="${shortTitle}" | len=${extracted.rawSpecsText?.length || 0}`);
       } else {
         results.push({
           url,
@@ -200,7 +244,7 @@ async function main() {
           scrapedAt: new Date().toISOString(),
         });
         saveResults(results);
-        console.log(`  [SAVED] ${extracted.title} (${extracted.rawSpecsText.length} ký tự)`);
+        console.log(`  [SAVED] title="${shortTitle}" | rawSpecsText=${extracted.rawSpecsText.length} ký tự`);
       }
     } catch (err) {
       logError(url, err?.message || String(err));
