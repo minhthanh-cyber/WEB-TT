@@ -1300,6 +1300,256 @@ const NEWS_ARTICLES = [
     },
   },
   {
+    "id": "selfie-sing-apple-music",
+    "isLatest": true,
+    "thumbnail": "assets/images/news/5/selfie-sing-la-gi-4-845x475.jpg",
+    "introImage": "cover",
+    "date": "18/12/2026",
+    "source": "TopZone",
+    "category": {
+      "vi": "Apple Music",
+      "en": "Apple Music",
+      "zh": "Apple Music"
+    },
+    "title": {
+      "vi": "Selfie Sing Apple Music: Cách dùng và các dòng iPhone được hỗ trợ",
+      "en": "Selfie Sing Apple Music: Cách dùng và các dòng iPhone được hỗ trợ",
+      "zh": "Selfie Sing Apple Music: Cách dùng và các dòng iPhone được hỗ trợ"
+    },
+    "summary": {
+      "vi": "Selfie Sing Apple Music cho quay video hát karaoke bằng camera trước iPhone, thêm hiệu ứng micro rồi chia sẻ ngay. Xem máy hỗ trợ. Click xem ngay!",
+      "en": "Selfie Sing Apple Music cho quay video hát karaoke bằng camera trước iPhone, thêm hiệu ứng micro rồi chia sẻ ngay. Xem máy hỗ trợ. Click xem ngay!",
+      "zh": "Selfie Sing Apple Music cho quay video hát karaoke bằng camera trước iPhone, thêm hiệu ứng micro rồi chia sẻ ngay. Xem máy hỗ trợ. Click xem ngay!"
+    },
+    "images": {
+      "cover": "assets/images/news/4/tinh-nang-dang-thu-voi-siri-ai-tz-1-1797301581672-497xgu639329235818253872.jpg",
+      "calendar": "assets/images/news/4/tinh-nang-dang-thu-voi-siri-ai-tz-2-1797301583483-thqki2639329235836302229.jpg",
+      "nutrition": "assets/images/news/4/tinh-nang-dang-thu-voi-siri-ai-tz-3-1797304759637-kwq2td639329267597326595.jpg",
+      "readPage": "assets/images/news/4/tinh-nang-dang-thu-voi-siri-ai-tz-4-1797303455773-mhxjpl639329254558940264.jpg",
+      "poster": "assets/images/news/4/tinh-nang-dang-thu-voi-siri-ai-tz-5-1797301630415-jq95t7639329236305944129.jpg",
+      "ecosystem": "assets/images/news/4/tinh-nang-dang-thu-voi-siri-ai-tz-6-1797301701894-2spfyo639329237020797144.jpg",
+      "visualSearch": "assets/images/news/4/tinh-nang-dang-thu-voi-siri-ai-tz-7-1797303460951-gmvckv639329254610418454.jpg"
+    },
+    "content": {
+      "vi": {
+        "intro": "Từ bản cập nhật iOS 27.3, Siri AI tích hợp Apple Intelligence đã hiểu và phản hồi tiếng Việt tự nhiên hơn hẳn thế hệ cũ. Dưới đây là 10 cách sử dụng thực tế giúp bạn khai thác tối đa trợ lý thông minh này trên iPhone, iPad và Mac.",
+        "sections": [
+          {
+            "heading": "1. Dọn hộp thư đến hàng loạt trong ứng dụng Mail",
+            "paragraphs": [
+              "Khi liên kết tài khoản email vào ứng dụng Mail mặc định, bạn có thể ra lệnh cho Siri AI lọc, gom nhóm hoặc di chuyển tối đa 1.000 thư cùng lúc theo chủ đề công việc, học tập hoặc thư quảng cáo."
+            ]
+          },
+          {
+            "heading": "2. Chọn ảnh đẹp và tạo album nhanh trong Ảnh",
+            "paragraphs": [
+              "Thay vì tự lướt hàng trăm tấm hình sau mỗi chuyến đi hoặc buổi tiệc, bạn chỉ cần nhờ Siri chọn những bức ảnh nổi bật nhất và gom tự động vào một album kỷ niệm mới."
+            ]
+          },
+          {
+            "heading": "3. Tìm khung giờ trống và dời lịch họp thông minh",
+            "paragraphs": [
+              "Khi lịch làm việc bị chồng chéo, Siri AI có thể kiểm tra trực tiếp ứng dụng Lịch, tìm khung giờ rảnh tiếp theo và đề xuất dời cuộc hẹn phù hợp chỉ bằng một câu lệnh."
+            ],
+            "image": "calendar"
+          },
+          {
+            "heading": "4. Quản lý tab Safari và hỏi đáp nội dung tài liệu",
+            "paragraphs": [
+              "Siri có thể phân loại, đóng hoặc sắp xếp nhiều tab Safari cùng lúc. Đáng chú ý hơn, trợ lý đọc hiểu toàn bộ trang web hoặc tài liệu đang mở trên màn hình để trả lời ngay câu hỏi chi tiết của bạn."
+            ],
+            "image": "readPage"
+          },
+          {
+            "heading": "5. Tra cứu dữ liệu giấc ngủ và ghi nhanh chỉ số sức khỏe",
+            "paragraphs": [
+              "Bạn có thể hỏi nhanh điểm giấc ngủ trung bình, quãng đường chạy bộ dài nhất trong năm hoặc yêu cầu Siri ghi lại thời điểm uống thuốc, triệu chứng hằng ngày vào ứng dụng Sức Khỏe."
+            ]
+          },
+          {
+            "heading": "6. Nhận diện món ăn và tra cứu giá trị dinh dưỡng",
+            "paragraphs": [
+              "Kết hợp Trí tuệ thị giác (Visual Intelligence), chỉ cần hướng camera hoặc chọn ảnh món ăn, hệ thống sẽ nhận diện tên món và hiển thị thông tin dinh dưỡng trực quan ngay trên màn hình."
+            ],
+            "image": "nutrition"
+          },
+          {
+            "heading": "7. Quét áp phích sự kiện để thêm vào Lịch",
+            "paragraphs": [
+              "Khi chụp hoặc xem tờ rơi, poster sự kiện trên iPhone và iPad, Siri AI tự động trích xuất ngày giờ, lịch trình chi tiết và hiện nút Thêm vào Lịch (Add to Calendar) nhanh chóng."
+            ],
+            "image": "poster"
+          },
+          {
+            "heading": "8. Tìm kiếm hình ảnh sản phẩm trực quan từ màn hình",
+            "paragraphs": [
+              "Khi bắt gặp món đồ ưng ý trên ảnh hoặc trình duyệt, bạn có thể khoanh chọn để tìm kiếm hình ảnh tương tự và đối chiếu giá trên các nền tảng mua sắm quen thuộc."
+            ],
+            "image": "visualSearch"
+          },
+          {
+            "heading": "9. Soạn thảo, tóm tắt văn bản và lọc thông tin từ Spotlight",
+            "paragraphs": [
+              "Từ thanh tìm kiếm Spotlight hoặc giao diện Hỏi Siri, người dùng có thể yêu cầu viết nháp email theo lịch rảnh, tóm tắt ghi chú dài hoặc trích xuất lịch hẹn từ tin nhắn, thư thoại."
+            ]
+          },
+          {
+            "heading": "10. Phối hợp đa ứng dụng & thiết bị Apple đồng bộ",
+            "paragraphs": [
+              "Siri AI hoạt động xuyên suốt giữa iPhone, iPad, Mac và hệ thống Smart Home, cho phép thực hiện chuỗi thao tác nhiều bước chỉ trong một câu nói tiếng Việt tự nhiên.",
+              "Lưu ý: Để sử dụng Siri AI tiếng Việt, thiết bị cần thuộc dòng máy hỗ trợ Apple Intelligence (từ iPhone 15 Pro trở lên, iPad/Mac chip M-series) và đã nâng cấp lên iOS/iPadOS/macOS 27.3 trở lên."
+            ],
+            "image": "ecosystem"
+          }
+        ]
+      },
+      "en": {
+        "intro": "Starting with iOS 27.3, Siri AI powered by Apple Intelligence understands and responds in Vietnamese much more naturally. Here are 10 practical ways to get the most out of this smarter assistant across iPhone, iPad, and Mac.",
+        "sections": [
+          {
+            "heading": "1. Bulk-clean your inbox in Apple Mail",
+            "paragraphs": [
+              "Once your email account is connected to Mail, you can ask Siri AI to sort, group, or move up to 1,000 emails at once into folders for work, school, or newsletters."
+            ]
+          },
+          {
+            "heading": "2. Pick top photos and create albums automatically",
+            "paragraphs": [
+              "Instead of scrolling through hundreds of shots after an event, ask Siri to select the best moments and organize them into a new memory album."
+            ]
+          },
+          {
+            "heading": "3. Find open slots and reschedule conflicting meetings",
+            "paragraphs": [
+              "When meetings overlap, Siri AI checks your Calendar availability, identifies the next open slot, and proposes a clean reschedule in seconds."
+            ],
+            "image": "calendar"
+          },
+          {
+            "heading": "4. Manage Safari tabs and ask about on-screen pages",
+            "paragraphs": [
+              "Siri can group, move, or close multiple Safari tabs together and read the full web page or document on screen to answer specific questions."
+            ],
+            "image": "readPage"
+          },
+          {
+            "heading": "5. Check sleep metrics and log health notes",
+            "paragraphs": [
+              "Ask for your average sleep score or longest run of the year, or have Siri quickly log medication times and daily health notes in the Health app."
+            ]
+          },
+          {
+            "heading": "6. Recognize dishes and look up nutrition facts",
+            "paragraphs": [
+              "With Visual Intelligence, pointing your camera or selecting a food photo lets you identify the dish and view clear nutritional insights on screen."
+            ],
+            "image": "nutrition"
+          },
+          {
+            "heading": "7. Scan event posters and add them to Calendar",
+            "paragraphs": [
+              "When viewing a flyer or event schedule on iPhone or iPad, Siri AI extracts dates and times automatically and surfaces an instant Add to Calendar action."
+            ],
+            "image": "poster"
+          },
+          {
+            "heading": "8. Search visually for products directly from your screen",
+            "paragraphs": [
+              "Spot an item you like in a photo or webpage and trigger visual search to find matching products across popular shopping platforms."
+            ],
+            "image": "visualSearch"
+          },
+          {
+            "heading": "9. Draft text, summarize notes, and query via Spotlight",
+            "paragraphs": [
+              "From Spotlight or Type to Siri, ask Siri to draft emails based on your free calendar slots, summarize long notes, or extract reminders from voicemails and messages."
+            ]
+          },
+          {
+            "heading": "10. Cross-app workflows across the Apple ecosystem",
+            "paragraphs": [
+              "Siri AI works seamlessly across iPhone, iPad, Mac, and Smart Home accessories, handling multi-step requests from a single natural command.",
+              "Note: Vietnamese Siri AI requires an Apple Intelligence-compatible device (iPhone 15 Pro or newer, or Apple silicon iPad/Mac) running version 27.3 or later."
+            ],
+            "image": "ecosystem"
+          }
+        ]
+      },
+      "zh": {
+        "intro": "自 iOS 27.3 起，结合 Apple Intelligence 的 Siri AI 正式支持越南语，语义理解和对话响应更加自然。以下是在 iPhone、iPad 和 Mac 上最值得体验的 10 种实用方式。",
+        "sections": [
+          {
+            "heading": "1. 在邮件应用中批量整理收件箱",
+            "paragraphs": [
+              "将邮箱绑定到系统“邮件”应用后，可让 Siri AI 一次性分类、归档或移动多达 1,000 封邮件，轻松区分工作、学习与推广信息。"
+            ]
+          },
+          {
+            "heading": "2. 自动挑选照片并生成相册",
+            "paragraphs": [
+              "聚会或旅行结束后，无需手动翻找数百张照片，让 Siri 筛选出精彩瞬间并自动创建新的回忆相册。"
+            ]
+          },
+          {
+            "heading": "3. 查找空闲时段并重新安排冲突日程",
+            "paragraphs": [
+              "遇到会议时间重叠时，Siri AI 会查看“日历”中的空档，并快速给出新的会议时间建议。"
+            ],
+            "image": "calendar"
+          },
+          {
+            "heading": "4. 管理 Safari 标签页并针对页面内容提问",
+            "paragraphs": [
+              "Siri 支持批量整理或关闭 Safari 标签页，还能读取当前网页或文档的完整内容，直接回答你的细节问题。"
+            ],
+            "image": "readPage"
+          },
+          {
+            "heading": "5. 查询睡眠数据并记录健康信息",
+            "paragraphs": [
+              "随时询问平均睡眠评分、年度最长跑步记录，或让 Siri 快速在“健康”应用中记录服药时间与日常体征。"
+            ]
+          },
+          {
+            "heading": "6. 识别餐食并查询营养成分",
+            "paragraphs": [
+              "结合视觉智能，对准食物拍照或选取美食图片即可识别菜品并展示营养价值评估。"
+            ],
+            "image": "nutrition"
+          },
+          {
+            "heading": "7. 扫描活动海报并一键添加到日历",
+            "paragraphs": [
+              "在 iPhone 或 iPad 上查看活动海报或日程表时，Siri AI 可自动识别日期与时间并提供“添加到日历”快捷按钮。"
+            ],
+            "image": "poster"
+          },
+          {
+            "heading": "8. 屏幕内直接进行商品视觉搜索",
+            "paragraphs": [
+              "在图片或网页中看到心仪物品时，可直接使用图像搜索在常见购物平台查找同款商品。"
+            ],
+            "image": "visualSearch"
+          },
+          {
+            "heading": "9. 结合聚焦搜索撰写邮件、总结笔记",
+            "paragraphs": [
+              "在聚焦搜索或文字输入 Siri 界面中，可根据日历空闲时间自动起草邮件、提炼长笔记重点，或从语音留言中提取待办提醒。"
+            ]
+          },
+          {
+            "heading": "10. 跨应用与跨设备的 Apple 生态协同",
+            "paragraphs": [
+              "Siri AI 贯通 iPhone、iPad、Mac 及智能家居设备，一条自然指令即可串联多项操作。",
+              "提示：体验越南语 Siri AI 需使用支持 Apple Intelligence 的机型（iPhone 15 Pro 及以上、搭载 M 系列芯片的 iPad/Mac）并升级至 27.3 及以上系统。"
+            ],
+            "image": "ecosystem"
+          }
+        ]
+      }
+    }
+  },
+  {
     id: "ios-27-3-ra-mat-co-gi-moi",
     isLatest: true,
     thumbnail:
