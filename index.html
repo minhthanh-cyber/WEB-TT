@@ -148,9 +148,9 @@
     </script>
 
     <!-- Liên kết tệp CSS hiệu ứng trong thư mục con -->
-    <link rel="stylesheet" href="css/style.css?v=15" />
-    <link rel="stylesheet" href="css/liquid-glass.css?v=15" />
-    <link rel="stylesheet" href="css/app-shell.css?v=15" />
+    <link rel="stylesheet" href="css/style.css?v=16" />
+    <link rel="stylesheet" href="css/liquid-glass.css?v=16" />
+    <link rel="stylesheet" href="css/app-shell.css?v=16" />
     <link rel="stylesheet" href="css/theme-effects.css?v=16" />
   </head>
 
@@ -630,6 +630,14 @@
             data-i18n="footer.terms"
             >ĐIỀU KHOẢN SỬ DỤNG</a
           >
+          <button
+            type="button"
+            class="mobile-drawer-legal-link text-left w-full"
+            data-open-webtt-cookie
+            data-i18n="footer.cookieSettings"
+          >
+            TÙY CHỌN COOKIE
+          </button>
           <a
             href="./cookie-policy.html"
             class="mobile-drawer-legal-link"
@@ -793,7 +801,7 @@
             <!-- Dải nút chọn hãng (Brand Chips) -->
             <div
               id="brand-filters"
-              class="grid w-full grid-cols-4 gap-2 lg:grid-cols-8 md:gap-2.5"
+              class="grid w-full grid-cols-3 sm:grid-cols-5 lg:grid-cols-9 gap-2 md:gap-2.5"
             >
               <!-- Các nút hãng được tạo từ js/app.js -->
             </div>
@@ -1423,6 +1431,15 @@
               >CHÍNH SÁCH COOKIE</a
             >
             <button
+              id="footer-cookie-settings-btn"
+              type="button"
+              data-open-webtt-cookie
+              data-i18n="footer.cookieSettings"
+              class="font-semibold tracking-wide hover:text-blue-600 transition cursor-pointer"
+            >
+              TÙY CHỌN COOKIE
+            </button>
+            <button
               id="back-to-top"
               type="button"
               aria-label="Cuộn lên đầu trang"
@@ -1662,6 +1679,21 @@
                   </button>
                 </div>
               </div>
+
+              <div class="lg27-menu-brands-block">
+                <p
+                  class="lg27-menu-brands-title"
+                  data-i18n="nav.brandsHeading"
+                >
+                  Hãng điện thoại
+                </p>
+                <div
+                  id="lg27MenuBrands"
+                  class="lg27-menu-brands-grid"
+                  role="group"
+                  data-i18n-aria-label="nav.brandsHeading"
+                ></div>
+              </div>
             </div>
           </div>
         </div>
@@ -1886,10 +1918,144 @@
       </div>
     </div>
 
-    <script src="js/security.js?v=15"></script>
-    <script src="js/app.js?v=15"></script>
-    <script src="js/liquid-glass.js?v=15"></script>
-    <script src="js/legal-pages.js?v=15"></script>
+    <!-- Popup Chính sách Cookie & trải nghiệm Thanh Wind (Liquid Glass) -->
+    <div
+      id="webtt-cookie-modal"
+      class="tw-cookie-backdrop hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="tw-cookie-title"
+      aria-describedby="tw-cookie-desc"
+    >
+      <div class="tw-cookie-panel" role="document">
+        <button
+          id="tw-cookie-close-btn"
+          type="button"
+          class="tw-cookie-close"
+          aria-label="Đóng"
+          data-i18n-aria-label="cookie.close"
+        >
+          &times;
+        </button>
+
+        <h2
+          id="tw-cookie-title"
+          class="tw-cookie-title"
+          data-i18n="cookie.title"
+        >
+          🍪 Cookie &amp; trải nghiệm Thanh Wind
+        </h2>
+
+        <p
+          id="tw-cookie-desc"
+          class="tw-cookie-desc"
+          data-i18n="cookie.desc"
+        >
+          Cookie của chúng tôi được sử dụng nhằm ghi nhận các thiết lập cần
+          thiết để website hoạt động ổn định và hỗ trợ trải nghiệm tham khảo
+          công nghệ thuận tiện hơn.
+        </p>
+
+        <h3 class="tw-cookie-list-title" data-i18n="cookie.listTitle">
+          Danh sách Cookies
+        </h3>
+
+        <p class="tw-cookie-note" data-i18n="cookie.note">
+          Việc từ chối một số loại cookie sẽ có thể ảnh hưởng đến hoạt động của
+          một số chức năng trên website.
+        </p>
+
+        <div class="tw-cookie-options">
+          <div class="tw-cookie-row">
+            <span class="tw-cookie-row-text" data-i18n="cookie.prefLabel">
+              Ghi nhớ cài đặt và tùy chọn cá nhân
+            </span>
+            <button
+              id="tw-cookie-toggle-preferences"
+              type="button"
+              role="switch"
+              aria-checked="true"
+              data-cookie-key="preferences"
+              data-i18n-aria-label="cookie.prefLabel"
+              class="tw-cookie-switch"
+            >
+              <span class="tw-cookie-switch-thumb"></span>
+            </button>
+          </div>
+
+          <div class="tw-cookie-row">
+            <span class="tw-cookie-row-text" data-i18n="cookie.analyticsLabel">
+              Nâng cao chất lượng dịch vụ và cá nhân hóa trải nghiệm, gồm phân
+              tích lượt truy cập và ghi nhận hành vi xem sản phẩm vào tài khoản
+              bạn đã đăng nhập
+            </span>
+            <button
+              id="tw-cookie-toggle-analytics"
+              type="button"
+              role="switch"
+              aria-checked="true"
+              data-cookie-key="analytics"
+              data-i18n-aria-label="cookie.analyticsLabel"
+              class="tw-cookie-switch"
+            >
+              <span class="tw-cookie-switch-thumb"></span>
+            </button>
+          </div>
+
+          <div class="tw-cookie-row">
+            <span class="tw-cookie-row-text" data-i18n="cookie.marketingLabel">
+              Cung cấp thông tin sản phẩm, dịch vụ, ưu đãi công nghệ phù hợp với
+              sở thích của bạn
+            </span>
+            <button
+              id="tw-cookie-toggle-marketing"
+              type="button"
+              role="switch"
+              aria-checked="true"
+              data-cookie-key="marketing"
+              data-i18n-aria-label="cookie.marketingLabel"
+              class="tw-cookie-switch"
+            >
+              <span class="tw-cookie-switch-thumb"></span>
+            </button>
+          </div>
+        </div>
+
+        <p class="tw-cookie-policy-line">
+          <span data-i18n="cookie.learnMorePrefix">Tìm hiểu thêm tại</span>
+          <a
+            href="./privacy-policy.html"
+            class="tw-cookie-policy-link"
+            data-i18n="cookie.learnMoreLink"
+            >Chính sách thu thập và xử lý dữ liệu cá nhân.</a
+          >
+        </p>
+
+        <div class="tw-cookie-actions">
+          <button
+            id="tw-cookie-reject-btn"
+            type="button"
+            class="tw-cookie-btn tw-cookie-btn--reject"
+            data-i18n="cookie.reject"
+          >
+            Từ chối
+          </button>
+          <button
+            id="tw-cookie-accept-btn"
+            type="button"
+            class="tw-cookie-btn tw-cookie-btn--accept"
+            data-i18n="cookie.acceptAll"
+          >
+            Đồng ý tất cả
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/security.js?v=16"></script>
+    <script src="js/app.js?v=16"></script>
+    <script src="js/liquid-glass.js?v=16"></script>
+    <script src="js/legal-pages.js?v=16"></script>
 
     <!-- Popup Thông báo khi bấm vào tên / logo hãng điện thoại -->
     <div

@@ -7113,5 +7113,477 @@
         "hex": "#BAE6FD"
       }
     ]
+  },
+  {
+    "id": "asus-rog-phone-9-pro",
+    "name": "Asus ROG Phone 9 Pro",
+    "brand": "ROG Phone",
+    "series": "ROG Phone 9 Series",
+    "badge": "Màn hình 185 Hz",
+    "image": "assets/images/phones/rogphone/asus-rog-phone-9-pro-1.png",
+    "highlights": [
+      "6.78 inch LTPO AMOLED 185 Hz, AniMe Vision",
+      "Snapdragon 8 Elite (3 nm), pin 5800 mAh"
+    ],
+    "rating": 5,
+    "sold": "1,1k",
+    "variants": [
+      {
+        "storage": "512 GB",
+        "price": 27990000,
+        "oldPrice": 29990000,
+        "discount": "-7%"
+      },
+      {
+        "storage": "1 TB",
+        "price": 32990000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "6.78 inch LTPO AMOLED 185 Hz, 2500 nits, Gorilla Glass Victus 2",
+      "camera": "50 MP (Gimbal OIS) + 32 MP (Tele 3x) + 13 MP (siêu rộng), Selfie 32 MP",
+      "chip": "Qualcomm Snapdragon 8 Elite (3 nm), RAM 16 GB / 24 GB",
+      "battery": "5800 mAh, sạc nhanh 65 W + sạc không dây 15 W",
+      "os": "Android 15, ROG UI",
+      "chipset": "Qualcomm Snapdragon 8 Elite (3 nm)",
+      "cpu": "8 nhân (2×4.32 GHz Oryon V2 + 6×3.53 GHz Oryon V2)",
+      "gpu": "Adreno 830",
+      "ram": "16 GB / 24 GB LPDDR5X",
+      "storage": "512 GB / 1 TB UFS 4.0",
+      "sdCard": "Không hỗ trợ",
+      "rearCamera": [
+        "Chính 50 MP, Gimbal OIS",
+        "Tele 32 MP, zoom quang 3x, OIS",
+        "Góc siêu rộng 13 MP"
+      ],
+      "frontCamera": "32 MP",
+      "screenTech": "LTPO AMOLED, HDR10+, 2500 nits (peak)",
+      "screenResolution": "1080 × 2400 pixels",
+      "screenSize": "6.78 inch",
+      "refreshRate": "185 Hz",
+      "screenGlass": "Corning Gorilla Glass Victus 2",
+      "batteryCapacity": "5800 mAh",
+      "chargingPort": "USB Type-C (2 cổng), OTG",
+      "chargingTech": [
+        "Sạc nhanh có dây 65 W",
+        "Sạc không dây 15 W (Qi)"
+      ],
+      "waterResistance": "IP68",
+      "specialFeatures": "AirTriggers, LED ma trận AniMe Vision, jack 3.5 mm",
+      "network": "Hỗ trợ 5G"
+    },
+    "colors": [
+      {
+        "name": "Đen Phantom",
+        "hex": "#1B1E24",
+        "image": "assets/images/phones/rogphone/asus-rog-phone-9-pro-1.png"
+      }
+    ]
+  },
+  {
+    "id": "asus-rog-phone-9-5g",
+    "name": "Asus ROG Phone 9 5G",
+    "brand": "ROG Phone",
+    "series": "ROG Phone 9 Series",
+    "badge": "Màn hình 185 Hz",
+    "image": "assets/images/phones/rogphone/asus-rog-phone-9.png",
+    "highlights": [
+      "6.78 inch LTPO AMOLED 185 Hz, IP68",
+      "Snapdragon 8 Elite (3 nm), pin 5800 mAh"
+    ],
+    "rating": 4.9,
+    "sold": "980",
+    "variants": [
+      {
+        "storage": "256 GB",
+        "price": 17390000,
+        "oldPrice": 18990000,
+        "discount": "-8%"
+      },
+      {
+        "storage": "512 GB",
+        "price": 19990000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "6.78 inch LTPO AMOLED 185 Hz, 2500 nits",
+      "camera": "50 MP (Gimbal OIS) + 13 MP (siêu rộng) + 5 MP (macro), Selfie 32 MP",
+      "chip": "Qualcomm Snapdragon 8 Elite (3 nm), RAM 12 GB / 16 GB",
+      "battery": "5800 mAh, sạc nhanh 65 W",
+      "os": "Android 15, ROG UI",
+      "chipset": "Qualcomm Snapdragon 8 Elite (3 nm)",
+      "cpu": "8 nhân (2×4.32 GHz Oryon V2 + 6×3.53 GHz Oryon V2)",
+      "gpu": "Adreno 830",
+      "ram": "12 GB / 16 GB LPDDR5X",
+      "storage": "256 GB / 512 GB UFS 4.0",
+      "sdCard": "Không hỗ trợ",
+      "rearCamera": [
+        "Chính 50 MP, Gimbal OIS",
+        "Góc siêu rộng 13 MP",
+        "Macro 5 MP"
+      ],
+      "frontCamera": "32 MP",
+      "screenTech": "LTPO AMOLED, HDR10+, 2500 nits (peak)",
+      "screenResolution": "1080 × 2400 pixels",
+      "screenSize": "6.78 inch",
+      "refreshRate": "185 Hz",
+      "screenGlass": "Corning Gorilla Glass Victus 2",
+      "batteryCapacity": "5800 mAh",
+      "chargingPort": "USB Type-C (2 cổng), OTG",
+      "chargingTech": [
+        "Sạc nhanh có dây 65 W",
+        "Sạc không dây 15 W (Qi)"
+      ],
+      "waterResistance": "IP68",
+      "specialFeatures": "AirTriggers, loa kép stereo, jack 3.5 mm",
+      "network": "Hỗ trợ 5G"
+    },
+    "colors": [
+      {
+        "name": "Đen Phantom",
+        "hex": "#1E2228",
+        "image": "assets/images/phones/rogphone/asus-rog-phone-9.png"
+      }
+    ]
+  },
+  {
+    "id": "asus-rog-phone-8",
+    "name": "Asus ROG Phone 8",
+    "brand": "ROG Phone",
+    "series": "ROG Phone 8 Series",
+    "badge": "Gaming Flagship",
+    "image": "assets/images/phones/rogphone/rogphone-8.jpg",
+    "highlights": [
+      "6.78 inch LTPO AMOLED 165 Hz, IP68",
+      "Snapdragon 8 Gen 3 (4 nm), pin 5500 mAh"
+    ],
+    "rating": 4.9,
+    "sold": "1,4k",
+    "variants": [
+      {
+        "storage": "256 GB",
+        "price": 16990000,
+        "oldPrice": 18490000,
+        "discount": "-8%"
+      },
+      {
+        "storage": "512 GB",
+        "price": 18990000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "6.78 inch LTPO AMOLED 165 Hz, 2500 nits",
+      "camera": "50 MP (IMX890 Gimbal OIS) + 32 MP (Tele 3x) + 13 MP (siêu rộng), Selfie 32 MP",
+      "chip": "Qualcomm Snapdragon 8 Gen 3 (4 nm), RAM 12 GB / 16 GB",
+      "battery": "5500 mAh, sạc nhanh 65 W",
+      "os": "Android 14, ROG UI",
+      "chipset": "Qualcomm Snapdragon 8 Gen 3 (4 nm)",
+      "cpu": "8 nhân (1×3.3 GHz + 3×3.2 GHz + 2×3.0 GHz + 2×2.3 GHz)",
+      "gpu": "Adreno 750",
+      "ram": "12 GB / 16 GB LPDDR5X",
+      "storage": "256 GB / 512 GB UFS 4.0",
+      "sdCard": "Không hỗ trợ",
+      "rearCamera": [
+        "Chính 50 MP Sony IMX890, Gimbal OIS",
+        "Tele 32 MP, zoom quang 3x, OIS",
+        "Góc siêu rộng 13 MP"
+      ],
+      "frontCamera": "32 MP",
+      "screenTech": "LTPO AMOLED, HDR10+, 2500 nits (peak)",
+      "screenResolution": "1080 × 2400 pixels",
+      "screenSize": "6.78 inch",
+      "refreshRate": "165 Hz",
+      "screenGlass": "Corning Gorilla Glass Victus 2",
+      "batteryCapacity": "5500 mAh",
+      "chargingPort": "USB Type-C (2 cổng), OTG",
+      "chargingTech": [
+        "Sạc nhanh có dây 65 W",
+        "Sạc không dây 15 W"
+      ],
+      "waterResistance": "IP68",
+      "specialFeatures": "AirTriggers, LED Aura RGB, jack 3.5 mm",
+      "network": "Hỗ trợ 5G"
+    },
+    "colors": [
+      {
+        "name": "Xám Titan",
+        "hex": "#6B7280",
+        "image": "assets/images/phones/rogphone/rogphone-8.jpg"
+      },
+      {
+        "name": "Bạc",
+        "hex": "#DCE2EC",
+        "image": "assets/images/phones/rogphone/thuml.jpg"
+      }
+    ]
+  },
+  {
+    "id": "asus-rog-phone-6-pro",
+    "name": "Asus ROG Phone 6 Pro",
+    "brand": "ROG Phone",
+    "series": "ROG Phone 6 Series",
+    "badge": "Màn hình phụ ROG Vision",
+    "image": "assets/images/phones/rogphone/thuml-4.jpg",
+    "highlights": [
+      "6.78 inch AMOLED 165 Hz, màn hình phụ sau",
+      "Snapdragon 8+ Gen 1 (4 nm), pin 6000 mAh"
+    ],
+    "rating": 4.8,
+    "sold": "2,1k",
+    "variants": [
+      {
+        "storage": "256 GB",
+        "price": 8590000,
+        "oldPrice": 9990000,
+        "discount": "-14%"
+      },
+      {
+        "storage": "512 GB",
+        "price": 10290000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "6.78 inch AMOLED 165 Hz, HDR10+, Gorilla Glass Victus",
+      "camera": "50 MP (Sony IMX766) + 13 MP (siêu rộng) + 5 MP (macro), Selfie 12 MP",
+      "chip": "Qualcomm Snapdragon 8+ Gen 1 (4 nm), RAM 12 GB / 18 GB",
+      "battery": "6000 mAh, sạc nhanh 65 W",
+      "os": "Android 12 (nâng cấp ROG UI)",
+      "chipset": "Qualcomm Snapdragon 8+ Gen 1 (4 nm)",
+      "cpu": "8 nhân (1×3.19 GHz + 3×2.75 GHz + 4×1.80 GHz)",
+      "gpu": "Adreno 730",
+      "ram": "12 GB / 18 GB LPDDR5",
+      "storage": "256 GB / 512 GB UFS 3.1",
+      "sdCard": "Không hỗ trợ",
+      "rearCamera": [
+        "Chính 50 MP Sony IMX766",
+        "Góc siêu rộng 13 MP",
+        "Macro 5 MP"
+      ],
+      "frontCamera": "12 MP",
+      "screenTech": "AMOLED, 1 tỷ màu, HDR10+",
+      "screenResolution": "1080 × 2448 pixels",
+      "screenSize": "6.78 inch",
+      "refreshRate": "165 Hz",
+      "screenGlass": "Corning Gorilla Glass Victus",
+      "batteryCapacity": "6000 mAh",
+      "chargingPort": "USB Type-C (2 cổng), OTG",
+      "chargingTech": [
+        "Sạc nhanh có dây 65 W"
+      ],
+      "waterResistance": "IPX4",
+      "specialFeatures": "Màn hình phụ màu ROG Vision, AirTrigger 6, jack 3.5 mm",
+      "network": "Hỗ trợ 5G"
+    },
+    "colors": [
+      {
+        "name": "Trắng Storm",
+        "hex": "#F1F5F9",
+        "image": "assets/images/phones/rogphone/thuml-4.jpg"
+      }
+    ]
+  },
+  {
+    "id": "asus-rog-phone-5-ultimate",
+    "name": "Asus ROG Phone 5 Ultimate",
+    "brand": "ROG Phone",
+    "series": "ROG Phone 5 Series",
+    "badge": "Bản giới hạn ROG Vision",
+    "image": "assets/images/phones/rogphone/thuml-11.jpg",
+    "highlights": [
+      "6.78 inch AMOLED 144 Hz, màn hình phụ đơn sắc",
+      "Snapdragon 888 (5 nm), pin 6000 mAh"
+    ],
+    "rating": 4.8,
+    "sold": "640",
+    "variants": [
+      {
+        "storage": "512 GB",
+        "price": 10490000,
+        "oldPrice": 12490000,
+        "discount": "-16%"
+      }
+    ],
+    "specs": {
+      "screen": "6.78 inch AMOLED 144 Hz, HDR10+, Gorilla Glass Victus",
+      "camera": "64 MP + 13 MP (siêu rộng) + 5 MP (macro), Selfie 24 MP",
+      "chip": "Qualcomm Snapdragon 888 (5 nm), RAM 18 GB LPDDR5",
+      "battery": "6000 mAh, sạc nhanh 65 W",
+      "os": "Android 11 (nâng cấp ROG UI)",
+      "chipset": "Qualcomm Snapdragon 888 (5 nm)",
+      "cpu": "8 nhân (1×2.84 GHz + 3×2.42 GHz + 4×1.80 GHz)",
+      "gpu": "Adreno 660",
+      "ram": "18 GB LPDDR5",
+      "storage": "512 GB UFS 3.1",
+      "sdCard": "Không hỗ trợ",
+      "rearCamera": [
+        "Chính 64 MP",
+        "Góc siêu rộng 13 MP",
+        "Macro 5 MP"
+      ],
+      "frontCamera": "24 MP",
+      "screenTech": "AMOLED, 1 tỷ màu, HDR10+",
+      "screenResolution": "1080 × 2448 pixels",
+      "screenSize": "6.78 inch",
+      "refreshRate": "144 Hz",
+      "screenGlass": "Corning Gorilla Glass Victus",
+      "batteryCapacity": "6000 mAh",
+      "chargingPort": "USB Type-C (2 cổng), OTG",
+      "chargingTech": [
+        "Sạc nhanh có dây 65 W"
+      ],
+      "specialFeatures": "Màn hình phụ ROG Vision đơn sắc, AirTrigger 5, jack 3.5 mm",
+      "network": "Hỗ trợ 5G"
+    },
+    "colors": [
+      {
+        "name": "Trắng Mờ",
+        "hex": "#E5E7EB",
+        "image": "assets/images/phones/rogphone/thuml-11.jpg"
+      }
+    ]
+  },
+  {
+    "id": "asus-rog-phone-5",
+    "name": "Asus ROG Phone 5",
+    "brand": "ROG Phone",
+    "series": "ROG Phone 5 Series",
+    "badge": "Snapdragon 888",
+    "image": "assets/images/phones/rogphone/og-phone-5-den.jpg",
+    "highlights": [
+      "6.78 inch AMOLED 144 Hz, HDR10+",
+      "Snapdragon 888 (5 nm), pin 6000 mAh"
+    ],
+    "rating": 4.8,
+    "sold": "3,2k",
+    "variants": [
+      {
+        "storage": "128 GB",
+        "price": 8990000,
+        "oldPrice": 10490000,
+        "discount": "-14%"
+      },
+      {
+        "storage": "256 GB",
+        "price": 9990000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "6.78 inch AMOLED 144 Hz, HDR10+",
+      "camera": "64 MP + 13 MP (siêu rộng) + 5 MP (macro), Selfie 24 MP",
+      "chip": "Qualcomm Snapdragon 888 (5 nm), RAM 8 GB / 12 GB / 16 GB",
+      "battery": "6000 mAh, sạc nhanh 65 W",
+      "os": "Android 11 (nâng cấp ROG UI)",
+      "chipset": "Qualcomm Snapdragon 888 (5 nm)",
+      "cpu": "8 nhân (1×2.84 GHz + 3×2.42 GHz + 4×1.80 GHz)",
+      "gpu": "Adreno 660",
+      "ram": "8 GB / 12 GB / 16 GB LPDDR5",
+      "storage": "128 GB / 256 GB UFS 3.1",
+      "sdCard": "Không hỗ trợ",
+      "rearCamera": [
+        "Chính 64 MP",
+        "Góc siêu rộng 13 MP",
+        "Macro 5 MP"
+      ],
+      "frontCamera": "24 MP",
+      "screenTech": "AMOLED, 1 tỷ màu, HDR10+",
+      "screenResolution": "1080 × 2448 pixels",
+      "screenSize": "6.78 inch",
+      "refreshRate": "144 Hz",
+      "screenGlass": "Corning Gorilla Glass Victus",
+      "batteryCapacity": "6000 mAh",
+      "chargingPort": "USB Type-C (2 cổng), OTG",
+      "chargingTech": [
+        "Sạc nhanh có dây 65 W"
+      ],
+      "specialFeatures": "AirTrigger 5, jack 3.5 mm, loa kép mặt trước",
+      "network": "Hỗ trợ 5G"
+    },
+    "colors": [
+      {
+        "name": "Đen",
+        "hex": "#1F2124",
+        "image": "assets/images/phones/rogphone/og-phone-5-den.jpg"
+      },
+      {
+        "name": "Trắng Storm",
+        "hex": "#F1F5F9",
+        "image": "assets/images/phones/rogphone/thuml(1).jpg"
+      }
+    ]
+  },
+  {
+    "id": "asus-rog-phone-3",
+    "name": "Asus ROG Phone 3",
+    "brand": "ROG Phone",
+    "series": "ROG Phone 3 Series",
+    "badge": "Snapdragon 865+",
+    "image": "assets/images/phones/rogphone/rog-phone-3-thuml.jpg",
+    "highlights": [
+      "6.59 inch AMOLED 144 Hz, HDR10+",
+      "Snapdragon 865+ (5 nm), pin 6000 mAh"
+    ],
+    "rating": 4.7,
+    "sold": "4,5k",
+    "variants": [
+      {
+        "storage": "128 GB",
+        "price": 6490000,
+        "oldPrice": 7490000,
+        "discount": "-13%"
+      },
+      {
+        "storage": "256 GB",
+        "price": 7290000,
+        "discount": ""
+      },
+      {
+        "storage": "512 GB",
+        "price": 8190000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "6.59 inch AMOLED 144 Hz, HDR10+",
+      "camera": "64 MP + 13 MP (siêu rộng) + 5 MP (macro), Selfie 24 MP",
+      "chip": "Qualcomm Snapdragon 865+ (5 nm), RAM 12 GB / 16 GB",
+      "battery": "6000 mAh, sạc nhanh 30 W",
+      "os": "Android 10 (nâng cấp ROG UI)",
+      "chipset": "Qualcomm Snapdragon 865+ (5 nm)",
+      "cpu": "8 nhân (1×3.1 GHz + 3×2.42 GHz + 4×1.8 GHz)",
+      "gpu": "Adreno 650",
+      "ram": "12 GB / 16 GB LPDDR5",
+      "storage": "128 GB / 256 GB / 512 GB UFS 3.1",
+      "sdCard": "Không hỗ trợ",
+      "rearCamera": [
+        "Chính 64 MP",
+        "Góc siêu rộng 13 MP",
+        "Macro 5 MP"
+      ],
+      "frontCamera": "24 MP",
+      "screenTech": "AMOLED, 1 tỷ màu, HDR10+",
+      "screenResolution": "1080 × 2340 pixels",
+      "screenSize": "6.59 inch",
+      "refreshRate": "144 Hz",
+      "screenGlass": "Corning Gorilla Glass 6",
+      "batteryCapacity": "6000 mAh",
+      "chargingPort": "USB Type-C (2 cổng), OTG",
+      "chargingTech": [
+        "Sạc nhanh có dây 30 W"
+      ],
+      "specialFeatures": "AirTrigger 3, loa kép mặt trước",
+      "network": "Hỗ trợ 5G"
+    },
+    "colors": [
+      {
+        "name": "Đen",
+        "hex": "#181A1F",
+        "image": "assets/images/phones/rogphone/rog-phone-3-thuml.jpg"
+      }
+    ]
   }
 ]

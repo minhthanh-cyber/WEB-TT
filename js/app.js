@@ -76,6 +76,7 @@ const TRANSLATIONS = {
     "brands.oppo": "OPPO",
     "brands.google": "Google Pixel",
     "brands.oneplus": "OnePlus",
+    "brands.rogphone": "ROG Phone",
     "pages.generic": "Thông tin",
     "theme.toggle": "Chuyển giao diện sáng hoặc tối",
     "theme.toDark": "Chuyển sang giao diện tối",
@@ -230,7 +231,20 @@ const TRANSLATIONS = {
     "footer.privacy": "CHÍNH SÁCH BẢO MẬT",
     "footer.terms": "ĐIỀU KHOẢN SỬ DỤNG",
     "footer.cookies": "CHÍNH SÁCH COOKIE",
+    "footer.cookieSettings": "TÙY CHỌN COOKIE",
     "footer.backToTop": "Cuộn lên đầu trang",
+    "cookie.title": "🍪 Cookie & trải nghiệm Thanh Wind",
+    "cookie.desc": "Cookie của chúng tôi được sử dụng nhằm ghi nhận các thiết lập cần thiết để website hoạt động ổn định và hỗ trợ trải nghiệm tham khảo công nghệ thuận tiện hơn.",
+    "cookie.listTitle": "Danh sách Cookies",
+    "cookie.note": "Việc từ chối một số loại cookie sẽ có thể ảnh hưởng đến hoạt động của một số chức năng trên website.",
+    "cookie.prefLabel": "Ghi nhớ cài đặt và tùy chọn cá nhân",
+    "cookie.analyticsLabel": "Nâng cao chất lượng dịch vụ và cá nhân hóa trải nghiệm, gồm phân tích lượt truy cập và ghi nhận hành vi xem sản phẩm vào tài khoản bạn đã đăng nhập",
+    "cookie.marketingLabel": "Cung cấp thông tin sản phẩm, dịch vụ, ưu đãi công nghệ phù hợp với sở thích của bạn",
+    "cookie.learnMorePrefix": "Tìm hiểu thêm tại",
+    "cookie.learnMoreLink": "Chính sách thu thập và xử lý dữ liệu cá nhân.",
+    "cookie.reject": "Từ chối",
+    "cookie.acceptAll": "Đồng ý tất cả",
+    "cookie.close": "Đóng",
   },
   en: {
     "brand.homeLabel": "Go to Thanh Wind home",
@@ -270,6 +284,7 @@ const TRANSLATIONS = {
     "brands.oppo": "OPPO",
     "brands.google": "Google Pixel",
     "brands.oneplus": "OnePlus",
+    "brands.rogphone": "ROG Phone",
     "pages.generic": "Information",
     "theme.toggle": "Toggle light or dark mode",
     "theme.toDark": "Switch to dark mode",
@@ -424,7 +439,20 @@ const TRANSLATIONS = {
     "footer.privacy": "PRIVACY POLICY",
     "footer.terms": "TERMS OF USE",
     "footer.cookies": "COOKIE POLICY",
+    "footer.cookieSettings": "COOKIE PREFERENCES",
     "footer.backToTop": "Back to top",
+    "cookie.title": "🍪 Cookies & Thanh Wind Experience",
+    "cookie.desc": "Our cookies help remember essential settings so the website runs reliably and provide a smoother technology reference experience.",
+    "cookie.listTitle": "Cookie List",
+    "cookie.note": "Declining certain types of cookies may affect the functionality of some features on this website.",
+    "cookie.prefLabel": "Remember personal settings and preferences",
+    "cookie.analyticsLabel": "Improve service quality and personalize your experience, including visit analytics and recording product views for your signed-in account",
+    "cookie.marketingLabel": "Provide relevant product updates, services, and technology offers tailored to your interests",
+    "cookie.learnMorePrefix": "Learn more in our",
+    "cookie.learnMoreLink": "Personal Data Collection and Processing Policy.",
+    "cookie.reject": "Decline",
+    "cookie.acceptAll": "Accept all",
+    "cookie.close": "Close",
   },
   zh: {
     "brand.homeLabel": "返回 Thanh Wind 首页",
@@ -464,6 +492,7 @@ const TRANSLATIONS = {
     "brands.oppo": "OPPO",
     "brands.google": "Google Pixel",
     "brands.oneplus": "OnePlus",
+    "brands.rogphone": "ROG Phone",
     "pages.generic": "信息",
     "theme.toggle": "切换浅色或深色模式",
     "theme.toDark": "切换到深色模式",
@@ -618,7 +647,20 @@ const TRANSLATIONS = {
     "footer.privacy": "隐私政策",
     "footer.terms": "使用条款",
     "footer.cookies": "网站数据使用政策",
+    "footer.cookieSettings": "COOKIE 偏好设置",
     "footer.backToTop": "返回顶部",
+    "cookie.title": "🍪 Cookie 与 Thanh Wind 体验",
+    "cookie.desc": "我们使用 Cookie 记录必要设置，确保网站稳定运行，并为您提供更便捷的科技产品浏览体验。",
+    "cookie.listTitle": "Cookie 列表",
+    "cookie.note": "拒绝某些类型的 Cookie 可能会影响网站部分功能的正常使用。",
+    "cookie.prefLabel": "记住个人设置与偏好选项",
+    "cookie.analyticsLabel": "提升服务质量并实现个性化体验，包括访问分析以及在您已登录账号中记录产品浏览行为",
+    "cookie.marketingLabel": "根据您的兴趣推荐相关产品信息、服务与科技优惠资讯",
+    "cookie.learnMorePrefix": "详情请参阅",
+    "cookie.learnMoreLink": "个人数据收集与处理政策。",
+    "cookie.reject": "拒绝",
+    "cookie.acceptAll": "全部同意",
+    "cookie.close": "关闭",
   },
 };
 
@@ -2354,6 +2396,7 @@ function syncOverlayScrollLock() {
     "news-modal",
     "phones-notice-modal",
     "pwa-install-guide-modal",
+    "webtt-cookie-modal",
   ];
   const anyOpen = overlayIds.some((id) => {
     const el = document.getElementById(id);
@@ -2652,7 +2695,7 @@ function initLanguageControl() {
   });
 }
 
-// 7 hãng hiển thị trên bộ lọc theo đúng thứ tự
+// 8 hãng hiển thị trên bộ lọc theo đúng thứ tự
 const ALLOWED_BRANDS = [
   "Apple",
   "Samsung",
@@ -2661,9 +2704,10 @@ const ALLOWED_BRANDS = [
   "OPPO",
   "Google",
   "OnePlus",
+  "ROG Phone",
 ];
 
-// Chuẩn hóa tên hãng (hỗ trợ cả "iPhone" lẫn "Apple", "Google Pixel" lẫn "Google")
+// Chuẩn hóa tên hãng (hỗ trợ cả "iPhone" lẫn "Apple", "Google Pixel" lẫn "Google", "ASUS ROG" lẫn "ROG Phone")
 function normalizeBrand(brand) {
   const b = String(brand || "")
     .trim()
@@ -2675,6 +2719,15 @@ function normalizeBrand(brand) {
   if (b === "oppo") return "OPPO";
   if (b === "google" || b === "google pixel" || b === "pixel") return "Google";
   if (b === "oneplus" || b === "one plus" || b === "1+") return "OnePlus";
+  if (
+    b === "rog phone" ||
+    b === "rogphone" ||
+    b === "rog" ||
+    b === "asus" ||
+    b === "asus rog"
+  ) {
+    return "ROG Phone";
+  }
   return "";
 }
 
@@ -2692,7 +2745,7 @@ const fallbackPhoneSvg =
   </svg>
 `);
 
-// Logo 7 hãng điện thoại (nhỏ gọn đều hàng, bỏ chữ & số thừa bên ngoài nút hãng)
+// Logo 8 hãng điện thoại (nhỏ gọn đều hàng, bỏ chữ & số thừa bên ngoài nút hãng)
 const BRAND_LOGO_IMAGES = {
   Apple: "assets/brands/apple-iphone.png",
   Samsung: "assets/brands/samsung.png",
@@ -2701,6 +2754,7 @@ const BRAND_LOGO_IMAGES = {
   OPPO: "assets/brands/oppo.png",
   Google: "assets/brands/google-pixel.webp",
   OnePlus: "assets/brands/one-plus.jpg",
+  "ROG Phone": "assets/brands/rogphone.jpg",
 };
 
 const BRAND_FALLBACK_SVGS = {
@@ -2712,6 +2766,7 @@ const BRAND_FALLBACK_SVGS = {
   OPPO: `<svg class="h-3.5 w-auto max-w-[48px] shrink-0" viewBox="0 0 56 20" fill="none"><text x="28" y="14" text-anchor="middle" fill="currentColor" font-size="11" font-weight="800" letter-spacing="1.2">OPPO</text></svg>`,
   Google: `<svg class="h-3.5 w-auto max-w-[58px] shrink-0" viewBox="0 0 72 20" fill="none"><text x="36" y="14" text-anchor="middle" fill="currentColor" font-size="11" font-weight="800">Pixel</text></svg>`,
   OnePlus: `<svg class="h-3.5 w-auto max-w-[58px] shrink-0" viewBox="0 0 76 20" fill="none"><text x="38" y="14" text-anchor="middle" fill="currentColor" font-size="10" font-weight="800" letter-spacing="0.8">ONEPLUS</text></svg>`,
+  "ROG Phone": `<svg class="h-3.5 w-auto max-w-[58px] shrink-0" viewBox="0 0 76 20" fill="none"><text x="38" y="14" text-anchor="middle" fill="currentColor" font-size="10" font-weight="800" letter-spacing="0.9">ROG</text></svg>`,
 };
 
 const BRAND_LOGOS = Object.fromEntries(
@@ -2743,6 +2798,7 @@ function getBrandDisplayName(brand) {
     OPPO: "brands.oppo",
     Google: "brands.google",
     OnePlus: "brands.oneplus",
+    "ROG Phone": "brands.rogphone",
   }[norm];
   if (translationKey) return t(translationKey);
   return norm || brand;
@@ -2803,6 +2859,7 @@ function getBrandSearchAliases(brand) {
     OPPO: ["oppo"],
     Google: ["google", "pixel", "google pixel"],
     OnePlus: ["oneplus", "one plus", "1+", "ace", "nord", "turbo"],
+    "ROG Phone": ["rog phone", "rogphone", "rog", "asus", "asus rog", "gaming"],
   }[normalizedBrand] || [];
 
   return [...new Set(
@@ -2938,6 +2995,7 @@ const SEARCH_QUICK_LINKS = [
     },
   },
   { brand: "OnePlus", label: { vi: "OnePlus", en: "OnePlus", zh: "OnePlus" } },
+  { brand: "ROG Phone", label: { vi: "ROG Phone", en: "ROG Phone", zh: "ROG Phone" } },
 ];
 
 function renderSearchSuggestions(query = "") {
@@ -6190,6 +6248,165 @@ function registerPwaServiceWorker() {
 }
 
 // ============================================================
+// POPUP CHÍNH SÁCH COOKIE & TRẢI NGHIỆM THANH WIND (LIQUID GLASS)
+// ============================================================
+const WEBTT_COOKIE_KEY = "webtt_cookie_consent";
+const DEFAULT_COOKIE_PREFS = {
+  preferences: true,
+  analytics: true,
+  marketing: true,
+};
+
+function readWebttCookieConsent() {
+  try {
+    const raw = localStorage.getItem(WEBTT_COOKIE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== "object") return null;
+    return {
+      preferences: Boolean(parsed.preferences),
+      analytics: Boolean(parsed.analytics),
+      marketing: Boolean(parsed.marketing),
+      decision: typeof parsed.decision === "string" ? parsed.decision : "custom",
+    };
+  } catch (_) {
+    return null;
+  }
+}
+
+function saveWebttCookieConsent(prefs, decision = "custom") {
+  const payload = {
+    preferences: Boolean(prefs.preferences),
+    analytics: Boolean(prefs.analytics),
+    marketing: Boolean(prefs.marketing),
+    decision,
+    updatedAt: new Date().toISOString(),
+  };
+  try {
+    localStorage.setItem(WEBTT_COOKIE_KEY, JSON.stringify(payload));
+  } catch (_) {}
+  return payload;
+}
+
+function initWebttCookieModal() {
+  const modal = document.getElementById("webtt-cookie-modal");
+  if (!modal) return;
+
+  const closeBtn = document.getElementById("tw-cookie-close-btn");
+  const rejectBtn = document.getElementById("tw-cookie-reject-btn");
+  const acceptBtn = document.getElementById("tw-cookie-accept-btn");
+  const switches = Array.from(modal.querySelectorAll("[data-cookie-key]"));
+
+  let state = readWebttCookieConsent() || { ...DEFAULT_COOKIE_PREFS };
+  let closeTimer = null;
+
+  const syncSwitches = () => {
+    switches.forEach((btn) => {
+      const key = btn.dataset.cookieKey;
+      const on = Boolean(state[key]);
+      btn.setAttribute("aria-checked", on ? "true" : "false");
+    });
+  };
+
+  const openModal = () => {
+    if (closeTimer) {
+      window.clearTimeout(closeTimer);
+      closeTimer = null;
+    }
+    const saved = readWebttCookieConsent();
+    state = saved
+      ? {
+          preferences: saved.preferences,
+          analytics: saved.analytics,
+          marketing: saved.marketing,
+        }
+      : { ...DEFAULT_COOKIE_PREFS };
+    syncSwitches();
+    modal.classList.remove("hidden");
+    modal.setAttribute("aria-hidden", "false");
+    syncOverlayScrollLock();
+    syncBackgroundEffectsPause();
+    window.requestAnimationFrame(() => {
+      if (!modal.classList.contains("hidden")) {
+        modal.classList.add("is-open");
+      }
+    });
+  };
+
+  const closeModal = () => {
+    if (modal.classList.contains("hidden")) return;
+    modal.classList.remove("is-open");
+    modal.setAttribute("aria-hidden", "true");
+    if (closeTimer) window.clearTimeout(closeTimer);
+    const delay = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ? 0
+      : 220;
+    closeTimer = window.setTimeout(() => {
+      modal.classList.add("hidden");
+      closeTimer = null;
+      syncOverlayScrollLock();
+      syncBackgroundEffectsPause();
+    }, delay);
+  };
+
+  switches.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const key = btn.dataset.cookieKey;
+      state[key] = !state[key];
+      syncSwitches();
+    });
+  });
+
+  rejectBtn?.addEventListener("click", () => {
+    state = { preferences: false, analytics: false, marketing: false };
+    syncSwitches();
+    saveWebttCookieConsent(state, "rejected");
+    closeModal();
+  });
+
+  acceptBtn?.addEventListener("click", () => {
+    state = { preferences: true, analytics: true, marketing: true };
+    syncSwitches();
+    saveWebttCookieConsent(state, "accepted_all");
+    closeModal();
+  });
+
+  closeBtn?.addEventListener("click", () => {
+    saveWebttCookieConsent(state, "custom");
+    closeModal();
+  });
+
+  modal.addEventListener("click", (event) => {
+    if (event.target === modal) {
+      saveWebttCookieConsent(state, "custom");
+      closeModal();
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !modal.classList.contains("hidden")) {
+      saveWebttCookieConsent(state, "custom");
+      closeModal();
+    }
+  });
+
+  document.addEventListener("click", (event) => {
+    const trigger =
+      event.target instanceof Element
+        ? event.target.closest("[data-open-webtt-cookie]")
+        : null;
+    if (!trigger) return;
+    event.preventDefault();
+    closeTransientLayers();
+    openModal();
+  });
+
+  // Hiển thị tự động mỗi lần mở website (lần tải trang mới)
+  syncSwitches();
+  window.setTimeout(openModal, 260);
+}
+
+// ============================================================
 // 6. KHỞI TẠO ỨNG DỤNG
 // ============================================================
 async function initApp() {
@@ -6197,6 +6414,7 @@ async function initApp() {
   initTheme();
   initHeaderControls();
   initPwaInstallControls();
+  initWebttCookieModal();
   registerPwaServiceWorker();
   const initialRoute = readViewFromLocation();
   switchView(
@@ -6845,6 +7063,10 @@ window.WebTTBridge = {
     if (typeof window.openDetailModal === "function") {
       window.openDetailModal(productId);
     }
+  },
+  selectBrand(brand) {
+    closeTransientLayers();
+    selectBrandWithNotice(brand, { scrollToPhones: true });
   },
   commitSearchToPhones(rawQuery) {
     const q = String(rawQuery || "").trim();

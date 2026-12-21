@@ -87,7 +87,7 @@
       "Xiaomi 18 Pro",
       "Pixel 11 Pro",
       "OnePlus 16",
-      "Vivo X500",
+      "ROG Phone 9 Pro",
     ],
     en: [
       "iPhone 18 Pro Max",
@@ -95,7 +95,7 @@
       "Xiaomi 18 Pro",
       "Pixel 11 Pro",
       "OnePlus 16",
-      "Vivo X500",
+      "ROG Phone 9 Pro",
     ],
     zh: [
       "iPhone 18 Pro Max",
@@ -103,9 +103,20 @@
       "Xiaomi 18 Pro",
       "Pixel 11 Pro",
       "OnePlus 16",
-      "Vivo X500",
+      "ROG Phone 9 Pro",
     ],
   };
+
+  const MENU_BRANDS = [
+    { brand: "Apple", label: "iPhone", logo: "assets/brands/apple-iphone.png" },
+    { brand: "Samsung", label: "Samsung", logo: "assets/brands/samsung.png" },
+    { brand: "Xiaomi", label: "Xiaomi", logo: "assets/brands/xiaomi.png" },
+    { brand: "vivo", label: "vivo", logo: "assets/brands/vivo.png" },
+    { brand: "OPPO", label: "OPPO", logo: "assets/brands/oppo.png" },
+    { brand: "Google", label: "Pixel", logo: "assets/brands/google-pixel.webp" },
+    { brand: "OnePlus", label: "OnePlus", logo: "assets/brands/one-plus.jpg" },
+    { brand: "ROG Phone", label: "ROG Phone", logo: "assets/brands/rogphone.jpg" },
+  ];
 
   const TAB_KEYS = ["home", "phones", "news", "search", "menu"];
 
@@ -151,6 +162,7 @@
   let menuLoginBtn = null;
   let themeSwitchBtn = null;
   let langPillBtns = [];
+  let menuBrandsEl = null;
 
   /* Trạng thái điều hướng & Popup */
   let currentRouteTab = "home"; // 'home' | 'phones' | 'news'
@@ -903,8 +915,33 @@
     menuLoginBtn = document.getElementById("lg27MenuLoginBtn");
     themeSwitchBtn = document.getElementById("lg27ThemeSwitch");
     langPillBtns = Array.from(rootEl.querySelectorAll("[data-lg-lang-btn]"));
+    menuBrandsEl = document.getElementById("lg27MenuBrands");
 
     initialized = true;
+
+    if (menuBrandsEl) {
+      menuBrandsEl.innerHTML = MENU_BRANDS.map(
+        (item) => `
+          <button type="button" class="lg27-menu-brand-chip" data-lg-brand="${escapeHtml(item.brand)}" aria-label="${escapeHtml(item.label)}">
+            <img src="${escapeHtml(item.logo)}" alt="" loading="lazy" decoding="async" class="lg27-menu-brand-logo" />
+            <span class="lg27-menu-brand-name">${escapeHtml(item.label)}</span>
+          </button>
+        `,
+      ).join("");
+      menuBrandsEl.addEventListener("click", (e) => {
+        const btn =
+          e.target instanceof Element
+            ? e.target.closest("[data-lg-brand]")
+            : null;
+        if (!btn) return;
+        const brand = btn.getAttribute("data-lg-brand");
+        if (!brand) return;
+        closeMorphPopup();
+        currentRouteTab = "phones";
+        syncDockToActiveTab(false);
+        window.WebTTBridge?.selectBrand?.(brand);
+      });
+    }
 
     syncMenuThemeAndLangState();
     renderQuickChips();
