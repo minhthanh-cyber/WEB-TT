@@ -520,8 +520,14 @@
 
   function getLanguage() {
     try {
-      const stored = localStorage.getItem(LANG_KEY);
-      return stored === "en" || stored === "zh" ? stored : "vi";
+      const candidates = [LANG_KEY, "webtt_lang", "lg_nav_lang", "lang"];
+      for (const key of candidates) {
+        const raw = String(localStorage.getItem(key) || "").trim().toLowerCase();
+        if (raw === "en" || raw.startsWith("en-")) return "en";
+        if (raw === "zh" || raw.startsWith("zh-") || raw === "cn") return "zh";
+        if (raw === "vi" || raw.startsWith("vi-") || raw === "vn") return "vi";
+      }
+      return "vi";
     } catch (error) {
       console.error("Unable to read the selected language.", error);
       return "vi";
@@ -661,8 +667,15 @@
   }
 
   function setLanguage(nextLanguage) {
-    if (!UI[nextLanguage] || nextLanguage === language) return;
-    language = nextLanguage;
+    const raw = String(nextLanguage || "").trim().toLowerCase();
+    const normalized =
+      raw === "cn" || raw.startsWith("zh")
+        ? "zh"
+        : raw.startsWith("en")
+          ? "en"
+          : "vi";
+    if (!UI[normalized] || normalized === language) return;
+    language = normalized;
     try {
       localStorage.setItem(LANG_KEY, language);
     } catch (error) {

@@ -382,9 +382,9 @@ html.dark .hero-showcase-card {
 .hero-media-frame {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 10;
-  min-height: 205px;
-  max-height: clamp(220px, 38svh, 360px);
+  aspect-ratio: 16 / 9;
+  min-height: 175px;
+  max-height: clamp(195px, 34svh, 320px);
   overflow: hidden;
   touch-action: pan-y;
   background: linear-gradient(135deg, #e2e8f0 0%, #f1f5f9 100%);
@@ -443,8 +443,8 @@ html.dark .hero-progress-track {
   position: static !important;
   display: flex;
   flex-direction: column;
-  gap: 0.9rem;
-  padding: 1rem 1.125rem 1.125rem;
+  gap: 0.65rem;
+  padding: 0.85rem 1rem 0.95rem;
 }
 
 @media (min-width: 768px) {
@@ -886,24 +886,38 @@ html.is-desktop #mobile-pwa-install-btn {
   display: none !important;
 }
 
-/* Dam bao may tinh va che do Website khong bao gio hien dock hay bi che day */
-html.is-desktop .lg-dock-wrapper,
-html.is-web .lg-dock-wrapper {
-  display: none !important;
+/* Tren may tinh (>= 768px): giu nguyen header & an hoan toan thanh day */
+@media (min-width: 768px) {
+  html.is-desktop .lg-dock-wrapper,
+  html.is-web .lg-dock-wrapper {
+    display: none !important;
+  }
+
+  html.is-desktop header .header-tools,
+  html.is-web header .header-tools {
+    display: flex !important;
+  }
+
+  html.is-desktop header .app-header-brand-title,
+  html.is-web header .app-header-brand-title {
+    display: none !important;
+  }
+
+  html.is-desktop main,
+  html.is-web main {
+    padding-bottom: 0 !important;
+  }
 }
 
-html.is-desktop header .header-tools,
-html.is-web header .header-tools {
-  display: flex !important;
-}
+/* Tren dien thoai (<= 767px): chua day an toan cho thanh dieu huong 5 muc */
+@media (max-width: 767.98px) {
+  #home-featured-section {
+    padding-top: 1.15rem !important;
+    padding-bottom: 1.75rem !important;
+  }
 
-html.is-desktop header .app-header-brand-title,
-html.is-web header .app-header-brand-title {
-  display: none !important;
-}
-
-html.is-desktop main,
-html.is-web main {
-  padding-bottom: 0 !important;
+  html main {
+    padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px)) !important;
+  }
 }
 /* === WEB-TT DESKTOP WEBSITE-ONLY END === */

@@ -1,0 +1,11 @@
+# Local tooling, editor configs, docs, and secrets excluded from Vercel deploys
+scripts/
+*.ps1
+*.md
+.vscode/
+*.bak
+*.tmp
+*.log
+*.map
+.env
+.env.*

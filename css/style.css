@@ -23,18 +23,19 @@
 }
 
 :root {
-  --font-sf-pro: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", system-ui, "Segoe UI", Roboto, sans-serif;
-  --font-sf-pro-heavy: "SF Pro Display Heavy", "SF Pro Display", -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-sf-pro: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", "Noto Sans SC", system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-sf-pro-heavy: "SF Pro Display Heavy", "SF Pro Display", -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", "Noto Sans SC", system-ui, "Segoe UI", Roboto, sans-serif;
 }
 
 html {
   font-size: 18px;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body {
   font-family: var(--font-sf-pro);
-  overflow-x: hidden;
+  overflow-x: clip;
+  overflow-y: auto;
 }
 
 button,
@@ -154,8 +155,15 @@ html.dark .lang-menu button.is-current {
 @media (max-width: 767.98px) {
   .header-tools > #header-pwa-install-btn,
   .header-tools > .header-language-control,
-  .header-tools > #account-toggle {
+  .header-tools > #account-toggle,
+  .header-tools > #theme-toggle-btn,
+  .header-tools > #search-toggle,
+  .header-tools > #mobile-menu-toggle {
     display: none !important;
+  }
+
+  .app-header-brand-title {
+    display: inline-block !important;
   }
 
   /* Giảm chồng lớp backdrop-filter trên danh sách 120+ thẻ máy ở điện thoại */
@@ -2108,7 +2116,13 @@ header {
 }
 
 footer {
-  padding-bottom: calc(86px + env(safe-area-inset-bottom, 0px));
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media (max-width: 767.98px) {
+  footer {
+    padding-bottom: calc(86px + env(safe-area-inset-bottom, 0px));
+  }
 }
 
 #back-to-top {

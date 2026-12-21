@@ -37,7 +37,7 @@ body {
     radial-gradient(ellipse at 12% 0%, rgba(80, 146, 255, 0.13), transparent 38rem),
     radial-gradient(ellipse at 95% 35%, rgba(155, 112, 255, 0.1), transparent 34rem),
     #f3f6fb;
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", system-ui, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
   line-height: 1.75;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;

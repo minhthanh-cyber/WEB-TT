@@ -41,6 +41,7 @@ const TRANSLATIONS = {
   vi: {
     "brand.homeLabel": "Về trang chủ Thanh Wind",
     "site.title": "Thanh Wind - Danh mục Công nghệ",
+    "site.description": "Tra cứu thông số kỹ thuật chi tiết, tin tức công nghệ và cập nhật giá tham khảo điện thoại tại thị trường Việt Nam.",
     "nav.mainLabel": "Điều hướng chính",
     "nav.home": "Trang chủ",
     "nav.phones": "Điện thoại",
@@ -61,6 +62,8 @@ const TRANSLATIONS = {
     "featured.title": "Nổi bật gần đây",
     "featured.prev": "Mẫu trước",
     "featured.next": "Mẫu tiếp theo",
+    "featured.gotoSlide": "Chuyển tới nhóm nổi bật {number}",
+    "news.emptyUpdating": "Tin tức công nghệ đang được cập nhật.",
     "home.gotoPhones": "Xem tất cả điện thoại",
     "home.gotoNews": "Xem tin tức công nghệ",
     "pwa.install": "Cài đặt ứng dụng",
@@ -232,6 +235,7 @@ const TRANSLATIONS = {
   en: {
     "brand.homeLabel": "Go to Thanh Wind home",
     "site.title": "Thanh Wind - Technology Catalog",
+    "site.description": "Explore detailed smartphone specifications, tech news, and updated reference prices in Vietnam.",
     "nav.mainLabel": "Main navigation",
     "nav.home": "Home",
     "nav.phones": "Phones",
@@ -252,6 +256,8 @@ const TRANSLATIONS = {
     "featured.title": "Recently featured",
     "featured.prev": "Previous model",
     "featured.next": "Next model",
+    "featured.gotoSlide": "Go to featured slide {number}",
+    "news.emptyUpdating": "Tech news is being updated.",
     "home.gotoPhones": "View all phones",
     "home.gotoNews": "View tech news",
     "pwa.install": "Install App",
@@ -423,6 +429,7 @@ const TRANSLATIONS = {
   zh: {
     "brand.homeLabel": "返回 Thanh Wind 首页",
     "site.title": "Thanh Wind - 科技产品目录",
+    "site.description": "查询智能手机详细参数、科技资讯以及越南市场参考价格。",
     "nav.mainLabel": "主导航",
     "nav.home": "首页",
     "nav.phones": "手机",
@@ -443,6 +450,8 @@ const TRANSLATIONS = {
     "featured.title": "近期精选",
     "featured.prev": "上一款",
     "featured.next": "下一款",
+    "featured.gotoSlide": "跳转到精选第 {number} 页",
+    "news.emptyUpdating": "科技资讯正在更新中。",
     "home.gotoPhones": "查看全部手机",
     "home.gotoNews": "查看科技资讯",
     "pwa.install": "安装应用",
@@ -2000,10 +2009,49 @@ function translateProductColorName(name) {
   return PRODUCT_COLOR_TRANSLATIONS[currentLanguage]?.[name] || name;
 }
 
+function normalizeLanguageCode(value) {
+  const raw = String(value ?? "").trim().toLowerCase();
+  if (raw === "en" || raw === "en-us" || raw === "en-gb") return "en";
+  if (raw === "zh" || raw === "zh-cn" || raw === "zh-hans" || raw === "cn") return "zh";
+  if (raw === "vi" || raw === "vi-vn" || raw === "vn") return "vi";
+  return "";
+}
+
+function readStoredLanguage() {
+  try {
+    const keys = ["site_lang", "webtt_lang", "lg_nav_lang", "lang"];
+    for (const key of keys) {
+      const normalized = normalizeLanguageCode(localStorage.getItem(key));
+      if (normalized && Object.prototype.hasOwnProperty.call(TRANSLATIONS, normalized)) {
+        return normalized;
+      }
+    }
+  } catch (_) {}
+  return "vi";
+}
+
+function saveStoredLanguage(lang) {
+  const normalized = normalizeLanguageCode(lang) || "vi";
+  try {
+    localStorage.setItem("site_lang", normalized);
+  } catch (_) {}
+  return normalized;
+}
+
+function safeUrl(rawUrl, fallback = "") {
+  const value = String(rawUrl ?? "").trim();
+  if (!value) return fallback;
+  if (/^(?:javascript|vbscript):/i.test(value)) return fallback;
+  if (/^data:/i.test(value)) {
+    return /^data:image\/svg\+xml/i.test(value) ? value : fallback;
+  }
+  return value;
+}
+
 function t(key, values = {}) {
   const message =
-    TRANSLATIONS[currentLanguage]?.[key] || TRANSLATIONS.vi[key] || key;
-  return message.replace(/\{(\w+)\}/g, (_, name) => values[name] ?? "");
+    TRANSLATIONS[currentLanguage]?.[key] ?? TRANSLATIONS.vi?.[key] ?? "";
+  return String(message).replace(/\{(\w+)\}/g, (_, name) => values[name] ?? "");
 }
 
 function syncBackgroundEffectsPause() {
@@ -2238,11 +2286,21 @@ function bindNewsOpenButtons(container) {
 }
 
 function renderNewsPage() {
-  const cardsHtml = buildNewsCardsHtml();
+  const cardsHtml =
+    Array.isArray(NEWS_ARTICLES) && NEWS_ARTICLES.length > 0
+      ? buildNewsCardsHtml()
+      : `<div class="col-span-full rounded-2xl border border-zinc-200/80 dark:border-blue-500/25 bg-white/80 dark:bg-slate-950/75 p-6 text-sm text-zinc-600 dark:text-zinc-300">${escapeHtml(t("news.emptyUpdating"))}</div>`;
+
   const homeNewsGrid = document.getElementById("home-news-grid");
   if (homeNewsGrid) {
     homeNewsGrid.innerHTML = cardsHtml;
     bindNewsOpenButtons(homeNewsGrid);
+  }
+
+  const newsGrid = document.getElementById("news-grid");
+  if (newsGrid) {
+    newsGrid.innerHTML = cardsHtml;
+    bindNewsOpenButtons(newsGrid);
   }
 
   const blankPage = document.getElementById("blank-page-section");
@@ -2451,6 +2509,12 @@ function closeTransientLayers(except = "") {
 }
 
 function applyTranslations() {
+  const siteTitle = t("site.title");
+  if (siteTitle) document.title = siteTitle;
+  const metaDesc = document.querySelector('meta[name="description"]');
+  const descText = t("site.description");
+  if (metaDesc && descText) metaDesc.setAttribute("content", descText);
+
   document.querySelectorAll("[data-i18n]").forEach((element) => {
     element.textContent = t(element.dataset.i18n);
   });
@@ -2507,19 +2571,21 @@ function applyTranslations() {
 }
 
 function setLanguage(language) {
+  const normalized = normalizeLanguageCode(language) || "vi";
   currentLanguage = Object.prototype.hasOwnProperty.call(
     TRANSLATIONS,
-    language,
+    normalized,
   )
-    ? language
+    ? normalized
     : "vi";
   document.documentElement.lang =
     currentLanguage === "zh" ? "zh-CN" : currentLanguage;
-  localStorage.setItem("site_lang", currentLanguage);
+  saveStoredLanguage(currentLanguage);
   applyTranslations();
   renderBrandButtons();
   renderMobileDrawerBrands();
   renderProducts();
+  renderFeaturedStage();
   syncMobileBottomNav();
   renderSearchSuggestions(
     document.getElementById("search-input")?.value || "",
@@ -2540,19 +2606,14 @@ function setLanguage(language) {
 function initLanguageControl() {
   const toggle = document.getElementById("lang-toggle-btn");
   const menu = document.getElementById("lang-menu");
-  if (!toggle || !menu) return;
 
-  const storedLanguage = localStorage.getItem("site_lang");
-  currentLanguage = Object.prototype.hasOwnProperty.call(
-    TRANSLATIONS,
-    storedLanguage,
-  )
-    ? storedLanguage
-    : "vi";
-  localStorage.setItem("site_lang", currentLanguage);
+  currentLanguage = readStoredLanguage();
+  saveStoredLanguage(currentLanguage);
   document.documentElement.lang =
     currentLanguage === "zh" ? "zh-CN" : currentLanguage;
   applyTranslations();
+
+  if (!toggle || !menu) return;
 
   const closeMenu = () => {
     menu.classList.add("hidden");
@@ -4146,10 +4207,18 @@ function renderHero() {
 
   container.innerHTML = heroSlides
     .map(
-      (slide, index) => `
-        <div class="hero-slide ${index === heroIndex ? "active" : ""}" style="--hero-image: url('${new URL(slide.image, document.baseURI).href}')">
+      (slide, index) => {
+        const cleanSrc = safeUrl(slide.image, "assets/images/logo.png");
+        let bgUrl = "";
+        try {
+          bgUrl = new URL(cleanSrc, document.baseURI).href;
+        } catch (_) {
+          bgUrl = cleanSrc;
+        }
+        return `
+        <div class="hero-slide ${index === heroIndex ? "active" : ""}" style="--hero-image: url('${escapeHtml(bgUrl)}')">
           <img
-            src="${escapeHtml(slide.image)}"
+            src="${escapeHtml(cleanSrc)}"
             alt="${escapeHtml(slide.title)}"
             loading="${index === 0 ? "eager" : "lazy"}"
             fetchpriority="${index === 0 ? "high" : "auto"}"
@@ -4157,14 +4226,15 @@ function renderHero() {
             draggable="false"
           />
         </div>
-      `,
+      `;
+      },
     )
     .join("");
   if (dots) {
     dots.innerHTML = heroSlides
       .map(
         (_, index) =>
-          `<button type="button" class="hero-dot ${index === heroIndex ? "active" : ""}" data-slide="${index}" aria-label="${t("hero.gotoSlide", { number: index + 1 })}"></button>`,
+          `<button type="button" class="hero-dot ${index === heroIndex ? "active" : ""}" data-slide="${index}" aria-label="${escapeHtml(t("hero.gotoSlide", { number: index + 1 }))}"></button>`,
       )
       .join("");
     dots.querySelectorAll("[data-slide]").forEach((dot) => {
@@ -4453,13 +4523,13 @@ function renderBrandButtons() {
     return `
       <button
         type="button"
-        data-brand="${allItem.value}"
-        title="${allItem.label}"
+        data-brand="${escapeHtml(allItem.value)}"
+        title="${escapeHtml(allItem.label)}"
         class="brand-btn brand-all-btn w-full min-w-0 h-11 inline-flex items-center justify-center gap-1 px-1 rounded-xl text-xs font-semibold border transition-all duration-200 cursor-pointer ${activeClasses}"
       >
         ${getBrandLogo(allItem.value)}
         <span class="brand-all-copy">
-          <span data-i18n="filters.allBrands">${allItem.label}</span>
+          <span data-i18n="filters.allBrands">${escapeHtml(allItem.label)}</span>
         </span>
       </button>
     `;
@@ -4475,9 +4545,9 @@ function renderBrandButtons() {
       return `
         <button
           type="button"
-          data-brand="${item.value}"
-          aria-label="${item.label}"
-          title="${item.label} (${item.count})"
+          data-brand="${escapeHtml(item.value)}"
+          aria-label="${escapeHtml(item.label)}"
+          title="${escapeHtml(item.label)} (${item.count})"
           class="brand-btn w-full min-w-0 h-11 inline-flex items-center justify-center px-2 rounded-xl text-xs font-semibold border transition-all duration-200 cursor-pointer overflow-hidden ${activeClasses}"
         >
           ${getBrandLogo(item.value)}
@@ -5956,13 +6026,15 @@ function syncPwaInstallButtons() {
   const standalone = isRunningStandalonePwa();
 
   if (mobileBtn) {
-    mobileBtn.classList.toggle("hidden", standalone);
+    mobileBtn.classList.add("hidden");
+    mobileBtn.setAttribute("aria-hidden", "true");
+    mobileBtn.setAttribute("tabindex", "-1");
   }
   if (headerBtn) {
-    const showDesktopInstall =
-      !standalone && (Boolean(deferredPwaInstallPrompt) || isIosDevice());
-    headerBtn.classList.toggle("hidden", !showDesktopInstall);
-    headerBtn.classList.toggle("md:inline-flex", showDesktopInstall);
+    headerBtn.classList.add("hidden");
+    headerBtn.classList.remove("md:inline-flex");
+    headerBtn.setAttribute("aria-hidden", "true");
+    headerBtn.setAttribute("tabindex", "-1");
   }
 }
 
@@ -6058,7 +6130,7 @@ function initPwaInstallControls() {
 
   window.addEventListener("beforeinstallprompt", (event) => {
     event.preventDefault();
-    deferredPwaInstallPrompt = event;
+    deferredPwaInstallPrompt = null;
     syncPwaInstallButtons();
   });
 
@@ -6304,7 +6376,7 @@ function renderFeaturedStage() {
           data-featured-id="${escapeHtml(String(product.id))}"
         >
           <img
-            src="${escapeHtml(imgSrc)}"
+            src="${escapeHtml(safeUrl(imgSrc, "assets/images/logo.png"))}"
             alt="${escapeHtml(productName)}"
             class="featured-card-thumb"
             loading="lazy"
@@ -6345,7 +6417,7 @@ function renderFeaturedStage() {
         ? Array.from({ length: totalPages })
             .map(
               (_, i) =>
-                `<button type="button" class="${i === featuredIndex ? "is-active" : ""}" data-featured-dot="${i}" aria-label="Slide ${i + 1}"></button>`,
+                `<button type="button" class="${i === featuredIndex ? "is-active" : ""}" data-featured-dot="${i}" aria-label="${escapeHtml(t("featured.gotoSlide", { number: i + 1 }))}"></button>`,
             )
             .join("")
         : "";

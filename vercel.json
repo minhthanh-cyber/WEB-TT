@@ -1,177 +1,111 @@
 {
-    "cleanUrls":  true,
-    "trailingSlash":  false,
-    "rewrites":  [
-                     {
-                         "source":  "/:path*.map",
-                         "destination":  "/__not_found__"
-                     },
-                     {
-                         "source":  "/.git/:path*",
-                         "destination":  "/__not_found__"
-                     },
-                     {
-                         "source":  "/.git",
-                         "destination":  "/__not_found__"
-                     }
-                 ],
-    "headers":  [
-                    {
-                        "source":  "/(.*)",
-                        "headers":  [
-                                        {
-                                            "key":  "X-Frame-Options",
-                                            "value":  "SAMEORIGIN"
-                                        },
-                                        {
-                                            "key":  "X-Content-Type-Options",
-                                            "value":  "nosniff"
-                                        },
-                                        {
-                                            "key":  "Referrer-Policy",
-                                            "value":  "strict-origin-when-cross-origin"
-                                        },
-                                        {
-                                            "key":  "Permissions-Policy",
-                                            "value":  "camera=(), microphone=(), geolocation=()"
-                                        },
-                                        {
-                                            "key":  "Strict-Transport-Security",
-                                            "value":  "max-age=31536000; includeSubDomains"
-                                        },
-                                        {
-                                            "key":  "Content-Security-Policy",
-                                            "value":  "frame-ancestors \u0027self\u0027; object-src \u0027none\u0027; base-uri \u0027self\u0027; upgrade-insecure-requests"
-                                        },
-                                        {
-                                            "key":  "Cross-Origin-Opener-Policy",
-                                            "value":  "same-origin"
-                                        },
-                                        {
-                                            "key":  "Cross-Origin-Resource-Policy",
-                                            "value":  "same-origin"
-                                        },
-                                        {
-                                            "key":  "X-Permitted-Cross-Domain-Policies",
-                                            "value":  "none"
-                                        }
-                                    ]
-                    },
-                    {
-                        "source":  "/sw.js",
-                        "headers":  [
-                                        {
-                                            "key":  "Cache-Control",
-                                            "value":  "no-store, no-cache, must-revalidate, max-age=0"
-                                        }
-                                    ]
-                    },
-                    {
-                        "source":  "/data/(.*)",
-                        "headers":  [
-                                        {
-                                            "key":  "X-Robots-Tag",
-                                            "value":  "noindex, noarchive"
-                                        },
-                                        {
-                                            "key":  "Cache-Control",
-                                            "value":  "public, max-age=300, stale-while-revalidate=600"
-                                        }
-                                    ]
-                    },
-                    {
-                        "source":  "/assets/(.*)",
-                        "headers":  [
-                                        {
-                                            "key":  "Cache-Control",
-                                            "value":  "public, max-age=604800, stale-while-revalidate=86400"
-                                        }
-                                    ]
-                    },
-                    {
-                        "source":  "/css/(.*)",
-                        "headers":  [
-                                        {
-                                            "key":  "Cache-Control",
-                                            "value":  "public, max-age=300, stale-while-revalidate=3600"
-                                        }
-                                    ]
-                    },
-                    {
-                        "source":  "/js/(.*)",
-                        "headers":  [
-                                        {
-                                            "key":  "Cache-Control",
-                                            "value":  "public, max-age=300, stale-while-revalidate=3600"
-                                        }
-                                    ]
-                    },
-                    {
-                        "source":  "/manifest.webmanifest",
-                        "headers":  [
-                                        {
-                                            "key":  "Content-Type",
-                                            "value":  "application/manifest+json; charset=utf-8"
-                                        },
-                                        {
-                                            "key":  "Cache-Control",
-                                            "value":  "public, max-age=0, must-revalidate"
-                                        }
-                                    ]
-                    },
-                    {
-                        "source":  "/",
-                        "headers":  [
-                                        {
-                                            "key":  "Cache-Control",
-                                            "value":  "public, max-age=0, must-revalidate"
-                                        }
-                                    ]
-                    },
-                    {
-                        "source":  "/index.html",
-                        "headers":  [
-                                        {
-                                            "key":  "Cache-Control",
-                                            "value":  "public, max-age=0, must-revalidate"
-                                        }
-                                    ]
-                    },
-                    {
-                        "source":  "/js/ui-mode.js",
-                        "headers":  [
-                                        {
-                                            "key":  "Cache-Control",
-                                            "value":  "public, max-age=0, must-revalidate"
-                                        }
-                                    ]
-                    },
-                    {
-                        "source":  "/js/security.js",
-                        "headers":  [
-                                        {
-                                            "key":  "Cache-Control",
-                                            "value":  "public, max-age=0, must-revalidate"
-                                        }
-                                    ]
-                    },
-                    {
-                        "source":  "/js/theme-effects.js",
-                        "headers":  [
-                                        {
-                                            "key":  "Cache-Control",
-                                            "value":  "public, max-age=0, must-revalidate"
-                                        }
-                                    ]
-                    },
-                    {
-                        "source":  "/css/theme-effects.css",
-                        "headers":  [
-                                        {
-                                            "key":  "Cache-Control",
-                                            "value":  "public, max-age=0, must-revalidate"
-                                        }
-                                    ]
-                    }
-                ]
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "rewrites": [
+    { "source": "/:path*.map", "destination": "/__not_found__" },
+    { "source": "/.git/:path*", "destination": "/__not_found__" },
+    { "source": "/.git", "destination": "/__not_found__" },
+    { "source": "/.vscode/:path*", "destination": "/__not_found__" },
+    { "source": "/scripts/:path*", "destination": "/__not_found__" }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=31536000; includeSubDomains"
+        },
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin"
+        },
+        {
+          "key": "Cross-Origin-Resource-Policy",
+          "value": "same-origin"
+        },
+        {
+          "key": "X-Permitted-Cross-Domain-Policies",
+          "value": "none"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "frame-ancestors 'self'; object-src 'none'; base-uri 'self'; upgrade-insecure-requests"
+        },
+        {
+          "key": "Content-Security-Policy-Report-Only",
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; frame-ancestors 'self'; object-src 'none'; base-uri 'self'"
+        }
+      ]
+    },
+    {
+      "source": "/sw.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store, no-cache, must-revalidate, max-age=0"
+        }
+      ]
+    },
+    {
+      "source": "/manifest.webmanifest",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/manifest+json; charset=utf-8"
+        },
+        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
+      ]
+    },
+    {
+      "source": "/",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
+      ]
+    },
+    {
+      "source": "/index.html",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
+      ]
+    },
+    {
+      "source": "/data/(.*)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, noarchive" },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=300, stale-while-revalidate=600"
+        }
+      ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "source": "/css/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
+      ]
+    },
+    {
+      "source": "/js/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
+      ]
+    }
+  ]
 }

@@ -64,8 +64,13 @@
         padding: calc(1.25rem + env(safe-area-inset-top, 0px)) 1.25rem
           calc(1.25rem + env(safe-area-inset-bottom, 0px));
         font-family:
-          system-ui,
           -apple-system,
+          BlinkMacSystemFont,
+          "SF Pro Text",
+          "PingFang SC",
+          "Microsoft YaHei",
+          "Noto Sans SC",
+          system-ui,
           "Segoe UI",
           Roboto,
           sans-serif;
@@ -148,12 +153,13 @@
         class="offline-logo"
       />
       <div class="offline-brand">THANH WIND</div>
-      <h1>Không có kết nối mạng</h1>
-      <p>
+      <h1 id="offline-title">Không có kết nối mạng</h1>
+      <p id="offline-desc">
         Thiết bị đang ngoại tuyến. Vui lòng kiểm tra kết nối Wi-Fi hoặc dữ liệu
         di động rồi nhấn thử lại để tải bảng giá và thông số mới nhất.
       </p>
       <button
+        id="offline-retry-btn"
         type="button"
         class="retry-btn"
         onclick="window.location.reload()"
@@ -162,6 +168,54 @@
       </button>
     </main>
     <script>
+      (() => {
+        const COPY = {
+          vi: {
+            htmlLang: "vi",
+            pageTitle: "Ngoại tuyến - Thanh Wind",
+            title: "Không có kết nối mạng",
+            desc: "Thiết bị đang ngoại tuyến. Vui lòng kiểm tra kết nối Wi-Fi hoặc dữ liệu di động rồi nhấn thử lại để tải bảng giá và thông số mới nhất.",
+            retry: "Thử lại",
+          },
+          en: {
+            htmlLang: "en",
+            pageTitle: "Offline - Thanh Wind",
+            title: "No internet connection",
+            desc: "Your device is offline. Please check your Wi-Fi or mobile data connection and tap retry to load the latest prices and specifications.",
+            retry: "Try again",
+          },
+          zh: {
+            htmlLang: "zh-CN",
+            pageTitle: "离线 - Thanh Wind",
+            title: "当前无网络连接",
+            desc: "设备处于离线状态，请检查 Wi-Fi 或移动数据连接，然后点击重试以加载最新价格和参数。",
+            retry: "重试",
+          },
+        };
+        let lang = "vi";
+        try {
+          const saved = String(
+            localStorage.getItem("site_lang") ||
+              localStorage.getItem("webtt_lang") ||
+              localStorage.getItem("lg_nav_lang") ||
+              localStorage.getItem("lang") ||
+              "",
+          )
+            .trim()
+            .toLowerCase();
+          if (saved.startsWith("zh") || saved === "cn") lang = "zh";
+          else if (saved.startsWith("en")) lang = "en";
+        } catch (_) {}
+        const c = COPY[lang] || COPY.vi;
+        document.documentElement.lang = c.htmlLang;
+        document.title = c.pageTitle;
+        const titleEl = document.getElementById("offline-title");
+        const descEl = document.getElementById("offline-desc");
+        const btnEl = document.getElementById("offline-retry-btn");
+        if (titleEl) titleEl.textContent = c.title;
+        if (descEl) descEl.textContent = c.desc;
+        if (btnEl) btnEl.textContent = c.retry;
+      })();
       window.addEventListener("online", () => {
         window.location.reload();
       });

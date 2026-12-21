@@ -381,8 +381,8 @@ html.dark .lg-nav-link.active {
 :root {
   --lg27-font-stack:
     -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
-    "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Inter", system-ui,
-    sans-serif;
+    "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", "Noto Sans SC",
+    "Inter", system-ui, sans-serif;
 
   /* Light Mode — Clear Liquid Glass Formula */
   --lg27-clear-dock-bg: rgba(255, 255, 255, 0.52);
@@ -460,6 +460,15 @@ html.dark {
   --lg27-switch-off: rgba(120, 120, 128, 0.38);
   --lg27-pill-group-bg: rgba(255, 255, 255, 0.085);
   --lg27-pill-active-bg: rgba(255, 255, 255, 0.22);
+}
+
+/* Desktop (>= 768px): Ẩn hoàn toàn thanh điều hướng đáy & popup morphing */
+@media (min-width: 768px) {
+  .lg27-dock-shell,
+  .lg27-popup-positioner,
+  .lg27-scrim {
+    display: none !important;
+  }
 }
 
 .lg27-root {
@@ -796,7 +805,7 @@ html[lang="zh"] .lg27-tab-label,
   margin-top: 10px;
   max-height: min(46dvh, 290px);
   overflow-y: auto;
-  overscroll-contain: contain;
+  overscroll-behavior: contain;
   display: flex;
   flex-direction: column;
   gap: 4px;
