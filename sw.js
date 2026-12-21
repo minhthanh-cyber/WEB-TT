@@ -1,10 +1,19 @@
 // ============================================================================
+<<<<<<< HEAD
 // THANH WIND — SERVICE WORKER PWA (CACHE VERSION: web-tt-v26)
 // Network-First cho HTML/CSS/JS/JSON (nhận giao diện mới ngay sau khi deploy)
 // ============================================================================
 
-const CACHE_NAME = "web-tt-v26";
+const CACHE_NAME = "web-tt-v27";
 const ASSETS_CACHE = "web-tt-assets-v26";
+=======
+// THANH WIND — SERVICE WORKER PWA (CACHE VERSION: web-tt-v22)
+// Network-First cho HTML/CSS/JS/JSON (nhận giao diện mới ngay sau khi deploy)
+// ============================================================================
+
+const CACHE_NAME = "web-tt-v24";
+const ASSETS_CACHE = "web-tt-assets-v24";
+>>>>>>> parent of 79fa795 (feat(mobile-ui): add iOS 27 liquid glass morphing, gliding capsule nav and desktop-safe scoping)
 const ACTIVE_CACHES = [CACHE_NAME, ASSETS_CACHE];
 const MAX_ASSET_ENTRIES = 140;
 
@@ -14,8 +23,6 @@ const CRITICAL_PRECACHE_URLS = [
   "/brand.html",
   "/offline.html",
   "/manifest.webmanifest",
-  "/css/mobile-liquid-ios27.css",
-  "/js/mobile-liquid-ios27.js",
   "/assets/icons/icon-192.png",
   "/assets/icons/icon-512.png",
   "/assets/icons/apple-touch-icon.png",
