@@ -37,17 +37,17 @@
     ],
     "specs": {
       "config": {
-        "os": "đang cập nhật!",
+        "os": "iOS 27",
         "chipset": "Apple A20 Pro (2 nm)",
-        "cpu": "đang cập nhật!",
-        "gpu": "đang cập nhật!",
+        "cpu": "6 lõi (Apple A20 Pro)",
+        "gpu": "Apple GPU 7 lõi",
         "ram": "đang cập nhật!",
         "storage": "256 GB / 512 GB / 1 TB / 2 TB",
         "availableStorage": "đang cập nhật!",
-        "externalMemory": "đang cập nhật!"
+        "externalMemory": "Không hỗ trợ"
       },
       "cameraDisplay": {
-        "screenSize": "đang cập nhật!",
+        "screenSize": "6.9 inch (đường chéo chữ nhật chuẩn 6.86 inch)",
         "displayTech": "6.9 inch Super Retina XDR ProMotion 120 Hz",
         "resolution": "đang cập nhật!",
         "glassProtection": "đang cập nhật!",
@@ -150,17 +150,17 @@
     ],
     "specs": {
       "config": {
-        "os": "đang cập nhật!",
+        "os": "iOS 27",
         "chipset": "Apple A20 Pro (2 nm)",
-        "cpu": "đang cập nhật!",
-        "gpu": "đang cập nhật!",
+        "cpu": "6 lõi (Apple A20 Pro)",
+        "gpu": "Apple GPU 7 lõi",
         "ram": "đang cập nhật!",
         "storage": "256 GB / 512 GB / 1 TB / 2 TB",
         "availableStorage": "đang cập nhật!",
-        "externalMemory": "đang cập nhật!"
+        "externalMemory": "Không hỗ trợ"
       },
       "cameraDisplay": {
-        "screenSize": "đang cập nhật!",
+        "screenSize": "6.3 inch (đường chéo chữ nhật chuẩn 6.27 inch)",
         "displayTech": "6.3 inch Super Retina XDR ProMotion 120 Hz",
         "resolution": "đang cập nhật!",
         "glassProtection": "đang cập nhật!",
@@ -261,14 +261,14 @@
     ],
     "specs": {
       "config": {
-        "os": "đang cập nhật!",
+        "os": "iOS 27",
         "chipset": "Apple A20 Pro (2 nm)",
-        "cpu": "đang cập nhật!",
-        "gpu": "đang cập nhật!",
+        "cpu": "6 lõi (Apple A20 Pro)",
+        "gpu": "Apple GPU 7 lõi",
         "ram": "đang cập nhật!",
         "storage": "256 GB / 512 GB / 1 TB / 2 TB",
         "availableStorage": "đang cập nhật!",
-        "externalMemory": "đang cập nhật!"
+        "externalMemory": "Không hỗ trợ"
       },
       "cameraDisplay": {
         "screenSize": "đang cập nhật!",
@@ -303,7 +303,7 @@
       "design": {
         "dimensions": "đang cập nhật!",
         "weight": "đang cập nhật!",
-        "materials": "đang cập nhật!",
+        "materials": "Khung titan bền chắc",
         "releaseDate": "09/2026",
         "variantNote": "Chính hãng VN"
       }
@@ -365,46 +365,46 @@
         "os": "iOS 26 (hỗ trợ Apple Intelligence)",
         "chipset": "Apple A19 Pro (3 nm)",
         "cpu": "6 nhân",
-        "gpu": "Apple GPU 5 nhân / 6 nhân",
+        "gpu": "Apple GPU 5 nhân",
         "ram": "8 GB",
         "storage": "256 GB / 512 GB / 1 TB",
-        "availableStorage": "đang cập nhật!",
+        "availableStorage": "241 GB (256 GB) / 497 GB (512 GB) / 1009 GB (1 TB)",
         "externalMemory": "Không hỗ trợ"
       },
       "cameraDisplay": {
         "screenSize": "6.5 inch",
-        "displayTech": "LTPO Super Retina XDR OLED, 120 Hz ProMotion",
+        "displayTech": "Super Retina XDR OLED, ProMotion 120 Hz, Dynamic Island, Always-On Display, 1000 nits (tiêu chuẩn) / 1600 nits (HDR) / 3000 nits (ngoài trời), tối thiểu 1 nit",
         "resolution": "1260 × 2736 pixels",
-        "glassProtection": "Ceramic Shield",
+        "glassProtection": "Mặt trước Ceramic Shield 2, mặt sau Ceramic Shield",
         "rearCamera": "48 MP Fusion, f/1.6, chống rung OIS",
         "rearVideo": "đang cập nhật!",
-        "frontCamera": "18 MP / 24 MP",
+        "frontCamera": "18 MP Center Stage",
         "frontVideo": "đang cập nhật!"
       },
       "battery": {
         "capacity": "3149 mAh (xem video đến 27 giờ)",
         "chargingPort": "USB Type-C",
-        "chargingTech": "Có dây: Sạc nhanh có dây\nKhông dây: Sạc không dây"
+        "chargingTech": "Có dây: Sạc nhanh lên đến 50% trong 30 phút\nKhông dây: Sạc không dây"
       },
       "features": {
         "sensors": "đang cập nhật!",
         "security": "Mở khóa khuôn mặt Face ID",
         "waterDust": "IP68",
         "audio": "đang cập nhật!",
-        "special": "đang cập nhật!"
+        "special": "Action Button, Camera Control"
       },
       "connectivity": {
         "network": "Hỗ trợ 5G",
-        "sim": "đang cập nhật!",
-        "wifi": "đang cập nhật!",
-        "bluetooth": "đang cập nhật!",
+        "sim": "eSIM kép",
+        "wifi": "Wi-Fi 7",
+        "bluetooth": "Bluetooth 6",
         "gps": "đang cập nhật!",
         "other": "đang cập nhật!"
       },
       "design": {
-        "dimensions": "đang cập nhật!",
-        "weight": "đang cập nhật!",
-        "materials": "Nguyên khối siêu mỏng (khoảng 5.64 mm)",
+        "dimensions": "156.2 × 74.7 × 5.64 mm",
+        "weight": "165 g",
+        "materials": "Khung titan, mặt trước Ceramic Shield 2, mặt sau Ceramic Shield",
         "releaseDate": "09/2026",
         "variantNote": "Chính hãng VN"
       }
@@ -474,49 +474,49 @@
     ],
     "specs": {
       "config": {
-        "os": "iOS",
+        "os": "iOS 26",
         "chipset": "Apple A19 Pro (3 nm)",
         "cpu": "6 nhân (2 nhân hiệu năng cao + 4 nhân tiết kiệm điện)",
-        "gpu": "Apple GPU 6 nhân (hỗ trợ ray tracing phần cứng)",
+        "gpu": "Apple GPU 6 nhân (Neural Accelerator, Neural Engine 16 lõi)",
         "ram": "12 GB",
         "storage": "256 GB / 512 GB / 1 TB / 2 TB",
-        "availableStorage": "đang cập nhật!",
+        "availableStorage": "241 GB (256 GB) / 497 GB (512 GB) / 1009 GB (1 TB) / 2009 GB (2 TB)",
         "externalMemory": "Không"
       },
       "cameraDisplay": {
         "screenSize": "6.9 inch",
-        "displayTech": "OLED Super Retina XDR, Always-On Display, ProMotion 120 Hz thích ứng, 1600 nits (HDR) / 3000 nits (ngoài trời)",
+        "displayTech": "OLED Super Retina XDR, Always-On Display, ProMotion 120 Hz thích ứng, Dynamic Island, dải màu rộng P3, 1600 nits (HDR) / 3000 nits (ngoài trời)",
         "resolution": "1320 × 2868 pixels (~460 ppi)",
-        "glassProtection": "Ceramic Shield",
-        "rearCamera": "Chính 48 MP Pro Fusion f/1.78 (OIS dịch chuyển cảm biến thế hệ 2) + Góc siêu rộng + Telephoto",
+        "glassProtection": "Mặt trước Ceramic Shield 2, mặt sau Ceramic Shield",
+        "rearCamera": "Chính 48 MP Pro Fusion f/1.78 (OIS dịch chuyển cảm biến thế hệ 2)\nGóc siêu rộng 48 MP Ultra Wide\nTelephoto 48 MP (zoom quang 4x / 8x)",
         "rearVideo": "đang cập nhật!",
-        "frontCamera": "Camera trước hỗ trợ Center Stage",
+        "frontCamera": "18 MP Center Stage",
         "frontVideo": "đang cập nhật!"
       },
       "battery": {
         "capacity": "~4.823 mAh",
-        "chargingPort": "USB Type-C",
-        "chargingTech": "Có dây: ~40 W\nKhông dây: MagSafe"
+        "chargingPort": "USB Type-C (hỗ trợ USB 3, lên đến 10 Gb/s)",
+        "chargingTech": "Có dây: ~40 W (lên đến 50% trong 20 phút)\nKhông dây: MagSafe"
       },
       "features": {
         "sensors": "đang cập nhật!",
         "security": "Mở khóa khuôn mặt Face ID",
         "waterDust": "IP68 (tối đa 6 m / 30 phút)",
         "audio": "đang cập nhật!",
-        "special": "Apple Intelligence, nút tác vụ Action Button, tản nhiệt buồng hơi cải tiến"
+        "special": "Apple Intelligence, Action Button, Camera Control, tản nhiệt buồng hơi cải tiến"
       },
       "connectivity": {
         "network": "Hỗ trợ 5G",
-        "sim": "đang cập nhật!",
-        "wifi": "đang cập nhật!",
+        "sim": "SIM kép (Nano-SIM & eSIM)",
+        "wifi": "Wi-Fi 7",
         "bluetooth": "đang cập nhật!",
         "gps": "đang cập nhật!",
         "other": "đang cập nhật!"
       },
       "design": {
-        "dimensions": "đang cập nhật!",
-        "weight": "đang cập nhật!",
-        "materials": "đang cập nhật!",
+        "dimensions": "163.4 × 78 × 8.75 mm",
+        "weight": "231 g",
+        "materials": "Nhôm nguyên khối, mặt trước Ceramic Shield 2, mặt sau Ceramic Shield",
         "releaseDate": "09/2025",
         "variantNote": "Chính hãng VN"
       }
@@ -585,22 +585,22 @@
         "gpu": "Apple GPU 6 nhân hỗ trợ Ray Tracing phần cứng",
         "ram": "12 GB LPDDR5X",
         "storage": "256 GB / 512 GB / 1 TB",
-        "availableStorage": "đang cập nhật!",
+        "availableStorage": "241 GB (256 GB) / 497 GB (512 GB) / 1009 GB (1 TB)",
         "externalMemory": "Không hỗ trợ"
       },
       "cameraDisplay": {
         "screenSize": "6.3 inch",
-        "displayTech": "LTPO Super Retina XDR OLED, lớp phủ chống chói, Always-On, 120 Hz ProMotion, 3.000 nits (ngoài trời)",
+        "displayTech": "LTPO Super Retina XDR OLED, lớp phủ chống chói, Always-On Display, ProMotion 120 Hz, Dynamic Island, dải màu rộng P3, 3000 nits (ngoài trời)",
         "resolution": "1206 × 2622 pixels (~460 ppi)",
-        "glassProtection": "Ceramic Shield",
+        "glassProtection": "Mặt trước Ceramic Shield 2, mặt sau Ceramic Shield",
         "rearCamera": "Chính 48 MP Pro Fusion, f/1.78, chống rung OIS dịch chuyển cảm biến thế hệ 2\nGóc siêu rộng 48 MP, f/2.2\nTele 48 MP, f/2.8, zoom quang 4x (hỗ trợ zoom 8x)",
         "rearVideo": "đang cập nhật!",
-        "frontCamera": "18 MP / 24 MP",
+        "frontCamera": "18 MP Center Stage",
         "frontVideo": "đang cập nhật!"
       },
       "battery": {
         "capacity": "4252 mAh (xem video đến 33 giờ)",
-        "chargingPort": "USB Type-C",
+        "chargingPort": "USB Type-C (hỗ trợ USB 3, lên đến 10 Gb/s)",
         "chargingTech": "Có dây: Sạc nhanh 50% trong 20 phút (đến 40 W)\nKhông dây: Sạc không dây MagSafe & Qi2"
       },
       "features": {
@@ -608,20 +608,20 @@
         "security": "Mở khóa khuôn mặt Face ID",
         "waterDust": "IP68",
         "audio": "đang cập nhật!",
-        "special": "Tản nhiệt buồng hơi, khung nhôm nguyên khối"
+        "special": "Action Button, Camera Control, tản nhiệt buồng hơi, khung nhôm nguyên khối"
       },
       "connectivity": {
         "network": "Hỗ trợ 5G",
-        "sim": "đang cập nhật!",
-        "wifi": "đang cập nhật!",
+        "sim": "SIM kép (Nano-SIM & eSIM)",
+        "wifi": "Wi-Fi 7",
         "bluetooth": "đang cập nhật!",
         "gps": "đang cập nhật!",
         "other": "đang cập nhật!"
       },
       "design": {
-        "dimensions": "đang cập nhật!",
-        "weight": "đang cập nhật!",
-        "materials": "đang cập nhật!",
+        "dimensions": "150 × 71.9 × 8.75 mm",
+        "weight": "204 g",
+        "materials": "Nhôm nguyên khối, mặt trước Ceramic Shield 2, mặt sau Ceramic Shield",
         "releaseDate": "09/2025",
         "variantNote": "Chính hãng VN"
       }
@@ -679,47 +679,47 @@
       "config": {
         "os": "iOS 26 (hỗ trợ Apple Intelligence)",
         "chipset": "Apple A19 (3 nm)",
-        "cpu": "6 nhân",
+        "cpu": "6 nhân (2 nhân hiệu năng + 4 nhân tiết kiệm điện)",
         "gpu": "Apple GPU 5 nhân tích hợp Neural Accelerators",
         "ram": "8 GB",
         "storage": "256 GB / 512 GB",
-        "availableStorage": "đang cập nhật!",
+        "availableStorage": "241 GB (256 GB) / 497 GB (512 GB)",
         "externalMemory": "Không"
       },
       "cameraDisplay": {
-        "screenSize": "6.1 inch",
-        "displayTech": "OLED, ProMotion 120 Hz, 3.000 nits (ngoài trời)",
+        "screenSize": "6.3 inch",
+        "displayTech": "Super Retina XDR OLED, ProMotion 120 Hz thích ứng, Always-On Display, Dynamic Island, dải màu rộng P3, 3000 nits (ngoài trời)",
         "resolution": "1206 × 2622 pixels (~460 ppi)",
-        "glassProtection": "Ceramic Shield",
-        "rearCamera": "Hệ thống camera kép 48 MP Fusion",
-        "rearVideo": "đang cập nhật!",
+        "glassProtection": "Ceramic Shield 2",
+        "rearCamera": "Chính 48 MP Fusion (hỗ trợ tele 2x quang học)\nGóc siêu rộng 48 MP Ultra Wide",
+        "rearVideo": "4K 60 fps, Chế độ Điện ảnh, Audio Mix, Dual Capture, Siêu ổn định",
         "frontCamera": "18 MP Center Stage, f/1.9",
         "frontVideo": "đang cập nhật!"
       },
       "battery": {
         "capacity": "3692 mAh (xem video đến 30 giờ)",
-        "chargingPort": "USB Type-C",
-        "chargingTech": "Có dây: Sạc nhanh 50% trong khoảng 20 phút (adapter 40 W trở lên)\nKhông dây: MagSafe"
+        "chargingPort": "USB Type-C (hỗ trợ USB 2)",
+        "chargingTech": "Có dây: Sạc nhanh 50% trong 20 phút (bộ sạc 40 W trở lên), 10 phút sạc xem video đến 8 giờ\nKhông dây: MagSafe"
       },
       "features": {
         "sensors": "đang cập nhật!",
         "security": "Mở khóa khuôn mặt Face ID",
         "waterDust": "IP68",
         "audio": "đang cập nhật!",
-        "special": "Apple Intelligence, Action Button"
+        "special": "Apple Intelligence, Action Button, Camera Control"
       },
       "connectivity": {
         "network": "Hỗ trợ 5G",
-        "sim": "đang cập nhật!",
-        "wifi": "đang cập nhật!",
-        "bluetooth": "đang cập nhật!",
+        "sim": "SIM kép (Nano-SIM & eSIM)",
+        "wifi": "Wi-Fi 7",
+        "bluetooth": "Bluetooth 6",
         "gps": "đang cập nhật!",
         "other": "đang cập nhật!"
       },
       "design": {
-        "dimensions": "đang cập nhật!",
-        "weight": "đang cập nhật!",
-        "materials": "đang cập nhật!",
+        "dimensions": "149.6 × 71.5 × 7.95 mm",
+        "weight": "177 g",
+        "materials": "Khung nhôm, mặt trước Ceramic Shield 2",
         "releaseDate": "09/2025",
         "variantNote": "Chính hãng VN"
       }
@@ -795,37 +795,37 @@
       },
       "cameraDisplay": {
         "screenSize": "6.1 inch",
-        "displayTech": "OLED (Notch), 60 Hz, 1.200 nits",
+        "displayTech": "Super Retina XDR OLED, 60 Hz, True Tone, P3, Haptic Touch, 800 nits (tiêu chuẩn) / 1200 nits (HDR)",
         "resolution": "1170 × 2532 pixels (~460 ppi)",
         "glassProtection": "Ceramic Shield 2",
         "rearCamera": "48 MP Fusion",
-        "rearVideo": "đang cập nhật!",
+        "rearVideo": "4K 60 fps, HDR thông minh thế hệ 5",
         "frontCamera": "12 MP, f/1.9",
         "frontVideo": "đang cập nhật!"
       },
       "battery": {
         "capacity": "4005 mAh (xem video đến 26 giờ)",
         "chargingPort": "USB Type-C",
-        "chargingTech": "Có dây: Sạc nhanh có dây tối đa 30 W\nKhông dây: MagSafe 15 W"
+        "chargingTech": "Có dây: Sạc nhanh lên đến 50% trong 30 phút (bộ sạc 20 W trở lên)\nKhông dây: MagSafe lên đến 15 W (bộ sạc 20 W trở lên)"
       },
       "features": {
         "sensors": "đang cập nhật!",
         "security": "Mở khóa khuôn mặt Face ID",
         "waterDust": "IP68",
         "audio": "đang cập nhật!",
-        "special": "Apple Intelligence, Action Button, modem C1X tiết kiệm pin 30% khi dùng 5G"
+        "special": "Apple Intelligence, Action Button, Camera Control, modem C1X tiết kiệm pin 30% khi dùng 5G"
       },
       "connectivity": {
         "network": "Hỗ trợ 5G (Modem C1X)",
-        "sim": "đang cập nhật!",
-        "wifi": "đang cập nhật!",
-        "bluetooth": "đang cập nhật!",
+        "sim": "SIM kép (Nano-SIM & eSIM), hỗ trợ eSIM kép",
+        "wifi": "Wi-Fi 6",
+        "bluetooth": "Bluetooth 5.3",
         "gps": "đang cập nhật!",
-        "other": "đang cập nhật!"
+        "other": "NFC"
       },
       "design": {
         "dimensions": "đang cập nhật!",
-        "weight": "đang cập nhật!",
+        "weight": "170 g",
         "materials": "đang cập nhật!",
         "releaseDate": "03/2026",
         "variantNote": "Chính hãng VN"
@@ -894,12 +894,12 @@
         "gpu": "Apple GPU 4 nhân",
         "ram": "8 GB",
         "storage": "128 GB / 256 GB / 512 GB",
-        "availableStorage": "đang cập nhật!",
+        "availableStorage": "113 GB (128 GB) / 497 GB (512 GB)",
         "externalMemory": "Không"
       },
       "cameraDisplay": {
         "screenSize": "6.1 inch",
-        "displayTech": "OLED (Notch), 60 Hz, 1200 nits",
+        "displayTech": "Super Retina XDR OLED (Notch), 60 Hz, 800 nits (tiêu chuẩn) / 1200 nits (HDR)",
         "resolution": "1170 × 2532 pixels (~457 ppi)",
         "glassProtection": "Ceramic Shield",
         "rearCamera": "48 MP (OIS)",
@@ -909,11 +909,11 @@
       },
       "battery": {
         "capacity": "4005 mAh (xem video đến 26 giờ)",
-        "chargingPort": "USB Type-C",
-        "chargingTech": "Có dây: Sạc nhanh có dây\nKhông dây: Sạc không dây chuẩn Qi"
+        "chargingPort": "USB Type-C (hỗ trợ USB 2)",
+        "chargingTech": "Có dây: Sạc nhanh lên đến 50% trong 30 phút (bộ sạc 20 W trở lên)\nKhông dây: Qi lên đến 7.5 W"
       },
       "features": {
-        "sensors": "đang cập nhật!",
+        "sensors": "Con quay hồi chuyển độ lệch tương phản cao",
         "security": "Mở khóa khuôn mặt Face ID",
         "waterDust": "IP68",
         "audio": "đang cập nhật!",
@@ -921,16 +921,16 @@
       },
       "connectivity": {
         "network": "Hỗ trợ 5G",
-        "sim": "đang cập nhật!",
-        "wifi": "đang cập nhật!",
-        "bluetooth": "đang cập nhật!",
+        "sim": "SIM kép (Nano-SIM & eSIM)",
+        "wifi": "Wi-Fi 6",
+        "bluetooth": "Bluetooth 5.3",
         "gps": "đang cập nhật!",
         "other": "đang cập nhật!"
       },
       "design": {
-        "dimensions": "đang cập nhật!",
-        "weight": "đang cập nhật!",
-        "materials": "đang cập nhật!",
+        "dimensions": "146.7 × 71.5 × 7.80 mm",
+        "weight": "167 g",
+        "materials": "Khung nhôm, mặt lưng kính cường lực, mặt trước Ceramic Shield",
         "releaseDate": "02/2025",
         "variantNote": "Chính hãng VN"
       }
@@ -988,11 +988,11 @@
       "config": {
         "os": "iOS 18 (hỗ trợ Apple Intelligence)",
         "chipset": "Apple A18",
-        "cpu": "6 nhân",
+        "cpu": "6 nhân (2 nhân hiệu năng + 4 nhân tiết kiệm điện)",
         "gpu": "Apple GPU 5 nhân",
         "ram": "8 GB",
         "storage": "128 GB / 256 GB / 512 GB",
-        "availableStorage": "đang cập nhật!",
+        "availableStorage": "113 GB (128 GB)",
         "externalMemory": "Không"
       },
       "cameraDisplay": {
@@ -1007,11 +1007,11 @@
       },
       "battery": {
         "capacity": "3561 mAh (xem video đến 22 giờ)",
-        "chargingPort": "USB Type-C",
-        "chargingTech": "Có dây: Sạc nhanh có dây\nKhông dây: MagSafe lên đến 22 W"
+        "chargingPort": "USB Type-C (hỗ trợ USB 2, lên đến 480 Mb/s)",
+        "chargingTech": "Có dây: Sạc nhanh 50% trong 30 phút (bộ sạc 20 W)\nKhông dây: MagSafe lên đến 22 W"
       },
       "features": {
-        "sensors": "đang cập nhật!",
+        "sensors": "Con quay hồi chuyển độ lệch tương phản cao",
         "security": "Mở khóa khuôn mặt Face ID",
         "waterDust": "IP68",
         "audio": "đang cập nhật!",
@@ -1026,9 +1026,9 @@
         "other": "đang cập nhật!"
       },
       "design": {
-        "dimensions": "đang cập nhật!",
-        "weight": "đang cập nhật!",
-        "materials": "đang cập nhật!",
+        "dimensions": "147.6 × 71.6 × 7.80 mm",
+        "weight": "170 g",
+        "materials": "Khung nhôm, mặt lưng kính",
         "releaseDate": "09/2024",
         "variantNote": "Chính hãng VN"
       }
@@ -1093,7 +1093,7 @@
       "config": {
         "os": "iOS 17 (hỗ trợ nâng cấp iOS mới)",
         "chipset": "Apple A16 Bionic",
-        "cpu": "6 nhân (2 nhân hiệu năng + 4 nhân tiết kiệm)",
+        "cpu": "6 nhân (2 nhân hiệu năng + 4 nhân tiết kiệm điện) — 3.46 GHz",
         "gpu": "Apple GPU 5 nhân",
         "ram": "6 GB",
         "storage": "128 GB / 256 GB",
@@ -1105,22 +1105,22 @@
         "displayTech": "OLED (Dynamic Island), 60 Hz, 2.000 nits (ngoài trời)",
         "resolution": "1179 × 2556 pixels (~460 ppi)",
         "glassProtection": "Ceramic Shield",
-        "rearCamera": "48 MP + 12 MP",
+        "rearCamera": "Chính 48 MP + Ultra Wide 12 MP (thu phóng quang học 0.5x, 1x, 2x)",
         "rearVideo": "4K@24/25/30/60fps, 1080p@25/30/60/120/240fps, HDR Dolby Vision",
         "frontCamera": "12 MP, f/1.9, cảm biến chiều sâu SL 3D",
         "frontVideo": "4K@24/25/30/60fps, 1080p@30/60/120fps"
       },
       "battery": {
         "capacity": "3349 mAh (xem video đến 20 giờ)",
-        "chargingPort": "USB Type-C",
+        "chargingPort": "USB Type-C (hỗ trợ USB 2)",
         "chargingTech": "Có dây: Sạc nhanh có dây\nKhông dây: Sạc không dây MagSafe / Qi2"
       },
       "features": {
-        "sensors": "đang cập nhật!",
+        "sensors": "Con quay hồi chuyển độ lệch tương phản cao",
         "security": "Mở khóa khuôn mặt Face ID",
         "waterDust": "IP68",
         "audio": "đang cập nhật!",
-        "special": "đang cập nhật!"
+        "special": "Dynamic Island, nút chuyển đổi Chuông/Im lặng"
       },
       "connectivity": {
         "network": "Hỗ trợ 5G",
@@ -1131,9 +1131,9 @@
         "other": "đang cập nhật!"
       },
       "design": {
-        "dimensions": "đang cập nhật!",
-        "weight": "đang cập nhật!",
-        "materials": "đang cập nhật!",
+        "dimensions": "147.6 × 71.6 × 7.80 mm",
+        "weight": "171 g",
+        "materials": "Khung nhôm, mặt lưng kính pha màu",
         "releaseDate": "09/2023",
         "variantNote": "Chính hãng VN"
       }
