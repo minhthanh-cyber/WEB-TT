@@ -293,3 +293,49 @@ header.lg-glass--header {
 #webtt-sec-toast {
   bottom: calc(82px + env(safe-area-inset-bottom, 0px));
 }
+
+/* === WEB-TT MOBILE HEADER & SPACING POLISH START === */
+@media (max-width: 767px) {
+  /* An 3 nut du thua tren header (Sang/Toi, Tim kiem, Menu 3 gach) vi da co thanh dieu huong day */
+  header #theme-toggle,
+  header #theme-toggle-btn,
+  header [data-theme-toggle],
+  header #search-trigger,
+  header [data-search-trigger],
+  header #mobile-menu-toggle,
+  header [aria-controls="mobile-menu-panel"],
+  header .header-actions,
+  header [data-header-actions] {
+    display: none !important;
+  }
+
+  /* Can giua logo gon gang tren thanh header mobile */
+  header .max-w-7xl,
+  header > div {
+    justify-content: center !important;
+  }
+
+  /* Thu hep khoang trong thua giua the noi bat san pham (Hero) va thanh dieu huong day */
+  body {
+    padding-bottom: calc(74px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  main,
+  #hero,
+  .hero-section,
+  [data-section="hero"],
+  [data-section="featured"] {
+    padding-top: 8px !important;
+    padding-bottom: 8px !important;
+    margin-bottom: 0 !important;
+    min-height: 0 !important;
+  }
+
+  .hero-card,
+  [data-featured-card],
+  #featured-slider,
+  .featured-slider {
+    margin-bottom: 12px !important;
+  }
+}
+/* === WEB-TT MOBILE HEADER & SPACING POLISH END === */
