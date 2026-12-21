@@ -339,3 +339,25 @@ header.lg-glass--header {
   }
 }
 /* === WEB-TT MOBILE HEADER & SPACING POLISH END === */
+
+/* === WEB-TT HIDE BOTTOM NAV ON DESKTOP START === */
+@media (min-width: 768px) {
+  #webtt-mobile-bottom-nav,
+  #webtt-nav-scrub-bubble,
+  #webtt-more-popup,
+  #webtt-more-scrim,
+  #webtt-v15-folder-pop,
+  #webtt-v15-scrim,
+  .lg-dock-wrapper,
+  .bottom-dock-wrap,
+  #bottomDock {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+
+  body {
+    padding-bottom: 0 !important;
+  }
+}
+/* === WEB-TT HIDE BOTTOM NAV ON DESKTOP END === */
