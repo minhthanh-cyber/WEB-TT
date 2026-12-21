@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="vi">
   <head>
-    <script src="js/ui-mode.js?v=14"></script>
+    <script src="js/ui-mode.js?v=27"></script>
     <meta charset="UTF-8" />
     <meta
       name="viewport"
@@ -135,11 +135,11 @@
     </script>
 
     <!-- Liên kết tệp CSS hiệu ứng trong thư mục con -->
-    <link rel="stylesheet" href="css/style.css?v=25" />
-    <link rel="stylesheet" href="css/liquid-glass.css?v=25" />
-    <link rel="stylesheet" href="css/app-shell.css?v=25" />
-    <link rel="stylesheet" href="css/theme-effects.css?v=25" />
-    <link rel="stylesheet" href="css/mobile-liquid-ios27.css?v=26" />
+    <link rel="stylesheet" href="css/style.css?v=27" />
+    <link rel="stylesheet" href="css/liquid-glass.css?v=27" />
+    <link rel="stylesheet" href="css/app-shell.css?v=27" />
+    <link rel="stylesheet" href="css/theme-effects.css?v=27" />
+    <link rel="stylesheet" href="css/mobile-liquid-ios27.css?v=27" />
   </head>
 
   <body
@@ -234,7 +234,7 @@
             </svg>
           </span>
           <span
-            class="app-header-brand-title hidden text-base font-extrabold tracking-wide text-slate-900 dark:text-white"
+            class="app-header-brand-title hidden text-base font-extrabold tracking-wide text-slate-900"
             >THANH WIND</span
           >
         </a>
@@ -243,7 +243,7 @@
           id="desktop-main-nav"
           aria-label="Điều hướng chính"
           data-i18n-aria-label="nav.mainLabel"
-          class="hidden md:flex items-center gap-1 ml-auto text-sm font-semibold text-zinc-600 dark:text-zinc-200"
+          class="hidden md:flex items-center gap-1 ml-auto text-sm font-semibold text-zinc-600"
         >
           <a
             href="#trang-chu"
@@ -303,7 +303,7 @@
               data-i18n-aria-label="language.toggle"
               aria-expanded="false"
               aria-controls="lang-menu"
-              class="w-10 h-10 inline-flex items-center justify-center rounded-xl bg-zinc-100 dark:bg-slate-950/75 hover:bg-zinc-200 dark:hover:bg-blue-950/80 active:scale-95 transition-all duration-200 text-sm font-extrabold"
+              class="w-10 h-10 inline-flex items-center justify-center rounded-xl bg-zinc-100 hover:bg-zinc-200 active:scale-95 transition-all duration-200 text-sm font-extrabold"
             >
               VN
             </button>
@@ -333,7 +333,7 @@
             aria-haspopup="dialog"
             aria-expanded="false"
             aria-controls="account-modal"
-            class="w-10 h-10 inline-flex items-center justify-center rounded-xl bg-zinc-100 dark:bg-slate-950/75 hover:bg-zinc-200 dark:hover:bg-blue-950/80 active:scale-95 transition-all duration-200"
+            class="w-10 h-10 inline-flex items-center justify-center rounded-xl bg-zinc-100 hover:bg-zinc-200 active:scale-95 transition-all duration-200"
           >
             <svg
               aria-hidden="true"
@@ -355,7 +355,7 @@
             data-i18n-aria-label="search.open"
             aria-expanded="false"
             aria-controls="search-modal"
-            class="w-10 h-10 inline-flex items-center justify-center rounded-xl bg-zinc-100 dark:bg-slate-950/75 hover:bg-zinc-200 dark:hover:bg-blue-950/80 active:scale-95 transition-all duration-200"
+            class="w-10 h-10 inline-flex items-center justify-center rounded-xl bg-zinc-100 hover:bg-zinc-200 active:scale-95 transition-all duration-200"
           >
             <svg
               aria-hidden="true"
@@ -377,7 +377,7 @@
             data-i18n-aria-label="nav.openMenu"
             aria-expanded="false"
             aria-controls="mobile-menu-panel"
-            class="md:hidden w-10 h-10 inline-flex items-center justify-center rounded-xl bg-zinc-100 dark:bg-slate-950/75 hover:bg-zinc-200 dark:hover:bg-blue-950/80 active:scale-95 transition-all duration-200"
+            class="md:hidden w-10 h-10 inline-flex items-center justify-center rounded-xl bg-zinc-100 hover:bg-zinc-200 active:scale-95 transition-all duration-200"
           >
             <svg
               aria-hidden="true"
@@ -422,22 +422,22 @@
       data-i18n-aria-label="nav.mobileMenuLabel"
     >
       <div
-        class="mobile-drawer-header flex items-center justify-between gap-3 px-4 pt-[calc(0.85rem+env(safe-area-inset-top,0px))] pb-3.5 border-b border-slate-200/80 dark:border-blue-500/20"
+        class="mobile-drawer-header flex items-center justify-between gap-3 px-4 pt-[calc(0.85rem+env(safe-area-inset-top,0px))] pb-3.5 border-b border-slate-200/80"
       >
         <div class="flex items-center gap-2.5 min-w-0">
           <img
             src="assets/images/logo.png"
             alt="Thanh Wind"
-            class="w-9 h-9 rounded-xl object-contain bg-white dark:bg-slate-900 p-1 border border-slate-200/80 dark:border-blue-500/25 shadow-sm shrink-0"
+            class="w-9 h-9 rounded-xl object-contain bg-white p-1 border border-slate-200/80 shadow-sm shrink-0"
           />
           <div class="min-w-0">
             <p
-              class="text-sm font-extrabold tracking-wide text-slate-900 dark:text-white truncate"
+              class="text-sm font-extrabold tracking-wide text-slate-900 truncate"
             >
               THANH WIND
             </p>
             <p
-              class="text-[11px] font-medium text-slate-500 dark:text-slate-400 truncate"
+              class="text-[11px] font-medium text-slate-500 truncate"
               data-i18n="nav.drawerSubtitle"
             >
               Danh mục điện thoại
@@ -449,7 +449,7 @@
           type="button"
           aria-label="Đóng menu điều hướng"
           data-i18n-aria-label="nav.closeMenu"
-          class="mobile-drawer-close-btn w-11 h-11 min-w-[44px] min-h-[44px] shrink-0 inline-flex items-center justify-center rounded-full bg-slate-100/90 dark:bg-slate-900/85 hover:bg-slate-200 dark:hover:bg-blue-950/90 text-2xl font-bold leading-none text-slate-700 dark:text-slate-200 transition"
+          class="mobile-drawer-close-btn w-11 h-11 min-w-[44px] min-h-[44px] shrink-0 inline-flex items-center justify-center rounded-full bg-slate-100/90 hover:bg-slate-200 text-2xl font-bold leading-none text-slate-700 transition"
         >
           &times;
         </button>
@@ -506,9 +506,9 @@
           >
         </div>
 
-        <div class="pt-3 border-t border-slate-200/75 dark:border-blue-500/20">
+        <div class="pt-3 border-t border-slate-200/75">
           <p
-            class="px-2 mb-2 text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400"
+            class="px-2 mb-2 text-[11px] font-extrabold uppercase tracking-wider text-slate-500"
             data-i18n="nav.brandsHeading"
           >
             Hãng điện thoại
@@ -692,7 +692,7 @@
             <div class="hub-quick-header">
               <div>
                 <h2
-                  class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 dark:text-white"
+                  class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900"
                   data-i18n="hub.quickHeading"
                 >
                   Mới ra mắt 2026
@@ -710,7 +710,7 @@
                 <a
                   href="#tin-tuc"
                   data-view-link="news"
-                  class="inline-flex items-center gap-1 min-h-[38px] px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200 bg-white/80 dark:bg-slate-900/80 border border-slate-200/80 dark:border-blue-500/25 hover:border-blue-400 transition"
+                  class="inline-flex items-center gap-1 min-h-[38px] px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold text-slate-700 bg-white/80 border border-slate-200/80 hover:border-blue-400 transition"
                 >
                   <span data-i18n="home.gotoNews">Xem tin tức công nghệ</span>
                   <span aria-hidden="true">→</span>
@@ -739,7 +739,7 @@
         <!-- 3. Thanh lọc Hãng sản xuất & Bộ lọc nhanh -->
         <section
           id="filter-panel"
-          class="relative overflow-hidden rounded-[24px] p-4 mb-6 bg-white/80 dark:bg-slate-950/75 border border-zinc-200/80 dark:border-blue-500/25 shadow-sm"
+          class="relative overflow-hidden rounded-[24px] p-4 mb-6 bg-white/80 border border-zinc-200/80 shadow-sm"
         >
           <div class="filter-content relative z-10 space-y-3">
             <!-- Dải nút chọn hãng (Brand Chips) -->
@@ -790,13 +790,13 @@
         <div class="flex flex-wrap items-end justify-between gap-3 mb-6">
           <div>
             <span
-              class="inline-flex px-3 py-1 rounded-full text-xs font-bold bg-blue-600/10 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300"
+              class="inline-flex px-3 py-1 rounded-full text-xs font-bold bg-blue-600/10 text-blue-700"
               data-i18n="news.badge"
               >Tin công nghệ</span
             >
             <h1
               id="news-view-heading"
-              class="mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white"
+              class="mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900"
               data-i18n="nav.news"
             >
               Tin tức
@@ -805,7 +805,7 @@
           <a
             href="#trang-chu"
             data-view-link="home"
-            class="inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 rounded-xl text-sm font-bold text-blue-600 dark:text-blue-300 bg-blue-50/90 dark:bg-blue-950/60 hover:bg-blue-100 dark:hover:bg-blue-900/70 transition"
+            class="inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 rounded-xl text-sm font-bold text-blue-600 bg-blue-50/90 hover:bg-blue-100 transition"
           >
             <span data-i18n="nav.backHome">← Quay lại Trang chủ</span>
           </a>
@@ -819,12 +819,12 @@
       <section
         id="blank-page-section"
         data-view-transition="blank"
-        class="hidden max-w-7xl mx-4 sm:mx-auto my-6 rounded-[28px] p-6 sm:p-10 bg-white/75 dark:bg-slate-950/75 border border-zinc-200/80 dark:border-blue-500/25 backdrop-blur-md shadow-sm"
+        class="hidden max-w-7xl mx-4 sm:mx-auto my-6 rounded-[28px] p-6 sm:p-10 bg-white/75 border border-zinc-200/80 backdrop-blur-md shadow-sm"
       >
         <button
           id="blank-page-back"
           type="button"
-          class="mb-6 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-100 dark:bg-slate-900 hover:bg-zinc-200 dark:hover:bg-blue-950/80 font-semibold text-sm transition"
+          class="mb-6 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-100 hover:bg-zinc-200 font-semibold text-sm transition"
         >
           <span data-i18n="nav.backHome">← Quay lại Trang chủ</span>
         </button>
@@ -833,13 +833,13 @@
           class="text-3xl sm:text-4xl font-extrabold tracking-tight"
         ></h1>
         <div
-          class="mt-6 min-h-[360px] rounded-[24px] border border-dashed border-zinc-300 dark:border-blue-500/30 bg-zinc-50/70 dark:bg-slate-900/50 p-6"
+          class="mt-6 min-h-[360px] rounded-[24px] border border-dashed border-zinc-300 bg-zinc-50/70 p-6"
         >
           <div
-            class="my-12 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white/70 dark:bg-slate-950/60 p-6 shadow-sm"
+            class="my-12 rounded-2xl border border-zinc-200 bg-white/70 p-6 shadow-sm"
           >
             <p
-              class="text-sm text-left text-zinc-500 dark:text-zinc-400"
+              class="text-sm text-left text-zinc-500"
               data-i18n="status.updating"
             >
               Trang đang được cập nhật. Vui lòng quay lại sau.
@@ -870,7 +870,7 @@
             <svg
               aria-hidden="true"
               viewBox="0 0 24 24"
-              class="w-6 h-6 sm:w-7 sm:h-7 shrink-0 text-slate-400 dark:text-slate-400"
+              class="w-6 h-6 sm:w-7 sm:h-7 shrink-0 text-slate-400"
               fill="none"
               stroke="currentColor"
               stroke-width="2.1"
@@ -890,7 +890,7 @@
               aria-expanded="false"
               aria-controls="search-suggestion-results"
               autocomplete="off"
-              class="apple-search-input flex-1 min-w-0 bg-transparent text-lg sm:text-2xl font-semibold text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 outline-none"
+              class="apple-search-input flex-1 min-w-0 bg-transparent text-lg sm:text-2xl font-semibold text-slate-900 placeholder:text-slate-400 outline-none"
             />
 
             <button
@@ -898,7 +898,7 @@
               type="button"
               aria-label="Xóa từ khóa tìm kiếm"
               data-i18n-aria-label="search.clear"
-              class="hidden w-8 h-8 shrink-0 items-center justify-center rounded-full bg-slate-200/80 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700 text-sm font-bold transition"
+              class="hidden w-8 h-8 shrink-0 items-center justify-center rounded-full bg-slate-200/80 text-slate-600 hover:bg-slate-300 text-sm font-bold transition"
             >
               &times;
             </button>
@@ -908,7 +908,7 @@
               type="button"
               aria-label="Đóng tìm kiếm"
               data-i18n-aria-label="search.close"
-              class="w-11 h-11 min-w-[44px] min-h-[44px] shrink-0 inline-flex items-center justify-center rounded-full bg-slate-100 dark:bg-slate-900/90 hover:bg-slate-200 dark:hover:bg-blue-950/90 text-2xl font-bold leading-none text-slate-700 dark:text-slate-200 transition"
+              class="w-11 h-11 min-w-[44px] min-h-[44px] shrink-0 inline-flex items-center justify-center rounded-full bg-slate-100 hover:bg-slate-200 text-2xl font-bold leading-none text-slate-700 transition"
             >
               &times;
             </button>
@@ -978,12 +978,12 @@
             type="button"
             aria-label="Đóng"
             data-i18n-aria-label="account.close"
-            class="absolute right-0 top-0 w-9 h-9 inline-flex items-center justify-center rounded-full bg-zinc-100/80 dark:bg-slate-900/80 hover:bg-zinc-200 dark:hover:bg-blue-950/80 font-bold transition"
+            class="absolute right-0 top-0 w-9 h-9 inline-flex items-center justify-center rounded-full bg-zinc-100/80 hover:bg-zinc-200 font-bold transition"
           >
             ✕
           </button>
           <div
-            class="mx-auto mb-4 w-14 h-14 inline-flex items-center justify-center rounded-2xl bg-blue-600/10 text-blue-600 dark:bg-blue-500/15 dark:text-blue-300"
+            class="mx-auto mb-4 w-14 h-14 inline-flex items-center justify-center rounded-2xl bg-blue-600/10 text-blue-600"
             aria-hidden="true"
           >
             <svg
@@ -1007,7 +1007,7 @@
           </h2>
           <p
             id="account-modal-description"
-            class="mt-2 text-sm text-zinc-600 dark:text-zinc-300"
+            class="mt-2 text-sm text-zinc-600"
             data-i18n="account.updating"
           >
             Tính năng tài khoản đang được cập nhật.
@@ -1039,12 +1039,12 @@
       >
         <!-- Thanh tiêu đề mảnh ở trên -->
         <div
-          class="modal-header detail-modal-topbar relative z-20 shrink-0 flex items-center justify-between gap-3 px-4 py-3 sm:px-6 sm:py-3.5 border-b border-slate-200/80 dark:border-blue-500/20"
+          class="modal-header detail-modal-topbar relative z-20 shrink-0 flex items-center justify-between gap-3 px-4 py-3 sm:px-6 sm:py-3.5 border-b border-slate-200/80"
         >
           <h2
             id="detail-modal-title"
             data-i18n="modal.title"
-            class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white"
+            class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900"
           >
             Thông số kỹ thuật
           </h2>
@@ -1053,7 +1053,7 @@
             type="button"
             aria-label="Đóng bảng thông số"
             data-i18n-aria-label="modal.close"
-            class="detail-modal-close-btn w-10 h-10 min-w-[40px] min-h-[40px] shrink-0 inline-flex items-center justify-center rounded-full bg-slate-100/90 dark:bg-slate-900/85 hover:bg-slate-200 dark:hover:bg-blue-950/90 text-2xl font-bold leading-none text-slate-700 dark:text-slate-200 active:scale-95 transition"
+            class="detail-modal-close-btn w-10 h-10 min-w-[40px] min-h-[40px] shrink-0 inline-flex items-center justify-center rounded-full bg-slate-100/90 hover:bg-slate-200 text-2xl font-bold leading-none text-slate-700 active:scale-95 transition"
           >
             &times;
           </button>
@@ -1147,14 +1147,14 @@
     </div>
 
     <footer
-      class="relative z-10 border-t border-zinc-200/80 dark:border-blue-500/20 bg-white/75 dark:bg-slate-950/75 backdrop-blur-md"
+      class="relative z-10 border-t border-zinc-200/80 bg-white/75 backdrop-blur-md"
     >
       <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 sm:gap-12">
           <div>
             <div class="flex items-center gap-3">
               <div
-                class="tw-logo-hat-wrap w-12 h-12 rounded-xl bg-white dark:bg-slate-900 border border-zinc-200 dark:border-blue-500/25 p-1.5 shadow-sm"
+                class="tw-logo-hat-wrap w-12 h-12 rounded-xl bg-white border border-zinc-200 p-1.5 shadow-sm"
               >
                 <img
                   src="assets/images/logo.png"
@@ -1226,7 +1226,7 @@
               <h2 class="text-xl font-extrabold tracking-wide">THANH WIND</h2>
             </div>
             <p
-              class="mt-4 max-w-md text-sm leading-relaxed text-zinc-600 dark:text-zinc-300"
+              class="mt-4 max-w-md text-sm leading-relaxed text-zinc-600"
               data-i18n="footer.about"
             >
               Thanh Wind mang đến thông tin công nghệ, điện thoại nổi bật và
@@ -1241,16 +1241,16 @@
             >
               KẾT NỐI
             </h2>
-            <p class="mt-2 text-sm text-zinc-600 dark:text-zinc-300">
+            <p class="mt-2 text-sm text-zinc-600">
               <span data-i18n="footer.follow"
                 >Theo dõi các kênh chính thức của Thanh Wind.</span
               >
             </p>
-            <p class="mt-3 text-sm text-zinc-600 dark:text-zinc-300">
+            <p class="mt-3 text-sm text-zinc-600">
               <span data-i18n="footer.contactEmail">Email liên hệ:</span>
               <a
                 href="mailto:thanhwindofficial@gmail.com"
-                class="font-semibold text-blue-600 hover:underline dark:text-blue-300"
+                class="font-semibold text-blue-600 hover:underline"
                 >thanhwindofficial@gmail.com</a
               >
             </p>
@@ -1261,7 +1261,7 @@
                 data-page-link="Facebook Thanh Wind"
                 aria-label="Facebook"
                 data-i18n-aria-label="footer.facebook"
-                class="footer-social-link w-10 h-10 inline-flex items-center justify-center rounded-full bg-zinc-100 dark:bg-slate-900 border border-zinc-200 dark:border-blue-500/25 hover:bg-blue-600 hover:text-white hover:border-blue-600"
+                class="footer-social-link w-10 h-10 inline-flex items-center justify-center rounded-full bg-zinc-100 border border-zinc-200 hover:bg-blue-600 hover:text-white hover:border-blue-600"
               >
                 <svg
                   aria-hidden="true"
@@ -1280,7 +1280,7 @@
                 data-page-link="TikTok Thanh Wind"
                 aria-label="TikTok"
                 data-i18n-aria-label="footer.tiktok"
-                class="footer-social-link w-10 h-10 inline-flex items-center justify-center rounded-full bg-zinc-100 dark:bg-slate-900 border border-zinc-200 dark:border-blue-500/25 hover:bg-blue-600 hover:text-white hover:border-blue-600"
+                class="footer-social-link w-10 h-10 inline-flex items-center justify-center rounded-full bg-zinc-100 border border-zinc-200 hover:bg-blue-600 hover:text-white hover:border-blue-600"
               >
                 <svg
                   aria-hidden="true"
@@ -1299,7 +1299,7 @@
                 data-page-link="YouTube Thanh Wind"
                 aria-label="YouTube"
                 data-i18n-aria-label="footer.youtube"
-                class="footer-social-link w-10 h-10 inline-flex items-center justify-center rounded-full bg-zinc-100 dark:bg-slate-900 border border-zinc-200 dark:border-blue-500/25 hover:bg-blue-600 hover:text-white hover:border-blue-600"
+                class="footer-social-link w-10 h-10 inline-flex items-center justify-center rounded-full bg-zinc-100 border border-zinc-200 hover:bg-blue-600 hover:text-white hover:border-blue-600"
               >
                 <svg
                   aria-hidden="true"
@@ -1317,7 +1317,7 @@
                 href="mailto:thanhwindofficial@gmail.com"
                 aria-label="Email"
                 data-i18n-aria-label="footer.email"
-                class="footer-social-link w-10 h-10 inline-flex items-center justify-center rounded-full bg-zinc-100 dark:bg-slate-900 border border-zinc-200 dark:border-blue-500/25 hover:bg-blue-600 hover:text-white hover:border-blue-600"
+                class="footer-social-link w-10 h-10 inline-flex items-center justify-center rounded-full bg-zinc-100 border border-zinc-200 hover:bg-blue-600 hover:text-white hover:border-blue-600"
               >
                 <svg
                   aria-hidden="true"
@@ -1336,10 +1336,10 @@
         </div>
 
         <div
-          class="mt-10 pt-6 border-t border-zinc-200/80 dark:border-blue-500/20 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs"
+          class="mt-10 pt-6 border-t border-zinc-200/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs"
         >
           <p
-            class="text-zinc-500 dark:text-zinc-400"
+            class="text-zinc-500"
             data-i18n="footer.copyright"
           >
             © 2026 Thanh Wind. Đã đăng ký bản quyền.
@@ -1777,7 +1777,7 @@
           type="button"
           aria-label="Đóng hướng dẫn"
           data-i18n-aria-label="account.close"
-          class="absolute right-3 top-3 z-20 inline-flex h-10 w-10 min-w-[40px] min-h-[40px] items-center justify-center rounded-full bg-slate-100/90 dark:bg-slate-900/85 text-2xl font-bold leading-none text-slate-600 transition hover:bg-slate-200 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-blue-950/90 dark:hover:text-white"
+          class="absolute right-3 top-3 z-20 inline-flex h-10 w-10 min-w-[40px] min-h-[40px] items-center justify-center rounded-full bg-slate-100/90 text-2xl font-bold leading-none text-slate-600 transition hover:bg-slate-200 hover:text-slate-900"
         >
           &times;
         </button>
@@ -1792,14 +1792,14 @@
           <h2
             id="pwa-guide-title"
             data-i18n="pwa.install"
-            class="mt-3.5 text-lg font-extrabold text-slate-900 dark:text-white"
+            class="mt-3.5 text-lg font-extrabold text-slate-900"
           >
             Cài đặt ứng dụng
           </h2>
 
           <p
             id="pwa-guide-desc"
-            class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-200"
+            class="mt-2.5 text-sm leading-relaxed text-slate-700"
           >
             Trên Safari: nhấn <strong>Chia sẻ</strong> → chọn
             <strong>Thêm vào MH chính</strong> → nhấn <strong>Thêm</strong>.
@@ -1960,11 +1960,11 @@
       </div>
     </div>
 
-    <script src="js/security.js?v=25"></script>
-    <script src="js/app.js?v=25"></script>
-    <script src="js/liquid-glass.js?v=25"></script>
-    <script src="js/mobile-liquid-ios27.js?v=26" defer></script>
-    <script src="js/legal-pages.js?v=25"></script>
+    <script src="js/security.js?v=27"></script>
+    <script src="js/app.js?v=27"></script>
+    <script src="js/liquid-glass.js?v=27"></script>
+    <script src="js/mobile-liquid-ios27.js?v=27" defer></script>
+    <script src="js/legal-pages.js?v=27"></script>
 
     <!-- Popup Thông báo khi bấm vào tên / logo hãng điện thoại -->
     <div
@@ -1984,14 +1984,14 @@
           type="button"
           aria-label="Đóng thông báo"
           data-i18n-aria-label="phones.noticeClose"
-          class="absolute right-3 top-3 z-20 inline-flex h-10 w-10 min-w-[40px] min-h-[40px] items-center justify-center rounded-full bg-slate-100/90 dark:bg-slate-900/85 text-2xl font-bold leading-none text-slate-600 transition hover:bg-slate-200 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-blue-950/90 dark:hover:text-white"
+          class="absolute right-3 top-3 z-20 inline-flex h-10 w-10 min-w-[40px] min-h-[40px] items-center justify-center rounded-full bg-slate-100/90 text-2xl font-bold leading-none text-slate-600 transition hover:bg-slate-200 hover:text-slate-900"
         >
           &times;
         </button>
 
         <div class="relative z-10 flex flex-col items-center text-center pt-1">
           <span
-            class="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-blue-600/12 text-blue-600 dark:bg-blue-500/20 dark:text-blue-300 shadow-sm"
+            class="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-blue-600/12 text-blue-600 shadow-sm"
             aria-hidden="true"
           >
             <svg
@@ -2011,7 +2011,7 @@
           <h2
             id="phones-notice-title"
             data-i18n="phones.noticeTitle"
-            class="mt-3.5 text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white"
+            class="mt-3.5 text-lg sm:text-xl font-extrabold text-slate-900"
           >
             Thông báo
           </h2>
@@ -2019,7 +2019,7 @@
           <p
             id="phones-notice-text"
             data-i18n="phones.notice"
-            class="mt-2.5 text-sm sm:text-[15px] leading-relaxed text-slate-700 dark:text-slate-200"
+            class="mt-2.5 text-sm sm:text-[15px] leading-relaxed text-slate-700"
           >
             Đây là trang thông tin dùng để cập nhật giá thị trường tại Việt Nam,
             không phải trang bán hàng. Trân trọng cảm ơn quý khách.
@@ -2036,6 +2036,6 @@
         </div>
       </div>
     </div>
-    <script src="js/theme-effects.js?v=23" defer></script>
+    <script src="js/theme-effects.js?v=27" defer></script>
   </body>
 </html>

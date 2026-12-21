@@ -2529,7 +2529,7 @@ function formatNewsIsoDate(dateStr) {
 function renderNewsImage(article, imageKey, alt) {
   const imagePath = article.images?.[imageKey];
   if (!imagePath) return "";
-  return `<img src="${escapeHtml(imagePath)}" alt="${escapeHtml(alt)}" loading="lazy" class="w-full h-auto rounded-2xl my-4 object-cover border border-zinc-200/70 dark:border-blue-500/20 shadow-sm" />`;
+  return `<img src="${escapeHtml(imagePath)}" alt="${escapeHtml(alt)}" loading="lazy" class="w-full h-auto rounded-2xl my-4 object-cover border border-zinc-200/70 shadow-sm" />`;
 }
 
 function renderNewsArticleContent(article) {
@@ -2541,13 +2541,13 @@ function renderNewsArticleContent(article) {
 
   return `
     ${coverImageHtml}
-    <p class="mb-6 text-base leading-relaxed text-zinc-700 dark:text-zinc-300">${escapeHtml(content.intro)}</p>
+    <p class="mb-6 text-base leading-relaxed text-zinc-700">${escapeHtml(content.intro)}</p>
     ${content.sections
       .map((section) => {
         const paragraphs = (section.paragraphs || [])
           .map(
             (paragraph) =>
-              `<p class="mt-3 leading-relaxed text-zinc-700 dark:text-zinc-300">${escapeHtml(paragraph)}</p>`,
+              `<p class="mt-3 leading-relaxed text-zinc-700">${escapeHtml(paragraph)}</p>`,
           )
           .join("");
 
@@ -2561,7 +2561,7 @@ function renderNewsArticleContent(article) {
                     (step) => `
                       <div>
                         <h4 class="font-bold">${escapeHtml(step.heading)}</h4>
-                        <p class="mt-2 leading-relaxed text-zinc-700 dark:text-zinc-300">${escapeHtml(step.text)}</p>
+                        <p class="mt-2 leading-relaxed text-zinc-700">${escapeHtml(step.text)}</p>
                         ${renderNewsImage(article, step.image, step.heading)}
                       </div>
                     `,
@@ -2598,12 +2598,12 @@ function ensureNewsModal() {
   modal.setAttribute("aria-labelledby", "news-modal-title");
   modal.innerHTML = `
     <div class="animate-modal modal-glass-panel relative flex max-h-[92dvh] w-full max-w-4xl flex-col overflow-hidden rounded-[28px] p-4 shadow-2xl sm:p-6">
-      <header class="relative z-10 flex shrink-0 items-start justify-between gap-4 border-b border-zinc-100/80 pb-3 dark:border-blue-500/20 sm:pb-4">
+      <header class="relative z-10 flex shrink-0 items-start justify-between gap-4 border-b border-zinc-100/80 pb-3 sm:pb-4">
         <div class="min-w-0">
           <p id="news-modal-category" class="text-xs font-bold tracking-wide text-blue-600"></p>
           <h2 id="news-modal-title" class="mt-1 text-xl font-extrabold sm:text-2xl"></h2>
         </div>
-        <button type="button" data-news-close class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-zinc-100/80 font-bold hover:bg-zinc-200 dark:bg-slate-900/80 dark:hover:bg-blue-950/80" aria-label="${escapeHtml(t("news.close"))}">
+        <button type="button" data-news-close class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-zinc-100/80 font-bold hover:bg-zinc-200" aria-label="${escapeHtml(t("news.close"))}">
           ✕
         </button>
       </header>
@@ -2653,7 +2653,7 @@ function renderNewsModalContent(articleId) {
   if (body) {
     const isoDate = formatNewsIsoDate(article.date);
     body.innerHTML = `
-      <div class="mb-6 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-zinc-500 dark:text-zinc-400">
+      <div class="mb-6 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-zinc-500">
         <span>${t("news.published")}: <time datetime="${escapeHtml(isoDate)}">${escapeHtml(article.date)}</time></span>
         <span>${t("news.source")}: ${escapeHtml(article.source)}</span>
       </div>
@@ -2702,26 +2702,26 @@ function buildNewsCardsHtml() {
     const summary = article.summary[currentLanguage] || article.summary.vi;
     const isoDate = formatNewsIsoDate(article.date);
     const latestBadge = article.isLatest
-      ? `<span class="inline-flex rounded-full bg-amber-500/10 px-3 py-1 text-xs font-bold text-amber-700 dark:bg-amber-400/15 dark:text-amber-300">${escapeHtml(t("news.latest"))}</span>`
+      ? `<span class="inline-flex rounded-full bg-amber-500/10 px-3 py-1 text-xs font-bold text-amber-700">${escapeHtml(t("news.latest"))}</span>`
       : "";
     return `
-      <article class="overflow-hidden rounded-2xl border border-zinc-200/80 bg-white/85 shadow-sm transition hover:-translate-y-1 hover:shadow-lg dark:border-blue-500/25 dark:bg-slate-950/80 flex flex-col">
+      <article class="overflow-hidden rounded-2xl border border-zinc-200/80 bg-white/85 shadow-sm transition hover:-translate-y-1 hover:shadow-lg flex flex-col">
         <button type="button" data-news-open="${escapeHtml(article.id)}" aria-label="${escapeHtml(t("news.readArticle"))}: ${escapeHtml(title)}" class="flex flex-1 flex-col w-full text-left cursor-pointer">
           <img src="${escapeHtml(article.thumbnail)}" alt="${escapeHtml(title)}" loading="lazy" class="w-full h-auto aspect-[16/9] object-cover" />
           <div class="p-5 flex flex-1 flex-col justify-between">
             <div>
               <div class="flex flex-wrap gap-2">
                 ${latestBadge}
-                <span class="inline-flex rounded-full bg-blue-600/10 px-3 py-1 text-xs font-bold text-blue-700 dark:bg-blue-400/15 dark:text-blue-300">${escapeHtml(category)}</span>
+                <span class="inline-flex rounded-full bg-blue-600/10 px-3 py-1 text-xs font-bold text-blue-700">${escapeHtml(category)}</span>
               </div>
-              <h3 class="mt-3 text-lg sm:text-xl font-extrabold leading-snug text-slate-900 dark:text-white">${escapeHtml(title)}</h3>
-              <p class="mt-2 line-clamp-3 text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">${escapeHtml(summary)}</p>
+              <h3 class="mt-3 text-lg sm:text-xl font-extrabold leading-snug text-slate-900">${escapeHtml(title)}</h3>
+              <p class="mt-2 line-clamp-3 text-sm leading-relaxed text-zinc-600">${escapeHtml(summary)}</p>
             </div>
-            <div class="mt-4 pt-3 border-t border-slate-100 dark:border-blue-500/15">
-              <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-500 dark:text-zinc-400">
+            <div class="mt-4 pt-3 border-t border-slate-100">
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-500">
                 <span>${t("news.published")}: <time datetime="${escapeHtml(isoDate)}">${escapeHtml(article.date)}</time></span>
               </div>
-              <span class="mt-2.5 inline-flex text-sm font-bold text-blue-600 dark:text-blue-400">${escapeHtml(t("news.readArticle"))} →</span>
+              <span class="mt-2.5 inline-flex text-sm font-bold text-blue-600">${escapeHtml(t("news.readArticle"))} →</span>
             </div>
           </div>
         </button>
@@ -2743,7 +2743,7 @@ function renderNewsPage() {
   const cardsHtml =
     Array.isArray(NEWS_ARTICLES) && NEWS_ARTICLES.length > 0
       ? buildNewsCardsHtml()
-      : `<div class="col-span-full rounded-2xl border border-zinc-200/80 dark:border-blue-500/25 bg-white/80 dark:bg-slate-950/75 p-6 text-sm text-zinc-600 dark:text-zinc-300">${escapeHtml(t("news.emptyUpdating"))}</div>`;
+      : `<div class="col-span-full rounded-2xl border border-zinc-200/80 bg-white/80 p-6 text-sm text-zinc-600">${escapeHtml(t("news.emptyUpdating"))}</div>`;
 
   const homeNewsGrid = document.getElementById("home-news-grid");
   if (homeNewsGrid) {
@@ -3733,8 +3733,8 @@ function renderSpecColumn(iconKey, label, value) {
   return `
     <div class="spec-column flex flex-col items-start text-left">
       <span class="spec-icon">${SPEC_ICONS[iconKey]}</span>
-      <span class="mt-3 text-xs font-semibold text-slate-500 dark:text-slate-400">${label}</span>
-      <div class="mt-1.5 space-y-1 text-sm font-semibold leading-snug text-slate-900 dark:text-slate-100">
+      <span class="mt-3 text-xs font-semibold text-slate-500">${label}</span>
+      <div class="mt-1.5 space-y-1 text-sm font-semibold leading-snug text-slate-900">
         ${lines
           .map((line) => `<p>${escapeHtml(translateProductText(line))}</p>`)
           .join("")}
@@ -3745,8 +3745,8 @@ function renderSpecColumn(iconKey, label, value) {
 
 function statusMessage(message) {
   return `
-    <div class="my-12 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white/70 dark:bg-slate-950/60 p-6 shadow-sm">
-      <p class="text-sm text-left text-zinc-500 dark:text-zinc-400">${message}</p>
+    <div class="my-12 rounded-2xl border border-zinc-200 bg-white/70 p-6 shadow-sm">
+      <p class="text-sm text-left text-zinc-500">${message}</p>
     </div>
   `;
 }
@@ -3850,12 +3850,12 @@ function renderMobileDrawerBrands() {
         type="button"
         data-mobile-brand="${escapeHtml(brand)}"
         aria-label="${escapeHtml(label)}"
-        class="mobile-menu-brand-item${isActive ? " is-active" : ""}"
+        class="mobile-menu-brand-item${isActive ?" is-active" :""}"
       >
         <span class="inline-flex items-center gap-2.5 min-w-0">
           ${getBrandLogo(brand)}
         </span>
-        <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-400 dark:text-slate-400 shrink-0">
+        <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-400 shrink-0">
           <span>${count}</span>
           <span aria-hidden="true">→</span>
         </span>
@@ -4784,7 +4784,7 @@ function renderHero() {
           bgUrl = cleanSrc;
         }
         return `
-        <div class="hero-slide ${index === heroIndex ? "active" : ""}" style="--hero-image: url('${escapeHtml(bgUrl)}')">
+        <div class="hero-slide ${index === heroIndex ?"active" :""}" style="--hero-image: url('${escapeHtml(bgUrl)}')">
           <img
             src="${escapeHtml(cleanSrc)}"
             alt="${escapeHtml(slide.title)}"
@@ -4802,7 +4802,7 @@ function renderHero() {
     dots.innerHTML = heroSlides
       .map(
         (_, index) =>
-          `<button type="button" class="hero-dot ${index === heroIndex ? "active" : ""}" data-slide="${index}" aria-label="${escapeHtml(t("hero.gotoSlide", { number: index + 1 }))}"></button>`,
+          `<button type="button" class="hero-dot ${index === heroIndex ?"active" :""}" data-slide="${index}" aria-label="${escapeHtml(t("hero.gotoSlide", { number: index + 1 }))}"></button>`,
       )
       .join("");
     dots.querySelectorAll("[data-slide]").forEach((dot) => {
@@ -5093,7 +5093,7 @@ function renderBrandButtons() {
     const isActive = selectedBrand === "ALL";
     const activeClasses = isActive
       ? "bg-blue-600 text-white border-blue-600 shadow-md shadow-blue-600/25"
-      : "bg-slate-100 text-black border-slate-200 hover:bg-blue-50 hover:border-blue-300 dark:bg-slate-900/80 dark:text-white dark:border-blue-500/25 dark:hover:border-blue-400";
+      : "bg-slate-100 text-black border-slate-200 hover:bg-blue-50 hover:border-blue-300 ";
 
     return `
       <button
@@ -5115,7 +5115,7 @@ function renderBrandButtons() {
       const isActive = normalizeBrand(selectedBrand) === item.value;
       const activeClasses = isActive
         ? "bg-blue-600 text-white border-blue-600 shadow-md shadow-blue-600/25"
-        : "bg-slate-100 text-black border-slate-200 hover:bg-blue-50 hover:border-blue-300 dark:bg-slate-900/80 dark:text-white dark:border-blue-500/25 dark:hover:border-blue-400";
+        : "bg-slate-100 text-black border-slate-200 hover:bg-blue-50 hover:border-blue-300 ";
 
       return `
         <button
@@ -5233,7 +5233,7 @@ function renderSamsungSeriesButtons() {
   const activeClasses =
     "border-blue-600 bg-blue-600 text-white shadow-sm";
   const inactiveClasses =
-    "border-slate-200 bg-white/70 text-slate-700 hover:border-blue-300 hover:bg-blue-50 dark:border-blue-500/25 dark:bg-slate-900/70 dark:text-slate-200 dark:hover:border-blue-400";
+    "border-slate-200 bg-white/70 text-slate-700 hover:border-blue-300 hover:bg-blue-50 ";
 
   container.innerHTML = seriesOptions
     .map(({ value, label }) => {
@@ -5291,7 +5291,7 @@ function renderXiaomiSeriesButtons() {
   const activeClasses =
     "border-blue-600 bg-blue-600 text-white shadow-sm";
   const inactiveClasses =
-    "border-slate-200 bg-white/70 text-slate-700 hover:border-blue-300 hover:bg-blue-50 dark:border-blue-500/25 dark:bg-slate-900/70 dark:text-slate-200 dark:hover:border-blue-400";
+    "border-slate-200 bg-white/70 text-slate-700 hover:border-blue-300 hover:bg-blue-50 ";
 
   container.innerHTML = seriesOptions
     .map(({ value, label }) => {
@@ -5349,7 +5349,7 @@ function renderOppoSeriesButtons() {
   const activeClasses =
     "border-blue-600 bg-blue-600 text-white shadow-sm";
   const inactiveClasses =
-    "border-slate-200 bg-white/70 text-slate-700 hover:border-blue-300 hover:bg-blue-50 dark:border-blue-500/25 dark:bg-slate-900/70 dark:text-slate-200 dark:hover:border-blue-400";
+    "border-slate-200 bg-white/70 text-slate-700 hover:border-blue-300 hover:bg-blue-50 ";
 
   container.innerHTML = seriesOptions
     .map(({ value, label }) => {
@@ -5406,7 +5406,7 @@ function renderVivoSeriesButtons() {
   const activeClasses =
     "border-blue-600 bg-blue-600 text-white shadow-sm";
   const inactiveClasses =
-    "border-slate-200 bg-white/70 text-slate-700 hover:border-blue-300 hover:bg-blue-50 dark:border-blue-500/25 dark:bg-slate-900/70 dark:text-slate-200 dark:hover:border-blue-400";
+    "border-slate-200 bg-white/70 text-slate-700 hover:border-blue-300 hover:bg-blue-50 ";
 
   container.innerHTML = seriesOptions
     .map(({ value, label }) => {
@@ -5463,7 +5463,7 @@ function renderGoogleSeriesButtons() {
   const activeClasses =
     "border-blue-600 bg-blue-600 text-white shadow-sm";
   const inactiveClasses =
-    "border-slate-200 bg-white/70 text-slate-700 hover:border-blue-300 hover:bg-blue-50 dark:border-blue-500/25 dark:bg-slate-900/70 dark:text-slate-200 dark:hover:border-blue-400";
+    "border-slate-200 bg-white/70 text-slate-700 hover:border-blue-300 hover:bg-blue-50 ";
 
   container.innerHTML = seriesOptions
     .map(({ value, label }) => {
@@ -5521,7 +5521,7 @@ function renderOnePlusSeriesButtons() {
   const activeClasses =
     "border-blue-600 bg-blue-600 text-white shadow-sm";
   const inactiveClasses =
-    "border-slate-200 bg-white/70 text-slate-700 hover:border-blue-300 hover:bg-blue-50 dark:border-blue-500/25 dark:bg-slate-900/70 dark:text-slate-200 dark:hover:border-blue-400";
+    "border-slate-200 bg-white/70 text-slate-700 hover:border-blue-300 hover:bg-blue-50 ";
 
   container.innerHTML = seriesOptions
     .map(({ value, label }) => {
@@ -5581,7 +5581,7 @@ function renderHonorSeriesButtons() {
   const activeClasses =
     "border-blue-600 bg-blue-600 text-white shadow-sm";
   const inactiveClasses =
-    "border-slate-200 bg-white/70 text-slate-700 hover:border-blue-300 hover:bg-blue-50 dark:border-blue-500/25 dark:bg-slate-900/70 dark:text-slate-200 dark:hover:border-blue-400";
+    "border-slate-200 bg-white/70 text-slate-700 hover:border-blue-300 hover:bg-blue-50 ";
 
   container.innerHTML = seriesOptions
     .map(({ value, label }) => {
@@ -5643,7 +5643,7 @@ function renderRealmeSeriesButtons() {
   const activeClasses =
     "border-blue-600 bg-blue-600 text-white shadow-sm";
   const inactiveClasses =
-    "border-slate-200 bg-white/70 text-slate-700 hover:border-blue-300 hover:bg-blue-50 dark:border-blue-500/25 dark:bg-slate-900/70 dark:text-slate-200 dark:hover:border-blue-400";
+    "border-slate-200 bg-white/70 text-slate-700 hover:border-blue-300 hover:bg-blue-50 ";
 
   container.innerHTML = seriesOptions
     .map(({ value, label }) => {
@@ -5807,7 +5807,7 @@ function renderProductCardHtml(product, index) {
       <div class="product-card-top min-w-0">
         <!-- Nhãn nổi bật & Logo hãng đơn lẻ (không lặp tên hãng) -->
         <div class="flex items-center justify-between gap-1.5 sm:gap-2 mb-2 sm:mb-3 min-w-0">
-          <span class="product-card-badge px-2 py-0.5 rounded-md text-[10px] sm:text-[11px] font-bold bg-blue-50 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300 truncate max-w-[68%]">
+          <span class="product-card-badge px-2 py-0.5 rounded-md text-[10px] sm:text-[11px] font-bold bg-blue-50 text-blue-700 truncate max-w-[68%]">
             ${escapeHtml(
               translateProductText(product.badge || t("product.official")),
             )}
@@ -5829,7 +5829,7 @@ function renderProductCardHtml(product, index) {
 
         <!-- Khung ảnh sản phẩm responsive (1:1 trên mobile) -->
         <div
-          class="product-card-image-wrap w-full rounded-2xl bg-white border border-slate-100 dark:border-blue-500/20 flex items-center justify-center cursor-pointer"
+          class="product-card-image-wrap w-full rounded-2xl bg-white border border-slate-100 flex items-center justify-center cursor-pointer"
         >
           <img
             src="${escapeHtml(product.image)}"
@@ -5847,7 +5847,7 @@ function renderProductCardHtml(product, index) {
             .slice(0, 2)
             .map(
               (tag) => `
-              <span class="product-card-tag px-1.5 sm:px-2 py-0.5 rounded-md text-[10px] sm:text-[11px] font-medium bg-slate-100 text-slate-800 dark:bg-slate-900 dark:text-slate-200 border border-slate-200/70 dark:border-blue-500/20">
+              <span class="product-card-tag px-1.5 sm:px-2 py-0.5 rounded-md text-[10px] sm:text-[11px] font-medium bg-slate-100 text-slate-800 border border-slate-200/70">
                 ${escapeHtml(translateProductText(tag))}
               </span>
             `,
@@ -5857,7 +5857,7 @@ function renderProductCardHtml(product, index) {
 
         <!-- Tên điện thoại (tối đa 2 dòng gọn gàng) -->
         <h3
-          class="product-card-title mt-2 sm:mt-2.5 font-extrabold text-[13.5px] sm:text-base leading-snug text-black dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors line-clamp-2 cursor-pointer"
+          class="product-card-title mt-2 sm:mt-2.5 font-extrabold text-[13.5px] sm:text-base leading-snug text-black group-hover:text-blue-600 transition-colors line-clamp-2 cursor-pointer"
           title="${escapeHtml(product.name)}"
         >
           ${escapeHtml(product.name)}
@@ -5885,7 +5885,7 @@ function renderProductCardHtml(product, index) {
               const isSelected = idx === activeIdx;
               const vClass = isSelected
                 ? "bg-blue-600 text-white border-blue-600 shadow-sm"
-                : "bg-slate-100 text-black border-slate-200 hover:border-blue-400 dark:bg-slate-900 dark:text-white dark:border-blue-500/25";
+                : "bg-slate-100 text-black border-slate-200 hover:border-blue-400 ";
               return `
                 <button
                   type="button"
@@ -5901,8 +5901,8 @@ function renderProductCardHtml(product, index) {
       </div>
 
       <!-- Giá tham khảo & Đánh giá (ghim đáy để các thẻ thẳng hàng) -->
-      <div class="product-card-footer mt-auto pt-2.5 sm:pt-3 border-t border-slate-100 dark:border-blue-500/15">
-        <div class="${numericPrice === null ? "price-updating-badge" : "product-card-price text-sm sm:text-lg font-extrabold text-red-600 dark:text-rose-400 leading-tight"}">
+      <div class="product-card-footer mt-auto pt-2.5 sm:pt-3 border-t border-slate-100">
+        <div class="${numericPrice === null ?"price-updating-badge" :"product-card-price text-sm sm:text-lg font-extrabold text-red-600 leading-tight"}">
           ${escapeHtml(formatProductPrice(currentVariant.price))}
         </div>
         ${
@@ -5918,7 +5918,7 @@ function renderProductCardHtml(product, index) {
           }
           ${
             currentVariant.discount
-              ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-rose-500/15 text-rose-600 dark:text-rose-300">${escapeHtml(currentVariant.discount)}</span>`
+              ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-rose-500/15 text-rose-600">${escapeHtml(currentVariant.discount)}</span>`
               : ""
           }
         </div>
@@ -5926,13 +5926,13 @@ function renderProductCardHtml(product, index) {
         <div class="product-card-meta-row flex flex-wrap items-center justify-between gap-x-2 gap-y-1 mt-2 sm:mt-3 text-[10.5px] sm:text-xs">
           ${
             hasVerifiedRating
-              ? `<span class="font-semibold text-amber-500">★ ${escapeHtml(String(product.rating))}${product.sold ? ` <span class="text-slate-500 dark:text-slate-400 font-normal">(${escapeHtml(product.sold)})</span>` : ""}</span>`
+              ? `<span class="font-semibold text-amber-500">★ ${escapeHtml(String(product.rating))}${product.sold ? ` <span class="text-slate-500 font-normal">(${escapeHtml(product.sold)})</span>` :""}</span>`
               : `<span class="product-no-review">${escapeHtml(t("product.noReviews"))}</span>`
           }
           <button
             type="button"
             onclick="openDetailModal('${escapeHtml(String(product.id))}')"
-            class="product-card-spec-btn font-bold text-blue-600 dark:text-blue-400 hover:underline cursor-pointer whitespace-nowrap"
+            class="product-card-spec-btn font-bold text-blue-600 hover:underline cursor-pointer whitespace-nowrap"
           >
             ${escapeHtml(t("product.specs"))}
           </button>
@@ -5983,14 +5983,14 @@ function renderProducts() {
             class="brand-group-trigger"
           >
             <span class="brand-group-logo-box">${getBrandLogo(brand)}</span>
-            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-blue-600/10 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300">
+            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-blue-600/10 text-blue-700">
               ${escapeHtml(countLabel)}
             </span>
           </button>
           <button
             type="button"
             data-brand-select="${escapeHtml(brand)}"
-            class="text-xs sm:text-sm font-bold text-blue-600 dark:text-blue-400 hover:underline cursor-pointer"
+            class="text-xs sm:text-sm font-bold text-blue-600 hover:underline cursor-pointer"
           >
             ${escapeHtml(t("phones.viewBrandAll"))}
           </button>
@@ -6243,7 +6243,7 @@ function getDetailTabRows(group, product) {
 }
 
 function renderSpecsMetaFooter() {
-  // Đã gỡ bỏ hoàn toàn theo yêu cầu (không hiển thị Nguồn thông số / Cập nhật lúc)
+  // Đã gỡ bỏ thanh thông tin chân modal theo yêu cầu
   return "";
 }
 
@@ -6356,7 +6356,7 @@ function renderDetailTabsNav() {
         id="modal-tab-${escapeHtml(group.key)}"
         data-detail-tab="${escapeHtml(group.key)}"
         aria-selected="${isActive}"
-        class="tgdd-tab-btn${isActive ? " is-active" : ""}"
+        class="tgdd-tab-btn${isActive ?" is-active" :""}"
       >${escapeHtml(t(group.titleKey))}</button>
     `;
   }).join("");
@@ -6471,7 +6471,7 @@ window.openDetailModal = function (productId, resetScroll = true, preserveTab = 
     modalBrand.setAttribute("title", displayBrand);
     modalBrand.innerHTML = hasBrandLogoImage
       ? getBrandLogo(product.brand)
-      : `<span class="text-xs font-extrabold uppercase tracking-wider text-blue-600 dark:text-blue-400">${escapeHtml(displayBrand)}</span>`;
+      : `<span class="text-xs font-extrabold uppercase tracking-wider text-blue-600">${escapeHtml(displayBrand)}</span>`;
   }
 
   // 2. Tên sản phẩm cỡ lớn, in đậm
@@ -6510,7 +6510,7 @@ window.openDetailModal = function (productId, resetScroll = true, preserveTab = 
                   type="button"
                   onclick="selectModalVariant('${escapeHtml(String(product.id))}', ${idx})"
                   aria-pressed="${isSelected}"
-                  class="detail-modal-storage-pill${isSelected ? " is-active" : ""}"
+                  class="detail-modal-storage-pill${isSelected ?" is-active" :""}"
                 >${escapeHtml(variant.storage)}</button>
               `;
             })
@@ -6544,7 +6544,7 @@ window.openDetailModal = function (productId, resetScroll = true, preserveTab = 
               return `
                 <button
                   type="button"
-                  class="modal-color-swatch${isSelected ? " is-active" : ""}"
+                  class="modal-color-swatch${isSelected ?" is-active" :""}"
                   style="--swatch-color: ${color.hex}"
                   data-color-index="${color.index}"
                   title="${escapeHtml(colorLabel)}"
@@ -6578,7 +6578,7 @@ window.openDetailModal = function (productId, resetScroll = true, preserveTab = 
         ? `<span class="text-slate-400 line-through font-medium">${escapeHtml(formatProductPrice(currentVariant.oldPrice))}</span>`
         : "";
     const discountHtml = currentVariant.discount
-      ? `<span class="px-1.5 py-0.5 rounded text-[11px] font-bold bg-rose-500/15 text-rose-600 dark:text-rose-300">${escapeHtml(currentVariant.discount)}</span>`
+      ? `<span class="px-1.5 py-0.5 rounded text-[11px] font-bold bg-rose-500/15 text-rose-600">${escapeHtml(currentVariant.discount)}</span>`
       : "";
     if (oldHtml || discountHtml) {
       modalOldPriceRow.innerHTML = `${oldHtml}${discountHtml}`;
@@ -7349,16 +7349,16 @@ function renderLegacyFeaturedStageUnused() {
             onerror="this.onerror=null;this.src='assets/images/logo.png';"
           />
           <div class="min-w-0 flex-1">
-            <p class="text-[11px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-300 truncate">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-blue-600 truncate">
               ${escapeHtml(brandName)}
             </p>
-            <h3 class="mt-0.5 text-base font-extrabold text-slate-900 dark:text-white line-clamp-2">
+            <h3 class="mt-0.5 text-base font-extrabold text-slate-900 line-clamp-2">
               ${escapeHtml(productName)}
             </h3>
-            <p class="mt-1.5 text-sm font-bold text-slate-700 dark:text-slate-200">
+            <p class="mt-1.5 text-sm font-bold text-slate-700">
               ${escapeHtml(priceText)}
             </p>
-            <span class="mt-1 inline-flex text-xs font-semibold text-blue-600 dark:text-blue-300">
+            <span class="mt-1 inline-flex text-xs font-semibold text-blue-600">
               ${escapeHtml(specsLabel)} →
             </span>
           </div>
@@ -7381,7 +7381,7 @@ function renderLegacyFeaturedStageUnused() {
         ? Array.from({ length: totalPages })
             .map(
               (_, i) =>
-                `<button type="button" class="${i === featuredIndex ? "is-active" : ""}" data-featured-dot="${i}" aria-label="${escapeHtml(t("featured.gotoSlide", { number: i + 1 }))}"></button>`,
+                `<button type="button" class="${i === featuredIndex ?"is-active" :""}" data-featured-dot="${i}" aria-label="${escapeHtml(t("featured.gotoSlide", { number: i + 1 }))}"></button>`,
             )
             .join("")
         : "";
@@ -7520,7 +7520,7 @@ function renderHub2026HeroOnly() {
               .join("")}</div>`
           : ""
       }
-      <div class="${isUpdating ? "price-updating-badge w-fit" : "hub-hero-price"}">${escapeHtml(priceText)}</div>
+      <div class="${isUpdating ?"price-updating-badge w-fit" :"hub-hero-price"}">${escapeHtml(priceText)}</div>
       <div class="hub-hero-actions">
         <button type="button" id="hub-hero-detail-btn" class="hub-cta-primary">
           <span>${escapeHtml(t("hub.viewDetails"))}</span>
@@ -7566,7 +7566,7 @@ function renderFeatured2026Hub() {
             role="tab"
             data-hub-idx="${idx}"
             aria-selected="${idx === hub2026Index}"
-            class="hub-thumb-btn${idx === hub2026Index ? " is-active" : ""}"
+            class="hub-thumb-btn${idx === hub2026Index ?" is-active" :""}"
           >
             <span class="hub-thumb-img-wrap">
               <img
@@ -7619,8 +7619,8 @@ function renderFeatured2026Hub() {
               />
             </div>
             <span class="product-card-brand-pill mt-2 w-fit">${escapeHtml(brandName)}</span>
-            <span class="mt-1.5 text-[13px] font-extrabold leading-snug text-slate-900 dark:text-white line-clamp-2">${escapeHtml(p.name)}</span>
-            <span class="mt-auto pt-1.5 ${isUpdating ? "price-updating-badge" : "text-[13px] font-extrabold text-red-600 dark:text-rose-400"}">${escapeHtml(priceText)}</span>
+            <span class="mt-1.5 text-[13px] font-extrabold leading-snug text-slate-900 line-clamp-2">${escapeHtml(p.name)}</span>
+            <span class="mt-auto pt-1.5 ${isUpdating ?"price-updating-badge" :"text-[13px] font-extrabold text-red-600"}">${escapeHtml(priceText)}</span>
           </button>
         `;
       })
@@ -7701,7 +7701,7 @@ function initBannerHeroSlider() {
   viewport.innerHTML = BANNER_HERO_ITEMS.map((item, idx) => {
     const encoded = item.image.replace(/ /g, "%20");
     return `
-      <div class="banner-hero-slide${idx === 0 ? " is-active" : ""}" data-banner-idx="${idx}" style="--banner-bg: url('${encoded}')">
+      <div class="banner-hero-slide${idx === 0 ?" is-active" :""}" data-banner-idx="${idx}" style="--banner-bg: url('${encoded}')">
         <img
           src="${escapeHtml(item.image)}"
           alt="${escapeHtml(item.title)}"
@@ -7718,7 +7718,7 @@ function initBannerHeroSlider() {
       (item, idx) => `
         <button
           type="button"
-          class="banner-hero-dot${idx === 0 ? " is-active" : ""}"
+          class="banner-hero-dot${idx === 0 ?" is-active" :""}"
           data-banner-dot="${idx}"
           aria-label="${escapeHtml(item.title)}"
         ></button>
