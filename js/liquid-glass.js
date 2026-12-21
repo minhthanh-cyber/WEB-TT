@@ -116,7 +116,8 @@
     { brand: "Google", label: "Pixel", logo: "assets/brands/google-pixel.webp" },
     { brand: "OnePlus", label: "OnePlus", logo: "assets/brands/one-plus.jpg" },
     { brand: "ROG Phone", label: "ROG Phone", logo: "assets/brands/rogphone.jpg" },
-    { brand: "Honor", label: "Honor", logo: "assets/brands/honor.jpg" },
+    { brand: "Honor", label: "Honor", logo: "assets/brands/honor.png" },
+    { brand: "Realme", label: "Realme", logo: "assets/brands/realme.jpg" },
   ];
 
   const TAB_KEYS = ["home", "phones", "news", "search", "menu"];

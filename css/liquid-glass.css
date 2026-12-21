@@ -1124,7 +1124,7 @@ html.dark .lg27-search-result-thumb {
 
 .lg27-menu-brands-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 6px;
 }
 
@@ -1466,6 +1466,24 @@ html.dark .tw-cookie-btn--reject:hover {
 
 .tw-cookie-btn--accept:hover {
   filter: brightness(1.06);
+}
+
+.price-updating-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #b45309;
+  background: rgba(245, 158, 11, 0.14);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+html.dark .price-updating-badge {
+  color: #fcd34d;
+  background: rgba(245, 158, 11, 0.18);
+  border-color: rgba(252, 211, 77, 0.35);
 }
 
 @media (max-width: 480px) {

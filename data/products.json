@@ -8296,5 +8296,1300 @@
         "image": "assets/images/phones/honor/honor-x70-1.png"
       }
     ]
+  },
+  {
+    "id": "realme-gt8-pro-5g",
+    "name": "Realme GT8 Pro 5G",
+    "brand": "Realme",
+    "series": "GT Series",
+    "badge": "Ricoh GR • 7000 mAh",
+    "image": "assets/images/phones/realme/realme-gt8-pro-5g-3.png",
+    "highlights": [
+      "6.79 inch LTPO AMOLED 144 Hz 2K",
+      "Snapdragon 8 Elite Gen 5, 7000 mAh"
+    ],
+    "note": "Đã unlock sim",
+    "rating": 5,
+    "sold": "1,3k",
+    "variants": [
+      {
+        "storage": "256 GB",
+        "price": 14790000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "6.79\" LTPO AMOLED 144Hz 2K (7000 nits)",
+      "camera": "50MP + 200MP tele 3x + 50MP Ricoh GR",
+      "chip": "Snapdragon 8 Elite Gen 5 (3nm)",
+      "battery": "7000mAh / 120W + 50W không dây",
+      "chipset": "Qualcomm Snapdragon 8 Elite Gen 5 (3 nm)",
+      "screenTech": "LTPO AMOLED 2K, 7000 nits",
+      "screenSize": "6.79 inch",
+      "refreshRate": "144 Hz",
+      "rearCamera": [
+        "50 MP chính",
+        "200 MP tele 3x",
+        "50 MP Ricoh GR"
+      ],
+      "batteryCapacity": "7000 mAh",
+      "chargingTech": [
+        "Sạc nhanh 120 W",
+        "Sạc không dây 50 W"
+      ],
+      "waterResistance": "IP68 / IP69",
+      "specialFeatures": "Đã unlock sim",
+      "network": "Hỗ trợ 5G"
+    },
+    "colors": [
+      {
+        "name": "Mặc định",
+        "hex": "#E2E8F0",
+        "image": "assets/images/phones/realme/realme-gt8-pro-5g-3.png"
+      }
+    ]
+  },
+  {
+    "id": "realme-gt8-5g",
+    "name": "Realme GT8 5G",
+    "brand": "Realme",
+    "series": "GT Series",
+    "badge": "Ricoh • 7000 mAh",
+    "image": "assets/images/phones/realme/realme-gt8-5g-4.png",
+    "highlights": [
+      "6.79 inch LTPO AMOLED 144 Hz 2K",
+      "Snapdragon 8 Elite, 7000 mAh"
+    ],
+    "note": "Đã unlock sim",
+    "rating": 4.9,
+    "sold": "1,1k",
+    "variants": [
+      {
+        "storage": "256 GB",
+        "price": 11790000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "6.79\" LTPO AMOLED 144Hz 2K (7000 nits)",
+      "camera": "50MP + 50MP tele 3.5x + 8MP Ricoh",
+      "chip": "Snapdragon 8 Elite (3nm)",
+      "battery": "7000mAh / 100W",
+      "chipset": "Qualcomm Snapdragon 8 Elite (3 nm)",
+      "screenTech": "LTPO AMOLED 2K, 7000 nits",
+      "screenSize": "6.79 inch",
+      "refreshRate": "144 Hz",
+      "rearCamera": [
+        "50 MP chính",
+        "50 MP tele 3.5x",
+        "8 MP Ricoh"
+      ],
+      "batteryCapacity": "7000 mAh",
+      "chargingTech": [
+        "Sạc nhanh 100 W"
+      ],
+      "waterResistance": "IP68 / IP69",
+      "specialFeatures": "Đã unlock sim",
+      "network": "Hỗ trợ 5G"
+    },
+    "colors": [
+      {
+        "name": "Mặc định",
+        "hex": "#CBD5E1",
+        "image": "assets/images/phones/realme/realme-gt8-5g-4.png"
+      }
+    ]
+  },
+  {
+    "id": "realme-gt-10000mah",
+    "name": "Realme GT 10.000mAh",
+    "brand": "Realme",
+    "series": "GT Series",
+    "badge": "Pin 10.000 mAh",
+    "image": "assets/images/phones/realme/realme-gt-1000mah.png",
+    "highlights": [
+      "6.7 inch AMOLED 120 Hz",
+      "Dimensity 7300, pin 10.000 mAh / 100 W"
+    ],
+    "note": "Giá tham khảo, chưa có lịch về hàng",
+    "rating": 4.9,
+    "sold": "420",
+    "variants": [
+      {
+        "storage": "256 GB",
+        "price": 12190000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "6.7\" AMOLED 120Hz",
+      "camera": "Đang cập nhật",
+      "chip": "Dimensity 7300",
+      "battery": "Pin 10.000mAh / 100W",
+      "chipset": "MediaTek Dimensity 7300",
+      "screenTech": "AMOLED",
+      "screenSize": "6.7 inch",
+      "refreshRate": "120 Hz",
+      "batteryCapacity": "10000 mAh",
+      "chargingTech": [
+        "Sạc nhanh 100 W"
+      ],
+      "specialFeatures": "Giá tham khảo, chưa có lịch về hàng",
+      "network": "Hỗ trợ 5G"
+    },
+    "colors": [
+      {
+        "name": "Mặc định",
+        "hex": "#475569",
+        "image": "assets/images/phones/realme/realme-gt-1000mah.png"
+      }
+    ]
+  },
+  {
+    "id": "realme-gt7-pro-5g",
+    "name": "Realme GT7 Pro 5G",
+    "brand": "Realme",
+    "series": "GT Series",
+    "badge": "Snapdragon 8 Elite",
+    "image": "assets/images/phones/realme/realme-gt7-pro.png",
+    "highlights": [
+      "6.78 inch LTPO AMOLED 120 Hz",
+      "Snapdragon 8 Elite, 6500 mAh / 120 W"
+    ],
+    "note": "ĐBH (Nguyên Seal ~10.990.000 ₫)",
+    "rating": 4.9,
+    "sold": "1,8k",
+    "variants": [
+      {
+        "storage": "256 GB",
+        "price": 8690000,
+        "oldPrice": 10990000,
+        "discount": "-21%"
+      }
+    ],
+    "specs": {
+      "screen": "6.78\" LTPO AMOLED 120Hz",
+      "camera": "50MP + 50MP tele 3x + 8MP",
+      "chip": "Snapdragon 8 Elite (3nm)",
+      "battery": "6500mAh / 120W",
+      "chipset": "Qualcomm Snapdragon 8 Elite (3 nm)",
+      "screenTech": "LTPO AMOLED",
+      "screenSize": "6.78 inch",
+      "refreshRate": "120 Hz",
+      "rearCamera": [
+        "50 MP chính",
+        "50 MP tele 3x",
+        "8 MP góc rộng"
+      ],
+      "batteryCapacity": "6500 mAh",
+      "chargingTech": [
+        "Sạc nhanh 120 W"
+      ],
+      "waterResistance": "IP68 / IP69",
+      "specialFeatures": "ĐBH (Nguyên Seal ~10.990.000 ₫)",
+      "network": "Hỗ trợ 5G"
+    },
+    "colors": [
+      {
+        "name": "Cam Mars",
+        "hex": "#C25934",
+        "image": "assets/images/phones/realme/realme-gt7-pro.png"
+      }
+    ]
+  },
+  {
+    "id": "realme-gt7-pro-racing-edition",
+    "name": "Realme GT7 Pro Racing Edition",
+    "brand": "Realme",
+    "series": "GT Series",
+    "badge": "Racing Edition",
+    "image": "assets/images/phones/realme/realme-gt7-pro-racing-edition.png",
+    "highlights": [
+      "6.78 inch LTPO AMOLED 120 Hz",
+      "Snapdragon 8 Elite, 6500 mAh / 120 W"
+    ],
+    "note": "ĐBH",
+    "rating": 4.9,
+    "sold": "980",
+    "variants": [
+      {
+        "storage": "256 GB",
+        "price": 7590000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "6.78\" LTPO AMOLED 120Hz",
+      "camera": "50MP + 8MP",
+      "chip": "Snapdragon 8 Elite (3nm)",
+      "battery": "6500mAh / 120W",
+      "chipset": "Qualcomm Snapdragon 8 Elite (3 nm)",
+      "screenTech": "LTPO AMOLED",
+      "screenSize": "6.78 inch",
+      "refreshRate": "120 Hz",
+      "rearCamera": [
+        "50 MP chính",
+        "8 MP góc rộng"
+      ],
+      "batteryCapacity": "6500 mAh",
+      "chargingTech": [
+        "Sạc nhanh 120 W"
+      ],
+      "waterResistance": "IP68 / IP69",
+      "specialFeatures": "ĐBH",
+      "network": "Hỗ trợ 5G"
+    },
+    "colors": [
+      {
+        "name": "Mặc định",
+        "hex": "#334155",
+        "image": "assets/images/phones/realme/realme-gt7-pro-racing-edition.png"
+      }
+    ]
+  },
+  {
+    "id": "realme-gt7-5g",
+    "name": "Realme GT7 5G",
+    "brand": "Realme",
+    "series": "GT Series",
+    "badge": "Pin 7200 mAh",
+    "image": "assets/images/phones/realme/realme-gt7-5g.png",
+    "highlights": [
+      "6.78 inch AMOLED 144 Hz (6500 nits)",
+      "Dimensity 9400+, 7200 mAh / 100 W"
+    ],
+    "note": "ĐBH",
+    "rating": 4.9,
+    "sold": "1,4k",
+    "variants": [
+      {
+        "storage": "256 GB",
+        "price": 7290000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "6.78\" AMOLED 144Hz (6500 nits)",
+      "camera": "Đang cập nhật",
+      "chip": "Dimensity 9400+ (3nm)",
+      "battery": "7200mAh / 100W",
+      "chipset": "MediaTek Dimensity 9400+ (3 nm)",
+      "screenTech": "AMOLED, 6500 nits",
+      "screenSize": "6.78 inch",
+      "refreshRate": "144 Hz",
+      "batteryCapacity": "7200 mAh",
+      "chargingTech": [
+        "Sạc nhanh 100 W"
+      ],
+      "specialFeatures": "ĐBH",
+      "network": "Hỗ trợ 5G"
+    },
+    "colors": [
+      {
+        "name": "Mặc định",
+        "hex": "#1E293B",
+        "image": "assets/images/phones/realme/realme-gt7-5g.png"
+      }
+    ]
+  },
+  {
+    "id": "realme-gt6-5g",
+    "name": "Realme GT6 5G",
+    "brand": "Realme",
+    "series": "GT Series",
+    "badge": "6000 nits",
+    "image": "assets/images/phones/realme/realme-gt6-xa-ch-tay.jpg",
+    "highlights": [
+      "6.78 inch LTPO AMOLED 120 Hz 6000 nits",
+      "Snapdragon 8 Gen 3 / 8s Gen 3"
+    ],
+    "note": "ĐBH",
+    "rating": 4.8,
+    "sold": "1,9k",
+    "variants": [
+      {
+        "storage": "256 GB",
+        "price": 5990000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "6.78\" LTPO AMOLED 120Hz 6000 nits",
+      "camera": "Đang cập nhật",
+      "chip": "Snapdragon 8 Gen 3 (nội địa) / 8s Gen 3 (quốc tế)",
+      "battery": "Đang cập nhật",
+      "chipset": "Snapdragon 8 Gen 3 (nội địa) / 8s Gen 3 (quốc tế)",
+      "screenTech": "LTPO AMOLED, 6000 nits",
+      "screenSize": "6.78 inch",
+      "refreshRate": "120 Hz",
+      "specialFeatures": "ĐBH",
+      "network": "Hỗ trợ 5G"
+    },
+    "colors": [
+      {
+        "name": "Mặc định",
+        "hex": "#4B5563",
+        "image": "assets/images/phones/realme/realme-gt6-xa-ch-tay.jpg"
+      }
+    ]
+  },
+  {
+    "id": "realme-gt-6t-5g",
+    "name": "Realme GT 6T 5G",
+    "brand": "Realme",
+    "series": "GT Series",
+    "badge": "GT Series",
+    "image": "assets/images/phones/realme/realme-gt-6t-5g.png",
+    "highlights": [
+      "Snapdragon 7+ Gen 3",
+      "Hỗ trợ 5G"
+    ],
+    "rating": 4.8,
+    "sold": "860",
+    "variants": [
+      {
+        "storage": "256 GB",
+        "price": "đang cập nhật!",
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "Đang cập nhật",
+      "camera": "Đang cập nhật",
+      "chip": "Snapdragon 7+ Gen 3",
+      "battery": "Đang cập nhật",
+      "chipset": "Qualcomm Snapdragon 7+ Gen 3",
+      "network": "Hỗ trợ 5G"
+    },
+    "colors": [
+      {
+        "name": "Mặc định",
+        "hex": "#94A3B8",
+        "image": "assets/images/phones/realme/realme-gt-6t-5g.png"
+      }
+    ]
+  },
+  {
+    "id": "realme-gt5-pro-5g",
+    "name": "Realme GT5 Pro 5G",
+    "brand": "Realme",
+    "series": "GT Series",
+    "badge": "Tele 2.7x",
+    "image": "assets/images/phones/realme/realme-gt5-pro.png",
+    "highlights": [
+      "6.78 inch AMOLED 144 Hz 4500 nits",
+      "Snapdragon 8 Gen 3, 100 W + 50 W"
+    ],
+    "rating": 4.9,
+    "sold": "1,5k",
+    "variants": [
+      {
+        "storage": "256 GB",
+        "price": "đang cập nhật!",
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "6.78\" AMOLED 144Hz 4500 nits",
+      "camera": "50MP + 50MP tele 2.7x",
+      "chip": "Snapdragon 8 Gen 3",
+      "battery": "100W dây + 50W không dây",
+      "chipset": "Qualcomm Snapdragon 8 Gen 3",
+      "screenTech": "AMOLED, 4500 nits",
+      "screenSize": "6.78 inch",
+      "refreshRate": "144 Hz",
+      "rearCamera": [
+        "50 MP chính",
+        "50 MP tele 2.7x"
+      ],
+      "chargingTech": [
+        "Sạc nhanh có dây 100 W",
+        "Sạc không dây 50 W"
+      ],
+      "waterResistance": "IP64",
+      "network": "Hỗ trợ 5G"
+    },
+    "colors": [
+      {
+        "name": "Mặc định",
+        "hex": "#B45309",
+        "image": "assets/images/phones/realme/realme-gt5-pro.png"
+      }
+    ]
+  },
+  {
+    "id": "realme-gt5-5g",
+    "name": "Realme GT5 5G",
+    "brand": "Realme",
+    "series": "GT Series",
+    "badge": "Sạc 150 W / 240 W",
+    "image": "assets/images/phones/realme/realme-gt5-5g-2.png",
+    "highlights": [
+      "Màn hình 144 Hz",
+      "Snapdragon 8 Gen 2, sạc 150 W / 240 W"
+    ],
+    "rating": 4.8,
+    "sold": "1,6k",
+    "variants": [
+      {
+        "storage": "256 GB",
+        "price": "đang cập nhật!",
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "144Hz",
+      "camera": "Đang cập nhật",
+      "chip": "Snapdragon 8 Gen 2",
+      "battery": "Sạc 150W / 240W",
+      "chipset": "Qualcomm Snapdragon 8 Gen 2",
+      "refreshRate": "144 Hz",
+      "chargingTech": [
+        "Sạc nhanh 150 W / 240 W"
+      ],
+      "network": "Hỗ trợ 5G"
+    },
+    "colors": [
+      {
+        "name": "Bạc",
+        "hex": "#CBD5E1",
+        "image": "assets/images/phones/realme/realme-gt5-5g-2.png"
+      }
+    ]
+  },
+  {
+    "id": "realme-neo8-5g",
+    "name": "Realme Neo8 5G",
+    "brand": "Realme",
+    "series": "Neo Series",
+    "badge": "Pin 8000 mAh • 165 Hz",
+    "image": "assets/images/phones/realme/realme-neo8-5g-4.png",
+    "highlights": [
+      "6.78 inch AMOLED 165 Hz 6500 nits",
+      "Snapdragon 8 Gen 5, 8000 mAh / 80 W"
+    ],
+    "note": "Nguyên Seal",
+    "rating": 5,
+    "sold": "1,2k",
+    "variants": [
+      {
+        "storage": "256 GB",
+        "price": 9150000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "6.78\" AMOLED 165Hz 6500 nits",
+      "camera": "50MP + 50MP tele 3.5x + 8MP",
+      "chip": "Snapdragon 8 Gen 5 (3nm)",
+      "battery": "8000mAh / 80W",
+      "chipset": "Qualcomm Snapdragon 8 Gen 5 (3 nm)",
+      "screenTech": "AMOLED, 6500 nits",
+      "screenSize": "6.78 inch",
+      "refreshRate": "165 Hz",
+      "rearCamera": [
+        "50 MP chính",
+        "50 MP tele 3.5x",
+        "8 MP góc rộng"
+      ],
+      "batteryCapacity": "8000 mAh",
+      "chargingTech": [
+        "Sạc nhanh 80 W"
+      ],
+      "waterResistance": "IP68 / IP69",
+      "specialFeatures": "Nguyên Seal",
+      "network": "Hỗ trợ 5G"
+    },
+    "colors": [
+      {
+        "name": "Mặc định",
+        "hex": "#38BDF8",
+        "image": "assets/images/phones/realme/realme-neo8-5g-4.png"
+      }
+    ]
+  },
+  {
+    "id": "realme-neo7-turbo",
+    "name": "Realme Neo7 Turbo",
+    "brand": "Realme",
+    "series": "Neo Series",
+    "badge": "Dimensity 9400e",
+    "image": "assets/images/phones/realme/realme-neo7-turbo.png",
+    "highlights": [
+      "6.8 inch AMOLED 120 Hz",
+      "Dimensity 9400e, 7200 mAh / 100 W"
+    ],
+    "note": "8/256GB (16/256: 9.390.000 ₫; 12/512: 9.790.000 ₫; 16/512: 10.690.000 ₫)",
+    "rating": 4.9,
+    "sold": "1,1k",
+    "variants": [
+      {
+        "storage": "8GB/256GB",
+        "price": 7590000,
+        "discount": ""
+      },
+      {
+        "storage": "16GB/256GB",
+        "price": 9390000,
+        "discount": ""
+      },
+      {
+        "storage": "12GB/512GB",
+        "price": 9790000,
+        "discount": ""
+      },
+      {
+        "storage": "16GB/512GB",
+        "price": 10690000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "6.8\" AMOLED 120Hz",
+      "camera": "50MP OIS + 8MP",
+      "chip": "Dimensity 9400e (4nm)",
+      "battery": "7200mAh / 100W",
+      "chipset": "MediaTek Dimensity 9400e (4 nm)",
+      "screenTech": "AMOLED",
+      "screenSize": "6.8 inch",
+      "refreshRate": "120 Hz",
+      "rearCamera": [
+        "50 MP OIS",
+        "8 MP góc rộng"
+      ],
+      "batteryCapacity": "7200 mAh",
+      "chargingTech": [
+        "Sạc nhanh 100 W"
+      ],
+      "waterResistance": "IP68 / IP69",
+      "network": "Hỗ trợ 5G"
+    },
+    "colors": [
+      {
+        "name": "Mặc định",
+        "hex": "#1E293B",
+        "image": "assets/images/phones/realme/realme-neo7-turbo.png"
+      }
+    ]
+  },
+  {
+    "id": "realme-neo7-5g",
+    "name": "Realme Neo7 5G",
+    "brand": "Realme",
+    "series": "Neo Series",
+    "badge": "Pin 7000 mAh",
+    "image": "assets/images/phones/realme/realme-neo7.jpg",
+    "highlights": [
+      "6.78 inch LTPO AMOLED 120 Hz",
+      "Dimensity 9300+, 7000 mAh / 80 W"
+    ],
+    "note": "ĐBH (Đã unlock sim: 7.290.000 ₫)",
+    "rating": 4.9,
+    "sold": "2,2k",
+    "variants": [
+      {
+        "storage": "ĐBH 256GB",
+        "price": 5790000,
+        "discount": ""
+      },
+      {
+        "storage": "Unlock sim",
+        "price": 7290000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "6.78\" LTPO AMOLED 120Hz",
+      "camera": "50MP OIS + 8MP",
+      "chip": "Dimensity 9300+ (4nm)",
+      "battery": "7000mAh / 80W",
+      "chipset": "MediaTek Dimensity 9300+ (4 nm)",
+      "screenTech": "LTPO AMOLED",
+      "screenSize": "6.78 inch",
+      "refreshRate": "120 Hz",
+      "rearCamera": [
+        "50 MP OIS",
+        "8 MP góc rộng"
+      ],
+      "batteryCapacity": "7000 mAh",
+      "chargingTech": [
+        "Sạc nhanh 80 W"
+      ],
+      "waterResistance": "IP68 / IP69",
+      "specialFeatures": "ĐBH (Đã unlock sim: 7.290.000 ₫)",
+      "network": "Hỗ trợ 5G"
+    },
+    "colors": [
+      {
+        "name": "Mặc định",
+        "hex": "#0F172A",
+        "image": "assets/images/phones/realme/realme-neo7.jpg"
+      }
+    ]
+  },
+  {
+    "id": "realme-neo7-se-5g",
+    "name": "Realme Neo7 SE 5G",
+    "brand": "Realme",
+    "series": "Neo Series",
+    "badge": "Dimensity 8400 Max",
+    "image": "assets/images/phones/realme/realme-neo7-se-1.png",
+    "highlights": [
+      "6.78 inch LTPO OLED 120 Hz",
+      "Dimensity 8400 Max, 7000 mAh / 80 W"
+    ],
+    "note": "Đã unlock sim",
+    "rating": 4.8,
+    "sold": "1,5k",
+    "variants": [
+      {
+        "storage": "256 GB",
+        "price": 5590000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "6.78\" LTPO OLED 120Hz",
+      "camera": "Đang cập nhật",
+      "chip": "Dimensity 8400 Max (4nm)",
+      "battery": "7000mAh / 80W",
+      "chipset": "MediaTek Dimensity 8400 Max (4 nm)",
+      "screenTech": "LTPO OLED",
+      "screenSize": "6.78 inch",
+      "refreshRate": "120 Hz",
+      "batteryCapacity": "7000 mAh",
+      "chargingTech": [
+        "Sạc nhanh 80 W"
+      ],
+      "specialFeatures": "Đã unlock sim",
+      "network": "Hỗ trợ 5G"
+    },
+    "colors": [
+      {
+        "name": "Mặc định",
+        "hex": "#2563EB",
+        "image": "assets/images/phones/realme/realme-neo7-se-1.png"
+      }
+    ]
+  },
+  {
+    "id": "realme-neo7x-5g",
+    "name": "Realme Neo7x 5G",
+    "brand": "Realme",
+    "series": "Neo Series",
+    "badge": "Snapdragon 6 Gen 4",
+    "image": "assets/images/phones/realme/realme-neo-7x.png",
+    "highlights": [
+      "6.67 inch AMOLED 120 Hz",
+      "Snapdragon 6 Gen 4, 6000 mAh / 45 W"
+    ],
+    "note": "Đã unlock sim",
+    "rating": 4.8,
+    "sold": "930",
+    "variants": [
+      {
+        "storage": "256 GB",
+        "price": 4890000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "6.67\" AMOLED 120Hz",
+      "camera": "Đang cập nhật",
+      "chip": "Snapdragon 6 Gen 4 (4nm)",
+      "battery": "6000mAh / 45W",
+      "chipset": "Qualcomm Snapdragon 6 Gen 4 (4 nm)",
+      "screenTech": "AMOLED",
+      "screenSize": "6.67 inch",
+      "refreshRate": "120 Hz",
+      "batteryCapacity": "6000 mAh",
+      "chargingTech": [
+        "Sạc nhanh 45 W"
+      ],
+      "specialFeatures": "Đã unlock sim",
+      "network": "Hỗ trợ 5G"
+    },
+    "colors": [
+      {
+        "name": "Mặc định",
+        "hex": "#64748B",
+        "image": "assets/images/phones/realme/realme-neo-7x.png"
+      }
+    ]
+  },
+  {
+    "id": "realme-gt-neo-6-se",
+    "name": "Realme GT Neo 6 SE",
+    "brand": "Realme",
+    "series": "Neo Series",
+    "badge": "Neo Series",
+    "image": "assets/images/phones/realme/realme-gt-neo-6-se.jpg",
+    "highlights": [
+      "Snapdragon 7+ Gen 3",
+      "Hỗ trợ 5G"
+    ],
+    "rating": 4.8,
+    "sold": "1,7k",
+    "variants": [
+      {
+        "storage": "256 GB",
+        "price": "đang cập nhật!",
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "Đang cập nhật",
+      "camera": "Đang cập nhật",
+      "chip": "Snapdragon 7+ Gen 3",
+      "battery": "Đang cập nhật",
+      "chipset": "Qualcomm Snapdragon 7+ Gen 3",
+      "network": "Hỗ trợ 5G"
+    },
+    "colors": [
+      {
+        "name": "Mặc định",
+        "hex": "#94A3B8",
+        "image": "assets/images/phones/realme/realme-gt-neo-6-se.jpg"
+      }
+    ]
+  },
+  {
+    "id": "realme-gt-neo-5-240w",
+    "name": "Realme GT Neo 5 (240W)",
+    "brand": "Realme",
+    "series": "Neo Series",
+    "badge": "Sạc siêu nhanh 240 W",
+    "image": "assets/images/phones/realme/realme-gt-neo-5-sa-c-240w-1.jpg",
+    "highlights": [
+      "6.74 inch AMOLED 144 Hz",
+      "Snapdragon 8+ Gen 1, 4600 mAh / 240 W"
+    ],
+    "rating": 4.9,
+    "sold": "2,4k",
+    "variants": [
+      {
+        "storage": "256 GB",
+        "price": "đang cập nhật!",
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "6.74\" AMOLED 144Hz",
+      "camera": "Đang cập nhật",
+      "chip": "Snapdragon 8+ Gen 1",
+      "battery": "4600mAh / 240W",
+      "chipset": "Qualcomm Snapdragon 8+ Gen 1",
+      "screenTech": "AMOLED",
+      "screenSize": "6.74 inch",
+      "refreshRate": "144 Hz",
+      "batteryCapacity": "4600 mAh",
+      "chargingTech": [
+        "Sạc siêu nhanh 240 W"
+      ],
+      "network": "Hỗ trợ 5G"
+    },
+    "colors": [
+      {
+        "name": "Tím",
+        "hex": "#7C3AED",
+        "image": "assets/images/phones/realme/realme-gt-neo-5-sa-c-240w-1.jpg"
+      }
+    ]
+  },
+  {
+    "id": "realme-gt-neo-5-150w",
+    "name": "Realme GT Neo 5 (150W)",
+    "brand": "Realme",
+    "series": "Neo Series",
+    "badge": "Sạc nhanh 150 W",
+    "image": "assets/images/phones/realme/gt-neo-5-ma-u-tra-ng.jpg",
+    "highlights": [
+      "6.74 inch AMOLED 144 Hz",
+      "Snapdragon 8+ Gen 1, 5000 mAh / 150 W"
+    ],
+    "rating": 4.8,
+    "sold": "2,1k",
+    "variants": [
+      {
+        "storage": "256 GB",
+        "price": "đang cập nhật!",
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "6.74\" AMOLED 144Hz",
+      "camera": "Đang cập nhật",
+      "chip": "Snapdragon 8+ Gen 1",
+      "battery": "5000mAh / 150W",
+      "chipset": "Qualcomm Snapdragon 8+ Gen 1",
+      "screenTech": "AMOLED",
+      "screenSize": "6.74 inch",
+      "refreshRate": "144 Hz",
+      "batteryCapacity": "5000 mAh",
+      "chargingTech": [
+        "Sạc nhanh 150 W"
+      ],
+      "network": "Hỗ trợ 5G"
+    },
+    "colors": [
+      {
+        "name": "Trắng",
+        "hex": "#F1F5F9",
+        "image": "assets/images/phones/realme/gt-neo-5-ma-u-tra-ng.jpg"
+      }
+    ]
+  },
+  {
+    "id": "realme-gt-neo-5-se",
+    "name": "Realme GT Neo 5 SE",
+    "brand": "Realme",
+    "series": "Neo Series",
+    "badge": "Snapdragon 7+ Gen 2",
+    "image": "assets/images/phones/realme/realme-gt-neo5-se.png",
+    "highlights": [
+      "6.74 inch OLED 144 Hz",
+      "Snapdragon 7+ Gen 2, 5500 mAh / 100 W"
+    ],
+    "rating": 4.8,
+    "sold": "3,1k",
+    "variants": [
+      {
+        "storage": "256 GB",
+        "price": "đang cập nhật!",
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "6.74\" OLED 144Hz",
+      "camera": "Đang cập nhật",
+      "chip": "Snapdragon 7+ Gen 2 (4nm)",
+      "battery": "5500mAh / 100W",
+      "chipset": "Qualcomm Snapdragon 7+ Gen 2 (4 nm)",
+      "screenTech": "OLED",
+      "screenSize": "6.74 inch",
+      "refreshRate": "144 Hz",
+      "batteryCapacity": "5500 mAh",
+      "chargingTech": [
+        "Sạc nhanh 100 W"
+      ],
+      "network": "Hỗ trợ 5G"
+    },
+    "colors": [
+      {
+        "name": "Mặc định",
+        "hex": "#3B82F6",
+        "image": "assets/images/phones/realme/realme-gt-neo5-se.png"
+      }
+    ]
+  },
+  {
+    "id": "realme-15-pro-5g",
+    "name": "Realme 15 Pro 5G",
+    "brand": "Realme",
+    "series": "Number Series",
+    "badge": "Nguyên Seal",
+    "image": "assets/images/phones/realme/realme-15-pro-5g.png",
+    "highlights": [
+      "6.8 inch OLED 144 Hz 6500 nits",
+      "Snapdragon 7 Gen 4, 7000 mAh / 80 W"
+    ],
+    "note": "Nguyên Seal",
+    "rating": 4.9,
+    "sold": "920",
+    "variants": [
+      {
+        "storage": "256 GB",
+        "price": 9390000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "6.8\" OLED 144Hz 6500 nits",
+      "camera": "Camera trước/sau 50MP",
+      "chip": "Snapdragon 7 Gen 4",
+      "battery": "7000mAh / 80W",
+      "chipset": "Qualcomm Snapdragon 7 Gen 4",
+      "screenTech": "OLED, 6500 nits",
+      "screenSize": "6.8 inch",
+      "refreshRate": "144 Hz",
+      "rearCamera": [
+        "50 MP chính"
+      ],
+      "frontCamera": "50 MP",
+      "batteryCapacity": "7000 mAh",
+      "chargingTech": [
+        "Sạc nhanh 80 W"
+      ],
+      "specialFeatures": "Nguyên Seal",
+      "network": "Hỗ trợ 5G"
+    },
+    "colors": [
+      {
+        "name": "Mặc định",
+        "hex": "#E2E8F0",
+        "image": "assets/images/phones/realme/realme-15-pro-5g.png"
+      }
+    ]
+  },
+  {
+    "id": "realme-15-5g",
+    "name": "Realme 15 5G",
+    "brand": "Realme",
+    "series": "Number Series",
+    "badge": "Nguyên Seal",
+    "image": "assets/images/phones/realme/realme-15-5g.png",
+    "highlights": [
+      "6.8 inch OLED 144 Hz",
+      "Dimensity 7300+, 7000 mAh / 80 W"
+    ],
+    "note": "Nguyên Seal",
+    "rating": 4.8,
+    "sold": "810",
+    "variants": [
+      {
+        "storage": "256 GB",
+        "price": 8390000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "6.8\" OLED 144Hz",
+      "camera": "50MP OIS + 8MP",
+      "chip": "Dimensity 7300+ (4nm)",
+      "battery": "7000mAh / 80W",
+      "chipset": "MediaTek Dimensity 7300+ (4 nm)",
+      "screenTech": "OLED",
+      "screenSize": "6.8 inch",
+      "refreshRate": "144 Hz",
+      "rearCamera": [
+        "50 MP OIS",
+        "8 MP góc rộng"
+      ],
+      "batteryCapacity": "7000 mAh",
+      "chargingTech": [
+        "Sạc nhanh 80 W"
+      ],
+      "waterResistance": "IP68 / IP69",
+      "specialFeatures": "Nguyên Seal",
+      "network": "Hỗ trợ 5G"
+    },
+    "colors": [
+      {
+        "name": "Mặc định",
+        "hex": "#94A3B8",
+        "image": "assets/images/phones/realme/realme-15-5g.png"
+      }
+    ]
+  },
+  {
+    "id": "realme-14-pro-5g",
+    "name": "Realme 14 Pro 5G",
+    "brand": "Realme",
+    "series": "Number Series",
+    "badge": "Nguyên Seal",
+    "image": "assets/images/phones/realme/realme-14-pro-5g-3.png",
+    "highlights": [
+      "6.77 inch AMOLED 120 Hz",
+      "Dimensity 7300, 6000 mAh / 45 W"
+    ],
+    "note": "Nguyên Seal",
+    "rating": 4.8,
+    "sold": "770",
+    "variants": [
+      {
+        "storage": "256 GB",
+        "price": 8390000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "6.77\" AMOLED 120Hz",
+      "camera": "50MP Sony IMX882",
+      "chip": "Dimensity 7300",
+      "battery": "6000mAh / 45W",
+      "chipset": "MediaTek Dimensity 7300",
+      "screenTech": "AMOLED",
+      "screenSize": "6.77 inch",
+      "refreshRate": "120 Hz",
+      "rearCamera": [
+        "50 MP Sony IMX882"
+      ],
+      "batteryCapacity": "6000 mAh",
+      "chargingTech": [
+        "Sạc nhanh 45 W"
+      ],
+      "specialFeatures": "Nguyên Seal",
+      "network": "Hỗ trợ 5G"
+    },
+    "colors": [
+      {
+        "name": "Mặc định",
+        "hex": "#F5F5F4",
+        "image": "assets/images/phones/realme/realme-14-pro-5g-3.png"
+      }
+    ]
+  },
+  {
+    "id": "realme-12-pro-plus",
+    "name": "Realme 12 Pro Plus",
+    "brand": "Realme",
+    "series": "Number Series",
+    "badge": "Periscope 3x",
+    "image": "assets/images/phones/realme/realme-12-pro-plus.png",
+    "highlights": [
+      "6.7 inch AMOLED 120 Hz",
+      "Snapdragon 7s Gen 2, 64 MP periscope 3x"
+    ],
+    "rating": 4.8,
+    "sold": "1,4k",
+    "variants": [
+      {
+        "storage": "256 GB",
+        "price": "đang cập nhật!",
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "6.7\" AMOLED 120Hz",
+      "camera": "50MP + 64MP periscope 3x + 8MP",
+      "chip": "Snapdragon 7s Gen 2 (4nm)",
+      "battery": "5000mAh / 67W",
+      "chipset": "Qualcomm Snapdragon 7s Gen 2 (4 nm)",
+      "screenTech": "AMOLED",
+      "screenSize": "6.7 inch",
+      "refreshRate": "120 Hz",
+      "rearCamera": [
+        "50 MP chính",
+        "64 MP periscope 3x",
+        "8 MP góc rộng"
+      ],
+      "batteryCapacity": "5000 mAh",
+      "chargingTech": [
+        "Sạc nhanh 67 W"
+      ],
+      "waterResistance": "IP65",
+      "network": "Hỗ trợ 5G"
+    },
+    "colors": [
+      {
+        "name": "Xanh",
+        "hex": "#1E3A5F",
+        "image": "assets/images/phones/realme/realme-12-pro-plus.png"
+      }
+    ]
+  },
+  {
+    "id": "realme-11-pro-plus",
+    "name": "Realme 11 Pro Plus",
+    "brand": "Realme",
+    "series": "Number Series",
+    "badge": "200 MP • 100 W",
+    "image": "assets/images/phones/realme/realme-11-pro-plus.png",
+    "highlights": [
+      "6.7 inch AMOLED 120 Hz",
+      "Dimensity 7050, 200 MP OIS, 100 W"
+    ],
+    "note": "Nguyên Seal",
+    "rating": 4.8,
+    "sold": "2,0k",
+    "variants": [
+      {
+        "storage": "256 GB",
+        "price": 5350000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "6.7\" AMOLED 120Hz",
+      "camera": "200MP OIS",
+      "chip": "Dimensity 7050 (6nm)",
+      "battery": "5000mAh / 100W",
+      "chipset": "MediaTek Dimensity 7050 (6 nm)",
+      "screenTech": "AMOLED",
+      "screenSize": "6.7 inch",
+      "refreshRate": "120 Hz",
+      "rearCamera": [
+        "200 MP OIS"
+      ],
+      "batteryCapacity": "5000 mAh",
+      "chargingTech": [
+        "Sạc nhanh 100 W"
+      ],
+      "specialFeatures": "Nguyên Seal",
+      "network": "Hỗ trợ 5G"
+    },
+    "colors": [
+      {
+        "name": "Vàng Be",
+        "hex": "#E6DAC3",
+        "image": "assets/images/phones/realme/realme-11-pro-plus.png"
+      }
+    ]
+  },
+  {
+    "id": "realme-q5-pro-5g",
+    "name": "Realme Q5 Pro 5G",
+    "brand": "Realme",
+    "series": "Q & V Series",
+    "badge": "Nguyên Seal",
+    "image": "assets/images/phones/realme/realme-q5-pro-5g-gia-re-1.jpg",
+    "highlights": [
+      "6.62 inch AMOLED 120 Hz",
+      "Snapdragon 870 5G (7 nm)"
+    ],
+    "note": "Nguyên Seal",
+    "rating": 4.8,
+    "sold": "2,6k",
+    "variants": [
+      {
+        "storage": "128 GB",
+        "price": 3990000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "6.62\" AMOLED 120Hz",
+      "camera": "Đang cập nhật",
+      "chip": "Snapdragon 870 5G (7nm)",
+      "battery": "Đang cập nhật",
+      "chipset": "Qualcomm Snapdragon 870 5G (7 nm)",
+      "screenTech": "AMOLED",
+      "screenSize": "6.62 inch",
+      "refreshRate": "120 Hz",
+      "specialFeatures": "Nguyên Seal",
+      "network": "Hỗ trợ 5G"
+    },
+    "colors": [
+      {
+        "name": "Vàng",
+        "hex": "#EAB308",
+        "image": "assets/images/phones/realme/realme-q5-pro-5g-gia-re-1.jpg"
+      }
+    ]
+  },
+  {
+    "id": "realme-v60-5g",
+    "name": "Realme V60 5G",
+    "brand": "Realme",
+    "series": "Q & V Series",
+    "badge": "Sẵn Tiếng Việt",
+    "image": "assets/images/phones/realme/realme-v60-5g.png",
+    "highlights": [
+      "6.67 inch IPS LCD 120 Hz",
+      "Dimensity 6300, 5000 mAh / 15 W"
+    ],
+    "note": "6/128GB, sẵn Tiếng Việt",
+    "rating": 4.7,
+    "sold": "1,1k",
+    "variants": [
+      {
+        "storage": "6GB/128GB",
+        "price": 3350000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "6.67\" IPS LCD 120Hz",
+      "camera": "Đang cập nhật",
+      "chip": "Dimensity 6300",
+      "battery": "5000mAh / 15W",
+      "chipset": "MediaTek Dimensity 6300",
+      "screenTech": "IPS LCD",
+      "screenSize": "6.67 inch",
+      "refreshRate": "120 Hz",
+      "batteryCapacity": "5000 mAh",
+      "chargingTech": [
+        "Sạc 15 W"
+      ],
+      "specialFeatures": "6/128GB, sẵn Tiếng Việt",
+      "network": "Hỗ trợ 5G"
+    },
+    "colors": [
+      {
+        "name": "Mặc định",
+        "hex": "#64748B",
+        "image": "assets/images/phones/realme/realme-v60-5g.png"
+      }
+    ]
+  },
+  {
+    "id": "realme-v50-5g",
+    "name": "Realme V50 5G",
+    "brand": "Realme",
+    "series": "Q & V Series",
+    "badge": "Q & V Series",
+    "image": "assets/images/phones/realme/realme-v50.png",
+    "highlights": [
+      "6.72 inch IPS LCD 120 Hz",
+      "Dimensity 6100+, 5000 mAh / 10 W"
+    ],
+    "rating": 4.6,
+    "sold": "890",
+    "variants": [
+      {
+        "storage": "128 GB",
+        "price": "đang cập nhật!",
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "6.72\" IPS LCD 120Hz",
+      "camera": "Đang cập nhật",
+      "chip": "Dimensity 6100+ (6nm)",
+      "battery": "5000mAh / 10W",
+      "chipset": "MediaTek Dimensity 6100+ (6 nm)",
+      "screenTech": "IPS LCD",
+      "screenSize": "6.72 inch",
+      "refreshRate": "120 Hz",
+      "batteryCapacity": "5000 mAh",
+      "chargingTech": [
+        "Sạc 10 W"
+      ],
+      "network": "Hỗ trợ 5G"
+    },
+    "colors": [
+      {
+        "name": "Mặc định",
+        "hex": "#334155",
+        "image": "assets/images/phones/realme/realme-v50.png"
+      }
+    ]
+  },
+  {
+    "id": "realme-v30-5g",
+    "name": "Realme V30 5G",
+    "brand": "Realme",
+    "series": "Q & V Series",
+    "badge": "Q & V Series",
+    "image": "assets/images/phones/realme/realme-v30-gia-re.jpg",
+    "highlights": [
+      "6.5 inch IPS LCD",
+      "Hỗ trợ 5G"
+    ],
+    "rating": 4.5,
+    "sold": "1,3k",
+    "variants": [
+      {
+        "storage": "128 GB",
+        "price": "đang cập nhật!",
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "screen": "6.5\" IPS LCD",
+      "camera": "Đang cập nhật",
+      "chip": "Đang cập nhật",
+      "battery": "Đang cập nhật",
+      "screenTech": "IPS LCD",
+      "screenSize": "6.5 inch",
+      "network": "Hỗ trợ 5G"
+    },
+    "colors": [
+      {
+        "name": "Mặc định",
+        "hex": "#1E293B",
+        "image": "assets/images/phones/realme/realme-v30-gia-re.jpg"
+      }
+    ]
   }
 ]
