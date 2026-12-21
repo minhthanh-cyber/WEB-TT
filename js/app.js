@@ -31,7 +31,7 @@ let searchDebounceTimer = null;
 let searchCloseTimer = null;
 let detailModalCloseTimer = null;
 let mobileMenuCloseTimer = null;
-let activeDetailTabKey = "performance";
+let activeDetailTabKey = "config";
 let searchProductIndex = [];
 let activeSearchSuggestionIndex = -1;
 let heroSlides = [];
@@ -244,9 +244,50 @@ const TRANSLATIONS = {
     "modal.spec.weight": "Khối lượng",
     "modal.spec.releaseDate": "Thời điểm ra mắt",
     "specs.updating": "đang cập nhật!",
-    "specs.source": "Nguồn thông số",
-    "specs.updatedAt": "Cập nhật lúc",
-    "specs.noSource": "Chưa xác minh trực tuyến (đang bổ sung)",
+    "variant.official_vn": "Chính hãng",
+    "tgdd.group.config": "Cấu hình & Bộ nhớ",
+    "tgdd.group.cameraDisplay": "Camera & Màn hình",
+    "tgdd.group.battery": "Pin & Sạc",
+    "tgdd.group.features": "Tiện ích",
+    "tgdd.group.connectivity": "Kết nối",
+    "tgdd.group.design": "Thiết kế & Chất liệu",
+    "tgdd.field.os": "Hệ điều hành",
+    "tgdd.field.chipset": "Chip xử lý (CPU)",
+    "tgdd.field.cpu": "Tốc độ CPU",
+    "tgdd.field.gpu": "Chip đồ họa (GPU)",
+    "tgdd.field.ram": "RAM",
+    "tgdd.field.storage": "Dung lượng lưu trữ",
+    "tgdd.field.availableStorage": "Dung lượng còn lại (khả dụng)",
+    "tgdd.field.externalMemory": "Thẻ nhớ ngoài",
+    "tgdd.field.screenSize": "Màn hình rộng",
+    "tgdd.field.displayTech": "Công nghệ màn hình",
+    "tgdd.field.resolution": "Độ phân giải",
+    "tgdd.field.glassProtection": "Mặt kính cảm ứng",
+    "tgdd.field.rearCamera": "Camera sau",
+    "tgdd.field.rearVideo": "Quay phim sau",
+    "tgdd.field.frontCamera": "Camera trước",
+    "tgdd.field.frontVideo": "Quay phim trước",
+    "tgdd.field.capacity": "Dung lượng pin",
+    "tgdd.field.chargingPort": "Cổng sạc",
+    "tgdd.field.chargingTech": "Công nghệ sạc",
+    "tgdd.field.sensors": "Các loại cảm biến",
+    "tgdd.field.security": "Bảo mật nâng cao",
+    "tgdd.field.waterDust": "Kháng nước, bụi",
+    "tgdd.field.audio": "Âm thanh",
+    "tgdd.field.special": "Tính năng đặc biệt",
+    "tgdd.field.network": "Mạng di động",
+    "tgdd.field.sim": "SIM",
+    "tgdd.field.wifi": "Wi-Fi",
+    "tgdd.field.bluetooth": "Bluetooth",
+    "tgdd.field.gps": "GPS",
+    "tgdd.field.other": "Kết nối khác",
+    "tgdd.field.dimensions": "Kích thước",
+    "tgdd.field.weight": "Khối lượng",
+    "tgdd.field.materials": "Chất liệu",
+    "tgdd.field.releaseDate": "Thời điểm ra mắt",
+    "tgdd.field.variantNote": "Phiên bản",
+    "variant.cn_domestic": "Nội địa",
+    "variant.global_imported": "Xách tay",
     "specs.group.performance": "Cấu hình & Bộ nhớ",
     "specs.group.display": "Màn hình",
     "specs.group.camera": "Camera",
@@ -530,9 +571,50 @@ const TRANSLATIONS = {
     "modal.spec.weight": "Weight",
     "modal.spec.releaseDate": "Release Date",
     "specs.updating": "Updating!",
-    "specs.source": "Specs source",
-    "specs.updatedAt": "Updated",
-    "specs.noSource": "Pending online verification",
+    "variant.official_vn": "Official VN",
+    "tgdd.group.config": "Performance & Memory",
+    "tgdd.group.cameraDisplay": "Camera & Display",
+    "tgdd.group.battery": "Battery & Charging",
+    "tgdd.group.features": "Utilities",
+    "tgdd.group.connectivity": "Connectivity",
+    "tgdd.group.design": "Design & Materials",
+    "tgdd.field.os": "Operating System",
+    "tgdd.field.chipset": "Chipset",
+    "tgdd.field.cpu": "CPU Speed & Cores",
+    "tgdd.field.gpu": "GPU",
+    "tgdd.field.ram": "RAM",
+    "tgdd.field.storage": "Internal Storage",
+    "tgdd.field.availableStorage": "Available Storage",
+    "tgdd.field.externalMemory": "External Memory",
+    "tgdd.field.screenSize": "Screen Size",
+    "tgdd.field.displayTech": "Display Technology",
+    "tgdd.field.resolution": "Resolution",
+    "tgdd.field.glassProtection": "Glass Protection",
+    "tgdd.field.rearCamera": "Rear Camera",
+    "tgdd.field.rearVideo": "Rear Video",
+    "tgdd.field.frontCamera": "Front Camera",
+    "tgdd.field.frontVideo": "Front Video",
+    "tgdd.field.capacity": "Battery Capacity",
+    "tgdd.field.chargingPort": "Charging Port",
+    "tgdd.field.chargingTech": "Charging Technology",
+    "tgdd.field.sensors": "Sensors",
+    "tgdd.field.security": "Security",
+    "tgdd.field.waterDust": "Water & Dust Resistance",
+    "tgdd.field.audio": "Audio",
+    "tgdd.field.special": "Special Features",
+    "tgdd.field.network": "Mobile Network",
+    "tgdd.field.sim": "SIM",
+    "tgdd.field.wifi": "Wi-Fi",
+    "tgdd.field.bluetooth": "Bluetooth",
+    "tgdd.field.gps": "GPS",
+    "tgdd.field.other": "Other Connectivity",
+    "tgdd.field.dimensions": "Dimensions",
+    "tgdd.field.weight": "Weight",
+    "tgdd.field.materials": "Materials",
+    "tgdd.field.releaseDate": "Release Date",
+    "tgdd.field.variantNote": "Variant",
+    "variant.cn_domestic": "China Edition",
+    "variant.global_imported": "Imported",
     "specs.group.performance": "Performance & Memory",
     "specs.group.display": "Display",
     "specs.group.camera": "Camera",
@@ -816,9 +898,50 @@ const TRANSLATIONS = {
     "modal.spec.weight": "机身重量",
     "modal.spec.releaseDate": "发布时间",
     "specs.updating": "更新中！",
-    "specs.source": "参数来源",
-    "specs.updatedAt": "更新于",
-    "specs.noSource": "待在线核实",
+    "variant.official_vn": "越南官方版",
+    "tgdd.group.config": "性能与存储",
+    "tgdd.group.cameraDisplay": "影像与屏幕",
+    "tgdd.group.battery": "电池与充电",
+    "tgdd.group.features": "实用功能",
+    "tgdd.group.connectivity": "连接与网络",
+    "tgdd.group.design": "设计与材质",
+    "tgdd.field.os": "操作系统",
+    "tgdd.field.chipset": "处理器芯片",
+    "tgdd.field.cpu": "CPU 核心与主频",
+    "tgdd.field.gpu": "图形处理器 (GPU)",
+    "tgdd.field.ram": "运行内存 (RAM)",
+    "tgdd.field.storage": "机身存储",
+    "tgdd.field.availableStorage": "可用存储空间",
+    "tgdd.field.externalMemory": "扩展存储卡",
+    "tgdd.field.screenSize": "屏幕尺寸",
+    "tgdd.field.displayTech": "屏幕技术",
+    "tgdd.field.resolution": "屏幕分辨率",
+    "tgdd.field.glassProtection": "屏幕玻璃",
+    "tgdd.field.rearCamera": "后置摄像头",
+    "tgdd.field.rearVideo": "后置视频录制",
+    "tgdd.field.frontCamera": "前置摄像头",
+    "tgdd.field.frontVideo": "前置视频录制",
+    "tgdd.field.capacity": "电池容量",
+    "tgdd.field.chargingPort": "充电接口",
+    "tgdd.field.chargingTech": "充电技术",
+    "tgdd.field.sensors": "传感器",
+    "tgdd.field.security": "生物识别安全",
+    "tgdd.field.waterDust": "防尘防水",
+    "tgdd.field.audio": "音频与扬声器",
+    "tgdd.field.special": "特色功能",
+    "tgdd.field.network": "移动网络",
+    "tgdd.field.sim": "SIM 卡",
+    "tgdd.field.wifi": "Wi-Fi",
+    "tgdd.field.bluetooth": "蓝牙",
+    "tgdd.field.gps": "定位导航 (GPS)",
+    "tgdd.field.other": "其他连接",
+    "tgdd.field.dimensions": "机身尺寸",
+    "tgdd.field.weight": "机身重量",
+    "tgdd.field.materials": "机身材质",
+    "tgdd.field.releaseDate": "发布时间",
+    "tgdd.field.variantNote": "版本类型",
+    "variant.cn_domestic": "国行版",
+    "variant.global_imported": "海外版",
     "specs.group.performance": "性能与存储",
     "specs.group.display": "屏幕",
     "specs.group.camera": "影像系统",
@@ -5993,87 +6116,74 @@ const DETAIL_FIELD_ICONS = {
 
 const DETAIL_SPEC_GROUPS = [
   {
-    key: "performance",
-    titleKey: "specs.group.performance",
+    key: "config",
+    titleKey: "tgdd.group.config",
     fields: [
-      { key: "os", labelKey: "specs.field.os" },
-      { key: "updatePolicy", labelKey: "specs.field.updatePolicy" },
-      { key: "chipset", labelKey: "specs.field.chipset" },
-      { key: "cpu", labelKey: "specs.field.cpu" },
-      { key: "gpu", labelKey: "specs.field.gpu" },
-      { key: "ram", labelKey: "specs.field.ram" },
-      { key: "storage", labelKey: "specs.field.storage" },
-      { key: "availableStorage", labelKey: "specs.field.availableStorage" },
-      { key: "externalMemory", labelKey: "specs.field.externalMemory" },
+      { key: "os", labelKey: "tgdd.field.os" },
+      { key: "chipset", labelKey: "tgdd.field.chipset" },
+      { key: "cpu", labelKey: "tgdd.field.cpu" },
+      { key: "gpu", labelKey: "tgdd.field.gpu" },
+      { key: "ram", labelKey: "tgdd.field.ram" },
+      { key: "storage", labelKey: "tgdd.field.storage" },
+      { key: "availableStorage", labelKey: "tgdd.field.availableStorage" },
+      { key: "externalMemory", labelKey: "tgdd.field.externalMemory" },
     ],
   },
   {
-    key: "display",
-    titleKey: "specs.group.display",
+    key: "cameraDisplay",
+    titleKey: "tgdd.group.cameraDisplay",
     fields: [
-      { key: "size", labelKey: "specs.field.size" },
-      { key: "technology", labelKey: "specs.field.technology" },
-      { key: "resolution", labelKey: "specs.field.resolution" },
-      { key: "refreshRate", labelKey: "specs.field.refreshRate" },
-      { key: "brightness", labelKey: "specs.field.brightness" },
-      { key: "colorAndDimming", labelKey: "specs.field.colorAndDimming" },
-      { key: "protection", labelKey: "specs.field.protection" },
-    ],
-  },
-  {
-    key: "camera",
-    titleKey: "specs.group.camera",
-    fields: [
-      { key: "rear", labelKey: "specs.field.rear" },
-      { key: "rearFeatures", labelKey: "specs.field.rearFeatures" },
-      { key: "rearVideo", labelKey: "specs.field.rearVideo" },
-      { key: "front", labelKey: "specs.field.front" },
-      { key: "frontVideoAndFeatures", labelKey: "specs.field.frontVideoAndFeatures" },
+      { key: "screenSize", labelKey: "tgdd.field.screenSize" },
+      { key: "displayTech", labelKey: "tgdd.field.displayTech" },
+      { key: "resolution", labelKey: "tgdd.field.resolution" },
+      { key: "glassProtection", labelKey: "tgdd.field.glassProtection" },
+      { key: "rearCamera", labelKey: "tgdd.field.rearCamera" },
+      { key: "rearVideo", labelKey: "tgdd.field.rearVideo" },
+      { key: "frontCamera", labelKey: "tgdd.field.frontCamera" },
+      { key: "frontVideo", labelKey: "tgdd.field.frontVideo" },
     ],
   },
   {
     key: "battery",
-    titleKey: "specs.group.battery",
+    titleKey: "tgdd.group.battery",
     fields: [
-      { key: "capacity", labelKey: "specs.field.capacity" },
-      { key: "wiredCharging", labelKey: "specs.field.wiredCharging" },
-      { key: "wirelessCharging", labelKey: "specs.field.wirelessCharging" },
-      { key: "reverseCharging", labelKey: "specs.field.reverseCharging" },
-      { key: "port", labelKey: "specs.field.port" },
-    ],
-  },
-  {
-    key: "connectivity",
-    titleKey: "specs.group.connectivity",
-    fields: [
-      { key: "network", labelKey: "specs.field.network" },
-      { key: "sim", labelKey: "specs.field.sim" },
-      { key: "wifi", labelKey: "specs.field.wifi" },
-      { key: "bluetooth", labelKey: "specs.field.bluetooth" },
-      { key: "gps", labelKey: "specs.field.gps" },
-      { key: "other", labelKey: "specs.field.other" },
+      { key: "capacity", labelKey: "tgdd.field.capacity" },
+      { key: "chargingPort", labelKey: "tgdd.field.chargingPort" },
+      { key: "chargingTech", labelKey: "tgdd.field.chargingTech" },
     ],
   },
   {
     key: "features",
-    titleKey: "specs.group.features",
+    titleKey: "tgdd.group.features",
     fields: [
-      { key: "security", labelKey: "specs.field.security" },
-      { key: "sensors", labelKey: "specs.field.sensors" },
-      { key: "waterDustRating", labelKey: "specs.field.waterDustRating" },
-      { key: "audio", labelKey: "specs.field.audio" },
-      { key: "specialFeatures", labelKey: "specs.field.specialFeatures" },
+      { key: "sensors", labelKey: "tgdd.field.sensors" },
+      { key: "security", labelKey: "tgdd.field.security" },
+      { key: "waterDust", labelKey: "tgdd.field.waterDust" },
+      { key: "audio", labelKey: "tgdd.field.audio" },
+      { key: "special", labelKey: "tgdd.field.special" },
+    ],
+  },
+  {
+    key: "connectivity",
+    titleKey: "tgdd.group.connectivity",
+    fields: [
+      { key: "network", labelKey: "tgdd.field.network" },
+      { key: "sim", labelKey: "tgdd.field.sim" },
+      { key: "wifi", labelKey: "tgdd.field.wifi" },
+      { key: "bluetooth", labelKey: "tgdd.field.bluetooth" },
+      { key: "gps", labelKey: "tgdd.field.gps" },
+      { key: "other", labelKey: "tgdd.field.other" },
     ],
   },
   {
     key: "design",
-    titleKey: "specs.group.design",
+    titleKey: "tgdd.group.design",
     fields: [
-      { key: "dimensions", labelKey: "specs.field.dimensions" },
-      { key: "weight", labelKey: "specs.field.weight" },
-      { key: "materials", labelKey: "specs.field.materials" },
-      { key: "colors", labelKey: "specs.field.colors" },
-      { key: "variantNote", labelKey: "specs.field.variantNote" },
+      { key: "dimensions", labelKey: "tgdd.field.dimensions" },
+      { key: "weight", labelKey: "tgdd.field.weight" },
+      { key: "materials", labelKey: "tgdd.field.materials" },
+      { key: "releaseDate", labelKey: "tgdd.field.releaseDate" },
+      { key: "variantNote", labelKey: "tgdd.field.variantNote" },
     ],
   },
 ];
@@ -6129,60 +6239,47 @@ function getDetailTabRows(group, product) {
   }));
 }
 
-function renderSpecsMetaFooter(product) {
-  const sources = Array.isArray(product?.specsSource)
-    ? product.specsSource.filter(Boolean)
-    : [];
-  const sourceHtml = sources.length
-    ? sources
-        .map((s) => `<span class="spec-meta-badge">${escapeHtml(s)}</span>`)
-        .join(" ")
-    : `<span>${escapeHtml(t("specs.noSource"))}</span>`;
-  const updatedAt = product?.specsUpdatedAt || "2026-12-21";
-  return `
-    <footer class="spec-meta-footer">
-      <div class="inline-flex flex-wrap items-center gap-1.5">
-        <span class="font-semibold">${escapeHtml(t("specs.source"))}:</span>
-        ${sourceHtml}
-      </div>
-      <div>
-        <span class="font-semibold">${escapeHtml(t("specs.updatedAt"))}:</span>
-        <span>${escapeHtml(updatedAt)}</span>
-      </div>
-    </footer>
-  `;
+function renderSpecsMetaFooter() {
+  // Đã gỡ bỏ hoàn toàn theo yêu cầu (không hiển thị Nguồn thông số / Cập nhật lúc)
+  return "";
 }
 
-function renderDetailSpecTabPanel(product, tabKey = activeDetailTabKey) {
-  const group =
-    DETAIL_SPEC_GROUPS.find((item) => item.key === tabKey) ||
-    DETAIL_SPEC_GROUPS[0];
-  const rows = getDetailTabRows(group, product);
+function formatTgddValueHtml(key, rawValue, product) {
+  if (key === "variantNote" && product?.variantType) {
+    const vKey = "variant." + product.variantType;
+    return escapeHtml(t(vKey));
+  }
+  const s = String(rawValue ?? "").trim();
+  if (!s || /^đang cập nhật!?$/i.test(s)) {
+    return `<span class="tgdd-spec-updating">${escapeHtml(t("specs.updating"))}</span>`;
+  }
+  return escapeHtml(s);
+}
 
-  return `
-    <section class="spec-tab-panel spec-group-card" role="tabpanel" id="modal-tabpanel-${escapeHtml(group.key)}" aria-labelledby="modal-tab-${escapeHtml(group.key)}">
-      <header class="spec-group-header">
-        <span class="spec-group-icon">${DETAIL_SPEC_GROUP_ICONS[group.key] || ""}</span>
-        <h3 class="spec-group-title">${escapeHtml(t(group.titleKey))}</h3>
-      </header>
-      <div class="spec-table" role="table">
-        ${rows
-          .map(
-            (row) => `
-              <div class="spec-table-row" role="row">
-                <div class="spec-row-label-wrap" role="rowheader">
-                  <span class="spec-row-icon">${DETAIL_FIELD_ICONS[row.key] || ""}</span>
-                  <span class="spec-row-label">${escapeHtml(t(row.labelKey))}</span>
-                </div>
-                <div class="spec-row-value" role="cell">${renderSpecValueHtml(row.lines)}</div>
-              </div>
-            `,
-          )
-          .join("")}
-      </div>
-      ${renderSpecsMetaFooter(product)}
-    </section>
-  `;
+function renderDetailSpecTabPanel(product) {
+  return DETAIL_SPEC_GROUPS.map((group) => {
+    const groupData =
+      product?.specs?.[group.key] && typeof product.specs[group.key] === "object"
+        ? product.specs[group.key]
+        : {};
+    const rowsHtml = group.fields
+      .map((field) => {
+        const valHtml = formatTgddValueHtml(field.key, groupData[field.key], product);
+        return `
+          <div class="tgdd-spec-row" role="row">
+            <div class="tgdd-spec-label" role="rowheader">${escapeHtml(t(field.labelKey))}</div>
+            <div class="tgdd-spec-value" role="cell">${valHtml}</div>
+          </div>
+        `;
+      })
+      .join("");
+    return `
+      <section class="tgdd-spec-section" id="tgdd-group-${escapeHtml(group.key)}" data-tgdd-section="${escapeHtml(group.key)}">
+        <h3 class="tgdd-spec-heading">${escapeHtml(t(group.titleKey))}</h3>
+        <div class="tgdd-spec-table" role="table">${rowsHtml}</div>
+      </section>
+    `;
+  }).join("");
 }
 
 // Legacy alias kept for compatibility with external callers/tests
@@ -6216,6 +6313,7 @@ function renderDetailTabsNav() {
   const titleEl = document.getElementById("detail-modal-title");
   if (titleEl) titleEl.textContent = t("modal.title");
 
+  track.className = "tgdd-tabs-track";
   track.innerHTML = DETAIL_SPEC_GROUPS.map((group) => {
     const isActive = group.key === activeDetailTabKey;
     return `
@@ -6224,56 +6322,31 @@ function renderDetailTabsNav() {
         role="tab"
         id="modal-tab-${escapeHtml(group.key)}"
         data-detail-tab="${escapeHtml(group.key)}"
-        tabindex="${isActive ? "0" : "-1"}"
         aria-selected="${isActive}"
-        aria-controls="modal-tabpanel-${escapeHtml(group.key)}"
-        class="detail-modal-tab-btn${isActive ? " is-active" : ""}"
-      >
-        <span class="detail-modal-tab-icon">${DETAIL_SPEC_GROUP_ICONS[group.key] || ""}</span>
-        <span>${escapeHtml(t(group.titleKey))}</span>
-      </button>
+        class="tgdd-tab-btn${isActive ? " is-active" : ""}"
+      >${escapeHtml(t(group.titleKey))}</button>
     `;
   }).join("");
 
-  const selectTab = (nextKey, focusTab = false) => {
-    if (!nextKey || nextKey === activeDetailTabKey) return;
-    activeDetailTabKey = nextKey;
-    track.querySelectorAll("[data-detail-tab]").forEach((tabBtn) => {
-      const active = tabBtn.dataset.detailTab === activeDetailTabKey;
-      tabBtn.classList.toggle("is-active", active);
-      tabBtn.setAttribute("aria-selected", String(active));
-      tabBtn.setAttribute("tabindex", active ? "0" : "-1");
-      if (active && focusTab && tabBtn instanceof HTMLElement) {
-        tabBtn.focus({ preventScroll: true });
-      }
-    });
-    const product = allProducts.find(
-      (item) => item.id === currentDetailProductId,
-    );
-    const modalBody = document.getElementById("modal-body");
-    const modalScrollContent = document.getElementById("modal-scroll-content");
-    if (product && modalBody) {
-      modalBody.innerHTML = renderDetailSpecTabPanel(
-        product,
-        activeDetailTabKey,
-      );
-    }
-    if (modalScrollContent) modalScrollContent.scrollTop = 0;
-    scrollActiveDetailTabIntoView(true);
-  };
-
-  track.querySelectorAll("[data-detail-tab]").forEach((btn, idx, list) => {
+  track.querySelectorAll("[data-detail-tab]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      selectTab(btn.dataset.detailTab, false);
-    });
-    btn.addEventListener("keydown", (event) => {
-      if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
-      event.preventDefault();
-      const dir = event.key === "ArrowRight" ? 1 : -1;
-      const nextBtn = list[(idx + dir + list.length) % list.length];
-      if (nextBtn instanceof HTMLElement) {
-        selectTab(nextBtn.dataset.detailTab, true);
+      const nextKey = btn.dataset.detailTab;
+      if (!nextKey) return;
+      activeDetailTabKey = nextKey;
+      track.querySelectorAll("[data-detail-tab]").forEach((tBtn) => {
+        const active = tBtn.dataset.detailTab === nextKey;
+        tBtn.classList.toggle("is-active", active);
+        tBtn.setAttribute("aria-selected", String(active));
+      });
+      const targetSec = document.getElementById(`tgdd-group-${nextKey}`);
+      const scroller = document.getElementById("modal-scroll-content");
+      if (targetSec && scroller) {
+        scroller.scrollTo({
+          top: Math.max(0, targetSec.offsetTop - 8),
+          behavior: "smooth",
+        });
       }
+      scrollActiveDetailTabIntoView(true);
     });
   });
 
@@ -6326,7 +6399,7 @@ window.openDetailModal = function (productId, resetScroll = true, preserveTab = 
     detailModalCloseTimer = null;
   }
   if (!preserveTab) {
-    activeDetailTabKey = "performance";
+    activeDetailTabKey = "config";
   }
   closeTransientLayers("detail");
   currentDetailProductId = product.id;
@@ -7312,12 +7385,12 @@ function formatShortReleaseMonth(releaseDate) {
 
 function getHubSummaryPills(product) {
   const pills = [];
-  const chip = product?.specs?.performance?.chipset;
-  const disp = product?.specs?.display?.size || product?.specs?.display?.technology;
+  const chip = product?.specs?.config?.chipset;
+  const disp = product?.specs?.cameraDisplay?.screenSize || product?.specs?.cameraDisplay?.displayTech;
   const batOrCam =
     product?.specs?.battery?.capacity && product.specs.battery.capacity !== "đang cập nhật!"
       ? product.specs.battery.capacity
-      : product?.specs?.camera?.rear;
+      : product?.specs?.cameraDisplay?.rearCamera;
   [chip, disp, batOrCam].forEach((val) => {
     const s = String(val || "").split(/\r?\n/)[0].trim();
     if (s && s !== "đang cập nhật!") {
