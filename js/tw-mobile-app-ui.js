@@ -1,40 +1,24 @@
-/* ==========================================================================
-   WEB-TT (Thanh Wind) — Mobile Minimalist UI, Bottom Nav Guard & Logo Spin
-   - Mobile Browser (tw-is-mobile-web): ALWAYS hides bottom floating nav bar
-   - Standalone PWA App (tw-is-standalone-app): KEEPS modern app bottom nav
-   - Mobile Header (<= 900px): [Logo] left | [Search] [≡] right
-   - Inside ≡ Drawer: [👤] placed right next to [×] close button + VN/EN/CN pills
-   - Logo click: spins smoothly into Home icon while navigating to #trang-chu
-   - Full VN / EN / CN translation hook via window.twI18n
-   ========================================================================== */
+/* WEB-TT (Thanh Wind) — Mobile Minimalist UI, Bottom Nav Guard & Logo Spin (Vietnamese-only) */
 (function initTwMobileAppUi() {
-  if (window.__TW_MOBILE_APP_UI_V2_READY) return;
-  window.__TW_MOBILE_APP_UI_V2_READY = true;
+  if (window.__TW_MOBILE_APP_UI_V3_READY) return;
+  window.__TW_MOBILE_APP_UI_V3_READY = true;
 
   var BRAND_ORDER = [
     'Apple', 'Samsung', 'Xiaomi', 'OPPO', 'vivo', 'Realme',
     'Honor', 'OnePlus', 'Google', 'ROG Phone', 'Motorola', 'Sony'
   ];
-
   var BRAND_SLUGS = {
     Apple: 'apple', Samsung: 'samsung', Xiaomi: 'xiaomi', OPPO: 'oppo',
     vivo: 'vivo', Realme: 'realme', Honor: 'honor', OnePlus: 'oneplus',
     Google: 'google', 'ROG Phone': 'rog-phone', Motorola: 'motorola', Sony: 'sony'
   };
-
   var BRAND_LOGOS = {
-    Apple: 'assets/brands/apple-iphone.png',
-    Samsung: 'assets/brands/samsung.png',
-    Xiaomi: 'assets/brands/xiaomi.png',
-    OPPO: 'assets/brands/oppo.png',
-    vivo: 'assets/brands/vivo.png',
-    Realme: 'assets/brands/realme.jpg',
-    Honor: 'assets/brands/honor.png',
-    OnePlus: 'assets/brands/one-plus.jpg',
-    Google: 'assets/brands/google-pixel.webp',
-    'ROG Phone': 'assets/brands/rogphone.jpg',
-    Motorola: 'assets/brands/motorola.png',
-    Sony: 'assets/brands/sony.webp'
+    Apple: 'assets/brands/apple-iphone.png', Samsung: 'assets/brands/samsung.png',
+    Xiaomi: 'assets/brands/xiaomi.png', OPPO: 'assets/brands/oppo.png',
+    vivo: 'assets/brands/vivo.png', Realme: 'assets/brands/realme.jpg',
+    Honor: 'assets/brands/honor.png', OnePlus: 'assets/brands/one-plus.jpg',
+    Google: 'assets/brands/google-pixel.webp', 'ROG Phone': 'assets/brands/rogphone.jpg',
+    Motorola: 'assets/brands/motorola.png', Sony: 'assets/brands/sony.webp'
   };
 
   var SVG_USER = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.2" r="3.8"/><path d="M4.8 19.5c1.5-3.4 4.2-5 7.2-5s5.7 1.6 7.2 5"/></svg>';
@@ -49,30 +33,8 @@
 
   function esc(str) {
     return String(str == null ? '' : str)
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;')
-      .replace(/'/g, '&#39;');
-  }
-
-  function pack() {
-    if (window.twI18n && typeof window.twI18n.getPack === 'function') {
-      return window.twI18n.getPack();
-    }
-    return {
-      home: 'Trang chủ', mobile: 'Di động', news: 'Tin tức',
-      openMenu: 'Mở menu', closeMenu: 'Đóng menu', account: 'Đăng nhập / Tài khoản',
-      langLabel: 'Ngôn ngữ', drawerAria: 'Menu điều hướng',
-      brands2026: 'Hãng nổi bật 2026 & tất cả hãng', allMobileArrow: 'Xem tất cả Di động →',
-      learnMore: 'Tìm hiểu thêm', pauseBanner: 'Tạm dừng chuyển banner', playBanner: 'Tiếp tục chuyển banner',
-      accPolicy: 'Các chính sách', accAbout: 'Giới thiệu', accSupport: 'Hỗ trợ', accContact: 'Liên hệ với chúng tôi',
-      policyFallback: 'Thanh Wind là trang thông tin tham khảo cấu hình và giá thị trường tại Việt Nam, không trực tiếp bán hàng.',
-      aboutFallback: 'Thanh Wind (2022 - 2026) — cập nhật thông số, giá tham khảo và tin tức công nghệ di động.',
-      contactFallback: 'Thông tin liên hệ được hiển thị trực tiếp ở chân trang website.',
-      supportSearch: 'Tìm kiếm điện thoại nhanh', supportLogin: 'Đăng nhập / Tạo tài khoản',
-      copyright: '© 2022 - 2026 Thanh Wind. Đã đăng ký bản quyền.'
-    };
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
 
   function isStandaloneMode() {
@@ -94,37 +56,31 @@
     document.documentElement.classList.toggle('tw-is-mobile-web', !appMode);
   }
 
-  // 1. Nhan dien & an triet de thanh dieu huong day khi o trinh duyet dien thoai (giu o PWA Standalone)
   function looksLikeBottomNavText(txt) {
-    var t = String(txt || '').toLowerCase()
-      .normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\u0111/g, 'd');
+    var t = String(txt || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\u0111/g, 'd');
     var hits = 0;
-    if (/trang chu|\bhome\b|首页/.test(t)) hits++;
-    if (/di dong|dien thoai|\bmobile\b|\bphones?\b|手机/.test(t)) hits++;
-    if (/tin tuc|\bnews\b|资讯/.test(t)) hits++;
-    if (/tim kiem|\bsearch\b|搜索/.test(t)) hits++;
-    if (/\bmenu\b|菜单/.test(t)) hits++;
+    if (/trang chu/.test(t)) hits++;
+    if (/di dong|dien thoai/.test(t)) hits++;
+    if (/tin tuc/.test(t)) hits++;
+    if (/tim kiem/.test(t)) hits++;
+    if (/\bmenu\b/.test(t)) hits++;
     return hits >= 2;
   }
 
   function findAndControlBottomNavs() {
     var appMode = isStandaloneMode();
     var isMobileWidth = window.innerWidth <= 900;
-    var candidates = document.querySelectorAll(
+    var nodes = document.querySelectorAll(
       '[data-tw-app-bottom-nav="1"], nav, aside, div, section, [role="navigation"], ' +
-      '[class*="bottom-nav" i], [class*="bottom_nav" i], [class*="bottom-bar" i], ' +
-      '[class*="tab-bar" i], [class*="tabbar" i], [class*="dock" i], ' +
-      '[id*="bottom-nav" i], [id*="bottomNav" i], [id*="mobile-nav" i], [id*="dock" i]'
+      '[class*="bottom-nav" i], [class*="bottom-bar" i], [class*="tab-bar" i], [class*="dock" i], [id*="bottom-nav" i]'
     );
-
-    for (var i = 0; i < candidates.length; i++) {
-      var el = candidates[i];
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
       if (!el || el.nodeType !== 1) continue;
       if (el.id === 'tw-mi-drawer' || el.id === 'tw-mi-search-overlay' || el.id === 'tw-mi-search-backdrop' || el.id === 'tw-auth-backdrop') continue;
       if (el.closest('header, footer, #tw-mi-drawer, #tw-mi-search-overlay, #tw-auth-backdrop, #filter-panel, #tw-banner-container, #tw-ax-megamenu')) continue;
 
       var matched = el.getAttribute('data-tw-app-bottom-nav') === '1';
-
       if (!matched) {
         var cs;
         try { cs = window.getComputedStyle(el); } catch (_) { continue; }
@@ -134,13 +90,11 @@
         if (rect.width < Math.min(window.innerWidth * 0.55, 250)) continue;
         var fromBottom = window.innerHeight - rect.bottom;
         if (fromBottom < -16 || fromBottom > 80) continue;
-        var itemsCount = el.querySelectorAll('a, button').length;
-        if (itemsCount >= 3 && (looksLikeBottomNavText(el.textContent) || /bottom|dock|tab/i.test((el.id || '') + ' ' + (el.className || '')))) {
+        if (el.querySelectorAll('a, button').length >= 3 && (looksLikeBottomNavText(el.textContent) || /bottom|dock|tab/i.test((el.id || '') + ' ' + (el.className || '')))) {
           el.setAttribute('data-tw-app-bottom-nav', '1');
           matched = true;
         }
       }
-
       if (matched) {
         if (isMobileWidth && !appMode) {
           el.style.setProperty('display', 'none', 'important');
@@ -159,57 +113,40 @@
     }
   }
 
-  // 2. An icon Hinh nguoi (👤) va nut Ngon ngu (VN/EN/CN) khoi header mobile (de trong menu ≡)
-  function hideMobileHeaderExtras() {
-    var header = document.querySelector('header');
-    if (!header) return;
-    var right = header.querySelector('.tw-ax-right') || header;
-    var items = right.querySelectorAll('button, a, .tw-ax-lang-wrap');
-    for (var i = 0; i < items.length; i++) {
-      var el = items[i];
-      if (el.closest('.tw-ax-left, .tw-ax-center')) continue;
-      if (el.id === 'tw-ax-search-trigger' || el.id === 'tw-mi-drawer-trigger' || el.id === 'mobile-menu-toggle' || el.classList.contains('mobile-menu-toggle')) continue;
+  function hideMobileUserIcon() {
+    var right = document.querySelector('header .tw-ax-right');
+    if (!right) return;
+    right.querySelectorAll('button, a').forEach(function (el) {
+      if (el.id === 'tw-ax-search-trigger' || el.id === 'tw-mi-drawer-trigger' || el.id === 'mobile-menu-toggle' || el.classList.contains('mobile-menu-toggle')) return;
       var hint = ((el.id || '') + ' ' + (el.className || '') + ' ' + (el.getAttribute('aria-label') || '') + ' ' + (el.getAttribute('title') || '')).toLowerCase();
-      var txt = String(el.textContent || '').trim().toUpperCase();
-      if (
-        /(account|login|auth|user|lang|tai khoan|tài khoản|dang nhap|đăng nhập|ngon ngu|ngôn ngữ)/.test(hint) ||
-        /^(VN|VI|EN|EVN|CN|ZH)$/.test(txt) ||
-        el.classList.contains('tw-ax-lang-btn') ||
-        el.classList.contains('tw-ax-lang-wrap')
-      ) {
+      if (/(account|login|auth|user|tài khoản|đăng nhập)/.test(hint)) {
         el.classList.add('tw-mi-header-hide-mobile');
       }
-    }
+    });
   }
 
-  function ensureMobileHeaderIcons() {
+  function ensureMobileMenuButton() {
     var right = document.querySelector('header.tw-ax-header .tw-ax-right');
     if (!right) return;
-    var existingMenu = right.querySelector('#mobile-menu-toggle, .mobile-menu-toggle, [aria-controls="mobile-menu-panel"]');
-    if (!existingMenu && !document.getElementById('tw-mi-drawer-trigger')) {
+    if (!right.querySelector('#mobile-menu-toggle, .mobile-menu-toggle, [aria-controls="mobile-menu-panel"]') && !document.getElementById('tw-mi-drawer-trigger')) {
       var trig = document.createElement('button');
       trig.type = 'button';
       trig.id = 'tw-mi-drawer-trigger';
       trig.className = 'tw-ax-icon-btn';
-      trig.setAttribute('aria-label', pack().openMenu);
+      trig.setAttribute('aria-label', 'Mở menu');
       trig.innerHTML = SVG_MENU;
       right.appendChild(trig);
     }
-    hideMobileHeaderExtras();
+    hideMobileUserIcon();
   }
 
-  // 3. Hieu ung xoay tron Logo -> Icon Ngoi nha khi tro ve Trang chu
   function navigateHomeCleanly() {
-    var isBrandPage = window.location.pathname.toLowerCase().indexOf('brand.html') !== -1;
-    if (isBrandPage) {
+    if (window.location.pathname.toLowerCase().indexOf('brand.html') !== -1) {
       window.location.href = 'index.html#trang-chu';
       return;
     }
-    var homeBtn = document.querySelector('header .tw-ax-center a[href*="#trang-chu"], header .tw-ax-center button[data-view="home"]');
-    if (!homeBtn) {
-      var navBtns = document.querySelectorAll('header .tw-ax-center a, header .tw-ax-center button');
-      if (navBtns.length) homeBtn = navBtns[0];
-    }
+    var homeBtn = document.querySelector('header .tw-ax-center a[href*="#trang-chu"], header .tw-ax-center button[data-view="home"]') ||
+      document.querySelector('header .tw-ax-center a, header .tw-ax-center button');
     if (homeBtn && typeof homeBtn.click === 'function') {
       try { homeBtn.click(); } catch (_) {}
     } else {
@@ -221,45 +158,28 @@
   function triggerLogoSpinToHome(host) {
     if (logoSpinBusy) return;
     closeDrawer();
-    var searchOv = document.getElementById('tw-mi-search-overlay');
-    if (searchOv && searchOv.classList.contains('is-open')) {
-      var sClose = document.getElementById('tw-mi-search-close');
-      if (sClose) sClose.click();
-    }
-    var mega = document.getElementById('tw-ax-megamenu');
-    if (mega) mega.classList.remove('is-open');
-    var megaBd = document.getElementById('tw-ax-mega-backdrop');
-    if (megaBd) megaBd.classList.remove('is-open');
+    var sClose = document.getElementById('tw-mi-search-close');
+    var sOv = document.getElementById('tw-mi-search-overlay');
+    if (sOv && sOv.classList.contains('is-open') && sClose) sClose.click();
 
     var reduced = false;
     try { reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (_) {}
-    if (reduced || !host) {
-      navigateHomeCleanly();
-      return;
-    }
+    if (reduced || !host) { navigateHomeCleanly(); return; }
 
     logoSpinBusy = true;
     host.classList.remove('is-spinning-back', 'is-spin-reset');
     void host.offsetWidth;
     host.classList.add('is-spinning-to-home');
 
-    var isBrandPage = window.location.pathname.toLowerCase().indexOf('brand.html') !== -1;
-    if (isBrandPage) {
-      setTimeout(function () {
-        navigateHomeCleanly();
-      }, 420);
+    if (window.location.pathname.toLowerCase().indexOf('brand.html') !== -1) {
+      setTimeout(navigateHomeCleanly, 420);
       return;
     }
-
-    setTimeout(function () {
-      navigateHomeCleanly();
-    }, 180);
-
+    setTimeout(navigateHomeCleanly, 180);
     setTimeout(function () {
       host.classList.remove('is-spinning-to-home');
       host.classList.add('is-spinning-back');
     }, 680);
-
     setTimeout(function () {
       host.classList.add('is-spin-reset');
       host.classList.remove('is-spinning-back');
@@ -281,29 +201,24 @@
     if (!logoImg || logoImg.dataset.twSpinReady === '1') return;
     logoImg.dataset.twSpinReady = '1';
 
-    var rect = logoImg.getBoundingClientRect();
-    var size = Math.round(Math.max(26, Math.min(36, rect.height || 30)));
-
+    var size = Math.round(Math.max(26, Math.min(36, logoImg.getBoundingClientRect().height || 30)));
     var host = document.createElement('span');
     host.className = 'tw-logo-spin-host';
     host.style.setProperty('--tw-logo-spin-size', size + 'px');
-
     var faceBrand = document.createElement('span');
     faceBrand.className = 'tw-logo-face-brand';
-
     var faceHome = document.createElement('span');
     faceHome.className = 'tw-logo-face-home';
     faceHome.setAttribute('aria-hidden', 'true');
     faceHome.innerHTML = SVG_HOME;
 
-    var parent = logoImg.parentNode;
-    parent.insertBefore(host, logoImg);
+    logoImg.parentNode.insertBefore(host, logoImg);
     faceBrand.appendChild(logoImg);
     host.appendChild(faceBrand);
     host.appendChild(faceHome);
 
-    var clickTarget = host.closest('a, button') || host;
-    clickTarget.addEventListener('click', function (e) {
+    var target = host.closest('a, button') || host;
+    target.addEventListener('click', function (e) {
       e.preventDefault();
       e.stopPropagation();
       if (typeof e.stopImmediatePropagation === 'function') e.stopImmediatePropagation();
@@ -318,14 +233,6 @@
       if (src && !/noel|giangsinh|santa|brands\//i.test(src)) return src;
     }
     return 'assets/images/logo.png';
-  }
-
-  function getUiLangBadge() {
-    if (window.twI18n && typeof window.twI18n.getBadge === 'function') return window.twI18n.getBadge();
-    var l = String(document.documentElement.lang || 'vi').toLowerCase();
-    if (l.indexOf('zh') === 0) return 'CN';
-    if (l.indexOf('en') === 0) return 'EN';
-    return 'VN';
   }
 
   function normBrand(raw) {
@@ -350,15 +257,9 @@
     closeDrawer();
     setTimeout(function () {
       var acc = document.querySelector('#account-toggle, .account-toggle, [data-tw-auth-trigger]');
-      if (acc && typeof acc.click === 'function') {
-        acc.click();
-        return;
-      }
+      if (acc && typeof acc.click === 'function') { acc.click(); return; }
       var bd = document.getElementById('tw-auth-backdrop');
-      if (bd) {
-        bd.classList.add('is-open', 'open', 'show');
-        bd.style.display = 'flex';
-      }
+      if (bd) { bd.classList.add('is-open', 'open', 'show'); bd.style.display = 'flex'; }
     }, 30);
   }
 
@@ -367,8 +268,7 @@
     var targetHash = type === 'home' ? '#trang-chu' : (type === 'news' ? '#tin-tuc' : '#dien-thoai');
     var headerLink = document.querySelector('header .tw-ax-center a[href*="' + targetHash + '"], header .tw-ax-center button[data-view="' + type + '"]');
     if (headerLink && window.location.pathname.indexOf('brand.html') === -1 && typeof headerLink.click === 'function') {
-      headerLink.click();
-      return;
+      headerLink.click(); return;
     }
     window.location.href = 'index.html' + targetHash;
   }
@@ -383,7 +283,7 @@
         setTimeout(function () {
           btn.click();
           var target = document.getElementById('dien-thoai') || document.getElementById('filter-panel') || btn;
-          if (target && typeof target.scrollIntoView === 'function') target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          if (target && target.scrollIntoView) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }, 80);
         return;
       }
@@ -391,45 +291,23 @@
     window.location.href = 'brand.html?brand=' + encodeURIComponent(slug);
   }
 
-  function switchLanguage(code) {
-    if (window.twI18n && typeof window.twI18n.switchLanguage === 'function') {
-      window.twI18n.switchLanguage(code);
-      setTimeout(syncDrawerLangPills, 120);
-      return;
-    }
-    var langBtn = document.querySelector('#lang-toggle, .lang-toggle, [data-lang-toggle]');
-    if (langBtn) langBtn.click();
-    setTimeout(syncDrawerLangPills, 120);
-  }
-
-  function syncDrawerLangPills() {
-    if (!drawerEl) return;
-    var cur = getUiLangBadge();
-    drawerEl.querySelectorAll('.tw-mi-lang-pill').forEach(function (pill) {
-      pill.classList.toggle('is-active', pill.getAttribute('data-lang') === cur);
-    });
-  }
-
-  function collectFooterLinks(matchRx) {
-    var out = [];
-    var seen = {};
+  function collectFooterLinks(rx) {
+    var out = [], seen = {};
     var footer = document.querySelector('footer');
     if (!footer) return out;
     footer.querySelectorAll('a[href], button').forEach(function (el) {
       var txt = String(el.textContent || '').replace(/\s+/g, ' ').trim();
-      if (!txt || txt.length > 56 || !matchRx.test(txt)) return;
-      if (seen[txt]) return;
+      if (!txt || txt.length > 56 || !rx.test(txt) || seen[txt]) return;
       seen[txt] = true;
       out.push({ label: txt, el: el, href: el.tagName === 'A' ? el.getAttribute('href') : '' });
     });
     return out.slice(0, 6);
   }
 
-  function buildAccContent(container, items, fallbackI18nKey, fallbackText) {
+  function buildAccContent(container, items, fallbackText) {
     if (!items.length) {
-      if (fallbackI18nKey) {
+      if (fallbackText) {
         var sp = document.createElement('span');
-        sp.setAttribute('data-tw-i18n', fallbackI18nKey);
         sp.textContent = fallbackText;
         container.appendChild(sp);
       }
@@ -442,11 +320,8 @@
       btn.textContent = it.label;
       btn.addEventListener('click', function () {
         closeDrawer();
-        if (it.href && !/^#?$/.test(it.href) && !/^javascript:/i.test(it.href)) {
-          window.location.href = it.href;
-        } else if (it.el && typeof it.el.click === 'function') {
-          it.el.click();
-        }
+        if (it.href && !/^#?$/.test(it.href) && !/^javascript:/i.test(it.href)) window.location.href = it.href;
+        else if (it.el && typeof it.el.click === 'function') it.el.click();
       });
       container.appendChild(btn);
     });
@@ -455,32 +330,24 @@
   function load2026BrandsForDrawer() {
     var grid = document.getElementById('tw-mi-drawer-brand-grid');
     if (!grid) return;
-
-    function renderGrid() {
+    function render() {
       grid.innerHTML = BRAND_ORDER.map(function (b) {
-        var isNew = !!brands2026Set[b];
         var disp = b === 'Apple' ? 'iPhone' : b;
         var logo = BRAND_LOGOS[b];
-        return '<button type="button" class="tw-mi-drawer-brand-chip' + (isNew ? ' is-new2026' : '') + '" data-brand="' + esc(b) + '">'
+        return '<button type="button" class="tw-mi-drawer-brand-chip' + (brands2026Set[b] ? ' is-new2026' : '') + '" data-brand="' + esc(b) + '">'
           + (logo ? '<img src="' + logo + '" alt="' + esc(disp) + '" loading="lazy" />' : '')
-          + '<span>' + esc(disp) + '</span>'
-          + '</button>';
+          + '<span>' + esc(disp) + '</span></button>';
       }).join('');
       grid.querySelectorAll('.tw-mi-drawer-brand-chip').forEach(function (chip) {
-        chip.addEventListener('click', function () {
-          triggerBrandFilter(chip.getAttribute('data-brand'));
-        });
+        chip.addEventListener('click', function () { triggerBrandFilter(chip.getAttribute('data-brand')); });
       });
     }
-    renderGrid();
-
+    render();
     (async function () {
       var list = null;
       try {
         var sb = window.ThanhWindSupabase;
-        if (sb && sb.isConfigured && sb.isConfigured() && sb.fetchPublishedProducts) {
-          list = await sb.fetchPublishedProducts();
-        }
+        if (sb && sb.isConfigured && sb.isConfigured() && sb.fetchPublishedProducts) list = await sb.fetchPublishedProducts();
       } catch (_) {}
       if (!list) {
         try {
@@ -494,90 +361,57 @@
       if (Array.isArray(list)) {
         brands2026Set = {};
         list.forEach(function (p) {
-          if (!p) return;
-          var is26 = p.isNew2026 === true || Number(p.releaseYear) === 2026 || /^2026/.test(String(p.releaseDate || '')) || /2026/.test(String(p.badge || '')) || (p.meta && (p.meta.isNew2026 === true || Number(p.meta.releaseYear) === 2026));
-          if (is26) {
-            var nb = normBrand(p.brand);
-            if (nb) brands2026Set[nb] = true;
-          }
+          var is26 = p && (p.isNew2026 === true || Number(p.releaseYear) === 2026 || /^2026/.test(String(p.releaseDate || '')) || /2026/.test(String(p.badge || '')) || (p.meta && (p.meta.isNew2026 === true || Number(p.meta.releaseYear) === 2026)));
+          if (is26) { var nb = normBrand(p.brand); if (nb) brands2026Set[nb] = true; }
         });
-        renderGrid();
+        render();
       }
     })();
   }
 
   function ensureDrawerDom() {
     if (drawerEl) return;
-    var p = pack();
-
     drawerEl = document.createElement('aside');
     drawerEl.id = 'tw-mi-drawer';
     drawerEl.setAttribute('role', 'dialog');
     drawerEl.setAttribute('aria-modal', 'true');
-    drawerEl.setAttribute('aria-label', p.drawerAria);
+    drawerEl.setAttribute('aria-label', 'Menu điều hướng');
     drawerEl.setAttribute('aria-hidden', 'true');
-
     drawerEl.innerHTML = ''
       + '<div class="tw-mi-drawer-top">'
       + '  <a href="index.html#trang-chu" class="tw-mi-drawer-logo" aria-label="Thanh Wind">'
       + '    <img id="tw-mi-drawer-logo-img" src="' + esc(getLogoSrc()) + '" alt="Thanh Wind" />'
       + '  </a>'
       + '  <div class="tw-mi-drawer-top-actions">'
-      + '    <button type="button" id="tw-mi-drawer-user" class="tw-mi-drawer-icon-btn" data-tw-i18n-aria="account" aria-label="' + esc(p.account) + '">' + SVG_USER + '</button>'
-      + '    <button type="button" id="tw-mi-drawer-close" class="tw-mi-drawer-icon-btn" data-tw-i18n-aria="closeMenu" aria-label="' + esc(p.closeMenu) + '">' + SVG_CLOSE + '</button>'
+      + '    <button type="button" id="tw-mi-drawer-user" class="tw-mi-drawer-icon-btn" aria-label="Đăng nhập / Tài khoản">' + SVG_USER + '</button>'
+      + '    <button type="button" id="tw-mi-drawer-close" class="tw-mi-drawer-icon-btn" aria-label="Đóng menu">' + SVG_CLOSE + '</button>'
       + '  </div>'
       + '</div>'
       + '<div class="tw-mi-drawer-scroll">'
       + '  <div class="tw-mi-drawer-primary">'
-      + '    <button type="button" class="tw-mi-drawer-row" data-tw-nav="home"><span data-tw-i18n="home">' + esc(p.home) + '</span>' + SVG_CHEVRON + '</button>'
-      + '    <button type="button" class="tw-mi-drawer-row" id="tw-mi-drawer-mobile-toggle" aria-expanded="false" aria-controls="tw-mi-drawer-brands-panel"><span data-tw-i18n="mobile">' + esc(p.mobile) + '</span>' + SVG_CHEVRON + '</button>'
+      + '    <button type="button" class="tw-mi-drawer-row" data-tw-nav="home"><span>Trang chủ</span>' + SVG_CHEVRON + '</button>'
+      + '    <button type="button" class="tw-mi-drawer-row" id="tw-mi-drawer-mobile-toggle" aria-expanded="false" aria-controls="tw-mi-drawer-brands-panel"><span>Di động</span>' + SVG_CHEVRON + '</button>'
       + '    <div class="tw-mi-drawer-subpanel" id="tw-mi-drawer-brands-panel">'
-      + '      <div class="tw-mi-drawer-sublabel" data-tw-i18n="brands2026">' + esc(p.brands2026) + '</div>'
+      + '      <div class="tw-mi-drawer-sublabel">Hãng nổi bật 2026 &amp; tất cả hãng</div>'
       + '      <div class="tw-mi-drawer-brand-grid" id="tw-mi-drawer-brand-grid"></div>'
-      + '      <button type="button" class="tw-mi-drawer-viewall" id="tw-mi-drawer-all-phones" data-tw-i18n="allMobileArrow">' + esc(p.allMobileArrow) + '</button>'
+      + '      <button type="button" class="tw-mi-drawer-viewall" id="tw-mi-drawer-all-phones">Xem tất cả Di động →</button>'
       + '    </div>'
-      + '    <button type="button" class="tw-mi-drawer-row" data-tw-nav="news"><span data-tw-i18n="news">' + esc(p.news) + '</span>' + SVG_CHEVRON + '</button>'
-      + '  </div>'
-      + '  <div class="tw-mi-drawer-lang-row">'
-      + '    <span class="tw-mi-drawer-lang-title" data-tw-i18n="langLabel">' + esc(p.langLabel) + '</span>'
-      + '    <div class="tw-mi-drawer-lang-pills">'
-      + '      <button type="button" class="tw-mi-lang-pill" data-lang="VN">VN</button>'
-      + '      <button type="button" class="tw-mi-lang-pill" data-lang="EN">EN</button>'
-      + '      <button type="button" class="tw-mi-lang-pill" data-lang="CN">CN</button>'
-      + '    </div>'
+      + '    <button type="button" class="tw-mi-drawer-row" data-tw-nav="news"><span>Tin tức</span>' + SVG_CHEVRON + '</button>'
       + '  </div>'
       + '  <hr class="tw-mi-drawer-divider" />'
-      + '  <div class="tw-mi-acc-item">'
-      + '    <button type="button" class="tw-mi-acc-btn" aria-expanded="false"><span data-tw-i18n="accPolicy">' + esc(p.accPolicy) + '</span><span class="tw-mi-acc-plus">+</span></button>'
-      + '    <div class="tw-mi-acc-body" id="tw-mi-acc-policy"></div>'
-      + '  </div>'
-      + '  <div class="tw-mi-acc-item">'
-      + '    <button type="button" class="tw-mi-acc-btn" aria-expanded="false"><span data-tw-i18n="accAbout">' + esc(p.accAbout) + '</span><span class="tw-mi-acc-plus">+</span></button>'
-      + '    <div class="tw-mi-acc-body" id="tw-mi-acc-about"></div>'
-      + '  </div>'
-      + '  <div class="tw-mi-acc-item">'
-      + '    <button type="button" class="tw-mi-acc-btn" aria-expanded="false"><span data-tw-i18n="accSupport">' + esc(p.accSupport) + '</span><span class="tw-mi-acc-plus">+</span></button>'
-      + '    <div class="tw-mi-acc-body" id="tw-mi-acc-support"></div>'
-      + '  </div>'
-      + '  <div class="tw-mi-acc-item">'
-      + '    <button type="button" class="tw-mi-acc-btn" aria-expanded="false"><span data-tw-i18n="accContact">' + esc(p.accContact) + '</span><span class="tw-mi-acc-plus">+</span></button>'
-      + '    <div class="tw-mi-acc-body" id="tw-mi-acc-contact"></div>'
-      + '  </div>'
-      + '  <div class="tw-mi-drawer-copy" data-tw-i18n="copyright">' + esc(p.copyright) + '</div>'
+      + '  <div class="tw-mi-acc-item"><button type="button" class="tw-mi-acc-btn" aria-expanded="false"><span>Các chính sách</span><span class="tw-mi-acc-plus">+</span></button><div class="tw-mi-acc-body" id="tw-mi-acc-policy"></div></div>'
+      + '  <div class="tw-mi-acc-item"><button type="button" class="tw-mi-acc-btn" aria-expanded="false"><span>Giới thiệu</span><span class="tw-mi-acc-plus">+</span></button><div class="tw-mi-acc-body" id="tw-mi-acc-about"></div></div>'
+      + '  <div class="tw-mi-acc-item"><button type="button" class="tw-mi-acc-btn" aria-expanded="false"><span>Hỗ trợ</span><span class="tw-mi-acc-plus">+</span></button><div class="tw-mi-acc-body" id="tw-mi-acc-support"></div></div>'
+      + '  <div class="tw-mi-acc-item"><button type="button" class="tw-mi-acc-btn" aria-expanded="false"><span>Liên hệ với chúng tôi</span><span class="tw-mi-acc-plus">+</span></button><div class="tw-mi-acc-body" id="tw-mi-acc-contact"></div></div>'
+      + '  <div class="tw-mi-drawer-copy">© 2022 - 2026 Thanh Wind. Đã đăng ký bản quyền.</div>'
       + '</div>';
-
     document.body.appendChild(drawerEl);
 
     document.getElementById('tw-mi-drawer-close').addEventListener('click', closeDrawer);
     document.getElementById('tw-mi-drawer-user').addEventListener('click', triggerAccountLogin);
-    document.getElementById('tw-mi-drawer-all-phones').addEventListener('click', function () {
-      triggerNavTarget('phones');
-    });
-
+    document.getElementById('tw-mi-drawer-all-phones').addEventListener('click', function () { triggerNavTarget('phones'); });
     drawerEl.querySelectorAll('[data-tw-nav]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        triggerNavTarget(btn.getAttribute('data-tw-nav'));
-      });
+      btn.addEventListener('click', function () { triggerNavTarget(btn.getAttribute('data-tw-nav')); });
     });
 
     var mobToggle = document.getElementById('tw-mi-drawer-mobile-toggle');
@@ -588,84 +422,42 @@
       mobPanel.classList.toggle('is-open', !expanded);
     });
 
-    drawerEl.querySelectorAll('.tw-mi-lang-pill').forEach(function (pill) {
-      pill.addEventListener('click', function () {
-        switchLanguage(pill.getAttribute('data-lang'));
-      });
-    });
-
     drawerEl.querySelectorAll('.tw-mi-acc-btn').forEach(function (btn) {
       btn.addEventListener('click', function () {
         var expanded = btn.getAttribute('aria-expanded') === 'true';
-        var body = btn.nextElementSibling;
-        var plus = btn.querySelector('.tw-mi-acc-plus');
         btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
-        if (body) body.classList.toggle('is-open', !expanded);
+        if (btn.nextElementSibling) btn.nextElementSibling.classList.toggle('is-open', !expanded);
+        var plus = btn.querySelector('.tw-mi-acc-plus');
         if (plus) plus.textContent = expanded ? '+' : '−';
       });
     });
 
-    buildAccContent(
-      document.getElementById('tw-mi-acc-policy'),
-      collectFooterLinks(/(chính sách|bảo mật|điều khoản|cookie|pháp lý|policy|privacy|terms|政策|隐私)/i),
-      'policyFallback', p.policyFallback
-    );
-    buildAccContent(
-      document.getElementById('tw-mi-acc-about'),
-      collectFooterLinks(/(giới thiệu|về chúng tôi|about|thanh wind|关于)/i),
-      'aboutFallback', p.aboutFallback
-    );
+    buildAccContent(document.getElementById('tw-mi-acc-policy'), collectFooterLinks(/(chính sách|bảo mật|điều khoản|cookie|pháp lý)/i), 'Thanh Wind là trang thông tin tham khảo cấu hình và giá thị trường tại Việt Nam, không trực tiếp bán hàng.');
+    buildAccContent(document.getElementById('tw-mi-acc-about'), collectFooterLinks(/(giới thiệu|về chúng tôi|thanh wind)/i), 'Thanh Wind (2022 - 2026) — cập nhật thông số, giá tham khảo và tin tức công nghệ di động.');
     var supBody = document.getElementById('tw-mi-acc-support');
-    buildAccContent(
-      supBody,
-      collectFooterLinks(/(hỗ trợ|hướng dẫn|câu hỏi|faq|support|help|ứng dụng|pwa|帮助|支持)/i),
-      '', ''
-    );
+    buildAccContent(supBody, collectFooterLinks(/(hỗ trợ|hướng dẫn|câu hỏi|faq|ứng dụng|pwa)/i), '');
     if (!supBody.children.length) {
       var sBtn = document.createElement('button');
-      sBtn.type = 'button';
-      sBtn.className = 'tw-mi-acc-link';
-      sBtn.setAttribute('data-tw-i18n', 'supportSearch');
-      sBtn.textContent = p.supportSearch;
-      sBtn.addEventListener('click', function () {
-        closeDrawer();
-        var st = document.getElementById('tw-ax-search-trigger');
-        if (st) st.click();
-      });
+      sBtn.type = 'button'; sBtn.className = 'tw-mi-acc-link'; sBtn.textContent = 'Tìm kiếm điện thoại nhanh';
+      sBtn.addEventListener('click', function () { closeDrawer(); var st = document.getElementById('tw-ax-search-trigger'); if (st) st.click(); });
       supBody.appendChild(sBtn);
-
       var aBtn = document.createElement('button');
-      aBtn.type = 'button';
-      aBtn.className = 'tw-mi-acc-link';
-      aBtn.setAttribute('data-tw-i18n', 'supportLogin');
-      aBtn.textContent = p.supportLogin;
+      aBtn.type = 'button'; aBtn.className = 'tw-mi-acc-link'; aBtn.textContent = 'Đăng nhập / Tạo tài khoản';
       aBtn.addEventListener('click', triggerAccountLogin);
       supBody.appendChild(aBtn);
     }
-
-    buildAccContent(
-      document.getElementById('tw-mi-acc-contact'),
-      collectFooterLinks(/(liên hệ|email|zalo|facebook|youtube|tiktok|github|contact|@|联系)/i),
-      'contactFallback', p.contactFallback
-    );
-
+    buildAccContent(document.getElementById('tw-mi-acc-contact'), collectFooterLinks(/(liên hệ|email|zalo|facebook|youtube|tiktok|github|@)/i), 'Thông tin liên hệ được hiển thị trực tiếp ở chân trang website.');
     load2026BrandsForDrawer();
-    syncDrawerLangPills();
-    if (window.twI18n && typeof window.twI18n.applyAll === 'function') {
-      window.twI18n.applyAll();
-    }
   }
 
   function openDrawer() {
     ensureDrawerDom();
     var logoImg = document.getElementById('tw-mi-drawer-logo-img');
     if (logoImg) logoImg.src = getLogoSrc();
-    syncDrawerLangPills();
     drawerEl.classList.add('is-open');
     drawerEl.setAttribute('aria-hidden', 'false');
     document.body.classList.add('tw-mi-drawer-open');
   }
-
   function closeDrawer() {
     if (!drawerEl) return;
     drawerEl.classList.remove('is-open');
@@ -677,77 +469,47 @@
     var container = document.getElementById('tw-banner-container');
     var dotsEl = document.getElementById('tw-banner-dots');
     if (!container) return;
-    var p = pack();
-
     container.querySelectorAll('.tw-banner-slide').forEach(function (slide) {
       var content = slide.querySelector('.tw-banner-content');
       if (!content || content.querySelector('.tw-banner-cta')) return;
-      var titleEl = content.querySelector('.tw-banner-title');
-      var titleText = titleEl ? titleEl.textContent : '';
-      var brand = /iphone/i.test(titleText) ? 'Apple'
-        : /xiaomi/i.test(titleText) ? 'Xiaomi'
-        : /vivo/i.test(titleText) ? 'vivo'
-        : /honor/i.test(titleText) ? 'Honor'
-        : /sony/i.test(titleText) ? 'Sony'
-        : '';
+      var t = (content.querySelector('.tw-banner-title') || {}).textContent || '';
+      var brand = /iphone/i.test(t) ? 'Apple' : /xiaomi/i.test(t) ? 'Xiaomi' : /vivo/i.test(t) ? 'vivo' : /honor/i.test(t) ? 'Honor' : /sony/i.test(t) ? 'Sony' : '';
       var cta = document.createElement('button');
-      cta.type = 'button';
-      cta.className = 'tw-banner-cta';
-      cta.textContent = p.learnMore;
-      cta.addEventListener('click', function (e) {
-        e.stopPropagation();
-        if (brand) triggerBrandFilter(brand);
-        else triggerNavTarget('phones');
-      });
+      cta.type = 'button'; cta.className = 'tw-banner-cta'; cta.textContent = 'Tìm hiểu thêm';
+      cta.addEventListener('click', function (e) { e.stopPropagation(); if (brand) triggerBrandFilter(brand); else triggerNavTarget('phones'); });
       content.appendChild(cta);
     });
-
     if (dotsEl && !document.getElementById('tw-banner-pause-btn')) {
-      var pauseBtn = document.createElement('button');
-      pauseBtn.type = 'button';
-      pauseBtn.id = 'tw-banner-pause-btn';
-      pauseBtn.className = 'tw-banner-pause-btn';
-      pauseBtn.setAttribute('aria-label', p.pauseBanner);
-      pauseBtn.textContent = 'II';
-      pauseBtn.addEventListener('click', function (e) {
+      var pb = document.createElement('button');
+      pb.type = 'button'; pb.id = 'tw-banner-pause-btn'; pb.className = 'tw-banner-pause-btn';
+      pb.setAttribute('aria-label', 'Tạm dừng chuyển banner'); pb.textContent = 'II';
+      pb.addEventListener('click', function (e) {
         e.stopPropagation();
         var isPaused = container.classList.toggle('is-tw-paused');
-        pauseBtn.textContent = isPaused ? '▶' : 'II';
-        pauseBtn.setAttribute('aria-label', isPaused ? pack().playBanner : pack().pauseBanner);
-        try {
-          container.dispatchEvent(new Event(isPaused ? 'mouseenter' : 'mouseleave'));
-        } catch (_) {}
+        pb.textContent = isPaused ? '▶' : 'II';
+        pb.setAttribute('aria-label', isPaused ? 'Tiếp tục chuyển banner' : 'Tạm dừng chuyển banner');
+        try { container.dispatchEvent(new Event(isPaused ? 'mouseenter' : 'mouseleave')); } catch (_) {}
       });
-      dotsEl.appendChild(pauseBtn);
+      dotsEl.appendChild(pb);
     }
   }
 
   window.addEventListener('click', function (e) {
-    if (window.innerWidth > 900) return;
-    if (!e.target || typeof e.target.closest !== 'function') return;
+    if (window.innerWidth > 900 || !e.target || !e.target.closest) return;
     var trig = e.target.closest('#tw-mi-drawer-trigger, #mobile-menu-toggle, .mobile-menu-toggle, [aria-controls="mobile-menu-panel"]');
     if (!trig) return;
-    e.preventDefault();
-    e.stopPropagation();
-    if (typeof e.stopImmediatePropagation === 'function') e.stopImmediatePropagation();
-    if (drawerEl && drawerEl.classList.contains('is-open')) closeDrawer();
-    else openDrawer();
+    e.preventDefault(); e.stopPropagation();
+    if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+    if (drawerEl && drawerEl.classList.contains('is-open')) closeDrawer(); else openDrawer();
   }, true);
 
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && drawerEl && drawerEl.classList.contains('is-open')) {
-      closeDrawer();
-    }
-  });
-
-  window.addEventListener('tw:langchange', function () {
-    syncDrawerLangPills();
+    if (e.key === 'Escape' && drawerEl && drawerEl.classList.contains('is-open')) closeDrawer();
   });
 
   function runPasses() {
     syncAppModeClass();
-    ensureMobileHeaderIcons();
-    hideMobileHeaderExtras();
+    ensureMobileMenuButton();
     findAndControlBottomNavs();
     setupLogoSpinToHome();
     enhanceHeroBannerControls();
@@ -756,41 +518,23 @@
   function init() {
     runPasses();
     setTimeout(runPasses, 220);
-    setTimeout(runPasses, 750);
-    setTimeout(findAndControlBottomNavs, 1500);
-
-    // Bat ca thanh bottom nav duoc chen dong sau DOMContentLoaded (vd: liquid-glass.js)
+    setTimeout(runPasses, 800);
     if (typeof MutationObserver === 'function' && document.body) {
       var timer = null;
       var mo = new MutationObserver(function () {
         if (timer) return;
-        timer = setTimeout(function () {
-          timer = null;
-          findAndControlBottomNavs();
-          hideMobileHeaderExtras();
-          setupLogoSpinToHome();
-        }, 120);
+        timer = setTimeout(function () { timer = null; findAndControlBottomNavs(); hideMobileUserIcon(); setupLogoSpinToHome(); }, 120);
       });
       mo.observe(document.body, { childList: true, subtree: true });
     }
-
     try {
       if (window.matchMedia) {
         var mq = window.matchMedia('(display-mode: standalone)');
-        if (typeof mq.addEventListener === 'function') {
-          mq.addEventListener('change', function () {
-            syncAppModeClass();
-            findAndControlBottomNavs();
-          });
-        }
+        if (mq.addEventListener) mq.addEventListener('change', function () { syncAppModeClass(); findAndControlBottomNavs(); });
       }
     } catch (_) {}
-    window.addEventListener('resize', function () {
-      hideMobileHeaderExtras();
-      findAndControlBottomNavs();
-    }, { passive: true });
+    window.addEventListener('resize', function () { hideMobileUserIcon(); findAndControlBottomNavs(); }, { passive: true });
   }
-
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();

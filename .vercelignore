@@ -10,7 +10,6 @@ scripts/
 .env
 .env.*
 _raw_specs/
-
 .git
 .gitignore
 supabase/
@@ -27,3 +26,4 @@ supabase/
 *.7z
 static/
 assets/HUONG-DAN-THEM-ANH.txt
+*.dmp

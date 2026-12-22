@@ -1,546 +1,158 @@
-/* ==========================================================================
-   WEB-TT (Thanh Wind) — Mobile Minimalist UI + Logo Spin + i18n Polish (2026)
-   - Mobile Browser (html.tw-is-mobile-web):
-       * Hides floating bottom nav bar completely
-       * Header shows ONLY: [Logo] left | [Search] [≡] right
-       * User icon (👤) sits inside ≡ drawer right next to close (×)
-       * Language VN / EN / CN pills sit cleanly inside ≡ drawer
-   - Installed PWA App (html.tw-is-standalone-app):
-       * Keeps the modern app bottom navigation bar with safe-area padding
-   - Logo click animation: rotates smoothly into a crisp Home icon and back
-   ========================================================================== */
+/* WEB-TT (Thanh Wind) — Mobile Minimalist UI, Bottom Nav Guard & Logo Spin (Vietnamese-only) */
+#tw-mi-drawer-trigger { display: none; }
 
-#tw-mi-drawer-trigger {
-  display: none;
-}
-
-/* Hieu ung xoay tron Logo -> Icon Ngoi nha (ap dung ca Desktop & Mobile) */
 .tw-logo-spin-host {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: var(--tw-logo-spin-size, 32px);
-  height: var(--tw-logo-spin-size, 32px);
-  flex-shrink: 0;
-  vertical-align: middle;
-  cursor: pointer;
+  position: relative; display: inline-flex; align-items: center; justify-content: center;
+  width: var(--tw-logo-spin-size, 32px); height: var(--tw-logo-spin-size, 32px);
+  flex-shrink: 0; vertical-align: middle; cursor: pointer;
 }
-
 .tw-logo-spin-host .tw-logo-face-brand,
 .tw-logo-spin-host .tw-logo-face-home {
-  position: absolute;
-  inset: 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  height: 100%;
-  border-radius: 999px;
-  transform-origin: center center;
-  will-change: transform, opacity;
-  pointer-events: none;
+  position: absolute; inset: 0; display: inline-flex; align-items: center; justify-content: center;
+  width: 100%; height: 100%; border-radius: 999px; transform-origin: center center;
+  will-change: transform, opacity; pointer-events: none;
 }
-
-.tw-logo-spin-host .tw-logo-face-brand {
-  opacity: 1;
-  transform: rotate(0deg) scale(1);
-}
-
+.tw-logo-spin-host .tw-logo-face-brand { opacity: 1; transform: rotate(0deg) scale(1); }
 .tw-logo-spin-host .tw-logo-face-brand img {
-  width: 100% !important;
-  height: 100% !important;
-  max-width: none !important;
-  max-height: none !important;
-  object-fit: contain !important;
-  display: block !important;
+  width: 100% !important; height: 100% !important; max-width: none !important;
+  max-height: none !important; object-fit: contain !important; display: block !important;
 }
-
 .tw-logo-spin-host .tw-logo-face-home {
-  opacity: 0;
-  transform: rotate(-180deg) scale(0.5);
-  background: #eef5ff;
-  color: #0071e3;
-  border: 1px solid rgba(0, 113, 227, 0.18);
+  opacity: 0; transform: rotate(-180deg) scale(0.5);
+  background: #eef5ff; color: #0071e3; border: 1px solid rgba(0, 113, 227, 0.18);
   box-shadow: 0 2px 10px -4px rgba(0, 113, 227, 0.35);
 }
-
-.tw-logo-spin-host .tw-logo-face-home svg {
-  width: 62%;
-  height: 62%;
-  display: block;
-}
-
+.tw-logo-spin-host .tw-logo-face-home svg { width: 62%; height: 62%; display: block; }
 .tw-logo-spin-host.is-spinning-to-home .tw-logo-face-brand {
-  transform: rotate(180deg) scale(0.5);
-  opacity: 0;
+  transform: rotate(180deg) scale(0.5); opacity: 0;
   transition: transform 0.32s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.24s ease;
 }
-
 .tw-logo-spin-host.is-spinning-to-home .tw-logo-face-home {
-  transform: rotate(0deg) scale(1);
-  opacity: 1;
+  transform: rotate(0deg) scale(1); opacity: 1;
   transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.22s ease 0.06s;
 }
-
 .tw-logo-spin-host.is-spinning-back .tw-logo-face-brand {
-  transform: rotate(360deg) scale(1);
-  opacity: 1;
+  transform: rotate(360deg) scale(1); opacity: 1;
   transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.22s ease 0.06s;
 }
-
 .tw-logo-spin-host.is-spinning-back .tw-logo-face-home {
-  transform: rotate(180deg) scale(0.5);
-  opacity: 0;
+  transform: rotate(180deg) scale(0.5); opacity: 0;
   transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.18s ease;
 }
-
 .tw-logo-spin-host.is-spin-reset .tw-logo-face-brand,
-.tw-logo-spin-host.is-spin-reset .tw-logo-face-home {
-  transition: none !important;
-}
+.tw-logo-spin-host.is-spin-reset .tw-logo-face-home { transition: none !important; }
 
-/* Nut tam dung / phat & CTA tren banner */
 .tw-banner-pause-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 22px;
-  height: 22px;
-  padding: 0;
-  margin-left: 6px;
-  border: none;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.22);
-  color: #ffffff;
-  font-size: 10px;
-  line-height: 1;
-  cursor: pointer;
-  flex-shrink: 0;
-  transition: background-color 0.16s ease;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 22px; height: 22px; padding: 0; margin-left: 6px;
+  border: none; border-radius: 999px; background: rgba(255, 255, 255, 0.22);
+  color: #ffffff; font-size: 10px; line-height: 1; cursor: pointer; flex-shrink: 0;
 }
-
-.tw-banner-pause-btn:hover {
-  background: rgba(255, 255, 255, 0.36);
-}
-
-.tw-banner-container.is-tw-paused .tw-banner-img {
-  animation-play-state: paused !important;
-}
-
+.tw-banner-container.is-tw-paused .tw-banner-img { animation-play-state: paused !important; }
 .tw-banner-cta {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  margin-top: 10px;
-  padding: 7px 16px;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.34);
-  background: rgba(29, 29, 31, 0.92);
-  color: #ffffff;
-  font-size: 12.5px;
-  font-weight: 600;
-  line-height: 1;
-  cursor: pointer;
-  pointer-events: auto;
-  text-decoration: none;
-  transition: transform 0.16s ease, background-color 0.16s ease;
+  display: inline-flex; align-items: center; justify-content: center;
+  margin-top: 10px; padding: 7px 16px; border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.34); background: rgba(29, 29, 31, 0.92);
+  color: #ffffff; font-size: 12.5px; font-weight: 600; line-height: 1;
+  cursor: pointer; pointer-events: auto;
 }
 
-.tw-banner-cta:hover {
-  background: #000000;
-  transform: translateY(-1px);
-}
-
-/* Menu truot toan man hinh kieu Xiaomi tren dien thoai */
 #tw-mi-drawer {
-  position: fixed;
-  inset: 0;
-  z-index: 2147481500;
-  background: #ffffff;
-  color: #1d1d1f;
-  display: flex;
-  flex-direction: column;
-  opacity: 0;
-  visibility: hidden;
-  transform: translate3d(100%, 0, 0);
-  pointer-events: none;
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-              opacity 0.2s ease,
-              visibility 0.28s ease;
-  box-sizing: border-box;
-  overflow: hidden;
+  position: fixed; inset: 0; z-index: 2147481500;
+  background: #ffffff; color: #1d1d1f;
+  display: flex; flex-direction: column;
+  opacity: 0; visibility: hidden; transform: translate3d(100%, 0, 0); pointer-events: none;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease, visibility 0.28s ease;
+  box-sizing: border-box; overflow: hidden;
 }
-
-#tw-mi-drawer.is-open {
-  opacity: 1;
-  visibility: visible;
-  transform: translate3d(0, 0, 0);
-  pointer-events: auto;
-}
-
-body.tw-mi-drawer-open {
-  overflow: hidden !important;
-}
+#tw-mi-drawer.is-open { opacity: 1; visibility: visible; transform: translate3d(0, 0, 0); pointer-events: auto; }
+body.tw-mi-drawer-open { overflow: hidden !important; }
 
 .tw-mi-drawer-top {
-  flex: 0 0 auto;
-  height: 56px;
-  padding: calc(env(safe-area-inset-top, 0px)) 14px 0 18px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background: #ffffff;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
-  box-sizing: content-box;
+  flex: 0 0 auto; height: 56px; padding: env(safe-area-inset-top, 0px) 14px 0 18px;
+  display: flex; align-items: center; justify-content: space-between;
+  background: #ffffff; border-bottom: 1px solid rgba(0, 0, 0, 0.06); box-sizing: content-box;
 }
-
-.tw-mi-drawer-logo {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  text-decoration: none;
-}
-
-.tw-mi-drawer-logo img {
-  height: 28px;
-  width: auto;
-  max-width: 120px;
-  object-fit: contain;
-  display: block;
-}
-
-.tw-mi-drawer-top-actions {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-}
-
+.tw-mi-drawer-logo img { height: 28px; width: auto; max-width: 120px; object-fit: contain; display: block; }
+.tw-mi-drawer-top-actions { display: inline-flex; align-items: center; gap: 4px; }
 .tw-mi-drawer-icon-btn {
-  width: 40px;
-  height: 40px;
-  padding: 0;
-  border: none;
-  border-radius: 999px;
-  background: transparent;
-  color: #1d1d1f;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  touch-action: manipulation;
-  transition: background-color 0.14s ease;
+  width: 40px; height: 40px; padding: 0; border: none; border-radius: 999px;
+  background: transparent; color: #1d1d1f;
+  display: inline-flex; align-items: center; justify-content: center;
+  cursor: pointer; touch-action: manipulation;
 }
-
-.tw-mi-drawer-icon-btn:active,
-.tw-mi-drawer-icon-btn:hover {
-  background: #f5f5f7;
-}
-
-.tw-mi-drawer-icon-btn svg {
-  width: 22px;
-  height: 22px;
-}
+.tw-mi-drawer-icon-btn:hover, .tw-mi-drawer-icon-btn:active { background: #f5f5f7; }
+.tw-mi-drawer-icon-btn svg { width: 22px; height: 22px; }
 
 .tw-mi-drawer-scroll {
-  flex: 1 1 auto;
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
-  padding: 8px 20px calc(28px + env(safe-area-inset-bottom, 0px));
-  box-sizing: border-box;
+  flex: 1 1 auto; overflow-y: auto; -webkit-overflow-scrolling: touch;
+  padding: 8px 20px calc(28px + env(safe-area-inset-bottom, 0px)); box-sizing: border-box;
 }
-
-.tw-mi-drawer-primary {
-  display: flex;
-  flex-direction: column;
-}
-
+.tw-mi-drawer-primary { display: flex; flex-direction: column; }
 .tw-mi-drawer-row {
-  appearance: none;
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 15px 0;
-  border: none;
-  background: transparent;
-  color: #1d1d1f;
-  font-family: var(--tw-font-sans, 'Google Sans Flex', -apple-system, BlinkMacSystemFont, sans-serif);
-  font-size: 17px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  line-height: 1.3;
-  text-align: left;
-  text-decoration: none;
-  cursor: pointer;
-  touch-action: manipulation;
+  appearance: none; width: 100%;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 15px 0; border: none; background: transparent; color: #1d1d1f;
+  font-size: 17px; font-weight: 600; letter-spacing: -0.01em; text-align: left; cursor: pointer;
 }
+.tw-mi-drawer-chevron { width: 18px; height: 18px; color: #52525b; flex-shrink: 0; transition: transform 0.2s ease; }
+.tw-mi-drawer-row[aria-expanded="true"] .tw-mi-drawer-chevron { transform: rotate(90deg); }
 
-.tw-mi-drawer-chevron {
-  width: 18px;
-  height: 18px;
-  color: #52525b;
-  flex-shrink: 0;
-  transition: transform 0.2s ease;
-}
-
-.tw-mi-drawer-row[aria-expanded="true"] .tw-mi-drawer-chevron {
-  transform: rotate(90deg);
-}
-
-.tw-mi-drawer-subpanel {
-  display: none;
-  padding: 2px 0 14px;
-}
-
-.tw-mi-drawer-subpanel.is-open {
-  display: block;
-}
-
-.tw-mi-drawer-sublabel {
-  font-size: 11px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: #ea580c;
-  margin: 4px 0 10px;
-}
-
-.tw-mi-drawer-brand-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
-}
-
+.tw-mi-drawer-subpanel { display: none; padding: 2px 0 14px; }
+.tw-mi-drawer-subpanel.is-open { display: block; }
+.tw-mi-drawer-sublabel { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #ea580c; margin: 4px 0 10px; }
+.tw-mi-drawer-brand-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .tw-mi-drawer-brand-chip {
-  appearance: none;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  padding: 10px 6px;
-  border-radius: 12px;
-  border: 1px solid rgba(0, 0, 0, 0.06);
-  background: #f5f5f7;
-  color: #1d1d1f;
-  font-size: 11.5px;
-  font-weight: 600;
-  cursor: pointer;
-  text-align: center;
-  min-height: 58px;
-  box-sizing: border-box;
+  appearance: none; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 5px; padding: 10px 6px; border-radius: 12px;
+  border: 1px solid rgba(0, 0, 0, 0.06); background: #f5f5f7; color: #1d1d1f;
+  font-size: 11.5px; font-weight: 600; cursor: pointer; min-height: 58px; box-sizing: border-box;
 }
-
-.tw-mi-drawer-brand-chip img {
-  height: 15px;
-  width: auto;
-  max-width: 54px;
-  object-fit: contain;
-  mix-blend-mode: multiply;
-}
-
-.tw-mi-drawer-brand-chip.is-new2026 {
-  border-color: rgba(234, 88, 12, 0.25);
-  background: #fff7ed;
-}
-
+.tw-mi-drawer-brand-chip img { height: 15px; width: auto; max-width: 54px; object-fit: contain; mix-blend-mode: multiply; }
+.tw-mi-drawer-brand-chip.is-new2026 { border-color: rgba(234, 88, 12, 0.25); background: #fff7ed; }
 .tw-mi-drawer-viewall {
-  appearance: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  margin-top: 10px;
-  padding: 10px 14px;
-  border-radius: 10px;
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  background: #ffffff;
-  color: #1d1d1f;
-  font-size: 13px;
-  font-weight: 600;
-  text-decoration: none;
-  cursor: pointer;
-  box-sizing: border-box;
+  appearance: none; display: inline-flex; align-items: center; justify-content: center;
+  width: 100%; margin-top: 10px; padding: 10px 14px; border-radius: 10px;
+  border: 1px solid rgba(0, 0, 0, 0.08); background: #ffffff; color: #1d1d1f;
+  font-size: 13px; font-weight: 600; cursor: pointer; box-sizing: border-box;
 }
 
-.tw-mi-drawer-lang-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 12px 0 14px;
-}
-
-.tw-mi-drawer-lang-title {
-  font-size: 14px;
-  font-weight: 500;
-  color: #52525b;
-}
-
-.tw-mi-drawer-lang-pills {
-  display: inline-flex;
-  gap: 6px;
-}
-
-.tw-mi-lang-pill {
-  appearance: none;
-  padding: 7px 12px;
-  border-radius: 999px;
-  border: 1px solid rgba(0, 0, 0, 0.12);
-  background: #ffffff;
-  color: #1d1d1f;
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-  line-height: 1;
-  transition: background-color 0.15s ease, color 0.15s ease;
-}
-
-.tw-mi-lang-pill.is-active {
-  background: #1d1d1f;
-  color: #ffffff;
-  border-color: #1d1d1f;
-}
-
-.tw-mi-drawer-divider {
-  border: none;
-  border-top: 1px solid rgba(0, 0, 0, 0.08);
-  margin: 8px 0 10px;
-}
-
-.tw-mi-acc-item {
-  border-bottom: 1px solid rgba(0, 0, 0, 0.04);
-}
-
+.tw-mi-drawer-divider { border: none; border-top: 1px solid rgba(0, 0, 0, 0.08); margin: 10px 0; }
+.tw-mi-acc-item { border-bottom: 1px solid rgba(0, 0, 0, 0.04); }
 .tw-mi-acc-btn {
-  appearance: none;
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 14px 0;
-  border: none;
-  background: transparent;
-  color: #3f3f46;
-  font-family: var(--tw-font-sans, 'Google Sans Flex', -apple-system, BlinkMacSystemFont, sans-serif);
-  font-size: 13.5px;
-  font-weight: 500;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-  text-align: left;
-  cursor: pointer;
-  touch-action: manipulation;
+  appearance: none; width: 100%; display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 0; border: none; background: transparent; color: #3f3f46;
+  font-size: 13.5px; font-weight: 500; letter-spacing: 0.03em; text-transform: uppercase;
+  text-align: left; cursor: pointer;
 }
+.tw-mi-acc-plus { font-size: 19px; font-weight: 300; line-height: 1; color: #71717a; }
+.tw-mi-acc-body { display: none; padding: 0 0 14px; font-size: 13.5px; line-height: 1.55; color: #52525b; }
+.tw-mi-acc-body.is-open { display: flex; flex-direction: column; gap: 8px; }
+.tw-mi-acc-link { appearance: none; border: none; background: transparent; padding: 4px 0; color: #1d1d1f; font-size: 13.5px; font-weight: 500; text-align: left; cursor: pointer; }
+.tw-mi-drawer-copy { margin-top: 22px; padding-top: 12px; font-size: 12px; color: #a1a1aa; text-align: center; }
 
-.tw-mi-acc-plus {
-  font-size: 19px;
-  font-weight: 300;
-  line-height: 1;
-  color: #71717a;
-  flex-shrink: 0;
-}
-
-.tw-mi-acc-body {
-  display: none;
-  padding: 0 0 14px;
-  font-size: 13.5px;
-  line-height: 1.55;
-  color: #52525b;
-}
-
-.tw-mi-acc-body.is-open {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.tw-mi-acc-link {
-  appearance: none;
-  border: none;
-  background: transparent;
-  padding: 4px 0;
-  color: #1d1d1f;
-  font-size: 13.5px;
-  font-weight: 500;
-  text-align: left;
-  text-decoration: none;
-  cursor: pointer;
-}
-
-.tw-mi-drawer-copy {
-  margin-top: 22px;
-  padding-top: 12px;
-  font-size: 12px;
-  color: #a1a1aa;
-  text-align: center;
-}
-
-/* ==========================================================================
-   RESPONSIVE MOBILE RULES (<= 900px)
-   ========================================================================== */
 @media (max-width: 900px) {
-  header.tw-ax-header .tw-ax-bar {
-    height: 54px !important;
-    padding: 0 12px 0 14px !important;
-    grid-template-columns: auto 1fr !important;
-    gap: 8px !important;
-  }
-
-  header.tw-ax-header .tw-ax-left a,
-  header.tw-ax-header .tw-ax-left button {
-    touch-action: manipulation;
-  }
-
-  header.tw-ax-header .tw-ax-right {
-    gap: 4px !important;
-  }
-
-  /* AN CA ICON HINH NGUOI VA NUT VN/EN/CN KHOI HEADER DIEN THOAI (dua vao menu ≡) */
+  header.tw-ax-header .tw-ax-bar { height: 54px !important; padding: 0 12px 0 14px !important; grid-template-columns: auto 1fr !important; gap: 8px !important; }
+  header.tw-ax-header .tw-ax-right { gap: 4px !important; }
+  /* Header mobile chi giu lai [🔍] va [≡]; dua [👤] vao trong menu ≡ */
   header.tw-ax-header .tw-ax-right .tw-mi-header-hide-mobile,
   header.tw-ax-header .tw-ax-right #account-toggle,
   header.tw-ax-header .tw-ax-right .account-toggle,
-  header.tw-ax-header .tw-ax-right [data-tw-auth-trigger],
-  header.tw-ax-header .tw-ax-right #tw-mi-header-user-fallback,
-  header.tw-ax-header .tw-ax-right .tw-ax-lang-btn,
-  header.tw-ax-header .tw-ax-right .tw-ax-lang-wrap,
-  header.tw-ax-header .tw-ax-right #lang-toggle,
-  header.tw-ax-header .tw-ax-right .lang-toggle,
-  header.tw-ax-header .tw-ax-right [data-lang-toggle] {
-    display: none !important;
-    visibility: hidden !important;
-    pointer-events: none !important;
+  header.tw-ax-header .tw-ax-right [data-tw-auth-trigger] {
+    display: none !important; visibility: hidden !important; pointer-events: none !important;
   }
-
-  /* Tren mobile header chi con 2 nut sach dep: [🔍] va [≡] */
   header.tw-ax-header .tw-ax-right #tw-ax-search-trigger,
   header.tw-ax-header .tw-ax-right #mobile-menu-toggle,
   header.tw-ax-header .tw-ax-right .mobile-menu-toggle,
   header.tw-ax-header .tw-ax-right #tw-mi-drawer-trigger {
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    width: 40px !important;
-    min-width: 40px !important;
-    height: 40px !important;
-    padding: 0 !important;
-    border: none !important;
-    border-radius: 999px !important;
-    background: transparent !important;
-    color: #1d1d1f !important;
-    -webkit-text-fill-color: #1d1d1f !important;
-    visibility: visible !important;
-    pointer-events: auto !important;
+    display: inline-flex !important; align-items: center !important; justify-content: center !important;
+    width: 40px !important; min-width: 40px !important; height: 40px !important; padding: 0 !important;
+    border: none !important; border-radius: 999px !important; background: transparent !important;
+    color: #1d1d1f !important; -webkit-text-fill-color: #1d1d1f !important;
   }
+  header.tw-ax-header .tw-ax-right svg { width: 22px !important; height: 22px !important; }
 
-  header.tw-ax-header .tw-ax-right svg {
-    width: 22px !important;
-    height: 22px !important;
-  }
-
-  /* AN THANH DIEU HUONG DAY KHI MO TREN TRINH DUYET DIEN THOAI */
+  /* An thanh dieu huong day tren trinh duyet dien thoai */
   html.tw-is-mobile-web body [data-tw-app-bottom-nav="1"],
   html.tw-is-mobile-web body #mobile-bottom-nav,
   html.tw-is-mobile-web body .mobile-bottom-nav,
@@ -551,153 +163,47 @@ body.tw-mi-drawer-open {
   html.tw-is-mobile-web body .mobile-tab-bar,
   html.tw-is-mobile-web body .mobile-dock,
   html.tw-is-mobile-web body .bottom-dock,
-  html.tw-is-mobile-web body #mobile-dock,
-  html.tw-is-mobile-web body .lg-bottom-nav,
-  html.tw-is-mobile-web body .liquid-bottom-nav,
-  html.tw-is-mobile-web body .lg-mobile-nav,
-  html.tw-is-mobile-web body .floating-bottom-nav {
-    display: none !important;
-    visibility: hidden !important;
-    opacity: 0 !important;
-    pointer-events: none !important;
+  html.tw-is-mobile-web body #mobile-dock {
+    display: none !important; visibility: hidden !important; opacity: 0 !important; pointer-events: none !important;
   }
-
-  html.tw-is-mobile-web body {
-    padding-bottom: 12px !important;
-  }
-
-  /* GIU THANH DIEU HUONG DAY KHI MO BANG APP PWA DA CAI */
+  html.tw-is-mobile-web body { padding-bottom: 12px !important; }
   html.tw-is-standalone-app body [data-tw-app-bottom-nav="1"] {
-    display: flex !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-    pointer-events: auto !important;
+    display: flex !important; visibility: visible !important; opacity: 1 !important;
     padding-bottom: env(safe-area-inset-bottom, 0px) !important;
   }
 
-  /* Banner mobile can gon lai, ha chu xuong thap hon de lo ro san pham */
-  .tw-banner-section {
-    padding: 0 !important;
-    margin: 0 0 12px 0 !important;
-  }
+  .tw-banner-section { padding: 0 !important; margin: 0 0 12px 0 !important; }
+  .tw-banner-container { height: clamp(248px, 64vw, 350px) !important; min-height: 248px !important; border-radius: 0 !important; box-shadow: none !important; }
+  .tw-banner-overlay { background: linear-gradient(to top, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.24) 40%, rgba(0, 0, 0, 0) 70%) !important; }
+  .tw-banner-content { bottom: 28px !important; left: 16px !important; right: 16px !important; }
+  .tw-banner-badge { font-size: 9px !important; padding: 2px 7px !important; margin-bottom: 4px !important; }
+  .tw-banner-title { font-size: 19px !important; margin-bottom: 3px !important; }
+  .tw-banner-desc { font-size: 11.5px !important; -webkit-line-clamp: 1 !important; }
+  .tw-banner-cta { margin-top: 7px; padding: 6px 13px; font-size: 11.5px; }
+  .tw-banner-dots { bottom: 9px !important; gap: 5px !important; }
+  .tw-banner-dot { width: 15px !important; height: 2.5px !important; }
+  .tw-banner-dot.is-active { width: 24px !important; background: #ea580c !important; }
+  .tw-banner-pause-btn { width: 20px; height: 20px; font-size: 9px; margin-left: 4px; }
 
-  .tw-banner-container {
-    height: clamp(248px, 64vw, 350px) !important;
-    min-height: 248px !important;
-    aspect-ratio: auto !important;
-    border-radius: 0 !important;
-    box-shadow: none !important;
-  }
-
-  .tw-banner-overlay {
-    background: linear-gradient(to top, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.24) 40%, rgba(0, 0, 0, 0) 70%) !important;
-  }
-
-  .tw-banner-content {
-    bottom: 28px !important;
-    left: 16px !important;
-    right: 16px !important;
-    text-align: left;
-  }
-
-  .tw-banner-badge {
-    font-size: 9px !important;
-    padding: 2px 7px !important;
-    margin-bottom: 4px !important;
-  }
-
-  .tw-banner-title {
-    font-size: 19px !important;
-    line-height: 1.16 !important;
-    margin-bottom: 3px !important;
-  }
-
-  .tw-banner-desc {
-    font-size: 11.5px !important;
-    line-height: 1.28 !important;
-    -webkit-line-clamp: 1 !important;
-  }
-
-  .tw-banner-cta {
-    margin-top: 7px;
-    padding: 6px 13px;
-    font-size: 11.5px;
-  }
-
-  .tw-banner-dots {
-    bottom: 9px !important;
-    gap: 5px !important;
-  }
-
-  .tw-banner-dot {
-    width: 15px !important;
-    height: 2.5px !important;
-  }
-
-  .tw-banner-dot.is-active {
-    width: 24px !important;
-    background: #ea580c !important;
-  }
-
-  .tw-banner-pause-btn {
-    width: 20px;
-    height: 20px;
-    font-size: 9px;
-    margin-left: 4px;
-  }
-
-  /* Thanh hang ngoai trang kieu tab gach chan cam */
-  html body #filter-panel {
-    border: none !important;
-    border-radius: 0 !important;
-    background: transparent !important;
-    padding: 6px 12px 10px !important;
-    margin-bottom: 6px !important;
-  }
-
-  html body #filter-panel #brand-filters {
-    gap: 14px !important;
-    padding: 4px 2px 2px !important;
-    border-bottom: 1px solid rgba(0, 0, 0, 0.07) !important;
-    scrollbar-width: none !important;
-  }
-
-  html body #filter-panel #brand-filters::-webkit-scrollbar {
-    display: none !important;
-  }
-
+  html body #filter-panel { border: none !important; border-radius: 0 !important; background: transparent !important; padding: 6px 12px 10px !important; margin-bottom: 6px !important; }
+  html body #filter-panel #brand-filters { gap: 14px !important; padding: 4px 2px 2px !important; border-bottom: 1px solid rgba(0, 0, 0, 0.07) !important; scrollbar-width: none !important; }
+  html body #filter-panel #brand-filters::-webkit-scrollbar { display: none !important; }
   html body #filter-panel #brand-filters .brand-btn {
-    min-width: auto !important;
-    height: 40px !important;
-    padding: 0 2px 8px !important;
-    border-radius: 0 !important;
-    border: none !important;
-    border-bottom: 2px solid transparent !important;
-    background: transparent !important;
-    color: #52525b !important;
-    box-shadow: none !important;
-    font-size: 13.5px !important;
-    font-weight: 500 !important;
+    min-width: auto !important; height: 40px !important; padding: 0 2px 8px !important;
+    border-radius: 0 !important; border: none !important; border-bottom: 2px solid transparent !important;
+    background: transparent !important; color: #52525b !important; box-shadow: none !important;
   }
-
   html body #filter-panel #brand-filters .brand-btn.is-active {
-    background: transparent !important;
-    color: #ea580c !important;
-    border-bottom: 2px solid #ea580c !important;
-    font-weight: 700 !important;
+    background: transparent !important; color: #ea580c !important; border-bottom: 2px solid #ea580c !important; font-weight: 700 !important;
   }
-
   html body #filter-panel #brand-filters .brand-btn.is-active img,
   html body #filter-panel #brand-filters .brand-btn.is-active img[src*="sony"] {
-    filter: none !important;
-    mix-blend-mode: multiply !important;
+    filter: none !important; mix-blend-mode: multiply !important;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   #tw-mi-drawer,
   .tw-logo-spin-host .tw-logo-face-brand,
-  .tw-logo-spin-host .tw-logo-face-home {
-    transition: none !important;
-  }
+  .tw-logo-spin-host .tw-logo-face-home { transition: none !important; }
 }
