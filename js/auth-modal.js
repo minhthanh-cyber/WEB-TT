@@ -616,22 +616,88 @@ window.WEBTT_DB_SCHEMA = {"profiles":{"pk":"id","role":"role","pwUpdatedAt":null
     }
   }
 
+  function isExcludedNonAccountEl(el) {
+    if (!el) return true;
+    if (el.classList.contains('tw-auth-trigger') || el.classList.contains('tw-fs-clear') || el.classList.contains('tw-fs-mic')) return true;
+    if (el.closest('#tw-auth-backdrop, #tw-portal-backdrop, .tw-fs-popup, .tw-fs-pill')) return true;
+    const svg = el.querySelector('svg');
+    const useEl = el.querySelector('use');
+    const attrs = [
+      el.id || '',
+      typeof el.className === 'string' ? el.className : (el.getAttribute('class') || ''),
+      el.getAttribute('aria-label') || '',
+      el.getAttribute('title') || '',
+      el.getAttribute('data-action') || '',
+      el.getAttribute('data-target') || '',
+      el.getAttribute('data-modal') || '',
+      el.getAttribute('aria-controls') || '',
+      el.getAttribute('href') || '',
+      svg ? (svg.getAttribute('class') || '') : '',
+      svg ? (svg.getAttribute('data-lucide') || '') : '',
+      svg ? (svg.getAttribute('data-icon') || '') : '',
+      useEl ? ((useEl.getAttribute('href') || useEl.getAttribute('xlink:href')) || '') : ''
+    ].join(' ').toLowerCase();
+    return /(search|tim[\s_-]*kiem|tìm[\s_-]*kiếm|\btìm\b|filter|\blọc\b|menu|hamburger|sidebar|drawer|nav-toggle|cart|giỏ|bell|notif|thong[\s_-]*bao|thông[\s_-]*báo|cookie|setting|cai[\s_-]*dat|cài[\s_-]*đặt|chevron|arrow|voice|\blang\b|\blanguage\b|ngon[\s_-]*ngu|ngôn[\s_-]*ngữ|\btheme\b|\bdark\b|\blight\b|\bsun\b|\bmoon\b|\bhome\b|trang[\s_-]*chu|trang[\s_-]*chủ|\bshare\b|chia[\s_-]*sẻ|\bclose\b|\bđóng\b|\bclear\b|\bxóa\b|\bmic\b|\bback\b|\bnext\b|\bprev\b|\bfind\b)/i.test(attrs);
+  }
+
+  function isExplicitAccountEl(el) {
+    const svg = el.querySelector('svg');
+    const useEl = el.querySelector('use');
+    const attrs = [
+      el.id || '',
+      typeof el.className === 'string' ? el.className : (el.getAttribute('class') || ''),
+      el.getAttribute('aria-label') || '',
+      el.getAttribute('title') || '',
+      el.getAttribute('data-action') || '',
+      el.getAttribute('data-modal') || '',
+      el.getAttribute('href') || '',
+      svg ? (svg.getAttribute('data-lucide') || '') : '',
+      svg ? (svg.getAttribute('data-icon') || '') : '',
+      useEl ? ((useEl.getAttribute('href') || useEl.getAttribute('xlink:href')) || '') : ''
+    ].join(' ').toLowerCase();
+    return /(account|profile|user|login|signin|sign-in|auth|member|tai[\s_-]*khoan|tài[\s_-]*khoản|dang[\s_-]*nhap|đăng[\s_-]*nhập|login\.html)/i.test(attrs);
+  }
+
+  function looksLikePersonSvg(el) {
+    const svg = el.querySelector('svg');
+    if (!svg || el.textContent.trim().length !== 0) return false;
+    const circles = svg.querySelectorAll('circle');
+    const paths = svg.querySelectorAll('path');
+    const lines = svg.querySelectorAll('line');
+    // Loại trừ icon kính lúp (circle + line chéo hoặc tròng kính lớn)
+    if (circles.length === 1 && paths.length === 0 && lines.length >= 1) return false;
+    const vb = (svg.getAttribute('viewBox') || '0 0 24 24').trim().split(/[\s,]+/).map(Number);
+    const vbW = (vb.length === 4 && vb[2] > 0) ? vb[2] : 24;
+    const vbH = (vb.length === 4 && vb[3] > 0) ? vb[3] : 24;
+    if (circles.length >= 1) {
+      const c = circles[0];
+      const r = parseFloat(c.getAttribute('r') || '0');
+      const cy = parseFloat(c.getAttribute('cy') || '0');
+      if (r > 0 && r / vbW >= 0.24) return false;
+      if (cy > 0 && cy / vbH > 0.45 && paths.length <= 1) return false;
+    }
+    if (circles.length === 1 && paths.length === 1) {
+      const d = paths[0].getAttribute('d') || '';
+      return /[acqsACQS]/.test(d);
+    }
+    return circles.length >= 1 && paths.length >= 2;
+  }
+
   function findUserIconButtons() {
-    const matches = new Set();
-    document.querySelectorAll('header button, header a, nav button, nav a, [role="banner"] button, [role="banner"] a').forEach((el) => {
-      if (el.classList.contains('tw-auth-trigger')) return;
-      const aria = (el.getAttribute('aria-label') || el.getAttribute('title') || el.dataset.action || '').toLowerCase();
-      if (/account|profile|user|login|auth|tài khoản|đăng nhập/i.test(aria)) {
-        matches.add(el);
-        return;
-      }
-      const svg = el.querySelector('svg');
-      if (svg && el.textContent.trim().length === 0) {
-        const paths = svg.querySelectorAll('path, circle');
-        if (paths.length >= 2 && svg.querySelector('circle')) matches.add(el);
-      }
-    });
-    return [...matches];
+    const candidates = [...document.querySelectorAll('header button, header a, nav button, nav a, [role="banner"] button, [role="banner"] a')];
+    const explicit = new Set();
+    for (const el of candidates) {
+      if (isExcludedNonAccountEl(el)) continue;
+      if (isExplicitAccountEl(el)) explicit.add(el);
+    }
+    // Đã thấy đúng nút tài khoản theo thuộc tính rõ ràng thì KHÔNG đoán SVG nữa
+    if (explicit.size > 0) return [...explicit];
+    const fallback = new Set();
+    for (const el of candidates) {
+      if (isExcludedNonAccountEl(el)) continue;
+      if (looksLikePersonSvg(el)) fallback.add(el);
+    }
+    return [...fallback];
   }
 
   function refreshTriggerUI() {
@@ -647,6 +713,12 @@ window.WEBTT_DB_SCHEMA = {"profiles":{"pk":"id","role":"role","pwUpdatedAt":null
   }
 
   function bindHeaderUserIcons() {
+    document.querySelectorAll('.tw-user-bound').forEach((el) => {
+      if (isExcludedNonAccountEl(el)) {
+        el.classList.remove('tw-user-bound', 'is-signed-in');
+        delete el.dataset.twAuthBound;
+      }
+    });
     const btns = findUserIconButtons();
     if (btns.length > 0) {
       document.querySelectorAll('.tw-auth-trigger').forEach((b) => b.remove());
