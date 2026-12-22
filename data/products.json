@@ -12440,10 +12440,10 @@
   },
   {
     "id": "xperia-1-vii",
-    "name": "Sony Xperia 1 VII",
+    "name": "Sony Xperia 1 VII 12GB 256GB",
     "brand": "Sony",
     "badge": "Ống kính ZEISS",
-    "image": "assets/images/phones/sony/xperia-1-vii.png",
+    "image": "assets/images/phones/sony/dien-thoai-sony-xperia-1-vii.webp",
     "highlights": [
       "6.5 inch OLED BRAVIA 120 Hz",
       "Cảm biến Exmor T"
@@ -12485,11 +12485,7 @@
         "frontCamera": "đang cập nhật!",
         "frontVideo": "đang cập nhật!"
       },
-      "battery": {
-        "capacity": "5000 mAh, Sạc nhanh 30 W",
-        "chargingPort": "đang cập nhật!",
-        "chargingTech": "đang cập nhật!"
-      },
+      "battery": "5.000 mAh",
       "features": {
         "sensors": "đang cập nhật!",
         "security": "đang cập nhật!",
@@ -20230,5 +20226,125 @@
     "isNew2026": true,
     "variantType": "official_vn",
     "variantLabel": "Chính hãng"
+  },
+  {
+    "id": "xperia-1-viii",
+    "name": "Sony Xperia 1 VIII 5G 12GB 256GB",
+    "brand": "Sony",
+    "badge": null,
+    "image": "assets/images/phones/sony/sony-xperia-1-viii-black-05.webp",
+    "highlights": [],
+    "variants": [],
+    "specs": {
+      "battery": "5000 mAh"
+    },
+    "colors": [],
+    "rating": null,
+    "sold": null,
+    "specsSource": [],
+    "specsUpdatedAt": null,
+    "canonicalKey": null,
+    "canonicalSource": null,
+    "releaseYear": null,
+    "releaseDate": null,
+    "isNew2026": false,
+    "variantType": null,
+    "variantLabel": null
+  },
+  {
+    "id": "xperia-10-viii",
+    "name": "Sony Xperia 10 VIII 8GB 128GB",
+    "brand": "Sony",
+    "badge": null,
+    "image": "assets/images/phones/sony/dien-thoai-sony-xperia-10-viii-1.webp",
+    "highlights": [],
+    "variants": [],
+    "specs": {
+      "battery": "5.000 mAh"
+    },
+    "colors": [],
+    "rating": null,
+    "sold": null,
+    "specsSource": [],
+    "specsUpdatedAt": null,
+    "canonicalKey": null,
+    "canonicalSource": null,
+    "releaseYear": null,
+    "releaseDate": null,
+    "isNew2026": false,
+    "variantType": null,
+    "variantLabel": null
+  },
+  {
+    "id": "xperia-5-v",
+    "name": "Sony Xperia 5 V",
+    "brand": "Sony",
+    "badge": null,
+    "image": "assets/images/phones/sony/sony-xperia-5v.webp",
+    "highlights": [],
+    "variants": [],
+    "specs": {
+      "battery": "~5.000 mAh, sạc ~30W"
+    },
+    "colors": [],
+    "rating": null,
+    "sold": null,
+    "specsSource": [],
+    "specsUpdatedAt": null,
+    "canonicalKey": null,
+    "canonicalSource": null,
+    "releaseYear": null,
+    "releaseDate": null,
+    "isNew2026": false,
+    "variantType": null,
+    "variantLabel": null
+  },
+  {
+    "id": "xperia-10-v",
+    "name": "Sony Xperia 10 VII 8GB 128GB",
+    "brand": "Sony",
+    "badge": null,
+    "image": "assets/images/phones/sony/sony-xperia-10v.webp",
+    "highlights": [],
+    "variants": [],
+    "specs": {
+      "battery": "5.000 mAh"
+    },
+    "colors": [],
+    "rating": null,
+    "sold": null,
+    "specsSource": [],
+    "specsUpdatedAt": null,
+    "canonicalKey": null,
+    "canonicalSource": null,
+    "releaseYear": null,
+    "releaseDate": null,
+    "isNew2026": false,
+    "variantType": null,
+    "variantLabel": null
+  },
+  {
+    "id": "xperia-x-compact",
+    "name": "Sony Xperia X Compact",
+    "brand": "Sony",
+    "badge": null,
+    "image": "assets/images/phones/sony/sony-xperia-x-compact_2_.webp",
+    "highlights": [],
+    "variants": [],
+    "specs": {
+      "battery": "~2.700 mAh"
+    },
+    "colors": [],
+    "rating": null,
+    "sold": null,
+    "specsSource": [],
+    "specsUpdatedAt": null,
+    "canonicalKey": null,
+    "canonicalSource": null,
+    "releaseYear": null,
+    "releaseDate": null,
+    "isNew2026": false,
+    "variantType": null,
+    "variantLabel": null
   }
 ]
