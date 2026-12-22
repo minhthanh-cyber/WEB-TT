@@ -37,7 +37,7 @@ let activeSearchSuggestionIndex = -1;
 let heroSlides = [];
 let heroIndex = 0;
 let heroTimer = null;
-const HERO_AUTOPLAY_MS = 4000;
+const HERO_AUTOPLAY_MS = 3000;
 
 const TRANSLATIONS = {
   vi: {
@@ -7645,7 +7645,7 @@ let featuredIndex = 0;
 let featuredTimer = null;
 let featuredLastPerPage = 0;
 let appEnhancementsBound = false;
-const FEATURED_AUTOPLAY_MS = 4000;
+const FEATURED_AUTOPLAY_MS = 3000;
 
 function getFeaturedPerPage() {
   return window.innerWidth < 640 ? 1 : 2;
@@ -7827,7 +7827,7 @@ function showFeaturedSlide(index) {
 let hub2026Spotlight = [];
 let hub2026Index = 0;
 let hub2026Timer = null;
-const HUB_2026_AUTOPLAY_MS = 4500;
+const HUB_2026_AUTOPLAY_MS = 3000;
 
 function formatShortReleaseMonth(releaseDate) {
   const m = String(releaseDate || "").match(/^(\d{4})-(\d{2})/);
@@ -8166,7 +8166,7 @@ function initBannerHeroSlider() {
     bannerHeroTimer = window.setInterval(() => {
       if (currentView !== "home" || document.hidden) return;
       showBanner(bannerHeroIndex + 1);
-    }, 4200);
+    }, 3000);
   };
 
   prevBtn?.addEventListener("click", () => {

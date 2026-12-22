@@ -1,0 +1,107 @@
+/* === WEB-TT HERO BANNER FULL-BLEED & CLEAN ARROWS === */
+:root {
+  --tw-hero-pos: center center;
+}
+
+/* runtime arrow hiding active */
+
+.tw-hero-arrow-hidden {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Khung banner chính: bỏ padding thừa, cắt bo góc sạch & tắt blur nền vô ích */
+.tw-hero-box {
+  padding: 0 !important;
+  overflow: hidden !important;
+  isolation: isolate;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.tw-hero-box.tw-hero-rel {
+  position: relative !important;
+}
+
+/* Viewport & track bên trong phủ kín chiều cao khung (giữ nguyên transform trượt ngang) */
+.tw-hero-viewport,
+.tw-hero-track {
+  padding: 0 !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  height: 100% !important;
+  min-height: 100% !important;
+  max-height: none !important;
+  box-sizing: border-box !important;
+}
+
+.tw-hero-stretch {
+  align-items: stretch !important;
+}
+
+/* Từng slide và wrapper ảnh (a, picture) */
+.tw-hero-slide,
+.tw-hero-slide-inner {
+  padding: 0 !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  height: 100% !important;
+  min-height: 100% !important;
+  max-height: none !important;
+  align-self: stretch !important;
+  box-sizing: border-box !important;
+}
+
+/* Ảnh thumbnail phủ full khung không để khoảng hở trên/dưới */
+.tw-hero-img {
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 100% !important;
+  min-height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  object-fit: cover !important;
+  object-position: var(--tw-hero-pos, center center) !important;
+  display: block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+}
+
+.tw-hero-bg-slide {
+  background-size: cover !important;
+  background-position: var(--tw-hero-pos, center center) !important;
+  background-repeat: no-repeat !important;
+}
+
+/* Khóa chiều cao dự phòng khi khung cha dùng min-height khiến % không tự giãn */
+.tw-hero-box.tw-hero-lock-h .tw-hero-viewport,
+.tw-hero-box.tw-hero-lock-h .tw-hero-track,
+.tw-hero-box.tw-hero-lock-h .tw-hero-slide,
+.tw-hero-box.tw-hero-lock-h .tw-hero-slide-inner,
+.tw-hero-box.tw-hero-lock-h .tw-hero-img {
+  height: var(--tw-hero-h) !important;
+  min-height: var(--tw-hero-h) !important;
+}
+
+/* Giữ dải chấm tròn phân trang nổi gọn ở đáy giữa */
+.tw-hero-dots {
+  z-index: 6 !important;
+}
+
+.tw-hero-dots.tw-hero-dots-float {
+  position: absolute !important;
+  left: 50% !important;
+  bottom: 14px !important;
+  transform: translateX(-50%) !important;
+  margin: 0 !important;
+}
+
+@media (max-width: 767px) {
+  .tw-hero-dots.tw-hero-dots-float {
+    bottom: 10px !important;
+  }
+}
