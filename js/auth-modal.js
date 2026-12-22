@@ -187,7 +187,7 @@ window.WEBTT_DB_SCHEMA = {"profiles":{"pk":"id","role":"role","pwUpdatedAt":null
 
         <div id="tw-auth-body-forms">
           <h2 class="tw-auth-title" id="tw-auth-title">Đăng nhập tài khoản</h2>
-          <p class="tw-auth-sub" id="tw-auth-sub">Đăng nhập đồng bộ Supabase (Client & Admin). Tài khoản mật khẩu bắt buộc đổi định kỳ sau <strong>30 ngày</strong>.</p>
+          <p class="tw-auth-sub" id="tw-auth-sub">Đăng nhập hoặc tạo tài khoản khách hàng. Tài khoản mật khẩu bắt buộc đổi định kỳ sau <strong>30 ngày</strong>.</p>
 
           <div class="tw-auth-tabs" role="tablist">
             <button type="button" class="tw-auth-tab active" data-tab="login">Đăng nhập</button>
@@ -278,9 +278,8 @@ window.WEBTT_DB_SCHEMA = {"profiles":{"pk":"id","role":"role","pwUpdatedAt":null
 
         <div id="tw-auth-profile" style="display:none;">
           <h2 class="tw-auth-title">Tài khoản của bạn</h2>
-          <p class="tw-auth-sub">Phiên đăng nhập được đồng bộ trực tiếp với Supabase.</p>
+          <p class="tw-auth-sub">Thông tin tài khoản khách hàng của bạn.</p>
           <div class="tw-auth-profile-card" id="tw-profile-info"></div>
-          <button type="button" class="tw-auth-submit" id="tw-open-portal-btn" style="margin-bottom:8px;">Mở Cổng Client / Admin</button>
           <button type="button" class="tw-auth-secondary" id="tw-open-cpw">Đổi mật khẩu ngay</button>
           <button type="button" class="tw-auth-secondary danger" id="tw-logout-btn">Đăng xuất</button>
         </div>
@@ -313,13 +312,6 @@ window.WEBTT_DB_SCHEMA = {"profiles":{"pk":"id","role":"role","pwUpdatedAt":null
     $('#tw-auth-form').addEventListener('submit', handleAuthSubmit);
     $('#tw-cpw-form').addEventListener('submit', handleChangePwSubmit);
 
-    $('#tw-open-portal-btn').addEventListener('click', () => {
-      const sess = loadSession();
-      closeModal();
-      if (window.WebTTPortal && typeof window.WebTTPortal.open === 'function') {
-        window.WebTTPortal.open(sess?.role === 'admin' ? 'admin' : 'client');
-      }
-    });
     $('#tw-open-cpw').addEventListener('click', () => {
       forcedChange = false;
       showChangePwView(false);
@@ -400,10 +392,8 @@ window.WEBTT_DB_SCHEMA = {"profiles":{"pk":"id","role":"role","pwUpdatedAt":null
     $('#tw-auth-change-pw').style.display = 'none';
     $('#tw-auth-profile').style.display = 'block';
     $('#tw-open-cpw').style.display = isG ? 'none' : 'block';
-    $('#tw-open-portal-btn').textContent = sess.role === 'admin' ? 'Mở Admin Portal' : 'Mở Cổng Client (Đánh giá)';
     $('#tw-profile-info').innerHTML = `
       <div class="tw-auth-profile-row"><span>Email</span><strong>${escHtml(sess.email)}</strong></div>
-      <div class="tw-auth-profile-row"><span>Quyền tài khoản</span><strong>${escHtml(sess.role || 'client')}</strong></div>
       ${isG
         ? '<div class="tw-auth-profile-row"><span>Xác thực</span><strong>Google OAuth</strong></div>'
         : `<div class="tw-auth-profile-row"><span>Đổi mật khẩu gần nhất</span><strong>${escHtml(formatDate(sess.passwordUpdatedAt))}</strong></div>
@@ -646,10 +636,10 @@ window.WEBTT_DB_SCHEMA = {"profiles":{"pk":"id","role":"role","pwUpdatedAt":null
     const valid = Boolean(sess?.token);
     document.querySelectorAll('.tw-user-bound').forEach((el) => {
       el.classList.toggle('is-signed-in', valid);
-      el.title = valid ? `${sess.email} (${sess.role || 'client'})` : 'Đăng nhập / Tạo tài khoản';
+      el.title = valid ? sess.email : 'Đăng nhập / Tạo tài khoản';
     });
     document.querySelectorAll('.tw-auth-trigger').forEach((btn) => {
-      btn.textContent = valid ? (sess.role === 'admin' ? 'Admin' : 'Tài khoản') : 'Đăng nhập';
+      btn.textContent = valid ? 'Tài khoản' : 'Đăng nhập';
     });
   }
 
