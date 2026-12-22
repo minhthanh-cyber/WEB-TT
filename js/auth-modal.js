@@ -619,6 +619,7 @@ window.WEBTT_DB_SCHEMA = {"profiles":{"pk":"id","role":"role","pwUpdatedAt":null
   function isExcludedNonAccountEl(el) {
     if (!el) return true;
     if (el.classList.contains('tw-auth-trigger') || el.classList.contains('tw-fs-clear') || el.classList.contains('tw-fs-mic')) return true;
+    if (el.id === 'mobile-account-toggle' || el.id === 'account-toggle' || (el.classList && el.classList.contains('mobile-menu-account-toggle'))) return false;
     if (el.closest('#tw-auth-backdrop, #tw-portal-backdrop, .tw-fs-popup, .tw-fs-pill')) return true;
     const svg = el.querySelector('svg');
     const useEl = el.querySelector('use');
@@ -769,4 +770,31 @@ window.WEBTT_DB_SCHEMA = {"profiles":{"pk":"id","role":"role","pwUpdatedAt":null
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
+
+  /* TW_MOBILE_ACCOUNT_CAPTURE_FIX */
+  document.addEventListener('click', (e) => {
+    const btn = e.target && e.target.closest ? e.target.closest('#mobile-account-toggle, #account-toggle, .mobile-menu-account-toggle') : null;
+    if (!btn) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    const drawer = document.getElementById('mobile-menu-panel');
+    const drawerBd = document.getElementById('mobile-menu-backdrop');
+    const drawerToggle = document.getElementById('mobile-menu-toggle');
+    if (drawer && !drawer.classList.contains('hidden')) {
+      drawer.classList.remove('is-open', 'is-closing');
+      drawer.classList.add('hidden');
+      if (drawerBd) {
+        drawerBd.classList.remove('is-open', 'is-closing');
+        drawerBd.classList.add('hidden');
+      }
+      if (drawerToggle) drawerToggle.setAttribute('aria-expanded', 'false');
+    }
+    const oldModal = document.getElementById('account-modal');
+    if (oldModal) {
+      oldModal.classList.add('hidden');
+      oldModal.classList.remove('flex');
+    }
+    document.body.style.overflow = '';
+    openModal('login');
+  }, true);
 })();
