@@ -1,0 +1,304 @@
+/* ==========================================================================
+   WEB-TT (Thanh Wind) — Google Sans Flex Optical Typography System
+   - Ten noi bat / Thuong hieu / Hero: Black (900 - 72pt & 120pt)
+   - Tieu de muc / Card / Modal: ExtraBold (800 - 36pt & 72pt)
+   - Van ban thuong & UI noi bat: Regular (400) / Medium (500) - 24pt
+   - Chu nho / Mo / Nhan phu: Light (300) / Regular (400) / Medium (500) - 9pt
+   ========================================================================== */
+
+/* --- 1. CORE FAMILY (24pt UI/Body + 36pt Headings + 72pt Black) --- */
+@font-face {
+  font-family: 'Google Sans Flex';
+  src: url('../assets/fonts/google-sans-flex/GoogleSansFlex_24pt-Thin.ttf') format('truetype');
+  font-weight: 100;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Google Sans Flex';
+  src: url('../assets/fonts/google-sans-flex/GoogleSansFlex_24pt-ExtraLight.ttf') format('truetype');
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Google Sans Flex';
+  src: url('../assets/fonts/google-sans-flex/GoogleSansFlex_24pt-Light.ttf') format('truetype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Google Sans Flex';
+  src: url('../assets/fonts/google-sans-flex/GoogleSansFlex_24pt-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Google Sans Flex';
+  src: url('../assets/fonts/google-sans-flex/GoogleSansFlex_24pt-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Google Sans Flex';
+  src: url('../assets/fonts/google-sans-flex/GoogleSansFlex_24pt-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Google Sans Flex';
+  src: url('../assets/fonts/google-sans-flex/GoogleSansFlex_24pt-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Google Sans Flex';
+  src: url('../assets/fonts/google-sans-flex/GoogleSansFlex_36pt-ExtraBold.ttf') format('truetype');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Google Sans Flex';
+  src: url('../assets/fonts/google-sans-flex/GoogleSansFlex_72pt-Black.ttf') format('truetype');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* --- 2. DISPLAY FAMILY (72pt / 120pt cho Hero & Ten noi bat cuc lon) --- */
+@font-face {
+  font-family: 'Google Sans Flex Display';
+  src: url('../assets/fonts/google-sans-flex/GoogleSansFlex_36pt-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Google Sans Flex Display';
+  src: url('../assets/fonts/google-sans-flex/GoogleSansFlex_72pt-ExtraBold.ttf') format('truetype');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Google Sans Flex Display';
+  src: url('../assets/fonts/google-sans-flex/GoogleSansFlex_120pt-Black.ttf') format('truetype');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* --- 3. MICRO FAMILY (9pt cho chu nho, mo, caption, badge, specs) --- */
+@font-face {
+  font-family: 'Google Sans Flex Micro';
+  src: url('../assets/fonts/google-sans-flex/GoogleSansFlex_9pt-Light.ttf') format('truetype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Google Sans Flex Micro';
+  src: url('../assets/fonts/google-sans-flex/GoogleSansFlex_9pt-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Google Sans Flex Micro';
+  src: url('../assets/fonts/google-sans-flex/GoogleSansFlex_9pt-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Google Sans Flex Micro';
+  src: url('../assets/fonts/google-sans-flex/GoogleSansFlex_9pt-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* --- 4. ROOT VARIABLES & GLOBAL BASE --- */
+:root {
+  --tw-font-sans: 'Google Sans Flex', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
+  --tw-font-display: 'Google Sans Flex Display', 'Google Sans Flex', -apple-system, BlinkMacSystemFont, sans-serif;
+  --tw-font-micro: 'Google Sans Flex Micro', 'Google Sans Flex', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --font-sans: var(--tw-font-sans);
+  --font-body: var(--tw-font-sans);
+  --font-heading: var(--tw-font-display);
+  --font-display: var(--tw-font-display);
+}
+
+html,
+body {
+  font-family: var(--tw-font-sans) !important;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "kern" 1, "liga" 1;
+}
+
+/* Van ban binh thuong: Regular (400) */
+p,
+li,
+dd,
+blockquote,
+input,
+textarea,
+select,
+.description,
+.product-desc,
+.modal-desc {
+  font-family: var(--tw-font-sans);
+  font-weight: 400;
+}
+
+/* Van ban dieu huong, nut bam, nhan noi bat nhe: Medium (500) */
+a,
+button,
+label,
+nav a,
+th,
+dt,
+.btn,
+.nav-link,
+.menu-item,
+.tab-btn,
+.filter-btn,
+.chip,
+.pill,
+.spec-value,
+.mobile-menu-link,
+.tw-auth-tab {
+  font-family: var(--tw-font-sans);
+  font-weight: 500;
+}
+
+/* Gia ban & tu khoa nhan manh trong doan van */
+strong,
+b,
+.price,
+.product-price,
+.phone-price,
+[class*="price"] {
+  font-family: var(--tw-font-sans);
+  font-weight: 700;
+}
+
+/* --- 5. TIEU DE (EXTRABOLD 800) --- */
+h2,
+h3,
+h4,
+.section-title,
+.section-heading,
+.category-title,
+.group-title,
+.modal-title,
+.modal-header h2,
+.modal-header h3,
+.tw-auth-title,
+.drawer-title,
+.panel-title,
+.brand-section-title,
+[class*="section-title"],
+[class*="section-heading"] {
+  font-family: var(--tw-font-sans) !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.02em;
+}
+
+/* --- 6. TEN CAN IN DAM NOI BAT / HERO / TEN SAN PHAM (BLACK 900) --- */
+h1,
+.hero-title,
+.hero h1,
+.banner-title,
+.brand-hero-title,
+.site-title,
+.brand-name,
+.logo-text,
+.navbar-brand,
+.header-logo-text,
+.featured-title,
+.product-name,
+.phone-name,
+.product-title,
+.phone-title,
+.card-title,
+.detail-title,
+.detail-product-name,
+.modal-product-name,
+.search-result-name,
+[class*="product-name"],
+[class*="phone-name"],
+[class*="brand-name"] {
+  font-family: var(--tw-font-display) !important;
+  font-weight: 900 !important;
+  letter-spacing: -0.028em;
+}
+
+/* Giu do net toi uu cho ten san pham o co nho/trung binh (card, search) */
+.product-name,
+.phone-name,
+.product-title,
+.phone-title,
+.card-title,
+.search-result-name {
+  font-family: var(--tw-font-sans) !important;
+  font-weight: 900 !important;
+  letter-spacing: -0.02em;
+}
+
+/* --- 7. CHU NHO / MO / CHU THICH PHU (MICRO 9pt - LIGHT 300 / REGULAR 400) --- */
+small,
+.small,
+.text-muted,
+.muted,
+.subtext,
+.subtitle,
+.caption,
+.meta,
+.badge,
+.tag,
+.spec-label,
+.spec-note,
+.footer-note,
+.copyright,
+.hint,
+.helper-text,
+[class*="muted"],
+[class*="caption"],
+[class*="subtitle"] {
+  font-family: var(--tw-font-micro) !important;
+  font-weight: 400;
+  letter-spacing: 0.005em;
+}
+
+.text-muted,
+.muted,
+.footer-note,
+.copyright,
+.spec-note,
+.hint {
+  font-weight: 300;
+}
+
+.badge,
+.tag,
+.spec-label {
+  font-weight: 500;
+}
+
+/* --- 8. UTILITY CLASSES (neu muon ep kieu cho thanh phan cu the) --- */
+.gsf-black     { font-family: var(--tw-font-display) !important; font-weight: 900 !important; }
+.gsf-extrabold { font-family: var(--tw-font-sans) !important;    font-weight: 800 !important; }
+.gsf-medium    { font-family: var(--tw-font-sans) !important;    font-weight: 500 !important; }
+.gsf-regular   { font-family: var(--tw-font-sans) !important;    font-weight: 400 !important; }
+.gsf-light     { font-family: var(--tw-font-micro) !important;   font-weight: 300 !important; }
