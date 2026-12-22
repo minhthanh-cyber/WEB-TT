@@ -9,7 +9,7 @@
   const RECENT_KEY = 'webtt_recent_searches_v1';
   const MAX_RECENT = 4;
   const MAX_SUGGEST = 6;
-  const KNOWN_BRANDS = ['google pixel', 'oneplus', 'rog phone', 'honor', 'iphone', 'samsung', 'xiaomi', 'oppo', 'vivo', 'realme', 'huawei', 'sony'];
+  const KNOWN_BRANDS = ['motorola', 'google pixel', 'oneplus', 'rog phone', 'honor', 'iphone', 'samsung', 'xiaomi', 'oppo', 'vivo', 'realme', 'huawei', 'sony'];
 
   const SEARCH_SVG = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7.5"></circle><line x1="20" y1="20" x2="16.4" y2="16.4"></line></svg>';
   const CLOCK_SVG = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><polyline points="12 7.5 12 12 15 13.8"></polyline></svg>';

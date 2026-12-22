@@ -81,6 +81,7 @@ const TRANSLATIONS = {
     "brands.rogphone": "ROG Phone",
     "brands.honor": "Honor",
     "brands.realme": "Realme",
+  "brands.motorola": "Motorola",
     "price.updating": "đang cập nhật!",
     "product.noReviews": "Chưa có đánh giá xác thực",
     "product.priceSource": "Nguồn giá",
@@ -409,6 +410,7 @@ const TRANSLATIONS = {
     "brands.rogphone": "ROG Phone",
     "brands.honor": "Honor",
     "brands.realme": "Realme",
+  "brands.motorola": "Motorola",
     "price.updating": "Price updating!",
     "product.noReviews": "No verified reviews yet",
     "product.priceSource": "Price source",
@@ -737,6 +739,7 @@ const TRANSLATIONS = {
     "brands.rogphone": "ROG Phone",
     "brands.honor": "HONOR / 荣耀",
     "brands.realme": "Realme",
+  "brands.motorola": "摩托罗拉",
     "price.updating": "价格更新中！",
     "product.noReviews": "暂无已验证评价",
     "product.priceSource": "价格来源",
@@ -3373,6 +3376,7 @@ const ALLOWED_BRANDS = [
   "ROG Phone",
   "Honor",
   "Realme",
+  "Motorola",
 ];
 
 // Chuẩn hóa tên hãng (hỗ trợ nhiều biến thể tên gọi)
@@ -3413,6 +3417,7 @@ function normalizeBrand(brand) {
   }
   if (b === "honor") return "Honor";
   if (b === "realme") return "Realme";
+  if (b === "motorola" || b === "moto") return "Motorola";
   return "";
 }
 
@@ -3427,6 +3432,7 @@ const BRAND_SLUG_MAP = {
   "ROG Phone": "rog-phone",
   Honor: "honor",
   Realme: "realme",
+  Motorola: "motorola",
 };
 
 function getBrandSlug(brand) {
@@ -3472,6 +3478,7 @@ const BRAND_LOGO_IMAGES = {
   "ROG Phone": "assets/brands/rogphone.jpg",
   Honor: "assets/brands/honor.png",
   Realme: "assets/brands/realme.jpg",
+  Motorola: "assets/brands/motorola.png",
 };
 
 const BRAND_FALLBACK_SVGS = {
@@ -3486,6 +3493,7 @@ const BRAND_FALLBACK_SVGS = {
   "ROG Phone": `<svg class="h-3.5 w-auto max-w-[58px] shrink-0" viewBox="0 0 76 20" fill="none"><text x="38" y="14" text-anchor="middle" fill="currentColor" font-size="10" font-weight="800" letter-spacing="0.9">ROG</text></svg>`,
   Honor: `<svg class="h-3.5 w-auto max-w-[58px] shrink-0" viewBox="0 0 76 20" fill="none"><text x="38" y="14" text-anchor="middle" fill="currentColor" font-size="10.5" font-weight="800" letter-spacing="1.2">HONOR</text></svg>`,
   Realme: `<svg class="h-3.5 w-auto max-w-[58px] shrink-0" viewBox="0 0 76 20" fill="none"><text x="38" y="14" text-anchor="middle" fill="currentColor" font-size="10.5" font-weight="800" letter-spacing="0.8">realme</text></svg>`,
+  Motorola: `<svg class="h-3.5 w-auto max-w-[64px] shrink-0" viewBox="0 0 88 20" fill="none"><text x="44" y="14" text-anchor="middle" fill="currentColor" font-size="9.5" font-weight="800" letter-spacing="0.8">MOTOROLA</text></svg>`,
 };
 
 const BRAND_LOGOS = Object.fromEntries(
@@ -3520,6 +3528,7 @@ function getBrandDisplayName(brand) {
     "ROG Phone": "brands.rogphone",
     Honor: "brands.honor",
     Realme: "brands.realme",
+  Motorola: "brands.motorola",
   }[norm];
   if (translationKey) return t(translationKey);
   return norm || brand;
@@ -3602,6 +3611,7 @@ function getBrandSearchAliases(brand) {
     "ROG Phone": ["rog phone", "rogphone", "rog", "asus", "asus rog", "gaming"],
     Honor: ["honor", "magic", "magic8", "magic7", "win", "power", "gt"],
     Realme: ["realme", "gt series", "neo series", "number series", "q & v", "gt8", "gt7", "neo8", "neo7"],
+  Motorola: ["motorola", "moto", "edge", "razr", "signature", "g06", "g35", "g37", "g57", "g86", "power", "fusion"],
   }[normalizedBrand] || [];
 
   return [...new Set(
@@ -3748,6 +3758,7 @@ const SEARCH_QUICK_LINKS = [
   { brand: "ROG Phone", label: { vi: "ROG Phone", en: "ROG Phone", zh: "ROG Phone" } },
   { brand: "Honor", label: { vi: "Honor", en: "Honor", zh: "荣耀 Honor" } },
   { brand: "Realme", label: { vi: "Realme", en: "Realme", zh: "真我 Realme" } },
+  { brand: "Motorola", label: { vi: "Motorola", en: "Motorola", zh: "摩托罗拉" } },
 ];
 
 function renderSearchSuggestions(query = "") {

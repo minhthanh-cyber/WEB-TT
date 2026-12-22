@@ -118,6 +118,7 @@
     { brand: "ROG Phone", slug: "rog-phone", label: "ROG Phone", logo: "assets/brands/rogphone.jpg" },
     { brand: "Honor", slug: "honor", label: "Honor", logo: "assets/brands/honor.png" },
     { brand: "Realme", slug: "realme", label: "Realme", logo: "assets/brands/realme.jpg" },
+    { brand: "Motorola", slug: "motorola", label: "Motorola", logo: "assets/brands/motorola.png" },
   ];
 
   const TAB_KEYS = ["home", "phones", "news", "search", "menu"];

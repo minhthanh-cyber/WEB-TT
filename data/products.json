@@ -19198,5 +19198,1037 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa"
+  },
+  {
+    "id": "motorola-edge-60-fusion",
+    "name": "Motorola Edge 60 Fusion 5G",
+    "brand": "Motorola",
+    "series": "Edge",
+    "badge": "Chính hãng",
+    "image": "assets/images/phones/motorola/motorola-edge-60-fusion-xam-thumbnew094850.jpg",
+    "highlights": [
+      "6.7 inch P-OLED 120 Hz • 4500 nits",
+      "Mediatek Dimensity 7400 • Pin 5500 mAh"
+    ],
+    "variants": [
+      {
+        "storage": "256 GB",
+        "price": 7310000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "config": {
+        "os": "Android 15",
+        "chipset": "Mediatek Dimensity 7400 8 nhân",
+        "cpu": "4 nhân 2.6 GHz & 4 nhân 2.0 GHz",
+        "gpu": "Mali-G615 MC2",
+        "ram": "8 GB",
+        "storage": "256 GB",
+        "availableStorage": "225 GB",
+        "externalMemory": "MicroSD, hỗ trợ tối đa 1 TB"
+      },
+      "cameraDisplay": {
+        "screenSize": "6.7\"",
+        "displayTech": "P-OLED\nTần số quét: 120 Hz\nĐộ sáng: 4500 nits",
+        "resolution": "1.5K (1220 x 2712 Pixels)",
+        "glassProtection": "Kính cường lực Corning Gorilla Glass 7i",
+        "rearCamera": "Chính 50 MP & Phụ 13 MP\nĐèn Flash: Có\nTính năng: Quay video hiển thị kép, Xóa phông, Làm đẹp, Toàn cảnh (Panorama), Ban đêm (Night Mode), Trôi nhanh thời gian (Time Lapse)",
+        "rearVideo": "4K 2160p@30fps, FullHD 1080p@30fps, FullHD 1080p@120fps, FullHD 1080p@60fps, FullHD 1080p@240fps",
+        "frontCamera": "32 MP\nTính năng: Xóa phông, Làm đẹp, Video hiển thị kép",
+        "frontVideo": "đang cập nhật!"
+      },
+      "battery": {
+        "capacity": "5500 mAh\nLoại pin: Li-Po",
+        "chargingPort": "Type-C",
+        "chargingTech": "Sạc tối đa: 68 W\nSạc kèm theo: 68 W\nCông nghệ pin: Sạc nhanh TurboPower, Tiết kiệm pin"
+      },
+      "features": {
+        "sensors": "đang cập nhật!",
+        "security": "Mở khoá khuôn mặt, Mở khoá vân tay dưới màn hình",
+        "waterDust": "IP68 & IP69",
+        "audio": "Ghi âm: Ghi âm mặc định\nNghe nhạc: AMR, WAV, AAC, FLAC, MP3\nRadio: Không hỗ trợ",
+        "special": "Loa kép, DCI-P3, Màu sắc & Tông màu da đạt chuẩn Pantone, Âm thanh Dolby Atmos, HDR10, Trợ lý ảo Google Assistant, Độ bền chuẩn quân đội MIL-STD 810H, HDR10+\nDanh bạ: Không giới hạn\nXem phim: MKV, MP4, FLV, WMV, MOV, AVI\nĐèn pin: Không hỗ trợ"
+      },
+      "connectivity": {
+        "network": "Hỗ trợ 5G",
+        "sim": "2 Nano SIM",
+        "wifi": "Wi-Fi 5, Wi-Fi hotspot, Dual-band (2.4 GHz/5 GHz), Wi-Fi Direct",
+        "bluetooth": "v5.4",
+        "gps": "BEIDOU, GPS, GLONASS",
+        "other": "Kết nối khác: NFC\nJack tai nghe: Type-C"
+      },
+      "design": {
+        "dimensions": "Dài 161 mm - Ngang 73 mm - Dày 8.2 mm",
+        "weight": "180 g",
+        "materials": "Thiết kế: Nguyên khối\nChất liệu: Khung Plastic & Mặt lưng da nhân tạo",
+        "releaseDate": "11/2025",
+        "variantNote": "Chính hãng VN"
+      }
+    },
+    "colors": [
+      {
+        "name": "Xám",
+        "hex": "#7D828A"
+      },
+      {
+        "name": "Xanh Nước Biển",
+        "hex": "#3B82F6"
+      }
+    ],
+    "rating": 4.9,
+    "sold": "",
+    "specsSource": [
+      "TGDĐ"
+    ],
+    "specsUpdatedAt": "2026-12-22",
+    "canonicalKey": "motorola-edge-60-fusion-vn",
+    "canonicalSource": "https://www.thegioididong.com/dtdd/motorola-edge-60-fusion-8gb-256gb",
+    "releaseYear": 2025,
+    "releaseDate": "2025-11",
+    "isNew2026": false,
+    "variantType": "official_vn",
+    "variantLabel": "Chính hãng"
+  },
+  {
+    "id": "motorola-edge-70-fusion",
+    "name": "Motorola Edge 70 Fusion",
+    "brand": "Motorola",
+    "series": "Edge",
+    "badge": "Mới 2026",
+    "image": "assets/images/phones/motorola/motorola-edge-70-fusion-den-thumbnew100028.jpg",
+    "highlights": [
+      "6.78 inch P-OLED 144 Hz • 5200 nits",
+      "Snapdragon 7s Gen 4 • Pin 7000 mAh"
+    ],
+    "variants": [
+      {
+        "storage": "128 GB",
+        "price": 10510000,
+        "discount": ""
+      },
+      {
+        "storage": "256 GB",
+        "price": 11470000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "config": {
+        "os": "Android 16",
+        "chipset": "Snapdragon 7s Gen 4 8 nhân",
+        "cpu": "1 nhân 2.7 GHz, 3 nhân 2.4 GHz & 4 nhân 1.8 GHz",
+        "gpu": "Adreno 810",
+        "ram": "8 GB",
+        "storage": "128 GB / 256 GB",
+        "availableStorage": "216 GB",
+        "externalMemory": "đang cập nhật!"
+      },
+      "cameraDisplay": {
+        "screenSize": "6.78\"",
+        "displayTech": "P-OLED\nTần số quét: 144 Hz\nĐộ sáng: 5200 nits",
+        "resolution": "1.5K (1272 x 2712 Pixels)",
+        "glassProtection": "Kính cường lực Corning Gorilla Glass 7i",
+        "rearCamera": "Chính 50 MP & Phụ 13 MP\nĐèn Flash: Có\nTính năng: Ban đêm (Night Mode), Chuyên nghiệp (Pro), Chuỗi ảnh, Chế độ chân dung, Cảm biến Sony LYTIA 710, Quay video hiển thị kép, Toàn cảnh (Panorama), Trôi nhanh thời gian (Time Lapse)",
+        "rearVideo": "4K 2160p@30fps, FullHD 1080p@120fps, FullHD 1080p@30fps, FullHD 1080p@60fps",
+        "frontCamera": "32 MP\nTính năng: Chuyên nghiệp (Pro), Chuỗi ảnh, Chế độ chân dung, Trôi nhanh thời gian (Time Lapse), Video hiển thị kép",
+        "frontVideo": "đang cập nhật!"
+      },
+      "battery": {
+        "capacity": "7000 mAh\nLoại pin: Li-Po",
+        "chargingPort": "Type-C",
+        "chargingTech": "Sạc tối đa: 68 W\nSạc kèm theo: 68 W\nCông nghệ pin: Sạc siêu nhanh, Tiết kiệm pin"
+      },
+      "features": {
+        "sensors": "đang cập nhật!",
+        "security": "Mở khoá khuôn mặt, Mở khoá vân tay dưới màn hình",
+        "waterDust": "IP68 & IP69",
+        "audio": "Ghi âm: Ghi âm mặc định\nNghe nhạc: AAC, AMR, FLAC, MP3, Midi, OGG, WAV\nRadio: Không hỗ trợ",
+        "special": "Trợ lý ảo Google Gemini, Xoay cổ tay 2 lần để mở Camera, Âm thanh Dolby Atmos, Độ bền chuẩn quân đội MIL-STD 810H\nDanh bạ: Không giới hạn\nXem phim: 3GP, MKV, MP4, WEBM\nĐèn pin: Không hỗ trợ"
+      },
+      "connectivity": {
+        "network": "Hỗ trợ 5G",
+        "sim": "2 Nano SIM",
+        "wifi": "Dual-band (2.4 GHz/5 GHz), Wi-Fi hotspot",
+        "bluetooth": "v6.0",
+        "gps": "GALILEO, GLONASS, GPS",
+        "other": "Kết nối khác: NFC\nJack tai nghe: Type-C"
+      },
+      "design": {
+        "dimensions": "Dài 162.8 mm - Ngang 75.6 mm - Dày 7.99 mm",
+        "weight": "193 g",
+        "materials": "Thiết kế: Nguyên khối\nChất liệu: Khung nhựa & Mặt lưng vải",
+        "releaseDate": "06/2026",
+        "variantNote": "Chính hãng VN"
+      }
+    },
+    "colors": [
+      {
+        "name": "Xanh Bạc Hà",
+        "hex": "#98D8C8"
+      },
+      {
+        "name": "Đen",
+        "hex": "#1C1C1E"
+      },
+      {
+        "name": "Xanh lam",
+        "hex": "#2563EB"
+      }
+    ],
+    "rating": 4.9,
+    "sold": "",
+    "specsSource": [
+      "TGDĐ"
+    ],
+    "specsUpdatedAt": "2026-12-22",
+    "canonicalKey": "motorola-edge-70-fusion-vn",
+    "canonicalSource": "https://www.thegioididong.com/dtdd/motorola-edge-70-fusion-8gb-256gb",
+    "releaseYear": 2026,
+    "releaseDate": "2026-06",
+    "isNew2026": true,
+    "variantType": "official_vn",
+    "variantLabel": "Chính hãng"
+  },
+  {
+    "id": "motorola-edge-70",
+    "name": "Motorola Edge 70",
+    "brand": "Motorola",
+    "series": "Edge",
+    "badge": "Mới 2026",
+    "image": "assets/images/phones/motorola/motorola-edge-70-xam-thumbnew095513.jpg",
+    "highlights": [
+      "6.67 inch P-OLED 120 Hz • 4500 nits",
+      "Snapdragon 7 Gen 4 • Pin 5000 mAh"
+    ],
+    "variants": [
+      {
+        "storage": "256 GB",
+        "price": 11510000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "config": {
+        "os": "Android 16",
+        "chipset": "Snapdragon 7 Gen 4 8 nhân",
+        "cpu": "1 nhân 2.8 GHz, 4 nhân 2.4 GHz & 3 nhân 1.8 GHz",
+        "gpu": "Adreno 722",
+        "ram": "8 GB",
+        "storage": "256 GB",
+        "availableStorage": "216 GB",
+        "externalMemory": "đang cập nhật!"
+      },
+      "cameraDisplay": {
+        "screenSize": "6.67\"",
+        "displayTech": "P-OLED\nTần số quét: 120 Hz\nĐộ sáng: 4500 nits",
+        "resolution": "1.5K (1220 x 2712 Pixels)",
+        "glassProtection": "Kính cường lực Corning Gorilla Glass 7i",
+        "rearCamera": "Chính 50 MP & Phụ 50 MP\nĐèn Flash: Có\nTính năng: Ban đêm (Night Mode), Toàn cảnh (Panorama), AI Camera, Chuỗi ảnh, Quay chậm (Slow Motion), Chế độ chân dung, Quét tài liệu, Chuyên nghiệp (Pro), Trôi nhanh thời gian (Time Lapse)",
+        "rearVideo": "FullHD 1080p@60fps, FullHD 1080p@240fps, 4K 2160p@30fps, FullHD 1080p@30fps, FullHD 1080p@120fps",
+        "frontCamera": "50 MP\nTính năng: Chuỗi ảnh, Chế độ chân dung, Chuyên nghiệp (Pro), Trôi nhanh thời gian (Time Lapse)",
+        "frontVideo": "đang cập nhật!"
+      },
+      "battery": {
+        "capacity": "5000 mAh\nLoại pin: Silicon-Carbon",
+        "chargingPort": "Type-C",
+        "chargingTech": "Sạc tối đa: 68 W\nSạc kèm theo: 68.2 W\nCông nghệ pin: Sạc nhanh TurboPower, Tiết kiệm pin"
+      },
+      "features": {
+        "sensors": "đang cập nhật!",
+        "security": "Mở khoá vân tay dưới màn hình, Mở khoá khuôn mặt",
+        "waterDust": "IP68 & IP69",
+        "audio": "Ghi âm: Ghi âm mặc định\nNghe nhạc: OGG, Midi, AMR, WAV, MP3, FLAC, AAC\nRadio: Không hỗ trợ",
+        "special": "Âm thanh Dolby Atmos, Xoay cổ tay 2 lần để mở Camera, Độ bền chuẩn quân đội MIL-STD 810H\nDanh bạ: Không giới hạn\nXem phim: MP4, 3GP, MKV, WEBM\nĐèn pin: Không hỗ trợ"
+      },
+      "connectivity": {
+        "network": "Hỗ trợ 5G",
+        "sim": "2 Nano SIM",
+        "wifi": "Dual-band (2.4 GHz/5 GHz), Wi-Fi hotspot, Wi-Fi 5",
+        "bluetooth": "v5.4",
+        "gps": "GALILEO, AGPS, GLONASS, GPS",
+        "other": "Kết nối khác: NFC\nJack tai nghe: Không hỗ trợ"
+      },
+      "design": {
+        "dimensions": "Dài 159.9 mm - Ngang 74.2 mm - Dày 5.99 mm",
+        "weight": "159 g",
+        "materials": "Thiết kế: Nguyên khối\nChất liệu: Khung hợp kim nhôm chuẩn hàng không & Mặt lưng Silicon Nylon",
+        "releaseDate": "03/2026",
+        "variantNote": "Chính hãng VN"
+      }
+    },
+    "colors": [
+      {
+        "name": "Xám",
+        "hex": "#7D828A"
+      },
+      {
+        "name": "Xanh ngọc",
+        "hex": "#0D9488"
+      },
+      {
+        "name": "Xanh bộ đội",
+        "hex": "#4B5320"
+      }
+    ],
+    "rating": 4.9,
+    "sold": "",
+    "specsSource": [
+      "TGDĐ"
+    ],
+    "specsUpdatedAt": "2026-12-22",
+    "canonicalKey": "motorola-edge-70-vn",
+    "canonicalSource": "https://www.thegioididong.com/dtdd/motorola-edge-70-8gb-256gb",
+    "releaseYear": 2026,
+    "releaseDate": "2026-03",
+    "isNew2026": true,
+    "variantType": "official_vn",
+    "variantLabel": "Chính hãng"
+  },
+  {
+    "id": "motorola-g06-power",
+    "name": "Motorola G06 POWER",
+    "brand": "Motorola",
+    "series": "G Series",
+    "badge": "Chính hãng",
+    "image": "assets/images/phones/motorola/motorola-g06-power-xanh-thumbn092823.jpg",
+    "highlights": [
+      "6.88 inch IPS LCD 120 Hz • 600 nits",
+      "MediaTek Helio G81 Extreme • Pin 7000 mAh"
+    ],
+    "variants": [
+      {
+        "storage": "64 GB",
+        "price": 3670000,
+        "discount": ""
+      },
+      {
+        "storage": "128 GB",
+        "price": 4000000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "config": {
+        "os": "Android 15",
+        "chipset": "MediaTek Helio G81 Extreme 8 nhân",
+        "cpu": "2 nhân 2.0 GHz & 6 nhân 1.7 GHz",
+        "gpu": "Mali-G52 MC2",
+        "ram": "4 GB",
+        "storage": "64 GB / 128 GB",
+        "availableStorage": "115 GB",
+        "externalMemory": "MicroSD, hỗ trợ tối đa 1 TB"
+      },
+      "cameraDisplay": {
+        "screenSize": "6.88\"",
+        "displayTech": "IPS LCD\nTần số quét: 120 Hz\nĐộ sáng: 600 nits",
+        "resolution": "HD+ (720 x 1640 Pixels)",
+        "glassProtection": "Kính cường lực Corning Gorilla Glass 3",
+        "rearCamera": "50 MP\nĐèn Flash: Có\nTính năng: Xóa phông, Trôi nhanh thời gian (Time Lapse), Toàn cảnh (Panorama), Quét mã QR, Ban đêm (Night Mode)",
+        "rearVideo": "FullHD 1080p@30fps",
+        "frontCamera": "8 MP\nTính năng: Xóa phông, Làm đẹp",
+        "frontVideo": "đang cập nhật!"
+      },
+      "battery": {
+        "capacity": "7000 mAh\nLoại pin: Li-Ion",
+        "chargingPort": "Type-C",
+        "chargingTech": "Sạc tối đa: 18 W\nSạc kèm theo: 20 W\nCông nghệ pin: Sạc nhanh TurboCharge, Tiết kiệm pin"
+      },
+      "features": {
+        "sensors": "đang cập nhật!",
+        "security": "Mở khoá vân tay cạnh viền, Mở khoá khuôn mặt",
+        "waterDust": "IP64",
+        "audio": "Ghi âm: Ghi âm mặc định\nNghe nhạc: WAV, OGG, Midi, MP3, FLAC, AMR, AAC",
+        "special": "Âm thanh Dolby Atmos\nDanh bạ: Không giới hạn\nXem phim: WMV, MP4, MOV, MKV, FLV, AVI, 3GP"
+      },
+      "connectivity": {
+        "network": "Hỗ trợ 4G",
+        "sim": "2 Nano SIM",
+        "wifi": "Wi-Fi 5, Dual-band (2.4 GHz/5 GHz)",
+        "bluetooth": "v6.0",
+        "gps": "QZSS, GPS, GLONASS, GALILEO",
+        "other": "Kết nối khác: NFC\nJack tai nghe: 3.5 mm"
+      },
+      "design": {
+        "dimensions": "Dài 171.4 mm - Ngang 77.5 mm - Dày 8.8 mm",
+        "weight": "220 g",
+        "materials": "Thiết kế: Nguyên khối\nChất liệu: Khung nhựa & Mặt lưng da thuần chay",
+        "releaseDate": "11/2025",
+        "variantNote": "Chính hãng VN"
+      }
+    },
+    "colors": [
+      {
+        "name": "Nâu",
+        "hex": "#7A543E"
+      },
+      {
+        "name": "Xanh Dương",
+        "hex": "#2563EB"
+      }
+    ],
+    "rating": 4.9,
+    "sold": "",
+    "specsSource": [
+      "TGDĐ"
+    ],
+    "specsUpdatedAt": "2026-12-22",
+    "canonicalKey": "motorola-g06-power-vn",
+    "canonicalSource": "https://www.thegioididong.com/dtdd/motorola-g06-power-4gb-128gb",
+    "releaseYear": 2025,
+    "releaseDate": "2025-11",
+    "isNew2026": false,
+    "variantType": "official_vn",
+    "variantLabel": "Chính hãng"
+  },
+  {
+    "id": "motorola-moto-g35-5g",
+    "name": "Motorola G35 5G",
+    "brand": "Motorola",
+    "series": "G Series",
+    "badge": "Chính hãng",
+    "image": "assets/images/phones/motorola/motorola-g35-den-thumbn093727.jpg",
+    "highlights": [
+      "6.7 inch IPS LCD 120 Hz • 1000 nits",
+      "Unisoc T760 • Pin 5000 mAh"
+    ],
+    "variants": [
+      {
+        "storage": "128 GB",
+        "price": 4000000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "config": {
+        "os": "Android 15",
+        "chipset": "Unisoc T760 8 nhân",
+        "cpu": "2.2 GHz",
+        "gpu": "Mali-G57",
+        "ram": "4 GB",
+        "storage": "128 GB",
+        "availableStorage": "115 GB",
+        "externalMemory": "MicroSD, hỗ trợ tối đa 1 TB"
+      },
+      "cameraDisplay": {
+        "screenSize": "6.7\"",
+        "displayTech": "IPS LCD\nTần số quét: 120 Hz\nĐộ sáng: 1000 nits",
+        "resolution": "Full HD+ (1080 x 2400 Pixels)",
+        "glassProtection": "Kính cường lực Corning Gorilla Glass 3",
+        "rearCamera": "Chính 50 MP & Phụ 8 MP\nĐèn Flash: Có\nTính năng: Xóa phông, Toàn cảnh (Panorama), Trôi nhanh thời gian (Time Lapse), Làm đẹp, Quét mã QR, Ban đêm (Night Mode), Quay chậm (Slow Motion)",
+        "rearVideo": "FullHD 1080p@30fps, 4K 2160p@30fps",
+        "frontCamera": "16 MP\nTính năng: Làm đẹp, Xóa phông",
+        "frontVideo": "đang cập nhật!"
+      },
+      "battery": {
+        "capacity": "5000 mAh\nLoại pin: Li-Ion",
+        "chargingPort": "Type-C",
+        "chargingTech": "Sạc tối đa: 20 W\nSạc kèm theo: 20 W\nCông nghệ pin: Sạc nhanh TurboCharge, Tiết kiệm pin"
+      },
+      "features": {
+        "sensors": "đang cập nhật!",
+        "security": "Mở khoá khuôn mặt, Mở khoá vân tay cạnh viền",
+        "waterDust": "IP52",
+        "audio": "Ghi âm: Ghi âm mặc định\nNghe nhạc: AAC, OGG, AMR, MP3, Midi, FLAC\nRadio: Không hỗ trợ",
+        "special": "Âm thanh Dolby Atmos\nDanh bạ: Không giới hạn\nXem phim: AVI, MP4, MOV, 3GP\nĐèn pin: Không hỗ trợ"
+      },
+      "connectivity": {
+        "network": "Hỗ trợ 5G",
+        "sim": "2 Nano SIM",
+        "wifi": "Wi-Fi 5, Wi-Fi hotspot, Dual-band (2.4 GHz/5 GHz)",
+        "bluetooth": "v5.0",
+        "gps": "GALILEO, GPS, GLONASS, BEIDOU, QZSS",
+        "other": "Kết nối khác: NFC\nJack tai nghe: 3.5 mm"
+      },
+      "design": {
+        "dimensions": "Dài 166.3 mm - Ngang 76 mm - Dày 7.8 mm",
+        "weight": "188 g",
+        "materials": "Thiết kế: Nguyên khối\nChất liệu: Khung nhựa & Mặt lưng nhựa (Đen), Da sinh học (Xanh)",
+        "releaseDate": "11/2025",
+        "variantNote": "Chính hãng VN"
+      }
+    },
+    "colors": [
+      {
+        "name": "Đen",
+        "hex": "#1C1C1E"
+      },
+      {
+        "name": "Xanh lá",
+        "hex": "#22C55E"
+      }
+    ],
+    "rating": 4.9,
+    "sold": "",
+    "specsSource": [
+      "TGDĐ"
+    ],
+    "specsUpdatedAt": "2026-12-22",
+    "canonicalKey": "motorola-moto-g35-5g-vn",
+    "canonicalSource": "https://www.thegioididong.com/dtdd/motorola-moto-g35-5g-4gb-128gb",
+    "releaseYear": 2025,
+    "releaseDate": "2025-11",
+    "isNew2026": false,
+    "variantType": "official_vn",
+    "variantLabel": "Chính hãng"
+  },
+  {
+    "id": "motorola-g37",
+    "name": "Motorola Moto G37 5G",
+    "brand": "Motorola",
+    "series": "G Series",
+    "badge": "Mới 2026",
+    "image": "assets/images/phones/motorola/motorola-g37-xam-thumbn095011.jpg",
+    "highlights": [
+      "6.72 inch IPS LCD 120 Hz • 1050 nits",
+      "MediaTek Dimensity 6300 5G • Pin 5200 mAh"
+    ],
+    "variants": [
+      {
+        "storage": "64 GB",
+        "price": 0,
+        "discount": ""
+      },
+      {
+        "storage": "128 GB",
+        "price": 4620000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "config": {
+        "os": "Android 16",
+        "chipset": "MediaTek Dimensity 6300 5G 8 nhân",
+        "cpu": "2 nhân 2.5 GHz & 6 nhân 2.0 GHz",
+        "gpu": "Mali-G57 MC2",
+        "ram": "4 GB",
+        "storage": "64 GB / 128 GB",
+        "availableStorage": "đang cập nhật!",
+        "externalMemory": "MicroSD, hỗ trợ tối đa 1 TB"
+      },
+      "cameraDisplay": {
+        "screenSize": "6.72\"",
+        "displayTech": "IPS LCD\nTần số quét: 120 Hz\nĐộ sáng: 1050 nits",
+        "resolution": "HD+ (720 x 1604 Pixels)",
+        "glassProtection": "Kính cường lực Corning Gorilla Glass 7i",
+        "rearCamera": "50 MP\nĐèn Flash: Có\nTính năng: Ban đêm (Night Mode), Chuyên nghiệp (Pro), Chế độ chân dung, Quay video hiển thị kép, Toàn cảnh (Panorama), Trôi nhanh thời gian (Time Lapse), Chuỗi ảnh",
+        "rearVideo": "2K 30fps, FullHD 1080p@30fps, FullHD 1080p@60fps",
+        "frontCamera": "8 MP\nTính năng: Chuyên nghiệp (Pro), Chế độ chân dung, Trôi nhanh thời gian (Time Lapse), Video hiển thị kép, Chuỗi ảnh",
+        "frontVideo": "đang cập nhật!"
+      },
+      "battery": {
+        "capacity": "5200 mAh\nLoại pin: Li-Ion",
+        "chargingPort": "Type-C",
+        "chargingTech": "Sạc tối đa: 20 W\nSạc kèm theo: 10 W\nCông nghệ pin: Sạc pin nhanh, Tiết kiệm pin"
+      },
+      "features": {
+        "sensors": "đang cập nhật!",
+        "security": "Mở khoá khuôn mặt, Mở khoá vân tay cạnh viền",
+        "waterDust": "IP64",
+        "audio": "Ghi âm: Ghi âm mặc định, Ghi âm cuộc gọi\nNghe nhạc: AAC, AMR, FLAC, M4A, MP3, Midi, OGG, WAV",
+        "special": "Khoanh tròn để tìm kiếm, Loa kép, Trợ lý ảo Google Gemini, Tăng cường hình ảnh AI, Âm thanh Dolby Atmos, Độ bền chuẩn quân đội MIL-STD 810H, Xoay cổ tay 2 lần để mở Camera\nDanh bạ: Không giới hạn\nXem phim: 3GP, MKV, MP4, WEBM"
+      },
+      "connectivity": {
+        "network": "Hỗ trợ 5G",
+        "sim": "2 Nano SIM",
+        "wifi": "Dual-band (2.4 GHz/5 GHz), Wi-Fi 5, Wi-Fi hotspot",
+        "bluetooth": "v5.4",
+        "gps": "BEIDOU, GALILEO, GLONASS, GPS, QZSS",
+        "other": "Kết nối khác: NFC\nJack tai nghe: 3.5 mm"
+      },
+      "design": {
+        "dimensions": "Dài 166.2 mm - Ngang 76.5 mm - Dày 7.8 mm",
+        "weight": "191 g",
+        "materials": "Thiết kế: Nguyên khối\nChất liệu: Khung Plastic & Mặt lưng Plastic/ Da thuần chay",
+        "releaseDate": "07/2026",
+        "variantNote": "Chính hãng VN"
+      }
+    },
+    "colors": [
+      {
+        "name": "Hồng",
+        "hex": "#E89AB0"
+      },
+      {
+        "name": "Xám",
+        "hex": "#7D828A"
+      },
+      {
+        "name": "Xanh Dương",
+        "hex": "#2563EB"
+      }
+    ],
+    "rating": 5,
+    "sold": "",
+    "specsSource": [
+      "TGDĐ"
+    ],
+    "specsUpdatedAt": "2026-12-22",
+    "canonicalKey": "motorola-g37-vn",
+    "canonicalSource": "https://www.thegioididong.com/dtdd/motorola-g37-4gb-128gb",
+    "releaseYear": 2026,
+    "releaseDate": "2026-07",
+    "isNew2026": true,
+    "variantType": "official_vn",
+    "variantLabel": "Chính hãng"
+  },
+  {
+    "id": "motorola-g57-power-5g",
+    "name": "Motorola G57 Power 5G",
+    "brand": "Motorola",
+    "series": "G Series",
+    "badge": "Mới 2026",
+    "image": "assets/images/phones/motorola/motorola-g57-power-xanh-bac-ha-thumbn095802.jpg",
+    "highlights": [
+      "6.72 inch IPS LCD 120 Hz • 1050 nits",
+      "Snapdragon 6s Gen 4 • Pin 7000 mAh"
+    ],
+    "variants": [
+      {
+        "storage": "128 GB",
+        "price": 6580000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "config": {
+        "os": "Android 16",
+        "chipset": "Snapdragon 6s Gen 4 8 nhân",
+        "cpu": "4 nhân 2.4 GHz & 4 nhân 1.8 GHz",
+        "gpu": "Adreno A710",
+        "ram": "8 GB",
+        "storage": "128 GB",
+        "availableStorage": "104 GB",
+        "externalMemory": "đang cập nhật!"
+      },
+      "cameraDisplay": {
+        "screenSize": "6.72\"",
+        "displayTech": "IPS LCD\nTần số quét: 120 Hz\nĐộ sáng: 1050 nits",
+        "resolution": "Full HD+ (1080 x 2400 Pixels)",
+        "glassProtection": "Kính cường lực Corning Gorilla Glass 7i",
+        "rearCamera": "Chính 50 MP & Phụ 8 MP\nĐèn Flash: Có\nTính năng: Chuyên nghiệp (Pro), Toàn cảnh (Panorama), AI Camera, Chế độ chân dung, Quay chậm (Slow Motion), Trôi nhanh thời gian (Time Lapse), Quét tài liệu, Chuỗi ảnh, Ban đêm (Night Mode)",
+        "rearVideo": "2K 30fps, FullHD 1080p@30fps",
+        "frontCamera": "8 MP\nTính năng: Chuỗi ảnh, Chuyên nghiệp (Pro), Trôi nhanh thời gian (Time Lapse), Chế độ chân dung",
+        "frontVideo": "đang cập nhật!"
+      },
+      "battery": {
+        "capacity": "7000 mAh\nLoại pin: Silicon-Carbon",
+        "chargingPort": "Type-C",
+        "chargingTech": "Sạc tối đa: 33 W\nSạc kèm theo: 33 W\nCông nghệ pin: Sạc nhanh TurboPower, Tiết kiệm pin"
+      },
+      "features": {
+        "sensors": "đang cập nhật!",
+        "security": "Mở khoá vân tay cạnh viền, Mở khoá khuôn mặt",
+        "waterDust": "IP64",
+        "audio": "Ghi âm: Ghi âm mặc định\nNghe nhạc: AAC, AMR, OGG, WAV, Midi, FLAC, MP3\nRadio: Không hỗ trợ",
+        "special": "Âm thanh Dolby Atmos, Độ bền chuẩn quân đội MIL-STD 810H, Lắc 2 lần để mở đèn pin, Xoay cổ tay 2 lần để mở Camera\nDanh bạ: Không giới hạn\nXem phim: WEBM, MKV, MP4, 3GP\nĐèn pin: Không hỗ trợ"
+      },
+      "connectivity": {
+        "network": "Hỗ trợ 5G",
+        "sim": "2 Nano SIM",
+        "wifi": "Wi-Fi 5, Wi-Fi hotspot, Dual-band (2.4 GHz/5 GHz)",
+        "bluetooth": "v5.1",
+        "gps": "GPS, QZSS, GALILEO, AGPS, GLONASS, BEIDOU",
+        "other": "Kết nối khác: NFC\nJack tai nghe: 3.5 mm"
+      },
+      "design": {
+        "dimensions": "Dài 166.2 mm - Ngang 76.5 mm - Dày 8.6 mm",
+        "weight": "210.6 g",
+        "materials": "Thiết kế: Nguyên khối\nChất liệu: Khung nhựa & Mặt lưng da thuần chay",
+        "releaseDate": "03/2026",
+        "variantNote": "Chính hãng VN"
+      }
+    },
+    "colors": [
+      {
+        "name": "Xanh rêu",
+        "hex": "#4A6B53"
+      },
+      {
+        "name": "Xanh dương đậm",
+        "hex": "#1E3A8A"
+      },
+      {
+        "name": "Xanh Bạc Hà",
+        "hex": "#98D8C8"
+      }
+    ],
+    "rating": 4.9,
+    "sold": "",
+    "specsSource": [
+      "TGDĐ"
+    ],
+    "specsUpdatedAt": "2026-12-22",
+    "canonicalKey": "motorola-g57-power-5g-vn",
+    "canonicalSource": "https://www.thegioididong.com/dtdd/motorola-g57-power-5g-8gb-128gb",
+    "releaseYear": 2026,
+    "releaseDate": "2026-03",
+    "isNew2026": true,
+    "variantType": "official_vn",
+    "variantLabel": "Chính hãng"
+  },
+  {
+    "id": "motorola-moto-g86-5g",
+    "name": "Motorola G86 POWER 5G",
+    "brand": "Motorola",
+    "series": "G Series",
+    "badge": "Chính hãng",
+    "image": "assets/images/phones/motorola/motorola-g86-power-xanh-tim-thumbn100623.jpg",
+    "highlights": [
+      "6.7 inch P-OLED 120 Hz • 4500 nits",
+      "Mediatek Dimensity 7400 • Pin 6720 mAh"
+    ],
+    "variants": [
+      {
+        "storage": "128 GB",
+        "price": 6270000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "config": {
+        "os": "Android 15",
+        "chipset": "Mediatek Dimensity 7400 8 nhân",
+        "cpu": "4 nhân 2.6 GHz & 4 nhân 2.0 GHz",
+        "gpu": "Mali-G615 MC2",
+        "ram": "8 GB",
+        "storage": "128 GB",
+        "availableStorage": "115 GB",
+        "externalMemory": "MicroSD, hỗ trợ tối đa 1 TB"
+      },
+      "cameraDisplay": {
+        "screenSize": "6.7\"",
+        "displayTech": "P-OLED\nTần số quét: 120 Hz\nĐộ sáng: 4500 nits",
+        "resolution": "1.5K (1220 x 2712 Pixels)",
+        "glassProtection": "Kính cường lực Corning Gorilla Glass 7i",
+        "rearCamera": "Chính 50 MP & Phụ 8 MP\nĐèn Flash: Có\nTính năng: Xóa phông, Toàn cảnh (Panorama), HDR, Ban đêm (Night Mode)",
+        "rearVideo": "4K 2160p@60fps, 4K 2160p@30fps, FullHD 1080p@60fps, FullHD 1080p@120fps, FullHD 1080p@30fps",
+        "frontCamera": "32 MP\nTính năng: Làm đẹp, Xóa phông",
+        "frontVideo": "đang cập nhật!"
+      },
+      "battery": {
+        "capacity": "6720 mAh\nLoại pin: Li-Ion",
+        "chargingPort": "Type-C",
+        "chargingTech": "Sạc tối đa: 33 W\nSạc kèm theo: 33 W\nCông nghệ pin: Tiết kiệm pin, Sạc nhanh TurboPower"
+      },
+      "features": {
+        "sensors": "đang cập nhật!",
+        "security": "Mở khoá khuôn mặt, Mở khoá vân tay dưới màn hình",
+        "waterDust": "IP68 & IP69",
+        "audio": "Ghi âm: Ghi âm mặc định\nNghe nhạc: AMR, WAV, AAC, FLAC, MP3\nRadio: Không hỗ trợ",
+        "special": "Tăng cường hình ảnh AI, Âm thanh Hi-Res Audio, Âm thanh Dolby Atmos, Độ bền chuẩn quân đội MIL-STD 810H, Loa kép\nDanh bạ: Không giới hạn\nXem phim: AVI, WMV, MP4, FLV, MOV, MKV\nĐèn pin: Không hỗ trợ"
+      },
+      "connectivity": {
+        "network": "Hỗ trợ 5G",
+        "sim": "2 Nano SIM",
+        "wifi": "Wi-Fi Direct, Wi-Fi hotspot, Wi-Fi 5, Dual-band (2.4 GHz/5 GHz)",
+        "bluetooth": "v5.4",
+        "gps": "GLONASS, BEIDOU, GALILEO, QZSS, GPS",
+        "other": "Kết nối khác: NFC\nJack tai nghe: Type-C"
+      },
+      "design": {
+        "dimensions": "Dài 161.2 mm - Ngang 74.7 mm - Dày 8.7 mm",
+        "weight": "198 g",
+        "materials": "Thiết kế: Nguyên khối\nChất liệu: Khung nhựa & Mặt lưng da thuần chay",
+        "releaseDate": "11/2025",
+        "variantNote": "Chính hãng VN"
+      }
+    },
+    "colors": [
+      {
+        "name": "Xanh tím",
+        "hex": "#5B659C"
+      },
+      {
+        "name": "Xanh đen",
+        "hex": "#1E293B"
+      }
+    ],
+    "rating": 4.9,
+    "sold": "",
+    "specsSource": [
+      "TGDĐ"
+    ],
+    "specsUpdatedAt": "2026-12-22",
+    "canonicalKey": "motorola-moto-g86-5g-vn",
+    "canonicalSource": "https://www.thegioididong.com/dtdd/motorola-moto-g86-5g-8gb-128gb",
+    "releaseYear": 2025,
+    "releaseDate": "2025-11",
+    "isNew2026": false,
+    "variantType": "official_vn",
+    "variantLabel": "Chính hãng"
+  },
+  {
+    "id": "motorola-razr-60",
+    "name": "Motorola Razr 60 5G",
+    "brand": "Motorola",
+    "series": "Razr",
+    "badge": "Chính hãng",
+    "image": "assets/images/phones/motorola/motorola-razr-60-trang-kem-thumbnew101252.jpg",
+    "highlights": [
+      "Chính 6.9 inch & Phụ 3.6 inch P-OLED • Chính 120 Hz & Phụ 90 Hz",
+      "Mediatek Dimensity 7400X • Pin 4500 mAh"
+    ],
+    "variants": [
+      {
+        "storage": "256 GB",
+        "price": 16990000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "config": {
+        "os": "Android 15",
+        "chipset": "Mediatek Dimensity 7400X 8 nhân",
+        "cpu": "4 nhân 2.6 GHz & 4 nhân 2.0 GHz",
+        "gpu": "Mali-G615 MC2",
+        "ram": "8 GB",
+        "storage": "256 GB",
+        "availableStorage": "225 GB",
+        "externalMemory": "đang cập nhật!"
+      },
+      "cameraDisplay": {
+        "screenSize": "Chính 6.9\" & Phụ 3.6\"",
+        "displayTech": "P-OLED\nTần số quét: Chính 120 Hz & Phụ 90 Hz\nĐộ sáng: Chính 3000 nits & Phụ 1700 nits",
+        "resolution": "Chính: Full HD+ (1080 x 2640 Pixels) & Phụ: 1056 x 1066 Pixels",
+        "glassProtection": "Kính cường lực Corning Gorilla Glass Victus",
+        "rearCamera": "Chính 50 MP & Phụ 13 MP\nĐèn Flash: Có\nTính năng: Quay video hiển thị kép, Ban đêm (Night Mode), Toàn cảnh (Panorama), Xóa phông, Làm đẹp, Trôi nhanh thời gian (Time Lapse)",
+        "rearVideo": "4K 2160p@30fps, FullHD 1080p@60fps, FullHD 1080p@30fps",
+        "frontCamera": "32 MP\nTính năng: Làm đẹp, Xóa phông",
+        "frontVideo": "đang cập nhật!"
+      },
+      "battery": {
+        "capacity": "4500 mAh\nLoại pin: Li-Ion",
+        "chargingPort": "Type-C",
+        "chargingTech": "Sạc tối đa: 33 W\nSạc kèm theo: 33 W\nCông nghệ pin: Tiết kiệm pin, Sạc nhanh TurboPower"
+      },
+      "features": {
+        "sensors": "đang cập nhật!",
+        "security": "Mở khoá vân tay cạnh viền, Mở khoá khuôn mặt",
+        "waterDust": "IP48",
+        "audio": "Ghi âm: Ghi âm mặc định\nNghe nhạc: WAV, FLAC, MP3, AMR, AAC\nRadio: Không hỗ trợ",
+        "special": "Màu sắc & Tông màu da đạt chuẩn Pantone, HDR10+, DCI-P3, Âm thanh Dolby Atmos\nDanh bạ: Không giới hạn\nXem phim: WMV, MOV, MP4, AVI, MKV, FLV\nĐèn pin: Không hỗ trợ"
+      },
+      "connectivity": {
+        "network": "Hỗ trợ 5G",
+        "sim": "2 Nano SIM",
+        "wifi": "6 GHz, Wi-Fi 6E, Wi-Fi 6, Dual-band (2.4 GHz/5 GHz), Wi-Fi hotspot",
+        "bluetooth": "v5.4",
+        "gps": "GALILEO, GLONASS, AGPS, QZSS, BEIDOU, GPS",
+        "other": "Kết nối khác: NFC\nJack tai nghe: Type-C"
+      },
+      "design": {
+        "dimensions": "Dài 171.3 mm (khi mở), 88.08 mm (khi gập) - Ngang 73.99 mm - Dày 7.25m (khi mở), 15.85 mm (khi gập)",
+        "weight": "188 g",
+        "materials": "Thiết kế: Nguyên khối\nChất liệu: Khung nhôm & Mặt lưng PU, sợi thủy tinh gia cường (Xanh), PMMA sợi tự nhiên (Trắng)",
+        "releaseDate": "11/2025",
+        "variantNote": "Chính hãng VN"
+      }
+    },
+    "colors": [
+      {
+        "name": "Xanh Dương",
+        "hex": "#2563EB"
+      },
+      {
+        "name": "Trắng - Kem",
+        "hex": "#F3EDE0"
+      }
+    ],
+    "rating": 5,
+    "sold": "",
+    "specsSource": [
+      "TGDĐ"
+    ],
+    "specsUpdatedAt": "2026-12-22",
+    "canonicalKey": "motorola-razr-60-vn",
+    "canonicalSource": "https://www.thegioididong.com/dtdd/motorola-razr-60-8gb-256gb",
+    "releaseYear": 2025,
+    "releaseDate": "2025-11",
+    "isNew2026": false,
+    "variantType": "official_vn",
+    "variantLabel": "Chính hãng"
+  },
+  {
+    "id": "motorola-razr-fold",
+    "name": "Motorola Razr Fold 5G",
+    "brand": "Motorola",
+    "series": "Razr",
+    "badge": "Mới 2026",
+    "image": "assets/images/phones/motorola/motorola-razr-fold-trang-thumb101624.jpg",
+    "highlights": [
+      "Trong: 8.1 inch, Ngoài: 6.6 inch LTPO pOLED Ngoài: 165 Hz, Trong: 120 Hz • Trong: 6200 nits, Ngoài: 6000 nits",
+      "Snapdragon 8 Gen 5 • Pin 6000 mAh"
+    ],
+    "variants": [
+      {
+        "storage": "256 GB",
+        "price": 35990000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "config": {
+        "os": "Android 16",
+        "chipset": "Snapdragon 8 Gen 5 8 nhân",
+        "cpu": "2 nhân 3.8 GHz & 6 nhân 3.32 GHz",
+        "gpu": "Adreno 829",
+        "ram": "12 GB",
+        "storage": "256 GB",
+        "availableStorage": "225 GB",
+        "externalMemory": "Không hỗ trợ"
+      },
+      "cameraDisplay": {
+        "screenSize": "Trong: 8.1\", Ngoài: 6.6\"",
+        "displayTech": "LTPO pOLED\nTần số quét: Ngoài: 165 Hz, Trong: 120 Hz\nĐộ sáng: Trong: 6200 nits, Ngoài: 6000 nits",
+        "resolution": "2K (2232 x 2484 Pixels)",
+        "glassProtection": "Trong: Ultra Thin Glass (UTG), Ngoài: Corning Gorilla Glass Ceramic 3",
+        "rearCamera": "Chính 50 MP & Phụ 50 MP, 50 MP\nĐèn Flash: Có\nTính năng: Chuyên nghiệp (Pro), Chế độ chân dung, Phơi sáng, Quay video hiển thị kép, Siêu độ phân giải, Toàn cảnh (Panorama), Trôi nhanh thời gian (Time Lapse), Zoom kỹ thuật số",
+        "rearVideo": "4K 2160p@30fps, 4K 2160p@60fps, 8K 4320p@30fps, FullHD 1080p@30fps, FullHD 1080p@60fps",
+        "frontCamera": "Trong: 32 MP, Ngoài: 20 MP\nTính năng: Chế độ chân dung, Làm đẹp",
+        "frontVideo": "đang cập nhật!"
+      },
+      "battery": {
+        "capacity": "6000 mAh\nLoại pin: Silicon-Carbon",
+        "chargingPort": "Type-C",
+        "chargingTech": "Sạc tối đa: 80 W\nSạc kèm theo: 90 W\nCông nghệ pin: Sạc pin nhanh, Tiết kiệm pin"
+      },
+      "features": {
+        "sensors": "đang cập nhật!",
+        "security": "Mở khoá khuôn mặt, Mở khoá vân tay cạnh viền",
+        "waterDust": "IP49",
+        "audio": "Ghi âm: Ghi âm cuộc gọi, Ghi âm mặc định\nNghe nhạc: AAC, AMR, APE, FLAC, MOD, MP3, OGG, WAV, WMA\nRadio: Không hỗ trợ",
+        "special": "Chụp màn hình bằng 3 ngón tay, Công nghệ tản nhiệt LiquidCool, Moto AI, Nút AI thông minh, Sound by BOSE, Trợ lý ảo Google Gemini, Âm thanh Dolby Atmos\nDanh bạ: Không giới hạn\nXem phim: 3GP, ASF, AVI, FLV, MKV, MOV, MP4, WMV\nĐèn pin: Không hỗ trợ"
+      },
+      "connectivity": {
+        "network": "Hỗ trợ 5G",
+        "sim": "1 Nano SIM & 1 eSIM",
+        "wifi": "Wi-Fi 5, Wi-Fi 6, Wi-Fi 6E, Wi-Fi 7",
+        "bluetooth": "v6.0",
+        "gps": "BEIDOU, GALILEO, GLONASS, GPS, NavIC, QZSS",
+        "other": "Kết nối khác: NFC\nJack tai nghe: Type-C"
+      },
+      "design": {
+        "dimensions": "Dài 160.1 mm - Ngang Khi mở 144.5 mm, Khi gập 73.6 mm - Dày Khi mở 4.7 mm, Khi gập 10.1 mm",
+        "weight": "243 g",
+        "materials": "Thiết kế: Nguyên khối\nChất liệu: Khung kim loại & Mặt lưng da nhân tạo",
+        "releaseDate": "08/2026",
+        "variantNote": "Chính hãng VN"
+      }
+    },
+    "colors": [
+      {
+        "name": "Trắng",
+        "hex": "#F5F5F7"
+      },
+      {
+        "name": "Xanh đen",
+        "hex": "#1E293B"
+      }
+    ],
+    "rating": 5,
+    "sold": "",
+    "specsSource": [
+      "TGDĐ"
+    ],
+    "specsUpdatedAt": "2026-12-22",
+    "canonicalKey": "motorola-razr-fold-vn",
+    "canonicalSource": "https://www.thegioididong.com/dtdd/motorola-razr-fold-12gb-256gb",
+    "releaseYear": 2026,
+    "releaseDate": "2026-08",
+    "isNew2026": true,
+    "variantType": "official_vn",
+    "variantLabel": "Chính hãng"
+  },
+  {
+    "id": "motorola-signature",
+    "name": "Motorola Signature",
+    "brand": "Motorola",
+    "series": "Signature",
+    "badge": "Mới 2026",
+    "image": "assets/images/phones/motorola/motorola-signature-ghi-den-thumbnew102351.jpg",
+    "highlights": [
+      "6.8 inch LTPO AMOLED 165 Hz • 6200 nits",
+      "Snapdragon 8 Gen 5 • Pin 5200 mAh"
+    ],
+    "variants": [
+      {
+        "storage": "256 GB",
+        "price": 20070000,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "config": {
+        "os": "Android 16",
+        "chipset": "Snapdragon 8 Gen 5 8 nhân",
+        "cpu": "2 nhân 3.8 GHz & 6 nhân 3.32 GHz",
+        "gpu": "Adreno 829",
+        "ram": "12 GB",
+        "storage": "256 GB",
+        "availableStorage": "216 GB",
+        "externalMemory": "đang cập nhật!"
+      },
+      "cameraDisplay": {
+        "screenSize": "6.8\"",
+        "displayTech": "LTPO AMOLED\nTần số quét: 165 Hz\nĐộ sáng: 6200 nits",
+        "resolution": "1.5K+ (1264 x 2780 Pixels)",
+        "glassProtection": "Kính cường lực Corning Gorilla Glass Victus 2",
+        "rearCamera": "Chính 50 MP & Phụ 50 MP, 50 MP\nĐèn Flash: Có\nTính năng: Ban đêm (Night Mode), Quét tài liệu, Trôi nhanh thời gian (Time Lapse), Phơi sáng, AI Camera, Chuỗi ảnh, Chế độ chân dung, Chuyên nghiệp (Pro), Quay chậm (Slow Motion), Toàn cảnh (Panorama)",
+        "rearVideo": "FullHD 1080p@60fps, FullHD 1080p@30fps, 4K 2160p@60fps, 8K 4320p@30fps, 4K 2160p@30fps",
+        "frontCamera": "50 MP\nTính năng: Quay chậm (Slow Motion), Chuyên nghiệp (Pro), Trôi nhanh thời gian (Time Lapse), Phơi sáng, A.I Camera, Chế độ chân dung, Chụp đêm, Toàn cảnh (Panorama), Chuỗi ảnh, Quét tài liệu",
+        "frontVideo": "đang cập nhật!"
+      },
+      "battery": {
+        "capacity": "5200 mAh\nLoại pin: Silicon-Carbon",
+        "chargingPort": "Type-C",
+        "chargingTech": "Sạc tối đa: 90 W\nSạc kèm theo: 90 W\nCông nghệ pin: Sạc nhanh TurboPower, Tiết kiệm pin"
+      },
+      "features": {
+        "sensors": "đang cập nhật!",
+        "security": "Mở khoá khuôn mặt, Mở khoá vân tay dưới màn hình",
+        "waterDust": "IP68 & IP69",
+        "audio": "Ghi âm: Ghi âm mặc định\nNghe nhạc: WAV, OGG, AAC, AMR, Midi, FLAC, MP3\nRadio: Không hỗ trợ",
+        "special": "Độ bền chuẩn quân đội MIL-STD 810H, Sound by BOSE\nDanh bạ: Không giới hạn\nXem phim: WEBM, MKV, 3GP, MP4\nĐèn pin: Không hỗ trợ"
+      },
+      "connectivity": {
+        "network": "Hỗ trợ 5G",
+        "sim": "2 Nano SIM",
+        "wifi": "Wi-Fi Direct, Wi-Fi hotspot, Wi-Fi 7",
+        "bluetooth": "v6.0",
+        "gps": "AGPS, GALILEO, GPS, GLONASS",
+        "other": "Kết nối khác: NFC\nJack tai nghe: Không hỗ trợ"
+      },
+      "design": {
+        "dimensions": "Dài 162.1 mm - Ngang 76.4 mm - Dày 6.99 mm",
+        "weight": "186 g",
+        "materials": "Thiết kế: Nguyên khối\nChất liệu: Khung hợp kim nhôm chuẩn hàng không & Mặt lưng vải",
+        "releaseDate": "03/2026",
+        "variantNote": "Chính hãng VN"
+      }
+    },
+    "colors": [
+      {
+        "name": "Ghi đen",
+        "hex": "#2F3338"
+      },
+      {
+        "name": "Xanh Oliu",
+        "hex": "#3B82F6"
+      }
+    ],
+    "rating": 4.9,
+    "sold": "",
+    "specsSource": [
+      "TGDĐ"
+    ],
+    "specsUpdatedAt": "2026-12-22",
+    "canonicalKey": "motorola-signature-vn",
+    "canonicalSource": "https://www.thegioididong.com/dtdd/motorola-signature-12gb-256gb",
+    "releaseYear": 2026,
+    "releaseDate": "2026-03",
+    "isNew2026": true,
+    "variantType": "official_vn",
+    "variantLabel": "Chính hãng"
   }
 ]
