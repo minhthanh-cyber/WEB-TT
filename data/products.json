@@ -12439,101 +12439,6 @@
     "variantLabel": "Chính hãng"
   },
   {
-    "id": "xperia-1-vii",
-    "name": "Sony Xperia 1 VII 12GB 256GB",
-    "brand": "Sony",
-    "badge": "Ống kính ZEISS",
-    "image": "assets/images/phones/sony/dien-thoai-sony-xperia-1-vii.webp",
-    "highlights": [
-      "6.5 inch OLED BRAVIA 120 Hz",
-      "Cảm biến Exmor T"
-    ],
-    "rating": 4.8,
-    "sold": "680",
-    "variants": [
-      {
-        "storage": "256 GB",
-        "price": 31990000,
-        "oldPrice": 34990000,
-        "discount": "-9%"
-      },
-      {
-        "storage": "512 GB",
-        "price": 34990000,
-        "oldPrice": 37990000,
-        "discount": "-8%"
-      }
-    ],
-    "specs": {
-      "config": {
-        "os": "đang cập nhật!",
-        "chipset": "Snapdragon 8 Elite",
-        "cpu": "đang cập nhật!",
-        "gpu": "đang cập nhật!",
-        "ram": "đang cập nhật!",
-        "storage": "256 GB / 512 GB",
-        "availableStorage": "đang cập nhật!",
-        "externalMemory": "đang cập nhật!"
-      },
-      "cameraDisplay": {
-        "screenSize": "đang cập nhật!",
-        "displayTech": "6.5 inch, OLED BRAVIA 4K, 120 Hz",
-        "resolution": "đang cập nhật!",
-        "glassProtection": "đang cập nhật!",
-        "rearCamera": "Chính 48 MP Exmor T + Siêu rộng 12 MP + Tele 12 MP",
-        "rearVideo": "đang cập nhật!",
-        "frontCamera": "đang cập nhật!",
-        "frontVideo": "đang cập nhật!"
-      },
-      "battery": "5.000 mAh",
-      "features": {
-        "sensors": "đang cập nhật!",
-        "security": "đang cập nhật!",
-        "waterDust": "đang cập nhật!",
-        "audio": "đang cập nhật!",
-        "special": "đang cập nhật!"
-      },
-      "connectivity": {
-        "network": "đang cập nhật!",
-        "sim": "đang cập nhật!",
-        "wifi": "đang cập nhật!",
-        "bluetooth": "đang cập nhật!",
-        "gps": "đang cập nhật!",
-        "other": "đang cập nhật!"
-      },
-      "design": {
-        "dimensions": "đang cập nhật!",
-        "weight": "đang cập nhật!",
-        "materials": "đang cập nhật!",
-        "releaseDate": "06/2025",
-        "variantNote": "Chính hãng VN"
-      }
-    },
-    "colors": [
-      {
-        "name": "Đen",
-        "hex": "#18181B"
-      },
-      {
-        "name": "Bạc",
-        "hex": "#D1D5DB"
-      },
-      {
-        "name": "Xanh Băng",
-        "hex": "#BAE6FD"
-      }
-    ],
-    "specsSource": [],
-    "specsUpdatedAt": "2026-12-21",
-    "canonicalKey": "sony-sony-xperia-1-vii-5g-vn",
-    "canonicalSource": "",
-    "releaseYear": 2025,
-    "releaseDate": "2025-06",
-    "isNew2026": false,
-    "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
-  },
-  {
     "id": "asus-rog-phone-9-pro",
     "name": "Asus ROG Phone 9 Pro",
     "brand": "ROG Phone",
@@ -20229,122 +20134,592 @@
   },
   {
     "id": "xperia-1-viii",
-    "name": "Sony Xperia 1 VIII 5G 12GB 256GB",
+    "name": "Sony Xperia 1 VIII",
     "brand": "Sony",
-    "badge": null,
+    "badge": "Mới 2026",
     "image": "assets/images/phones/sony/sony-xperia-1-viii-black-05.webp",
-    "highlights": [],
-    "variants": [],
+    "highlights": [
+      "6.5 inch OLED FHD+ HDR 120 Hz",
+      "Snapdragon 8 Elite Gen 5"
+    ],
+    "variants": [
+      {
+        "storage": "256 GB",
+        "price": 33290000,
+        "oldPrice": null,
+        "discount": ""
+      }
+    ],
     "specs": {
-      "battery": "5000 mAh"
+      "config": {
+        "os": "Android 16",
+        "chipset": "Snapdragon 8 Elite Gen 5",
+        "cpu": "đang cập nhật!",
+        "gpu": "đang cập nhật!",
+        "ram": "12 GB",
+        "storage": "256 GB",
+        "availableStorage": "đang cập nhật!",
+        "externalMemory": "Hỗ trợ thẻ nhớ mở rộng 2 TB"
+      },
+      "cameraDisplay": {
+        "screenSize": "6.5 inches",
+        "displayTech": "OLED 120 Hz, HDR, DCI-P3 100%, BRAVIA Sunlight Vision",
+        "resolution": "1080 x 2340 pixels (FullHD+)",
+        "glassProtection": "đang cập nhật!",
+        "rearCamera": "Chính 52 MP (f/1.9) + Tele 50 MP (f/2.8) + Góc siêu rộng 50 MP (f/2.0)",
+        "rearVideo": "đang cập nhật!",
+        "frontCamera": "12 MP (f/2.0)",
+        "frontVideo": "đang cập nhật!"
+      },
+      "battery": {
+        "capacity": "5000 mAh",
+        "chargingPort": "đang cập nhật!",
+        "chargingTech": "đang cập nhật!"
+      },
+      "features": {
+        "sensors": "đang cập nhật!",
+        "security": "đang cập nhật!",
+        "waterDust": "đang cập nhật!",
+        "audio": "đang cập nhật!",
+        "special": "đang cập nhật!"
+      },
+      "connectivity": {
+        "network": "5G",
+        "sim": "2 SIM (Nano-SIM)",
+        "wifi": "đang cập nhật!",
+        "bluetooth": "đang cập nhật!",
+        "gps": "đang cập nhật!",
+        "other": "NFC"
+      },
+      "design": {
+        "dimensions": "đang cập nhật!",
+        "weight": "đang cập nhật!",
+        "materials": "đang cập nhật!",
+        "releaseDate": "08/2026",
+        "variantNote": "Chính hãng VN"
+      }
     },
-    "colors": [],
+    "colors": [
+      {
+        "name": "Đen",
+        "hex": "#18181B"
+      }
+    ],
     "rating": null,
-    "sold": null,
-    "specsSource": [],
-    "specsUpdatedAt": null,
-    "canonicalKey": null,
-    "canonicalSource": null,
-    "releaseYear": null,
-    "releaseDate": null,
+    "sold": "",
+    "specsSource": [
+      "https://cellphones.com.vn/dien-thoai-sony-xperia-1-viii.html"
+    ],
+    "specsUpdatedAt": "2026-12-22",
+    "canonicalKey": "sony-sony-xperia-1-viii-5g-vn",
+    "canonicalSource": "",
+    "releaseYear": 2026,
+    "releaseDate": "2026-08",
+    "isNew2026": true,
+    "variantType": "official_vn",
+    "variantLabel": "Chính hãng"
+  },
+  {
+    "id": "xperia-1-vii",
+    "name": "Sony Xperia 1 VII",
+    "brand": "Sony",
+    "badge": "Ống kính ZEISS",
+    "image": "assets/images/phones/sony/dien-thoai-sony-xperia-1-vii.webp",
+    "highlights": [
+      "6.5 inch OLED FHD+ 120 Hz",
+      "Snapdragon 8 Elite"
+    ],
+    "variants": [
+      {
+        "storage": "256 GB",
+        "price": 23490000,
+        "oldPrice": null,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "config": {
+        "os": "Android 15",
+        "chipset": "Snapdragon 8 Elite",
+        "cpu": "Kryo",
+        "gpu": "Adreno",
+        "ram": "12 GB",
+        "storage": "256 GB",
+        "availableStorage": "đang cập nhật!",
+        "externalMemory": "Hỗ trợ thẻ nhớ mở rộng 2 TB"
+      },
+      "cameraDisplay": {
+        "screenSize": "6.5 inches",
+        "displayTech": "OLED 120 Hz, DCI-P3 100%, BT.2020, 10-bit, cảm biến ánh sáng trước/sau",
+        "resolution": "1080 x 2340 pixels (FullHD+)",
+        "glassProtection": "đang cập nhật!",
+        "rearCamera": "Chính 52 MP (f/1.9) + Tele 12 MP (f/2.3–f/3.5) + Góc siêu rộng 50 MP (f/2.0)",
+        "rearVideo": "đang cập nhật!",
+        "frontCamera": "12 MP (f/2.0)",
+        "frontVideo": "đang cập nhật!"
+      },
+      "battery": {
+        "capacity": "5000 mAh",
+        "chargingPort": "đang cập nhật!",
+        "chargingTech": "đang cập nhật!"
+      },
+      "features": {
+        "sensors": "đang cập nhật!",
+        "security": "đang cập nhật!",
+        "waterDust": "đang cập nhật!",
+        "audio": "đang cập nhật!",
+        "special": "đang cập nhật!"
+      },
+      "connectivity": {
+        "network": "5G",
+        "sim": "2 SIM (Nano-SIM)",
+        "wifi": "đang cập nhật!",
+        "bluetooth": "đang cập nhật!",
+        "gps": "đang cập nhật!",
+        "other": "NFC"
+      },
+      "design": {
+        "dimensions": "đang cập nhật!",
+        "weight": "197 g",
+        "materials": "đang cập nhật!",
+        "releaseDate": "06/2025",
+        "variantNote": "Chính hãng VN"
+      }
+    },
+    "colors": [
+      {
+        "name": "Xanh rêu",
+        "hex": "#4D5D53"
+      },
+      {
+        "name": "Tím hoa lan",
+        "hex": "#7B6888"
+      },
+      {
+        "name": "Đen chì",
+        "hex": "#1C1C1E"
+      }
+    ],
+    "rating": 4.8,
+    "sold": "680",
+    "specsSource": [
+      "https://cellphones.com.vn/dien-thoai-sony-xperia-1-vii.html"
+    ],
+    "specsUpdatedAt": "2026-12-22",
+    "canonicalKey": "sony-sony-xperia-1-vii-5g-vn",
+    "canonicalSource": "",
+    "releaseYear": 2025,
+    "releaseDate": "2025-06",
     "isNew2026": false,
-    "variantType": null,
-    "variantLabel": null
+    "variantType": "official_vn",
+    "variantLabel": "Chính hãng"
   },
   {
     "id": "xperia-10-viii",
-    "name": "Sony Xperia 10 VIII 8GB 128GB",
+    "name": "Sony Xperia 10 VIII",
     "brand": "Sony",
-    "badge": null,
+    "badge": "Mới 2026",
     "image": "assets/images/phones/sony/dien-thoai-sony-xperia-10-viii-1.webp",
-    "highlights": [],
-    "variants": [],
+    "highlights": [
+      "6.1 inch FHD+ OLED 120 Hz",
+      "Snapdragon 6 Gen 3, pin 5000 mAh"
+    ],
+    "variants": [
+      {
+        "storage": "128 GB",
+        "price": 16490000,
+        "oldPrice": null,
+        "discount": ""
+      }
+    ],
     "specs": {
-      "battery": "5.000 mAh"
+      "config": {
+        "os": "Android 16",
+        "chipset": "Snapdragon 6 Gen 3",
+        "cpu": "đang cập nhật!",
+        "gpu": "đang cập nhật!",
+        "ram": "8 GB (+6 GB RAM ảo)",
+        "storage": "128 GB",
+        "availableStorage": "đang cập nhật!",
+        "externalMemory": "microSDXC tối đa 2 TB"
+      },
+      "cameraDisplay": {
+        "screenSize": "6.1 inches",
+        "displayTech": "FHD+ OLED, 120 Hz, cảm ứng 120 Hz, DCI-P3 100%",
+        "resolution": "1080 x 2340 pixels (FullHD+)",
+        "glassProtection": "Corning Gorilla Glass Victus 2",
+        "rearCamera": "50 MP (cảm biến 1/1.56 inch, OIS) + 13 MP",
+        "rearVideo": "đang cập nhật!",
+        "frontCamera": "8 MP",
+        "frontVideo": "đang cập nhật!"
+      },
+      "battery": {
+        "capacity": "5000 mAh",
+        "chargingPort": "đang cập nhật!",
+        "chargingTech": "đang cập nhật!"
+      },
+      "features": {
+        "sensors": "đang cập nhật!",
+        "security": "đang cập nhật!",
+        "waterDust": "IP65/IP68",
+        "audio": "Loa stereo hướng trước, Hi-Res Audio, 360 Reality Audio, jack 3.5 mm",
+        "special": "Nút chụp vật lý riêng; cam kết 4 thế hệ Android & 6 năm bảo mật"
+      },
+      "connectivity": {
+        "network": "5G",
+        "sim": "2 Nano-SIM",
+        "wifi": "đang cập nhật!",
+        "bluetooth": "đang cập nhật!",
+        "gps": "đang cập nhật!",
+        "other": "NFC"
+      },
+      "design": {
+        "dimensions": "153 x 72 x 8.3 mm",
+        "weight": "168 g",
+        "materials": "đang cập nhật!",
+        "releaseDate": "2026",
+        "variantNote": "Chính hãng VN (đối chiếu giá niêm yết vs dự kiến 13,49 triệu trên CellphoneS)"
+      }
     },
     "colors": [],
     "rating": null,
-    "sold": null,
-    "specsSource": [],
-    "specsUpdatedAt": null,
-    "canonicalKey": null,
-    "canonicalSource": null,
-    "releaseYear": null,
-    "releaseDate": null,
+    "sold": "",
+    "specsSource": [
+      "https://cellphones.com.vn/dien-thoai-sony-xperia-10-viii.html"
+    ],
+    "specsUpdatedAt": "2026-12-22",
+    "canonicalKey": "sony-sony-xperia-10-viii-5g-vn",
+    "canonicalSource": "",
+    "releaseYear": 2026,
+    "releaseDate": "2026",
+    "isNew2026": true,
+    "variantType": "official_vn",
+    "variantLabel": "Chính hãng"
+  },
+  {
+    "id": "xperia-5-iv",
+    "name": "Sony Xperia 5 IV",
+    "brand": "Sony",
+    "badge": "Nhỏ gọn cao cấp",
+    "image": "assets/images/phones/sony/1_245.webp",
+    "highlights": [
+      "6.1 inch OLED 120 Hz nhỏ gọn",
+      "Pin 5000 mAh, mạng 5G"
+    ],
+    "variants": [
+      {
+        "storage": "128 GB",
+        "price": null,
+        "oldPrice": null,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "config": {
+        "os": "Android",
+        "chipset": "Qualcomm SM8450 Snapdragon 8 thế hệ 1 (4 nm)",
+        "cpu": "đang cập nhật!",
+        "gpu": "Adreno 730",
+        "ram": "8 GB",
+        "storage": "128 GB",
+        "availableStorage": "đang cập nhật!",
+        "externalMemory": "microSDXC"
+      },
+      "cameraDisplay": {
+        "screenSize": "6.1 inches",
+        "displayTech": "đang cập nhật!",
+        "resolution": "đang cập nhật!",
+        "glassProtection": "đang cập nhật!",
+        "rearCamera": "Camera góc rộng: 12MP, f/1.7, 1.8µm Camera tele: 12MP, f/2.4, 60 mm, OIS Camera góc siêu rộng: 12MP, f/2.2, 124˚, 16mm, PDAF",
+        "rearVideo": "4K@24/25/30/60/120fps HDR 1080p@30/60/120fps Con quay hồi chuyển 5 trục EIS, OIS",
+        "frontCamera": "Camera góc rộng: 12MP, f/2.0, 24mm, 1 / 2.9 \", 1.25µm",
+        "frontVideo": "đang cập nhật!"
+      },
+      "battery": {
+        "capacity": "5000 mAh",
+        "chargingPort": "đang cập nhật!",
+        "chargingTech": "Sạc nhanh, 50% trong 30 phút (được quảng cáo) Sạc không dây Sạc không dây ngược USB Power Delivery 3.0"
+      },
+      "features": {
+        "sensors": "Cảm biến gia tốc, Cảm biến tiệm cận, Cảm biến ánh sáng, La bàn, Con quay hồi chuyển, Cảm biến áp kế",
+        "security": "Cảm biến vân tay cạnh bên",
+        "waterDust": "đang cập nhật!",
+        "audio": "đang cập nhật!",
+        "special": "đang cập nhật!"
+      },
+      "connectivity": {
+        "network": "5G",
+        "sim": "2 SIM (Nano-SIM)",
+        "wifi": "Wi-Fi 802.11 a / b / g / n / ac / 6e, ba băng tần, Wi-Fi Direct, DLNA, điểm phát sóng",
+        "bluetooth": "5.2, A2DP, aptX HD, LE",
+        "gps": "Có, với A-GPS băng tần kép, GLONASS, BDS, GALILEO, QZSS",
+        "other": "đang cập nhật!"
+      },
+      "design": {
+        "dimensions": "156 x 67 x 8,2 mm",
+        "weight": "đang cập nhật!",
+        "materials": "đang cập nhật!",
+        "releaseDate": "09/2022",
+        "variantNote": "Chính hãng"
+      }
+    },
+    "colors": [],
+    "rating": null,
+    "sold": "",
+    "specsSource": [
+      "https://cellphones.com.vn/mobile/sony.html"
+    ],
+    "specsUpdatedAt": "2026-12-22",
+    "canonicalKey": "sony-sony-xperia-5-iv-5g-vn",
+    "canonicalSource": "",
+    "releaseYear": 2022,
+    "releaseDate": "2022-09",
     "isNew2026": false,
-    "variantType": null,
-    "variantLabel": null
+    "variantType": "official_vn",
+    "variantLabel": "Chính hãng"
   },
   {
     "id": "xperia-5-v",
     "name": "Sony Xperia 5 V",
     "brand": "Sony",
-    "badge": null,
+    "badge": "Ống kính ZEISS",
     "image": "assets/images/phones/sony/sony-xperia-5v.webp",
-    "highlights": [],
-    "variants": [],
+    "highlights": [
+      "~6.1 inch OLED FHD+ 120 Hz",
+      "Snapdragon 8 Gen 2 (tham khảo)"
+    ],
+    "variants": [
+      {
+        "storage": "128 GB",
+        "price": null,
+        "oldPrice": null,
+        "discount": ""
+      }
+    ],
     "specs": {
-      "battery": "~5.000 mAh, sạc ~30W"
+      "config": {
+        "os": "Android 13 (có thể nâng cấp)",
+        "chipset": "~Snapdragon 8 Gen 2",
+        "cpu": "đang cập nhật!",
+        "gpu": "đang cập nhật!",
+        "ram": "~8 GB",
+        "storage": "128 GB / 256 GB",
+        "availableStorage": "đang cập nhật!",
+        "externalMemory": "microSDXC"
+      },
+      "cameraDisplay": {
+        "screenSize": "~6.1 inches",
+        "displayTech": "OLED FHD+ 120 Hz (21:9)",
+        "resolution": "đang cập nhật!",
+        "glassProtection": "đang cập nhật!",
+        "rearCamera": "48 MP (Exmor T) + 12 MP góc rộng",
+        "rearVideo": "đang cập nhật!",
+        "frontCamera": "12 MP",
+        "frontVideo": "đang cập nhật!"
+      },
+      "battery": {
+        "capacity": "~5000 mAh",
+        "chargingPort": "đang cập nhật!",
+        "chargingTech": "Sạc nhanh ~30 W"
+      },
+      "features": {
+        "sensors": "đang cập nhật!",
+        "security": "đang cập nhật!",
+        "waterDust": "IP65/IP68",
+        "audio": "Loa stereo, jack 3.5 mm",
+        "special": "đang cập nhật!"
+      },
+      "connectivity": {
+        "network": "5G",
+        "sim": "đang cập nhật!",
+        "wifi": "đang cập nhật!",
+        "bluetooth": "đang cập nhật!",
+        "gps": "đang cập nhật!",
+        "other": "đang cập nhật!"
+      },
+      "design": {
+        "dimensions": "đang cập nhật!",
+        "weight": "đang cập nhật!",
+        "materials": "đang cập nhật!",
+        "releaseDate": "09/2023",
+        "variantNote": "Thông số tham khảo, đang đối chiếu CellphoneS"
+      }
     },
     "colors": [],
     "rating": null,
-    "sold": null,
-    "specsSource": [],
-    "specsUpdatedAt": null,
-    "canonicalKey": null,
-    "canonicalSource": null,
-    "releaseYear": null,
-    "releaseDate": null,
+    "sold": "",
+    "specsSource": [
+      "https://cellphones.com.vn/mobile/sony.html"
+    ],
+    "specsUpdatedAt": "2026-12-22",
+    "canonicalKey": "sony-sony-xperia-5-v-5g-vn",
+    "canonicalSource": "",
+    "releaseYear": 2023,
+    "releaseDate": "2023-09",
     "isNew2026": false,
-    "variantType": null,
-    "variantLabel": null
+    "variantType": "official_vn",
+    "variantLabel": "Chính hãng"
   },
   {
     "id": "xperia-10-v",
-    "name": "Sony Xperia 10 VII 8GB 128GB",
+    "name": "Sony Xperia 10 V",
     "brand": "Sony",
-    "badge": null,
+    "badge": "Pin bền, siêu nhẹ",
     "image": "assets/images/phones/sony/sony-xperia-10v.webp",
-    "highlights": [],
-    "variants": [],
+    "highlights": [
+      "~6.1 inch OLED FHD+ (21:9)",
+      "Pin ~5000 mAh, nhẹ ~159 g"
+    ],
+    "variants": [
+      {
+        "storage": "128 GB",
+        "price": null,
+        "oldPrice": null,
+        "discount": ""
+      }
+    ],
     "specs": {
-      "battery": "5.000 mAh"
+      "config": {
+        "os": "Android 13 (có thể nâng cấp)",
+        "chipset": "~Snapdragon 695 5G",
+        "cpu": "đang cập nhật!",
+        "gpu": "đang cập nhật!",
+        "ram": "~6 GB / 8 GB",
+        "storage": "128 GB",
+        "availableStorage": "đang cập nhật!",
+        "externalMemory": "microSDXC"
+      },
+      "cameraDisplay": {
+        "screenSize": "~6.1 inches",
+        "displayTech": "OLED FHD+ 60 Hz (21:9)",
+        "resolution": "đang cập nhật!",
+        "glassProtection": "đang cập nhật!",
+        "rearCamera": "48 MP + 8 MP góc rộng + 8 MP tele 2x",
+        "rearVideo": "đang cập nhật!",
+        "frontCamera": "8 MP",
+        "frontVideo": "đang cập nhật!"
+      },
+      "battery": {
+        "capacity": "~5000 mAh",
+        "chargingPort": "đang cập nhật!",
+        "chargingTech": "đang cập nhật!"
+      },
+      "features": {
+        "sensors": "đang cập nhật!",
+        "security": "đang cập nhật!",
+        "waterDust": "IP65/IP68",
+        "audio": "Loa stereo, jack 3.5 mm",
+        "special": "đang cập nhật!"
+      },
+      "connectivity": {
+        "network": "5G",
+        "sim": "đang cập nhật!",
+        "wifi": "đang cập nhật!",
+        "bluetooth": "đang cập nhật!",
+        "gps": "đang cập nhật!",
+        "other": "đang cập nhật!"
+      },
+      "design": {
+        "dimensions": "đang cập nhật!",
+        "weight": "~159 g",
+        "materials": "đang cập nhật!",
+        "releaseDate": "05/2023",
+        "variantNote": "Thông số tham khảo, đang đối chiếu CellphoneS"
+      }
     },
     "colors": [],
     "rating": null,
-    "sold": null,
-    "specsSource": [],
-    "specsUpdatedAt": null,
-    "canonicalKey": null,
-    "canonicalSource": null,
-    "releaseYear": null,
-    "releaseDate": null,
+    "sold": "",
+    "specsSource": [
+      "https://cellphones.com.vn/mobile/sony.html"
+    ],
+    "specsUpdatedAt": "2026-12-22",
+    "canonicalKey": "sony-sony-xperia-10-v-5g-vn",
+    "canonicalSource": "",
+    "releaseYear": 2023,
+    "releaseDate": "2023-05",
     "isNew2026": false,
-    "variantType": null,
-    "variantLabel": null
+    "variantType": "official_vn",
+    "variantLabel": "Chính hãng"
   },
   {
     "id": "xperia-x-compact",
     "name": "Sony Xperia X Compact",
     "brand": "Sony",
-    "badge": null,
+    "badge": "Đời cổ 2016",
     "image": "assets/images/phones/sony/sony-xperia-x-compact_2_.webp",
-    "highlights": [],
-    "variants": [],
+    "highlights": [
+      "~4.6 inch HD nhỏ gọn",
+      "Camera sau 23 MP"
+    ],
+    "variants": [
+      {
+        "storage": "32 GB",
+        "price": null,
+        "oldPrice": null,
+        "discount": ""
+      }
+    ],
     "specs": {
-      "battery": "~2.700 mAh"
+      "config": {
+        "os": "Android",
+        "chipset": "Snapdragon 650",
+        "cpu": "đang cập nhật!",
+        "gpu": "Adreno 510",
+        "ram": "3 GB",
+        "storage": "32 GB",
+        "availableStorage": "đang cập nhật!",
+        "externalMemory": "microSDXC"
+      },
+      "cameraDisplay": {
+        "screenSize": "4.6 inches",
+        "displayTech": "IPS LCD HD",
+        "resolution": "720 x 1280 pixels",
+        "glassProtection": "đang cập nhật!",
+        "rearCamera": "Camera góc rộng: 23 MP, f/2.0, 24mm, 1/2.3\", PDAF",
+        "rearVideo": "1080p@30fps, 1080p@60fps",
+        "frontCamera": "5 MP",
+        "frontVideo": "đang cập nhật!"
+      },
+      "battery": {
+        "capacity": "2700 mAh",
+        "chargingPort": "USB Type-C",
+        "chargingTech": "Sạc nhanh 18W"
+      },
+      "features": {
+        "sensors": "Cảm biến gia tốc, Cảm biến tiệm cận, Cảm biến ánh sáng, La bàn, Con quay hồi chuyển, Cảm biến áp kế",
+        "security": "Cảm biến vân tay cạnh bên",
+        "waterDust": "đang cập nhật!",
+        "audio": "Loa âm thanh nổi",
+        "special": "đang cập nhật!"
+      },
+      "connectivity": {
+        "network": "4G",
+        "sim": "Nano-SIM",
+        "wifi": "802.11 a/b/g/n/ac",
+        "bluetooth": "v4.2, A2DP, aptX, LE",
+        "gps": "GPS, GLONASS/ BDS",
+        "other": "đang cập nhật!"
+      },
+      "design": {
+        "dimensions": "129 x 65 x 9.5 mm",
+        "weight": "đang cập nhật!",
+        "materials": "đang cập nhật!",
+        "releaseDate": "09/2016",
+        "variantNote": "Chính hãng"
+      }
     },
     "colors": [],
     "rating": null,
-    "sold": null,
+    "sold": "",
     "specsSource": [],
-    "specsUpdatedAt": null,
-    "canonicalKey": null,
-    "canonicalSource": null,
-    "releaseYear": null,
-    "releaseDate": null,
+    "specsUpdatedAt": "2026-12-22",
+    "canonicalKey": "sony-sony-xperia-x-compact-vn",
+    "canonicalSource": "",
+    "releaseYear": 2016,
+    "releaseDate": "2016-09",
     "isNew2026": false,
-    "variantType": null,
-    "variantLabel": null
+    "variantType": "official_vn",
+    "variantLabel": "Tham khảo"
   }
 ]
