@@ -1,0 +1,328 @@
+/* ==========================================================================
+   WEB-TT (Thanh Wind) — Compact PWA Banner + Dual QR Codes in Footer
+   - Chuyen 2 ma QR (thu nho nhe) xuong khoang trang o giua Footer
+   - Thu gon the "Tai ung dung Thanh Wind" phia tren cho thoang & can doi
+   - Toi uu cho Desktop, Tablet, Mobile & che do App PWA (standalone)
+   ========================================================================== */
+
+/* 1. The "Tai ung dung Thanh Wind" phia tren: thu gon thanh thanh ngang gon gang */
+.tw-pwa-slim {
+  padding: 16px 24px !important;
+  margin-bottom: 16px !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px 20px !important;
+  grid-template-columns: 1fr !important;
+  min-height: 0 !important;
+}
+
+.tw-pwa-slim .tw-pwa-slim-body {
+  flex: 1 1 100% !important;
+  max-width: 100% !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+}
+
+.tw-pwa-slim .tw-pwa-slim-body p {
+  max-width: 78ch !important;
+  margin-bottom: 0 !important;
+}
+
+.tw-qr-old-holder-hidden,
+.tw-empty-spacer-hidden {
+  display: none !important;
+}
+
+/* 2. Footer 3 cot tren Desktop: THANH WIND | 2 ma QR gon | KET NOI */
+.tw-footer-main-3col {
+  display: grid !important;
+  grid-template-columns: minmax(210px, 1fr) auto minmax(230px, 1fr) !important;
+  align-items: center !important;
+  gap: 20px 28px !important;
+}
+
+.tw-footer-main-3col > .tw-footer-bottom-span {
+  grid-column: 1 / -1 !important;
+  width: 100% !important;
+  order: 99 !important;
+}
+
+/* Giam khoang trang thua tren/duoi Footer chua cum QR */
+footer.tw-footer-compact {
+  padding-top: 24px !important;
+  padding-bottom: max(18px, env(safe-area-inset-bottom)) !important;
+}
+
+/* 3. Cum 2 ma QR thu nho nhe o giua Footer */
+.tw-footer-qr-slot {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  justify-self: center !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+}
+
+.tw-qr-compact-group {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: stretch !important;
+  justify-content: center !important;
+  gap: 12px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  width: auto !important;
+  max-width: 100% !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.tw-qr-compact-card {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 6px !important;
+  width: 128px !important;
+  min-width: 122px !important;
+  max-width: 140px !important;
+  padding: 10px 8px 9px !important;
+  margin: 0 !important;
+  border-radius: 16px !important;
+  background: rgba(255, 255, 255, 0.96) !important;
+  border: 1px solid rgba(15, 23, 42, 0.08) !important;
+  box-shadow: 0 6px 18px -10px rgba(15, 23, 42, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+  text-align: center !important;
+  box-sizing: border-box !important;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tw-qr-compact-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px -12px rgba(15, 23, 42, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+  }
+}
+
+/* Vung chua anh ma QR: luon giu nen trang sac net de camera quet nhay */
+.tw-qr-compact-card .tw-qr-media-box {
+  width: 84px !important;
+  height: 84px !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  padding: 4px !important;
+  margin: 0 auto !important;
+  border-radius: 10px !important;
+  background: #ffffff !important;
+  border: 1px solid rgba(15, 23, 42, 0.06) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+}
+
+.tw-qr-compact-card .tw-qr-media {
+  width: 82px !important;
+  height: 82px !important;
+  max-width: 82px !important;
+  max-height: 82px !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  padding: 4px !important;
+  margin: 0 auto !important;
+  border-radius: 8px !important;
+  background: #ffffff !important;
+  object-fit: contain !important;
+  display: block !important;
+  box-sizing: border-box !important;
+  image-rendering: crisp-edges;
+  image-rendering: pixelated;
+}
+
+.tw-qr-compact-card .tw-qr-media-box > .tw-qr-media {
+  width: 74px !important;
+  height: 74px !important;
+  max-width: 74px !important;
+  max-height: 74px !important;
+  padding: 0 !important;
+  border-radius: 4px !important;
+}
+
+/* Nhan Android / iOS & nut pill gon gang trong the QR */
+.tw-qr-compact-card span,
+.tw-qr-compact-card p,
+.tw-qr-compact-card strong,
+.tw-qr-compact-card small {
+  font-size: 12px !important;
+  line-height: 1.25 !important;
+  margin: 0 !important;
+}
+
+.tw-qr-compact-card button,
+.tw-qr-compact-card a {
+  width: 100% !important;
+  min-height: 0 !important;
+  padding: 6px 8px !important;
+  margin: 2px 0 0 !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  border-radius: 999px !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+  touch-action: manipulation !important;
+}
+
+/* Ho tro Dark Mode (neu bat): the QR doi toi nham nhung o anh QR van giu trang tinh */
+body.dark-mode .tw-qr-compact-card,
+[data-theme="dark"] .tw-qr-compact-card {
+  background: rgba(24, 30, 42, 0.94) !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.55) !important;
+  color: #f1f5f9 !important;
+}
+
+body.dark-mode .tw-qr-compact-card .tw-qr-media-box,
+[data-theme="dark"] .tw-qr-compact-card .tw-qr-media-box,
+body.dark-mode .tw-qr-compact-card .tw-qr-media,
+[data-theme="dark"] .tw-qr-compact-card .tw-qr-media {
+  background: #ffffff !important;
+}
+
+/* 4. Tablet (641px - 980px): Hang tren 2 cot, hang duoi 2 QR can giua */
+@media (max-width: 980px) and (min-width: 641px) {
+  .tw-footer-main-3col {
+    grid-template-columns: 1fr 1fr !important;
+    align-items: start !important;
+    gap: 18px 24px !important;
+  }
+
+  .tw-footer-qr-slot {
+    grid-column: 1 / -1 !important;
+    order: 3 !important;
+    padding-top: 4px !important;
+  }
+}
+
+/* 5. Dien thoai (<= 640px): Xep doc gon gang, 2 QR nam ngang canh nhau khong tran */
+@media (max-width: 640px) {
+  .tw-pwa-slim {
+    padding: 14px 16px !important;
+    margin-bottom: 12px !important;
+    border-radius: 18px !important;
+  }
+
+  footer.tw-footer-compact {
+    padding-top: 18px !important;
+    padding-bottom: max(20px, env(safe-area-inset-bottom)) !important;
+  }
+
+  .tw-footer-main-3col {
+    grid-template-columns: 1fr !important;
+    gap: 18px !important;
+    text-align: center !important;
+  }
+
+  .tw-footer-main-3col .tw-footer-left-col,
+  .tw-footer-main-3col .tw-footer-right-col {
+    align-items: center !important;
+    text-align: center !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  .tw-footer-qr-slot {
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+    padding: 4px 0 !important;
+  }
+
+  .tw-qr-compact-group {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+    width: 100% !important;
+    max-width: 284px !important;
+    margin: 0 auto !important;
+  }
+
+  .tw-qr-compact-card {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    padding: 9px 7px 8px !important;
+    border-radius: 15px !important;
+  }
+
+  .tw-qr-compact-card .tw-qr-media-box {
+    width: 78px !important;
+    height: 78px !important;
+    padding: 3px !important;
+  }
+
+  .tw-qr-compact-card .tw-qr-media {
+    width: 78px !important;
+    height: 78px !important;
+    max-width: 78px !important;
+    max-height: 78px !important;
+    padding: 3px !important;
+  }
+
+  .tw-qr-compact-card .tw-qr-media-box > .tw-qr-media {
+    width: 70px !important;
+    height: 70px !important;
+    max-width: 70px !important;
+    max-height: 70px !important;
+    padding: 0 !important;
+  }
+
+  .tw-qr-compact-card button,
+  .tw-qr-compact-card a {
+    font-size: 10.5px !important;
+    padding: 6px 5px !important;
+  }
+}
+
+/* Man hinh dien thoai rat nho (<= 360px) */
+@media (max-width: 360px) {
+  .tw-qr-compact-group {
+    max-width: 256px !important;
+    gap: 8px !important;
+  }
+
+  .tw-qr-compact-card .tw-qr-media-box,
+  .tw-qr-compact-card .tw-qr-media {
+    width: 70px !important;
+    height: 70px !important;
+    max-width: 70px !important;
+    max-height: 70px !important;
+  }
+
+  .tw-qr-compact-card .tw-qr-media-box > .tw-qr-media {
+    width: 62px !important;
+    height: 62px !important;
+    max-width: 62px !important;
+    max-height: 62px !important;
+  }
+}
+
+/* 6. Che do App da cai dat (PWA standalone): tiet kiem khoang doc & safe-area */
+@media (display-mode: standalone) {
+  .tw-pwa-slim {
+    padding: 12px 16px !important;
+  }
+
+  footer.tw-footer-compact {
+    padding-bottom: max(22px, env(safe-area-inset-bottom)) !important;
+  }
+}
