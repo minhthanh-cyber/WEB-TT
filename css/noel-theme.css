@@ -1,0 +1,233 @@
+/* === WEB-TT HOMEPAGE NOEL BACKGROUND & ULTRA-LIGHT VERTICAL SNOW === */
+:root {
+  --tw-noel-veil: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.24) 0%,
+    rgba(248, 250, 252, 0.16) 52%,
+    rgba(241, 245, 249, 0.28) 100%
+  );
+  --tw-noel-snow-opacity: 0.92;
+}
+
+/* Ẩn tuyết rơi cũ & ông già Noel/xe tuần lộc chạy ngang (KHÔNG chạm logo, mũ Noel, cây thông) */
+#xmas-snow-canvas,
+#xmas-snow-ground,
+#webtt-santa-flyer {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  animation: none !important;
+  pointer-events: none !important;
+}
+.tw-old-noel-hidden {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  animation: none !important;
+  transition: none !important;
+  pointer-events: none !important;
+}
+
+/* Phông nền chỉ hiển thị khi ở Trang chủ */
+html[data-tw-noel-home="1"],
+html[data-tw-route="home"] {
+  background-color: #e8f1fb;
+}
+
+html[data-tw-noel-home="1"] body,
+html[data-tw-route="home"] body,
+html[data-tw-noel-home="1"] main,
+html[data-tw-route="home"] main,
+html[data-tw-noel-home="1"] #app,
+html[data-tw-route="home"] #app,
+html[data-tw-noel-home="1"] #home,
+html[data-tw-route="home"] #home,
+html[data-tw-noel-home="1"] #trang-chu,
+html[data-tw-route="home"] #trang-chu,
+html[data-tw-noel-home="1"] .home-page,
+html[data-tw-route="home"] .home-page,
+html[data-tw-noel-home="1"] .home-wrapper,
+html[data-tw-route="home"] .home-wrapper,
+html[data-tw-noel-home="1"] [data-page="home"],
+html[data-tw-route="home"] [data-page="home"] {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* Lớp ảnh nền cố định (thay background-attachment: fixed để mượt tuyệt đối trên iOS/Android) */
+#tw-noel-bg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  display: none;
+  contain: strict;
+}
+
+html[data-tw-noel-home="1"] #tw-noel-bg,
+html[data-tw-route="home"] #tw-noel-bg {
+  display: block;
+}
+
+#tw-noel-bg-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center center;
+  transform: translate3d(0, 0, 0);
+  -webkit-transform: translate3d(0, 0, 0);
+  user-select: none;
+  -webkit-user-select: none;
+  pointer-events: none;
+}
+
+#tw-noel-bg-veil {
+  position: absolute;
+  inset: 0;
+  background: var(--tw-noel-veil);
+  pointer-events: none;
+}
+
+/* Tuyết rơi nhẹ nhàng từ trên xuống - chạy 100% trên GPU compositor, không JS loop */
+#tw-noel-snow {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 12;
+  overflow: hidden;
+  pointer-events: none;
+  display: none;
+  contain: strict;
+  opacity: var(--tw-noel-snow-opacity);
+}
+
+html[data-tw-noel-home="1"] #tw-noel-snow,
+html[data-tw-route="home"] #tw-noel-snow {
+  display: block;
+}
+
+.tw-snow-layer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  width: 100%;
+  background-repeat: repeat;
+  pointer-events: none;
+  transform: translate3d(0, 0, 0);
+  -webkit-transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Lớp 1: tuyết xa nhỏ, rơi chậm (24s/chu kỳ 300px) */
+.tw-snow-l1 {
+  top: -300px;
+  height: calc(100% + 300px);
+  background-size: 260px 300px;
+  background-image:
+    radial-gradient(circle at 24px 36px, rgba(255, 255, 255, 0.78) 0px, rgba(255, 255, 255, 0.78) 1.2px, rgba(255, 255, 255, 0) 2.4px),
+    radial-gradient(circle at 88px 18px, rgba(255, 255, 255, 0.72) 0px, rgba(255, 255, 255, 0.72) 1.0px, rgba(255, 255, 255, 0) 2.2px),
+    radial-gradient(circle at 156px 74px, rgba(255, 255, 255, 0.80) 0px, rgba(255, 255, 255, 0.80) 1.3px, rgba(255, 255, 255, 0) 2.5px),
+    radial-gradient(circle at 220px 30px, rgba(255, 255, 255, 0.70) 0px, rgba(255, 255, 255, 0.70) 1.0px, rgba(255, 255, 255, 0) 2.1px),
+    radial-gradient(circle at 48px 142px, rgba(255, 255, 255, 0.76) 0px, rgba(255, 255, 255, 0.76) 1.2px, rgba(255, 255, 255, 0) 2.3px),
+    radial-gradient(circle at 122px 118px, rgba(255, 255, 255, 0.68) 0px, rgba(255, 255, 255, 0.68) 1.1px, rgba(255, 255, 255, 0) 2.2px),
+    radial-gradient(circle at 198px 162px, rgba(255, 255, 255, 0.82) 0px, rgba(255, 255, 255, 0.82) 1.2px, rgba(255, 255, 255, 0) 2.4px),
+    radial-gradient(circle at 240px 110px, rgba(255, 255, 255, 0.65) 0px, rgba(255, 255, 255, 0.65) 1.0px, rgba(255, 255, 255, 0) 2.0px),
+    radial-gradient(circle at 30px 248px, rgba(255, 255, 255, 0.78) 0px, rgba(255, 255, 255, 0.78) 1.2px, rgba(255, 255, 255, 0) 2.4px),
+    radial-gradient(circle at 108px 214px, rgba(255, 255, 255, 0.74) 0px, rgba(255, 255, 255, 0.74) 1.1px, rgba(255, 255, 255, 0) 2.2px),
+    radial-gradient(circle at 176px 268px, rgba(255, 255, 255, 0.80) 0px, rgba(255, 255, 255, 0.80) 1.3px, rgba(255, 255, 255, 0) 2.5px),
+    radial-gradient(circle at 232px 226px, rgba(255, 255, 255, 0.68) 0px, rgba(255, 255, 255, 0.68) 1.0px, rgba(255, 255, 255, 0) 2.1px);
+  animation: twNoelFall1 24s linear infinite;
+}
+
+/* Lớp 2: tuyết vừa nhẹ nhàng (16.5s/chu kỳ 380px) */
+.tw-snow-l2 {
+  top: -380px;
+  height: calc(100% + 380px);
+  background-size: 340px 380px;
+  background-image:
+    radial-gradient(circle at 36px 52px, rgba(255, 255, 255, 0.88) 0px, rgba(255, 255, 255, 0.88) 1.8px, rgba(255, 255, 255, 0) 3.2px),
+    radial-gradient(circle at 128px 28px, rgba(255, 255, 255, 0.82) 0px, rgba(255, 255, 255, 0.82) 1.5px, rgba(255, 255, 255, 0) 2.9px),
+    radial-gradient(circle at 218px 86px, rgba(255, 255, 255, 0.86) 0px, rgba(255, 255, 255, 0.86) 1.9px, rgba(255, 255, 255, 0) 3.3px),
+    radial-gradient(circle at 304px 44px, rgba(255, 255, 255, 0.80) 0px, rgba(255, 255, 255, 0.80) 1.6px, rgba(255, 255, 255, 0) 3.0px),
+    radial-gradient(circle at 72px 172px, rgba(255, 255, 255, 0.86) 0px, rgba(255, 255, 255, 0.86) 1.7px, rgba(255, 255, 255, 0) 3.1px),
+    radial-gradient(circle at 176px 144px, rgba(255, 255, 255, 0.84) 0px, rgba(255, 255, 255, 0.84) 1.8px, rgba(255, 255, 255, 0) 3.2px),
+    radial-gradient(circle at 278px 196px, rgba(255, 255, 255, 0.88) 0px, rgba(255, 255, 255, 0.88) 1.9px, rgba(255, 255, 255, 0) 3.4px),
+    radial-gradient(circle at 42px 292px, rgba(255, 255, 255, 0.82) 0px, rgba(255, 255, 255, 0.82) 1.6px, rgba(255, 255, 255, 0) 3.0px),
+    radial-gradient(circle at 146px 260px, rgba(255, 255, 255, 0.86) 0px, rgba(255, 255, 255, 0.86) 1.8px, rgba(255, 255, 255, 0) 3.2px),
+    radial-gradient(circle at 244px 316px, rgba(255, 255, 255, 0.84) 0px, rgba(255, 255, 255, 0.84) 1.7px, rgba(255, 255, 255, 0) 3.1px),
+    radial-gradient(circle at 312px 286px, rgba(255, 255, 255, 0.80) 0px, rgba(255, 255, 255, 0.80) 1.5px, rgba(255, 255, 255, 0) 2.9px);
+  animation: twNoelFall2 16.5s linear infinite;
+}
+
+/* Lớp 3: tuyết gần thưa hơn (chỉ bật trên desktop để giảm tải RAM/GPU trên điện thoại) */
+.tw-snow-l3 {
+  top: -440px;
+  height: calc(100% + 440px);
+  background-size: 420px 440px;
+  background-image:
+    radial-gradient(circle at 54px 68px, rgba(255, 255, 255, 0.92) 0px, rgba(255, 255, 255, 0.92) 2.2px, rgba(255, 255, 255, 0) 4.0px),
+    radial-gradient(circle at 178px 42px, rgba(255, 255, 255, 0.88) 0px, rgba(255, 255, 255, 0.88) 2.0px, rgba(255, 255, 255, 0) 3.6px),
+    radial-gradient(circle at 314px 104px, rgba(255, 255, 255, 0.90) 0px, rgba(255, 255, 255, 0.90) 2.3px, rgba(255, 255, 255, 0) 4.1px),
+    radial-gradient(circle at 382px 66px, rgba(255, 255, 255, 0.85) 0px, rgba(255, 255, 255, 0.85) 1.9px, rgba(255, 255, 255, 0) 3.5px),
+    radial-gradient(circle at 112px 224px, rgba(255, 255, 255, 0.90) 0px, rgba(255, 255, 255, 0.90) 2.2px, rgba(255, 255, 255, 0) 3.9px),
+    radial-gradient(circle at 246px 198px, rgba(255, 255, 255, 0.88) 0px, rgba(255, 255, 255, 0.88) 2.0px, rgba(255, 255, 255, 0) 3.7px),
+    radial-gradient(circle at 362px 258px, rgba(255, 255, 255, 0.92) 0px, rgba(255, 255, 255, 0.92) 2.3px, rgba(255, 255, 255, 0) 4.2px),
+    radial-gradient(circle at 74px 362px, rgba(255, 255, 255, 0.86) 0px, rgba(255, 255, 255, 0.86) 2.0px, rgba(255, 255, 255, 0) 3.6px),
+    radial-gradient(circle at 206px 334px, rgba(255, 255, 255, 0.90) 0px, rgba(255, 255, 255, 0.90) 2.2px, rgba(255, 255, 255, 0) 4.0px),
+    radial-gradient(circle at 332px 388px, rgba(255, 255, 255, 0.86) 0px, rgba(255, 255, 255, 0.86) 2.0px, rgba(255, 255, 255, 0) 3.6px);
+  animation: twNoelFall3 12.5s linear infinite;
+}
+
+@keyframes twNoelFall1 {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(0, 300px, 0); }
+}
+
+@keyframes twNoelFall2 {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(0, 380px, 0); }
+}
+
+@keyframes twNoelFall3 {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(0, 440px, 0); }
+}
+
+/* Điện thoại: giữ đúng 2 lớp GPU nhẹ để cuộn mượt & không văng app/WebKit */
+@media (max-width: 767px) {
+  .tw-snow-l3 {
+    display: none !important;
+  }
+  .tw-snow-l1 {
+    animation-duration: 28s;
+  }
+  .tw-snow-l2 {
+    animation-duration: 20s;
+    opacity: 0.78;
+  }
+}
+
+/* Máy RAM thấp / chế độ tiết kiệm dữ liệu */
+html.tw-noel-lowmem .tw-snow-l2,
+html.tw-noel-lowmem .tw-snow-l3 {
+  display: none !important;
+}
+
+/* Tạm dừng khi ẩn tab hoặc chuyển app */
+html.tw-app-hidden #tw-noel-snow .tw-snow-layer {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #tw-noel-snow .tw-snow-layer {
+    animation: none !important;
+    transform: none !important;
+  }
+}
