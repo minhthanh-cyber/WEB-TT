@@ -1,12 +1,12 @@
 /* ==========================================================================
-   WEB-TT (Thanh Wind) — Xiaomi-Style Search Overlay Controller
-   - Intercepts click on magnifying glass icon across header (capture phase)
-   - Shows 5 dynamic 2026 Quick Links matching the real catalog
-   - Live search across name, brand, chipset, highlights with keyboard nav
+   WEB-TT (Thanh Wind) — Hardened Xiaomi-Style Search Overlay Controller
+   - Cleans leftover frosted-search classes/nodes/inline blurs automatically
+   - Intercepts search button & legacy header input in capture phase
+   - 5 dynamic 2026 Quick Links + live product search (.webp + price)
    ========================================================================== */
 (function initTwMiSearchOverlay() {
-  if (window.__TW_MI_SEARCH_READY) return;
-  window.__TW_MI_SEARCH_READY = true;
+  if (window.__TW_MI_SEARCH_V2_READY) return;
+  window.__TW_MI_SEARCH_V2_READY = true;
 
   var ACTIVE_BRANDS = {
     Apple: 'apple',
@@ -92,6 +92,34 @@
     return '';
   }
 
+  function scrubOldSearchArtifacts() {
+    var badClassRx = /(frosted[-_]?search|desktop[-_]?header[-_]?search|^(?:is-)?search[-_]?(?:open|active|focused)$|^tw-search-open$)/i;
+    [document.documentElement, document.body].forEach(function (el) {
+      if (!el || !el.classList) return;
+      Array.prototype.slice.call(el.classList).forEach(function (c) {
+        if (badClassRx.test(c)) el.classList.remove(c);
+      });
+      if (el.style && /blur\(/i.test(el.style.filter || '')) {
+        el.style.filter = '';
+        el.style.webkitFilter = '';
+      }
+    });
+
+    var oldNodes = document.querySelectorAll(
+      '#frosted-search-backdrop, #frosted-search-overlay, #frosted-search-panel, ' +
+      '.frosted-search-backdrop, .frosted-search-overlay, .frosted-search-modal, .frosted-search-panel, ' +
+      '.desktop-header-search-backdrop, .desktop-header-search-overlay'
+    );
+    for (var i = 0; i < oldNodes.length; i++) {
+      if (oldNodes[i] && oldNodes[i].parentNode) oldNodes[i].parentNode.removeChild(oldNodes[i]);
+    }
+
+    var oldDrawer = document.getElementById('tw-ax-search-drawer');
+    if (oldDrawer) oldDrawer.classList.remove('is-open');
+    var sugg = document.getElementById('search-suggestions');
+    if (sugg) sugg.classList.add('hidden');
+  }
+
   function getLangPack() {
     var lang = String(document.documentElement.lang || 'vi').toLowerCase();
     if (lang.indexOf('zh') === 0) {
@@ -125,12 +153,10 @@
   }
 
   function getLogoSrc() {
-    var headerImg = document.querySelector('header img');
-    if (headerImg) {
-      var src = headerImg.getAttribute('src') || '';
-      if (src && !/noel|giangsinh|santa/i.test(src) && !/brands\//i.test(src)) {
-        return src;
-      }
+    var candidates = document.querySelectorAll('header .tw-ax-left img, header a[href*="index"] img, header img');
+    for (var i = 0; i < candidates.length; i++) {
+      var src = candidates[i].getAttribute('src') || '';
+      if (src && !/noel|giangsinh|santa|brands\//i.test(src)) return src;
     }
     return 'assets/images/logo.png';
   }
@@ -277,7 +303,6 @@
     if (!item) return;
     closeOverlay();
 
-    // Thu tim card dang co tren trang de mo modal chi tiet goc
     if (item.id) {
       var safeId = String(item.id).replace(/"/g, '');
       var card = document.querySelector('[data-product-id="' + safeId + '"], [data-id="' + safeId + '"]');
@@ -451,9 +476,7 @@
   function syncViewportHeight() {
     if (!isOpen || !bodyEl || !window.visualViewport) return;
     var vh = Math.floor(window.visualViewport.height);
-    if (vh > 220) {
-      bodyEl.style.maxHeight = Math.max(150, vh - 140) + 'px';
-    }
+    if (vh > 220) bodyEl.style.maxHeight = Math.max(150, vh - 140) + 'px';
   }
 
   function ensureDom() {
@@ -551,14 +574,13 @@
   }
 
   function closeOtherPanels() {
+    scrubOldSearchArtifacts();
     var mega = document.getElementById('tw-ax-megamenu');
     var megaBd = document.getElementById('tw-ax-mega-backdrop');
     if (mega) mega.classList.remove('is-open');
     if (megaBd) megaBd.classList.remove('is-open');
     var mPanel = document.getElementById('mobile-menu-panel');
     if (mPanel) mPanel.classList.remove('open', 'active', 'show', 'is-open');
-    var oldDrawer = document.getElementById('tw-ax-search-drawer');
-    if (oldDrawer) oldDrawer.classList.remove('is-open');
   }
 
   function openOverlay() {
@@ -620,7 +642,15 @@
     return false;
   }
 
-  // Bat su kien click o muc window (capture) de thay the hoan toan drawer cu
+  // Chan ca pointerdown/mousedown/click o muc window (capture) de script cu khong kip bat
+  ['pointerdown', 'mousedown'].forEach(function (evName) {
+    window.addEventListener(evName, function (e) {
+      if (!isSearchTrigger(e.target)) return;
+      e.stopPropagation();
+      if (typeof e.stopImmediatePropagation === 'function') e.stopImmediatePropagation();
+    }, true);
+  });
+
   window.addEventListener('click', function (e) {
     if (!isSearchTrigger(e.target)) return;
     e.preventDefault();
@@ -630,11 +660,10 @@
     else openOverlay();
   }, true);
 
-  // Neu trang con o input search cu nam thang trong header, cham vao cung mo overlay sang trong
   window.addEventListener('focusin', function (e) {
     var el = e.target;
     if (!el || el.id === 'tw-mi-search-input') return;
-    if (el.matches && el.matches('header #search-input, header input[type="search"]')) {
+    if (el.matches && el.matches('header #search-input, header input[type="search"], #search-input')) {
       try { el.blur(); } catch (_) {}
       openOverlay();
     }
@@ -645,4 +674,10 @@
       closeOverlay();
     }
   });
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', scrubOldSearchArtifacts);
+  } else {
+    scrubOldSearchArtifacts();
+  }
 })();

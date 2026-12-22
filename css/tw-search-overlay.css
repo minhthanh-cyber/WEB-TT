@@ -1,70 +1,112 @@
 /* ==========================================================================
-   WEB-TT (Thanh Wind) — Xiaomi-Style Minimalist White Search Overlay
-   - Full-width pure white top overlay, left logo, centered outlined input
-   - Below input: "Lien ket nhanh" with 5 clean quick-link rows
-   - Typing switches cleanly to live product results (.webp thumb + price)
+   WEB-TT (Thanh Wind) — Xiaomi-Style White Search Overlay (Hardened)
+   - Solid #FFFFFF full-width top panel (z-index 2147482050)
+   - Completely disables legacy frosted-search / desktop-header-search layers
+   - Never blurs the search bar, logo, Quick Links, or live product results
    ========================================================================== */
 
-/* An ngan keo search cu khi da dung overlay moi */
+/* Triet tieu hoan toan moi popup, backdrop & lop mo cua he thong tim kiem cu */
 .tw-ax-search-drawer,
-.tw-ax-search-backdrop {
+.tw-ax-search-backdrop,
+#frosted-search-backdrop,
+#frosted-search-overlay,
+#frosted-search-panel,
+.frosted-search-backdrop,
+.frosted-search-overlay,
+.frosted-search-modal,
+.frosted-search-panel,
+.desktop-header-search-backdrop,
+.desktop-header-search-overlay,
+#search-suggestions,
+#search-suggestion-panel,
+#search-suggestion-dropdown,
+#search-dropdown,
+#search-backdrop,
+#search-overlay,
+.search-backdrop,
+.search-overlay {
   display: none !important;
   visibility: hidden !important;
   opacity: 0 !important;
   pointer-events: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Go moi hieu ung filter: blur() ma script cu co the gan vao trang khi tim kiem */
+html.frosted-search-open body,
+html.frosted-search-open body > *:not(#tw-mi-search-backdrop):not(#tw-mi-search-overlay),
+body.frosted-search-open > *:not(#tw-mi-search-backdrop):not(#tw-mi-search-overlay),
+body.is-frosted-search > *:not(#tw-mi-search-backdrop):not(#tw-mi-search-overlay),
+body.search-open main,
+body.search-open header,
+body.is-search-open main,
+body.is-search-open header,
+body.tw-search-open main,
+body.tw-search-open header,
+body.desktop-search-open main,
+body.desktop-search-open header {
+  filter: none !important;
+  -webkit-filter: none !important;
 }
 
 body.tw-mi-search-open {
   overflow: hidden !important;
 }
 
+/* Lop phu nhe phia duoi panel trang (KHONG nam de len panel trang hay goi y) */
 #tw-mi-search-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 2147482000;
-  background: rgba(15, 23, 42, 0.22);
-  -webkit-backdrop-filter: blur(4px);
-  backdrop-filter: blur(4px);
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transition: opacity 0.22s ease, visibility 0.22s ease;
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 2147482000 !important;
+  background: rgba(255, 255, 255, 0.62) !important;
+  -webkit-backdrop-filter: blur(6px) !important;
+  backdrop-filter: blur(6px) !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transition: opacity 0.2s ease, visibility 0.2s ease !important;
 }
 
 #tw-mi-search-backdrop.is-open {
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
 }
 
+/* Panel trang tinh kieu Xiaomi nam rieng o tang cao nhat, sac net tuyet doi */
 #tw-mi-search-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 2147482010;
-  background: #ffffff;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
-  box-shadow: 0 24px 60px -24px rgba(15, 23, 42, 0.18);
-  padding: 20px 28px 42px;
-  box-sizing: border-box;
-  opacity: 0;
-  visibility: hidden;
-  transform: translate3d(0, -12px, 0);
-  pointer-events: none;
-  transition: opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-              transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
-              visibility 0.22s ease;
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  z-index: 2147482050 !important;
+  background: #ffffff !important;
+  background-image: none !important;
+  filter: none !important;
+  -webkit-filter: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06) !important;
+  box-shadow: 0 24px 60px -24px rgba(15, 23, 42, 0.16) !important;
+  padding: 20px 28px 40px !important;
+  box-sizing: border-box !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  transform: translate3d(0, -10px, 0) !important;
+  pointer-events: none !important;
+  transition: opacity 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+              visibility 0.2s ease !important;
 }
 
 #tw-mi-search-overlay.is-open {
-  opacity: 1;
-  visibility: visible;
-  transform: translate3d(0, 0, 0);
-  pointer-events: auto;
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: translate3d(0, 0, 0) !important;
+  pointer-events: auto !important;
 }
 
-/* Luoi 3 cot tren may tinh: Logo trai | Input + Lien ket nhanh giua | Dong X phai */
 .tw-mi-search-shell {
   max-width: 1400px;
   margin: 0 auto;
@@ -121,7 +163,6 @@ body.tw-mi-search-open {
   color: #1d1d1f;
 }
 
-/* Thanh nhap tim kiem trung tam (vien manh bo nhe giong Xiaomi) */
 .tw-mi-search-bar {
   grid-area: bar;
   position: relative;
@@ -161,6 +202,7 @@ body.tw-mi-search-open {
   box-shadow: none !important;
   background: transparent !important;
   color: #1d1d1f !important;
+  -webkit-text-fill-color: #1d1d1f !important;
   font-family: var(--tw-font-sans, 'Google Sans Flex', -apple-system, BlinkMacSystemFont, sans-serif);
   font-size: 15px;
   font-weight: 400;
@@ -197,7 +239,6 @@ body.tw-mi-search-open {
   cursor: pointer;
   flex-shrink: 0;
   margin-left: 8px;
-  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 .tw-mi-search-clear.is-visible {
@@ -209,7 +250,6 @@ body.tw-mi-search-open {
   color: #0f172a;
 }
 
-/* Khu vuc ben duoi thanh tim kiem: Lien ket nhanh & ket qua truc tiep */
 .tw-mi-search-body {
   grid-area: body;
   width: 100%;
@@ -259,7 +299,7 @@ body.tw-mi-search-open {
   gap: 12px;
   box-sizing: border-box;
   touch-action: manipulation;
-  transition: background-color 0.14s ease, color 0.14s ease, transform 0.14s ease;
+  transition: background-color 0.14s ease, color 0.14s ease;
 }
 
 .tw-mi-quick-item:hover,
@@ -282,7 +322,6 @@ body.tw-mi-search-open {
   transform: translateX(2px);
 }
 
-/* Ket qua tim kiem truc tiep */
 .tw-mi-result-list {
   list-style: none;
   margin: 0;
@@ -383,7 +422,6 @@ body.tw-mi-search-open {
   font-weight: 600;
   cursor: pointer;
   text-align: center;
-  transition: background-color 0.14s ease;
 }
 
 .tw-mi-view-all:hover {
@@ -396,11 +434,10 @@ body.tw-mi-search-open {
   color: #6e6e73;
 }
 
-/* Responsive dien thoai (<= 768px) */
 @media (max-width: 768px) {
   #tw-mi-search-overlay {
-    padding: 12px 14px 24px;
-    border-radius: 0 0 18px 18px;
+    padding: 12px 14px 24px !important;
+    border-radius: 0 0 18px 18px !important;
   }
 
   .tw-mi-search-shell {
@@ -413,51 +450,15 @@ body.tw-mi-search-open {
     row-gap: 12px;
   }
 
-  .tw-mi-search-logo {
-    height: 36px;
-  }
-
-  .tw-mi-search-logo img {
-    height: 26px;
-  }
-
-  .tw-mi-search-close {
-    width: 34px;
-    height: 34px;
-    font-size: 22px;
-  }
-
-  .tw-mi-search-bar {
-    height: 44px;
-    border-radius: 10px;
-    padding: 0 10px 0 13px;
-  }
-
-  #tw-mi-search-input {
-    font-size: 16px !important;
-  }
-
-  .tw-mi-search-body {
-    padding-top: 8px;
-    max-height: calc(100dvh - 150px);
-  }
-
-  .tw-mi-search-heading {
-    margin: 2px 0 8px 4px;
-    font-size: 14px;
-  }
-
-  .tw-mi-quick-item {
-    width: calc(100% - 8px);
-    margin: 0 0 0 8px;
-    padding: 10px 10px;
-    font-size: 14.5px;
-    min-height: 40px;
-  }
-
-  .tw-mi-result-price {
-    font-size: 12px;
-  }
+  .tw-mi-search-logo { height: 36px; }
+  .tw-mi-search-logo img { height: 26px; }
+  .tw-mi-search-close { width: 34px; height: 34px; font-size: 22px; }
+  .tw-mi-search-bar { height: 44px; padding: 0 10px 0 13px; }
+  #tw-mi-search-input { font-size: 16px !important; }
+  .tw-mi-search-body { padding-top: 8px; max-height: calc(100dvh - 150px); }
+  .tw-mi-search-heading { margin: 2px 0 8px 4px; font-size: 14px; }
+  .tw-mi-quick-item { width: calc(100% - 8px); margin: 0 0 0 8px; padding: 10px; font-size: 14.5px; min-height: 40px; }
+  .tw-mi-result-price { font-size: 12px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
