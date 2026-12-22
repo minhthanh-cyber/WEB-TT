@@ -1,0 +1,232 @@
+/* === WEB-TT MOBILE UX, 1-TIME NOTICES & BOTTOM-NAV STABILITY === */
+:root {
+  --tw-ux-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+}
+
+/* Chặn lặp chính sách cookie ngay từ frame đầu ở mọi trang ngoài trang chủ hoặc khi đã xem */
+html[data-tw-cookie-hide="1"]:not([data-tw-cookie-force="1"]) .tw-cookie-suppressed {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* Chặn lặp popup tham khảo trên trang Điện thoại */
+html[data-tw-phone-notice-done="1"]:not([data-tw-phone-force="1"]) .tw-phone-notice-suppressed {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+html[data-tw-cookie-hide="1"]:not([data-tw-cookie-force="1"]) #webtt-cookie-modal,
+html[data-tw-cookie-hide="1"]:not([data-tw-cookie-force="1"]) .cookie-banner,
+html[data-tw-cookie-hide="1"]:not([data-tw-cookie-force="1"]) .cookie-banner-inner,
+html[data-tw-cookie-hide="1"]:not([data-tw-cookie-force="1"]) .cookie-banner-copy,
+html[data-tw-cookie-hide="1"]:not([data-tw-cookie-force="1"]) .cookie-banner-actions,
+html[data-tw-cookie-hide="1"]:not([data-tw-cookie-force="1"]) .cookie-modal-backdrop,
+html[data-tw-cookie-hide="1"]:not([data-tw-cookie-force="1"]) .cookie-modal-open,
+html[data-tw-cookie-hide="1"]:not([data-tw-cookie-force="1"]) .cookie-modal,
+html[data-tw-cookie-hide="1"]:not([data-tw-cookie-force="1"]) .cookie-modal-heading,
+html[data-tw-cookie-hide="1"]:not([data-tw-cookie-force="1"]) .cookie-modal-description,
+html[data-tw-cookie-hide="1"]:not([data-tw-cookie-force="1"]) .cookie-modal-actions {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+/* runtime phone notice hide active */
+
+/* Thanh tiến trình mảnh khi chuyển sang trang/thư mục HTML khác */
+#tw-nav-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2.5px;
+  z-index: 99999;
+  pointer-events: none;
+  background: linear-gradient(90deg, #3b82f6 0%, #2563eb 60%, #60a5fa 100%);
+  transform: scaleX(0);
+  transform-origin: left center;
+  opacity: 0;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+}
+
+#tw-nav-progress.active {
+  opacity: 1;
+  transform: scaleX(0.72);
+}
+
+#tw-nav-progress.done {
+  opacity: 0;
+  transform: scaleX(1);
+}
+
+/* Modal thông báo tham khảo (Frosted Glass light mode) - chỉ hiện 1 lần trên trang Điện thoại */
+.tw-phone-notice-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 99972;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(15, 23, 42, 0.24);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+.tw-phone-notice-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.tw-phone-notice-card {
+  position: relative;
+  width: min(390px, calc(100vw - 28px));
+  padding: 22px 20px 18px;
+  border-radius: 26px;
+  background-color: rgba(255, 255, 255, 0.92);
+  background-image: var(--tw-ux-grain), linear-gradient(165deg, rgba(255, 255, 255, 0.96) 0%, rgba(243, 247, 252, 0.9) 100%);
+  background-size: 160px 160px, 100% 100%;
+  backdrop-filter: blur(26px) saturate(165%);
+  -webkit-backdrop-filter: blur(26px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.96);
+  box-shadow: 0 24px 56px rgba(15, 23, 42, 0.18), 0 4px 14px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 1);
+  box-sizing: border-box;
+  transform: translateY(10px) scale(0.98);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tw-phone-notice-backdrop.open .tw-phone-notice-card {
+  transform: translateY(0) scale(1);
+}
+
+.tw-phone-notice-x {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 9999px;
+  background: rgba(15, 23, 42, 0.06);
+  color: #475569;
+  font-size: 18px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.tw-phone-notice-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  background: rgba(37, 99, 235, 0.09);
+  color: #1d4ed8;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.tw-phone-notice-title {
+  margin: 0 30px 6px 0;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #0f172a;
+}
+
+.tw-phone-notice-text {
+  margin: 0 0 16px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #475569;
+}
+
+.tw-phone-notice-btn {
+  width: 100%;
+  height: 42px;
+  border: none;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(37, 99, 235, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  touch-action: manipulation;
+  transition: transform 0.14s ease, opacity 0.14s ease;
+}
+
+.tw-phone-notice-btn:active {
+  transform: scale(0.98);
+}
+
+/* Tối ưu cảm ứng & ổn định thanh điều hướng đáy */
+header a,
+header button,
+nav a,
+nav button,
+.bottom-nav a,
+.bottom-nav button,
+.mobile-bottom-nav a,
+.mobile-bottom-nav button,
+[class*="bottom-nav"] a,
+[class*="bottom-nav"] button,
+[class*="tab-bar"] a,
+[class*="tab-bar"] button,
+[class*="tabbar"] a,
+[class*="tabbar"] button {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Giảm tải GPU trên điện thoại: giữ Frosted blur sắc nét trên thanh cố định/modal,
+   dùng bề mặt kính mờ nhẹ cho card cuộn để tránh lag/treo khi chuyển tab & cuộn 200 máy */
+@media (max-width: 767px) {
+  .bottom-nav,
+  .mobile-bottom-nav,
+  [class*="bottom-nav"],
+  [class*="tabbar"],
+  [class*="tab-bar"] {
+    transform: translate3d(0, 0, 0);
+    -webkit-transform: translate3d(0, 0, 0);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    overscroll-behavior: contain;
+  }
+
+  html[data-glass-mode="frosted"] body .glass-card:not(.tw-fs-pill):not(.tw-fs-popup):not(.bottom-nav):not(.mobile-bottom-nav):not([class*="bottom-nav"]):not(header):not(nav):not(.modal-content):not(.modal-dialog):not(.product-modal):not(.spec-modal):not(.tw-auth-dialog):not(.tw-phone-notice-card):not(.tw-pwa-popup),
+  html[data-glass-mode="frosted"] body .liquid-glass:not(.tw-fs-pill):not(.tw-fs-popup):not(.bottom-nav):not(.mobile-bottom-nav):not([class*="bottom-nav"]):not([class*="tab-bar"]):not([class*="tabbar"]):not(header):not(nav):not([role="banner"]):not([role="navigation"]):not([role="tablist"]):not(.modal-content):not(.modal-dialog):not(.product-modal):not(.spec-modal):not(.tw-auth-dialog):not(.tw-phone-notice-card):not(.tw-pwa-popup),
+  html[data-glass-mode="frosted"] body .product-card,
+  html[data-glass-mode="frosted"] body .phone-card {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background-color: rgba(255, 255, 255, 0.9) !important;
+    contain: layout style;
+  }
+
+  html {
+    overscroll-behavior-y: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tw-phone-notice-backdrop,
+  .tw-phone-notice-card,
+  #tw-nav-progress {
+    transition: none !important;
+  }
+}

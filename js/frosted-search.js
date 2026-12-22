@@ -346,7 +346,10 @@
     }
   }
 
+  let twRefractionDone = false;
   function neutralizeRefraction() {
+    if (twRefractionDone) return;
+    twRefractionDone = true;
     document.querySelectorAll('feDisplacementMap').forEach((el) => {
       if (el.getAttribute('scale') !== '0') el.setAttribute('scale', '0');
     });
@@ -1134,20 +1137,16 @@
       if (isMutatingSelf) return;
       const relevant = muts.some((m) => {
         const t = m.target;
-        if (t && t.closest && (t.closest('.tw-fs-popup') || t.closest('.tw-fs-mobile-scrim'))) return false;
+        if (!m.addedNodes || !m.addedNodes.length) return false;
+        if (t && t.closest && (t.closest('.tw-fs-popup') || t.closest('.tw-fs-mobile-scrim') || t.closest('#tw-phone-notice-backdrop') || t.closest('#tw-nav-progress') || t.closest('.tw-cookie-suppressed'))) return false;
         return true;
       });
       if (!relevant) return;
       clearTimeout(scanTimer);
-      scanTimer = setTimeout(scanAndEnhance, 90);
+      scanTimer = setTimeout(scanAndEnhance, 220);
     });
     if (document.body) {
-      obs.observe(document.body, {
-        childList: true,
-        subtree: true,
-        attributes: true,
-        attributeFilter: ['class', 'style', 'hidden', 'aria-hidden']
-      });
+      obs.observe(document.body, { childList: true, subtree: true });
     }
   }
 

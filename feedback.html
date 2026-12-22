@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="vi">
   <head>
+  <script id="tw-ux-head-guard">(function(){try{var p=(location.pathname||'/').toLowerCase().replace(/\/+$/,'')||'/';var h=(location.hash||'').toLowerCase().trim();var home=(p==='/'||p.slice(-11)==='/index.html')&&(h===''||h==='#'||h==='#trang-chu'||h==='#home'||h==='#top');var phones=/^#(?:dien-thoai|phones?)(?:$|[/?#&=-])/i.test(h)||/\/(?:dien-thoai|phones)(?:\/index\.html|\.html)?$/i.test(p);document.documentElement.setAttribute('data-tw-route',home?'home':(phones?'phones':'other'));var cDone=localStorage.getItem('webtt_cookie_policy_seen_v1')==='1';var cSess=sessionStorage.getItem('webtt_cookie_home_shown_v1')==='1';if(!home||cDone||cSess)document.documentElement.setAttribute('data-tw-cookie-hide','1');if(localStorage.getItem('webtt_phone_notice_seen_v1')==='1')document.documentElement.setAttribute('data-tw-phone-notice-done','1');}catch(e){}})();</script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="color-scheme" content="light" />
@@ -16,6 +17,7 @@
   <meta name="apple-mobile-web-app-title" content="Thanh Wind" />
   <link rel="apple-touch-icon" href="./assets/icons/icon-192.png" />
   <link rel="stylesheet" href="./css/pwa-app.css?v=1" />
+  <link rel="stylesheet" href="./css/mobile-ux-stability.css?v=1" />
 </head>
   <body class="tws-body">
     <header class="tws-header">
@@ -229,7 +231,7 @@
         init();
       })();
     </script>
-    <script src="./js/frosted-search.js?v=5" defer></script>
+    <script src="./js/frosted-search.js?v=6" defer></script>
 <!-- TW-APP-QR-START -->
 <section id="tw-app-qr-section" class="tw-app-qr-section" aria-label="Tải ứng dụng Thanh Wind">
   <div class="tw-app-qr-card">
@@ -261,5 +263,6 @@
 </section>
 <!-- TW-APP-QR-END -->
   <script src="./js/pwa-app.js?v=1" defer></script>
+  <script src="./js/mobile-ux-stability.js?v=1" defer></script>
 </body>
 </html>
