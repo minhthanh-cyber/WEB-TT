@@ -37,9 +37,16 @@ window.WEBTT_DB_SCHEMA = {"profiles":{"pk":"id","role":"role","pwUpdatedAt":null
     catch { return null; }
   }
 
-  function saveSession(s) {
-    if (!s) localStorage.removeItem(SESSION_KEY);
-    else localStorage.setItem(SESSION_KEY, JSON.stringify(s));
+  let authDirtyWithoutClient = false;
+
+  function saveSession(s, rawData) {
+    if (!s) {
+      if (window.WebTTAuthSync?.clearAll) window.WebTTAuthSync.clearAll();
+      else localStorage.removeItem(SESSION_KEY);
+    } else {
+      localStorage.setItem(SESSION_KEY, JSON.stringify(s));
+      if (window.WebTTAuthSync?.writeFromModal) window.WebTTAuthSync.writeFromModal(s, rawData);
+    }
     window.dispatchEvent(new CustomEvent('webtt:auth-changed', { detail: s }));
   }
 
@@ -94,7 +101,7 @@ window.WEBTT_DB_SCHEMA = {"profiles":{"pk":"id","role":"role","pwUpdatedAt":null
         token: d.access_token,
         refreshToken: d.refresh_token || sess.refreshToken
       };
-      saveSession(next);
+      saveSession(next, typeof d !== "undefined" ? d : { access_token: next.token, refresh_token: next.refreshToken });
       return next;
     } catch {
       return null;
@@ -459,7 +466,7 @@ window.WEBTT_DB_SCHEMA = {"profiles":{"pk":"id","role":"role","pwUpdatedAt":null
           passwordUpdatedAt: Date.parse(nowIso),
           loginAt: Date.now()
         };
-        saveSession(sess);
+        saveSession(sess, data); authDirtyWithoutClient = !window.WebTTAuthSync?.findLiveClient?.();
         showProfileView(sess);
         return;
       }
@@ -493,7 +500,7 @@ window.WEBTT_DB_SCHEMA = {"profiles":{"pk":"id","role":"role","pwUpdatedAt":null
         passwordUpdatedAt: pwTs,
         loginAt: Date.now()
       };
-      saveSession(sess);
+      saveSession(sess, data); authDirtyWithoutClient = !window.WebTTAuthSync?.findLiveClient?.();
 
       if (!isGoogleUser(sess) && daysSince(sess.passwordUpdatedAt) >= MAX_AGE_DAYS) {
         forcedChange = true;
@@ -544,7 +551,7 @@ window.WEBTT_DB_SCHEMA = {"profiles":{"pk":"id","role":"role","pwUpdatedAt":null
       await persistPasswordTimestamp(sess.userId, activeToken, nowIso);
       const next = { ...sess, token: activeToken, passwordUpdatedAt: Date.parse(nowIso) };
       forcedChange = false;
-      saveSession(next);
+      saveSession(next, { access_token: activeToken, refresh_token: sess.refreshToken, user: { id: sess.userId, email: sess.email } });
       showProfileView(next);
     } catch (err) {
       showAlert('#tw-cpw-alert', 'err', `Không đổi được mật khẩu: ${err.message}`);
@@ -559,6 +566,7 @@ window.WEBTT_DB_SCHEMA = {"profiles":{"pk":"id","role":"role","pwUpdatedAt":null
       try { await sbFetch('/auth/v1/logout', { method: 'POST', token: sess.token }); } catch {}
     }
     forcedChange = false;
+    authDirtyWithoutClient = !window.WebTTAuthSync?.findLiveClient?.();
     saveSession(null);
     closeModal();
   }
@@ -575,16 +583,7 @@ window.WEBTT_DB_SCHEMA = {"profiles":{"pk":"id","role":"role","pwUpdatedAt":null
       if (!user?.id) return;
       const prof = await fetchProfileInfo(user.id, token);
       const pwTs = resolvePasswordTs(user, prof.pwUpdatedAt) || Date.now();
-      saveSession({
-        token,
-        refreshToken,
-        userId: user.id,
-        email: user.email || '',
-        role: prof.role || 'client',
-        provider: user.app_metadata?.provider || 'google',
-        passwordUpdatedAt: pwTs,
-        loginAt: Date.now()
-      });
+      saveSession({ token, refreshToken, userId: user.id, email: user.email || '', role: prof.role || 'client', provider: user.app_metadata?.provider || 'google', passwordUpdatedAt: pwTs, loginAt: Date.now() }, { access_token: token, refresh_token: refreshToken, user });
       history.replaceState(null, '', window.location.pathname + window.location.search);
     } catch {}
   }
@@ -611,6 +610,10 @@ window.WEBTT_DB_SCHEMA = {"profiles":{"pk":"id","role":"role","pwUpdatedAt":null
   function closeModal() {
     const bd = $('#tw-auth-backdrop');
     if (bd) bd.classList.remove('open');
+    if (authDirtyWithoutClient) {
+      authDirtyWithoutClient = false;
+      window.location.reload();
+    }
   }
 
   function findUserIconButtons() {
@@ -684,6 +687,7 @@ window.WEBTT_DB_SCHEMA = {"profiles":{"pk":"id","role":"role","pwUpdatedAt":null
   };
 
   async function init() {
+    if (window.WebTTAuthSync?.reconcileOnBoot) window.WebTTAuthSync.reconcileOnBoot();
     buildModal();
     await consumeOAuthHashIfPresent();
     bindHeaderUserIcons();
