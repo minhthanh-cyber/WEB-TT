@@ -1,4 +1,4 @@
-/* === WEB-TT FROSTED GLASS & CLEAN SEARCH BAR V2 === */
+/* === WEB-TT FROSTED GLASS & CLEAN TOGGLE SEARCH V3 === */
 :root {
   --tw-frost-bg: rgba(250, 252, 255, 0.72);
   --tw-frost-bg-strong: rgba(255, 255, 255, 0.86);
@@ -9,11 +9,11 @@
   --tw-frost-shadow: 0 12px 34px rgba(15, 23, 42, 0.09), 0 2px 8px rgba(15, 23, 42, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.92), inset 0 -1px 0 rgba(255, 255, 255, 0.45);
   --tw-frost-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
   --tw-pill-bg: linear-gradient(180deg, rgba(242, 245, 250, 0.88) 0%, rgba(255, 255, 255, 0.94) 60%, rgba(255, 255, 255, 0.98) 100%);
-  --tw-pill-shadow: 0 10px 28px rgba(15, 23, 42, 0.1), 0 2px 6px rgba(15, 23, 42, 0.05), inset 0 2px 5px rgba(100, 116, 139, 0.12), inset 0 -1.5px 3px rgba(255, 255, 255, 0.98);
-  --tw-pill-shadow-focus: 0 14px 36px rgba(15, 23, 42, 0.14), 0 3px 10px rgba(15, 23, 42, 0.06), 0 0 0 1px rgba(15, 23, 42, 0.06), inset 0 1px 1px rgba(255, 255, 255, 1);
+  --tw-pill-shadow: 0 10px 28px rgba(15, 23, 42, 0.1), 0 2px 6px rgba(15, 23, 42, 0.05), inset 0 2.5px 6px rgba(100, 116, 139, 0.14), inset 0 -2px 4px rgba(255, 255, 255, 0.98);
+  --tw-pill-shadow-focus: 0 14px 36px rgba(15, 23, 42, 0.13), 0 3px 10px rgba(15, 23, 42, 0.055), 0 0 0 1px rgba(15, 23, 42, 0.055), inset 0 1px 1px rgba(255, 255, 255, 1);
 }
 
-/* Giữ nguyên chất liệu Frosted cho header, bottom-nav, card & modal (KHÔNG phủ vào search overlay) */
+/* Giữ chất liệu Frosted cho header, bottom-nav, card & modal */
 html[data-glass-mode="frosted"] header,
 html[data-glass-mode="frosted"] .site-header,
 html[data-glass-mode="frosted"] [role="banner"],
@@ -76,7 +76,7 @@ html[data-glass-mode="frosted"] [data-liquid-refract] {
   display: none !important;
 }
 
-/* === XÓA LỚP PHỦ TRẮNG MỜ TO Ở SAU LƯNG THANH TÌM KIẾM === */
+/* === LỚP PHỦ TÌM KIẾM TRONG SUỐT & XUYÊN CLICK (bấm ngoài/bấm kính lúp đều nhận) === */
 html[data-hide-legacy-search="1"] #search-modal,
 html[data-hide-legacy-search="1"] #search-modal::before,
 html[data-hide-legacy-search="1"] #search-modal::after,
@@ -99,6 +99,7 @@ html[data-hide-legacy-search="1"] .apple-search-panel::after {
   -webkit-backdrop-filter: none !important;
   border: none !important;
   box-shadow: none !important;
+  pointer-events: none !important;
 }
 
 html[data-hide-legacy-search="1"] .tw-search-shell-clean,
@@ -120,75 +121,84 @@ html[data-hide-legacy-search="1"] .tw-search-shell-clean::-webkit-scrollbar {
   display: none !important;
 }
 
-html[data-hide-legacy-search="1"] .tw-search-overlay-full {
-  padding-left: 16px !important;
-  padding-right: 16px !important;
+html[data-hide-legacy-search="1"] .tw-search-overlay-full,
+html[data-hide-legacy-search="1"] .tw-search-card-clean {
+  pointer-events: none !important;
   overflow: visible !important;
   box-sizing: border-box !important;
 }
 
+html[data-hide-legacy-search="1"] .tw-search-overlay-full {
+  padding-left: 16px !important;
+  padding-right: 16px !important;
+}
+
 html[data-hide-legacy-search="1"] .tw-search-card-clean {
-  max-width: 600px !important;
+  max-width: 580px !important;
   width: 100% !important;
   margin-left: auto !important;
   margin-right: auto !important;
   padding: 0 !important;
-  overflow: visible !important;
-  box-sizing: border-box !important;
 }
 
+/* Ẩn hoàn toàn micro, nút × đóng/xóa, gợi ý cũ và icon kính lúp bị trùng */
 html[data-hide-legacy-search="1"] .tw-legacy-search-hidden,
-html[data-hide-legacy-search="1"] .tw-legacy-search-btn {
+html[data-hide-legacy-search="1"] .tw-legacy-search-btn,
+html[data-hide-legacy-search="1"] .tw-legacy-search-icon-hidden,
+html[data-hide-legacy-search="1"] .tw-fs-actions,
+html[data-hide-legacy-search="1"] .tw-fs-mic,
+html[data-hide-legacy-search="1"] .tw-fs-clear,
+html[data-hide-legacy-search="1"] .tw-fs-orig-close {
   display: none !important;
 }
 
-/* === THANH TÌM KIẾM FROSTED FLEXBOX ĐỒNG TRỤC === */
+/* === THANH TÌM KIẾM FROSTED TỐI GIẢN (1 kính lúp + ô nhập, giống mẫu) === */
 html[data-glass-mode="frosted"] .tw-fs-pill {
   position: relative !important;
+  pointer-events: auto !important;
   display: flex !important;
   flex-direction: row !important;
   flex-wrap: nowrap !important;
   align-items: center !important;
   gap: 0 !important;
-  height: 52px !important;
-  min-height: 52px !important;
-  max-height: 52px !important;
-  padding: 0 9px 0 16px !important;
+  height: 50px !important;
+  min-height: 50px !important;
+  max-height: 50px !important;
+  padding: 0 20px 0 18px !important;
   border-radius: 9999px !important;
   background-color: rgba(255, 255, 255, 0.92) !important;
   background-image: var(--tw-frost-grain), var(--tw-pill-bg) !important;
   background-size: 140px 140px, 100% 100% !important;
   backdrop-filter: var(--tw-frost-blur) !important;
   -webkit-backdrop-filter: var(--tw-frost-blur) !important;
-  border: 1px solid rgba(255, 255, 255, 0.94) !important;
+  border: 1px solid rgba(255, 255, 255, 0.95) !important;
   box-shadow: var(--tw-pill-shadow) !important;
   box-sizing: border-box !important;
   overflow: hidden !important;
   transition: box-shadow 0.22s ease, background-color 0.22s ease, border-color 0.22s ease !important;
 }
 
-html[data-glass-mode="frosted"] .tw-fs-pill.tw-fs-pill-centered {
-  width: min(580px, calc(100vw - 24px)) !important;
+html[data-glass-mode="frosted"] .tw-fs-pill.tw-fs-pill-overlay {
+  width: min(580px, calc(100vw - 32px)) !important;
   max-width: 580px !important;
   margin-left: auto !important;
   margin-right: auto !important;
 }
 
 html[data-glass-mode="frosted"] .tw-fs-pill:hover {
-  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12), 0 3px 8px rgba(15, 23, 42, 0.05), inset 0 1.5px 4px rgba(100, 116, 139, 0.1), inset 0 -1.5px 3px rgba(255, 255, 255, 1) !important;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12), 0 3px 8px rgba(15, 23, 42, 0.05), inset 0 2px 5px rgba(100, 116, 139, 0.12), inset 0 -2px 4px rgba(255, 255, 255, 1) !important;
 }
 
 html[data-glass-mode="frosted"] .tw-fs-pill:focus-within,
 html[data-glass-mode="frosted"] .tw-fs-pill.tw-fs-active {
   background-color: rgba(255, 255, 255, 0.96) !important;
-  background-image: var(--tw-frost-grain), linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(248, 250, 252, 0.94) 100%) !important;
+  background-image: var(--tw-frost-grain), linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(248, 250, 252, 0.95) 100%) !important;
   border-color: #ffffff !important;
   box-shadow: var(--tw-pill-shadow-focus) !important;
 }
 
-/* Icon kính lúp bên trái: căn sát gọn 10px cạnh chữ gợi ý */
-html[data-glass-mode="frosted"] .tw-fs-pill > .tw-fs-icon-left,
-html[data-glass-mode="frosted"] .tw-fs-pill > .tw-fs-left-el {
+/* Đúng 1 icon kính lúp duy nhất bên trái */
+html[data-glass-mode="frosted"] .tw-fs-pill > .tw-fs-icon-left {
   order: 1 !important;
   position: static !important;
   inset: auto !important;
@@ -198,7 +208,7 @@ html[data-glass-mode="frosted"] .tw-fs-pill > .tw-fs-left-el {
   height: 20px !important;
   min-width: 20px !important;
   min-height: 20px !important;
-  margin: 0 10px 0 0 !important;
+  margin: 0 12px 0 0 !important;
   padding: 0 !important;
   background: transparent !important;
   border: none !important;
@@ -208,14 +218,10 @@ html[data-glass-mode="frosted"] .tw-fs-pill > .tw-fs-left-el {
   justify-content: center !important;
   color: #64748b !important;
   line-height: 0 !important;
+  cursor: text !important;
 }
 
-html[data-glass-mode="frosted"] .tw-fs-pill > .tw-fs-icon-left {
-  pointer-events: none !important;
-}
-
-html[data-glass-mode="frosted"] .tw-fs-pill > .tw-fs-icon-left svg,
-html[data-glass-mode="frosted"] .tw-fs-pill > .tw-fs-left-el svg {
+html[data-glass-mode="frosted"] .tw-fs-pill > .tw-fs-icon-left svg {
   display: block !important;
   width: 19px !important;
   height: 19px !important;
@@ -234,9 +240,10 @@ html[data-glass-mode="frosted"] .tw-fs-pill > input.tw-fs-input {
   height: 100% !important;
   min-height: 44px !important;
   margin: 0 !important;
-  padding: 0 6px 0 0 !important;
+  padding: 0 4px 0 0 !important;
   text-indent: 0 !important;
   background: transparent !important;
+  background-image: none !important;
   border: none !important;
   outline: none !important;
   box-shadow: none !important;
@@ -261,111 +268,16 @@ html[data-glass-mode="frosted"] .tw-fs-pill > input.tw-fs-input::-webkit-search-
   display: none !important;
 }
 
-/* Cụm nút bên phải: [× xóa] [🎙 micro] [× đóng modal] đồng trục tuyệt đối */
-html[data-glass-mode="frosted"] .tw-fs-actions {
-  order: 3 !important;
-  position: static !important;
-  display: inline-flex !important;
-  flex-direction: row !important;
-  flex-wrap: nowrap !important;
-  align-items: center !important;
-  justify-content: flex-end !important;
-  gap: 4px !important;
-  flex: 0 0 auto !important;
-  height: 34px !important;
-  margin: 0 0 0 4px !important;
-  padding: 0 !important;
-}
-
-html[data-glass-mode="frosted"] .tw-fs-actions > .tw-fs-clear,
-html[data-glass-mode="frosted"] .tw-fs-actions > .tw-fs-mic,
-html[data-glass-mode="frosted"] .tw-fs-actions > .tw-fs-orig-close {
-  position: static !important;
-  inset: auto !important;
-  top: auto !important;
-  right: auto !important;
-  bottom: auto !important;
-  left: auto !important;
-  transform: none !important;
-  flex: 0 0 34px !important;
-  width: 34px !important;
-  height: 34px !important;
-  min-width: 34px !important;
-  min-height: 34px !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  border: none !important;
-  border-radius: 9999px !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  line-height: 0 !important;
-  font-size: 16px !important;
-  font-weight: 500 !important;
-  color: #475569 !important;
-  background: transparent !important;
-  box-shadow: none !important;
-  cursor: pointer !important;
-  transition: background 0.16s ease, color 0.16s ease !important;
-}
-
-html[data-glass-mode="frosted"] .tw-fs-actions > .tw-fs-clear {
-  display: none !important;
-}
-
-html[data-glass-mode="frosted"] .tw-fs-actions > .tw-fs-clear.show {
-  display: inline-flex !important;
-}
-
-html[data-glass-mode="frosted"] .tw-fs-actions > .tw-fs-orig-close {
-  background: rgba(15, 23, 42, 0.06) !important;
-  color: #334155 !important;
-}
-
-html[data-glass-mode="frosted"] .tw-fs-actions > .tw-fs-clear:hover,
-html[data-glass-mode="frosted"] .tw-fs-actions > .tw-fs-mic:hover {
-  background: rgba(15, 23, 42, 0.065) !important;
-  color: #0f172a !important;
-}
-
-html[data-glass-mode="frosted"] .tw-fs-actions > .tw-fs-orig-close:hover {
-  background: rgba(15, 23, 42, 0.11) !important;
-  color: #0f172a !important;
-}
-
-html[data-glass-mode="frosted"] .tw-fs-actions > button svg {
-  display: block !important;
-  width: 18px !important;
-  height: 18px !important;
-  margin: 0 !important;
-  flex: 0 0 auto !important;
-}
-
-html[data-glass-mode="frosted"] .tw-fs-actions > .tw-fs-clear svg {
-  width: 15px !important;
-  height: 15px !important;
-}
-
-html[data-glass-mode="frosted"] .tw-fs-actions > .tw-fs-mic.is-listening {
-  background: rgba(37, 99, 235, 0.12) !important;
-  color: #2563eb !important;
-  animation: twFsPulse 1.15s infinite ease-in-out;
-}
-
-@keyframes twFsPulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.35); }
-  50% { box-shadow: 0 0 0 6px rgba(37, 99, 235, 0); }
-}
-
-/* Chế độ solo nếu input không nằm trong wrapper riêng */
+/* Chế độ solo nếu input không có wrapper riêng */
 input.tw-fs-input-solo {
+  pointer-events: auto !important;
   min-height: 48px !important;
   border-radius: 9999px !important;
   background-color: rgba(255, 255, 255, 0.92) !important;
   background-image: var(--tw-pill-bg) !important;
   backdrop-filter: var(--tw-frost-blur) !important;
   -webkit-backdrop-filter: var(--tw-frost-blur) !important;
-  border: 1px solid rgba(255, 255, 255, 0.9) !important;
+  border: 1px solid rgba(255, 255, 255, 0.92) !important;
   box-shadow: var(--tw-pill-shadow) !important;
   outline: none !important;
   font-size: 15px !important;
@@ -374,14 +286,15 @@ input.tw-fs-input-solo {
   padding: 0 18px !important;
 }
 
-/* === POPUP GỢI Ý TÁCH RỜI 12PX GIỐNG MẪU === */
+/* === POPUP GỢI Ý TÁCH RỜI 12PX === */
 .tw-fs-popup {
   position: fixed !important;
   z-index: 99960 !important;
+  pointer-events: none;
   border-radius: 26px !important;
   padding: 10px 8px !important;
-  background-color: rgba(255, 255, 255, 0.9) !important;
-  background-image: var(--tw-frost-grain), linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(247, 249, 252, 0.9) 100%) !important;
+  background-color: rgba(255, 255, 255, 0.92) !important;
+  background-image: var(--tw-frost-grain), linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(247, 249, 252, 0.9) 100%) !important;
   background-size: 160px 160px, 100% 100% !important;
   backdrop-filter: blur(30px) saturate(165%) !important;
   -webkit-backdrop-filter: blur(30px) saturate(165%) !important;
@@ -392,7 +305,6 @@ input.tw-fs-input-solo {
   overscroll-behavior: contain;
   opacity: 0;
   transform: translateY(-6px) scale(0.985);
-  pointer-events: none;
   transition: opacity 0.18s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
   box-sizing: border-box !important;
 }
@@ -401,13 +313,6 @@ input.tw-fs-input-solo {
   opacity: 1 !important;
   transform: translateY(0) scale(1) !important;
   pointer-events: auto !important;
-}
-
-.tw-fs-popup-note {
-  padding: 6px 14px 4px;
-  font-size: 11.5px;
-  font-weight: 600;
-  color: #94a3b8;
 }
 
 .tw-fs-row {
@@ -517,11 +422,12 @@ input.tw-fs-input-solo {
     height: 48px !important;
     min-height: 48px !important;
     max-height: 48px !important;
-    padding: 0 7px 0 14px !important;
+    padding: 0 16px 0 15px !important;
   }
 
-  html[data-glass-mode="frosted"] .tw-fs-pill.tw-fs-pill-centered {
+  html[data-glass-mode="frosted"] .tw-fs-pill.tw-fs-pill-overlay {
     width: calc(100vw - 24px) !important;
+    max-width: calc(100vw - 24px) !important;
   }
 
   .tw-fs-popup {

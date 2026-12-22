@@ -5,7 +5,7 @@
 
   const STATIC_LEGACY_IDS = ["search-suggestions","search-quick-section","search-quick-heading","search-quick-brands","search-suggestion-results","search-suggestion-empty"];
   const STATIC_OVERLAY_SELECTORS = ["#search-modal","#search-panel","#search-modal-title",".apple-search-backdrop",".apple-search-panel"];
-  const PREF_KEY = 'webtt_legacy_search_mode'; // 'show' để khôi phục giao diện cũ
+  const PREF_KEY = 'webtt_legacy_search_mode'; // 'show' để bật lại giao diện cũ
   const RECENT_KEY = 'webtt_recent_searches_v1';
   const MAX_RECENT = 4;
   const MAX_SUGGEST = 6;
@@ -13,8 +13,6 @@
 
   const SEARCH_SVG = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7.5"></circle><line x1="20" y1="20" x2="16.4" y2="16.4"></line></svg>';
   const CLOCK_SVG = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><polyline points="12 7.5 12 12 15 13.8"></polyline></svg>';
-  const MIC_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0v-6a3 3 0 0 1 3-3Z"></path><path d="M19 10.5v1a7 7 0 0 1-14 0v-1"></path><line x1="12" y1="18.5" x2="12" y2="21.5"></line><line x1="9" y1="21.5" x2="15" y2="21.5"></line></svg>';
-  const CLEAR_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>';
 
   const DEFAULT_POPULAR = [
     { name: 'iPhone 18 Pro Max', brand: 'iPhone' },
@@ -32,10 +30,14 @@
   let activeWrapper = null;
   let activeIndex = -1;
   let currentItems = [];
-  let recognition = null;
-  let listeningInput = null;
-  let voiceNote = '';
   let scanTimer = null;
+  const savedCloseBtns = new Set();
+
+  let isProgrammaticClose = false;
+  let wasOpenAtTriggerDown = false;
+  let triggerDownTime = 0;
+  let triggerResetTimer = null;
+  let lastOpenTriggerAt = 0;
 
   function isHideEnabled() {
     try { return localStorage.getItem(PREF_KEY) !== 'show'; }
@@ -63,20 +65,111 @@
 
   function elMeta(el) {
     if (!el || el.nodeType !== 1) return '';
+    const svg = el.querySelector ? el.querySelector('svg') : null;
+    const useEl = el.querySelector ? el.querySelector('use') : null;
     return [
       el.id || '',
       typeof el.className === 'string' ? el.className : (el.getAttribute('class') || ''),
       el.getAttribute('role') || '',
       el.getAttribute('aria-label') || '',
-      el.getAttribute('title') || ''
+      el.getAttribute('aria-controls') || '',
+      el.getAttribute('data-action') || '',
+      el.getAttribute('data-target') || '',
+      el.getAttribute('data-modal') || '',
+      el.getAttribute('title') || '',
+      svg ? (svg.getAttribute('data-lucide') || svg.getAttribute('data-icon') || '') : '',
+      useEl ? (useEl.getAttribute('href') || useEl.getAttribute('xlink:href') || '') : ''
     ].join(' ').toLowerCase();
   }
 
   function isCookieOrAuth(el) {
     if (!el || el.nodeType !== 1) return false;
     if (el.id === 'tw-auth-backdrop' || el.id === 'tw-portal-backdrop' || el.classList.contains('tw-fs-popup')) return true;
+    if (el.closest && el.closest('#tw-auth-backdrop, #tw-portal-backdrop, .tw-fs-popup')) return true;
     const m = elMeta(el);
     return /cookie|consent|chinh[-_\s]?sach|tw-auth|tw-portal/.test(m);
+  }
+
+  function isHeaderSearchTrigger(target) {
+    if (!target || target.nodeType !== 1 || !target.closest) return null;
+    const btn = target.closest('button, a, [role="button"]');
+    if (!btn) return null;
+    if (btn.closest('.tw-fs-pill, .tw-fs-popup, #tw-auth-backdrop, #tw-portal-backdrop')) return null;
+    if (btn.classList.contains('tw-fs-orig-close') || btn.classList.contains('tw-legacy-search-btn')) return null;
+    if (!btn.closest('header, nav, [role="banner"], .bottom-nav, [class*="bottom-nav"]')) return null;
+    if (isCookieOrAuth(btn)) return null;
+
+    const meta = elMeta(btn);
+    if (/(account|profile|user|login|signin|sign-in|auth|member|tai[\s_-]*khoan|tài[\s_-]*khoản|dang[\s_-]*nhap|đăng[\s_-]*nhập|login\.html|tw-user-bound|tw-auth-trigger|cookie|consent|\blang\b|\blanguage\b|ngon[\s_-]*ngu|ngôn[\s_-]*ngữ|\btheme\b|\bdark\b|\blight\b|\bhome\b|trang[\s_-]*chu|trang[\s_-]*chủ|cart|giỏ|menu|hamburger|notif|bell|\bclose\b|\bđóng\b|\bclear\b|\bxóa\b|\bmic\b|voice)/i.test(meta)) {
+      return null;
+    }
+
+    if (/(search|tim[\s_-]*kiem|tìm[\s_-]*kiếm|\btìm\b|magnif)/i.test(meta)) return btn;
+
+    // Fallback nhận diện icon kính lúp SVG nếu không có aria-label rõ
+    const svg = btn.querySelector('svg');
+    if (svg && btn.textContent.trim().length === 0) {
+      const circles = svg.querySelectorAll('circle');
+      const lines = svg.querySelectorAll('line');
+      const paths = svg.querySelectorAll('path');
+      if (circles.length === 1 && paths.length === 0 && lines.length >= 1) return btn;
+      if (circles.length === 1 && paths.length === 1) {
+        const vb = (svg.getAttribute('viewBox') || '0 0 24 24').trim().split(/[\s,]+/).map(Number);
+        const vbW = (vb.length === 4 && vb[2] > 0) ? vb[2] : 24;
+        const r = parseFloat(circles[0].getAttribute('r') || '0');
+        if (r > 0 && r / vbW >= 0.24) return btn;
+      }
+    }
+    return null;
+  }
+
+  function isElementVisible(el) {
+    if (!el || !el.isConnected) return false;
+    let cur = el;
+    while (cur && cur.nodeType === 1 && cur !== document.documentElement) {
+      const cs = getComputedStyle(cur);
+      if (cs.display === 'none' || cs.visibility === 'hidden' || parseFloat(cs.opacity || '1') <= 0.05) {
+        return false;
+      }
+      cur = cur.parentElement;
+    }
+    const r = el.getBoundingClientRect();
+    return r.width > 40 && r.height > 20;
+  }
+
+  function isOverlayPill(el) {
+    if (!el || el.nodeType !== 1) return false;
+    let cur = el;
+    while (cur && cur.nodeType === 1 && !['BODY', 'HTML', 'MAIN', 'FOOTER'].includes(cur.tagName.toUpperCase())) {
+      if (cur.classList.contains('tw-search-overlay-full') || cur.classList.contains('tw-search-card-clean')) return true;
+      const meta = elMeta(cur);
+      const tag = cur.tagName.toUpperCase();
+      if (tag !== 'HEADER' && tag !== 'NAV') {
+        if (/search[-_]?(?:overlay|modal|dialog|panel|sheet|popup|drawer|backdrop|wrap)|modal|dialog|overlay/i.test(meta) && !isCookieOrAuth(cur)) {
+          return true;
+        }
+        const cs = getComputedStyle(cur);
+        if (cs.position === 'fixed' || cs.position === 'absolute') {
+          if (!cur.closest('header, nav, [role="banner"]') || /search|tim/i.test(meta)) return true;
+        }
+      }
+      cur = cur.parentElement;
+    }
+    return false;
+  }
+
+  function getVisibleOverlayInput() {
+    const inputs = document.querySelectorAll('input.tw-fs-input, input.tw-fs-input-solo, input[type="search"]');
+    for (const inp of inputs) {
+      if (!isSearchInput(inp)) continue;
+      const pill = inp.closest('.tw-fs-pill') || inp;
+      if (isOverlayPill(pill) && isElementVisible(pill)) return inp;
+    }
+    return null;
+  }
+
+  function isOverlaySearchOpen() {
+    return Boolean(getVisibleOverlayInput());
   }
 
   function neutralizeRefraction() {
@@ -153,20 +246,21 @@
     if (parent.querySelectorAll('a, select, textarea').length > 0) return false;
     if (parent.querySelectorAll('button').length > 4) return false;
     const rect = parent.getBoundingClientRect();
-    if (rect.height > 88) return false;
+    if (rect.height > 92 && rect.height !== 0) return false;
     return true;
   }
 
   function isCloseOrClearBtn(el) {
     if (!el || el.nodeType !== 1) return null;
-    if (el.classList.contains('tw-fs-mic') || el.classList.contains('tw-fs-clear') || el.classList.contains('tw-fs-icon-left')) return null;
+    if (el.classList.contains('tw-fs-icon-left')) return null;
     const meta = elMeta(el);
     const txt = (el.textContent || '').trim();
+    if (/(mic|voice|giọng|speech)/.test(meta)) return 'mic';
     const isClear = /(clear|xoa|xóa|reset)/.test(meta) && !/(close|dong|đóng|dismiss|cancel)/.test(meta);
     if (isClear) return 'clear';
     const isClose = /(close|dong|đóng|dismiss|cancel)/.test(meta) || /^[×✕✖xX]$/.test(txt);
     if (isClose) return 'close';
-    const svg = el.querySelector('svg');
+    const svg = el.querySelector ? el.querySelector('svg') : null;
     if (svg && txt === '') {
       const lines = svg.querySelectorAll('line').length;
       const circles = svg.querySelectorAll('circle').length;
@@ -175,26 +269,9 @@
     return null;
   }
 
-  function findExistingLeftIcon(pill, input) {
-    for (const child of [...pill.children]) {
-      if (child === input || child.classList.contains('tw-fs-actions') || child.classList.contains('tw-fs-icon-left')) continue;
-      if (isCloseOrClearBtn(child)) continue;
-      if (child.tagName === 'SVG' || child.querySelector?.('svg') || /search-icon|icon-left|magnif/.test(elMeta(child))) {
-        if ((child.textContent || '').trim() === '') return child;
-      }
-    }
-    return null;
-  }
-
-  function updateClearVisibility(input, pill) {
-    if (!pill) return;
-    const clr = pill.querySelector('.tw-fs-clear');
-    if (clr) clr.classList.toggle('show', String(input.value || '').length > 0);
-  }
-
   function normalizeInputInline(input) {
     input.style.setProperty('padding-left', '0px', 'important');
-    input.style.setProperty('padding-right', '6px', 'important');
+    input.style.setProperty('padding-right', '4px', 'important');
     input.style.setProperty('margin', '0px', 'important');
     input.style.setProperty('text-indent', '0px', 'important');
     input.style.setProperty('flex', '1 1 auto', 'important');
@@ -203,81 +280,80 @@
     input.style.setProperty('height', '100%', 'important');
     input.style.setProperty('border', 'none', 'important');
     input.style.setProperty('background', 'transparent', 'important');
+    input.style.setProperty('background-image', 'none', 'important');
     input.style.setProperty('box-shadow', 'none', 'important');
     input.style.setProperty('outline', 'none', 'important');
   }
 
-  function ensureActions(pill, input) {
-    let actions = pill.querySelector(':scope > .tw-fs-actions');
-    if (!actions) {
-      actions = document.createElement('div');
-      actions.className = 'tw-fs-actions';
-      pill.appendChild(actions);
-    }
+  // Đảm bảo chỉ có ĐÚNG 1 icon kính lúp bên trái (fix dứt điểm lỗi lặp 2 kính lúp)
+  function dedupeLeftIcon(pill, input) {
+    for (const child of [...pill.children]) {
+      if (child === input || (child.contains && child.contains(input))) continue;
+      if (child.classList && (child.classList.contains('tw-fs-icon-left') || child.classList.contains('tw-fs-actions'))) continue;
+      const tag = (child.tagName || '').toLowerCase();
+      const txt = (child.textContent || '').trim();
+      const isControl = tag === 'button' || tag === 'a' || child.getAttribute?.('role') === 'button';
+      if (isControl && isCloseOrClearBtn(child)) continue;
 
-    let clr = actions.querySelector('.tw-fs-clear') || pill.querySelector('.tw-fs-clear');
-    if (!clr) {
-      clr = document.createElement('button');
-      clr.type = 'button';
-      clr.className = 'tw-fs-clear';
-      clr.setAttribute('aria-label', 'Xóa tìm kiếm');
-      clr.innerHTML = CLEAR_SVG;
-      clr.addEventListener('mousedown', (e) => e.preventDefault());
-      clr.addEventListener('click', (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        triggerSearch(input, '', false);
-        input.focus();
-        openPopupFor(input);
-      });
-    }
-    if (clr.parentElement !== actions) actions.appendChild(clr);
-
-    let mic = actions.querySelector('.tw-fs-mic') || pill.querySelector('.tw-fs-mic');
-    if (!mic) {
-      mic = document.createElement('button');
-      mic.type = 'button';
-      mic.className = 'tw-fs-mic';
-      mic.setAttribute('aria-label', 'Tìm bằng giọng nói');
-      mic.title = 'Tìm bằng giọng nói';
-      mic.innerHTML = MIC_SVG;
-      mic.addEventListener('mousedown', (e) => e.preventDefault());
-      mic.addEventListener('click', (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        startVoiceSearch(input, mic);
-      });
-    }
-    if (mic.parentElement !== actions) actions.appendChild(mic);
-
-    // Gom nút đóng × cũ của modal vào cùng cụm flexbox để thẳng hàng tuyệt đối
-    const scanNodes = [...pill.children];
-    const row = pill.parentElement;
-    if (row && !['BODY', 'HTML', 'MAIN', 'HEADER', 'NAV', 'FOOTER'].includes(row.tagName.toUpperCase()) && row.querySelectorAll('input').length === 1 && row.getBoundingClientRect().height <= 96) {
-      scanNodes.push(...row.children);
-    }
-
-    for (const el of scanNodes) {
-      if (el === pill || el === input || el === actions || el.contains?.(input)) continue;
-      if (el.tagName !== 'BUTTON' && el.tagName !== 'A' && el.getAttribute?.('role') !== 'button') continue;
-      const kind = isCloseOrClearBtn(el);
-      if (kind === 'clear') {
-        el.classList.add('tw-legacy-search-btn');
-      } else if (kind === 'close') {
-        el.classList.remove('tw-legacy-search-btn');
-        el.classList.add('tw-fs-orig-close');
-        if (!el.dataset.twFsCloseBound) {
-          el.dataset.twFsCloseBound = '1';
-          el.addEventListener('click', () => closePopup());
-        }
-        if (el.parentElement !== actions) actions.appendChild(el);
+      const hasSvg = tag === 'svg' || Boolean(child.querySelector && child.querySelector('svg'));
+      const isIconClass = /search[-_]?icon|icon[-_]?left|magnif|leading/i.test(elMeta(child));
+      const isEmojiGlass = /^[\u{1F50D}\u{1F50E}]$/u.test(txt);
+      if ((hasSvg && txt === '') || (isIconClass && txt === '') || isEmojiGlass) {
+        child.classList.add('tw-legacy-search-icon-hidden');
       }
     }
+
+    const existingIcons = [...pill.querySelectorAll(':scope > .tw-fs-icon-left')];
+    if (existingIcons.length > 1) {
+      for (let i = 1; i < existingIcons.length; i++) existingIcons[i].remove();
+    }
+    if (existingIcons.length === 0) {
+      const icon = document.createElement('span');
+      icon.className = 'tw-fs-icon-left';
+      icon.innerHTML = SEARCH_SVG;
+      icon.addEventListener('mousedown', (e) => {
+        e.preventDefault();
+        input.focus();
+      });
+      pill.insertBefore(icon, pill.firstChild);
+    } else if (pill.firstChild !== existingIcons[0]) {
+      pill.insertBefore(existingIcons[0], pill.firstChild);
+    }
+  }
+
+  // Giấu toàn bộ micro & nút × (lưu lại nút đóng gốc để gọi khi tắt bằng click ngoài / bấm kính lúp)
+  function collectAndHideControls(pill, input) {
+    const candidates = new Set();
+    [...pill.querySelectorAll('button, a, [role="button"], input[type="button"], input[type="reset"]')].forEach((b) => candidates.add(b));
+    const row = pill.parentElement;
+    if (row && !['BODY', 'HTML', 'MAIN', 'HEADER', 'NAV', 'FOOTER'].includes(row.tagName.toUpperCase()) && row.querySelectorAll('input').length === 1 && row.getBoundingClientRect().height <= 100) {
+      [...row.children].forEach((c) => {
+        if (c !== pill && !c.contains?.(input) && (c.tagName === 'BUTTON' || c.tagName === 'A' || c.getAttribute?.('role') === 'button')) {
+          candidates.add(c);
+        }
+      });
+    }
+
+    for (const el of candidates) {
+      if (el === input || el.contains?.(input) || el.classList.contains('tw-fs-icon-left')) continue;
+      if (isCookieOrAuth(el) || isHeaderSearchTrigger(el)) continue;
+      const kind = isCloseOrClearBtn(el);
+      if (el.classList.contains('tw-fs-orig-close') || kind === 'close') {
+        savedCloseBtns.add(el);
+        el.classList.add('tw-fs-orig-close');
+      } else if (el.classList.contains('tw-fs-mic') || el.classList.contains('tw-fs-clear') || kind === 'clear' || kind === 'mic') {
+        el.classList.add('tw-legacy-search-btn');
+      }
+    }
+
+    pill.querySelectorAll(':scope > .tw-fs-actions').forEach((act) => {
+      act.querySelectorAll('.tw-fs-orig-close').forEach((b) => savedCloseBtns.add(b));
+      act.classList.add('tw-legacy-search-btn');
+    });
   }
 
   function triggerSearch(input, query, submitForm) {
     input.value = query;
-    updateClearVisibility(input, input.closest('.tw-fs-pill'));
     input.dispatchEvent(new Event('input', { bubbles: true }));
     input.dispatchEvent(new Event('change', { bubbles: true }));
     if (submitForm) {
@@ -289,63 +365,15 @@
     }
   }
 
-  function startVoiceSearch(input, btn) {
-    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SR) {
-      voiceNote = 'Trình duyệt hiện tại chưa hỗ trợ tìm kiếm giọng nói.';
-      openPopupFor(input);
-      setTimeout(() => { voiceNote = ''; }, 3200);
-      return;
-    }
-    if (recognition && listeningInput === input) {
-      try { recognition.stop(); } catch {}
-      return;
-    }
-    if (recognition) { try { recognition.abort(); } catch {} }
-    recognition = new SR();
-    recognition.lang = 'vi-VN';
-    recognition.interimResults = true;
-    recognition.maxAlternatives = 1;
-    listeningInput = input;
-    btn.classList.add('is-listening');
-    voiceNote = 'Đang nghe... hãy nói tên điện thoại bạn cần tìm.';
-    openPopupFor(input);
-
-    recognition.onresult = (e) => {
-      let text = '';
-      for (let i = e.resultIndex; i < e.results.length; i++) text += e.results[i][0].transcript;
-      const clean = text.trim();
-      if (clean) {
-        triggerSearch(input, clean, Boolean(e.results[e.results.length - 1]?.isFinal));
-        renderSuggestions(clean);
-        positionPopup();
-      }
-    };
-    recognition.onerror = () => {
-      voiceNote = 'Chưa nghe rõ hoặc bị chặn quyền micro.';
-      renderSuggestions(input.value);
-      setTimeout(() => { voiceNote = ''; }, 2600);
-    };
-    recognition.onend = () => {
-      btn.classList.remove('is-listening');
-      if (listeningInput === input) listeningInput = null;
-      if (voiceNote.startsWith('Đang nghe')) voiceNote = '';
-      if (activeInput === input) renderSuggestions(input.value);
-    };
-    try { recognition.start(); } catch {
-      btn.classList.remove('is-listening');
-      listeningInput = null;
-    }
-  }
-
   function enhanceInput(input) {
     const parent = input.parentElement;
     if (input.dataset.twFsBound === '1') {
       const pill = input.closest('.tw-fs-pill');
       if (pill) {
+        if (isOverlayPill(pill)) pill.classList.add('tw-fs-pill-overlay');
         normalizeInputInline(input);
-        ensureActions(pill, input);
-        updateClearVisibility(input, pill);
+        dedupeLeftIcon(pill, input);
+        collectAndHideControls(pill, input);
       }
       return;
     }
@@ -353,31 +381,23 @@
 
     if (isTightWrapper(parent)) {
       parent.classList.add('tw-fs-pill');
+      if (isOverlayPill(parent)) parent.classList.add('tw-fs-pill-overlay');
       input.classList.add('tw-fs-input');
       input.classList.remove('tw-fs-pad-left', 'tw-fs-pad-right', 'tw-fs-pad-right-mic');
       normalizeInputInline(input);
-
-      const existingLeft = findExistingLeftIcon(parent, input);
-      if (existingLeft) {
-        existingLeft.classList.add('tw-fs-left-el');
-        parent.querySelectorAll(':scope > .tw-fs-icon-left').forEach((n) => n.remove());
-      } else if (!parent.querySelector(':scope > .tw-fs-icon-left')) {
-        const icon = document.createElement('span');
-        icon.className = 'tw-fs-icon-left';
-        icon.innerHTML = SEARCH_SVG;
-        parent.insertBefore(icon, parent.firstChild);
-      }
-
-      ensureActions(parent, input);
-      updateClearVisibility(input, parent);
+      dedupeLeftIcon(parent, input);
+      collectAndHideControls(parent, input);
     } else {
       input.classList.add('tw-fs-input-solo');
     }
 
-    input.addEventListener('focus', () => openPopupFor(input));
-    input.addEventListener('click', () => openPopupFor(input));
+    input.addEventListener('focus', () => {
+      if (isHideEnabled()) openPopupFor(input);
+    });
+    input.addEventListener('click', () => {
+      if (isHideEnabled()) openPopupFor(input);
+    });
     input.addEventListener('input', () => {
-      updateClearVisibility(input, input.closest('.tw-fs-pill'));
       if (activeInput === input) {
         activeIndex = -1;
         renderSuggestions(input.value);
@@ -385,6 +405,11 @@
       }
     });
     input.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (isHideEnabled()) closeSearchCompletely();
+        else closePopup();
+        return;
+      }
       if (!popupEl || !popupEl.classList.contains('open') || activeInput !== input) return;
       if (e.key === 'ArrowDown') {
         if (!currentItems.length) return;
@@ -404,16 +429,15 @@
           saveRecent(input.value);
           closePopup();
         }
-      } else if (e.key === 'Escape') {
-        closePopup();
       }
     });
     input.addEventListener('blur', () => {
       setTimeout(() => {
-        if (document.activeElement !== input && activeInput === input && !listeningInput) {
+        if (Date.now() - triggerDownTime < 600) return;
+        if (document.activeElement !== input && activeInput === input) {
           closePopup();
         }
-      }, 150);
+      }, 140);
     });
   }
 
@@ -426,17 +450,6 @@
     if (el.querySelector && el.querySelector('main, #dien-thoai')) return false;
     if (el.querySelectorAll && el.querySelectorAll('img').length > 10 && !/search[-_]?(?:overlay|backdrop|modal|sheet)/i.test(elMeta(el))) return false;
     return true;
-  }
-
-  function isDedicatedSearchShell(el) {
-    if (!isSafeOverlayShell(el)) return false;
-    const meta = elMeta(el);
-    if (/search|tim[-_\s]?kiem|quick[-_]?search/.test(meta)) return true;
-    const cs = getComputedStyle(el);
-    if ((cs.position === 'fixed' || cs.position === 'absolute') && el.querySelectorAll('a, article').length < 18) {
-      return true;
-    }
-    return false;
   }
 
   function looksLikeLegacyResults(el, pillRect) {
@@ -464,22 +477,23 @@
     const hide = isHideEnabled();
     document.documentElement.setAttribute('data-hide-legacy-search', hide ? '1' : '0');
     if (!hide) {
-      document.querySelectorAll('.tw-search-shell-clean, .tw-search-overlay-full, .tw-search-card-clean, .tw-legacy-search-hidden, .tw-legacy-search-btn, .tw-fs-pill-centered').forEach((el) => {
-        el.classList.remove('tw-search-shell-clean', 'tw-search-overlay-full', 'tw-search-card-clean', 'tw-legacy-search-hidden', 'tw-legacy-search-btn', 'tw-fs-pill-centered');
+      document.querySelectorAll('.tw-search-shell-clean, .tw-search-overlay-full, .tw-search-card-clean, .tw-legacy-search-hidden, .tw-legacy-search-btn, .tw-legacy-search-icon-hidden, .tw-fs-pill-overlay').forEach((el) => {
+        el.classList.remove('tw-search-shell-clean', 'tw-search-overlay-full', 'tw-search-card-clean', 'tw-legacy-search-hidden', 'tw-legacy-search-btn', 'tw-legacy-search-icon-hidden', 'tw-fs-pill-overlay');
       });
       return;
     }
 
-    // 1. Làm trong suốt các overlay/backdrop tĩnh phát hiện từ HTML/CSS
     for (const sel of STATIC_OVERLAY_SELECTORS) {
       try {
         document.querySelectorAll(sel).forEach((el) => {
-          if (isSafeOverlayShell(el)) el.classList.add('tw-search-shell-clean');
+          if (isSafeOverlayShell(el)) {
+            el.classList.add('tw-search-shell-clean');
+            if (getComputedStyle(el).position === 'fixed') el.classList.add('tw-search-overlay-full');
+          }
         });
       } catch {}
     }
 
-    // 2. Ẩn các khung gợi ý tĩnh theo ID
     const inputs = [...document.querySelectorAll('input.tw-fs-input, input.tw-fs-input-solo')];
     for (const id of STATIC_LEGACY_IDS) {
       const el = document.getElementById(id);
@@ -491,30 +505,47 @@
     const vw = window.innerWidth;
     const vh = window.innerHeight;
 
-    // 3. Quét từ mỗi thanh tìm kiếm ngược lên trên để xóa sạch lớp phủ trắng mờ + thẻ nền to
     for (const inp of inputs) {
       const pill = inp.closest('.tw-fs-pill') || inp;
       const pillRect = pill.getBoundingClientRect();
-      let insideOverlay = false;
+      let foundOverlay = isOverlayPill(pill);
+      if (foundOverlay && pill.classList.contains('tw-fs-pill')) {
+        pill.classList.add('tw-fs-pill-overlay');
+      }
 
       let cur = pill;
-      for (let depth = 0; depth < 6; depth++) {
+      for (let depth = 0; depth < 7; depth++) {
         const parent = cur.parentElement;
         if (!parent || ['BODY', 'HTML', 'MAIN', 'FOOTER'].includes(parent.tagName.toUpperCase())) break;
         const pTag = parent.tagName.toUpperCase();
-        if ((pTag === 'HEADER' || pTag === 'NAV') && !/search|tim[-_\s]?kiem/.test(elMeta(parent))) break;
-        if (!isDedicatedSearchShell(parent)) break;
+        if ((pTag === 'HEADER' || pTag === 'NAV') && !/search|tim[-_\s]?kiem/i.test(elMeta(parent))) break;
+        if (!isSafeOverlayShell(parent)) break;
 
-        insideOverlay = true;
-        parent.classList.add('tw-search-shell-clean');
-        const pr = parent.getBoundingClientRect();
-        if (pr.width >= vw * 0.85 && pr.height >= vh * 0.5) {
-          parent.classList.add('tw-search-overlay-full');
-        } else if (pr.width > 200) {
-          parent.classList.add('tw-search-card-clean');
+        const meta = elMeta(parent);
+        const cs = getComputedStyle(parent);
+        const isDedicated = /search|tim[-_\s]?kiem|quick[-_]?search|modal|dialog|overlay/i.test(meta) || cs.position === 'fixed' || cs.position === 'absolute';
+        const isPlainWrap = pTag === 'FORM' || (parent.children.length <= 4 && parent.querySelectorAll('a, article').length < 12);
+        if (!isDedicated && !isPlainWrap) break;
+
+        if (isDedicated) {
+          foundOverlay = true;
+          parent.classList.add('tw-search-shell-clean');
+          const pr = parent.getBoundingClientRect();
+          if (cs.position === 'fixed' || (pr.width >= vw * 0.85 && pr.height >= vh * 0.5)) {
+            parent.classList.add('tw-search-overlay-full');
+          } else if (pr.width > 200 || pr.width === 0) {
+            parent.classList.add('tw-search-card-clean');
+          }
+
+          parent.querySelectorAll('button, a, [role="button"]').forEach((b) => {
+            if (isCookieOrAuth(b) || isHeaderSearchTrigger(b)) return;
+            if (isCloseOrClearBtn(b) === 'close') {
+              savedCloseBtns.add(b);
+              b.classList.add('tw-fs-orig-close');
+            }
+          });
         }
 
-        // Xử lý các phần tử anh em cùng cấp: ẩn gợi ý cũ & làm trong suốt lớp nền backdrop
         for (const sib of parent.children) {
           if (sib === cur || sib.contains?.(inp) || isCookieOrAuth(sib)) continue;
           if (looksLikeLegacyResults(sib, pillRect)) {
@@ -524,15 +555,16 @@
             const scs = getComputedStyle(sib);
             const isEmptyBackdrop = (sib.textContent || '').trim() === '' &&
               (scs.position === 'fixed' || scs.position === 'absolute') &&
-              sr.width >= vw * 0.5 && sr.height >= vh * 0.5;
-            if (isEmptyBackdrop) sib.classList.add('tw-search-shell-clean');
+              (sr.width >= vw * 0.5 || sr.width === 0) &&
+              (sr.height >= vh * 0.5 || sr.height === 0);
+            if (isEmptyBackdrop) sib.classList.add('tw-search-shell-clean', 'tw-search-overlay-full');
           }
         }
         cur = parent;
       }
 
-      if (insideOverlay && pill.classList.contains('tw-fs-pill')) {
-        pill.classList.add('tw-fs-pill-centered');
+      if (foundOverlay && pill.classList.contains('tw-fs-pill')) {
+        pill.classList.add('tw-fs-pill-overlay');
       }
     }
   }
@@ -607,21 +639,20 @@
     const box = ensurePopup();
     const q = String(query || '').trim();
     currentItems = buildSuggestions(q);
-    let html = voiceNote ? `<div class="tw-fs-popup-note">${escHtml(voiceNote)}</div>` : '';
     if (!currentItems.length) {
-      html += `<div class="tw-fs-empty">Không tìm thấy mẫu máy khớp “${escHtml(q)}”.</div>`;
-    } else {
-      html += currentItems.map((it, idx) => `
-        <button type="button" class="tw-fs-row${idx === activeIndex ? ' is-active' : ''}" role="option" data-idx="${idx}">
-          <span class="tw-fs-row-icon">${it.isRecent ? CLOCK_SVG : SEARCH_SVG}</span>
-          <span class="tw-fs-row-text">${formatSplitText(it.name, q)}</span>
-          ${it.isRecent
-            ? `<span class="tw-fs-del" data-del="${escHtml(it.name)}" title="Xóa lịch sử">×</span>`
-            : (it.brand ? `<span class="tw-fs-meta">${escHtml(it.brand)}</span>` : '')}
-        </button>
-      `).join('');
+      box.innerHTML = `<div class="tw-fs-empty">Không tìm thấy mẫu máy khớp “${escHtml(q)}”.</div>`;
+      return;
     }
-    box.innerHTML = html;
+    box.innerHTML = currentItems.map((it, idx) => `
+      <button type="button" class="tw-fs-row${idx === activeIndex ? ' is-active' : ''}" role="option" data-idx="${idx}">
+        <span class="tw-fs-row-icon">${it.isRecent ? CLOCK_SVG : SEARCH_SVG}</span>
+        <span class="tw-fs-row-text">${formatSplitText(it.name, q)}</span>
+        ${it.isRecent
+          ? `<span class="tw-fs-del" data-del="${escHtml(it.name)}" title="Xóa lịch sử">×</span>`
+          : (it.brand ? `<span class="tw-fs-meta">${escHtml(it.brand)}</span>` : '')}
+      </button>
+    `).join('');
+
     box.querySelectorAll('.tw-fs-row').forEach((btn) => {
       btn.addEventListener('mousedown', (e) => {
         e.preventDefault();
@@ -647,7 +678,7 @@
 
   function positionPopup() {
     if (!popupEl || !activeInput || !popupEl.classList.contains('open')) return;
-    const anchor = (activeWrapper && activeWrapper.offsetParent !== null) ? activeWrapper : activeInput;
+    const anchor = (activeWrapper && isElementVisible(activeWrapper)) ? activeWrapper : activeInput;
     const rect = anchor.getBoundingClientRect();
     if (rect.width === 0 && rect.height === 0) { closePopup(); return; }
     const vw = window.innerWidth;
@@ -655,7 +686,7 @@
     const isMobile = vw < 768;
     const width = isMobile
       ? Math.max(260, Math.min(vw - 24, 520))
-      : Math.min(vw - 24, Math.max(rect.width, 360));
+      : Math.min(vw - 32, Math.max(rect.width, 320));
     let left = isMobile ? (vw - width) / 2 : rect.left;
     if (left + width > vw - 12) left = vw - width - 12;
     if (left < 12) left = 12;
@@ -663,7 +694,7 @@
     const gap = 12;
     let top = Math.round(rect.bottom + gap);
     const spaceBelow = vh - top - 12;
-    if (spaceBelow < 160 && rect.top > 200) {
+    if (spaceBelow < 150 && rect.top > 200) {
       const cap = Math.min(340, rect.top - 24);
       popupEl.style.maxHeight = cap + 'px';
       top = Math.max(12, Math.round(rect.top - gap - Math.min(popupEl.scrollHeight || 220, cap)));
@@ -688,6 +719,7 @@
     positionPopup();
     requestAnimationFrame(positionPopup);
     setTimeout(positionPopup, 80);
+    setTimeout(positionPopup, 200);
     if (!catalogLoaded) {
       await ensureCatalog();
       if (activeInput === input && popupEl.classList.contains('open')) {
@@ -701,6 +733,42 @@
     if (popupEl) popupEl.classList.remove('open');
     if (activeWrapper) activeWrapper.classList.remove('tw-fs-active');
     activeIndex = -1;
+  }
+
+  // Đóng gọn cả popup gợi ý lẫn thanh tìm kiếm popup bằng luồng đóng gốc của web
+  function closeSearchCompletely() {
+    closePopup();
+    if (activeInput) {
+      try { activeInput.blur(); } catch {}
+    }
+    if (isProgrammaticClose) return;
+    isProgrammaticClose = true;
+    try {
+      const closeBtns = new Set(savedCloseBtns);
+      document.querySelectorAll('.tw-fs-orig-close').forEach((b) => closeBtns.add(b));
+      for (const btn of closeBtns) {
+        if (btn && btn.isConnected) {
+          try { btn.click(); } catch {}
+        }
+      }
+      if (isOverlaySearchOpen()) {
+        document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', code: 'Escape', keyCode: 27, which: 27, bubbles: true, cancelable: true }));
+      }
+      if (isOverlaySearchOpen()) {
+        document.querySelectorAll('.tw-search-overlay-full').forEach((ov) => {
+          try { ov.click(); } catch {}
+        });
+      }
+      setTimeout(() => {
+        if (isOverlaySearchOpen() && Date.now() - lastOpenTriggerAt > 250) {
+          document.querySelectorAll('.tw-search-overlay-full, .tw-search-shell-clean').forEach((ov) => {
+            ov.classList.remove('open', 'active', 'show', 'is-open', 'visible');
+          });
+        }
+      }, 45);
+    } finally {
+      setTimeout(() => { isProgrammaticClose = false; }, 140);
+    }
   }
 
   function scanAndEnhance() {
@@ -723,38 +791,92 @@
       cleanLegacyAndOverlays();
       return 'legacy-shown';
     },
+    close() {
+      closeSearchCompletely();
+      return 'closed';
+    },
     status() {
       return {
         hidden: isHideEnabled(),
+        isOverlayOpen: isOverlaySearchOpen(),
+        savedCloseButtons: savedCloseBtns.size,
+        duplicateIconsHidden: document.querySelectorAll('.tw-legacy-search-icon-hidden').length,
         cleanedShells: document.querySelectorAll('.tw-search-shell-clean').length,
-        hiddenNodes: document.querySelectorAll('.tw-legacy-search-hidden').length,
-        staticOverlays: STATIC_OVERLAY_SELECTORS,
+        overlaySelectors: STATIC_OVERLAY_SELECTORS,
         staticLegacyIds: STATIC_LEGACY_IDS
       };
     }
   });
 
-  document.addEventListener('pointerdown', (e) => {
-    if (!popupEl || !popupEl.classList.contains('open')) return;
-    if (popupEl.contains(e.target)) return;
-    if (activeWrapper && activeWrapper.contains(e.target)) return;
-    if (activeInput && activeInput.contains(e.target)) return;
-    closePopup();
+  // Bắt sự kiện ở pha capture trên window (chạy TRƯỚC mọi handler của site để toggle kính lúp chuẩn 100%)
+  window.addEventListener('pointerdown', (e) => {
+    if (!isHideEnabled() || isProgrammaticClose) return;
+    const trigger = isHeaderSearchTrigger(e.target);
+    if (trigger) {
+      clearTimeout(triggerResetTimer);
+      if (isOverlaySearchOpen() || (popupEl && popupEl.classList.contains('open'))) {
+        wasOpenAtTriggerDown = true;
+        triggerDownTime = Date.now();
+        triggerResetTimer = setTimeout(() => { wasOpenAtTriggerDown = false; }, 700);
+      } else {
+        wasOpenAtTriggerDown = false;
+        lastOpenTriggerAt = Date.now();
+      }
+      return;
+    }
+
+    if (e.target.closest && (e.target.closest('.tw-fs-pill') || e.target.closest('.tw-fs-popup'))) {
+      return;
+    }
+
+    if (isOverlaySearchOpen() || (popupEl && popupEl.classList.contains('open'))) {
+      closeSearchCompletely();
+    }
   }, true);
 
-  document.addEventListener('click', (e) => {
-    const trig = e.target.closest('button, a');
-    if (!trig) return;
-    const hint = `${trig.getAttribute('aria-label') || ''} ${trig.getAttribute('title') || ''} ${trig.id || ''} ${trig.className || ''}`;
-    if (/search|tìm/i.test(hint)) {
+  window.addEventListener('mousedown', (e) => {
+    if (!isHideEnabled() || isProgrammaticClose) return;
+    if (wasOpenAtTriggerDown && isHeaderSearchTrigger(e.target)) {
+      e.preventDefault();
+    }
+  }, true);
+
+  window.addEventListener('click', (e) => {
+    if (!isHideEnabled() || isProgrammaticClose) return;
+    const trigger = isHeaderSearchTrigger(e.target);
+    if (!trigger) return;
+
+    if (wasOpenAtTriggerDown || isOverlaySearchOpen()) {
+      clearTimeout(triggerResetTimer);
+      wasOpenAtTriggerDown = false;
+      e.preventDefault();
+      e.stopPropagation();
+      e.stopImmediatePropagation();
+      closeSearchCompletely();
+      return;
+    }
+
+    lastOpenTriggerAt = Date.now();
+    [40, 120, 260].forEach((ms) => {
       setTimeout(() => {
         scanAndEnhance();
-        if (document.activeElement && isSearchInput(document.activeElement)) {
-          openPopupFor(document.activeElement);
+        const ovInp = getVisibleOverlayInput();
+        if (ovInp) {
+          if (document.activeElement !== ovInp) {
+            try { ovInp.focus(); } catch {}
+          }
+          openPopupFor(ovInp);
         }
-      }, 90);
+      }, ms);
+    });
+  }, true);
+
+  window.addEventListener('keydown', (e) => {
+    if (!isHideEnabled() || e.key !== 'Escape') return;
+    if (isOverlaySearchOpen() || (popupEl && popupEl.classList.contains('open'))) {
+      closeSearchCompletely();
     }
-  });
+  }, true);
 
   document.addEventListener('focusin', () => {
     clearTimeout(scanTimer);
