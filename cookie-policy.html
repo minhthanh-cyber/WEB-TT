@@ -1,6 +1,9 @@
 <!doctype html>
 <html lang="vi" data-policy-page="cookies">
   <head>
+  <!-- TW_APP_MODE_DETECT_START -->
+  <script>(function(){try{var s=(window.matchMedia&&(matchMedia("(display-mode: standalone)").matches||matchMedia("(display-mode: fullscreen)").matches||matchMedia("(display-mode: minimal-ui)").matches))||navigator.standalone===true||document.referrer.indexOf("android-app://")===0;document.documentElement.classList.add(s?"tw-is-standalone-app":"tw-is-mobile-web");}catch(e){document.documentElement.classList.add("tw-is-mobile-web");}})();</script>
+  <!-- TW_APP_MODE_DETECT_END -->
   <script id="tw-ux-head-guard">(function(){try{var p=(location.pathname||'/').toLowerCase().replace(/\/+$/,'')||'/';var h=(location.hash||'').toLowerCase().trim();var home=(p==='/'||p.slice(-11)==='/index.html')&&(h===''||h==='#'||h==='#trang-chu'||h==='#home'||h==='#top');var phones=/^#(?:dien-thoai|phones?)(?:$|[/?#&=-])/i.test(h)||/\/(?:dien-thoai|phones)(?:\/index\.html|\.html)?$/i.test(p);document.documentElement.setAttribute('data-tw-route',home?'home':(phones?'phones':'other'));var cDone=localStorage.getItem('webtt_cookie_policy_seen_v1')==='1';var cSess=sessionStorage.getItem('webtt_cookie_home_shown_v1')==='1';if(!home||cDone||cSess)document.documentElement.setAttribute('data-tw-cookie-hide','1');if(localStorage.getItem('webtt_phone_notice_seen_v1')==='1')document.documentElement.setAttribute('data-tw-phone-notice-done','1');}catch(e){}})();</script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -61,6 +64,9 @@
   <!-- TW_APPLE_XIAOMI_CSS_START -->
   <link rel="stylesheet" href="css/tw-apple-xiaomi-theme.css?v=20261222192939">
   <!-- TW_APPLE_XIAOMI_CSS_END -->
+    <!-- TW_MOBILE_AX_CSS_START -->
+  <link rel="stylesheet" href="css/tw-mobile-app-ui.css?v=20261222194850">
+  <!-- TW_MOBILE_AX_CSS_END -->
   <!-- TW_MI_SEARCH_CSS_START -->
   <link rel="stylesheet" href="css/tw-search-overlay.css?v=20261222193959">
   <!-- TW_MI_SEARCH_CSS_END -->
@@ -151,7 +157,7 @@
           </span>
           <span>THANH WIND <small>OFFICIAL</small></span>
         </a>
-        <p><span data-legal-i18n="footer.copyright">© 2026 Thanh Wind Official · Liên hệ:</span> <a href="mailto:thanhwindofficial@gmail.com">thanhwindofficial@gmail.com</a></p>
+        <p><span data-legal-i18n="footer.copyright">© 2022 - 2026 Thanh Wind Official · Liên hệ:</span> <a href="mailto:thanhwindofficial@gmail.com">thanhwindofficial@gmail.com</a></p>
         <nav aria-label="Tài liệu pháp lý" data-legal-aria="footer.legal">
           <a href="./privacy-policy.html" data-legal-i18n="footer.privacy">Chính sách bảo mật</a>
           <a href="./terms-of-use.html" data-legal-i18n="footer.terms">Điều khoản sử dụng</a>
@@ -179,6 +185,9 @@
   <!-- TW_APPLE_XIAOMI_JS_START -->
   <script src="js/tw-apple-xiaomi.js?v=20261222192939" defer></script>
   <!-- TW_APPLE_XIAOMI_JS_END -->
+    <!-- TW_MOBILE_AX_JS_START -->
+  <script src="js/tw-mobile-app-ui.js?v=20261222194850" defer></script>
+  <!-- TW_MOBILE_AX_JS_END -->
   <!-- TW_MI_SEARCH_JS_START -->
   <script src="js/tw-search-overlay.js?v=20261222193959" defer></script>
   <!-- TW_MI_SEARCH_JS_END -->
