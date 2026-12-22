@@ -1,0 +1,407 @@
+/* === WEB-TT FROSTED GLASS & SEARCH POPUP === */
+:root {
+  --tw-frost-bg: rgba(250, 252, 255, 0.72);
+  --tw-frost-bg-strong: rgba(255, 255, 255, 0.84);
+  --tw-frost-border: rgba(255, 255, 255, 0.78);
+  --tw-frost-hairline: rgba(15, 23, 42, 0.075);
+  --tw-frost-blur: blur(28px) saturate(165%);
+  --tw-frost-blur-mobile: blur(18px) saturate(145%);
+  --tw-frost-shadow: 0 12px 34px rgba(15, 23, 42, 0.09), 0 2px 8px rgba(15, 23, 42, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.92), inset 0 -1px 0 rgba(255, 255, 255, 0.45);
+  --tw-frost-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+  --tw-pill-bg: linear-gradient(180deg, rgba(239, 243, 248, 0.82) 0%, rgba(255, 255, 255, 0.9) 62%, rgba(255, 255, 255, 0.96) 100%);
+  --tw-pill-shadow: inset 0 3px 7px rgba(100, 116, 139, 0.22), inset 0 -2px 5px rgba(255, 255, 255, 0.98), inset 1.5px 0 3px rgba(255, 255, 255, 0.85), inset -1.5px 0 3px rgba(255, 255, 255, 0.85), 0 8px 22px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.05);
+  --tw-pill-shadow-focus: inset 0 1px 2px rgba(255, 255, 255, 0.95), 0 14px 36px rgba(15, 23, 42, 0.12), 0 2px 8px rgba(15, 23, 42, 0.05), 0 0 0 1px rgba(15, 23, 42, 0.06);
+}
+
+/* Chuyển toàn bộ lớp kính Clear / Liquid Glass sang Frosted mịn sang trọng */
+html[data-glass-mode="frosted"] header,
+html[data-glass-mode="frosted"] .site-header,
+html[data-glass-mode="frosted"] [role="banner"],
+html[data-glass-mode="frosted"] header.sticky,
+html[data-glass-mode="frosted"] nav.sticky {
+  background-color: var(--tw-frost-bg) !important;
+  background-image: var(--tw-frost-grain), linear-gradient(180deg, rgba(255, 255, 255, 0.78) 0%, rgba(244, 247, 252, 0.62) 100%) !important;
+  background-size: 160px 160px, 100% 100% !important;
+  backdrop-filter: var(--tw-frost-blur) !important;
+  -webkit-backdrop-filter: var(--tw-frost-blur) !important;
+  border-bottom: 1px solid var(--tw-frost-hairline) !important;
+  box-shadow: 0 6px 24px rgba(15, 23, 42, 0.05), inset 0 -1px 0 rgba(255, 255, 255, 0.75) !important;
+}
+
+html[data-glass-mode="frosted"] .bottom-nav,
+html[data-glass-mode="frosted"] .mobile-bottom-nav,
+html[data-glass-mode="frosted"] [class*="bottom-nav"] {
+  background-color: var(--tw-frost-bg) !important;
+  background-image: var(--tw-frost-grain), linear-gradient(180deg, rgba(255, 255, 255, 0.84) 0%, rgba(243, 246, 251, 0.76) 100%) !important;
+  background-size: 160px 160px, 100% 100% !important;
+  backdrop-filter: var(--tw-frost-blur) !important;
+  -webkit-backdrop-filter: var(--tw-frost-blur) !important;
+  border-top: 1px solid var(--tw-frost-border) !important;
+  box-shadow: 0 -10px 30px rgba(15, 23, 42, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.92) !important;
+}
+
+html[data-glass-mode="frosted"] .liquid-glass,
+html[data-glass-mode="frosted"] [class*="liquid-glass"],
+html[data-glass-mode="frosted"] .glass-panel,
+html[data-glass-mode="frosted"] .glass-card,
+html[data-glass-mode="frosted"] .glass-bar,
+html[data-glass-mode="frosted"] .glass-pill {
+  background-color: var(--tw-frost-bg) !important;
+  background-image: var(--tw-frost-grain), linear-gradient(155deg, rgba(255, 255, 255, 0.72) 0%, rgba(242, 246, 252, 0.56) 100%) !important;
+  background-size: 160px 160px, 100% 100% !important;
+  backdrop-filter: var(--tw-frost-blur) !important;
+  -webkit-backdrop-filter: var(--tw-frost-blur) !important;
+  border: 1px solid var(--tw-frost-border) !important;
+  box-shadow: var(--tw-frost-shadow) !important;
+}
+
+html[data-glass-mode="frosted"] .modal-content,
+html[data-glass-mode="frosted"] .modal-dialog,
+html[data-glass-mode="frosted"] .product-modal,
+html[data-glass-mode="frosted"] .spec-modal,
+html[data-glass-mode="frosted"] .tw-auth-dialog,
+html[data-glass-mode="frosted"] [role="dialog"] > .modal-box {
+  background-color: var(--tw-frost-bg-strong) !important;
+  background-image: var(--tw-frost-grain), linear-gradient(165deg, rgba(255, 255, 255, 0.88) 0%, rgba(244, 247, 252, 0.78) 100%) !important;
+  background-size: 160px 160px, 100% 100% !important;
+  backdrop-filter: blur(30px) saturate(170%) !important;
+  -webkit-backdrop-filter: blur(30px) saturate(170%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.86) !important;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.16), 0 0 0 1px rgba(15, 23, 42, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.96) !important;
+}
+
+/* Tắt hiệu ứng khúc xạ Clear SVG nếu còn sót trên DOM */
+html[data-glass-mode="frosted"] .liquid-glass-lens,
+html[data-glass-mode="frosted"] .lg-refraction,
+html[data-glass-mode="frosted"] [data-liquid-refract] {
+  display: none !important;
+}
+
+/* Thanh tìm kiếm Frosted dạng viên thuốc (giống mẫu liquid glass 1 & 2) */
+.tw-fs-pill {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  min-height: 46px;
+  border-radius: 9999px !important;
+  background: var(--tw-pill-bg) !important;
+  background-image: var(--tw-frost-grain), var(--tw-pill-bg) !important;
+  background-size: 140px 140px, 100% 100% !important;
+  backdrop-filter: var(--tw-frost-blur) !important;
+  -webkit-backdrop-filter: var(--tw-frost-blur) !important;
+  border: 1px solid rgba(255, 255, 255, 0.86) !important;
+  box-shadow: var(--tw-pill-shadow) !important;
+  transition: box-shadow 0.22s ease, background 0.22s ease, border-color 0.22s ease, transform 0.2s ease !important;
+}
+
+.tw-fs-pill:hover {
+  border-color: rgba(255, 255, 255, 0.96) !important;
+  box-shadow: inset 0 2px 5px rgba(100, 116, 139, 0.18), inset 0 -2px 5px rgba(255, 255, 255, 1), 0 10px 28px rgba(15, 23, 42, 0.1) !important;
+}
+
+.tw-fs-pill:focus-within,
+.tw-fs-pill.tw-fs-active {
+  background: rgba(255, 255, 255, 0.94) !important;
+  background-image: var(--tw-frost-grain), linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(248, 250, 252, 0.92) 100%) !important;
+  border-color: rgba(255, 255, 255, 1) !important;
+  box-shadow: var(--tw-pill-shadow-focus) !important;
+}
+
+.tw-fs-pill > input.tw-fs-input {
+  width: 100% !important;
+  min-width: 0 !important;
+  height: 100% !important;
+  min-height: 44px !important;
+  margin: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  border-radius: 9999px !important;
+  font-size: 15px !important;
+  font-weight: 500 !important;
+  color: #1e293b !important;
+  letter-spacing: -0.005em;
+}
+
+.tw-fs-pill > input.tw-fs-input::placeholder {
+  color: #64748b !important;
+  font-weight: 500 !important;
+  opacity: 0.9 !important;
+}
+
+.tw-fs-pill.tw-fs-active > input.tw-fs-input::placeholder {
+  color: #94a3b8 !important;
+  font-weight: 400 !important;
+}
+
+.tw-fs-pill > input.tw-fs-input::-webkit-search-cancel-button,
+.tw-fs-pill > input.tw-fs-input::-webkit-search-decoration {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  display: none !important;
+}
+
+/* Chế độ solo nếu input đứng lẻ trong container chung */
+input.tw-fs-input-solo {
+  min-height: 46px !important;
+  border-radius: 9999px !important;
+  background-color: rgba(255, 255, 255, 0.88) !important;
+  background-image: var(--tw-pill-bg) !important;
+  backdrop-filter: var(--tw-frost-blur) !important;
+  -webkit-backdrop-filter: var(--tw-frost-blur) !important;
+  border: 1px solid rgba(255, 255, 255, 0.86) !important;
+  box-shadow: var(--tw-pill-shadow) !important;
+  outline: none !important;
+  font-size: 15px !important;
+  font-weight: 500 !important;
+  color: #1e293b !important;
+  transition: box-shadow 0.22s ease, background 0.22s ease !important;
+}
+
+input.tw-fs-input-solo:focus {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(248, 250, 252, 0.94) 100%) !important;
+  box-shadow: var(--tw-pill-shadow-focus) !important;
+}
+
+/* Icon kính lúp trái & nút xóa / micro phải */
+.tw-fs-icon-left {
+  position: absolute !important;
+  left: 16px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 20px !important;
+  height: 20px !important;
+  color: #475569 !important;
+  pointer-events: none !important;
+  z-index: 2 !important;
+}
+
+.tw-fs-pad-left {
+  padding-left: 44px !important;
+}
+
+.tw-fs-pad-right {
+  padding-right: 78px !important;
+}
+
+.tw-fs-pad-right-mic {
+  padding-right: 46px !important;
+}
+
+.tw-fs-clear,
+.tw-fs-mic {
+  position: absolute !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  width: 30px !important;
+  height: 30px !important;
+  border: none !important;
+  background: transparent !important;
+  border-radius: 9999px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  color: #475569 !important;
+  cursor: pointer !important;
+  padding: 0 !important;
+  z-index: 3 !important;
+  transition: background 0.16s ease, color 0.16s ease, transform 0.16s ease !important;
+}
+
+.tw-fs-mic {
+  right: 10px !important;
+}
+
+.tw-fs-clear {
+  right: 42px !important;
+  opacity: 0;
+  pointer-events: none !important;
+}
+
+.tw-fs-clear.show {
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+
+.tw-fs-clear:hover,
+.tw-fs-mic:hover {
+  background: rgba(15, 23, 42, 0.06) !important;
+  color: #0f172a !important;
+}
+
+.tw-fs-mic.is-listening {
+  background: rgba(37, 99, 235, 0.12) !important;
+  color: #2563eb !important;
+  animation: twFsPulse 1.15s infinite ease-in-out;
+}
+
+@keyframes twFsPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.35); }
+  50% { box-shadow: 0 0 0 6px rgba(37, 99, 235, 0); }
+}
+
+/* Popup gợi ý tách rời (giống mẫu liquid glass 2) */
+.tw-fs-popup {
+  position: fixed !important;
+  z-index: 99960 !important;
+  border-radius: 26px !important;
+  padding: 10px 8px !important;
+  background-color: rgba(255, 255, 255, 0.9) !important;
+  background-image: var(--tw-frost-grain), linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(247, 249, 252, 0.88) 100%) !important;
+  background-size: 160px 160px, 100% 100% !important;
+  backdrop-filter: blur(32px) saturate(170%) !important;
+  -webkit-backdrop-filter: blur(32px) saturate(170%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.94) !important;
+  box-shadow: 0 22px 48px rgba(15, 23, 42, 0.14), 0 6px 16px rgba(15, 23, 42, 0.06), 0 0 0 1px rgba(15, 23, 42, 0.05), inset 0 1px 0 rgba(255, 255, 255, 1) !important;
+  max-height: min(360px, 56vh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  opacity: 0;
+  transform: translateY(-6px) scale(0.985);
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  box-sizing: border-box !important;
+}
+
+.tw-fs-popup.open {
+  opacity: 1 !important;
+  transform: translateY(0) scale(1) !important;
+  pointer-events: auto !important;
+}
+
+.tw-fs-popup-note {
+  padding: 6px 14px 4px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #94a3b8;
+  letter-spacing: 0.02em;
+}
+
+.tw-fs-row {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  width: 100% !important;
+  padding: 11px 14px !important;
+  border: none !important;
+  background: transparent !important;
+  border-radius: 16px !important;
+  text-align: left !important;
+  cursor: pointer !important;
+  font-size: 15px !important;
+  line-height: 1.35 !important;
+  color: #1e293b !important;
+  transition: background 0.14s ease !important;
+  box-sizing: border-box !important;
+}
+
+.tw-fs-row:hover,
+.tw-fs-row.is-active {
+  background: rgba(15, 23, 42, 0.055) !important;
+}
+
+.tw-fs-row-icon {
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #475569;
+}
+
+.tw-fs-row-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tw-fs-prefix {
+  color: #94a3b8;
+  font-weight: 400;
+}
+
+.tw-fs-suffix {
+  color: #1e293b;
+  font-weight: 600;
+}
+
+.tw-fs-meta {
+  flex: 0 0 auto;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #94a3b8;
+}
+
+.tw-fs-empty {
+  padding: 16px 14px;
+  text-align: center;
+  font-size: 13.5px;
+  color: #64748b;
+}
+
+.tw-fs-del {
+  flex: 0 0 24px;
+  width: 24px;
+  height: 24px;
+  border: none;
+  background: transparent;
+  color: #94a3b8;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.tw-fs-del:hover {
+  background: rgba(15, 23, 42, 0.08);
+  color: #334155;
+}
+
+/* Desktop rộng: giữ thanh tìm kiếm rộng rãi, cân đối như mẫu */
+@media (min-width: 768px) {
+  .tw-fs-pill {
+    min-width: 280px;
+  }
+}
+
+/* Mobile: giảm blur để cuộn mượt và popup gọn trong màn hình */
+@media (max-width: 767px) {
+  html[data-glass-mode="frosted"] header,
+  html[data-glass-mode="frosted"] .site-header,
+  html[data-glass-mode="frosted"] [role="banner"],
+  html[data-glass-mode="frosted"] .bottom-nav,
+  html[data-glass-mode="frosted"] .mobile-bottom-nav,
+  html[data-glass-mode="frosted"] [class*="bottom-nav"],
+  html[data-glass-mode="frosted"] .liquid-glass,
+  html[data-glass-mode="frosted"] [class*="liquid-glass"],
+  html[data-glass-mode="frosted"] .glass-panel,
+  html[data-glass-mode="frosted"] .glass-card,
+  .tw-fs-pill,
+  .tw-fs-popup {
+    backdrop-filter: var(--tw-frost-blur-mobile) !important;
+    -webkit-backdrop-filter: var(--tw-frost-blur-mobile) !important;
+  }
+
+  .tw-fs-popup {
+    border-radius: 24px !important;
+    max-height: min(300px, 48vh);
+  }
+
+  .tw-fs-row {
+    padding: 11px 12px !important;
+    font-size: 14.5px !important;
+  }
+
+  .tw-fs-meta {
+    display: none !important;
+  }
+}
