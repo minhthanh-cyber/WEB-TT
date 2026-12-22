@@ -588,6 +588,7 @@ window.WEBTT_DB_SCHEMA = {"profiles":{"pk":"id","role":"role","pwUpdatedAt":null
     } catch {}
   }
 
+  try { window.__TW_OPEN_AUTH_MODAL = openModal; } catch (_) {}
   function openModal(tab = 'login') {
     buildModal();
     const sess = loadSession();
@@ -617,6 +618,9 @@ window.WEBTT_DB_SCHEMA = {"profiles":{"pk":"id","role":"role","pwUpdatedAt":null
   }
 
   function isExcludedNonAccountEl(el) {
+    /* TW_MOBILE_ACCOUNT_EXCLUDE_FIX */
+    if (el && (el.id === 'mobile-account-toggle' || el.id === 'account-toggle' || (el.classList && el.classList.contains('mobile-menu-account-toggle')) || (el.closest && el.closest('#mobile-account-toggle, #account-toggle, .mobile-menu-account-toggle')))) return false;
+
     if (!el) return true;
     if (el.classList.contains('tw-auth-trigger') || el.classList.contains('tw-fs-clear') || el.classList.contains('tw-fs-mic')) return true;
     if (el.id === 'mobile-account-toggle' || el.id === 'account-toggle' || (el.classList && el.classList.contains('mobile-menu-account-toggle'))) return false;
@@ -798,3 +802,130 @@ window.WEBTT_DB_SCHEMA = {"profiles":{"pk":"id","role":"role","pwUpdatedAt":null
     openModal('login');
   }, true);
 })();
+/* TW_MOBILE_ACCOUNT_CAPTURE_FIX_START */
+(function initTwMobileAccountCaptureFix() {
+  if (window.__TW_MOBILE_ACCOUNT_CAPTURE_FIX_READY) return;
+  window.__TW_MOBILE_ACCOUNT_CAPTURE_FIX_READY = true;
+
+  function closeMobileMenuPanel() {
+    var panel = document.getElementById('mobile-menu-panel');
+    if (panel) {
+      panel.classList.remove('open', 'active', 'show', 'is-open', 'visible');
+      panel.setAttribute('aria-hidden', 'true');
+      if (panel.style && panel.style.display === 'block') panel.style.display = '';
+    }
+    var toggles = document.querySelectorAll('#mobile-menu-toggle, .mobile-menu-toggle, [aria-controls="mobile-menu-panel"]');
+    toggles.forEach(function (btn) {
+      btn.classList.remove('open', 'active', 'is-open');
+      btn.setAttribute('aria-expanded', 'false');
+    });
+    var overlays = document.querySelectorAll('#mobile-menu-backdrop, #mobile-menu-overlay, .mobile-menu-backdrop, .mobile-menu-overlay');
+    overlays.forEach(function (ov) {
+      ov.classList.remove('open', 'active', 'show', 'is-open');
+      ov.setAttribute('aria-hidden', 'true');
+    });
+    document.body.classList.remove('menu-open', 'mobile-menu-open', 'no-scroll');
+    document.body.style.overflow = '';
+    document.documentElement.style.overflow = '';
+  }
+
+  function hideLegacyAccountModal() {
+    var legacy = document.getElementById('account-modal');
+    if (legacy) {
+      legacy.classList.remove('open', 'active', 'show', 'is-open');
+      legacy.setAttribute('aria-hidden', 'true');
+      legacy.style.display = 'none';
+    }
+  }
+
+  function forceOpenTwAuthBackdrop(mode) {
+    var targetTab = mode === 'register' ? 'register' : 'login';
+    hideLegacyAccountModal();
+    document.body.classList.add('tw-auth-open');
+
+    if (typeof window.__TW_OPEN_AUTH_MODAL === 'function') {
+      try {
+        window.__TW_OPEN_AUTH_MODAL(targetTab);
+      } catch (_) {}
+    }
+
+    var backdrop = document.getElementById('tw-auth-backdrop');
+    if (!backdrop) {
+      var desktopBtn = document.getElementById('account-toggle');
+      if (desktopBtn) {
+        desktopBtn.click();
+        backdrop = document.getElementById('tw-auth-backdrop');
+      }
+    }
+
+    if (backdrop) {
+      backdrop.hidden = false;
+      backdrop.removeAttribute('hidden');
+      backdrop.setAttribute('aria-hidden', 'false');
+      backdrop.classList.add('open', 'active', 'show', 'is-open');
+      if (getComputedStyle(backdrop).display === 'none') {
+        backdrop.style.display = 'flex';
+      }
+      var tabSelectors = targetTab === 'register'
+        ? '[data-tab="register"], [data-auth-tab="register"], [data-mode="register"], #tw-tab-register'
+        : '[data-tab="login"], [data-auth-tab="login"], [data-mode="login"], #tw-tab-login';
+      var tabBtn = backdrop.querySelector(tabSelectors);
+      if (tabBtn && typeof tabBtn.click === 'function') {
+        tabBtn.click();
+      }
+    }
+
+    setTimeout(hideLegacyAccountModal, 40);
+    setTimeout(hideLegacyAccountModal, 180);
+  }
+
+  function isMobileAccountTrigger(target) {
+    if (!target || typeof target.closest !== 'function') return null;
+    var direct = target.closest('#mobile-account-toggle, .mobile-menu-account-toggle, [data-tw-auth-trigger]');
+    if (direct) return direct;
+
+    var inMobileMenu = target.closest('#mobile-menu-panel, .mobile-menu-panel');
+    if (!inMobileMenu) return null;
+
+    var clickable = target.closest('button, a, [role="button"]');
+    if (!clickable) return null;
+
+    var hint = ((clickable.id || '') + ' ' + (clickable.className || '') + ' ' + (clickable.getAttribute('data-i18n') || '') + ' ' + (clickable.textContent || '')).toLowerCase();
+    if (/(account|auth|login|signin|sign-in|register|signup|sign-up|đăng nhập|dang nhap|tạo tài khoản|tao tai khoan|tài khoản|tai khoan)/i.test(hint)) {
+      return clickable;
+    }
+    return null;
+  }
+
+  document.addEventListener('click', function (e) {
+    var trigger = isMobileAccountTrigger(e.target);
+    if (!trigger) return;
+
+    e.preventDefault();
+    e.stopPropagation();
+    if (typeof e.stopImmediatePropagation === 'function') {
+      e.stopImmediatePropagation();
+    }
+
+    var textHint = ((trigger.getAttribute('data-auth-mode') || '') + ' ' + (trigger.textContent || '')).toLowerCase();
+    var mode = /(register|signup|sign-up|tạo tài khoản|tao tai khoan|đăng ký|dang ky)/i.test(textHint) ? 'register' : 'login';
+
+    closeMobileMenuPanel();
+    requestAnimationFrame(function () {
+      forceOpenTwAuthBackdrop(mode);
+    });
+  }, true);
+
+  // Dong bo class tw-auth-open khi modal dong
+  document.addEventListener('click', function (e) {
+    var backdrop = document.getElementById('tw-auth-backdrop');
+    if (!backdrop) return;
+    if (e.target === backdrop || (e.target.closest && e.target.closest('.tw-auth-close, [data-tw-auth-close]'))) {
+      setTimeout(function () {
+        var hidden = backdrop.hidden || backdrop.getAttribute('aria-hidden') === 'true' || getComputedStyle(backdrop).display === 'none';
+        if (hidden) document.body.classList.remove('tw-auth-open');
+      }, 60);
+    }
+  });
+})();
+/* TW_MOBILE_ACCOUNT_CAPTURE_FIX_END */

@@ -12,3 +12,6 @@ Thumbs.db
 .env*
 _raw_specs/
 .env.local
+*.orig
+static.zip
+static/
