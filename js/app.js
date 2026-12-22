@@ -3367,7 +3367,7 @@ function initLanguageControl() {
   });
 }
 
-// 10 hãng hiển thị trên bộ lọc theo đúng thứ tự
+// 12 hãng hiển thị trên bộ lọc theo đúng thứ tự
 const ALLOWED_BRANDS = [
   "Apple",
   "Samsung",
@@ -3501,6 +3501,7 @@ const BRAND_FALLBACK_SVGS = {
   Honor: `<svg class="h-3.5 w-auto max-w-[58px] shrink-0" viewBox="0 0 76 20" fill="none"><text x="38" y="14" text-anchor="middle" fill="currentColor" font-size="10.5" font-weight="800" letter-spacing="1.2">HONOR</text></svg>`,
   Realme: `<svg class="h-3.5 w-auto max-w-[58px] shrink-0" viewBox="0 0 76 20" fill="none"><text x="38" y="14" text-anchor="middle" fill="currentColor" font-size="10.5" font-weight="800" letter-spacing="0.8">realme</text></svg>`,
   Motorola: `<svg class="h-3.5 w-auto max-w-[64px] shrink-0" viewBox="0 0 88 20" fill="none"><text x="44" y="14" text-anchor="middle" fill="currentColor" font-size="9.5" font-weight="800" letter-spacing="0.8">MOTOROLA</text></svg>`,
+  Sony: `<svg class="h-3.5 w-auto max-w-[58px] shrink-0" viewBox="0 0 76 20" fill="none"><text x="38" y="14" text-anchor="middle" fill="currentColor" font-size="11" font-weight="800" letter-spacing="2">SONY</text></svg>`,
 };
 
 const BRAND_LOGOS = Object.fromEntries(
@@ -3536,6 +3537,7 @@ function getBrandDisplayName(brand) {
     Honor: "brands.honor",
     Realme: "brands.realme",
   Motorola: "brands.motorola",
+  Sony: "brands.sony",
   }[norm];
   if (translationKey) return t(translationKey);
   return norm || brand;
@@ -3619,6 +3621,7 @@ function getBrandSearchAliases(brand) {
     Honor: ["honor", "magic", "magic8", "magic7", "win", "power", "gt"],
     Realme: ["realme", "gt series", "neo series", "number series", "q & v", "gt8", "gt7", "neo8", "neo7"],
   Motorola: ["motorola", "moto", "edge", "razr", "signature", "g06", "g35", "g37", "g57", "g86", "power", "fusion"],
+  Sony: ["sony", "xperia", "xperia 1", "xperia 5", "xperia 10", "xperia x", "compact", "bravia", "exmor", "zeiss"],
   }[normalizedBrand] || [];
 
   return [...new Set(
@@ -3766,6 +3769,7 @@ const SEARCH_QUICK_LINKS = [
   { brand: "Honor", label: { vi: "Honor", en: "Honor", zh: "荣耀 Honor" } },
   { brand: "Realme", label: { vi: "Realme", en: "Realme", zh: "真我 Realme" } },
   { brand: "Motorola", label: { vi: "Motorola", en: "Motorola", zh: "摩托罗拉" } },
+  { brand: "Sony", label: { vi: "Sony", en: "Sony", zh: "索尼 Sony" } },
 ];
 
 function renderSearchSuggestions(query = "") {
@@ -7702,7 +7706,7 @@ async function initApp() {
       rawProducts = await res.json();
     }
 
-    // Giữ lại sản phẩm thuộc 10 hãng đang bật (ẩn legacy Huawei / Sony)
+    // Giữ lại sản phẩm thuộc 12 hãng đang bật (bao gồm Sony, ẩn legacy Huawei)
     allProducts = Array.isArray(rawProducts)
       ? rawProducts.filter((p) =>
           ALLOWED_BRANDS.includes(normalizeBrand(p.brand)),

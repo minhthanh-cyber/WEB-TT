@@ -457,3 +457,14 @@ html body #filter-panel #brand-filters .brand-btn:not(.brand-all-btn).is-active 
     padding: 0 8px !important;
   }
 }
+
+/* TW_SONY_FILTER_BTN_START */
+html body #filter-panel #brand-filters .brand-btn.is-active img[src*="sony"],
+html body #filter-panel #brand-filters .brand-btn.bg-blue-600 img[src*="sony"],
+html.dark body #filter-panel #brand-filters .brand-btn:not(.is-active) img[src*="sony"],
+html body.dark-mode #filter-panel #brand-filters .brand-btn:not(.is-active) img[src*="sony"],
+html[data-theme="dark"] body #filter-panel #brand-filters .brand-btn:not(.is-active) img[src*="sony"] {
+  filter: brightness(0) invert(1) !important;
+  mix-blend-mode: normal !important;
+}
+/* TW_SONY_FILTER_BTN_END */
