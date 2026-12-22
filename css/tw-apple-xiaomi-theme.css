@@ -1,0 +1,1148 @@
+/* ==========================================================================
+   WEB-TT (Thanh Wind) — Apple & Xiaomi Minimalist White Redesign (2026)
+   - Xoa bo phong cach Giang sinh / kinh xanh mo cu
+   - Tông trang tinh #FFFFFF + xam nhat #F5F5F7 + chu #1D1D1F
+   - Header 3 vung: Logo trai | Trang chu · Di dong · Tin tuc | 3 icon phai
+   - Mega-menu Xiaomi cho "Di dong" (hang ra mat 2026 + thanh logo 12 hang)
+   - Banner hinh chu nhat lon phong to nhe 3s, net muot tren dien thoai
+   ========================================================================== */
+
+:root {
+  --tw-ax-bg: #ffffff;
+  --tw-ax-surface: #f5f5f7;
+  --tw-ax-surface-hover: #ececef;
+  --tw-ax-ink: #1d1d1f;
+  --tw-ax-muted: #6e6e73;
+  --tw-ax-border: rgba(0, 0, 0, 0.08);
+  --tw-ax-accent: #0071e3;
+  --tw-ax-mi-new: #ea580c;
+  --tw-ax-header-h: 56px;
+  --tw-ax-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Dong bo lai bien cua cac module cu sang tong trang toi gian */
+  --tw-matte-surface: rgba(255, 255, 255, 0.96);
+  --tw-matte-surface-strong: #ffffff;
+  --tw-matte-card: #f5f5f7;
+  --tw-matte-ring: rgba(255, 255, 255, 0.9);
+  --tw-matte-edge: rgba(0, 0, 0, 0.07);
+  --tw-liquid-highlight: none;
+}
+
+/* 1. An triet de moi tan du hieu ung Giang sinh (mu Noel, cay thong, tuyet roi) */
+[class*="noel" i],
+[id*="noel" i],
+[class*="giangsinh" i],
+[id*="giangsinh" i],
+[class*="santa" i],
+[id*="santa" i],
+[class*="christmas" i],
+[id*="christmas" i],
+[class*="xmas" i],
+[id*="xmas" i],
+[class*="snowflake" i],
+[id*="snowflake" i],
+canvas[id*="snow" i],
+canvas[class*="snow" i],
+img[src*="noel" i],
+img[src*="giangsinh" i],
+img[src*="santa" i],
+img[src*="christmas" i],
+img[alt*="noel" i],
+img[alt*="giáng sinh" i] {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* 2. Nen trang tinh toan cuc kieu Apple & Xiaomi */
+html,
+body {
+  background-color: #ffffff !important;
+  background-image: none !important;
+  color: var(--tw-ax-ink) !important;
+  overflow-x: clip;
+}
+
+body::before,
+body::after {
+  background-image: none !important;
+}
+
+main,
+#main,
+.page-shell,
+.app-shell {
+  background-color: #ffffff !important;
+  background-image: none !important;
+}
+
+/* 3. Header trang tinh kieu Apple (KHONG gan backdrop-filter de tranh vo fixed modal iOS) */
+header,
+.site-header,
+#site-header,
+header.tw-ax-header {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 10020 !important;
+  width: 100% !important;
+  min-height: var(--tw-ax-header-h) !important;
+  background-color: #ffffff !important;
+  background-image: none !important;
+  border: none !important;
+  border-bottom: 1px solid var(--tw-ax-border) !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+header.tw-ax-header.is-scrolled {
+  box-shadow: 0 2px 16px -10px rgba(0, 0, 0, 0.14) !important;
+}
+
+/* Khung 3 vung ben trong Header: Trai (Logo) | Giua (3 muc) | Phai (3 icon) */
+.tw-ax-bar {
+  max-width: 1400px;
+  height: var(--tw-ax-header-h);
+  margin: 0 auto;
+  padding: 0 24px;
+  display: grid !important;
+  grid-template-columns: minmax(120px, 1fr) auto minmax(120px, 1fr) !important;
+  align-items: center !important;
+  gap: 16px;
+  box-sizing: border-box;
+}
+
+.tw-ax-left {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  min-width: 0;
+}
+
+.tw-ax-left img {
+  max-height: 32px !important;
+  width: auto !important;
+  object-fit: contain;
+  display: block;
+}
+
+.tw-ax-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  min-width: 0;
+}
+
+.tw-ax-nav-item,
+.tw-ax-center a,
+.tw-ax-center button {
+  position: relative;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: var(--tw-ax-header-h) !important;
+  padding: 0 6px !important;
+  margin: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  color: #1d1d1f !important;
+  -webkit-text-fill-color: #1d1d1f !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.01em !important;
+  white-space: nowrap !important;
+  text-decoration: none !important;
+  cursor: pointer !important;
+  transition: color 0.16s ease !important;
+}
+
+.tw-ax-center a:hover,
+.tw-ax-center button:hover,
+.tw-ax-center .tw-ax-nav-active,
+.tw-ax-center .active,
+.tw-ax-center [aria-current="page"],
+.tw-ax-center .bg-blue-600,
+.tw-ax-center .is-active {
+  color: #0071e3 !important;
+  -webkit-text-fill-color: #0071e3 !important;
+  font-weight: 600 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.tw-ax-center a::after,
+.tw-ax-center button::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px 2px 0 0;
+  background: #0071e3;
+  transform: scaleX(0);
+  transition: transform 0.2s var(--tw-ax-ease);
+}
+
+.tw-ax-center a:hover::after,
+.tw-ax-center button:hover::after,
+.tw-ax-center .tw-ax-nav-active::after,
+.tw-ax-center .active::after,
+.tw-ax-center [aria-current="page"]::after,
+.tw-ax-center .is-active::after,
+.tw-ax-center [data-tw-ax-mobile-trigger].is-mega-open::after {
+  transform: scaleX(1);
+}
+
+.tw-ax-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  min-width: 0;
+}
+
+/* 3 icon phai: Kinh lup, Hinh nguoi, VN/EN/CN */
+.tw-ax-icon-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px;
+  min-width: 36px !important;
+  height: 36px !important;
+  padding: 0 8px !important;
+  border: 1px solid transparent !important;
+  border-radius: 999px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #1d1d1f !important;
+  -webkit-text-fill-color: #1d1d1f !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  line-height: 1 !important;
+  cursor: pointer !important;
+  transition: background-color 0.16s ease, border-color 0.16s ease !important;
+  touch-action: manipulation;
+  white-space: nowrap;
+}
+
+.tw-ax-icon-btn:hover {
+  background: var(--tw-ax-surface) !important;
+}
+
+.tw-ax-icon-btn svg {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+}
+
+.tw-ax-lang-btn {
+  border-color: rgba(0, 0, 0, 0.10) !important;
+  padding: 0 10px !important;
+  height: 32px !important;
+  background: #ffffff !important;
+  font-size: 12px !important;
+  letter-spacing: 0.02em;
+}
+
+.tw-ax-lang-btn:hover {
+  background: var(--tw-ax-surface) !important;
+  border-color: rgba(0, 0, 0, 0.18) !important;
+}
+
+.tw-ax-lang-btn svg {
+  width: 15px;
+  height: 15px;
+  opacity: 0.85;
+}
+
+/* Menu 3 gach chi hien tren mobile */
+.tw-ax-right #mobile-menu-toggle,
+.tw-ax-right .mobile-menu-toggle {
+  display: none !important;
+}
+
+/* Dropdown chon ngon ngu VN / EN / CN neu can */
+.tw-ax-lang-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.tw-ax-lang-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 148px;
+  padding: 6px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.09);
+  box-shadow: 0 14px 36px -12px rgba(0, 0, 0, 0.18);
+  z-index: 10050;
+  display: none;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tw-ax-lang-menu.is-open {
+  display: flex;
+}
+
+.tw-ax-lang-opt {
+  appearance: none;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 11px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: #1d1d1f;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 0.14s ease;
+}
+
+.tw-ax-lang-opt:hover {
+  background: var(--tw-ax-surface);
+}
+
+.tw-ax-lang-opt.is-active {
+  background: #eef5ff;
+  color: #0071e3;
+  font-weight: 700;
+}
+
+.tw-ax-lang-code {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--tw-ax-muted);
+  letter-spacing: 0.04em;
+}
+
+.tw-ax-lang-opt.is-active .tw-ax-lang-code {
+  color: #0071e3;
+}
+
+/* Ngan keo Tim Kiem trang tinh khi bam icon Kinh lup */
+.tw-ax-search-drawer {
+  position: fixed;
+  top: var(--tw-ax-header-h);
+  left: 0;
+  right: 0;
+  z-index: 10030;
+  background: #ffffff;
+  border-bottom: 1px solid var(--tw-ax-border);
+  box-shadow: 0 22px 48px -20px rgba(0, 0, 0, 0.16);
+  padding: 14px 24px 18px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  pointer-events: none;
+  transition: opacity 0.2s var(--tw-ax-ease), transform 0.22s var(--tw-ax-ease), visibility 0.2s;
+}
+
+.tw-ax-search-drawer.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.tw-ax-search-drawer-inner {
+  max-width: 720px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.tw-ax-search-drawer-inner > :first-child {
+  flex: 1 1 auto !important;
+  max-width: 100% !important;
+  width: 100% !important;
+}
+
+.tw-ax-search-drawer input[type="search"],
+.tw-ax-search-drawer #search-input {
+  width: 100% !important;
+  background: var(--tw-ax-surface) !important;
+  border: 1px solid rgba(0, 0, 0, 0.08) !important;
+  border-radius: 999px !important;
+  color: #1d1d1f !important;
+  height: 44px !important;
+  font-size: 15px !important;
+}
+
+.tw-ax-search-close {
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  border: none;
+  background: var(--tw-ax-surface);
+  color: #1d1d1f;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 18px;
+}
+
+.tw-ax-search-backdrop {
+  position: fixed;
+  top: var(--tw-ax-header-h);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.16);
+  z-index: 10018;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.tw-ax-search-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* An o search cu khi dang nam ngoai ngan keo de Header chi con icon kinh lup */
+header .tw-ax-hidden-source {
+  display: none !important;
+}
+
+/* 4. MEGA-MENU kieu Xiaomi khi re chuot vao "Di dong" */
+.tw-ax-mega-backdrop {
+  position: fixed;
+  top: var(--tw-ax-header-h);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.22);
+  z-index: 10015;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.22s ease, visibility 0.22s ease;
+}
+
+.tw-ax-mega-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.tw-ax-megamenu {
+  position: fixed;
+  top: var(--tw-ax-header-h);
+  left: 0;
+  right: 0;
+  z-index: 10019;
+  background: #ffffff;
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 26px 56px -18px rgba(0, 0, 0, 0.16);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  pointer-events: none;
+  transition: opacity 0.22s var(--tw-ax-ease), transform 0.24s var(--tw-ax-ease), visibility 0.22s;
+}
+
+.tw-ax-megamenu.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.tw-ax-mega-inner {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 26px 28px 18px;
+  display: grid;
+  grid-template-columns: 224px minmax(0, 1fr);
+  gap: 24px 32px;
+  align-items: start;
+}
+
+.tw-ax-mega-sidebar {
+  border-right: 1px solid rgba(0, 0, 0, 0.06);
+  padding-right: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+.tw-ax-mega-side-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--tw-ax-ink);
+  margin: 0 0 10px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.tw-ax-mega-side-badge {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--tw-ax-mi-new);
+  background: rgba(234, 88, 12, 0.1);
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.tw-ax-mega-brand-btn {
+  appearance: none;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: #424245;
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.tw-ax-mega-brand-btn:hover,
+.tw-ax-mega-brand-btn.is-active {
+  background: var(--tw-ax-surface);
+  color: var(--tw-ax-mi-new);
+  font-weight: 600;
+}
+
+.tw-ax-mega-brand-count {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--tw-ax-muted);
+}
+
+.tw-ax-mega-brand-btn.is-active .tw-ax-mega-brand-count {
+  color: var(--tw-ax-mi-new);
+}
+
+.tw-ax-mega-main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.tw-ax-mega-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.tw-ax-mega-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 22px 12px 16px;
+  border-radius: 14px;
+  background: #f7f7f8;
+  border: 1px solid rgba(0, 0, 0, 0.03);
+  text-decoration: none;
+  color: #1d1d1f;
+  cursor: pointer;
+  min-height: 228px;
+  transition: transform 0.2s var(--tw-ax-ease), background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tw-ax-mega-card:hover {
+  background: #f0f1f4;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px -14px rgba(0, 0, 0, 0.16);
+}
+
+.tw-ax-mega-new {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--tw-ax-mi-new);
+}
+
+.tw-ax-mega-img-wrap {
+  width: 100%;
+  height: 132px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.tw-ax-mega-img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.tw-ax-mega-name {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+  color: #1d1d1f;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.tw-ax-mega-price {
+  margin-top: 4px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--tw-ax-muted);
+}
+
+.tw-ax-mega-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+  flex-wrap: wrap;
+}
+
+.tw-ax-mega-all-brands {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 2px 0;
+  flex: 1 1 auto;
+  min-width: 0;
+  scrollbar-width: none;
+}
+
+.tw-ax-mega-all-brands::-webkit-scrollbar {
+  display: none;
+}
+
+.tw-ax-brand-chip {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  background: #ffffff;
+  color: #1d1d1f;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  flex-shrink: 0;
+  text-decoration: none;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.tw-ax-brand-chip:hover {
+  background: var(--tw-ax-surface);
+  border-color: rgba(0, 0, 0, 0.18);
+}
+
+.tw-ax-brand-chip img {
+  height: 13px;
+  width: auto;
+  max-width: 48px;
+  object-fit: contain;
+  display: block;
+}
+
+.tw-ax-mega-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.tw-ax-mega-action-link {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--tw-ax-surface);
+  color: #1d1d1f;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.tw-ax-mega-action-link:hover {
+  background: #1d1d1f;
+  color: #ffffff;
+}
+
+/* 5. BANNER THUMBNAIL HINH CHU NHAT TO GIONG XIAOMI (Zoom nhe 3s) */
+.tw-banner-section {
+  position: relative;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto 24px auto;
+  padding: 0 20px;
+  box-sizing: border-box;
+}
+
+.tw-banner-container {
+  position: relative;
+  width: 100%;
+  height: clamp(360px, 34vw, 520px);
+  overflow: hidden;
+  border-radius: 18px;
+  background: #f5f5f7;
+  box-shadow: 0 10px 30px -18px rgba(0, 0, 0, 0.18);
+  isolation: isolate;
+  touch-action: pan-y;
+}
+
+.tw-banner-slides {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.tw-banner-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.55s var(--tw-ax-ease), visibility 0.55s;
+  z-index: 1;
+}
+
+.tw-banner-slide.is-active {
+  opacity: 1;
+  visibility: visible;
+  z-index: 2;
+}
+
+.tw-banner-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+  transform: translate3d(0, 0, 0) scale(1);
+  transform-origin: center center;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  image-rendering: auto;
+  filter: contrast(1.03) saturate(1.03);
+  will-change: transform;
+}
+
+.tw-banner-slide.is-active .tw-banner-img {
+  animation: twAxKenBurns3s 3.05s linear forwards;
+}
+
+@keyframes twAxKenBurns3s {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(0, 0, 0) scale(1.055); }
+}
+
+.tw-banner-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.58) 0%, rgba(0, 0, 0, 0.14) 34%, rgba(0, 0, 0, 0) 60%);
+  z-index: 3;
+  pointer-events: none;
+}
+
+.tw-banner-content {
+  position: absolute;
+  bottom: 34px;
+  left: 38px;
+  right: 120px;
+  z-index: 4;
+  color: #ffffff;
+  pointer-events: none;
+  transform: translateY(10px);
+  opacity: 0;
+  transition: transform 0.45s var(--tw-ax-ease), opacity 0.45s;
+}
+
+.tw-banner-slide.is-active .tw-banner-content {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.tw-banner-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  color: #1d1d1f;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.tw-banner-title {
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  margin: 0 0 6px 0;
+  color: #ffffff;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.4);
+}
+
+.tw-banner-desc {
+  font-size: 14.5px;
+  font-weight: 500;
+  line-height: 1.35;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
+}
+
+/* Mui ten hai ben kieu Xiaomi (vong tron trang mo) */
+.tw-banner-nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  color: #1d1d1f;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 5;
+  opacity: 0.78;
+  transition: opacity 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+.tw-banner-nav-btn:hover {
+  opacity: 1;
+  background: #ffffff;
+  transform: translateY(-50%) scale(1.06);
+}
+
+.tw-banner-nav-btn.prev { left: 16px; }
+.tw-banner-nav-btn.next { right: 16px; }
+
+/* Thanh gach ngang kieu Xiaomi can giua phia duoi banner */
+.tw-banner-dots {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 5;
+}
+
+.tw-banner-dot {
+  width: 22px;
+  height: 3px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.45);
+  cursor: pointer;
+  transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+.tw-banner-dot.is-active {
+  width: 34px;
+  background: #ffffff;
+}
+
+/* 6. Thu gon thanh loc hang ngoai trang (#filter-panel) thanh 1 hang truot ngang tiet kiem dien tich */
+html body #filter-panel {
+  background: #ffffff !important;
+  background-image: none !important;
+  border: 1px solid var(--tw-ax-border) !important;
+  border-radius: 16px !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  padding: 12px 16px !important;
+}
+
+html body #filter-panel #brand-filters {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  gap: 8px !important;
+  padding: 2px 0 4px !important;
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+}
+
+html body #filter-panel #brand-filters .brand-btn {
+  flex: 0 0 auto !important;
+  width: auto !important;
+  min-width: 78px !important;
+  height: 38px !important;
+  padding: 0 14px !important;
+  border-radius: 999px !important;
+  background: var(--tw-ax-surface) !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+  color: #1d1d1f !important;
+}
+
+html body #filter-panel #brand-filters .brand-btn:not(.is-active):hover {
+  background: var(--tw-ax-surface-hover) !important;
+  border-color: rgba(0, 0, 0, 0.12) !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+html body #filter-panel #brand-filters .brand-btn.is-active {
+  background: #1d1d1f !important;
+  color: #ffffff !important;
+  border-color: #1d1d1f !important;
+}
+
+html body #filter-panel #brand-filters .brand-btn.is-active img {
+  filter: brightness(0) invert(1) !important;
+  mix-blend-mode: normal !important;
+}
+
+/* 7. The san pham toi gian sang trong kieu Apple / Xiaomi */
+.product-card,
+.phone-card,
+.glass-card,
+.card-glass,
+.spec-card,
+.feature-card {
+  background-color: #f5f5f7 !important;
+  background-image: none !important;
+  border: 1px solid rgba(0, 0, 0, 0.04) !important;
+  border-radius: 20px !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  transition: transform 0.22s var(--tw-ax-ease), background-color 0.22s ease, box-shadow 0.22s ease !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .product-card:hover,
+  .phone-card:hover {
+    background-color: #f0f0f3 !important;
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px -18px rgba(0, 0, 0, 0.16) !important;
+  }
+}
+
+/* Footer sang sach kieu Apple */
+footer,
+.site-footer,
+#footer {
+  background-color: #f5f5f7 !important;
+  background-image: none !important;
+  border-top: 1px solid var(--tw-ax-border) !important;
+  color: #1d1d1f !important;
+}
+
+/* Modal / menu di dong / popup trang sach */
+#mobile-menu-panel,
+.mobile-menu-panel,
+.modal-content,
+.modal-dialog,
+.modal-box,
+.tw-auth-modal,
+.tw-auth-card,
+#tw-auth-backdrop .tw-auth-card,
+#tw-auth-backdrop .tw-auth-modal,
+.dropdown-menu {
+  background-color: #ffffff !important;
+  background-image: none !important;
+  border: 1px solid var(--tw-ax-border) !important;
+  box-shadow: 0 22px 54px -20px rgba(0, 0, 0, 0.22) !important;
+}
+
+/* 8. Responsive cho dien thoai (<= 900px) */
+@media (max-width: 900px) {
+  :root {
+    --tw-ax-header-h: 52px;
+  }
+
+  .tw-ax-bar {
+    padding: 0 12px;
+    grid-template-columns: auto 1fr !important;
+    gap: 8px;
+  }
+
+  .tw-ax-center {
+    display: none !important;
+  }
+
+  .tw-ax-right {
+    gap: 4px;
+  }
+
+  .tw-ax-right #mobile-menu-toggle,
+  .tw-ax-right .mobile-menu-toggle {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    min-width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    background: transparent !important;
+    color: #1d1d1f !important;
+    border: none !important;
+  }
+
+  .tw-ax-icon-btn {
+    min-width: 34px !important;
+    height: 34px !important;
+    padding: 0 6px !important;
+  }
+
+  .tw-ax-lang-btn {
+    height: 30px !important;
+    padding: 0 8px !important;
+    font-size: 11px !important;
+  }
+
+  .tw-ax-megamenu,
+  .tw-ax-mega-backdrop {
+    display: none !important;
+  }
+
+  .tw-ax-search-drawer {
+    padding: 10px 12px 14px;
+  }
+
+  .tw-ax-search-drawer input[type="search"],
+  .tw-ax-search-drawer #search-input {
+    font-size: 16px !important;
+  }
+
+  /* Banner Mobile 16:9 sac net, thay ro san pham */
+  .tw-banner-section {
+    padding: 0 12px;
+    margin: 10px auto 16px auto;
+  }
+
+  .tw-banner-container {
+    height: auto;
+    aspect-ratio: 16 / 9;
+    min-height: 200px;
+    border-radius: 14px;
+  }
+
+  .tw-banner-content {
+    bottom: 22px;
+    left: 14px;
+    right: 14px;
+  }
+
+  .tw-banner-badge {
+    font-size: 9px;
+    padding: 2px 7px;
+    margin-bottom: 4px;
+  }
+
+  .tw-banner-title {
+    font-size: 16.5px;
+    margin-bottom: 2px;
+  }
+
+  .tw-banner-desc {
+    font-size: 11px;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .tw-banner-nav-btn {
+    display: none;
+  }
+
+  .tw-banner-dots {
+    bottom: 8px;
+    gap: 5px;
+  }
+
+  .tw-banner-dot {
+    width: 14px;
+    height: 2.5px;
+  }
+
+  .tw-banner-dot.is-active {
+    width: 24px;
+  }
+
+  /* Thanh dieu huong duoi mobile (neu co) cung trang tinh, chu den ro net */
+  nav,
+  .bottom-nav,
+  .mobile-nav,
+  #mobile-menu-panel,
+  .mobile-menu-panel {
+    background-color: #ffffff !important;
+    background-image: none !important;
+    border-color: rgba(0, 0, 0, 0.08) !important;
+  }
+
+  nav a,
+  nav button,
+  #mobile-menu-panel a,
+  #mobile-menu-panel button {
+    color: #1d1d1f !important;
+    -webkit-text-fill-color: #1d1d1f !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tw-banner-slide.is-active .tw-banner-img {
+    animation: none;
+  }
+}
