@@ -488,6 +488,10 @@
 
     if (popupPosEl) {
       popupPosEl.classList.add("is-hidden");
+    popupPosEl.classList.remove("is-search-open", "is-menu-open");
+    popupCardEl?.classList.remove("is-search-mode", "is-menu-mode");
+    if (rootEl) delete rootEl.dataset.lgPopup;
+    delete document.documentElement.dataset.lgSearchOpen;
       popupPosEl.setAttribute("aria-hidden", "true");
     }
     if (popupCardEl) {
@@ -648,6 +652,13 @@
     const isSearch = nextKey === "search";
     searchViewEl?.classList.toggle("is-hidden", !isSearch);
     menuViewEl?.classList.toggle("is-hidden", isSearch);
+    popupPosEl.classList.toggle("is-search-open", isSearch);
+    popupPosEl.classList.toggle("is-menu-open", !isSearch);
+    popupCardEl.classList.toggle("is-search-mode", isSearch);
+    popupCardEl.classList.toggle("is-menu-mode", !isSearch);
+    if (rootEl) rootEl.dataset.lgPopup = isSearch ? "search" : "menu";
+    if (isSearch) document.documentElement.dataset.lgSearchOpen = "1";
+    else delete document.documentElement.dataset.lgSearchOpen;
 
     if (isSearch) {
       renderQuickChips();
@@ -724,6 +735,7 @@
     openPopup = null;
 
     scrimEl?.classList.remove("is-open");
+    delete document.documentElement.dataset.lgSearchOpen;
     scrimEl?.setAttribute("aria-hidden", "true");
     popupCardEl?.classList.add("is-closing");
 

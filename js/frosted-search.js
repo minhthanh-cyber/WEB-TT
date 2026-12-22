@@ -281,6 +281,10 @@
       return false;
     }
     const pill = input ? (input.closest('.tw-fs-pill') || input) : null;
+    if (pill && pill.closest && pill.closest('#lg27Root')) {
+      clearMobileTopClasses();
+      return false;
+    }
     if (!pill || !pill.classList.contains('tw-fs-pill') || !isOverlayPill(pill) || !isElementVisible(pill)) {
       clearMobileTopClasses();
       return false;
@@ -1152,4 +1156,30 @@
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
+})();
+
+;(function initWebttVvSync() {
+  if (window.__webttVvSyncBound) return;
+  window.__webttVvSyncBound = true;
+  const root = document.documentElement;
+  const update = () => {
+    const vv = window.visualViewport;
+    if (vv) {
+      root.style.setProperty('--tw-vv-h', Math.round(vv.height) + 'px');
+      if (vv.offsetTop > 1) {
+        root.style.setProperty('--tw-search-top', Math.round(vv.offsetTop + 12) + 'px');
+      } else {
+        root.style.removeProperty('--tw-search-top');
+      }
+    } else {
+      root.style.removeProperty('--tw-vv-h');
+      root.style.removeProperty('--tw-search-top');
+    }
+  };
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', update, { passive: true });
+    window.visualViewport.addEventListener('scroll', update, { passive: true });
+  }
+  window.addEventListener('orientationchange', () => setTimeout(update, 120), { passive: true });
+  update();
 })();

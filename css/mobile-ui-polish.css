@@ -1,0 +1,457 @@
+/* ==========================================================================
+   WEB-TT — Mobile UI Polish (Frosted Menu Sheet, Top Search, PWA & Brand Fix)
+   Light Mode Apple Frosted Glass | Safe-area & Keyboard-aware (2026-12-22)
+   ========================================================================== */
+
+:root {
+  --tw-menu-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.042'/%3E%3C/svg%3E");
+  --tw-search-top: calc(env(safe-area-inset-top, 0px) + 12px);
+  --tw-vv-h: 100dvh;
+}
+
+/* Chống tràn ngang & giật chạm trên Web/App điện thoại */
+html,
+body {
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Chừa khoảng an toàn cho thanh dock nổi & home indicator trên mobile */
+@media (max-width: 767px) {
+  main,
+  #product-grid {
+    scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 72px);
+  }
+  main {
+    padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   1. Sửa nút "Tất cả Model" bị xếp chồng dọc (ghi đè style.css:1305)
+   -------------------------------------------------------------------------- */
+html body #filter-panel #brand-filters .brand-btn.brand-all-btn {
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  white-space: nowrap !important;
+}
+
+html body #filter-panel #brand-filters .brand-btn.brand-all-btn .brand-all-copy {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
+}
+
+html body #filter-panel #brand-filters .brand-btn.brand-all-btn svg {
+  margin: 0 !important;
+  flex: 0 0 auto !important;
+}
+
+@media (max-width: 639px) {
+  html body #filter-panel #brand-filters:not(.is-expanded) .brand-btn.brand-all-btn {
+    min-width: auto !important;
+    width: auto !important;
+    padding: 0 13px !important;
+  }
+
+  html body #filter-panel #brand-filters.is-expanded .brand-btn.brand-all-btn {
+    padding: 0 6px !important;
+    gap: 4px !important;
+  }
+
+  html body #filter-panel #brand-filters.is-expanded .brand-btn.brand-all-btn .brand-all-copy span {
+    font-size: 11.5px !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2. Lớp nền mờ dịu (Scrim) khi mở Menu hoặc Tìm kiếm
+   -------------------------------------------------------------------------- */
+.lg27-scrim.is-open {
+  background: rgba(15, 23, 42, 0.20) !important;
+  -webkit-backdrop-filter: blur(5px) saturate(115%) !important;
+  backdrop-filter: blur(5px) saturate(115%) !important;
+}
+
+/* Giữ cây thông Noel luôn nằm dưới scrim/popup */
+#xmas-tree-corner,
+.xmas-tree-corner,
+#tw-noel-tree,
+.tw-noel-tree {
+  z-index: 40 !important;
+}
+
+/* --------------------------------------------------------------------------
+   3. MENU — Chất liệu nhám mờ pha nhẹ trong suốt (Apple Frosted Sheet)
+   -------------------------------------------------------------------------- */
+html body #lg27PopupPositioner.is-menu-open,
+html body #lg27PopupPositioner:has(#lg27MenuView:not(.is-hidden)) {
+  bottom: calc(80px + env(safe-area-inset-bottom, 0px)) !important;
+  left: 12px !important;
+  right: 12px !important;
+  width: auto !important;
+  max-width: 440px !important;
+  margin-inline: auto !important;
+  z-index: 57 !important;
+}
+
+html body #lg27PopupCard.is-menu-mode,
+html body #lg27PopupCard:has(#lg27MenuView:not(.is-hidden)) {
+  padding: 12px !important;
+  border-radius: 26px !important;
+  background-color: rgba(250, 252, 255, 0.87) !important;
+  background-image:
+    var(--tw-menu-grain),
+    linear-gradient(165deg, rgba(255, 255, 255, 0.92) 0%, rgba(241, 246, 252, 0.82) 100%) !important;
+  background-size: 160px 160px, 100% 100% !important;
+  -webkit-backdrop-filter: blur(30px) saturate(185%) !important;
+  backdrop-filter: blur(30px) saturate(185%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.94) !important;
+  box-shadow:
+    0 24px 56px -14px rgba(15, 23, 42, 0.24),
+    0 6px 18px rgba(15, 23, 42, 0.08),
+    0 0 0 1px rgba(15, 23, 42, 0.065),
+    inset 0 1px 0 rgba(255, 255, 255, 0.98) !important;
+  max-height: calc(var(--tw-vv-h, 100dvh) - 104px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)) !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain !important;
+  scrollbar-width: none !important;
+}
+
+html body #lg27PopupCard.is-menu-mode::-webkit-scrollbar,
+html body #lg27PopupCard:has(#lg27MenuView:not(.is-hidden))::-webkit-scrollbar {
+  display: none !important;
+}
+
+/* Hàng nút trong Menu rõ chữ, tách nền gọn */
+html body #lg27MenuView .lg27-menu-row {
+  border-radius: 15px !important;
+  color: #0f172a !important;
+  font-weight: 600 !important;
+  padding: 8px 12px !important;
+  min-height: 46px !important;
+}
+
+html body #lg27MenuView .lg27-menu-row-bubble {
+  border-radius: 15px !important;
+  background: rgba(255, 255, 255, 0.72) !important;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+}
+
+html body #lg27MenuView .lg27-menu-row-icon {
+  color: #0071e3 !important;
+}
+
+html body #lg27MenuView .lg27-menu-chevron {
+  color: #64748b !important;
+}
+
+/* Cụm chuyển ngôn ngữ VN / EN / CN rõ nét hơn */
+html body #lg27MenuView .lg27-lang-group,
+html body #lg27MenuView [class*="lang-segmented"],
+html body #lg27MenuView [class*="lang-track"] {
+  background: rgba(15, 23, 42, 0.075) !important;
+  border-radius: 999px !important;
+  padding: 2.5px !important;
+}
+
+/* Khối hãng trong Menu: lưới 4 cột cân đối (4-4-3), thẻ trắng khử nền JPG */
+html body #lg27MenuView .lg27-menu-brands-block {
+  margin-top: 8px !important;
+  padding-top: 10px !important;
+  border-top: 1px solid rgba(15, 23, 42, 0.08) !important;
+}
+
+html body #lg27MenuView .lg27-menu-brands-title {
+  margin: 0 4px 8px !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.05em !important;
+  color: #64748b !important;
+}
+
+html body #lg27MenuView .lg27-menu-brands-grid {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 7px !important;
+}
+
+@media (max-width: 340px) {
+  html body #lg27MenuView .lg27-menu-brands-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+}
+
+html body #lg27MenuView .lg27-menu-brand-chip {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px !important;
+  min-width: 0 !important;
+  min-height: 54px !important;
+  padding: 7px 4px 6px !important;
+  border-radius: 14px !important;
+  background: rgba(255, 255, 255, 0.90) !important;
+  border: 1px solid rgba(15, 23, 42, 0.065) !important;
+  box-shadow: 0 2px 6px -2px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 1) !important;
+  transition: transform 0.14s ease, background 0.16s ease, border-color 0.16s ease !important;
+}
+
+html body #lg27MenuView .lg27-menu-brand-chip:active {
+  transform: scale(0.95) !important;
+  background: rgba(235, 244, 255, 0.96) !important;
+  border-color: rgba(0, 113, 227, 0.36) !important;
+}
+
+html body #lg27MenuView .lg27-menu-brand-logo {
+  height: 17px !important;
+  width: auto !important;
+  max-width: 48px !important;
+  object-fit: contain !important;
+  display: block !important;
+  mix-blend-mode: multiply !important;
+  filter: none !important;
+  opacity: 1 !important;
+}
+
+html body #lg27MenuView .lg27-menu-brand-name {
+  display: block !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+  font-size: 10.5px !important;
+  font-weight: 600 !important;
+  line-height: 1.15 !important;
+  color: #1e293b !important;
+}
+
+/* --------------------------------------------------------------------------
+   4. THANH TÌM KIẾM MOBILE — Neo gọn sát đỉnh, thẻ gợi ý ngăn nắp bên dưới
+      (Khớp bố cục mẫu: pill tròn trắng full-width + card bo 24px, ẩn scrollbar)
+   -------------------------------------------------------------------------- */
+@media (max-width: 767px) {
+  html body #lg27PopupPositioner.is-search-open,
+  html body #lg27PopupPositioner:has(#lg27SearchView:not(.is-hidden)) {
+    position: fixed !important;
+    top: var(--tw-search-top) !important;
+    bottom: auto !important;
+    left: 12px !important;
+    right: 12px !important;
+    width: auto !important;
+    max-width: 560px !important;
+    margin-inline: auto !important;
+    z-index: 99955 !important;
+    pointer-events: auto !important;
+    transform: none !important;
+  }
+
+  html body #lg27PopupPositioner.is-search-open #lg27PopupCard,
+  html body #lg27PopupPositioner:has(#lg27SearchView:not(.is-hidden)) #lg27PopupCard {
+    width: 100% !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    transform: none !important;
+    will-change: auto !important;
+    opacity: 1 !important;
+    animation: twTopSearchIn 0.2s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+  }
+
+  html body #lg27PopupPositioner.is-search-open #lg27PopupCard.is-closing,
+  html body #lg27PopupPositioner:has(#lg27SearchView:not(.is-hidden)) #lg27PopupCard.is-closing {
+    opacity: 0 !important;
+    transform: translateY(-6px) !important;
+    transition: opacity 0.14s ease, transform 0.14s ease !important;
+    pointer-events: none !important;
+  }
+
+  @keyframes twTopSearchIn {
+    from {
+      opacity: 0;
+      transform: translateY(-8px) scale(0.985);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  /* Pill nhập tìm kiếm (cả khi frosted-search bọc lẫn khi không bọc) */
+  html body #lg27SearchView .lg27-search-field {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 48px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 9999px !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    gap: 0 !important;
+  }
+
+  /* Nếu không có .tw-fs-pill bọc bên trong -> tự style giống hệt mẫu */
+  html body #lg27SearchView .lg27-search-field:not(:has(.tw-fs-pill)) {
+    height: 48px !important;
+    padding: 0 14px 0 16px !important;
+    gap: 10px !important;
+    background: rgba(255, 255, 255, 0.96) !important;
+    -webkit-backdrop-filter: blur(24px) saturate(170%) !important;
+    backdrop-filter: blur(24px) saturate(170%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.98) !important;
+    box-shadow: 0 12px 30px -6px rgba(15, 23, 42, 0.16), 0 0 0 1px rgba(15, 23, 42, 0.055), inset 0 1px 0 #ffffff !important;
+  }
+
+  /* Khi frosted-search.js ĐÃ bọc #lg27SearchInput bằng .tw-fs-pill */
+  html body #lg27SearchView .tw-fs-pill {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    transform: none !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    height: 48px !important;
+    min-height: 48px !important;
+    max-height: 48px !important;
+    margin: 0 !important;
+    padding: 0 16px 0 16px !important;
+    border-radius: 9999px !important;
+    background-color: rgba(255, 255, 255, 0.96) !important;
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.99) 0%, rgba(246, 249, 253, 0.95) 100%) !important;
+    -webkit-backdrop-filter: blur(24px) saturate(170%) !important;
+    backdrop-filter: blur(24px) saturate(170%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.98) !important;
+    box-shadow:
+      0 14px 34px -8px rgba(15, 23, 42, 0.18),
+      0 2px 8px rgba(15, 23, 42, 0.05),
+      0 0 0 1px rgba(15, 23, 42, 0.055),
+      inset 0 1px 0 #ffffff !important;
+    animation: none !important;
+  }
+
+  /* Ẩn icon kính lúp dư của lg27 nếu frosted-search đã gắn .tw-fs-icon-left */
+  html body #lg27SearchView .lg27-search-field:has(.tw-fs-pill) > .lg27-search-icon {
+    display: none !important;
+  }
+
+  /* Font 16px tránh iOS Safari tự phóng to màn hình khi chạm ô nhập */
+  html body #lg27SearchView input#lg27SearchInput,
+  html body #lg27SearchView .tw-fs-pill > input.tw-fs-input {
+    font-size: 16px !important;
+    font-weight: 500 !important;
+    color: #0f172a !important;
+  }
+
+  /* Không hiện chồng #lg27QuickSection / #lg27SearchResults khi .tw-fs-popup đang mở */
+  html body:has(.tw-fs-popup.open) #lg27QuickSection,
+  html body:has(.tw-fs-popup.open) #lg27SearchResults {
+    display: none !important;
+  }
+
+  /* Card gợi ý / kết quả nội bộ của lg27 (dự phòng khi .tw-fs-popup chưa mở) */
+  html body #lg27SearchView #lg27QuickSection,
+  html body #lg27SearchView #lg27SearchResults:not(.is-hidden) {
+    margin-top: 8px !important;
+    padding: 12px 10px !important;
+    border-radius: 24px !important;
+    background-color: rgba(255, 255, 255, 0.94) !important;
+    background-image: var(--tw-menu-grain), linear-gradient(180deg, rgba(255, 255, 255, 0.97) 0%, rgba(246, 249, 253, 0.93) 100%) !important;
+    background-size: 160px 160px, 100% 100% !important;
+    -webkit-backdrop-filter: blur(26px) saturate(170%) !important;
+    backdrop-filter: blur(26px) saturate(170%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.96) !important;
+    box-shadow:
+      0 20px 44px -10px rgba(15, 23, 42, 0.18),
+      0 4px 12px rgba(15, 23, 42, 0.06),
+      0 0 0 1px rgba(15, 23, 42, 0.05),
+      inset 0 1px 0 #ffffff !important;
+    max-height: min(370px, calc(var(--tw-vv-h, 100dvh) - var(--tw-search-top) - 148px)) !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain !important;
+    scrollbar-width: none !important;
+  }
+
+  html body #lg27SearchView #lg27QuickSection::-webkit-scrollbar,
+  html body #lg27SearchView #lg27SearchResults::-webkit-scrollbar {
+    display: none !important;
+  }
+
+  /* Khóa .tw-fs-popup chuẩn xác ngay dưới pill giống ảnh mẫu, không lệch, không scrollbar */
+  html[data-lg-search-open="1"] body .tw-fs-popup,
+  html body:has(#lg27PopupPositioner.is-search-open) .tw-fs-popup,
+  html body:has(#lg27SearchView:not(.is-hidden)) .tw-fs-popup {
+    position: fixed !important;
+    top: calc(var(--tw-search-top) + 56px) !important;
+    left: 12px !important;
+    right: 12px !important;
+    bottom: auto !important;
+    width: auto !important;
+    max-width: 560px !important;
+    margin-inline: auto !important;
+    padding: 8px 6px !important;
+    border-radius: 24px !important;
+    background-color: rgba(255, 255, 255, 0.96) !important;
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.99) 0%, rgba(248, 250, 253, 0.96) 100%) !important;
+    -webkit-backdrop-filter: blur(26px) saturate(170%) !important;
+    backdrop-filter: blur(26px) saturate(170%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.98) !important;
+    box-shadow:
+      0 22px 48px -12px rgba(15, 23, 42, 0.20),
+      0 4px 14px rgba(15, 23, 42, 0.06),
+      0 0 0 1px rgba(15, 23, 42, 0.05),
+      inset 0 1px 0 #ffffff !important;
+    max-height: min(360px, calc(var(--tw-vv-h, 100dvh) - var(--tw-search-top) - 148px)) !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain !important;
+    scrollbar-width: none !important;
+    z-index: 99960 !important;
+  }
+
+  .tw-fs-popup::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+  }
+
+  html body .tw-fs-popup .tw-fs-row {
+    padding: 12px 14px !important;
+    border-radius: 16px !important;
+    gap: 12px !important;
+    font-size: 15px !important;
+  }
+
+  html body .tw-fs-popup .tw-fs-row:active,
+  html body .tw-fs-popup .tw-fs-row.is-active {
+    background: rgba(15, 23, 42, 0.055) !important;
+  }
+
+  /* Chốt bảo vệ cho legacy .tw-fs-mobile-top (nếu mở #search-modal trực tiếp) */
+  html[data-glass-mode="frosted"] .tw-fs-pill.tw-fs-mobile-top,
+  html[data-glass-mode="frosted"] .tw-fs-pill.tw-fs-pill-overlay.tw-fs-mobile-top {
+    top: var(--tw-search-top) !important;
+    left: 12px !important;
+    right: 12px !important;
+    width: auto !important;
+    max-width: 560px !important;
+    margin-inline: auto !important;
+  }
+}
+
+/* Giữ dock nổi rõ, đúng tầng khi mở Menu/Tìm kiếm */
+html body .lg27-dock-shell {
+  z-index: 56 !important;
+}
