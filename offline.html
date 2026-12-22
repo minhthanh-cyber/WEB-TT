@@ -146,6 +146,12 @@
     </style>
       <meta name="color-scheme" content="light" />
     <link rel="stylesheet" href="./css/frosted-search.css?v=4" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Thanh Wind" />
+  <link rel="stylesheet" href="./css/pwa-app.css?v=1" />
 </head>
   <body>
     <main class="offline-card">
@@ -223,5 +229,36 @@
       });
     </script>
     <script src="./js/frosted-search.js?v=4" defer></script>
+<!-- TW-APP-QR-START -->
+<section id="tw-app-qr-section" class="tw-app-qr-section" aria-label="Tải ứng dụng Thanh Wind">
+  <div class="tw-app-qr-card">
+    <div class="tw-app-qr-info">
+      <span class="tw-app-qr-badge">Ứng dụng PWA • Miễn phí</span>
+      <div class="tw-app-qr-brand">
+        <img class="tw-app-qr-logo" src="./assets/icons/icon-192.png" alt="Thanh Wind" />
+        <h2 class="tw-app-qr-title">Tải ứng dụng Thanh Wind</h2>
+      </div>
+      <p class="tw-app-qr-desc">Quét mã QR bằng camera điện thoại để mở và cài đặt lên màn hình chính. Tra cứu thông số mượt hơn, mở toàn màn hình và không làm phiền nếu bạn chỉ muốn xem trên web.</p>
+    </div>
+    <div class="tw-app-qr-grid">
+      <div class="tw-app-qr-item">
+        <div class="tw-app-qr-frame">
+          <img src="./assets/qr-android.svg?v=1" alt="Mã QR tải ứng dụng Thanh Wind cho Android" width="126" height="126" loading="lazy" />
+        </div>
+        <span class="tw-app-qr-label"><svg width="16" height="16" viewBox="0 0 24 24" fill="#16a34a" aria-hidden="true"><path d="M17.52 9.21l1.43-2.48a.5.5 0 0 0-.87-.5l-1.46 2.53a9.16 9.16 0 0 0-9.24 0L5.92 6.23a.5.5 0 0 0-.87.5l1.43 2.48A8.38 8.38 0 0 0 2 16.5h20a8.38 8.38 0 0 0-4.48-7.29zM8 14a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm8 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>Android</span>
+        <button type="button" class="tw-app-qr-btn" data-tw-install-btn="android">Cài cho Android</button>
+      </div>
+      <div class="tw-app-qr-item">
+        <div class="tw-app-qr-frame">
+          <img src="./assets/qr-ios.svg?v=1" alt="Mã QR tải ứng dụng Thanh Wind cho iOS" width="126" height="126" loading="lazy" />
+        </div>
+        <span class="tw-app-qr-label"><svg width="15" height="15" viewBox="0 0 24 24" fill="#0f172a" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.68-.82 1.14-1.97 1.01-3.12-.98.04-2.16.65-2.86 1.47-.63.72-1.18 1.89-1.03 3.01 1.09.08 2.2-.55 2.88-1.36z"/></svg>iOS</span>
+        <button type="button" class="tw-app-qr-btn" data-tw-install-btn="ios">Hướng dẫn iOS</button>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- TW-APP-QR-END -->
+  <script src="./js/pwa-app.js?v=1" defer></script>
 </body>
 </html>
