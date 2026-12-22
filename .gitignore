@@ -15,3 +15,8 @@ _raw_specs/
 *.orig
 static.zip
 static/
+
+*.old
+*.rej
+*.swp
+desktop.ini

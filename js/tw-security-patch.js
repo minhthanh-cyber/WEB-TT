@@ -1,21 +1,29 @@
 /* ==========================================================================
-   WEB-TT (Thanh Wind) — Client-Side Security Hardening Patch
-   - Chong Reverse Tabnabbing (rel="noopener noreferrer" cho link _blank)
-   - Chong Clickjacking (frame-busting fallback)
-   - Loc XSS / ky tu dieu khien nguy hiem trong input tim kiem & URL
+   WEB-TT (Thanh Wind) — Security Hardening & Anti-Inspection Deterrent
+   - Localhost / 127.0.0.1: van cho phep F12 debug & preview trong VS Code
+   - Production: chan phim tat F12/Ctrl+Shift+I/J/C/K/Ctrl+U/Ctrl+S, chuot phai
+     ngoai o nhap lieu, keo anh, im lang console.log/debug/info, chong clickjacking
+   - Luu y: day la lop ran de phia client; bao mat goc nam o Supabase RLS & Vercel
    ========================================================================== */
 (function initTwSecurityPatch() {
   if (window.__TW_SECURITY_PATCH_READY) return;
   window.__TW_SECURITY_PATCH_READY = true;
 
-  // 1. Frame-busting fallback chong nhung iframe trai phep
+  var isLocalDev = false;
   try {
-    if (window.top !== window.self) {
+    isLocalDev =
+      /^(localhost|127\.0\.0\.1|\[::1\])$/i.test(window.location.hostname) ||
+      window.location.protocol === 'file:';
+  } catch (_) {}
+
+  // 1. Chong nhung iframe trai phep (Clickjacking fallback — bo qua localhost de VS Code preview hoat dong)
+  try {
+    if (!isLocalDev && window.top !== window.self) {
       window.top.location = window.self.location;
     }
   } catch (_) {}
 
-  // 2. Helper escape HTML chong XSS dung chung cho toan app
+  // 2. Helper chong XSS dung chung
   window.twEscapeHtml = function (str) {
     return String(str == null ? '' : str)
       .replace(/&/g, '&amp;')
@@ -32,7 +40,66 @@
     return /^(https?:\/\/|\/|\.\/|\.\.\/|#)/i.test(trimmed);
   };
 
-  // 3. Tu dong hardening moi the <a target="_blank"> va chan href="javascript:..."
+  function isEditableTarget(el) {
+    if (!el || el.nodeType !== 1) return false;
+    var tag = (el.tagName || '').toUpperCase();
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return true;
+    if (el.isContentEditable) return true;
+    if (typeof el.closest === 'function' && el.closest('[contenteditable="true"]')) return true;
+    return false;
+  }
+
+  // 3. Lop ran de tren moi truong production (khong gay do trinh duyet dien thoai)
+  if (!isLocalDev) {
+    window.addEventListener('keydown', function (e) {
+      var k = String(e.key || '').toLowerCase();
+      var code = e.keyCode || e.which || 0;
+      var mod = e.ctrlKey || e.metaKey;
+      var blocked =
+        k === 'f12' || code === 123 ||
+        (mod && e.shiftKey && (k === 'i' || k === 'j' || k === 'c' || k === 'k' || code === 73 || code === 74 || code === 67 || code === 75)) ||
+        (mod && e.altKey && (k === 'i' || k === 'j' || k === 'c' || k === 'k')) ||
+        (mod && (k === 'u' || code === 85)) ||
+        (mod && !isEditableTarget(e.target) && (k === 's' || code === 83));
+
+      if (blocked) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (typeof e.stopImmediatePropagation === 'function') e.stopImmediatePropagation();
+        return false;
+      }
+    }, true);
+
+    // Tat chuot phai ngoai o nhap lieu (van cho phep dan email/mat khau o form dang nhap & tim kiem)
+    document.addEventListener('contextmenu', function (e) {
+      if (isEditableTarget(e.target)) return;
+      e.preventDefault();
+    }, true);
+
+    // Han che keo-tha luu truc tiep anh .webp / logo
+    document.addEventListener('dragstart', function (e) {
+      var el = e.target;
+      if (el && (el.tagName === 'IMG' || (el.closest && el.closest('img')))) {
+        e.preventDefault();
+      }
+    }, true);
+
+    // Canh bao 1 lan & tat console.log/debug/info/trace/table de tranh lo log noi bo
+    try {
+      if (window.console) {
+        var noop = function () {};
+        if (typeof console.warn === 'function') {
+          console.warn('%cCẢNH BÁO BẢO MẬT — Thanh Wind (WEB-TT)', 'color:#dc2626;font-size:17px;font-weight:800;');
+          console.warn('Khu vực này dành cho phát triển. Vui lòng không sao chép trái phép hoặc dán mã lạ vào trình duyệt.');
+        }
+        ['log', 'debug', 'info', 'trace', 'table'].forEach(function (m) {
+          try { console[m] = noop; } catch (_) {}
+        });
+      }
+    } catch (_) {}
+  }
+
+  // 4. Hardening tat ca the <a>: chong Reverse Tabnabbing & href javascript:/vbscript:
   function hardenLinks(root) {
     var scope = root && root.querySelectorAll ? root : document;
     var links = scope.querySelectorAll('a[href]');
@@ -52,7 +119,7 @@
     }
   }
 
-  // 4. Loc ky tu dieu khien/HTML tag doc hai trong o tim kiem (giu nguyen tieng Viet co dau)
+  // 5. Loc ky tu dieu khien/HTML tag doc hai trong o tim kiem (giu nguyen tieng Viet co dau)
   document.addEventListener('input', function (e) {
     var el = e.target;
     if (!el || !el.matches) return;
@@ -60,9 +127,7 @@
       var val = el.value || '';
       var cleaned = val.replace(/[\u0000-\u001F\u007F<>]/g, '');
       if (cleaned.length > 120) cleaned = cleaned.slice(0, 120);
-      if (cleaned !== val) {
-        el.value = cleaned;
-      }
+      if (cleaned !== val) el.value = cleaned;
     }
   }, true);
 
