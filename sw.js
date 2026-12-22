@@ -4,7 +4,7 @@
 // KHÔNG cache Supabase API, /admin/*, /account, /login, /feedback
 // ============================================================================
 
-const CACHE_NAME = "web-tt-v59-sony-20261222164542";
+const CACHE_NAME = "web-tt-v59-ensony-20261222171626";
 const ASSETS_CACHE = "web-tt-assets-v26";
 const ACTIVE_CACHES = [CACHE_NAME, ASSETS_CACHE];
 const MAX_ASSET_ENTRIES = 140;

@@ -1341,6 +1341,7 @@ body.detail-modal-open {
   display: block;
 }
 #brand-filters .brand-btn.bg-blue-600 img[src*="google-pixel"],
+#brand-filters .brand-btn.bg-blue-600 img[src*="sony"],
 #brand-filters .brand-btn.bg-blue-600 img[src*="apple-iphone"],
 #brand-filters .brand-btn.bg-blue-600 img[src*="samsung"],
 #brand-filters .brand-btn.bg-blue-600 img[src*="xiaomi"],
@@ -3188,3 +3189,17 @@ section[id*="news"] img {
   }
 }
 /* === WEB-TT FORCE VVS NEWS END === */
+
+/* TW_SONY_LOGO_FIX_START */
+img[src*="assets/brands/sony.webp"] {
+  object-fit: contain;
+  max-height: 18px;
+  width: auto;
+}
+html.dark img[src*="assets/brands/sony.webp"],
+body.dark-mode img[src*="assets/brands/sony.webp"],
+[data-theme="dark"] img[src*="assets/brands/sony.webp"],
+#brand-filters .brand-btn.bg-blue-600 img[src*="sony"] {
+  filter: brightness(0) invert(1);
+}
+/* TW_SONY_LOGO_FIX_END */
