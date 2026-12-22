@@ -536,3 +536,234 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();
+
+/* === TW-LEGACY-HIDE-START === */
+(() => {
+  'use strict';
+
+  const STATIC_LEGACY_IDS = ["search-suggestions","search-quick-section","search-quick-heading","search-quick-brands","search-suggestion-results","search-suggestion-empty"];
+  const PREF_KEY = 'webtt_legacy_search_mode'; // 'show' để bật lại giao diện cũ
+  const HIDE_DEFAULT = true;
+  const KNOWN_BRANDS = ['google pixel', 'oneplus', 'rog phone', 'honor', 'iphone', 'samsung', 'xiaomi', 'oppo', 'vivo', 'realme', 'huawei', 'sony'];
+  let timer = null;
+
+  function isHideEnabled() {
+    try {
+      if (localStorage.getItem(PREF_KEY) === 'show') return false;
+    } catch {}
+    return HIDE_DEFAULT;
+  }
+
+  function clearLegacyState() {
+    document.querySelectorAll('.tw-legacy-search-hidden').forEach((el) => el.classList.remove('tw-legacy-search-hidden'));
+    document.querySelectorAll('.tw-legacy-search-btn').forEach((el) => el.classList.remove('tw-legacy-search-btn'));
+    document.querySelectorAll('.tw-legacy-search-card').forEach((el) => el.classList.remove('tw-legacy-search-card'));
+    document.querySelectorAll('.tw-fs-pill').forEach((pill) => {
+      pill.style.removeProperty('--tw-mic-right');
+      pill.style.removeProperty('--tw-clear-right');
+      pill.style.removeProperty('--tw-input-pad-right');
+    });
+  }
+
+  function isProtectedEl(el, inp) {
+    if (!el || el.nodeType !== 1) return true;
+    const tag = el.tagName.toUpperCase();
+    if (['BODY', 'HTML', 'MAIN', 'HEADER', 'NAV', 'FOOTER'].includes(tag)) return true;
+    if (el.classList.contains('tw-fs-popup') || el.classList.contains('tw-fs-pill')) return true;
+    if (el.id === 'tw-auth-backdrop' || el.id === 'tw-portal-backdrop') return true;
+    if (inp && el.contains(inp)) return true;
+    if (el.querySelector && el.querySelector('input.tw-fs-input, input[type="search"], .tw-fs-popup, #tw-auth-backdrop, #tw-portal-backdrop')) return true;
+    return false;
+  }
+
+  function elMeta(el) {
+    return [
+      el.id || '',
+      typeof el.className === 'string' ? el.className : (el.getAttribute('class') || ''),
+      el.getAttribute('role') || '',
+      el.getAttribute('aria-label') || ''
+    ].join(' ').toLowerCase();
+  }
+
+  function isDedicatedSearchContainer(parent) {
+    if (!parent || parent.nodeType !== 1) return false;
+    const tag = parent.tagName.toUpperCase();
+    if (['BODY', 'HTML', 'MAIN', 'HEADER', 'NAV', 'FOOTER'].includes(tag)) return false;
+    const meta = elMeta(parent);
+    if (/search|tim[-_\s]?kiem|modal|dialog|overlay|popover/.test(meta)) {
+      if (parent.querySelectorAll('img').length > 14 && !/search|tim[-_\s]?kiem/.test(meta)) return false;
+      return true;
+    }
+    const cs = getComputedStyle(parent);
+    if ((cs.position === 'fixed' || cs.position === 'absolute') && (cs.overflowY === 'auto' || cs.overflowY === 'scroll' || (Number(cs.zIndex) || 0) >= 20)) {
+      if (parent.querySelectorAll('img').length > 14) return false;
+      return true;
+    }
+    return false;
+  }
+
+  function looksLikeLegacyResults(el, pillRect) {
+    if (!el || el.nodeType !== 1) return false;
+    if (el.id && STATIC_LEGACY_IDS.includes(el.id)) return true;
+    const meta = elMeta(el);
+    if (/result|suggest|dropdown|autocomplete|search[-_]?(?:list|body|content|items|panel|brands?|quick|hint|history|popular)|quick[-_]?links?|brand[-_]?list|listbox/.test(meta)) {
+      return true;
+    }
+    const txt = (el.textContent || '').toLowerCase().trim();
+    if (!txt || txt.length > 4000) return false;
+    const r = el.getBoundingClientRect();
+    const isBelow = pillRect && r.width > 0 && r.height > 20 ? r.top >= pillRect.bottom - 18 : true;
+    if (!isBelow) return false;
+
+    const brandHits = KNOWN_BRANDS.filter((b) => txt.includes(b)).length;
+    const clickables = el.querySelectorAll('a, button, li, [role="option"]').length;
+    if (brandHits >= 2 && clickables >= 2) return true;
+
+    const cs = getComputedStyle(el);
+    if ((cs.overflowY === 'auto' || cs.overflowY === 'scroll') && r.width > 160 && r.height > 40 && clickables >= 2) {
+      return true;
+    }
+    return false;
+  }
+
+  function fixRightButtonOverlap(pill) {
+    const pRect = pill.getBoundingClientRect();
+    if (pRect.width < 120 || pRect.height < 28) return;
+    const candidates = new Set();
+    pill.querySelectorAll('button, a, [role="button"], [onclick]').forEach((b) => candidates.add(b));
+    const row = pill.parentElement;
+    if (row && row !== document.body && row.getBoundingClientRect().height <= 96) {
+      row.querySelectorAll('button, a, [role="button"], [onclick]').forEach((b) => candidates.add(b));
+    }
+
+    let maxShiftRight = 0;
+    candidates.forEach((b) => {
+      if (b.classList.contains('tw-fs-mic') || b.classList.contains('tw-fs-clear') || b.classList.contains('tw-fs-icon-left')) return;
+      if (b.classList.contains('tw-legacy-search-btn')) return;
+      const cs = getComputedStyle(b);
+      if (cs.display === 'none' || cs.visibility === 'hidden' || Number(cs.opacity) === 0) return;
+      const bRect = b.getBoundingClientRect();
+      if (bRect.width === 0 || bRect.height === 0) return;
+      const overlapsRight =
+        bRect.left < pRect.right - 2 &&
+        bRect.right > pRect.left + pRect.width * 0.6 &&
+        Math.abs((bRect.top + bRect.height / 2) - (pRect.top + pRect.height / 2)) < 28;
+      if (!overlapsRight) return;
+
+      const meta = (elMeta(b) + ' ' + (b.getAttribute('title') || '')).toLowerCase();
+      const isClearOnly = /(clear|xoa|xóa|reset)/.test(meta) && !/(close|dong|đóng|dismiss|cancel)/.test(meta);
+      if (isClearOnly) {
+        b.classList.add('tw-legacy-search-btn');
+      } else {
+        const needed = Math.max(46, Math.round(pRect.right - bRect.left + 8));
+        if (needed > maxShiftRight) maxShiftRight = needed;
+      }
+    });
+
+    if (maxShiftRight > 0) {
+      const micR = maxShiftRight + 'px';
+      const clrR = (maxShiftRight + 32) + 'px';
+      const padR = (maxShiftRight + 66) + 'px';
+      if (pill.style.getPropertyValue('--tw-mic-right') !== micR) pill.style.setProperty('--tw-mic-right', micR);
+      if (pill.style.getPropertyValue('--tw-clear-right') !== clrR) pill.style.setProperty('--tw-clear-right', clrR);
+      if (pill.style.getPropertyValue('--tw-input-pad-right') !== padR) pill.style.setProperty('--tw-input-pad-right', padR);
+    } else if (pill.style.getPropertyValue('--tw-mic-right')) {
+      pill.style.removeProperty('--tw-mic-right');
+      pill.style.removeProperty('--tw-clear-right');
+      pill.style.removeProperty('--tw-input-pad-right');
+    }
+  }
+
+  function applyLegacyPolicy() {
+    const hide = isHideEnabled();
+    document.documentElement.setAttribute('data-hide-legacy-search', hide ? '1' : '0');
+    if (!hide) {
+      clearLegacyState();
+      return;
+    }
+
+    const inputs = [...document.querySelectorAll('input.tw-fs-input, input.tw-fs-input-solo')];
+    for (const id of STATIC_LEGACY_IDS) {
+      const el = document.getElementById(id);
+      if (el && !inputs.some((inp) => el.contains(inp)) && !isProtectedEl(el, null)) {
+        el.classList.add('tw-legacy-search-hidden');
+      }
+    }
+
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    for (const inp of inputs) {
+      const pill = inp.closest('.tw-fs-pill') || inp;
+      const pillRect = pill.getBoundingClientRect();
+      if (pill.classList.contains('tw-fs-pill') && pillRect.width > 0) {
+        fixRightButtonOverlap(pill);
+      }
+
+      let cur = pill;
+      for (let depth = 0; depth < 3; depth++) {
+        const parent = cur.parentElement;
+        if (!parent || !isDedicatedSearchContainer(parent)) break;
+        let hidAny = false;
+        for (const sib of parent.children) {
+          if (sib === cur || isProtectedEl(sib, inp)) continue;
+          if (looksLikeLegacyResults(sib, pillRect)) {
+            sib.classList.add('tw-legacy-search-hidden');
+            hidAny = true;
+          }
+        }
+        if (hidAny) {
+          const pr = parent.getBoundingClientRect();
+          const isCardNotFullBackdrop = pr.width > 0 && pr.height > 0 && (pr.width < vw * 0.96 || pr.height < vh * 0.92);
+          if (isCardNotFullBackdrop) {
+            parent.classList.add('tw-legacy-search-card');
+          }
+        }
+        cur = parent;
+      }
+    }
+  }
+
+  function scheduleApply(delay = 60) {
+    clearTimeout(timer);
+    timer = setTimeout(applyLegacyPolicy, delay);
+  }
+
+  window.WebTTSearch = Object.assign(window.WebTTSearch || {}, {
+    hideLegacy() {
+      try { localStorage.removeItem(PREF_KEY); } catch {}
+      applyLegacyPolicy();
+      return 'legacy-hidden';
+    },
+    showLegacy() {
+      try { localStorage.setItem(PREF_KEY, 'show'); } catch {}
+      applyLegacyPolicy();
+      return 'legacy-shown';
+    },
+    status() {
+      return {
+        hidden: isHideEnabled(),
+        hiddenNodes: document.querySelectorAll('.tw-legacy-search-hidden').length,
+        hiddenButtons: document.querySelectorAll('.tw-legacy-search-btn').length,
+        cardsCleaned: document.querySelectorAll('.tw-legacy-search-card').length,
+        staticIds: STATIC_LEGACY_IDS
+      };
+    }
+  });
+
+  function boot() {
+    applyLegacyPolicy();
+    const obs = new MutationObserver((muts) => {
+      const relevant = muts.some((m) => !(m.target && m.target.closest && m.target.closest('.tw-fs-popup')));
+      if (relevant) scheduleApply(80);
+    });
+    if (document.body) obs.observe(document.body, { childList: true, subtree: true });
+    document.addEventListener('focusin', () => scheduleApply(25), true);
+    document.addEventListener('input', () => scheduleApply(25), true);
+    document.addEventListener('click', () => scheduleApply(80), true);
+    window.addEventListener('resize', () => scheduleApply(100), { passive: true });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+/* === TW-LEGACY-HIDE-END === */

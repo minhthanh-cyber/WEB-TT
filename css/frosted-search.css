@@ -405,3 +405,37 @@ input.tw-fs-input-solo:focus {
     display: none !important;
   }
 }
+
+/* === TW-LEGACY-HIDE-START === */
+html[data-hide-legacy-search="1"] .tw-legacy-search-hidden,
+html[data-hide-legacy-search="1"] .tw-legacy-search-btn {
+  display: none !important;
+}
+
+html[data-hide-legacy-search="1"] .tw-legacy-search-card {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  scrollbar-width: none !important;
+}
+
+html[data-hide-legacy-search="1"] .tw-legacy-search-card::-webkit-scrollbar {
+  display: none !important;
+}
+
+/* Cho phép tự dời icon micro & nút xóa để không bị nút × cũ đè lên */
+.tw-fs-mic {
+  right: var(--tw-mic-right, 10px) !important;
+}
+
+.tw-fs-clear {
+  right: var(--tw-clear-right, 42px) !important;
+}
+
+.tw-fs-pad-right {
+  padding-right: var(--tw-input-pad-right, 78px) !important;
+}
+/* === TW-LEGACY-HIDE-END === */
