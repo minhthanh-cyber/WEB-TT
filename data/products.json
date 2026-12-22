@@ -4,7 +4,7 @@
     "name": "iPhone 18 Pro Max",
     "brand": "iPhone",
     "badge": "Mới 2026",
-    "image": "assets/images/phones/apple/iphone-18-pro-max-do-thumb.jpg",
+    "image": "assets/images/phones/apple/iphone-18-pro-max-do-thumb.webp",
     "highlights": [
       "6.9 inch Super Retina XDR ProMotion 120 Hz",
       "Chip Apple A20 Pro"
@@ -119,7 +119,7 @@
     "name": "iPhone 18 Pro",
     "brand": "iPhone",
     "badge": "Trả góp 0%",
-    "image": "assets/images/phones/apple/iphone-18-pro-xanh-thumb.jpg",
+    "image": "assets/images/phones/apple/iphone-18-pro-xanh-thumb.webp",
     "highlights": [
       "6.3 inch Super Retina XDR ProMotion 120 Hz",
       "Chip Apple A20 Pro"
@@ -232,7 +232,7 @@
     "name": "iPhone Duo",
     "brand": "iPhone",
     "badge": "Màn hình gập",
-    "image": "assets/images/phones/apple/iphone-duo-white-thumb.jpg",
+    "image": "assets/images/phones/apple/iphone-duo-white-thumb.webp",
     "highlights": [
       "Màn trong 7.6 inch & màn ngoài 5.4 inch",
       "Super Retina XDR 120 Hz"
@@ -335,7 +335,7 @@
     "name": "iPhone Air",
     "brand": "iPhone",
     "badge": "Siêu mỏng nhẹ",
-    "image": "assets/images/phones/apple/iphone-air-vang-thumb.jpg",
+    "image": "assets/images/phones/apple/iphone-air-vang-thumb.webp",
     "highlights": [
       "6.5 inch Super Retina XDR OLED 120 Hz",
       "Thiết kế siêu mỏng 5.64 mm"
@@ -444,7 +444,7 @@
     "name": "iPhone 17 Pro Max",
     "brand": "iPhone",
     "badge": "Bán chạy",
-    "image": "assets/images/phones/apple/iphone-17-pro-max-cam-thumb.jpg",
+    "image": "assets/images/phones/apple/iphone-17-pro-max-cam-thumb.webp",
     "highlights": [
       "6.9 inch Super Retina XDR ProMotion 120 Hz",
       "Chip Apple A19 Pro"
@@ -554,7 +554,7 @@
     "name": "iPhone 17 Pro",
     "brand": "iPhone",
     "badge": "Chip A19 Pro",
-    "image": "assets/images/phones/apple/iphone-17-pro-cam-thumb.jpg",
+    "image": "assets/images/phones/apple/iphone-17-pro-cam-thumb.webp",
     "highlights": [
       "6.3 inch Super Retina XDR ProMotion 120 Hz",
       "Chip Apple A19 Pro"
@@ -657,7 +657,7 @@
     "name": "iPhone 17",
     "brand": "iPhone",
     "badge": "Trả góp 0%",
-    "image": "assets/images/phones/apple/iphone-17-trang-thumb-3.jpg",
+    "image": "assets/images/phones/apple/iphone-17-trang-thumb-3.webp",
     "highlights": [
       "6.3 inch Super Retina XDR ProMotion 120 Hz",
       "Chip Apple A19"
@@ -765,7 +765,7 @@
     "name": "iPhone 17e",
     "brand": "iPhone",
     "badge": "Mới 2026",
-    "image": "assets/images/phones/apple/iphone-17e-256gb-hong-thumb.jpg",
+    "image": "assets/images/phones/apple/iphone-17e-256gb-hong-thumb.webp",
     "highlights": [
       "6.1 inch Super Retina XDR OLED",
       "Chip A19 • Modem C1X"
@@ -864,7 +864,7 @@
     "name": "iPhone 16e",
     "brand": "iPhone",
     "badge": "Chính hãng",
-    "image": "assets/images/phones/apple/iphone-16e-den-thumb.jpg",
+    "image": "assets/images/phones/apple/iphone-16e-den-thumb.webp",
     "highlights": [
       "6.1 inch Super Retina XDR OLED",
       "Chip Apple A18"
@@ -962,7 +962,7 @@
     "name": "iPhone 16",
     "brand": "iPhone",
     "badge": "Chính hãng",
-    "image": "assets/images/phones/apple/iphone-16-white.png",
+    "image": "assets/images/phones/apple/iphone-16-white.webp",
     "highlights": [
       "6.1 inch Super Retina XDR OLED",
       "Chip Apple A18 • Camera Control"
@@ -1072,7 +1072,7 @@
     "name": "iPhone 15",
     "brand": "iPhone",
     "badge": "Chính hãng",
-    "image": "assets/images/phones/apple/iphone-15-hong-thumb-1.jpg",
+    "image": "assets/images/phones/apple/iphone-15-hong-thumb-1.webp",
     "highlights": [
       "6.1 inch Super Retina XDR OLED Dynamic Island",
       "Camera chính 48 MP"
@@ -1178,7 +1178,7 @@
     "brand": "Samsung",
     "series": "Galaxy S",
     "badge": "Galaxy AI",
-    "image": "assets/images/phones/samsung/samsung-galaxy-s26-ultra-12gb-256gb-tim-thumb.jpg",
+    "image": "assets/images/phones/samsung/samsung-galaxy-s26-ultra-12gb-256gb-tim-thumb.webp",
     "highlights": [
       "6.9 inch QHD+ Dynamic AMOLED 2X 120 Hz",
       "Snapdragon 8 Elite Gen 5 (3 nm)"
@@ -1276,7 +1276,7 @@
     "brand": "Samsung",
     "series": "Galaxy S",
     "badge": "Chính hãng",
-    "image": "assets/images/phones/samsung/samsung-galaxy-s26-plus-12gb-256gb-xanh-duong-thumb.jpg",
+    "image": "assets/images/phones/samsung/samsung-galaxy-s26-plus-12gb-256gb-xanh-duong-thumb.webp",
     "highlights": [
       "6.7 inch QHD+ Dynamic AMOLED 2X 120 Hz",
       "Exynos 2600 (2 nm)"
@@ -1367,7 +1367,7 @@
     "series": "Galaxy S",
     "name": "Samsung Galaxy S26",
     "badge": "Mới 2026",
-    "image": "assets/images/phones/samsung/samsung-galaxy-s26-12gb-256gb-xanh-thumb.jpg",
+    "image": "assets/images/phones/samsung/samsung-galaxy-s26-12gb-256gb-xanh-thumb.webp",
     "highlights": [
       "6.3 inch FHD+ Dynamic AMOLED 2X 120 Hz",
       "Exynos 2600 (2 nm)"
@@ -1460,7 +1460,7 @@
     "brand": "Samsung",
     "series": "Galaxy S",
     "badge": "Chính hãng",
-    "image": "assets/images/phones/samsung/samsung-galaxy-s26-fe-5g-blue-thumb.jpg",
+    "image": "assets/images/phones/samsung/samsung-galaxy-s26-fe-5g-blue-thumb.webp",
     "highlights": [
       "6.7 inch FHD+ Dynamic AMOLED 2X 120 Hz",
       "Exynos 2500"
@@ -1549,7 +1549,7 @@
     "brand": "Samsung",
     "series": "Galaxy S",
     "badge": "Chính hãng",
-    "image": "assets/images/phones/samsung/samsung-galaxy-s25-ultra-blue-thumbai.jpg",
+    "image": "assets/images/phones/samsung/samsung-galaxy-s25-ultra-blue-thumbai.webp",
     "highlights": [
       "6.9 inch QHD+ Dynamic AMOLED 2X 120 Hz",
       "Snapdragon 8 Elite (3 nm)"
@@ -1640,7 +1640,7 @@
     "brand": "Samsung",
     "series": "Galaxy S",
     "badge": "Chính hãng",
-    "image": "assets/images/phones/samsung/samsung-galaxy-s25-blue-thumbai.jpg",
+    "image": "assets/images/phones/samsung/samsung-galaxy-s25-blue-thumbai.webp",
     "highlights": [
       "6.2 inch FHD+ Dynamic AMOLED 2X 120 Hz",
       "Snapdragon 8 Elite (3 nm)"
@@ -1731,7 +1731,7 @@
     "brand": "Samsung",
     "series": "Galaxy S",
     "badge": "Chính hãng",
-    "image": "assets/images/phones/samsung/samsung-galaxy-s25-fe-black-thumbai.jpg",
+    "image": "assets/images/phones/samsung/samsung-galaxy-s25-fe-black-thumbai.webp",
     "highlights": [
       "6.7 inch FHD+ Dynamic AMOLED 2X",
       "Exynos 2400e"
@@ -1820,7 +1820,7 @@
     "brand": "Samsung",
     "series": "Galaxy Fold",
     "badge": "Chính hãng",
-    "image": "assets/images/phones/samsung/samsung-galaxy-z-fold8-ultra-xam-thumb.jpg",
+    "image": "assets/images/phones/samsung/samsung-galaxy-z-fold8-ultra-xam-thumb.webp",
     "highlights": [
       "Chính 8.0 inch & Phụ 6.5 inch Dynamic AMOLED 2X",
       "Snapdragon 8 Elite Gen 5 (3 nm)"
@@ -1914,7 +1914,7 @@
     "brand": "Samsung",
     "series": "Galaxy Fold",
     "badge": "Chính hãng",
-    "image": "assets/images/phones/samsung/samsung-galaxy-z-fold8-xam-thumb.jpg",
+    "image": "assets/images/phones/samsung/samsung-galaxy-z-fold8-xam-thumb.webp",
     "highlights": [
       "Chính 7.6 inch & Phụ 5.5 inch Dynamic AMOLED 2X",
       "Snapdragon 8 Elite Gen 5"
@@ -2005,7 +2005,7 @@
     "series": "Galaxy Fold",
     "name": "Samsung Galaxy Z Fold7 5G",
     "badge": "Chính hãng",
-    "image": "assets/images/phones/samsung/samsung-galaxy-z-fold7-xanh-navy-thumb.jpg",
+    "image": "assets/images/phones/samsung/samsung-galaxy-z-fold7-xanh-navy-thumb.webp",
     "highlights": [
       "Chính 8.0 inch & Phụ 6.5 inch Dynamic AMOLED 2X",
       "Snapdragon 8 Elite"
@@ -2096,7 +2096,7 @@
     "brand": "Samsung",
     "series": "Galaxy Fold",
     "badge": "Chính hãng",
-    "image": "assets/images/phones/samsung/samsung-galaxy-z-flip8-kem-thumb.jpg",
+    "image": "assets/images/phones/samsung/samsung-galaxy-z-flip8-kem-thumb.webp",
     "highlights": [
       "Chính 6.9 inch & Phụ 4.1 inch Dynamic AMOLED 2X",
       "Exynos 2600 (2 nm)"
@@ -2187,7 +2187,7 @@
     "brand": "Samsung",
     "series": "Galaxy Fold",
     "badge": "Chính hãng",
-    "image": "assets/images/phones/samsung/samsung-galaxy-z-flip7-red-thumb.jpg",
+    "image": "assets/images/phones/samsung/samsung-galaxy-z-flip7-red-thumb.webp",
     "highlights": [
       "Chính 6.9 inch & Phụ 4.1 inch Super AMOLED",
       "Exynos 2500 (3 nm)"
@@ -2278,7 +2278,7 @@
     "brand": "Samsung",
     "series": "Galaxy Fold",
     "badge": "Chính hãng",
-    "image": "assets/images/phones/samsung/samsung-galaxy-z-flip7-fe-white-thumb.jpg",
+    "image": "assets/images/phones/samsung/samsung-galaxy-z-flip7-fe-white-thumb.webp",
     "highlights": [
       "Chính 6.7 inch & Phụ 3.4 inch AMOLED 120 Hz",
       "Exynos 2400"
@@ -2367,7 +2367,7 @@
     "brand": "Samsung",
     "series": "Galaxy A",
     "badge": "Chính hãng",
-    "image": "assets/images/phones/samsung/samsung-galaxy-a57-5g-tim-thumb220734.jpg",
+    "image": "assets/images/phones/samsung/samsung-galaxy-a57-5g-tim-thumb220734.webp",
     "highlights": [
       "6.7 inch Super AMOLED Plus 120 Hz",
       "Exynos 1680 (4 nm)"
@@ -2456,7 +2456,7 @@
     "brand": "Samsung",
     "series": "Galaxy A",
     "badge": "Chính hãng",
-    "image": "assets/images/phones/samsung/samsung-galaxy-a37-5g-trang-thumb215219.jpg",
+    "image": "assets/images/phones/samsung/samsung-galaxy-a37-5g-trang-thumb215219.webp",
     "highlights": [
       "6.7 inch Super AMOLED 120 Hz",
       "Exynos 1480"
@@ -2545,7 +2545,7 @@
     "brand": "Samsung",
     "series": "Galaxy A",
     "badge": "Chính hãng",
-    "image": "assets/images/phones/samsung/samsung-galaxy-a27-den-thumb000716.jpg",
+    "image": "assets/images/phones/samsung/samsung-galaxy-a27-den-thumb000716.webp",
     "highlights": [
       "6.7 inch FHD+ Super AMOLED 120 Hz",
       "Exynos 1380+"
@@ -2634,7 +2634,7 @@
     "brand": "Samsung",
     "series": "Galaxy A",
     "badge": "Chính hãng",
-    "image": "assets/images/phones/samsung/samsung-galaxy-a26-5g-black-thumbn.jpg",
+    "image": "assets/images/phones/samsung/samsung-galaxy-a26-5g-black-thumbn.webp",
     "highlights": [
       "6.7 inch FHD+ Super AMOLED 120 Hz",
       "Exynos 1380"
@@ -2725,7 +2725,7 @@
     "brand": "Samsung",
     "series": "Galaxy A",
     "badge": "Chính hãng",
-    "image": "assets/images/phones/samsung/samsung-galaxy-a18-black-thumb104405.jpg",
+    "image": "assets/images/phones/samsung/samsung-galaxy-a18-black-thumb104405.webp",
     "highlights": [
       "6.7 inch FHD+ Super AMOLED 90 Hz",
       "Helio G100 Ultra"
@@ -2814,7 +2814,7 @@
     "brand": "Samsung",
     "series": "Galaxy A",
     "badge": "Chính hãng",
-    "image": "assets/images/phones/samsung/galaxy-a17-5g-blue-thumbai.jpg",
+    "image": "assets/images/phones/samsung/galaxy-a17-5g-blue-thumbai.webp",
     "highlights": [
       "6.7 inch FHD+ Super AMOLED 90 Hz",
       "Exynos 1330 5G"
@@ -2903,7 +2903,7 @@
     "brand": "Samsung",
     "series": "Galaxy A",
     "badge": "Chính hãng",
-    "image": "assets/images/phones/samsung/samsung-galaxy-a17-lte-den-thumb.jpg",
+    "image": "assets/images/phones/samsung/samsung-galaxy-a17-lte-den-thumb.webp",
     "highlights": [
       "6.7 inch FHD+ Super AMOLED 90 Hz",
       "Helio G99"
@@ -2992,7 +2992,7 @@
     "brand": "Samsung",
     "series": "Galaxy A",
     "badge": "Chính hãng",
-    "image": "assets/images/phones/samsung/samsung-galaxy-a08-xanh-den-thumbn103601.jpg",
+    "image": "assets/images/phones/samsung/samsung-galaxy-a08-xanh-den-thumbn103601.webp",
     "highlights": [
       "6.7 inch HD+ PLS LCD 90 Hz",
       "Helio G99+"
@@ -3080,7 +3080,7 @@
     "brand": "Samsung",
     "series": "Galaxy A",
     "badge": "Chính hãng",
-    "image": "assets/images/phones/samsung/samsung-galaxy-a07s-xanh-la-thumbn141334.jpg",
+    "image": "assets/images/phones/samsung/samsung-galaxy-a07s-xanh-la-thumbn141334.webp",
     "highlights": [
       "6.7 inch HD+ PLS LCD 90 Hz",
       "Helio G99+"
@@ -3169,7 +3169,7 @@
     "brand": "Samsung",
     "series": "Galaxy A",
     "badge": "Chính hãng",
-    "image": "assets/images/phones/samsung/samsung-galaxy-a07-black-thumbnew.jpg",
+    "image": "assets/images/phones/samsung/samsung-galaxy-a07-black-thumbnew.webp",
     "highlights": [
       "6.7 inch HD+ PLS LCD 90 Hz",
       "Helio G99"
@@ -3258,7 +3258,7 @@
     "brand": "Xiaomi",
     "series": "Xiaomi",
     "badge": "Ống kính Leica",
-    "image": "assets/images/phones/xiaomi/xiaomi-18-pro-max-do-thumbn222457.jpg",
+    "image": "assets/images/phones/xiaomi/xiaomi-18-pro-max-do-thumbn222457.webp",
     "highlights": [
       "6.9 inch LTPO AMOLED 120 Hz + Màn hình phụ AI",
       "Camera kép Leica 200 MP"
@@ -3362,7 +3362,7 @@
     "brand": "Xiaomi",
     "series": "Xiaomi",
     "badge": "Ống kính Leica",
-    "image": "assets/images/phones/xiaomi/xiaomi-18-pro-do-thumbn221745.jpg",
+    "image": "assets/images/phones/xiaomi/xiaomi-18-pro-do-thumbn221745.webp",
     "highlights": [
       "6.3 inch LTPO AMOLED 120 Hz + Màn hình phụ AI",
       "Camera kép Leica 200 MP"
@@ -3466,7 +3466,7 @@
     "brand": "Xiaomi",
     "series": "Xiaomi",
     "badge": "Màn hình 144 Hz",
-    "image": "assets/images/phones/xiaomi/xiaomi-17t-pro-5g-den-thumb.jpg",
+    "image": "assets/images/phones/xiaomi/xiaomi-17t-pro-5g-den-thumb.webp",
     "highlights": [
       "6.83 inch AMOLED 1.5K 144 Hz",
       "Camera Leica 50 MP, zoom tiềm vọng 5x"
@@ -3568,7 +3568,7 @@
     "brand": "Xiaomi",
     "series": "Xiaomi",
     "badge": "Camera Leica",
-    "image": "assets/images/phones/xiaomi/xiaomi-17t-5g-tim-thumb.jpg",
+    "image": "assets/images/phones/xiaomi/xiaomi-17t-5g-tim-thumb.webp",
     "highlights": [
       "6.59 inch AMOLED 120 Hz",
       "Camera Leica 50 MP, zoom tiềm vọng 5x"
@@ -3668,7 +3668,7 @@
     "brand": "Xiaomi",
     "series": "REDMI",
     "badge": "Chính hãng",
-    "image": "assets/images/phones/xiaomi/xiaomi-redmi-17-5g-black-thumb.jpg",
+    "image": "assets/images/phones/xiaomi/xiaomi-redmi-17-5g-black-thumb.webp",
     "highlights": [
       "6.9 inch HD+ 120 Hz",
       "Snapdragon 4s Gen 2 5G"
@@ -3766,7 +3766,7 @@
     "brand": "Xiaomi",
     "series": "REDMI",
     "badge": "Chính hãng",
-    "image": "assets/images/phones/xiaomi/xiaomi-redmi-17-green-thumb.jpg",
+    "image": "assets/images/phones/xiaomi/xiaomi-redmi-17-green-thumb.webp",
     "highlights": [
       "6.9 inch HD+ 120 Hz",
       "Helio G99 Ultra"
@@ -3864,7 +3864,7 @@
     "brand": "Xiaomi",
     "series": "REDMI",
     "badge": "Chính hãng",
-    "image": "assets/images/phones/xiaomi/xiaomi-redmi-15-5g-4gb-128gb-den-thumb.jpg",
+    "image": "assets/images/phones/xiaomi/xiaomi-redmi-15-5g-4gb-128gb-den-thumb.webp",
     "highlights": [
       "6.9 inch Full HD+ 120 Hz",
       "Snapdragon 6s Gen 3 5G"
@@ -3962,7 +3962,7 @@
     "brand": "Xiaomi",
     "series": "REDMI",
     "badge": "Chính hãng",
-    "image": "assets/images/phones/xiaomi/xiaomi-redmi-a7-pro-den-thumb.jpg",
+    "image": "assets/images/phones/xiaomi/xiaomi-redmi-a7-pro-den-thumb.webp",
     "highlights": [
       "6.9 inch HD+ 120 Hz",
       "Unisoc T7250"
@@ -4060,7 +4060,7 @@
     "brand": "Xiaomi",
     "series": "REDMI",
     "badge": "Chính hãng",
-    "image": "assets/images/phones/xiaomi/xiaomi-redmi-a7-3gb-64gb-den-thumb.jpg",
+    "image": "assets/images/phones/xiaomi/xiaomi-redmi-a7-3gb-64gb-den-thumb.webp",
     "highlights": [
       "6.88 inch HD+ 120 Hz",
       "Camera kép 32 MP AI"
@@ -4154,7 +4154,7 @@
     "brand": "Xiaomi",
     "series": "REDMI Note",
     "badge": "Chính hãng",
-    "image": "assets/images/phones/xiaomi/xiaomi-redmi-note-17-pro-max-5g-black-thumb.jpg",
+    "image": "assets/images/phones/xiaomi/xiaomi-redmi-note-17-pro-max-5g-black-thumb.webp",
     "highlights": [
       "6.83 inch AMOLED 1.5K 120 Hz",
       "Camera 50 MP OIS + 8 MP"
@@ -4252,7 +4252,7 @@
     "brand": "Xiaomi",
     "series": "REDMI Note",
     "badge": "Bán chạy",
-    "image": "assets/images/phones/xiaomi/xiaomi-redmi-note-17-pro-5g-purple-thumb.jpg",
+    "image": "assets/images/phones/xiaomi/xiaomi-redmi-note-17-pro-5g-purple-thumb.webp",
     "highlights": [
       "6.83 inch AMOLED 1.5K 120 Hz",
       "Snapdragon 6s Gen 4 5G"
@@ -4352,7 +4352,7 @@
     "brand": "Xiaomi",
     "series": "REDMI Note",
     "badge": "Chính hãng",
-    "image": "assets/images/phones/xiaomi/xiaomi-redmi-note-17-5g-black-thumb.jpg",
+    "image": "assets/images/phones/xiaomi/xiaomi-redmi-note-17-5g-black-thumb.webp",
     "highlights": [
       "6.99 inch Full HD+ AMOLED 120 Hz",
       "Snapdragon 4 Gen 4 5G"
@@ -4450,7 +4450,7 @@
     "brand": "Xiaomi",
     "series": "REDMI Note",
     "badge": "Chính hãng",
-    "image": "assets/images/phones/xiaomi/xiaomi-redmi-note-17-4g-black-thumb.jpg",
+    "image": "assets/images/phones/xiaomi/xiaomi-redmi-note-17-4g-black-thumb.webp",
     "highlights": [
       "6.99 inch Full HD+ AMOLED 120 Hz",
       "Snapdragon 6s Gen 2"
@@ -4548,7 +4548,7 @@
     "brand": "Xiaomi",
     "series": "REDMI Note",
     "badge": "Chính hãng",
-    "image": "assets/images/phones/xiaomi/xiaomi-redmi-note-15-pro-plus-5g-12gb-256gb-den-thumb.jpg",
+    "image": "assets/images/phones/xiaomi/xiaomi-redmi-note-15-pro-plus-5g-12gb-256gb-den-thumb.webp",
     "highlights": [
       "6.83 inch AMOLED 1.5K 120 Hz",
       "Snapdragon 7s Gen 4"
@@ -4646,7 +4646,7 @@
     "brand": "Xiaomi",
     "series": "REDMI Note",
     "badge": "Chính hãng",
-    "image": "assets/images/phones/xiaomi/xiaomi-redmi-note-15-pro-5g-8gb-256gb-den-thumb.jpg",
+    "image": "assets/images/phones/xiaomi/xiaomi-redmi-note-15-pro-5g-8gb-256gb-den-thumb.webp",
     "highlights": [
       "6.83 inch AMOLED 1.5K 120 Hz",
       "Camera 200 MP OIS"
@@ -4746,7 +4746,7 @@
     "brand": "Xiaomi",
     "series": "REDMI Note",
     "badge": "Chính hãng",
-    "image": "assets/images/phones/xiaomi/xiaomi-redmi-note-15-pro-8gb-256gb-den-thumb.jpg",
+    "image": "assets/images/phones/xiaomi/xiaomi-redmi-note-15-pro-8gb-256gb-den-thumb.webp",
     "highlights": [
       "6.77 inch Full HD+ AMOLED 120 Hz",
       "Camera 200 MP OIS"
@@ -4844,7 +4844,7 @@
     "brand": "Xiaomi",
     "series": "POCO",
     "badge": "Chính hãng",
-    "image": "assets/images/phones/xiaomi/xiaomi-poco-f9-ultra-5g-do-thumb.jpg",
+    "image": "assets/images/phones/xiaomi/xiaomi-poco-f9-ultra-5g-do-thumb.webp",
     "highlights": [
       "6.9 inch AMOLED 1.5K 185 Hz + Loa Bose 2.1",
       "Snapdragon 8 Elite Gen 5 + VisionBoost D8"
@@ -4942,7 +4942,7 @@
     "brand": "Xiaomi",
     "series": "POCO",
     "badge": "Chính hãng",
-    "image": "assets/images/phones/xiaomi/xiaomi-poco-x8-pro-8gb-256gb-den-thumb.jpg",
+    "image": "assets/images/phones/xiaomi/xiaomi-poco-x8-pro-8gb-256gb-den-thumb.webp",
     "highlights": [
       "6.59 inch AMOLED 1.5K 120 Hz",
       "Dimensity 8500 Ultra"
@@ -5040,7 +5040,7 @@
     "brand": "Xiaomi",
     "series": "POCO",
     "badge": "Chính hãng",
-    "image": "assets/images/phones/xiaomi/xiaomi-poco-x8s-den-thumb110418.png",
+    "image": "assets/images/phones/xiaomi/xiaomi-poco-x8s-den-thumb110418.webp",
     "highlights": [
       "6.35 inch AMOLED 1.5K 120 Hz",
       "Snapdragon 8s Gen 4"
@@ -5138,7 +5138,7 @@
     "brand": "Xiaomi",
     "series": "POCO",
     "badge": "Chính hãng",
-    "image": "assets/images/phones/xiaomi/xiaomi-poco-x7-pro-12-256gb-vang-thumb.jpg",
+    "image": "assets/images/phones/xiaomi/xiaomi-poco-x7-pro-12-256gb-vang-thumb.webp",
     "highlights": [
       "6.67 inch AMOLED 1.5K 120 Hz",
       "Dimensity 8400-Ultra"
@@ -5238,7 +5238,7 @@
     "brand": "Xiaomi",
     "series": "POCO",
     "badge": "Chính hãng",
-    "image": "assets/images/phones/xiaomi/xiaomi-poco-m8-8gb-512gb-xanh-thumb.jpg",
+    "image": "assets/images/phones/xiaomi/xiaomi-poco-m8-8gb-512gb-xanh-thumb.webp",
     "highlights": [
       "6.77 inch Full HD+ AMOLED 120 Hz",
       "Dimensity 7300-Ultra"
@@ -5336,7 +5336,7 @@
     "brand": "Xiaomi",
     "series": "POCO",
     "badge": "Chính hãng",
-    "image": "assets/images/phones/xiaomi/xiaomi-poco-c95-pro-blue-thumb155713.jpg",
+    "image": "assets/images/phones/xiaomi/xiaomi-poco-c95-pro-blue-thumb155713.webp",
     "highlights": [
       "6.9 inch Full HD+ 120 Hz",
       "Helio G100 Ultra"
@@ -5430,7 +5430,7 @@
     "brand": "Xiaomi",
     "series": "POCO",
     "badge": "Chính hãng",
-    "image": "assets/images/phones/xiaomi/xiaomi-poco-c71-4gb-64gb-den-thumb.jpg",
+    "image": "assets/images/phones/xiaomi/xiaomi-poco-c71-4gb-64gb-den-thumb.webp",
     "highlights": [
       "6.88 inch HD+ 120 Hz",
       "Camera kép 32 MP AI"
@@ -5530,7 +5530,7 @@
     "brand": "OPPO",
     "series": "OPPO Find N",
     "badge": "Chính hãng",
-    "image": "assets/images/phones/oppo/oppo-find-n6-xam-thumb-1-2.jpg",
+    "image": "assets/images/phones/oppo/oppo-find-n6-xam-thumb-1-2.webp",
     "highlights": [
       "Màn chính gập 8.12 inch & phụ 6.62 inch LTPO AMOLED 120 Hz",
       "Camera Hasselblad 200 MP + 50 MP + 50 MP"
@@ -5623,7 +5623,7 @@
     "brand": "OPPO",
     "series": "OPPO Find N",
     "badge": "Chính hãng",
-    "image": "assets/images/phones/oppo/oppo-n3-flip-den-thumbai.jpg",
+    "image": "assets/images/phones/oppo/oppo-n3-flip-den-thumbai.webp",
     "highlights": [
       "Màn chính gập 6.8 inch & phụ 3.26 inch AMOLED 120 Hz",
       "Camera Hasselblad 50 MP + 48 MP + 32 MP"
@@ -5716,7 +5716,7 @@
     "brand": "OPPO",
     "series": "OPPO Find X",
     "badge": "Camera Hasselblad",
-    "image": "assets/images/phones/oppo/oppo-find-x10-pro-max-trang-thumbai144708.jpg",
+    "image": "assets/images/phones/oppo/oppo-find-x10-pro-max-trang-thumbai144708.webp",
     "highlights": [
       "6.78 inch AMOLED ProXDR 144 Hz",
       "Hệ thống 3 camera Hasselblad 200 MP"
@@ -5811,7 +5811,7 @@
     "brand": "OPPO",
     "series": "OPPO Find X",
     "badge": "Camera Hasselblad",
-    "image": "assets/images/phones/oppo/oppo-find-x10-titan-thumbai143856.jpg",
+    "image": "assets/images/phones/oppo/oppo-find-x10-titan-thumbai143856.webp",
     "highlights": [
       "6.59 inch AMOLED 144 Hz",
       "Camera Hasselblad 200 MP + 200 MP + 50 MP"
@@ -5910,7 +5910,7 @@
     "brand": "OPPO",
     "series": "OPPO Find X",
     "badge": "Chính hãng",
-    "image": "assets/images/phones/oppo/oppo-find-x9-ultra-cam-thumb-600x600091457.jpg",
+    "image": "assets/images/phones/oppo/oppo-find-x9-ultra-cam-thumb-600x600091457.webp",
     "highlights": [
       "6.82 inch LTPO AMOLED 2K 120 Hz",
       "Camera Hasselblad 200 MP + Tele kép"
@@ -6007,7 +6007,7 @@
     "brand": "OPPO",
     "series": "OPPO Find X",
     "badge": "Chính hãng",
-    "image": "assets/images/phones/oppo/oppo-find-x9s-xam-thumb-1.jpg",
+    "image": "assets/images/phones/oppo/oppo-find-x9s-xam-thumb-1.webp",
     "highlights": [
       "6.59 inch AMOLED 1.5K 120 Hz",
       "Camera Hasselblad 50 MP OIS"
@@ -6104,7 +6104,7 @@
     "brand": "OPPO",
     "series": "OPPO Reno",
     "badge": "Chính hãng",
-    "image": "assets/images/phones/oppo/oppo-reno16-pro-den-thumb170257.jpg",
+    "image": "assets/images/phones/oppo/oppo-reno16-pro-den-thumb170257.webp",
     "highlights": [
       "6.78 inch AMOLED 1.5K 120 Hz",
       "Camera 200 MP + 50 MP + 50 MP OIS"
@@ -6201,7 +6201,7 @@
     "brand": "OPPO",
     "series": "OPPO Reno",
     "badge": "Chính hãng",
-    "image": "assets/images/phones/oppo/oppo-reno16-tim-nhat-thumb170354.jpg",
+    "image": "assets/images/phones/oppo/oppo-reno16-tim-nhat-thumb170354.webp",
     "highlights": [
       "6.32 inch AMOLED 1.5K 120 Hz",
       "3 camera sau 50 MP zoom quang 3.5x"
@@ -6294,7 +6294,7 @@
     "brand": "OPPO",
     "series": "OPPO Reno",
     "badge": "Chính hãng",
-    "image": "assets/images/phones/oppo/oppo-reno16f-trang-thumb170131.jpg",
+    "image": "assets/images/phones/oppo/oppo-reno16f-trang-thumb170131.webp",
     "highlights": [
       "6.57 inch AMOLED 120 Hz IP69K",
       "Camera 50 MP + Selfie 50 MP góc rộng"
@@ -6386,7 +6386,7 @@
     "brand": "OPPO",
     "series": "OPPO Reno",
     "badge": "Chính hãng",
-    "image": "assets/images/phones/oppo/oppo-reno15-pro-5g-xanh-duong-thumbn163445.jpg",
+    "image": "assets/images/phones/oppo/oppo-reno15-pro-5g-xanh-duong-thumbn163445.webp",
     "highlights": [
       "6.83 inch AMOLED 1.5K 120 Hz",
       "Camera 50 MP OIS + Tele 50 MP"
@@ -6483,7 +6483,7 @@
     "brand": "OPPO",
     "series": "OPPO Reno",
     "badge": "Chính hãng",
-    "image": "assets/images/phones/oppo/oppo-reno15-5g-trang-thumbn163311.jpg",
+    "image": "assets/images/phones/oppo/oppo-reno15-5g-trang-thumbn163311.webp",
     "highlights": [
       "6.59 inch AMOLED 1.5K 120 Hz",
       "Camera 50 MP OIS"
@@ -6582,7 +6582,7 @@
     "brand": "OPPO",
     "series": "OPPO Reno",
     "badge": "Chính hãng",
-    "image": "assets/images/phones/oppo/oppo-reno13-blue-thumbnew.jpg",
+    "image": "assets/images/phones/oppo/oppo-reno13-blue-thumbnew.webp",
     "highlights": [
       "6.59 inch AMOLED 1.5K 120 Hz IP69",
       "Dimensity 8350"
@@ -6677,7 +6677,7 @@
     "brand": "OPPO",
     "series": "OPPO A",
     "badge": "Trả góp 0%",
-    "image": "assets/images/phones/oppo/oppo-a7-pro-5g-xanh-thumb093504.jpg",
+    "image": "assets/images/phones/oppo/oppo-a7-pro-5g-xanh-thumb093504.webp",
     "highlights": [
       "6.57 inch AMOLED 120 Hz IP69K",
       "Dimensity 6360 Max (6 nm)"
@@ -6774,7 +6774,7 @@
     "brand": "OPPO",
     "series": "OPPO A",
     "badge": "Chính hãng",
-    "image": "assets/images/phones/oppo/oppo-a6-pro-5g-pink-thumbai132224.jpg",
+    "image": "assets/images/phones/oppo/oppo-a6-pro-5g-pink-thumbai132224.webp",
     "highlights": [
       "6.57 inch AMOLED 120 Hz IP69",
       "Dimensity 6300 5G"
@@ -6866,7 +6866,7 @@
     "brand": "OPPO",
     "series": "OPPO A",
     "badge": "Chính hãng",
-    "image": "assets/images/phones/oppo/oppo-a6-pro-4g-titan-thumbai135759.jpg",
+    "image": "assets/images/phones/oppo/oppo-a6-pro-4g-titan-thumbai135759.webp",
     "highlights": [
       "6.57 inch AMOLED 120 Hz IP69",
       "Helio G100"
@@ -6963,7 +6963,7 @@
     "brand": "OPPO",
     "series": "OPPO A",
     "badge": "Chính hãng",
-    "image": "assets/images/phones/oppo/oppo-a6-green-thumb.jpg",
+    "image": "assets/images/phones/oppo/oppo-a6-green-thumb.webp",
     "highlights": [
       "6.75 inch HD+ 120 Hz",
       "Snapdragon 685"
@@ -7056,7 +7056,7 @@
     "brand": "OPPO",
     "series": "OPPO A",
     "badge": "Chính hãng",
-    "image": "assets/images/phones/oppo/oppo-a6t-pro-tim-thumbai135347.jpg",
+    "image": "assets/images/phones/oppo/oppo-a6t-pro-tim-thumbai135347.webp",
     "highlights": [
       "6.75 inch HD+ 120 Hz",
       "Dimensity 6300"
@@ -7143,7 +7143,7 @@
     "brand": "OPPO",
     "series": "OPPO A",
     "badge": "Chính hãng",
-    "image": "assets/images/phones/oppo/oppo-a6t-tim-thumb.jpg",
+    "image": "assets/images/phones/oppo/oppo-a6t-tim-thumb.webp",
     "highlights": [
       "6.75 inch HD+ 120 Hz",
       "Helio G85"
@@ -7231,7 +7231,7 @@
     "brand": "OPPO",
     "series": "OPPO A",
     "badge": "Chính hãng",
-    "image": "assets/images/phones/oppo/oppo-a6c-tim-thumbai133833.jpg",
+    "image": "assets/images/phones/oppo/oppo-a6c-tim-thumbai133833.webp",
     "highlights": [
       "6.75 inch HD+ 90 Hz",
       "Unisoc T612"
@@ -7324,7 +7324,7 @@
     "brand": "OPPO",
     "series": "OPPO A",
     "badge": "Chính hãng",
-    "image": "assets/images/phones/oppo/oppo-a6x-titan-tim-thumb.jpg",
+    "image": "assets/images/phones/oppo/oppo-a6x-titan-tim-thumb.webp",
     "highlights": [
       "6.75 inch HD+ 120 Hz",
       "Dimensity 6300"
@@ -7417,7 +7417,7 @@
     "brand": "Vivo",
     "series": "Vivo X",
     "badge": "Ống kính ZEISS",
-    "image": "assets/images/phones/vivo/vivo-x500-pro-max-cam-thumb162025.jpg",
+    "image": "assets/images/phones/vivo/vivo-x500-pro-max-cam-thumb162025.webp",
     "highlights": [
       "6.85 inch AMOLED 2K 144 Hz",
       "Camera ZEISS 50 MP + Tele APO 200 MP"
@@ -7520,7 +7520,7 @@
     "brand": "Vivo",
     "series": "Vivo X",
     "badge": "Ống kính ZEISS",
-    "image": "assets/images/phones/vivo/vivo-x500-trang-thumb160202.jpg",
+    "image": "assets/images/phones/vivo/vivo-x500-trang-thumb160202.webp",
     "highlights": [
       "6.59 inch AMOLED 1.5K 120 Hz",
       "Camera ZEISS 50 MP OIS + Tele 50 MP"
@@ -7619,7 +7619,7 @@
     "brand": "Vivo",
     "series": "Vivo X",
     "badge": "Ống kính ZEISS",
-    "image": "assets/images/phones/vivo/vivo-x300-ultra-den-thumb.jpg",
+    "image": "assets/images/phones/vivo/vivo-x300-ultra-den-thumb.webp",
     "highlights": [
       "6.82 inch LTPO AMOLED 2K 120 Hz",
       "Camera ZEISS 200 MP + 50 MP + 50 MP"
@@ -7712,7 +7712,7 @@
     "brand": "Vivo",
     "series": "Vivo X",
     "badge": "Ống kính ZEISS",
-    "image": "assets/images/phones/vivo/vivo-x300-pro-nau-thumb.jpg",
+    "image": "assets/images/phones/vivo/vivo-x300-pro-nau-thumb.webp",
     "highlights": [
       "6.78 inch LTPO AMOLED 1.5K 120 Hz",
       "Camera ZEISS 50 MP + Tele 200 MP"
@@ -7804,7 +7804,7 @@
     "brand": "Vivo",
     "series": "Vivo V",
     "badge": "Vòng sáng Aura",
-    "image": "assets/images/phones/vivo/vivo-v80-xanh-tim-thumbai170957.jpg",
+    "image": "assets/images/phones/vivo/vivo-v80-xanh-tim-thumbai170957.webp",
     "highlights": [
       "6.78 inch AMOLED 144 Hz",
       "Camera ZEISS 50 MP OIS"
@@ -7903,7 +7903,7 @@
     "brand": "Vivo",
     "series": "Vivo V",
     "badge": "Chính hãng",
-    "image": "assets/images/phones/vivo/vivo-v80-fe-vang-hong-thumbai171034.jpg",
+    "image": "assets/images/phones/vivo/vivo-v80-fe-vang-hong-thumbai171034.webp",
     "highlights": [
       "6.77 inch AMOLED 120 Hz",
       "Camera ZEISS 50 MP OIS"
@@ -8000,7 +8000,7 @@
     "brand": "Vivo",
     "series": "Vivo V",
     "badge": "Chính hãng",
-    "image": "assets/images/phones/vivo/vivo-v80-lite-black-thumbn.jpg",
+    "image": "assets/images/phones/vivo/vivo-v80-lite-black-thumbn.webp",
     "highlights": [
       "6.83 inch AMOLED 120 Hz",
       "Camera 50 MP + Selfie 32 MP"
@@ -8093,7 +8093,7 @@
     "brand": "Vivo",
     "series": "Vivo V",
     "badge": "Chính hãng",
-    "image": "assets/images/phones/vivo/vivo-v70-8gb-256gb-vang-thumb.jpg",
+    "image": "assets/images/phones/vivo/vivo-v70-8gb-256gb-vang-thumb.webp",
     "highlights": [
       "6.59 inch AMOLED 1.5K 120 Hz",
       "Camera ZEISS 50 MP OIS"
@@ -8186,7 +8186,7 @@
     "brand": "Vivo",
     "series": "Vivo V",
     "badge": "Chính hãng",
-    "image": "assets/images/phones/vivo/vivo-v70-fe-8gb-256gb-bac-thumb.jpg",
+    "image": "assets/images/phones/vivo/vivo-v70-fe-8gb-256gb-bac-thumb.webp",
     "highlights": [
       "6.83 inch AMOLED 1.5K 120 Hz",
       "Camera 50 MP OIS"
@@ -8274,7 +8274,7 @@
     "brand": "Vivo",
     "series": "Vivo V",
     "badge": "Ống kính ZEISS",
-    "image": "assets/images/phones/vivo/vivo-v60-5g-tim-thumb.jpg",
+    "image": "assets/images/phones/vivo/vivo-v60-5g-tim-thumb.webp",
     "highlights": [
       "6.77 inch Full HD+ AMOLED 120 Hz",
       "Camera ZEISS 50 MP OIS"
@@ -8369,7 +8369,7 @@
     "brand": "Vivo",
     "series": "Vivo V",
     "badge": "Chính hãng",
-    "image": "assets/images/phones/vivo/vivo-v60-lite-pink-thumbai.jpg",
+    "image": "assets/images/phones/vivo/vivo-v60-lite-pink-thumbai.webp",
     "highlights": [
       "6.77 inch Full HD+ AMOLED 120 Hz",
       "Camera 50 MP"
@@ -8464,7 +8464,7 @@
     "brand": "Vivo",
     "series": "Vivo Y",
     "badge": "Chính hãng",
-    "image": "assets/images/phones/vivo/vivo-y39-5g-xanh-thumb.jpg",
+    "image": "assets/images/phones/vivo/vivo-y39-5g-xanh-thumb.webp",
     "highlights": [
       "6.68 inch HD+ 120 Hz",
       "Snapdragon 4 Gen 2 5G"
@@ -8559,7 +8559,7 @@
     "brand": "Vivo",
     "series": "Vivo Y",
     "badge": "Chính hãng",
-    "image": "assets/images/phones/vivo/vivo-y32-den-thumb-600x600132019.jpg",
+    "image": "assets/images/phones/vivo/vivo-y32-den-thumb-600x600132019.webp",
     "highlights": [
       "6.87 inch HD+ 120 Hz IP69",
       "Snapdragon 4 Gen 2 (4 nm)"
@@ -8647,7 +8647,7 @@
     "brand": "Vivo",
     "series": "Vivo Y",
     "badge": "Chính hãng",
-    "image": "assets/images/phones/vivo/vivo-y32-do-thumb-600x600132017.jpg",
+    "image": "assets/images/phones/vivo/vivo-y32-do-thumb-600x600132017.webp",
     "highlights": [
       "6.87 inch HD+ 120 Hz IP69",
       "Unisoc T7300 (6 nm)"
@@ -8735,7 +8735,7 @@
     "brand": "Vivo",
     "series": "Vivo Y",
     "badge": "Chính hãng",
-    "image": "assets/images/phones/vivo/vivo-y11d-den-thumb.jpg",
+    "image": "assets/images/phones/vivo/vivo-y11d-den-thumb.webp",
     "highlights": [
       "6.74 inch HD+ 90 Hz",
       "Helio G85"
@@ -8823,7 +8823,7 @@
     "brand": "Vivo",
     "series": "Vivo Y",
     "badge": "Chính hãng",
-    "image": "assets/images/phones/vivo/vivo-y05-xanh-den-thumb.jpg",
+    "image": "assets/images/phones/vivo/vivo-y05-xanh-den-thumb.webp",
     "highlights": [
       "6.74 inch HD+ 90 Hz",
       "Unisoc T612"
@@ -8917,7 +8917,7 @@
     "brand": "Vivo",
     "series": "Vivo Y",
     "badge": "Chính hãng",
-    "image": "assets/images/phones/vivo/vivo-y05e-den-thumb.jpg",
+    "image": "assets/images/phones/vivo/vivo-y05e-den-thumb.webp",
     "highlights": [
       "6.74 inch HD+ 90 Hz",
       "Camera 13 MP AI"
@@ -12543,7 +12543,7 @@
     "brand": "ROG Phone",
     "series": "ROG Phone 9 Series",
     "badge": "Màn hình 185 Hz",
-    "image": "assets/images/phones/rogphone/asus-rog-phone-9-pro-1.png",
+    "image": "assets/images/phones/rogphone/asus-rog-phone-9-pro-1.webp",
     "highlights": [
       "6.78 inch LTPO AMOLED 185 Hz, AniMe Vision",
       "Snapdragon 8 Elite (3 nm), pin 5800 mAh"
@@ -12616,7 +12616,7 @@
       {
         "name": "Đen Phantom",
         "hex": "#1B1E24",
-        "image": "assets/images/phones/rogphone/asus-rog-phone-9-pro-1.png"
+        "image": "assets/images/phones/rogphone/asus-rog-phone-9-pro-1.webp"
       }
     ],
     "specsSource": [
@@ -12637,7 +12637,7 @@
     "brand": "ROG Phone",
     "series": "ROG Phone 9 Series",
     "badge": "Màn hình 185 Hz",
-    "image": "assets/images/phones/rogphone/asus-rog-phone-9.png",
+    "image": "assets/images/phones/rogphone/asus-rog-phone-9.webp",
     "highlights": [
       "6.78 inch LTPO AMOLED 185 Hz, IP68",
       "Snapdragon 8 Elite (3 nm), pin 5800 mAh"
@@ -12710,7 +12710,7 @@
       {
         "name": "Đen Phantom",
         "hex": "#1E2228",
-        "image": "assets/images/phones/rogphone/asus-rog-phone-9.png"
+        "image": "assets/images/phones/rogphone/asus-rog-phone-9.webp"
       }
     ],
     "specsSource": [
@@ -12731,7 +12731,7 @@
     "brand": "ROG Phone",
     "series": "ROG Phone 8 Series",
     "badge": "Gaming Flagship",
-    "image": "assets/images/phones/rogphone/rogphone-8.jpg",
+    "image": "assets/images/phones/rogphone/rogphone-8.webp",
     "highlights": [
       "6.78 inch LTPO AMOLED 165 Hz, IP68",
       "Snapdragon 8 Gen 3 (4 nm), pin 5500 mAh"
@@ -12804,12 +12804,12 @@
       {
         "name": "Xám Titan",
         "hex": "#6B7280",
-        "image": "assets/images/phones/rogphone/rogphone-8.jpg"
+        "image": "assets/images/phones/rogphone/rogphone-8.webp"
       },
       {
         "name": "Bạc",
         "hex": "#DCE2EC",
-        "image": "assets/images/phones/rogphone/thuml.jpg"
+        "image": "assets/images/phones/rogphone/thuml.webp"
       }
     ],
     "specsSource": [
@@ -12830,7 +12830,7 @@
     "brand": "ROG Phone",
     "series": "ROG Phone 6 Series",
     "badge": "Màn hình phụ ROG Vision",
-    "image": "assets/images/phones/rogphone/thuml-4.jpg",
+    "image": "assets/images/phones/rogphone/thuml-4.webp",
     "highlights": [
       "6.78 inch AMOLED 165 Hz, màn hình phụ sau",
       "Snapdragon 8+ Gen 1 (4 nm), pin 6000 mAh"
@@ -12903,7 +12903,7 @@
       {
         "name": "Trắng Storm",
         "hex": "#F1F5F9",
-        "image": "assets/images/phones/rogphone/thuml-4.jpg"
+        "image": "assets/images/phones/rogphone/thuml-4.webp"
       }
     ],
     "specsSource": [
@@ -12924,7 +12924,7 @@
     "brand": "ROG Phone",
     "series": "ROG Phone 5 Series",
     "badge": "Bản giới hạn ROG Vision",
-    "image": "assets/images/phones/rogphone/thuml-11.jpg",
+    "image": "assets/images/phones/rogphone/thuml-11.webp",
     "highlights": [
       "6.78 inch AMOLED 144 Hz, màn hình phụ đơn sắc",
       "Snapdragon 888 (5 nm), pin 6000 mAh"
@@ -12992,7 +12992,7 @@
       {
         "name": "Trắng Mờ",
         "hex": "#E5E7EB",
-        "image": "assets/images/phones/rogphone/thuml-11.jpg"
+        "image": "assets/images/phones/rogphone/thuml-11.webp"
       }
     ],
     "specsSource": [
@@ -13013,7 +13013,7 @@
     "brand": "ROG Phone",
     "series": "ROG Phone 5 Series",
     "badge": "Snapdragon 888",
-    "image": "assets/images/phones/rogphone/og-phone-5-den.jpg",
+    "image": "assets/images/phones/rogphone/og-phone-5-den.webp",
     "highlights": [
       "6.78 inch AMOLED 144 Hz, HDR10+",
       "Snapdragon 888 (5 nm), pin 6000 mAh"
@@ -13086,12 +13086,12 @@
       {
         "name": "Đen",
         "hex": "#1F2124",
-        "image": "assets/images/phones/rogphone/og-phone-5-den.jpg"
+        "image": "assets/images/phones/rogphone/og-phone-5-den.webp"
       },
       {
         "name": "Trắng Storm",
         "hex": "#F1F5F9",
-        "image": "assets/images/phones/rogphone/thuml(1).jpg"
+        "image": "assets/images/phones/rogphone/thuml(1).webp"
       }
     ],
     "specsSource": [
@@ -13112,7 +13112,7 @@
     "brand": "ROG Phone",
     "series": "ROG Phone 3 Series",
     "badge": "Snapdragon 865+",
-    "image": "assets/images/phones/rogphone/rog-phone-3-thuml.jpg",
+    "image": "assets/images/phones/rogphone/rog-phone-3-thuml.webp",
     "highlights": [
       "6.59 inch AMOLED 144 Hz, HDR10+",
       "Snapdragon 865+ (5 nm), pin 6000 mAh"
@@ -13190,7 +13190,7 @@
       {
         "name": "Đen",
         "hex": "#181A1F",
-        "image": "assets/images/phones/rogphone/rog-phone-3-thuml.jpg"
+        "image": "assets/images/phones/rogphone/rog-phone-3-thuml.webp"
       }
     ],
     "specsSource": [
@@ -13211,7 +13211,7 @@
     "brand": "Realme",
     "series": "GT Series",
     "badge": "Ricoh GR • 7000 mAh",
-    "image": "assets/images/phones/realme/realme-gt8-pro-5g-3.png",
+    "image": "assets/images/phones/realme/realme-gt8-pro-5g-3.webp",
     "highlights": [
       "6.79 inch LTPO AMOLED 144 Hz 2K",
       "Snapdragon 8 Elite Gen 5, 7000 mAh"
@@ -13279,7 +13279,7 @@
       {
         "name": "Mặc định",
         "hex": "#E2E8F0",
-        "image": "assets/images/phones/realme/realme-gt8-pro-5g-3.png"
+        "image": "assets/images/phones/realme/realme-gt8-pro-5g-3.webp"
       }
     ],
     "specsSource": [
@@ -13300,7 +13300,7 @@
     "brand": "Realme",
     "series": "GT Series",
     "badge": "Ricoh • 7000 mAh",
-    "image": "assets/images/phones/realme/realme-gt8-5g-4.png",
+    "image": "assets/images/phones/realme/realme-gt8-5g-4.webp",
     "highlights": [
       "6.79 inch LTPO AMOLED 144 Hz 2K",
       "Snapdragon 8 Elite, 7000 mAh"
@@ -13368,7 +13368,7 @@
       {
         "name": "Mặc định",
         "hex": "#CBD5E1",
-        "image": "assets/images/phones/realme/realme-gt8-5g-4.png"
+        "image": "assets/images/phones/realme/realme-gt8-5g-4.webp"
       }
     ],
     "specsSource": [
@@ -13478,7 +13478,7 @@
     "brand": "Realme",
     "series": "GT Series",
     "badge": "Snapdragon 8 Elite",
-    "image": "assets/images/phones/realme/realme-gt7-pro.png",
+    "image": "assets/images/phones/realme/realme-gt7-pro.webp",
     "highlights": [
       "6.78 inch LTPO AMOLED 120 Hz",
       "Snapdragon 8 Elite, 6500 mAh / 120 W"
@@ -13547,7 +13547,7 @@
       {
         "name": "Cam Mars",
         "hex": "#C25934",
-        "image": "assets/images/phones/realme/realme-gt7-pro.png"
+        "image": "assets/images/phones/realme/realme-gt7-pro.webp"
       }
     ],
     "specsSource": [
@@ -13568,7 +13568,7 @@
     "brand": "Realme",
     "series": "GT Series",
     "badge": "Racing Edition",
-    "image": "assets/images/phones/realme/realme-gt7-pro-racing-edition.png",
+    "image": "assets/images/phones/realme/realme-gt7-pro-racing-edition.webp",
     "highlights": [
       "6.78 inch LTPO AMOLED 120 Hz",
       "Snapdragon 8 Elite, 6500 mAh / 120 W"
@@ -13636,7 +13636,7 @@
       {
         "name": "Mặc định",
         "hex": "#334155",
-        "image": "assets/images/phones/realme/realme-gt7-pro-racing-edition.png"
+        "image": "assets/images/phones/realme/realme-gt7-pro-racing-edition.webp"
       }
     ],
     "specsSource": [
@@ -13657,7 +13657,7 @@
     "brand": "Realme",
     "series": "GT Series",
     "badge": "Pin 7200 mAh",
-    "image": "assets/images/phones/realme/realme-gt7-5g.png",
+    "image": "assets/images/phones/realme/realme-gt7-5g.webp",
     "highlights": [
       "6.78 inch AMOLED 144 Hz (6500 nits)",
       "Dimensity 9400+, 7200 mAh / 100 W"
@@ -13725,7 +13725,7 @@
       {
         "name": "Mặc định",
         "hex": "#1E293B",
-        "image": "assets/images/phones/realme/realme-gt7-5g.png"
+        "image": "assets/images/phones/realme/realme-gt7-5g.webp"
       }
     ],
     "specsSource": [
@@ -13746,7 +13746,7 @@
     "brand": "Realme",
     "series": "GT Series",
     "badge": "6000 nits",
-    "image": "assets/images/phones/realme/realme-gt6-xa-ch-tay.jpg",
+    "image": "assets/images/phones/realme/realme-gt6-xa-ch-tay.webp",
     "highlights": [
       "6.78 inch LTPO AMOLED 120 Hz 6000 nits",
       "Snapdragon 8 Gen 3 / 8s Gen 3"
@@ -13814,7 +13814,7 @@
       {
         "name": "Mặc định",
         "hex": "#4B5563",
-        "image": "assets/images/phones/realme/realme-gt6-xa-ch-tay.jpg"
+        "image": "assets/images/phones/realme/realme-gt6-xa-ch-tay.webp"
       }
     ],
     "specsSource": [
@@ -13835,7 +13835,7 @@
     "brand": "Realme",
     "series": "GT Series",
     "badge": "GT Series",
-    "image": "assets/images/phones/realme/realme-gt-6t-5g.png",
+    "image": "assets/images/phones/realme/realme-gt-6t-5g.webp",
     "highlights": [
       "Snapdragon 7+ Gen 3",
       "Hỗ trợ 5G"
@@ -13902,7 +13902,7 @@
       {
         "name": "Mặc định",
         "hex": "#94A3B8",
-        "image": "assets/images/phones/realme/realme-gt-6t-5g.png"
+        "image": "assets/images/phones/realme/realme-gt-6t-5g.webp"
       }
     ],
     "specsSource": [
@@ -13923,7 +13923,7 @@
     "brand": "Realme",
     "series": "GT Series",
     "badge": "Tele 2.7x",
-    "image": "assets/images/phones/realme/realme-gt5-pro.png",
+    "image": "assets/images/phones/realme/realme-gt5-pro.webp",
     "highlights": [
       "6.78 inch AMOLED 144 Hz 4500 nits",
       "Snapdragon 8 Gen 3, 100 W + 50 W"
@@ -13990,7 +13990,7 @@
       {
         "name": "Mặc định",
         "hex": "#B45309",
-        "image": "assets/images/phones/realme/realme-gt5-pro.png"
+        "image": "assets/images/phones/realme/realme-gt5-pro.webp"
       }
     ],
     "specsSource": [
@@ -14011,7 +14011,7 @@
     "brand": "Realme",
     "series": "GT Series",
     "badge": "Sạc 150 W / 240 W",
-    "image": "assets/images/phones/realme/realme-gt5-5g-2.png",
+    "image": "assets/images/phones/realme/realme-gt5-5g-2.webp",
     "highlights": [
       "Màn hình 144 Hz",
       "Snapdragon 8 Gen 2, sạc 150 W / 240 W"
@@ -14078,7 +14078,7 @@
       {
         "name": "Bạc",
         "hex": "#CBD5E1",
-        "image": "assets/images/phones/realme/realme-gt5-5g-2.png"
+        "image": "assets/images/phones/realme/realme-gt5-5g-2.webp"
       }
     ],
     "specsSource": [
@@ -14099,7 +14099,7 @@
     "brand": "Realme",
     "series": "Neo Series",
     "badge": "Pin 8000 mAh • 165 Hz",
-    "image": "assets/images/phones/realme/realme-neo8-5g-4.png",
+    "image": "assets/images/phones/realme/realme-neo8-5g-4.webp",
     "highlights": [
       "6.78 inch AMOLED 165 Hz 6500 nits",
       "Snapdragon 8 Gen 5, 8000 mAh / 80 W"
@@ -14167,7 +14167,7 @@
       {
         "name": "Mặc định",
         "hex": "#38BDF8",
-        "image": "assets/images/phones/realme/realme-neo8-5g-4.png"
+        "image": "assets/images/phones/realme/realme-neo8-5g-4.webp"
       }
     ],
     "specsSource": [
@@ -14188,7 +14188,7 @@
     "brand": "Realme",
     "series": "Neo Series",
     "badge": "Dimensity 9400e",
-    "image": "assets/images/phones/realme/realme-neo7-turbo.png",
+    "image": "assets/images/phones/realme/realme-neo7-turbo.webp",
     "highlights": [
       "6.8 inch AMOLED 120 Hz",
       "Dimensity 9400e, 7200 mAh / 100 W"
@@ -14271,7 +14271,7 @@
       {
         "name": "Mặc định",
         "hex": "#1E293B",
-        "image": "assets/images/phones/realme/realme-neo7-turbo.png"
+        "image": "assets/images/phones/realme/realme-neo7-turbo.webp"
       }
     ],
     "specsSource": [
@@ -14292,7 +14292,7 @@
     "brand": "Realme",
     "series": "Neo Series",
     "badge": "Pin 7000 mAh",
-    "image": "assets/images/phones/realme/realme-neo7.jpg",
+    "image": "assets/images/phones/realme/realme-neo7.webp",
     "highlights": [
       "6.78 inch LTPO AMOLED 120 Hz",
       "Dimensity 9300+, 7000 mAh / 80 W"
@@ -14365,7 +14365,7 @@
       {
         "name": "Mặc định",
         "hex": "#0F172A",
-        "image": "assets/images/phones/realme/realme-neo7.jpg"
+        "image": "assets/images/phones/realme/realme-neo7.webp"
       }
     ],
     "specsSource": [
@@ -14386,7 +14386,7 @@
     "brand": "Realme",
     "series": "Neo Series",
     "badge": "Dimensity 8400 Max",
-    "image": "assets/images/phones/realme/realme-neo7-se-1.png",
+    "image": "assets/images/phones/realme/realme-neo7-se-1.webp",
     "highlights": [
       "6.78 inch LTPO OLED 120 Hz",
       "Dimensity 8400 Max, 7000 mAh / 80 W"
@@ -14454,7 +14454,7 @@
       {
         "name": "Mặc định",
         "hex": "#2563EB",
-        "image": "assets/images/phones/realme/realme-neo7-se-1.png"
+        "image": "assets/images/phones/realme/realme-neo7-se-1.webp"
       }
     ],
     "specsSource": [
@@ -14475,7 +14475,7 @@
     "brand": "Realme",
     "series": "Neo Series",
     "badge": "Snapdragon 6 Gen 4",
-    "image": "assets/images/phones/realme/realme-neo-7x.png",
+    "image": "assets/images/phones/realme/realme-neo-7x.webp",
     "highlights": [
       "6.67 inch AMOLED 120 Hz",
       "Snapdragon 6 Gen 4, 6000 mAh / 45 W"
@@ -14543,7 +14543,7 @@
       {
         "name": "Mặc định",
         "hex": "#64748B",
-        "image": "assets/images/phones/realme/realme-neo-7x.png"
+        "image": "assets/images/phones/realme/realme-neo-7x.webp"
       }
     ],
     "specsSource": [
@@ -14564,7 +14564,7 @@
     "brand": "Realme",
     "series": "Neo Series",
     "badge": "Neo Series",
-    "image": "assets/images/phones/realme/realme-gt-neo-6-se.jpg",
+    "image": "assets/images/phones/realme/realme-gt-neo-6-se.webp",
     "highlights": [
       "Snapdragon 7+ Gen 3",
       "Hỗ trợ 5G"
@@ -14631,7 +14631,7 @@
       {
         "name": "Mặc định",
         "hex": "#94A3B8",
-        "image": "assets/images/phones/realme/realme-gt-neo-6-se.jpg"
+        "image": "assets/images/phones/realme/realme-gt-neo-6-se.webp"
       }
     ],
     "specsSource": [
@@ -14652,7 +14652,7 @@
     "brand": "Realme",
     "series": "Neo Series",
     "badge": "Sạc siêu nhanh 240 W",
-    "image": "assets/images/phones/realme/realme-gt-neo-5-sa-c-240w-1.jpg",
+    "image": "assets/images/phones/realme/realme-gt-neo-5-sa-c-240w-1.webp",
     "highlights": [
       "6.74 inch AMOLED 144 Hz",
       "Snapdragon 8+ Gen 1, 4600 mAh / 240 W"
@@ -14719,7 +14719,7 @@
       {
         "name": "Tím",
         "hex": "#7C3AED",
-        "image": "assets/images/phones/realme/realme-gt-neo-5-sa-c-240w-1.jpg"
+        "image": "assets/images/phones/realme/realme-gt-neo-5-sa-c-240w-1.webp"
       }
     ],
     "specsSource": [
@@ -14740,7 +14740,7 @@
     "brand": "Realme",
     "series": "Neo Series",
     "badge": "Sạc nhanh 150 W",
-    "image": "assets/images/phones/realme/gt-neo-5-ma-u-tra-ng.jpg",
+    "image": "assets/images/phones/realme/gt-neo-5-ma-u-tra-ng.webp",
     "highlights": [
       "6.74 inch AMOLED 144 Hz",
       "Snapdragon 8+ Gen 1, 5000 mAh / 150 W"
@@ -14807,7 +14807,7 @@
       {
         "name": "Trắng",
         "hex": "#F1F5F9",
-        "image": "assets/images/phones/realme/gt-neo-5-ma-u-tra-ng.jpg"
+        "image": "assets/images/phones/realme/gt-neo-5-ma-u-tra-ng.webp"
       }
     ],
     "specsSource": [
@@ -14828,7 +14828,7 @@
     "brand": "Realme",
     "series": "Neo Series",
     "badge": "Snapdragon 7+ Gen 2",
-    "image": "assets/images/phones/realme/realme-gt-neo5-se.png",
+    "image": "assets/images/phones/realme/realme-gt-neo5-se.webp",
     "highlights": [
       "6.74 inch OLED 144 Hz",
       "Snapdragon 7+ Gen 2, 5500 mAh / 100 W"
@@ -14895,7 +14895,7 @@
       {
         "name": "Mặc định",
         "hex": "#3B82F6",
-        "image": "assets/images/phones/realme/realme-gt-neo5-se.png"
+        "image": "assets/images/phones/realme/realme-gt-neo5-se.webp"
       }
     ],
     "specsSource": [
@@ -14916,7 +14916,7 @@
     "brand": "Realme",
     "series": "Number Series",
     "badge": "Nguyên Seal",
-    "image": "assets/images/phones/realme/realme-15-pro-5g.png",
+    "image": "assets/images/phones/realme/realme-15-pro-5g.webp",
     "highlights": [
       "6.8 inch OLED 144 Hz 6500 nits",
       "Snapdragon 7 Gen 4, 7000 mAh / 80 W"
@@ -14984,7 +14984,7 @@
       {
         "name": "Mặc định",
         "hex": "#E2E8F0",
-        "image": "assets/images/phones/realme/realme-15-pro-5g.png"
+        "image": "assets/images/phones/realme/realme-15-pro-5g.webp"
       }
     ],
     "specsSource": [
@@ -15005,7 +15005,7 @@
     "brand": "Realme",
     "series": "Number Series",
     "badge": "Nguyên Seal",
-    "image": "assets/images/phones/realme/realme-15-5g.png",
+    "image": "assets/images/phones/realme/realme-15-5g.webp",
     "highlights": [
       "6.8 inch OLED 144 Hz",
       "Dimensity 7300+, 7000 mAh / 80 W"
@@ -15073,7 +15073,7 @@
       {
         "name": "Mặc định",
         "hex": "#94A3B8",
-        "image": "assets/images/phones/realme/realme-15-5g.png"
+        "image": "assets/images/phones/realme/realme-15-5g.webp"
       }
     ],
     "specsSource": [
@@ -15094,7 +15094,7 @@
     "brand": "Realme",
     "series": "Number Series",
     "badge": "Nguyên Seal",
-    "image": "assets/images/phones/realme/realme-14-pro-5g-3.png",
+    "image": "assets/images/phones/realme/realme-14-pro-5g-3.webp",
     "highlights": [
       "6.77 inch AMOLED 120 Hz",
       "Dimensity 7300, 6000 mAh / 45 W"
@@ -15162,7 +15162,7 @@
       {
         "name": "Mặc định",
         "hex": "#F5F5F4",
-        "image": "assets/images/phones/realme/realme-14-pro-5g-3.png"
+        "image": "assets/images/phones/realme/realme-14-pro-5g-3.webp"
       }
     ],
     "specsSource": [
@@ -15183,7 +15183,7 @@
     "brand": "Realme",
     "series": "Number Series",
     "badge": "Periscope 3x",
-    "image": "assets/images/phones/realme/realme-12-pro-plus.png",
+    "image": "assets/images/phones/realme/realme-12-pro-plus.webp",
     "highlights": [
       "6.7 inch AMOLED 120 Hz",
       "Snapdragon 7s Gen 2, 64 MP periscope 3x"
@@ -15250,7 +15250,7 @@
       {
         "name": "Xanh",
         "hex": "#1E3A5F",
-        "image": "assets/images/phones/realme/realme-12-pro-plus.png"
+        "image": "assets/images/phones/realme/realme-12-pro-plus.webp"
       }
     ],
     "specsSource": [
@@ -15271,7 +15271,7 @@
     "brand": "Realme",
     "series": "Number Series",
     "badge": "200 MP • 100 W",
-    "image": "assets/images/phones/realme/realme-11-pro-plus.png",
+    "image": "assets/images/phones/realme/realme-11-pro-plus.webp",
     "highlights": [
       "6.7 inch AMOLED 120 Hz",
       "Dimensity 7050, 200 MP OIS, 100 W"
@@ -15339,7 +15339,7 @@
       {
         "name": "Vàng Be",
         "hex": "#E6DAC3",
-        "image": "assets/images/phones/realme/realme-11-pro-plus.png"
+        "image": "assets/images/phones/realme/realme-11-pro-plus.webp"
       }
     ],
     "specsSource": [
@@ -15360,7 +15360,7 @@
     "brand": "Realme",
     "series": "Q & V Series",
     "badge": "Nguyên Seal",
-    "image": "assets/images/phones/realme/realme-q5-pro-5g-gia-re-1.jpg",
+    "image": "assets/images/phones/realme/realme-q5-pro-5g-gia-re-1.webp",
     "highlights": [
       "6.62 inch AMOLED 120 Hz",
       "Snapdragon 870 5G (7 nm)"
@@ -15428,7 +15428,7 @@
       {
         "name": "Vàng",
         "hex": "#EAB308",
-        "image": "assets/images/phones/realme/realme-q5-pro-5g-gia-re-1.jpg"
+        "image": "assets/images/phones/realme/realme-q5-pro-5g-gia-re-1.webp"
       }
     ],
     "specsSource": [
@@ -15449,7 +15449,7 @@
     "brand": "Realme",
     "series": "Q & V Series",
     "badge": "Sẵn Tiếng Việt",
-    "image": "assets/images/phones/realme/realme-v60-5g.png",
+    "image": "assets/images/phones/realme/realme-v60-5g.webp",
     "highlights": [
       "6.67 inch IPS LCD 120 Hz",
       "Dimensity 6300, 5000 mAh / 15 W"
@@ -15517,7 +15517,7 @@
       {
         "name": "Mặc định",
         "hex": "#64748B",
-        "image": "assets/images/phones/realme/realme-v60-5g.png"
+        "image": "assets/images/phones/realme/realme-v60-5g.webp"
       }
     ],
     "specsSource": [
@@ -15538,7 +15538,7 @@
     "brand": "Realme",
     "series": "Q & V Series",
     "badge": "Q & V Series",
-    "image": "assets/images/phones/realme/realme-v50.png",
+    "image": "assets/images/phones/realme/realme-v50.webp",
     "highlights": [
       "6.72 inch IPS LCD 120 Hz",
       "Dimensity 6100+, 5000 mAh / 10 W"
@@ -15605,7 +15605,7 @@
       {
         "name": "Mặc định",
         "hex": "#334155",
-        "image": "assets/images/phones/realme/realme-v50.png"
+        "image": "assets/images/phones/realme/realme-v50.webp"
       }
     ],
     "specsSource": [
@@ -15626,7 +15626,7 @@
     "brand": "Realme",
     "series": "Q & V Series",
     "badge": "Q & V Series",
-    "image": "assets/images/phones/realme/realme-v30-gia-re.jpg",
+    "image": "assets/images/phones/realme/realme-v30-gia-re.webp",
     "highlights": [
       "6.5 inch IPS LCD",
       "Hỗ trợ 5G"
@@ -15693,7 +15693,7 @@
       {
         "name": "Mặc định",
         "hex": "#1E293B",
-        "image": "assets/images/phones/realme/realme-v30-gia-re.jpg"
+        "image": "assets/images/phones/realme/realme-v30-gia-re.webp"
       }
     ],
     "specsSource": [
@@ -16352,7 +16352,7 @@
     "brand": "Honor",
     "series": "Magic Series",
     "badge": "Gập thời trang",
-    "image": "assets/images/phones/honor/honor-v-purse.jpg",
+    "image": "assets/images/phones/honor/honor-v-purse.webp",
     "highlights": [
       "Thiết kế gập ngoài thời trang",
       "Màn hình OLED gập"
@@ -16420,7 +16420,7 @@
       {
         "name": "Mặc định",
         "hex": "#E2DACB",
-        "image": "assets/images/phones/honor/honor-v-purse.jpg"
+        "image": "assets/images/phones/honor/honor-v-purse.webp"
       }
     ],
     "specsSource": [],
@@ -16439,7 +16439,7 @@
     "brand": "Honor",
     "series": "Number Series",
     "badge": "Màn hình phụ 1.72 inch",
-    "image": "assets/images/phones/honor/anh-thum-honor-700-pro.png",
+    "image": "assets/images/phones/honor/anh-thum-honor-700-pro.webp",
     "highlights": [
       "6.57 inch AMOLED 1.5K 120 Hz, 8000 nits",
       "Snapdragon 8 Gen 5, pin 9000 mAh"
@@ -16512,7 +16512,7 @@
       {
         "name": "Trắng Sáng",
         "hex": "#EDF2F7",
-        "image": "assets/images/phones/honor/anh-thum-honor-700-pro.png"
+        "image": "assets/images/phones/honor/anh-thum-honor-700-pro.webp"
       }
     ],
     "specsSource": [],
@@ -16531,7 +16531,7 @@
     "brand": "Honor",
     "series": "Number Series",
     "badge": "Bản giới hạn Molly",
-    "image": "assets/images/phones/honor/honor-600-pro-molly-12gb-512gb-thumb-639165315982574935-600x600.jpg",
+    "image": "assets/images/phones/honor/honor-600-pro-molly-12gb-512gb-thumb-639165315982574935-600x600.webp",
     "highlights": [
       "Phiên bản giới hạn Molly 12/512 GB",
       "Nguồn giá: Thế Giới Di Động"
@@ -16599,7 +16599,7 @@
       {
         "name": "Molly Limited",
         "hex": "#F472B6",
-        "image": "assets/images/phones/honor/honor-600-pro-molly-12gb-512gb-thumb-639165315982574935-600x600.jpg"
+        "image": "assets/images/phones/honor/honor-600-pro-molly-12gb-512gb-thumb-639165315982574935-600x600.webp"
       }
     ],
     "specsSource": [
@@ -16797,7 +16797,7 @@
     "brand": "Honor",
     "series": "Number Series",
     "badge": "Number Series",
-    "image": "assets/images/phones/honor/honor-600-trang-thumb.jpg",
+    "image": "assets/images/phones/honor/honor-600-trang-thumb.webp",
     "highlights": [
       "Phiên bản 8/256 GB",
       "Nguồn giá: Hoàng Hà Mobile"
@@ -16865,7 +16865,7 @@
       {
         "name": "Trắng",
         "hex": "#F8FAFC",
-        "image": "assets/images/phones/honor/honor-600-trang-thumb.jpg"
+        "image": "assets/images/phones/honor/honor-600-trang-thumb.webp"
       }
     ],
     "specsSource": [],
@@ -16884,7 +16884,7 @@
     "brand": "Honor",
     "series": "Number Series",
     "badge": "Number Series",
-    "image": "assets/images/phones/honor/honor-600-lite-den-thumb.jpg",
+    "image": "assets/images/phones/honor/honor-600-lite-den-thumb.webp",
     "highlights": [
       "Phiên bản 8/256 GB",
       "Nguồn giá: Điện máy XANH"
@@ -16952,7 +16952,7 @@
       {
         "name": "Đen",
         "hex": "#1F2937",
-        "image": "assets/images/phones/honor/honor-600-lite-den-thumb.jpg"
+        "image": "assets/images/phones/honor/honor-600-lite-den-thumb.webp"
       }
     ],
     "specsSource": [
@@ -16973,7 +16973,7 @@
     "brand": "Honor",
     "series": "Number Series",
     "badge": "Number Series",
-    "image": "assets/images/phones/honor/honor-600s-vang-thumb140840.jpg",
+    "image": "assets/images/phones/honor/honor-600s-vang-thumb140840.webp",
     "highlights": [
       "Phiên bản 6/128 GB",
       "Lưu ý: hơi nóng khi chơi game lâu"
@@ -17046,7 +17046,7 @@
       {
         "name": "Vàng",
         "hex": "#EAB308",
-        "image": "assets/images/phones/honor/honor-600s-vang-thumb140840.jpg"
+        "image": "assets/images/phones/honor/honor-600s-vang-thumb140840.webp"
       }
     ],
     "specsSource": [],
@@ -17244,7 +17244,7 @@
     "brand": "Honor",
     "series": "Number Series",
     "badge": "Number Series",
-    "image": "assets/images/phones/honor/honor-400-5g-12gb-256gb-den-thumb.jpg",
+    "image": "assets/images/phones/honor/honor-400-5g-12gb-256gb-den-thumb.webp",
     "highlights": [
       "Phiên bản 12/256 GB",
       "Nguồn giá: Thế Giới Di Động"
@@ -17312,7 +17312,7 @@
       {
         "name": "Đen",
         "hex": "#1E293B",
-        "image": "assets/images/phones/honor/honor-400-5g-12gb-256gb-den-thumb.jpg"
+        "image": "assets/images/phones/honor/honor-400-5g-12gb-256gb-den-thumb.webp"
       }
     ],
     "specsSource": [
@@ -17606,7 +17606,7 @@
     "brand": "Honor",
     "series": "Win, GT & Power Series",
     "badge": "Snapdragon 8 Gen 3",
-    "image": "assets/images/phones/honor/honor-gt-5g.png",
+    "image": "assets/images/phones/honor/honor-gt-5g.webp",
     "highlights": [
       "6.7 inch AMOLED 120 Hz",
       "Snapdragon 8 Gen 3 (4 nm), sạc 100 W"
@@ -17679,7 +17679,7 @@
       {
         "name": "Trắng Bạc",
         "hex": "#E2E8F0",
-        "image": "assets/images/phones/honor/honor-gt-5g.png"
+        "image": "assets/images/phones/honor/honor-gt-5g.webp"
       }
     ],
     "specsSource": [],
@@ -17698,7 +17698,7 @@
     "brand": "Honor",
     "series": "Win, GT & Power Series",
     "badge": "Pin 12.000 mAh",
-    "image": "assets/images/phones/honor/anh-thum-honor-power-3-1.png",
+    "image": "assets/images/phones/honor/anh-thum-honor-power-3-1.webp",
     "highlights": [
       "6.8 inch LTPS phẳng 1.5K 120 Hz",
       "Dimensity 8600 (4 nm), pin 12.000 mAh"
@@ -17771,7 +17771,7 @@
       {
         "name": "Xanh",
         "hex": "#4D6D7B",
-        "image": "assets/images/phones/honor/anh-thum-honor-power-3-1.png"
+        "image": "assets/images/phones/honor/anh-thum-honor-power-3-1.webp"
       }
     ],
     "specsSource": [],
@@ -17966,7 +17966,7 @@
     "brand": "Honor",
     "series": "X Series",
     "badge": "Pin 10.000 mAh",
-    "image": "assets/images/phones/honor/anh-thum-honor-x90-pro-max-1.png",
+    "image": "assets/images/phones/honor/anh-thum-honor-x90-pro-max-1.webp",
     "highlights": [
       "6.79 inch AMOLED 1.5K 120 Hz",
       "Camera 108 MP OIS, pin 10.000 mAh"
@@ -18039,7 +18039,7 @@
       {
         "name": "Đen",
         "hex": "#1F2329",
-        "image": "assets/images/phones/honor/anh-thum-honor-x90-pro-max-1.png"
+        "image": "assets/images/phones/honor/anh-thum-honor-x90-pro-max-1.webp"
       }
     ],
     "specsSource": [],
@@ -18420,7 +18420,7 @@
     "brand": "Honor",
     "series": "X Series",
     "badge": "Siêu bền IP69K",
-    "image": "assets/images/phones/honor/honor-x9d-5g-12gb-256gb-do-thumb-1-2.jpg",
+    "image": "assets/images/phones/honor/honor-x9d-5g-12gb-256gb-do-thumb-1-2.webp",
     "highlights": [
       "6.79 inch AMOLED 120 Hz, 6000 nits",
       "Snapdragon 6 Gen 4, pin 8300 mAh"
@@ -18488,7 +18488,7 @@
       {
         "name": "Đỏ",
         "hex": "#991B1B",
-        "image": "assets/images/phones/honor/honor-x9d-5g-12gb-256gb-do-thumb-1-2.jpg"
+        "image": "assets/images/phones/honor/honor-x9d-5g-12gb-256gb-do-thumb-1-2.webp"
       }
     ],
     "specsSource": [
@@ -18596,7 +18596,7 @@
     "brand": "Honor",
     "series": "X Series",
     "badge": "X Series 5G",
-    "image": "assets/images/phones/honor/honor-x7d-5g-gold-thumb.jpg",
+    "image": "assets/images/phones/honor/honor-x7d-5g-gold-thumb.webp",
     "highlights": [
       "Phiên bản 5G màu Vàng Gold",
       "Hỗ trợ kết nối 5G"
@@ -18664,7 +18664,7 @@
       {
         "name": "Vàng Gold",
         "hex": "#D4AF37",
-        "image": "assets/images/phones/honor/honor-x7d-5g-gold-thumb.jpg"
+        "image": "assets/images/phones/honor/honor-x7d-5g-gold-thumb.webp"
       }
     ],
     "specsSource": [],
@@ -18683,7 +18683,7 @@
     "brand": "Honor",
     "series": "X Series",
     "badge": "X Series",
-    "image": "assets/images/phones/honor/honor-x7d-8gb-128gb-den-thumb.jpg",
+    "image": "assets/images/phones/honor/honor-x7d-8gb-128gb-den-thumb.webp",
     "highlights": [
       "Phiên bản 8/128 GB",
       "Nguồn giá: Viettel Store / Phong Vũ"
@@ -18751,7 +18751,7 @@
       {
         "name": "Đen",
         "hex": "#1F2937",
-        "image": "assets/images/phones/honor/honor-x7d-8gb-128gb-den-thumb.jpg"
+        "image": "assets/images/phones/honor/honor-x7d-8gb-128gb-den-thumb.webp"
       }
     ],
     "specsSource": [],
@@ -18770,7 +18770,7 @@
     "brand": "Honor",
     "series": "X Series",
     "badge": "X Series",
-    "image": "assets/images/phones/honor/honor-x6e-4gb-256gb-vang-thumb154603.jpg",
+    "image": "assets/images/phones/honor/honor-x6e-4gb-256gb-vang-thumb154603.webp",
     "highlights": [
       "Phiên bản 4/256 GB",
       "Nguồn giá: CellphoneS"
@@ -18838,7 +18838,7 @@
       {
         "name": "Vàng",
         "hex": "#EAB308",
-        "image": "assets/images/phones/honor/honor-x6e-4gb-256gb-vang-thumb154603.jpg"
+        "image": "assets/images/phones/honor/honor-x6e-4gb-256gb-vang-thumb154603.webp"
       }
     ],
     "specsSource": [],
@@ -18857,7 +18857,7 @@
     "brand": "Honor",
     "series": "X Series",
     "badge": "X Series",
-    "image": "assets/images/phones/honor/honor-x6c-6gb-128gb-trang-thumb.jpg",
+    "image": "assets/images/phones/honor/honor-x6c-6gb-128gb-trang-thumb.webp",
     "highlights": [
       "Phiên bản 6/128 GB",
       "Nguồn giá: Fone Smart"
@@ -18925,7 +18925,7 @@
       {
         "name": "Trắng",
         "hex": "#F8FAFC",
-        "image": "assets/images/phones/honor/honor-x6c-6gb-128gb-trang-thumb.jpg"
+        "image": "assets/images/phones/honor/honor-x6c-6gb-128gb-trang-thumb.webp"
       }
     ],
     "specsSource": [],
@@ -18944,7 +18944,7 @@
     "brand": "Honor",
     "series": "X Series",
     "badge": "X Series",
-    "image": "assets/images/phones/honor/honor-x5c-plus-4gb-64gb-den-thumb.jpg",
+    "image": "assets/images/phones/honor/honor-x5c-plus-4gb-64gb-den-thumb.webp",
     "highlights": [
       "Phiên bản 4/64 GB",
       "Nguồn giá: FPT Shop"
@@ -19012,7 +19012,7 @@
       {
         "name": "Đen",
         "hex": "#111827",
-        "image": "assets/images/phones/honor/honor-x5c-plus-4gb-64gb-den-thumb.jpg"
+        "image": "assets/images/phones/honor/honor-x5c-plus-4gb-64gb-den-thumb.webp"
       }
     ],
     "specsSource": [],
@@ -19031,7 +19031,7 @@
     "brand": "Honor",
     "series": "Play Series",
     "badge": "Play Series",
-    "image": "assets/images/phones/honor/honor-play-10-3gb-64gb-den-thumb.jpg",
+    "image": "assets/images/phones/honor/honor-play-10-3gb-64gb-den-thumb.webp",
     "highlights": [
       "Phiên bản 3/64 GB",
       "Nguồn giá: Viettel Store"
@@ -19099,7 +19099,7 @@
       {
         "name": "Đen",
         "hex": "#1E293B",
-        "image": "assets/images/phones/honor/honor-play-10-3gb-64gb-den-thumb.jpg"
+        "image": "assets/images/phones/honor/honor-play-10-3gb-64gb-den-thumb.webp"
       }
     ],
     "specsSource": [],
@@ -19205,7 +19205,7 @@
     "brand": "Motorola",
     "series": "Edge",
     "badge": "Chính hãng",
-    "image": "assets/images/phones/motorola/motorola-edge-60-fusion-xam-thumbnew094850.jpg",
+    "image": "assets/images/phones/motorola/motorola-edge-60-fusion-xam-thumbnew094850.webp",
     "highlights": [
       "6.7 inch P-OLED 120 Hz • 4500 nits",
       "Mediatek Dimensity 7400 • Pin 5500 mAh"
@@ -19296,7 +19296,7 @@
     "brand": "Motorola",
     "series": "Edge",
     "badge": "Mới 2026",
-    "image": "assets/images/phones/motorola/motorola-edge-70-fusion-den-thumbnew100028.jpg",
+    "image": "assets/images/phones/motorola/motorola-edge-70-fusion-den-thumbnew100028.webp",
     "highlights": [
       "6.78 inch P-OLED 144 Hz • 5200 nits",
       "Snapdragon 7s Gen 4 • Pin 7000 mAh"
@@ -19396,7 +19396,7 @@
     "brand": "Motorola",
     "series": "Edge",
     "badge": "Mới 2026",
-    "image": "assets/images/phones/motorola/motorola-edge-70-xam-thumbnew095513.jpg",
+    "image": "assets/images/phones/motorola/motorola-edge-70-xam-thumbnew095513.webp",
     "highlights": [
       "6.67 inch P-OLED 120 Hz • 4500 nits",
       "Snapdragon 7 Gen 4 • Pin 5000 mAh"
@@ -19491,7 +19491,7 @@
     "brand": "Motorola",
     "series": "G Series",
     "badge": "Chính hãng",
-    "image": "assets/images/phones/motorola/motorola-g06-power-xanh-thumbn092823.jpg",
+    "image": "assets/images/phones/motorola/motorola-g06-power-xanh-thumbn092823.webp",
     "highlights": [
       "6.88 inch IPS LCD 120 Hz • 600 nits",
       "MediaTek Helio G81 Extreme • Pin 7000 mAh"
@@ -19587,7 +19587,7 @@
     "brand": "Motorola",
     "series": "G Series",
     "badge": "Chính hãng",
-    "image": "assets/images/phones/motorola/motorola-g35-den-thumbn093727.jpg",
+    "image": "assets/images/phones/motorola/motorola-g35-den-thumbn093727.webp",
     "highlights": [
       "6.7 inch IPS LCD 120 Hz • 1000 nits",
       "Unisoc T760 • Pin 5000 mAh"
@@ -19678,7 +19678,7 @@
     "brand": "Motorola",
     "series": "G Series",
     "badge": "Mới 2026",
-    "image": "assets/images/phones/motorola/motorola-g37-xam-thumbn095011.jpg",
+    "image": "assets/images/phones/motorola/motorola-g37-xam-thumbn095011.webp",
     "highlights": [
       "6.72 inch IPS LCD 120 Hz • 1050 nits",
       "MediaTek Dimensity 6300 5G • Pin 5200 mAh"
@@ -19778,7 +19778,7 @@
     "brand": "Motorola",
     "series": "G Series",
     "badge": "Mới 2026",
-    "image": "assets/images/phones/motorola/motorola-g57-power-xanh-bac-ha-thumbn095802.jpg",
+    "image": "assets/images/phones/motorola/motorola-g57-power-xanh-bac-ha-thumbn095802.webp",
     "highlights": [
       "6.72 inch IPS LCD 120 Hz • 1050 nits",
       "Snapdragon 6s Gen 4 • Pin 7000 mAh"
@@ -19873,7 +19873,7 @@
     "brand": "Motorola",
     "series": "G Series",
     "badge": "Chính hãng",
-    "image": "assets/images/phones/motorola/motorola-g86-power-xanh-tim-thumbn100623.jpg",
+    "image": "assets/images/phones/motorola/motorola-g86-power-xanh-tim-thumbn100623.webp",
     "highlights": [
       "6.7 inch P-OLED 120 Hz • 4500 nits",
       "Mediatek Dimensity 7400 • Pin 6720 mAh"
@@ -19964,7 +19964,7 @@
     "brand": "Motorola",
     "series": "Razr",
     "badge": "Chính hãng",
-    "image": "assets/images/phones/motorola/motorola-razr-60-trang-kem-thumbnew101252.jpg",
+    "image": "assets/images/phones/motorola/motorola-razr-60-trang-kem-thumbnew101252.webp",
     "highlights": [
       "Chính 6.9 inch & Phụ 3.6 inch P-OLED • Chính 120 Hz & Phụ 90 Hz",
       "Mediatek Dimensity 7400X • Pin 4500 mAh"
@@ -20055,7 +20055,7 @@
     "brand": "Motorola",
     "series": "Razr",
     "badge": "Mới 2026",
-    "image": "assets/images/phones/motorola/motorola-razr-fold-trang-thumb101624.jpg",
+    "image": "assets/images/phones/motorola/motorola-razr-fold-trang-thumb101624.webp",
     "highlights": [
       "Trong: 8.1 inch, Ngoài: 6.6 inch LTPO pOLED Ngoài: 165 Hz, Trong: 120 Hz • Trong: 6200 nits, Ngoài: 6000 nits",
       "Snapdragon 8 Gen 5 • Pin 6000 mAh"
@@ -20146,7 +20146,7 @@
     "brand": "Motorola",
     "series": "Signature",
     "badge": "Mới 2026",
-    "image": "assets/images/phones/motorola/motorola-signature-ghi-den-thumbnew102351.jpg",
+    "image": "assets/images/phones/motorola/motorola-signature-ghi-den-thumbnew102351.webp",
     "highlights": [
       "6.8 inch LTPO AMOLED 165 Hz • 6200 nits",
       "Snapdragon 8 Gen 5 • Pin 5200 mAh"
