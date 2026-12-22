@@ -1,0 +1,177 @@
+/* ==========================================================================
+   WEB-TT — Home Thumbnail & Banner Fit Polish (2026-12-22)
+   Bỏ padding lồng, chuẩn hóa khung 1:1, tự phóng vừa khít & banner thích ứng
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. BANNER HERO ĐẦU TRANG — Tỷ lệ cân đối & phủ khung thông minh
+   -------------------------------------------------------------------------- */
+html body #banner-hero-slider .banner-hero-viewport {
+  aspect-ratio: 2.35 / 1 !important;
+}
+
+@media (max-width: 767.98px) {
+  html body #banner-hero-slider .banner-hero-viewport {
+    aspect-ratio: 2 / 1 !important;
+  }
+}
+
+html body #banner-hero-slider .banner-hero-slide::before {
+  filter: blur(28px) brightness(1.03) saturate(1.22) !important;
+  opacity: 0.78 !important;
+  inset: -24px !important;
+}
+
+html body #banner-hero-slider .banner-hero-slide img {
+  width: 100% !important;
+  height: 100% !important;
+  object-position: center center !important;
+}
+
+/* Banner gần tỷ lệ khung (iPhone Duo 2.06:1, Vivo X500 2.09:1): phủ kín 100% */
+html body #banner-hero-slider .banner-hero-slide.is-banner-cover img {
+  object-fit: cover !important;
+  transform: scale(1.015) !important;
+}
+
+/* Banner siêu rộng (Xiaomi 3.2:1, OPPO 4:1): giữ đủ chữ, hòa nền mờ mượt */
+html body #banner-hero-slider .banner-hero-slide.is-banner-wide img {
+  object-fit: contain !important;
+  transform: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   2. KHUNG HERO NỔI BẬT 2026 (#hub-hero-stage) — Chuyển 4:3 -> 1:1, bỏ lề thừa
+   -------------------------------------------------------------------------- */
+@media (min-width: 768px) {
+  html body #hub-hero-stage.hub-hero-card {
+    grid-template-columns: minmax(250px, 310px) minmax(0, 1fr) !important;
+    gap: 1.5rem !important;
+    padding: 1.25rem 1.5rem !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  html body #hub-hero-stage.hub-hero-card {
+    grid-template-columns: minmax(320px, 410px) minmax(0, 1fr) !important;
+    gap: 2rem !important;
+    padding: 1.4rem 1.75rem !important;
+  }
+}
+
+html body #hub-hero-stage .hub-hero-media {
+  aspect-ratio: 1 / 1 !important;
+  width: 100% !important;
+  max-width: 410px !important;
+  max-height: min(410px, 86vw) !important;
+  padding: 0 !important;
+  margin-inline: auto !important;
+  border-radius: 22px !important;
+  overflow: hidden !important;
+  background: #ffffff !important;
+  box-shadow:
+    inset 0 0 0 1px rgba(15, 23, 42, 0.055),
+    0 10px 26px -16px rgba(15, 23, 42, 0.16) !important;
+}
+
+html body #hub-hero-stage .hub-hero-img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  object-position: center center !important;
+  display: block !important;
+  transform: translate3d(var(--tw-fit-tx, 0%), var(--tw-fit-ty, 0%), 0) scale(var(--tw-fit-scale, 1)) !important;
+  transform-origin: center center !important;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  will-change: transform;
+}
+
+html body #hub-hero-stage.hub-hero-card:hover .hub-hero-img {
+  transform: translate3d(var(--tw-fit-tx, 0%), var(--tw-fit-ty, 0%), 0) scale(calc(var(--tw-fit-scale, 1) * 1.035)) !important;
+}
+
+/* --------------------------------------------------------------------------
+   3. DẢI THUMBNAIL CHỌN NHANH (#hub-thumb-strip) — Ảnh tràn khung, sạch viền xám
+   -------------------------------------------------------------------------- */
+html body #hub-thumb-strip .hub-thumb-btn {
+  padding: 6px !important;
+  border-radius: 18px !important;
+  gap: 6px !important;
+}
+
+html body #hub-thumb-strip .hub-thumb-img-wrap {
+  width: 100% !important;
+  aspect-ratio: 1 / 1 !important;
+  padding: 0 !important;
+  border-radius: 13px !important;
+  overflow: hidden !important;
+  background: #ffffff !important;
+  box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.05) !important;
+}
+
+html body #hub-thumb-strip .hub-thumb-img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  object-position: center center !important;
+  display: block !important;
+  transform: translate3d(var(--tw-fit-tx, 0%), var(--tw-fit-ty, 0%), 0) scale(var(--tw-fit-scale, 1)) !important;
+  transform-origin: center center !important;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+html body #hub-thumb-strip .hub-thumb-btn:hover .hub-thumb-img {
+  transform: translate3d(var(--tw-fit-tx, 0%), var(--tw-fit-ty, 0%), 0) scale(calc(var(--tw-fit-scale, 1) * 1.04)) !important;
+}
+
+/* --------------------------------------------------------------------------
+   4. LƯỚI XEM NHANH 2026 (#hub-2026-grid) — Đồng bộ full khung 1:1 sắc nét
+   -------------------------------------------------------------------------- */
+html body #hub-2026-grid .hub-quick-card {
+  padding: 8px !important;
+  border-radius: 18px !important;
+}
+
+@media (max-width: 639.98px) {
+  html body #hub-2026-grid .hub-quick-card {
+    padding: 7px !important;
+    border-radius: 16px !important;
+  }
+}
+
+html body #hub-2026-grid .hub-quick-card-img-wrap {
+  width: 100% !important;
+  aspect-ratio: 1 / 1 !important;
+  padding: 0 !important;
+  border-radius: 13px !important;
+  overflow: hidden !important;
+  background: #ffffff !important;
+  box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.05) !important;
+}
+
+html body #hub-2026-grid .hub-quick-card-img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  object-position: center center !important;
+  display: block !important;
+  transform: translate3d(var(--tw-fit-tx, 0%), var(--tw-fit-ty, 0%), 0) scale(var(--tw-fit-scale, 1)) !important;
+  transform-origin: center center !important;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+html body #hub-2026-grid .hub-quick-card:hover .hub-quick-card-img {
+  transform: translate3d(var(--tw-fit-tx, 0%), var(--tw-fit-ty, 0%), 0) scale(calc(var(--tw-fit-scale, 1) * 1.04)) !important;
+}
+
+/* --------------------------------------------------------------------------
+   5. THẺ NỔI BẬT PHỤ (.featured-card-thumb nếu hiển thị)
+   -------------------------------------------------------------------------- */
+html body #home-view-container .featured-card-thumb {
+  padding: 0 !important;
+  background: #ffffff !important;
+  overflow: hidden !important;
+  transform: translate3d(var(--tw-fit-tx, 0%), var(--tw-fit-ty, 0%), 0) scale(var(--tw-fit-scale, 1)) !important;
+  transform-origin: center center !important;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
