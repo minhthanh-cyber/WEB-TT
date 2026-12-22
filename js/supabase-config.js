@@ -18,3 +18,9 @@
     oauthRedirectPath: "/account.html",
   };
 })(window);
+
+/* WEB-TT UNIFIED SUPABASE BRIDGE */
+if (typeof window !== 'undefined') {
+  window.WEBTT_SUPABASE_URL = window.WEBTT_SUPABASE_URL || window.SUPABASE_CONFIG.url;
+  window.WEBTT_SUPABASE_ANON_KEY = window.WEBTT_SUPABASE_ANON_KEY || window.SUPABASE_CONFIG.anonKey;
+}

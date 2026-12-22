@@ -1,40 +1,142 @@
+window.WEBTT_DB_SCHEMA = {"profiles":{"pk":"id","role":"role","pwUpdatedAt":null},"products":{"cols":["id","name","brand","series","badge","image","highlights","variants","specs","colors","rating","sold","price_source","variant_type","variant_label","release_date","meta","is_published","is_legacy","sort_order","created_at","updated_at"],"pkCol":"id","nameCol":"name","brandCol":"brand","hiddenCol":null,"priceCol":null,"dataCol":"meta","dataIsJson":true},"product_reviews":{"cols":["id","product_id","user_id","author_name","rating","comment","status","created_at","updated_at"],"productCol":"product_id","ratingCol":"rating","textCol":"comment","userCol":"user_id","authorCol":"author_name","createdCol":"created_at"},"service_reviews":{"cols":["id","user_id","author_name","category","rating","comment","status","created_at","updated_at"],"ratingCol":"rating","textCol":"comment","userCol":"user_id","authorCol":"author_name","createdCol":"created_at"}};
 (() => {
   'use strict';
 
-  const USERS_KEY = 'thanhwind_users_v1';
-  const SESSION_KEY = 'thanhwind_session_v1';
+  const SESSION_KEY = 'webtt_sb_session_v1';
+  const PW_TS_PREFIX = 'webtt_pw_ts_';
   const MAX_AGE_DAYS = 30;
   const DAY_MS = 24 * 60 * 60 * 1000;
+  const SCHEMA = window.WEBTT_DB_SCHEMA || { profiles: { pk: 'id', role: 'role', pwUpdatedAt: null } };
 
   let currentTab = 'login';
-  let forcedChangeUser = null;
+  let forcedChange = false;
 
   const $ = (sel, root = document) => root.querySelector(sel);
 
-  function loadUsers() {
-    try { return JSON.parse(localStorage.getItem(USERS_KEY) || '{}') || {}; }
-    catch { return {}; }
+  function escHtml(v) {
+    return String(v == null ? '' : v)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
   }
-  function saveUsers(u) { localStorage.setItem(USERS_KEY, JSON.stringify(u)); }
+
+  function getCfg() {
+    const url = (window.WEBTT_SUPABASE_URL || '').replace(/\/+$/, '');
+    const key = window.WEBTT_SUPABASE_ANON_KEY || '';
+    return { url, key, ready: Boolean(url && key && key.length > 15) };
+  }
+
+  function isJwt(token) {
+    return /^eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(String(token || ''));
+  }
+
   function loadSession() {
     try { return JSON.parse(localStorage.getItem(SESSION_KEY) || 'null'); }
     catch { return null; }
   }
+
   function saveSession(s) {
     if (!s) localStorage.removeItem(SESSION_KEY);
     else localStorage.setItem(SESSION_KEY, JSON.stringify(s));
+    window.dispatchEvent(new CustomEvent('webtt:auth-changed', { detail: s }));
   }
 
-  function randomSalt() {
-    const arr = new Uint8Array(16);
-    crypto.getRandomValues(arr);
-    return Array.from(arr, (b) => b.toString(16).padStart(2, '0')).join('');
+  function buildHeaders(token, extra = {}) {
+    const { key } = getCfg();
+    const h = { apikey: key, 'Content-Type': 'application/json', ...extra };
+    if (token) h.Authorization = `Bearer ${token}`;
+    else if (isJwt(key)) h.Authorization = `Bearer ${key}`;
+    return h;
   }
 
-  async function hashPassword(password, salt) {
-    const data = new TextEncoder().encode(`${salt}:${password}`);
-    const digest = await crypto.subtle.digest('SHA-256', data);
-    return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, '0')).join('');
+  async function sbFetch(path, { method = 'GET', token = '', body = null, headers = {}, _retried = false } = {}) {
+    const cfg = getCfg();
+    if (!cfg.ready) throw new Error('Chưa cấu hình URL / anon key Supabase trong js/supabase-config.js.');
+    const res = await fetch(`${cfg.url}${path}`, {
+      method,
+      headers: buildHeaders(token, headers),
+      body: body != null ? JSON.stringify(body) : undefined
+    });
+    if (res.status === 401 && token && !_retried) {
+      const refreshed = await tryRefreshSession();
+      if (refreshed?.token) {
+        return sbFetch(path, { method, token: refreshed.token, body, headers, _retried: true });
+      }
+    }
+    const text = await res.text();
+    let data = null;
+    try { data = text ? JSON.parse(text) : null; } catch { data = text; }
+    if (!res.ok) {
+      const msg = (data && (data.msg || data.message || data.error_description || data.error)) || `HTTP ${res.status}`;
+      throw new Error(msg);
+    }
+    return { data, headers: res.headers };
+  }
+
+  async function tryRefreshSession() {
+    const sess = loadSession();
+    if (!sess?.refreshToken) return null;
+    const cfg = getCfg();
+    if (!cfg.ready) return null;
+    try {
+      const res = await fetch(`${cfg.url}/auth/v1/token?grant_type=refresh_token`, {
+        method: 'POST',
+        headers: buildHeaders('', {}),
+        body: JSON.stringify({ refresh_token: sess.refreshToken })
+      });
+      if (!res.ok) return null;
+      const d = await res.json();
+      if (!d?.access_token) return null;
+      const next = {
+        ...sess,
+        token: d.access_token,
+        refreshToken: d.refresh_token || sess.refreshToken
+      };
+      saveSession(next);
+      return next;
+    } catch {
+      return null;
+    }
+  }
+
+  async function fetchProfileInfo(userId, token) {
+    const p = SCHEMA.profiles || { pk: 'id', role: 'role', pwUpdatedAt: null };
+    const cols = [p.role || 'role'];
+    if (p.pwUpdatedAt) cols.push(p.pwUpdatedAt);
+    try {
+      const { data } = await sbFetch(
+        `/rest/v1/profiles?${encodeURIComponent(p.pk || 'id')}=eq.${encodeURIComponent(userId)}&select=${encodeURIComponent(cols.join(','))}&limit=1`,
+        { token }
+      );
+      const row = Array.isArray(data) ? data[0] : null;
+      return {
+        role: row?.[p.role || 'role'] || 'client',
+        pwUpdatedAt: p.pwUpdatedAt ? (row?.[p.pwUpdatedAt] || null) : null
+      };
+    } catch {
+      return { role: 'client', pwUpdatedAt: null };
+    }
+  }
+
+  async function persistPasswordTimestamp(userId, token, isoTs) {
+    try { localStorage.setItem(PW_TS_PREFIX + userId, isoTs); } catch {}
+    const p = SCHEMA.profiles || {};
+    if (p.pwUpdatedAt) {
+      try {
+        await sbFetch(
+          `/rest/v1/profiles?${encodeURIComponent(p.pk || 'id')}=eq.${encodeURIComponent(userId)}`,
+          { method: 'PATCH', token, body: { [p.pwUpdatedAt]: isoTs } }
+        );
+      } catch {}
+    }
+  }
+
+  function resolvePasswordTs(user, profilePwTs) {
+    const raw = profilePwTs || user?.user_metadata?.password_updated_at || localStorage.getItem(PW_TS_PREFIX + user?.id) || '';
+    const ms = Date.parse(raw);
+    return Number.isFinite(ms) ? ms : null;
   }
 
   function checkPasswordRules(pw) {
@@ -47,12 +149,22 @@
   }
 
   function daysSince(ts) {
-    return Math.floor((Date.now() - Number(ts || 0)) / DAY_MS);
+    if (!ts) return 0;
+    return Math.max(0, Math.floor((Date.now() - Number(ts)) / DAY_MS));
   }
 
   function formatDate(ts) {
+    if (!ts) return 'Chưa rõ';
     try { return new Date(ts).toLocaleDateString('vi-VN'); }
     catch { return ''; }
+  }
+
+  function isValidEmail(email) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  }
+
+  function isGoogleUser(sess) {
+    return String(sess?.provider || '').toLowerCase() === 'google';
   }
 
   function buildModal() {
@@ -75,7 +187,7 @@
 
         <div id="tw-auth-body-forms">
           <h2 class="tw-auth-title" id="tw-auth-title">Đăng nhập tài khoản</h2>
-          <p class="tw-auth-sub" id="tw-auth-sub">Đăng nhập để lưu thiết bị yêu thích và quản lý tài khoản của bạn. Mỗi tài khoản bắt buộc đổi mật khẩu định kỳ sau <strong>30 ngày</strong>.</p>
+          <p class="tw-auth-sub" id="tw-auth-sub">Đăng nhập đồng bộ Supabase (Client & Admin). Tài khoản mật khẩu bắt buộc đổi định kỳ sau <strong>30 ngày</strong>.</p>
 
           <div class="tw-auth-tabs" role="tablist">
             <button type="button" class="tw-auth-tab active" data-tab="login">Đăng nhập</button>
@@ -86,8 +198,8 @@
 
           <form id="tw-auth-form" autocomplete="on" novalidate>
             <div class="tw-auth-field">
-              <label class="tw-auth-label" for="tw-username">Tên tài khoản</label>
-              <input class="tw-auth-input" id="tw-username" name="username" type="text" placeholder="Chữ thường, số hoặc dấu gạch dưới" autocomplete="username" />
+              <label class="tw-auth-label" for="tw-username">Email tài khoản</label>
+              <input class="tw-auth-input" id="tw-username" name="email" type="email" placeholder="ten@gmail.com" autocomplete="email" />
             </div>
 
             <div class="tw-auth-field">
@@ -113,7 +225,7 @@
               </div>
             </div>
 
-            <p class="tw-auth-note">Dùng mật khẩu riêng từ 12 ký tự, bắt buộc đổi lại mỗi <strong>30 ngày</strong> để bảo mật. Xem <a href="./privacy-policy.html">Chính sách bảo mật</a>.</p>
+            <p class="tw-auth-note">Dùng mật khẩu riêng từ 12 ký tự, bắt buộc đổi lại mỗi <strong>30 ngày</strong>. Xem <a href="./privacy-policy.html">Chính sách bảo mật</a>.</p>
 
             <button type="submit" class="tw-auth-submit" id="tw-auth-submit">Đăng nhập ↗</button>
           </form>
@@ -133,10 +245,10 @@
 
         <div id="tw-auth-change-pw" style="display:none;">
           <h2 class="tw-auth-title" id="tw-cpw-title">Đổi mật khẩu định kỳ</h2>
-          <p class="tw-auth-sub" id="tw-cpw-sub">Tài khoản của bạn đã quá 30 ngày chưa đổi mật khẩu. Vui lòng tạo mật khẩu mới để tiếp tục sử dụng.</p>
+          <p class="tw-auth-sub" id="tw-cpw-sub">Tài khoản của bạn đã quá 30 ngày chưa đổi mật khẩu. Vui lòng cập nhật mật khẩu mới.</p>
           <div class="tw-auth-alert" id="tw-cpw-alert"></div>
           <form id="tw-cpw-form" novalidate>
-            <div class="tw-auth-field">
+            <div class="tw-auth-field" id="tw-cpw-old-wrap">
               <label class="tw-auth-label" for="tw-cpw-old">Mật khẩu hiện tại</label>
               <input class="tw-auth-input" id="tw-cpw-old" type="password" placeholder="Nhập mật khẩu cũ" autocomplete="current-password" />
             </div>
@@ -159,15 +271,16 @@
               <div class="tw-rule" data-crule="digit">○ Chữ số</div>
               <div class="tw-rule" data-crule="special">○ Ký tự đặc biệt</div>
             </div>
-            <button type="submit" class="tw-auth-submit">Cập nhật mật khẩu ↗</button>
+            <button type="submit" class="tw-auth-submit" id="tw-cpw-submit">Cập nhật mật khẩu ↗</button>
             <button type="button" class="tw-auth-secondary" id="tw-cpw-cancel">Hủy / Đăng xuất</button>
           </form>
         </div>
 
         <div id="tw-auth-profile" style="display:none;">
           <h2 class="tw-auth-title">Tài khoản của bạn</h2>
-          <p class="tw-auth-sub">Mật khẩu được bảo vệ bằng chuẩn đổi định kỳ 30 ngày.</p>
+          <p class="tw-auth-sub">Phiên đăng nhập được đồng bộ trực tiếp với Supabase.</p>
           <div class="tw-auth-profile-card" id="tw-profile-info"></div>
+          <button type="button" class="tw-auth-submit" id="tw-open-portal-btn" style="margin-bottom:8px;">Mở Cổng Client / Admin</button>
           <button type="button" class="tw-auth-secondary" id="tw-open-cpw">Đổi mật khẩu ngay</button>
           <button type="button" class="tw-auth-secondary danger" id="tw-logout-btn">Đăng xuất</button>
         </div>
@@ -183,9 +296,7 @@
       btn.addEventListener('click', () => switchTab(btn.dataset.tab));
     });
 
-    $('#tw-auth-google').addEventListener('click', () => {
-      showAlert('#tw-auth-alert', 'warn', 'Đăng nhập Google/Gmail cần kết nối backend OAuth (Firebase/Supabase). Hiện bạn có thể đăng nhập hoặc tạo tài khoản trực tiếp ở trên.');
-    });
+    $('#tw-auth-google').addEventListener('click', handleGoogleLogin);
 
     $('#tw-toggle-pw').addEventListener('click', () => {
       const inp = $('#tw-password');
@@ -202,26 +313,25 @@
     $('#tw-auth-form').addEventListener('submit', handleAuthSubmit);
     $('#tw-cpw-form').addEventListener('submit', handleChangePwSubmit);
 
+    $('#tw-open-portal-btn').addEventListener('click', () => {
+      const sess = loadSession();
+      closeModal();
+      if (window.WebTTPortal && typeof window.WebTTPortal.open === 'function') {
+        window.WebTTPortal.open(sess?.role === 'admin' ? 'admin' : 'client');
+      }
+    });
     $('#tw-open-cpw').addEventListener('click', () => {
-      const s = loadSession();
-      if (!s) return;
-      forcedChangeUser = s.username;
+      forcedChange = false;
       showChangePwView(false);
     });
     $('#tw-cpw-cancel').addEventListener('click', () => {
-      const s = loadSession();
-      if (s && forcedChangeUser && daysSince(loadUsers()[forcedChangeUser]?.passwordUpdatedAt) >= MAX_AGE_DAYS) {
+      if (forcedChange) {
         saveSession(null);
-        refreshTriggerUI();
+        forcedChange = false;
       }
-      forcedChangeUser = null;
       openModal('login');
     });
-    $('#tw-logout-btn').addEventListener('click', () => {
-      saveSession(null);
-      refreshTriggerUI();
-      closeModal();
-    });
+    $('#tw-logout-btn').addEventListener('click', handleLogout);
   }
 
   function showAlert(sel, type, msg) {
@@ -230,6 +340,7 @@
     el.className = `tw-auth-alert show ${type}`;
     el.textContent = msg;
   }
+
   function clearAlert(sel) {
     const el = $(sel);
     if (!el) return;
@@ -266,207 +377,237 @@
   }
 
   function showChangePwView(expired) {
+    const sess = loadSession();
     $('#tw-auth-body-forms').style.display = 'none';
     $('#tw-auth-profile').style.display = 'none';
     $('#tw-auth-change-pw').style.display = 'block';
     clearAlert('#tw-cpw-alert');
+    $('#tw-cpw-old-wrap').style.display = isGoogleUser(sess) ? 'none' : 'block';
     $('#tw-cpw-title').textContent = expired ? 'Mật khẩu đã hết hạn (30 ngày)' : 'Đổi mật khẩu bảo mật';
     $('#tw-cpw-sub').textContent = expired
-      ? `Tài khoản "${forcedChangeUser}" đã sử dụng mật khẩu quá 30 ngày. Vui lòng cập nhật mật khẩu mới để tiếp tục sử dụng.`
-      : `Cập nhật mật khẩu mới cho tài khoản "${forcedChangeUser}".`;
+      ? `Tài khoản "${sess?.email || ''}" đã quá 30 ngày chưa đổi mật khẩu. Vui lòng cập nhật mật khẩu mới trên Supabase.`
+      : `Cập nhật mật khẩu mới cho tài khoản "${sess?.email || ''}".`;
     $('#tw-cpw-old').value = '';
     $('#tw-cpw-new').value = '';
     updateStrengthUI('', 'cbar', 'crule');
   }
 
-  function showProfileView(username) {
-    const users = loadUsers();
-    const u = users[username];
-    if (!u) return openModal('login');
-    const remain = Math.max(0, MAX_AGE_DAYS - daysSince(u.passwordUpdatedAt));
+  function showProfileView(sess) {
+    if (!sess) return;
+    const isG = isGoogleUser(sess);
+    const remain = Math.max(0, MAX_AGE_DAYS - daysSince(sess.passwordUpdatedAt));
     $('#tw-auth-body-forms').style.display = 'none';
     $('#tw-auth-change-pw').style.display = 'none';
     $('#tw-auth-profile').style.display = 'block';
+    $('#tw-open-cpw').style.display = isG ? 'none' : 'block';
+    $('#tw-open-portal-btn').textContent = sess.role === 'admin' ? 'Mở Admin Portal' : 'Mở Cổng Client (Đánh giá)';
     $('#tw-profile-info').innerHTML = `
-      <div class="tw-auth-profile-row"><span>Tên tài khoản</span><strong>${username}</strong></div>
-      <div class="tw-auth-profile-row"><span>Ngày đổi mật khẩu gần nhất</span><strong>${formatDate(u.passwordUpdatedAt)}</strong></div>
-      <div class="tw-auth-profile-row"><span>Cần đổi mật khẩu sau</span><strong>${remain} ngày nữa</strong></div>
+      <div class="tw-auth-profile-row"><span>Email</span><strong>${escHtml(sess.email)}</strong></div>
+      <div class="tw-auth-profile-row"><span>Quyền tài khoản</span><strong>${escHtml(sess.role || 'client')}</strong></div>
+      ${isG
+        ? '<div class="tw-auth-profile-row"><span>Xác thực</span><strong>Google OAuth</strong></div>'
+        : `<div class="tw-auth-profile-row"><span>Đổi mật khẩu gần nhất</span><strong>${escHtml(formatDate(sess.passwordUpdatedAt))}</strong></div>
+           <div class="tw-auth-profile-row"><span>Cần đổi sau</span><strong>${remain} ngày nữa</strong></div>`
+      }
     `;
+  }
+
+  async function handleGoogleLogin() {
+    clearAlert('#tw-auth-alert');
+    const cfg = getCfg();
+    if (!cfg.ready) return showAlert('#tw-auth-alert', 'err', 'Chưa tìm thấy cấu hình Supabase.');
+    try {
+      const { data } = await sbFetch('/auth/v1/settings');
+      if (!data?.external?.google) {
+        return showAlert('#tw-auth-alert', 'warn', 'Google OAuth chưa bật trên Supabase Dashboard. Hãy bật Authentication → Providers → Google và thêm URL https://techconghe.vercel.app.');
+      }
+      const redirectTo = encodeURIComponent(window.location.origin + window.location.pathname);
+      window.location.href = `${cfg.url}/auth/v1/authorize?provider=google&redirect_to=${redirectTo}`;
+    } catch (err) {
+      showAlert('#tw-auth-alert', 'err', `Không kiểm tra được Google OAuth: ${err.message}`);
+    }
   }
 
   async function handleAuthSubmit(e) {
     e.preventDefault();
     clearAlert('#tw-auth-alert');
-    const username = $('#tw-username').value.trim();
+    const email = $('#tw-username').value.trim().toLowerCase();
     const password = $('#tw-password').value;
+    const submitBtn = $('#tw-auth-submit');
 
-    if (!/^[a-z0-9_]{3,24}$/.test(username)) {
-      return showAlert('#tw-auth-alert', 'err', 'Tên tài khoản chỉ gồm chữ thường, số hoặc dấu gạch dưới (3–24 ký tự).');
+    if (!isValidEmail(email)) {
+      return showAlert('#tw-auth-alert', 'err', 'Supabase Auth yêu cầu địa chỉ email hợp lệ (vd: ten@gmail.com).');
     }
 
-    const users = loadUsers();
-    if (currentTab === 'register') {
-      if (users[username]) {
-        return showAlert('#tw-auth-alert', 'err', 'Tên tài khoản này đã tồn tại. Vui lòng chọn tên khác.');
+    submitBtn.disabled = true;
+    try {
+      if (currentTab === 'register') {
+        const r = checkPasswordRules(password);
+        if (!r.valid) {
+          return showAlert('#tw-auth-alert', 'err', 'Mật khẩu mới phải đạt đủ 4 tiêu chí: 12+ ký tự, chữ cái, chữ số và ký tự đặc biệt.');
+        }
+        const nowIso = new Date().toISOString();
+        const { data } = await sbFetch('/auth/v1/signup', {
+          method: 'POST',
+          body: { email, password, data: { password_updated_at: nowIso } }
+        });
+        const token = data?.access_token || data?.session?.access_token || '';
+        const refreshToken = data?.refresh_token || data?.session?.refresh_token || '';
+        const user = data?.user || data?.session?.user;
+        if (!token || !user) {
+          return showAlert('#tw-auth-alert', 'ok', 'Đã gửi yêu cầu tạo tài khoản! Hãy mở email để xác nhận trước khi đăng nhập.');
+        }
+        await persistPasswordTimestamp(user.id, token, nowIso);
+        const prof = await fetchProfileInfo(user.id, token);
+        const sess = {
+          token,
+          refreshToken,
+          userId: user.id,
+          email: user.email || email,
+          role: prof.role || 'client',
+          provider: user.app_metadata?.provider || 'email',
+          passwordUpdatedAt: Date.parse(nowIso),
+          loginAt: Date.now()
+        };
+        saveSession(sess);
+        showProfileView(sess);
+        return;
       }
-      const r = checkPasswordRules(password);
-      if (!r.valid) {
-        return showAlert('#tw-auth-alert', 'err', 'Mật khẩu mới phải đạt đủ 4 tiêu chí: 12+ ký tự, chữ cái, chữ số và ký tự đặc biệt.');
+
+      // Đăng nhập
+      const { data } = await sbFetch('/auth/v1/token?grant_type=password', {
+        method: 'POST',
+        body: { email, password }
+      });
+      const token = data?.access_token || '';
+      const refreshToken = data?.refresh_token || '';
+      const user = data?.user;
+      if (!token || !user) throw new Error('Supabase không trả phiên đăng nhập.');
+
+      const prof = await fetchProfileInfo(user.id, token);
+      let pwTs = resolvePasswordTs(user, prof.pwUpdatedAt);
+      if (!pwTs) {
+        const nowIso = new Date().toISOString();
+        pwTs = Date.parse(nowIso);
+        await persistPasswordTimestamp(user.id, token, nowIso);
+        try { await sbFetch('/auth/v1/user', { method: 'PUT', token, body: { data: { password_updated_at: nowIso } } }); } catch {}
       }
-      const salt = randomSalt();
-      const hash = await hashPassword(password, salt);
-      const now = Date.now();
-      users[username] = { salt, hash, createdAt: now, passwordUpdatedAt: now };
-      saveUsers(users);
-      saveSession({ username, loginAt: now });
-      refreshTriggerUI();
-      showAlert('#tw-auth-alert', 'ok', 'Tạo tài khoản thành công! Chu kỳ đổi mật khẩu tiếp theo là sau 30 ngày.');
-      setTimeout(() => showProfileView(username), 600);
-      return;
+
+      const sess = {
+        token,
+        refreshToken,
+        userId: user.id,
+        email: user.email || email,
+        role: prof.role || 'client',
+        provider: user.app_metadata?.provider || 'email',
+        passwordUpdatedAt: pwTs,
+        loginAt: Date.now()
+      };
+      saveSession(sess);
+
+      if (!isGoogleUser(sess) && daysSince(sess.passwordUpdatedAt) >= MAX_AGE_DAYS) {
+        forcedChange = true;
+        showChangePwView(true);
+        showAlert('#tw-cpw-alert', 'warn', 'Đã quá 30 ngày kể từ lần đổi mật khẩu gần nhất.');
+        return;
+      }
+      showProfileView(sess);
+    } catch (err) {
+      showAlert('#tw-auth-alert', 'err', `Lỗi đăng nhập/đăng ký: ${err.message}`);
+    } finally {
+      submitBtn.disabled = false;
     }
-
-    const user = users[username];
-    if (!user) return showAlert('#tw-auth-alert', 'err', 'Tài khoản không tồn tại hoặc chưa được đăng ký.');
-    const hash = await hashPassword(password, user.salt);
-    if (hash !== user.hash) return showAlert('#tw-auth-alert', 'err', 'Mật khẩu chưa chính xác.');
-
-    if (daysSince(user.passwordUpdatedAt) >= MAX_AGE_DAYS) {
-      forcedChangeUser = username;
-      showChangePwView(true);
-      showAlert('#tw-cpw-alert', 'warn', 'Đã quá 30 ngày kể từ lần đổi mật khẩu gần nhất.');
-      return;
-    }
-
-    saveSession({ username, loginAt: Date.now() });
-    refreshTriggerUI();
-    showProfileView(username);
   }
 
   async function handleChangePwSubmit(e) {
     e.preventDefault();
     clearAlert('#tw-cpw-alert');
-    const users = loadUsers();
-    const u = users[forcedChangeUser];
-    if (!u) return;
-
+    const sess = loadSession();
+    if (!sess?.token) return openModal('login');
     const oldPw = $('#tw-cpw-old').value;
     const newPw = $('#tw-cpw-new').value;
-    const oldHash = await hashPassword(oldPw, u.salt);
-    if (oldHash !== u.hash) return showAlert('#tw-cpw-alert', 'err', 'Mật khẩu hiện tại không đúng.');
-    if (oldPw === newPw) return showAlert('#tw-cpw-alert', 'err', 'Mật khẩu mới không được trùng mật khẩu cũ.');
+    const btn = $('#tw-cpw-submit');
+
     if (!checkPasswordRules(newPw).valid) {
-      return showAlert('#tw-cpw-alert', 'err', 'Mật khẩu mới phải đạt đủ 4 tiêu chí bảo mật (12+ ký tự, chữ cái, chữ số, ký tự đặc biệt).');
+      return showAlert('#tw-cpw-alert', 'err', 'Mật khẩu mới phải đạt đủ 4 tiêu chí (12+ ký tự, chữ cái, chữ số, ký tự đặc biệt).');
     }
 
-    const salt = randomSalt();
-    const hash = await hashPassword(newPw, salt);
-    const now = Date.now();
-    users[forcedChangeUser] = { ...u, salt, hash, passwordUpdatedAt: now };
-    saveUsers(users);
-    saveSession({ username: forcedChangeUser, loginAt: now });
-    refreshTriggerUI();
-    const who = forcedChangeUser;
-    forcedChangeUser = null;
-    showProfileView(who);
-  }
-
-  function closeSupabasePopover() {
-    const pop = $('#tw-supabase-account-pop');
-    if (pop) pop.remove();
-  }
-
-  async function openSupabasePopover(anchorEl) {
-    const existing = $('#tw-supabase-account-pop');
-    if (existing) {
-      closeSupabasePopover();
-      return;
-    }
-
-    const sb = window.ThanhWindSupabase;
-    const session = await sb.getSession().catch(() => null);
-    let profile = null;
-    if (session?.user) {
-      profile = await sb.getCurrentProfile().catch(() => null);
-    }
-
-    const pop = document.createElement('div');
-    pop.id = 'tw-supabase-account-pop';
-    pop.className = 'tw-account-menu-popover';
-    pop.setAttribute('role', 'menu');
-
-    const safeName = sb.utils.escapeHtml(
-      profile?.display_name || session?.user?.email?.split('@')[0] || 'Thành viên Thanh Wind',
-    );
-    const safeRole = profile?.role === 'admin' ? 'Quản trị viên' : 'Thành viên';
-
-    if (session?.user) {
-      pop.innerHTML = `
-        <div class="tw-account-menu-head">
-          <div class="tw-account-menu-name">${safeName}</div>
-          <div class="tw-account-menu-sub">${safeRole}</div>
-        </div>
-        <a href="/account.html" class="tw-account-menu-item" role="menuitem">Hồ sơ & Đánh giá của tôi</a>
-        <a href="/feedback.html" class="tw-account-menu-item" role="menuitem">Góp ý & Đánh giá website</a>
-        <button type="button" class="tw-account-menu-item tw-account-menu-item--danger" id="tw-sb-logout" role="menuitem">Đăng xuất</button>
-      `;
-    } else {
-      pop.innerHTML = `
-        <div class="tw-account-menu-head">
-          <div class="tw-account-menu-name">Tài khoản Thanh Wind</div>
-          <div class="tw-account-menu-sub">Lướt xem tự do · Đăng nhập để đánh giá</div>
-        </div>
-        <a href="/login.html" class="tw-account-menu-item" role="menuitem">Đăng nhập</a>
-        <a href="/login.html?tab=register" class="tw-account-menu-item" role="menuitem">Tạo tài khoản mới</a>
-        <a href="/feedback.html" class="tw-account-menu-item" role="menuitem">Góp ý & Đánh giá website</a>
-      `;
-    }
-
-    document.body.appendChild(pop);
-
-    const rect = anchorEl?.getBoundingClientRect?.();
-    if (rect) {
-      const popWidth = 248;
-      const left = Math.max(12, Math.min(window.innerWidth - popWidth - 12, rect.right - popWidth));
-      const top = Math.min(window.innerHeight - 220, rect.bottom + 8);
-      pop.style.left = `${left}px`;
-      pop.style.top = `${top}px`;
-    } else {
-      pop.style.right = '16px';
-      pop.style.top = '68px';
-    }
-
-    const logoutBtn = pop.querySelector('#tw-sb-logout');
-    if (logoutBtn) {
-      logoutBtn.addEventListener('click', async () => {
-        await sb.signOut().catch(() => {});
-        closeSupabasePopover();
-        refreshTriggerUI();
-      });
-    }
-
-    const onOutside = (ev) => {
-      if (!pop.contains(ev.target) && (!anchorEl || !anchorEl.contains(ev.target))) {
-        closeSupabasePopover();
-        document.removeEventListener('click', onOutside, true);
+    btn.disabled = true;
+    try {
+      let activeToken = sess.token;
+      if (!isGoogleUser(sess)) {
+        if (!oldPw) return showAlert('#tw-cpw-alert', 'err', 'Vui lòng nhập mật khẩu hiện tại.');
+        if (oldPw === newPw) return showAlert('#tw-cpw-alert', 'err', 'Mật khẩu mới không được trùng mật khẩu cũ.');
+        const { data: verify } = await sbFetch('/auth/v1/token?grant_type=password', {
+          method: 'POST',
+          body: { email: sess.email, password: oldPw }
+        });
+        if (!verify?.access_token) throw new Error('Mật khẩu hiện tại không đúng.');
+        activeToken = verify.access_token;
       }
-    };
-    setTimeout(() => document.addEventListener('click', onOutside, true), 0);
+      const nowIso = new Date().toISOString();
+      await sbFetch('/auth/v1/user', {
+        method: 'PUT',
+        token: activeToken,
+        body: { password: newPw, data: { password_updated_at: nowIso } }
+      });
+      await persistPasswordTimestamp(sess.userId, activeToken, nowIso);
+      const next = { ...sess, token: activeToken, passwordUpdatedAt: Date.parse(nowIso) };
+      forcedChange = false;
+      saveSession(next);
+      showProfileView(next);
+    } catch (err) {
+      showAlert('#tw-cpw-alert', 'err', `Không đổi được mật khẩu: ${err.message}`);
+    } finally {
+      btn.disabled = false;
+    }
   }
 
-  function openModal(tab = 'login', anchorEl = null) {
-    if (window.ThanhWindSupabase?.isConfigured?.()) {
-      openSupabasePopover(anchorEl);
-      return;
+  async function handleLogout() {
+    const sess = loadSession();
+    if (sess?.token) {
+      try { await sbFetch('/auth/v1/logout', { method: 'POST', token: sess.token }); } catch {}
     }
+    forcedChange = false;
+    saveSession(null);
+    closeModal();
+  }
+
+  async function consumeOAuthHashIfPresent() {
+    const h = window.location.hash || '';
+    if (!h.includes('access_token=')) return;
+    const params = new URLSearchParams(h.replace(/^#/, ''));
+    const token = params.get('access_token');
+    const refreshToken = params.get('refresh_token') || '';
+    if (!token) return;
+    try {
+      const { data: user } = await sbFetch('/auth/v1/user', { token });
+      if (!user?.id) return;
+      const prof = await fetchProfileInfo(user.id, token);
+      const pwTs = resolvePasswordTs(user, prof.pwUpdatedAt) || Date.now();
+      saveSession({
+        token,
+        refreshToken,
+        userId: user.id,
+        email: user.email || '',
+        role: prof.role || 'client',
+        provider: user.app_metadata?.provider || 'google',
+        passwordUpdatedAt: pwTs,
+        loginAt: Date.now()
+      });
+      history.replaceState(null, '', window.location.pathname + window.location.search);
+    } catch {}
+  }
+
+  function openModal(tab = 'login') {
     buildModal();
-    const s = loadSession();
-    const users = loadUsers();
-    if (s && users[s.username]) {
-      if (daysSince(users[s.username].passwordUpdatedAt) >= MAX_AGE_DAYS) {
-        forcedChangeUser = s.username;
+    const sess = loadSession();
+    if (sess?.token) {
+      if (!isGoogleUser(sess) && daysSince(sess.passwordUpdatedAt) >= MAX_AGE_DAYS) {
+        forcedChange = true;
         showChangePwView(true);
       } else {
-        showProfileView(s.username);
+        showProfileView(sess);
       }
     } else {
       $('#tw-auth-change-pw').style.display = 'none';
@@ -494,45 +635,27 @@
       const svg = el.querySelector('svg');
       if (svg && el.textContent.trim().length === 0) {
         const paths = svg.querySelectorAll('path, circle');
-        if (paths.length >= 2 && svg.querySelector('circle')) {
-          matches.add(el);
-        }
+        if (paths.length >= 2 && svg.querySelector('circle')) matches.add(el);
       }
     });
     return [...matches];
   }
 
-  async function refreshTriggerUI() {
-    let valid = false;
-    let label = 'Đăng nhập / Tạo tài khoản';
-
-    if (window.ThanhWindSupabase?.isConfigured?.()) {
-      const session = await window.ThanhWindSupabase.getSession().catch(() => null);
-      if (session?.user) {
-        valid = true;
-        label = `Tài khoản: ${session.user.email?.split('@')[0] || 'Thành viên'}`;
-      }
-    } else {
-      const s = loadSession();
-      valid = Boolean(s && loadUsers()[s.username]);
-      if (valid) label = `Tài khoản: ${s.username}`;
-    }
-
+  function refreshTriggerUI() {
+    const sess = loadSession();
+    const valid = Boolean(sess?.token);
     document.querySelectorAll('.tw-user-bound').forEach((el) => {
       el.classList.toggle('is-signed-in', valid);
-      el.title = label;
+      el.title = valid ? `${sess.email} (${sess.role || 'client'})` : 'Đăng nhập / Tạo tài khoản';
     });
     document.querySelectorAll('.tw-auth-trigger').forEach((btn) => {
-      btn.innerHTML = valid
-        ? `<span class="tw-dot"></span><span>Tài khoản</span>`
-        : `<span>Đăng nhập</span>`;
+      btn.textContent = valid ? (sess.role === 'admin' ? 'Admin' : 'Tài khoản') : 'Đăng nhập';
     });
   }
 
   function bindHeaderUserIcons() {
     const btns = findUserIconButtons();
     if (btns.length > 0) {
-      // Xóa nút chữ "Đăng nhập" rời nếu đã có icon người
       document.querySelectorAll('.tw-auth-trigger').forEach((b) => b.remove());
       btns.forEach((btn) => {
         if (btn.dataset.twAuthBound) return;
@@ -541,41 +664,43 @@
         btn.addEventListener('click', (e) => {
           e.preventDefault();
           e.stopPropagation();
-          openModal('login', btn);
-        });
+          openModal('login');
+        }, true);
       });
       refreshTriggerUI();
       return;
     }
-    // Fallback nếu trang không có icon hình người trên header
     if ($('.tw-auth-trigger')) return;
     const header = $('header') || $('.site-header') || $('nav');
     if (!header) return;
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'tw-auth-trigger';
-    btn.addEventListener('click', () => openModal('login', btn));
+    btn.addEventListener('click', () => openModal('login'));
     const target = header.querySelector('.header-actions, .flex.items-center.gap-2, .flex.items-center.gap-3') || header;
     target.appendChild(btn);
     refreshTriggerUI();
   }
 
-  window.ThanhWindAuth = { open: openModal, close: closeModal, refresh: refreshTriggerUI };
+  window.addEventListener('webtt:auth-changed', refreshTriggerUI);
+  window.ThanhWindAuth = {
+    open: openModal,
+    close: closeModal,
+    getSession: loadSession,
+    saveSession,
+    sbFetch,
+    fetchProfileInfo,
+    refreshTriggerUI
+  };
 
-  function init() {
+  async function init() {
     buildModal();
+    await consumeOAuthHashIfPresent();
     bindHeaderUserIcons();
-    if (window.ThanhWindSupabase?.onAuthStateChange) {
-      window.ThanhWindSupabase.onAuthStateChange(() => refreshTriggerUI());
-    }
-    // Chờ header render xong nếu app.js dựng nút động
-    setTimeout(bindHeaderUserIcons, 300);
+    setTimeout(bindHeaderUserIcons, 350);
     setTimeout(bindHeaderUserIcons, 1200);
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
-  } else {
-    init();
-  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
 })();
