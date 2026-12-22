@@ -174,3 +174,150 @@ body.tw-auth-open #account-modal {
     --tw-liquid-highlight: linear-gradient(145deg, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0.02) 50%, rgba(148, 197, 255, 0.08) 100%);
   }
 }
+
+/* TW_MOBILE_NAV_MATTE_START */
+/* ==========================================================================
+   MOBILE NAVIGATION — High-Readability Frosted Matte Glass (<= 900px)
+   - Nham mo duc de doc ro chu 100%, chi de lo chut anh nen Liquid Glass
+   - Khong gan backdrop-filter len <header> cha de khong vo fixed menu tren iOS
+   ========================================================================== */
+@media (max-width: 900px) {
+  /* 1. Thanh header tren cung (nham duc cao, chu ro net) */
+  header,
+  .header,
+  .site-header,
+  #site-header,
+  .mobile-header,
+  .top-header,
+  .navbar,
+  .top-nav {
+    background-color: rgba(246, 249, 255, 0.94) !important;
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(238, 244, 255, 0.58) 100%) !important;
+    box-shadow: 0 6px 20px -10px rgba(15, 23, 42, 0.16), inset 0 -1px 0 rgba(15, 23, 42, 0.08) !important;
+  }
+
+  /* 2. Thanh dieu huong noi / duoi day / tab-bar / pill-nav / menu di dong (nham mo min + blur) */
+  nav,
+  .nav-bar,
+  .bottom-nav,
+  .mobile-nav,
+  .mobile-bottom-nav,
+  .floating-nav,
+  .liquid-nav,
+  .glass-nav,
+  .glass-bar,
+  .tab-bar,
+  .nav-dock,
+  .dock-nav,
+  #mobile-nav,
+  #bottom-nav,
+  #mobile-menu-panel,
+  .mobile-menu-panel,
+  #mobile-menu,
+  .mobile-menu,
+  .mobile-drawer,
+  [class*="mobile-nav"],
+  [class*="bottom-nav"],
+  [class*="floating-nav"],
+  [class*="liquid-nav"],
+  [class*="tab-bar"],
+  [class*="pill-nav"],
+  [id*="mobile-nav"],
+  [id*="bottom-nav"] {
+    background-color: rgba(244, 247, 253, 0.90) !important;
+    background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.68) 0%, rgba(236, 242, 252, 0.52) 100%) !important;
+    -webkit-backdrop-filter: blur(24px) saturate(145%) !important;
+    backdrop-filter: blur(24px) saturate(145%) !important;
+    box-shadow: 0 10px 28px -10px rgba(15, 23, 42, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.92), inset 0 0 0 1px rgba(15, 23, 42, 0.08) !important;
+  }
+
+  /* Giu do trong vua phai cho bong bong/pill hieu ung ben trong nav de khong che mat chu */
+  nav .liquid-bubble,
+  nav .nav-bubble,
+  nav .glass-pill,
+  nav .nav-indicator,
+  [class*="bottom-nav"] [class*="bubble"],
+  [class*="mobile-nav"] [class*="bubble"] {
+    background-color: rgba(0, 113, 227, 0.14) !important;
+    box-shadow: inset 0 0 0 1px rgba(0, 113, 227, 0.22) !important;
+  }
+
+  /* 3. Ep do tuong phan chu & icon ben trong dieu huong dien thoai */
+  header a,
+  header button:not(.btn-primary):not([class*="primary"]),
+  .navbar a,
+  .navbar button:not(.btn-primary):not([class*="primary"]),
+  nav a,
+  nav button:not(.btn-primary):not([class*="primary"]),
+  .bottom-nav a,
+  .bottom-nav button,
+  .mobile-nav a,
+  .mobile-nav button,
+  #mobile-menu-panel a,
+  #mobile-menu-panel button:not(.btn-primary):not([class*="primary"]),
+  .mobile-menu-panel a,
+  .mobile-menu-panel button:not(.btn-primary):not([class*="primary"]),
+  [class*="mobile-nav"] a,
+  [class*="mobile-nav"] button,
+  [class*="bottom-nav"] a,
+  [class*="bottom-nav"] button {
+    color: #0f172a !important;
+    opacity: 1 !important;
+    text-shadow: none !important;
+    -webkit-text-fill-color: #0f172a;
+  }
+
+  /* Trang thai muc dang chon (active) noi bat, ro chu */
+  nav a.active,
+  nav button.active,
+  nav [aria-current="page"],
+  .bottom-nav .active,
+  .mobile-nav .active,
+  #mobile-menu-panel .active,
+  [class*="mobile-nav"] .active,
+  [class*="bottom-nav"] .active {
+    color: #0056d6 !important;
+    -webkit-text-fill-color: #0056d6;
+    font-weight: 700 !important;
+  }
+
+  /* Dark Mode (neu website/app bat che do toi): nham den mo + chu trang sac net */
+  body.dark-mode header,
+  body.dark-mode .site-header,
+  body.dark-mode .navbar,
+  [data-theme="dark"] header,
+  [data-theme="dark"] .site-header,
+  [data-theme="dark"] .navbar {
+    background-color: rgba(18, 22, 32, 0.94) !important;
+    background-image: linear-gradient(180deg, rgba(32, 38, 52, 0.65) 0%, rgba(16, 20, 30, 0.85) 100%) !important;
+  }
+
+  body.dark-mode nav,
+  body.dark-mode .bottom-nav,
+  body.dark-mode .mobile-nav,
+  body.dark-mode #mobile-menu-panel,
+  body.dark-mode .mobile-menu-panel,
+  [data-theme="dark"] nav,
+  [data-theme="dark"] .bottom-nav,
+  [data-theme="dark"] .mobile-nav,
+  [data-theme="dark"] #mobile-menu-panel,
+  [data-theme="dark"] .mobile-menu-panel {
+    background-color: rgba(20, 25, 36, 0.92) !important;
+    background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.08) 0%, rgba(16, 20, 30, 0.72) 100%) !important;
+    box-shadow: 0 10px 28px -10px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 0 0 1px rgba(255, 255, 255, 0.10) !important;
+  }
+
+  body.dark-mode header a,
+  body.dark-mode header button:not(.btn-primary),
+  body.dark-mode nav a,
+  body.dark-mode nav button:not(.btn-primary),
+  body.dark-mode #mobile-menu-panel a,
+  body.dark-mode #mobile-menu-panel button:not(.btn-primary),
+  [data-theme="dark"] header a,
+  [data-theme="dark"] nav a,
+  [data-theme="dark"] #mobile-menu-panel a {
+    color: #f8fafc !important;
+    -webkit-text-fill-color: #f8fafc;
+  }
+}
+/* TW_MOBILE_NAV_MATTE_END */
