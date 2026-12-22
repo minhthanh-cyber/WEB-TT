@@ -1,0 +1,468 @@
+/* ==========================================================================
+   WEB-TT (Thanh Wind) — Xiaomi-Style Minimalist White Search Overlay
+   - Full-width pure white top overlay, left logo, centered outlined input
+   - Below input: "Lien ket nhanh" with 5 clean quick-link rows
+   - Typing switches cleanly to live product results (.webp thumb + price)
+   ========================================================================== */
+
+/* An ngan keo search cu khi da dung overlay moi */
+.tw-ax-search-drawer,
+.tw-ax-search-backdrop {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+body.tw-mi-search-open {
+  overflow: hidden !important;
+}
+
+#tw-mi-search-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2147482000;
+  background: rgba(15, 23, 42, 0.22);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.22s ease, visibility 0.22s ease;
+}
+
+#tw-mi-search-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+#tw-mi-search-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 2147482010;
+  background: #ffffff;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 24px 60px -24px rgba(15, 23, 42, 0.18);
+  padding: 20px 28px 42px;
+  box-sizing: border-box;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(0, -12px, 0);
+  pointer-events: none;
+  transition: opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+              visibility 0.22s ease;
+}
+
+#tw-mi-search-overlay.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: translate3d(0, 0, 0);
+  pointer-events: auto;
+}
+
+/* Luoi 3 cot tren may tinh: Logo trai | Input + Lien ket nhanh giua | Dong X phai */
+.tw-mi-search-shell {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(90px, 1fr) minmax(0, 680px) minmax(90px, 1fr);
+  grid-template-areas:
+    "logo bar close"
+    ".    body .";
+  column-gap: 24px;
+  row-gap: 0;
+  align-items: start;
+}
+
+.tw-mi-search-logo {
+  grid-area: logo;
+  display: inline-flex;
+  align-items: center;
+  height: 46px;
+  justify-self: start;
+  text-decoration: none;
+}
+
+.tw-mi-search-logo img {
+  height: 30px;
+  width: auto;
+  max-width: 120px;
+  object-fit: contain;
+  display: block;
+}
+
+.tw-mi-search-close {
+  grid-area: close;
+  justify-self: end;
+  align-self: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: #52525b;
+  font-size: 24px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease;
+  touch-action: manipulation;
+}
+
+.tw-mi-search-close:hover {
+  background: #f5f5f7;
+  color: #1d1d1f;
+}
+
+/* Thanh nhap tim kiem trung tam (vien manh bo nhe giong Xiaomi) */
+.tw-mi-search-bar {
+  grid-area: bar;
+  position: relative;
+  width: 100%;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  border: 1px solid #d4d4d8;
+  border-radius: 10px;
+  padding: 0 12px 0 16px;
+  box-sizing: border-box;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.tw-mi-search-bar:focus-within {
+  border-color: #1d1d1f;
+  box-shadow: 0 0 0 3px rgba(29, 29, 31, 0.06);
+}
+
+.tw-mi-search-icon {
+  width: 18px;
+  height: 18px;
+  color: #71717a;
+  flex-shrink: 0;
+  margin-right: 12px;
+  pointer-events: none;
+}
+
+#tw-mi-search-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
+  height: 100%;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  color: #1d1d1f !important;
+  font-family: var(--tw-font-sans, 'Google Sans Flex', -apple-system, BlinkMacSystemFont, sans-serif);
+  font-size: 15px;
+  font-weight: 400;
+  padding: 0;
+  margin: 0;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+#tw-mi-search-input::placeholder {
+  color: #71717a;
+  opacity: 1;
+}
+
+#tw-mi-search-input::-webkit-search-cancel-button,
+#tw-mi-search-input::-webkit-search-decoration {
+  display: none;
+  -webkit-appearance: none;
+}
+
+.tw-mi-search-clear {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #52525b;
+  font-size: 15px;
+  line-height: 1;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  margin-left: 8px;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.tw-mi-search-clear.is-visible {
+  display: inline-flex;
+}
+
+.tw-mi-search-clear:hover {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+/* Khu vuc ben duoi thanh tim kiem: Lien ket nhanh & ket qua truc tiep */
+.tw-mi-search-body {
+  grid-area: body;
+  width: 100%;
+  max-height: calc(100dvh - 135px);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-top: 26px;
+  box-sizing: border-box;
+}
+
+.tw-mi-search-heading {
+  font-family: var(--tw-font-sans, 'Google Sans Flex', -apple-system, BlinkMacSystemFont, sans-serif);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: #6e6e73;
+  margin: 0 0 14px 12px;
+}
+
+.tw-mi-quick-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tw-mi-quick-item {
+  width: calc(100% - 26px);
+  margin: 0 0 0 26px;
+  padding: 9px 12px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: #52525b;
+  font-family: var(--tw-font-sans, 'Google Sans Flex', -apple-system, BlinkMacSystemFont, sans-serif);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  box-sizing: border-box;
+  touch-action: manipulation;
+  transition: background-color 0.14s ease, color 0.14s ease, transform 0.14s ease;
+}
+
+.tw-mi-quick-item:hover,
+.tw-mi-quick-item.is-active {
+  background: #f5f5f7;
+  color: #1d1d1f;
+  font-weight: 500;
+}
+
+.tw-mi-quick-arrow {
+  font-size: 13px;
+  color: #a1a1aa;
+  opacity: 0;
+  transition: opacity 0.14s ease, transform 0.14s ease;
+}
+
+.tw-mi-quick-item:hover .tw-mi-quick-arrow,
+.tw-mi-quick-item.is-active .tw-mi-quick-arrow {
+  opacity: 1;
+  transform: translateX(2px);
+}
+
+/* Ket qua tim kiem truc tiep */
+.tw-mi-result-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tw-mi-result-item {
+  width: 100%;
+  padding: 9px 12px;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+  cursor: pointer;
+  box-sizing: border-box;
+  touch-action: manipulation;
+  transition: background-color 0.14s ease;
+}
+
+.tw-mi-result-item:hover,
+.tw-mi-result-item.is-active {
+  background: #f5f5f7;
+}
+
+.tw-mi-result-thumb {
+  width: 46px;
+  height: 46px;
+  border-radius: 10px;
+  background: #f5f5f7;
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+  padding: 3px;
+  box-sizing: border-box;
+}
+
+.tw-mi-result-thumb img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.tw-mi-result-info {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tw-mi-result-name {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #1d1d1f;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tw-mi-result-meta {
+  font-size: 12px;
+  font-weight: 400;
+  color: #6e6e73;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tw-mi-result-price {
+  flex-shrink: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: #1d1d1f;
+  white-space: nowrap;
+}
+
+.tw-mi-view-all {
+  width: 100%;
+  margin-top: 10px;
+  padding: 10px 14px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 10px;
+  background: #f5f5f7;
+  color: #1d1d1f;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+  transition: background-color 0.14s ease;
+}
+
+.tw-mi-view-all:hover {
+  background: #ececef;
+}
+
+.tw-mi-empty {
+  padding: 20px 12px;
+  font-size: 14px;
+  color: #6e6e73;
+}
+
+/* Responsive dien thoai (<= 768px) */
+@media (max-width: 768px) {
+  #tw-mi-search-overlay {
+    padding: 12px 14px 24px;
+    border-radius: 0 0 18px 18px;
+  }
+
+  .tw-mi-search-shell {
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "logo close"
+      "bar  bar"
+      "body body";
+    column-gap: 10px;
+    row-gap: 12px;
+  }
+
+  .tw-mi-search-logo {
+    height: 36px;
+  }
+
+  .tw-mi-search-logo img {
+    height: 26px;
+  }
+
+  .tw-mi-search-close {
+    width: 34px;
+    height: 34px;
+    font-size: 22px;
+  }
+
+  .tw-mi-search-bar {
+    height: 44px;
+    border-radius: 10px;
+    padding: 0 10px 0 13px;
+  }
+
+  #tw-mi-search-input {
+    font-size: 16px !important;
+  }
+
+  .tw-mi-search-body {
+    padding-top: 8px;
+    max-height: calc(100dvh - 150px);
+  }
+
+  .tw-mi-search-heading {
+    margin: 2px 0 8px 4px;
+    font-size: 14px;
+  }
+
+  .tw-mi-quick-item {
+    width: calc(100% - 8px);
+    margin: 0 0 0 8px;
+    padding: 10px 10px;
+    font-size: 14.5px;
+    min-height: 40px;
+  }
+
+  .tw-mi-result-price {
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #tw-mi-search-overlay,
+  #tw-mi-search-backdrop {
+    transition: none !important;
+  }
+}
