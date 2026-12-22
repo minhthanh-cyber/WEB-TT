@@ -321,3 +321,64 @@ body.tw-auth-open #account-modal {
   }
 }
 /* TW_MOBILE_NAV_MATTE_END */
+
+/* TW_MOBILE_LOGIN_V2_CSS_START */
+#mobile-account-toggle,
+.mobile-menu-account-toggle,
+[data-tw-auth-trigger] {
+  pointer-events: auto !important;
+  cursor: pointer !important;
+  touch-action: manipulation !important;
+}
+
+#tw-auth-backdrop.tw-force-visible {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 16px !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  z-index: 2147483000 !important;
+  overscroll-behavior: contain;
+}
+
+#tw-auth-backdrop.tw-force-visible > * {
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  max-width: calc(100vw - 24px) !important;
+  max-height: calc(100dvh - 32px) !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+}
+
+#tw-auth-backdrop button,
+#tw-auth-backdrop a,
+#tw-auth-backdrop input,
+#tw-auth-backdrop select,
+#tw-auth-backdrop textarea {
+  pointer-events: auto !important;
+  touch-action: manipulation;
+}
+
+@media (max-width: 900px) {
+  #tw-auth-backdrop input,
+  #tw-auth-backdrop select,
+  #tw-auth-backdrop textarea {
+    font-size: 16px !important;
+  }
+}
+
+body.tw-auth-open #account-modal {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+/* TW_MOBILE_LOGIN_V2_CSS_END */

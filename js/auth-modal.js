@@ -802,130 +802,293 @@ window.WEBTT_DB_SCHEMA = {"profiles":{"pk":"id","role":"role","pwUpdatedAt":null
     openModal('login');
   }, true);
 })();
-/* TW_MOBILE_ACCOUNT_CAPTURE_FIX_START */
-(function initTwMobileAccountCaptureFix() {
-  if (window.__TW_MOBILE_ACCOUNT_CAPTURE_FIX_READY) return;
-  window.__TW_MOBILE_ACCOUNT_CAPTURE_FIX_READY = true;
+/* TW_MOBILE_LOGIN_V2_START */
+(function initTwMobileLoginV2() {
+  if (window.__TW_MOBILE_LOGIN_V2_READY) return;
+  window.__TW_MOBILE_LOGIN_V2_READY = true;
 
-  function closeMobileMenuPanel() {
-    var panel = document.getElementById('mobile-menu-panel');
-    if (panel) {
-      panel.classList.remove('open', 'active', 'show', 'is-open', 'visible');
-      panel.setAttribute('aria-hidden', 'true');
-      if (panel.style && panel.style.display === 'block') panel.style.display = '';
-    }
-    var toggles = document.querySelectorAll('#mobile-menu-toggle, .mobile-menu-toggle, [aria-controls="mobile-menu-panel"]');
-    toggles.forEach(function (btn) {
-      btn.classList.remove('open', 'active', 'is-open');
-      btn.setAttribute('aria-expanded', 'false');
-    });
-    var overlays = document.querySelectorAll('#mobile-menu-backdrop, #mobile-menu-overlay, .mobile-menu-backdrop, .mobile-menu-overlay');
-    overlays.forEach(function (ov) {
-      ov.classList.remove('open', 'active', 'show', 'is-open');
-      ov.setAttribute('aria-hidden', 'true');
-    });
-    document.body.classList.remove('menu-open', 'mobile-menu-open', 'no-scroll');
-    document.body.style.overflow = '';
-    document.documentElement.style.overflow = '';
+  var lastMobileAuthTapAt = 0;
+  var lastAuthOpenedAt = 0;
+  var openingProgrammatically = false;
+  var backdropObserver = null;
+
+  function safeClassStr(el) {
+    if (!el) return '';
+    if (typeof el.className === 'string') return el.className;
+    if (el.getAttribute) return el.getAttribute('class') || '';
+    return '';
   }
 
-  function hideLegacyAccountModal() {
-    var legacy = document.getElementById('account-modal');
-    if (legacy) {
-      legacy.classList.remove('open', 'active', 'show', 'is-open');
-      legacy.setAttribute('aria-hidden', 'true');
-      legacy.style.display = 'none';
-    }
+  function isInsideAuthUi(el) {
+    if (!el || typeof el.closest !== 'function') return false;
+    return !!el.closest('#tw-auth-backdrop, .tw-auth-modal, .tw-auth-card');
   }
 
-  function forceOpenTwAuthBackdrop(mode) {
-    var targetTab = mode === 'register' ? 'register' : 'login';
-    hideLegacyAccountModal();
-    document.body.classList.add('tw-auth-open');
-
-    if (typeof window.__TW_OPEN_AUTH_MODAL === 'function') {
-      try {
-        window.__TW_OPEN_AUTH_MODAL(targetTab);
-      } catch (_) {}
-    }
-
-    var backdrop = document.getElementById('tw-auth-backdrop');
-    if (!backdrop) {
-      var desktopBtn = document.getElementById('account-toggle');
-      if (desktopBtn) {
-        desktopBtn.click();
-        backdrop = document.getElementById('tw-auth-backdrop');
-      }
-    }
-
-    if (backdrop) {
-      backdrop.hidden = false;
-      backdrop.removeAttribute('hidden');
-      backdrop.setAttribute('aria-hidden', 'false');
-      backdrop.classList.add('open', 'active', 'show', 'is-open');
-      if (getComputedStyle(backdrop).display === 'none') {
-        backdrop.style.display = 'flex';
-      }
-      var tabSelectors = targetTab === 'register'
-        ? '[data-tab="register"], [data-auth-tab="register"], [data-mode="register"], #tw-tab-register'
-        : '[data-tab="login"], [data-auth-tab="login"], [data-mode="login"], #tw-tab-login';
-      var tabBtn = backdrop.querySelector(tabSelectors);
-      if (tabBtn && typeof tabBtn.click === 'function') {
-        tabBtn.click();
-      }
-    }
-
-    setTimeout(hideLegacyAccountModal, 40);
-    setTimeout(hideLegacyAccountModal, 180);
-  }
-
-  function isMobileAccountTrigger(target) {
+  function findMobileAuthTrigger(target) {
     if (!target || typeof target.closest !== 'function') return null;
+    if (isInsideAuthUi(target)) return null;
+
+    // 1. Khop truc tiep ID/class chuan cua du an
     var direct = target.closest('#mobile-account-toggle, .mobile-menu-account-toggle, [data-tw-auth-trigger]');
     if (direct) return direct;
 
-    var inMobileMenu = target.closest('#mobile-menu-panel, .mobile-menu-panel');
+    // 2. Fallback: bat nut/link dang nhap nam trong menu di dong
+    var inMobileMenu = target.closest('#mobile-menu-panel, .mobile-menu-panel, #mobile-menu, .mobile-menu, .mobile-drawer');
     if (!inMobileMenu) return null;
 
     var clickable = target.closest('button, a, [role="button"]');
     if (!clickable) return null;
 
-    var hint = ((clickable.id || '') + ' ' + (clickable.className || '') + ' ' + (clickable.getAttribute('data-i18n') || '') + ' ' + (clickable.textContent || '')).toLowerCase();
-    if (/(account|auth|login|signin|sign-in|register|signup|sign-up|đăng nhập|dang nhap|tạo tài khoản|tao tai khoan|tài khoản|tai khoan)/i.test(hint)) {
+    var hint = (
+      (clickable.id || '') + ' ' +
+      safeClassStr(clickable) + ' ' +
+      (clickable.getAttribute('data-i18n') || '') + ' ' +
+      (clickable.textContent || '')
+    ).toLowerCase();
+
+    if (/(search|lang|theme|dark|light|close|terms|policy|điều khoản|dieu khoan|chính sách|chinh sach|ngôn ngữ|ngon ngu)/i.test(hint)) {
+      return null;
+    }
+    if (/(account|auth|login|signin|sign-in|register|signup|sign-up|đăng nhập|dang nhap|tạo tài khoản|tao tai khoan|đăng ký|dang ky)/i.test(hint)) {
       return clickable;
     }
     return null;
   }
 
-  document.addEventListener('click', function (e) {
-    var trigger = isMobileAccountTrigger(e.target);
-    if (!trigger) return;
+  function closeMobileMenu() {
+    var panels = document.querySelectorAll('#mobile-menu-panel, .mobile-menu-panel');
+    for (var i = 0; i < panels.length; i++) {
+      var panel = panels[i];
+      panel.classList.remove('open', 'active', 'show', 'is-open', 'visible');
+      panel.setAttribute('aria-hidden', 'true');
+      if (panel.style && panel.style.display === 'block') panel.style.display = '';
+    }
+    var toggles = document.querySelectorAll('#mobile-menu-toggle, .mobile-menu-toggle, [aria-controls="mobile-menu-panel"]');
+    for (var j = 0; j < toggles.length; j++) {
+      toggles[j].classList.remove('open', 'active', 'is-open');
+      toggles[j].setAttribute('aria-expanded', 'false');
+    }
+    var overlays = document.querySelectorAll('#mobile-menu-backdrop, #mobile-menu-overlay, .mobile-menu-backdrop, .mobile-menu-overlay');
+    for (var k = 0; k < overlays.length; k++) {
+      overlays[k].classList.remove('open', 'active', 'show', 'is-open');
+      overlays[k].setAttribute('aria-hidden', 'true');
+    }
+    document.body.classList.remove('menu-open', 'mobile-menu-open', 'no-scroll');
+    document.body.style.overflow = '';
+    document.documentElement.style.overflow = '';
+  }
 
-    e.preventDefault();
-    e.stopPropagation();
-    if (typeof e.stopImmediatePropagation === 'function') {
-      e.stopImmediatePropagation();
+  function suppressLegacyAccountModal() {
+    var legacy = document.getElementById('account-modal');
+    if (!legacy) return;
+    legacy.classList.remove('open', 'active', 'show', 'is-open', 'visible');
+    legacy.setAttribute('aria-hidden', 'true');
+    try { legacy.hidden = true; } catch (_) {}
+    if (legacy.style && legacy.style.setProperty) {
+      legacy.style.setProperty('display', 'none', 'important');
+    }
+  }
+
+  function closeTwAuthBackdrop() {
+    var backdrop = document.getElementById('tw-auth-backdrop');
+    if (backdrop) {
+      backdrop.classList.remove('tw-force-visible', 'open', 'active', 'show', 'is-open', 'visible');
+      backdrop.setAttribute('aria-hidden', 'true');
+      try { backdrop.hidden = true; } catch (_) {}
+      if (backdrop.style) {
+        backdrop.style.removeProperty('display');
+        backdrop.style.removeProperty('opacity');
+        backdrop.style.removeProperty('visibility');
+        backdrop.style.removeProperty('pointer-events');
+      }
+    }
+    document.body.classList.remove('tw-auth-open');
+    document.body.style.overflow = '';
+    document.documentElement.style.overflow = '';
+  }
+
+  function activateAuthTab(backdrop, mode) {
+    if (!backdrop) return;
+    var targetTab = mode === 'register' ? 'register' : 'login';
+    var sel = targetTab === 'register'
+      ? '[data-tab="register"], [data-auth-tab="register"], [data-mode="register"], #tw-tab-register, [data-tab="signup"], [data-auth-tab="signup"]'
+      : '[data-tab="login"], [data-auth-tab="login"], [data-mode="login"], #tw-tab-login, [data-tab="signin"], [data-auth-tab="signin"]';
+    var tabBtn = backdrop.querySelector(sel);
+    if (!tabBtn) {
+      var btns = backdrop.querySelectorAll('button, [role="tab"]');
+      for (var i = 0; i < btns.length; i++) {
+        var txt = (btns[i].textContent || '').trim().toLowerCase();
+        if (targetTab === 'register' && /^(tạo tài khoản|đăng ký|sign up|create account|register)/.test(txt)) {
+          tabBtn = btns[i];
+          break;
+        }
+        if (targetTab === 'login' && /^(đăng nhập|sign in|log in|login)/.test(txt)) {
+          tabBtn = btns[i];
+          break;
+        }
+      }
+    }
+    if (tabBtn && typeof tabBtn.click === 'function') {
+      var isAlreadyActive = tabBtn.classList.contains('active') || tabBtn.getAttribute('aria-selected') === 'true';
+      if (!isAlreadyActive) {
+        openingProgrammatically = true;
+        try { tabBtn.click(); } catch (_) {}
+        openingProgrammatically = false;
+      }
+    }
+  }
+
+  function attachBackdropObserver(backdrop) {
+    if (!backdrop || backdropObserver || typeof MutationObserver !== 'function') return;
+    backdropObserver = new MutationObserver(function () {
+      if (!backdrop.classList.contains('tw-force-visible')) return;
+      // Chi cho phep tu go tw-force-visible sau 450ms (de tranh conflict khi dang mo & de login thanh cong dong sach)
+      if (Date.now() - lastAuthOpenedAt < 450) return;
+      var hiddenNow = backdrop.hasAttribute('hidden') || backdrop.getAttribute('aria-hidden') === 'true';
+      if (hiddenNow) {
+        backdrop.classList.remove('tw-force-visible');
+        document.body.classList.remove('tw-auth-open');
+        document.body.style.overflow = '';
+        document.documentElement.style.overflow = '';
+      }
+    });
+    backdropObserver.observe(backdrop, { attributes: true, attributeFilter: ['hidden', 'aria-hidden'] });
+  }
+
+  function showBackdropVisible(backdrop, mode) {
+    if (!backdrop) return false;
+    // Dua ra truc tiep duoi document.body de khong bao gio bi ket z-index trong header/nav tren iOS Safari
+    if (backdrop.parentNode && backdrop.parentNode !== document.body) {
+      try { document.body.appendChild(backdrop); } catch (_) {}
+    }
+    lastAuthOpenedAt = Date.now();
+    try { backdrop.hidden = false; } catch (_) {}
+    backdrop.removeAttribute('hidden');
+    backdrop.setAttribute('aria-hidden', 'false');
+    backdrop.classList.add('open', 'active', 'show', 'is-open', 'tw-force-visible');
+    document.body.classList.add('tw-auth-open');
+    attachBackdropObserver(backdrop);
+    activateAuthTab(backdrop, mode);
+    return true;
+  }
+
+  function openTwAuth(mode) {
+    suppressLegacyAccountModal();
+    document.body.classList.add('tw-auth-open');
+
+    if (typeof window.__TW_OPEN_AUTH_MODAL === 'function') {
+      try { window.__TW_OPEN_AUTH_MODAL(mode); } catch (_) {}
     }
 
-    var textHint = ((trigger.getAttribute('data-auth-mode') || '') + ' ' + (trigger.textContent || '')).toLowerCase();
-    var mode = /(register|signup|sign-up|tạo tài khoản|tao tai khoan|đăng ký|dang ky)/i.test(textHint) ? 'register' : 'login';
+    var backdrop = document.getElementById('tw-auth-backdrop');
+    if (!backdrop) {
+      var desktopToggle = document.getElementById('account-toggle');
+      if (desktopToggle && typeof desktopToggle.click === 'function') {
+        openingProgrammatically = true;
+        try { desktopToggle.click(); } catch (_) {}
+        openingProgrammatically = false;
+        backdrop = document.getElementById('tw-auth-backdrop');
+      }
+    }
 
-    closeMobileMenuPanel();
-    requestAnimationFrame(function () {
-      forceOpenTwAuthBackdrop(mode);
+    if (backdrop) {
+      showBackdropVisible(backdrop, mode);
+    }
+
+    // Kiem tra lai mot nhip ngan phong truong hop DOM duoc tao bat dong bo
+    [60, 220].forEach(function (delay) {
+      setTimeout(function () {
+        suppressLegacyAccountModal();
+        var bd = document.getElementById('tw-auth-backdrop');
+        if (bd && !bd.classList.contains('tw-force-visible') && Date.now() - lastMobileAuthTapAt < 800) {
+          showBackdropVisible(bd, mode);
+        }
+      }, delay);
     });
+  }
+
+  // Ghi nhan thoi diem cham de chan legacy #account-modal ngay ca khi app.js bat pointer/touch
+  ['pointerdown', 'touchstart'].forEach(function (evtName) {
+    window.addEventListener(evtName, function (e) {
+      if (findMobileAuthTrigger(e.target)) {
+        lastMobileAuthTapAt = Date.now();
+      }
+    }, { capture: true, passive: true });
+  });
+
+  // Chan click o muc window (capture) — chay som nhat truoc moi listener khac
+  window.addEventListener('click', function (e) {
+    if (openingProgrammatically) return;
+
+    var trigger = findMobileAuthTrigger(e.target);
+    if (trigger) {
+      lastMobileAuthTapAt = Date.now();
+      e.preventDefault();
+      e.stopPropagation();
+      if (typeof e.stopImmediatePropagation === 'function') {
+        e.stopImmediatePropagation();
+      }
+
+      var modeHint = ((trigger.getAttribute('data-auth-mode') || '') + ' ' + (trigger.textContent || '')).toLowerCase();
+      var mode = /(register|signup|sign-up|tạo tài khoản|tao tai khoan|đăng ký|dang ky)/i.test(modeHint) ? 'register' : 'login';
+
+      closeMobileMenu();
+      suppressLegacyAccountModal();
+
+      // Tre 40ms de cham cu tren iOS Safari khong bien thanh ghost-tap tu dong dong modal
+      setTimeout(function () {
+        openTwAuth(mode);
+      }, 40);
+      return;
+    }
+
+    var backdrop = document.getElementById('tw-auth-backdrop');
+    if (backdrop && (backdrop.classList.contains('tw-force-visible') || document.body.classList.contains('tw-auth-open'))) {
+      // Chong ghost-tap tren nen backdrop trong 450ms dau sau khi mo
+      if (e.target === backdrop && Date.now() - lastAuthOpenedAt < 450) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (typeof e.stopImmediatePropagation === 'function') {
+          e.stopImmediatePropagation();
+        }
+        return;
+      }
+
+      var isCloseBtn = e.target && e.target.closest && e.target.closest('.tw-auth-close, [data-tw-auth-close], .modal-close, .close-btn, [aria-label*="đóng" i], [aria-label*="close" i]');
+      if (e.target === backdrop || isCloseBtn) {
+        setTimeout(function () {
+          closeTwAuthBackdrop();
+        }, 70);
+      }
+    }
   }, true);
 
-  // Dong bo class tw-auth-open khi modal dong
-  document.addEventListener('click', function (e) {
-    var backdrop = document.getElementById('tw-auth-backdrop');
-    if (!backdrop) return;
-    if (e.target === backdrop || (e.target.closest && e.target.closest('.tw-auth-close, [data-tw-auth-close]'))) {
-      setTimeout(function () {
-        var hidden = backdrop.hidden || backdrop.getAttribute('aria-hidden') === 'true' || getComputedStyle(backdrop).display === 'none';
-        if (hidden) document.body.classList.remove('tw-auth-open');
-      }, 60);
+  // Dong modal bang phim Escape
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && document.body.classList.contains('tw-auth-open')) {
+      closeTwAuthBackdrop();
     }
   });
+
+  // Giam sat #account-modal cu: neu vua bam nut dang nhap mobile thi khong cho popup cu hien de len
+  function observeLegacyModal() {
+    var legacy = document.getElementById('account-modal');
+    if (!legacy || typeof MutationObserver !== 'function') return;
+    var obs = new MutationObserver(function () {
+      if (Date.now() - lastMobileAuthTapAt < 1500 || document.body.classList.contains('tw-auth-open')) {
+        var cs = getComputedStyle(legacy);
+        if (cs.display !== 'none' || legacy.classList.contains('open') || legacy.classList.contains('active') || legacy.classList.contains('show')) {
+          suppressLegacyAccountModal();
+        }
+      }
+    });
+    obs.observe(legacy, { attributes: true, attributeFilter: ['class', 'style', 'aria-hidden', 'hidden'] });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', observeLegacyModal);
+  } else {
+    observeLegacyModal();
+  }
 })();
-/* TW_MOBILE_ACCOUNT_CAPTURE_FIX_END */
+/* TW_MOBILE_LOGIN_V2_END */
