@@ -152,6 +152,7 @@
   <link rel="stylesheet" href="./css/noel-theme.css?v=1" />
   <link rel="stylesheet" href="./css/hero-banner.css?v=1" />
   <link rel="stylesheet" href="./css/desktop-header-search.css?v=1" />
+    <link rel="stylesheet" href="./css/brand-filter-redesign.css?v=1" />
 </head>
 
   <body
@@ -751,24 +752,17 @@
         <!-- 3. Thanh lọc Hãng sản xuất & Bộ lọc nhanh -->
         <section
           id="filter-panel"
-          class="relative overflow-hidden rounded-[24px] p-4 mb-6 bg-white/80 border border-zinc-200/80 shadow-sm"
+          class="relative overflow-hidden rounded-[22px] p-4 mb-6 bg-white/85 border border-zinc-200/80 shadow-sm"
         >
-          <div class="filter-content relative z-10 space-y-3">
-            <!-- Dải nút chọn hãng (Brand Chips) -->
-            <div
-              id="brand-filters"
-              class="grid w-full grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 xl:grid-cols-11 gap-2 md:gap-2.5"
-            >
-              <!-- Các nút hãng được tạo từ js/app.js -->
-            </div>
-
-            <!-- Thanh sắp xếp gọn gàng dạng pill căn phải -->
+          <div class="filter-content relative z-10">
+            <!-- Thanh trạng thái hãng & sắp xếp gọn trên cùng -->
             <div class="sort-toolbar-row">
+              <div id="filter-bar-status" class="filter-bar-status"></div>
               <div class="sort-pill-wrap">
                 <span class="sort-pill-label" data-i18n="filters.sort"
                   >Sắp xếp:</span
                 >
-                <select id="sort-select" class="sort-pill-select">
+                <select id="sort-select" class="sort-pill-select" aria-label="Sắp xếp">
                   <option value="DEFAULT" data-i18n="filters.featured">
                     Nổi bật nhất
                   </option>
@@ -780,6 +774,26 @@
                   </option>
                 </select>
               </div>
+            </div>
+
+            <!-- Lưới 6×2 Desktop / 4×3 Tablet / Cuộn ngang + nút bung 3×4 Mobile -->
+            <div class="brand-filters-wrap">
+              <div id="brand-filters" class="brand-filters-grid">
+                <!-- Các nút hãng được tạo từ js/app.js -->
+              </div>
+              <button
+                type="button"
+                id="brand-expand-toggle"
+                class="brand-expand-toggle"
+                aria-expanded="false"
+                aria-controls="brand-filters"
+                aria-label="Xem tất cả hãng"
+                title="Xem tất cả hãng"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
             </div>
           </div>
         </section>
@@ -2009,8 +2023,8 @@
     </div>
 
     <script src="js/security.js?v=25"></script>
-    <script src="js/app.js?v=29"></script>
-    <script src="js/liquid-glass.js?v=26"></script>
+    <script src="js/app.js?v=30"></script>
+    <script src="js/liquid-glass.js?v=27"></script>
     <script src="js/legal-pages.js?v=25"></script>
 
     <!-- Popup Thông báo khi bấm vào tên / logo hãng điện thoại -->

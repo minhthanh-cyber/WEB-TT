@@ -111,13 +111,13 @@
     { brand: "Apple", slug: "apple", label: "iPhone", logo: "assets/brands/apple-iphone.png" },
     { brand: "Samsung", slug: "samsung", label: "Samsung", logo: "assets/brands/samsung.png" },
     { brand: "Xiaomi", slug: "xiaomi", label: "Xiaomi", logo: "assets/brands/xiaomi.png" },
-    { brand: "vivo", slug: "vivo", label: "vivo", logo: "assets/brands/vivo.png" },
     { brand: "OPPO", slug: "oppo", label: "OPPO", logo: "assets/brands/oppo.png" },
-    { brand: "Google", slug: "google", label: "Pixel", logo: "assets/brands/google-pixel.webp" },
-    { brand: "OnePlus", slug: "oneplus", label: "OnePlus", logo: "assets/brands/one-plus.jpg" },
-    { brand: "ROG Phone", slug: "rog-phone", label: "ROG Phone", logo: "assets/brands/rogphone.jpg" },
-    { brand: "Honor", slug: "honor", label: "Honor", logo: "assets/brands/honor.png" },
+    { brand: "vivo", slug: "vivo", label: "vivo", logo: "assets/brands/vivo.png" },
     { brand: "Realme", slug: "realme", label: "Realme", logo: "assets/brands/realme.jpg" },
+    { brand: "Honor", slug: "honor", label: "Honor", logo: "assets/brands/honor.png" },
+    { brand: "OnePlus", slug: "oneplus", label: "OnePlus", logo: "assets/brands/one-plus.jpg" },
+    { brand: "Google", slug: "google", label: "Pixel", logo: "assets/brands/google-pixel.webp" },
+    { brand: "ROG Phone", slug: "rog-phone", label: "ROG Phone", logo: "assets/brands/rogphone.jpg" },
     { brand: "Motorola", slug: "motorola", label: "Motorola", logo: "assets/brands/motorola.png" },
   ];
 

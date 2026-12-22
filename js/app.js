@@ -3369,13 +3369,13 @@ const ALLOWED_BRANDS = [
   "Apple",
   "Samsung",
   "Xiaomi",
-  "vivo",
   "OPPO",
-  "Google",
-  "OnePlus",
-  "ROG Phone",
-  "Honor",
+  "vivo",
   "Realme",
+  "Honor",
+  "OnePlus",
+  "Google",
+  "ROG Phone",
   "Motorola",
 ];
 
@@ -5348,43 +5348,124 @@ function renderBrandButtons() {
     count: allProducts.filter((p) => normalizeBrand(p.brand) === b).length,
   }));
 
-  container.className = "grid w-full grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 xl:grid-cols-11 gap-2 md:gap-2.5";
+  const normSelected = normalizeBrand(selectedBrand);
+  const isAllActive = !selectedBrand || selectedBrand === "ALL" || !normSelected;
+  const activeBrandItem = !isAllActive
+    ? brandItems.find((item) => item.value === normSelected)
+    : null;
+  const totalCatalogCount = brandItems.reduce((sum, item) => sum + item.count, 0);
 
-  const allBtnHtml = (() => {
-    const isActive = selectedBrand === "ALL";
-    const activeClasses = isActive
-      ? "bg-blue-600 text-white border-blue-600 shadow-md shadow-blue-600/25"
-      : "bg-slate-100 text-black border-slate-200 hover:bg-blue-50 hover:border-blue-300 ";
+  const uiLang =
+    typeof currentLang !== "undefined" && (currentLang === "en" || currentLang === "zh")
+      ? currentLang
+      : String(document.documentElement.lang || "vi").toLowerCase().startsWith("zh")
+        ? "zh"
+        : String(document.documentElement.lang || "vi").toLowerCase().startsWith("en")
+          ? "en"
+          : "vi";
+  const unitWord = uiLang === "zh" ? "款" : uiLang === "en" ? "models" : "mẫu";
+  const resetWord = uiLang === "zh" ? "重置" : uiLang === "en" ? "Reset" : "Đặt lại";
+  const expandLabel = uiLang === "zh" ? "展开全部品牌" : uiLang === "en" ? "Show all brands" : "Xem tất cả hãng";
+  const collapseLabel = uiLang === "zh" ? "收起品牌" : uiLang === "en" ? "Collapse brands" : "Thu gọn hãng";
 
-    return `
-      <button
-        type="button"
-        data-brand="${escapeHtml(allItem.value)}"
-        title="${escapeHtml(allItem.label)}"
-        class="brand-btn brand-all-btn w-full min-w-0 h-11 inline-flex items-center justify-center gap-1 px-1 rounded-xl text-xs font-semibold border transition-all duration-200 cursor-pointer ${activeClasses}"
-      >
-        ${getBrandLogo(allItem.value)}
-        <span class="brand-all-copy">
-          <span data-i18n="filters.allBrands">${escapeHtml(allItem.label)}</span>
+  const goAll = () => {
+    if (isBrandPageMode()) {
+      window.location.href = "index.html#dien-thoai";
+      return;
+    }
+    selectedBrand = "ALL";
+    resetAllSeriesFilters();
+    renderBrandButtons();
+    renderMobileDrawerBrands();
+    renderProducts();
+    syncMobileBottomNav();
+  };
+
+  // Cập nhật thanh trạng thái gọn bên trái nút Sắp xếp
+  const statusEl = document.getElementById("filter-bar-status");
+  if (statusEl) {
+    if (isAllActive) {
+      statusEl.innerHTML = `
+        <span class="filter-status-pill">
+          <span class="filter-status-dot" aria-hidden="true"></span>
+          <span class="filter-status-name">${escapeHtml(allItem.label)}</span>
+          <span class="filter-status-sep" aria-hidden="true">·</span>
+          <span class="filter-status-count">${totalCatalogCount} ${unitWord}</span>
         </span>
-      </button>
-    `;
-  })();
+      `;
+    } else {
+      const shownName = activeBrandItem ? activeBrandItem.label : getBrandDisplayName(normSelected);
+      const shownCount = activeBrandItem ? activeBrandItem.count : allProducts.filter((p) => normalizeBrand(p.brand) === normSelected).length;
+      statusEl.innerHTML = `
+        <span class="filter-status-pill">
+          <span class="filter-status-dot" aria-hidden="true"></span>
+          <span class="filter-status-name">${escapeHtml(shownName)}</span>
+          <span class="filter-status-sep" aria-hidden="true">·</span>
+          <span class="filter-status-count">${shownCount} ${unitWord}</span>
+        </span>
+        <button type="button" data-brand-reset="ALL" class="filter-reset-btn" aria-label="${escapeHtml(resetWord)}">
+          <span aria-hidden="true">×</span>
+          <span>${escapeHtml(resetWord)}</span>
+        </button>
+      `;
+      statusEl.querySelector("[data-brand-reset]")?.addEventListener("click", goAll);
+    }
+  }
+
+  const isExpanded = Boolean(window.__webttBrandsExpanded);
+  container.className = isExpanded ? "brand-filters-grid is-expanded" : "brand-filters-grid";
+  const wrapEl = container.closest(".brand-filters-wrap");
+  if (wrapEl) wrapEl.classList.toggle("is-expanded", isExpanded);
+
+  const toggleBtn = document.getElementById("brand-expand-toggle");
+  if (toggleBtn) {
+    toggleBtn.classList.toggle("is-expanded", isExpanded);
+    toggleBtn.setAttribute("aria-expanded", isExpanded ? "true" : "false");
+    toggleBtn.setAttribute("aria-label", isExpanded ? collapseLabel : expandLabel);
+    toggleBtn.setAttribute("title", isExpanded ? collapseLabel : expandLabel);
+    if (!toggleBtn.dataset.boundToggle) {
+      toggleBtn.dataset.boundToggle = "1";
+      toggleBtn.addEventListener("click", () => {
+        window.__webttBrandsExpanded = !window.__webttBrandsExpanded;
+        const expanded = Boolean(window.__webttBrandsExpanded);
+        const gridEl = document.getElementById("brand-filters");
+        const wEl = gridEl?.closest(".brand-filters-wrap");
+        gridEl?.classList.toggle("is-expanded", expanded);
+        wEl?.classList.toggle("is-expanded", expanded);
+        toggleBtn.classList.toggle("is-expanded", expanded);
+        toggleBtn.setAttribute("aria-expanded", expanded ? "true" : "false");
+        toggleBtn.setAttribute("aria-label", expanded ? collapseLabel : expandLabel);
+        toggleBtn.setAttribute("title", expanded ? collapseLabel : expandLabel);
+      });
+    }
+  }
+
+  const allBtnHtml = `
+    <button
+      type="button"
+      data-brand="${escapeHtml(allItem.value)}"
+      aria-pressed="${isAllActive ? "true" : "false"}"
+      title="${escapeHtml(allItem.label)} (${totalCatalogCount})"
+      class="brand-btn brand-all-btn${isAllActive ? " is-active" : ""}"
+    >
+      ${getBrandLogo(allItem.value)}
+      <span class="brand-all-copy">
+        <span data-i18n="filters.allBrands">${escapeHtml(allItem.label)}</span>
+      </span>
+    </button>
+  `;
 
   const brandBtnsHtml = brandItems
     .map((item) => {
-      const isActive = normalizeBrand(selectedBrand) === item.value;
-      const activeClasses = isActive
-        ? "bg-blue-600 text-white border-blue-600 shadow-md shadow-blue-600/25"
-        : "bg-slate-100 text-black border-slate-200 hover:bg-blue-50 hover:border-blue-300 ";
-
+      const isActive = !isAllActive && normSelected === item.value;
       return `
         <button
           type="button"
           data-brand="${escapeHtml(item.value)}"
           aria-label="${escapeHtml(item.label)}"
+          aria-pressed="${isActive ? "true" : "false"}"
           title="${escapeHtml(item.label)} (${item.count})"
-          class="brand-btn w-full min-w-0 h-11 inline-flex items-center justify-center px-2 rounded-xl text-xs font-semibold border transition-all duration-200 cursor-pointer overflow-hidden ${activeClasses}"
+          class="brand-btn${isActive ? " is-active" : ""}"
         >
           ${getBrandLogo(item.value)}
         </button>
@@ -5406,21 +5487,21 @@ function renderBrandButtons() {
     btn.addEventListener("click", () => {
       const brand = btn.dataset.brand || "ALL";
       if (brand === "ALL") {
-        if (isBrandPageMode()) {
-          window.location.href = "index.html#dien-thoai";
-          return;
-        }
-        selectedBrand = "ALL";
-        resetAllSeriesFilters();
-        renderBrandButtons();
-        renderMobileDrawerBrands();
-        renderProducts();
-        syncMobileBottomNav();
+        goAll();
       } else {
         navigateToBrandPage(brand);
       }
     });
   });
+
+  // Tự cuộn ngang tới hãng đang chọn trên mobile (không kéo cuộn dọc trang)
+  if (!isExpanded && window.matchMedia && window.matchMedia("(max-width: 639px)").matches) {
+    const activeBtn = container.querySelector(".brand-btn.is-active");
+    if (activeBtn && container.scrollWidth > container.clientWidth) {
+      const targetLeft = activeBtn.offsetLeft - container.clientWidth / 2 + activeBtn.clientWidth / 2;
+      container.scrollLeft = Math.max(0, targetLeft);
+    }
+  }
 }
 
 function insertSeriesContainer(container, productGrid) {
