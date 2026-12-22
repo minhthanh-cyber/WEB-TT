@@ -8877,3 +8877,170 @@ window.WebTTBridge = {
     renderProducts();
   },
 };
+/* TW_BANNER_LOGIC_START */
+(function initTwHeroBannerCarousel() {
+  if (window.__TW_HERO_BANNER_READY) return;
+  window.__TW_HERO_BANNER_READY = true;
+
+  const bannersData = [
+  {
+    "url": "assets/images/banner/hero_iphone_18_pro.jpg",
+    "badge": "Mới 2026",
+    "title": "iPhone 18 Pro Series",
+    "desc": "Camera Pro 48 MP, Apple A20 Pro bứt phá"
+  },
+  {
+    "url": "assets/images/banner/iPhone Duo.jpg",
+    "badge": "Nổi bật",
+    "title": "iPhone Duo",
+    "desc": "Thiết kế đột phá, trải nghiệm hai màn hình"
+  },
+  {
+    "url": "assets/images/banner/Xiaomi 18 Pro.webp",
+    "badge": "Leica Optics",
+    "title": "Xiaomi 18 Pro",
+    "desc": "Ống kính Leica thế hệ mới, hiệu năng hàng đầu"
+  },
+  {
+    "url": "assets/images/banner/xiaomi.webp",
+    "badge": "Flagship",
+    "title": "Xiaomi Flagship",
+    "desc": "Cấu hình mạnh mẽ, hoàn thiện cao cấp"
+  },
+  {
+    "url": "assets/images/banner/Vivo X500 series.jpg",
+    "badge": "Nhiếp ảnh",
+    "title": "vivo X500 Series",
+    "desc": "Cảm biến lớn, bắt nét chân dung sắc sảo"
+  },
+  {
+    "url": "assets/images/banner/honorx9e-kv-bg.avif",
+    "badge": "Mỏng nhẹ 5G",
+    "title": "HONOR X9e 5G",
+    "desc": "Thiết kế mỏng bền bỉ, pin dùng dài ngày"
+  },
+  {
+    "url": "assets/images/banner/honorx9e-highlights-card1.avif",
+    "badge": "Điểm nhấn",
+    "title": "HONOR X9e Highlights",
+    "desc": "Màn hình cong tràn viền, hiển thị rực rỡ"
+  },
+  {
+    "url": "assets/images/banner/color-en_main-color-ti-2.pc.png",
+    "badge": "Titanium",
+    "title": "Bản sắc Titanium mới",
+    "desc": "Tùy chọn màu tinh tế, hoàn thiện sắc sảo"
+  },
+  {
+    "url": "assets/images/banner/ksp-en_main-card-4.pc.png",
+    "badge": "Công nghệ",
+    "title": "Tính năng tiên phong",
+    "desc": "Trải nghiệm nâng cấp toàn diện cho năm 2026"
+  }
+];
+  const INTERVAL_MS = 3000;
+  let currentIndex = 0;
+  let timerId = null;
+  let touchStartX = 0;
+
+  function esc(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function render() {
+    const slidesEl = document.getElementById("tw-banner-slides");
+    const dotsEl = document.getElementById("tw-banner-dots");
+    if (!slidesEl || !dotsEl || !bannersData.length) return false;
+
+    slidesEl.innerHTML = bannersData.map((b, i) => {
+      const safeSrc = encodeURI(b.url);
+      return '<div class="tw-banner-slide ' + (i === 0 ? 'is-active' : '') + '" data-index="' + i + '">'
+        + '<img src="' + safeSrc + '" alt="' + esc(b.title) + '" class="tw-banner-img" decoding="async" loading="' + (i <= 1 ? 'eager' : 'lazy') + '" fetchpriority="' + (i === 0 ? 'high' : 'auto') + '" />'
+        + '<div class="tw-banner-overlay"></div>'
+        + '<div class="tw-banner-content">'
+        + '<span class="tw-banner-badge">' + esc(b.badge) + '</span>'
+        + '<h2 class="tw-banner-title">' + esc(b.title) + '</h2>'
+        + '<p class="tw-banner-desc">' + esc(b.desc) + '</p>'
+        + '</div></div>';
+    }).join("");
+
+    dotsEl.innerHTML = bannersData.map((_, i) =>
+      '<button type="button" class="tw-banner-dot ' + (i === 0 ? 'is-active' : '') + '" data-index="' + i + '" aria-label="Banner ' + (i + 1) + '"></button>'
+    ).join("");
+
+    return true;
+  }
+
+  function showSlide(nextIdx) {
+    const slides = document.querySelectorAll("#tw-banner-slides .tw-banner-slide");
+    const dots = document.querySelectorAll("#tw-banner-dots .tw-banner-dot");
+    if (!slides.length) return;
+    currentIndex = (nextIdx + slides.length) % slides.length;
+    slides.forEach((s, i) => s.classList.toggle("is-active", i === currentIndex));
+    dots.forEach((d, i) => d.classList.toggle("is-active", i === currentIndex));
+  }
+
+  function stopAuto() {
+    if (timerId) {
+      clearInterval(timerId);
+      timerId = null;
+    }
+  }
+
+  function startAuto() {
+    stopAuto();
+    if (document.hidden || bannersData.length < 2) return;
+    timerId = setInterval(() => showSlide(currentIndex + 1), INTERVAL_MS);
+  }
+
+  function bindEvents() {
+    const container = document.getElementById("tw-banner-container");
+    const prevBtn = document.getElementById("tw-banner-prev");
+    const nextBtn = document.getElementById("tw-banner-next");
+    const dotsEl = document.getElementById("tw-banner-dots");
+    if (!container) return;
+
+    if (prevBtn) prevBtn.addEventListener("click", () => { showSlide(currentIndex - 1); startAuto(); });
+    if (nextBtn) nextBtn.addEventListener("click", () => { showSlide(currentIndex + 1); startAuto(); });
+    if (dotsEl) {
+      dotsEl.addEventListener("click", (e) => {
+        const dot = e.target.closest(".tw-banner-dot");
+        if (!dot) return;
+        const idx = parseInt(dot.getAttribute("data-index"), 10);
+        if (!Number.isNaN(idx)) { showSlide(idx); startAuto(); }
+      });
+    }
+
+    container.addEventListener("touchstart", (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+      stopAuto();
+    }, { passive: true });
+    container.addEventListener("touchend", (e) => {
+      const diff = touchStartX - e.changedTouches[0].screenX;
+      if (Math.abs(diff) > 36) showSlide(diff > 0 ? currentIndex + 1 : currentIndex - 1);
+      startAuto();
+    }, { passive: true });
+
+    container.addEventListener("mouseenter", stopAuto);
+    container.addEventListener("mouseleave", startAuto);
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) stopAuto();
+      else startAuto();
+    });
+  }
+
+  function init() {
+    if (!render()) return;
+    bindEvents();
+    startAuto();
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+/* TW_BANNER_LOGIC_END */

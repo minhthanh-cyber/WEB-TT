@@ -136,7 +136,7 @@
     </script>
 
     <!-- Liên kết tệp CSS hiệu ứng trong thư mục con -->
-    <link rel="stylesheet" href="css/style.css?v=20261222171626" />
+    <link rel="stylesheet" href="css/style.css?v=20261222190812" />
     <link rel="stylesheet" href="css/liquid-glass.css?v=25" />
     <link rel="stylesheet" href="css/app-shell.css?v=25" />
     <link rel="stylesheet" href="css/theme-effects.css?v=25" />
@@ -653,107 +653,20 @@
         data-view-transition="home"
         class="home-view"
       >
-        <section
-          id="featured-2026-hub"
-          class="hub-2026-section"
-          aria-label="Sản phẩm nổi bật 2026"
-          data-i18n-aria-label="hub.sectionLabel"
-        >
-          <!-- Banner Hero TO ở đầu trang (5 ảnh thực tế trong assets/images/banner/) -->
-          <div
-            id="banner-hero-slider"
-            class="banner-hero-wrap mb-5"
-            aria-label="Banner nổi bật Thanh Wind"
-          >
-            <div class="banner-hero-viewport"></div>
-            <button
-              type="button"
-              class="banner-hero-nav banner-hero-nav--prev"
-              aria-label="Banner trước"
-            >
-              <svg
-                viewBox="0 0 24 24"
-                width="18"
-                height="18"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2.4"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path d="m15 18-6-6 6-6" />
-              </svg>
-            </button>
-            <button
-              type="button"
-              class="banner-hero-nav banner-hero-nav--next"
-              aria-label="Banner sau"
-            >
-              <svg
-                viewBox="0 0 24 24"
-                width="18"
-                height="18"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2.4"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path d="m9 18 6-6-6-6" />
-              </svg>
-            </button>
-            <div class="banner-hero-dots" aria-label="Chọn banner"></div>
-          </div>
-
-          <!-- Thông tin nổi bật sản phẩm khi lướt xuống ngay bên dưới -->
-          <div
-            id="hub-hero-stage"
-            class="hub-hero-card"
-            aria-live="polite"
-          ></div>
-
-          <!-- Phần 2: Dải Thumbnail điều khiển sát ngay dưới Hero -->
-          <div
-            id="hub-thumb-strip"
-            class="hub-thumb-strip"
-            role="tablist"
-            aria-label="Chọn mẫu nổi bật 2026"
-            data-i18n-aria-label="hub.thumbStripLabel"
-          ></div>
-
-          <!-- Phần 3: Lưới xem nhanh 2026 liền kề -->
-          <div class="hub-quick-2026">
-            <div class="hub-quick-header">
-              <div>
-                <h2
-                  class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900"
-                  data-i18n="hub.quickHeading"
-                >
-                  Mới ra mắt 2026
-                </h2>
-              </div>
-              <div class="flex flex-wrap items-center gap-2">
-                <button
-                  id="hub-view-all-2026"
-                  type="button"
-                  class="inline-flex items-center gap-1.5 min-h-[38px] px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold text-white bg-blue-600 hover:bg-blue-500 transition cursor-pointer"
-                >
-                  <span data-i18n="hub.viewAll2026">Xem tất cả model 2026</span>
-                  <span aria-hidden="true">→</span>
-                </button>
-                <a
-                  href="#tin-tuc"
-                  data-view-link="news"
-                  class="inline-flex items-center gap-1 min-h-[38px] px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold text-slate-700 bg-white/80 border border-slate-200/80 hover:border-blue-400 transition"
-                >
-                  <span data-i18n="home.gotoNews">Xem tin tức công nghệ</span>
-                  <span aria-hidden="true">→</span>
-                </a>
-              </div>
-            </div>
-            <div id="hub-2026-grid" class="hub-quick-grid"></div>
-          </div>
-        </section>
+        <!-- TW_HERO_BANNER_HTML_START -->
+<section class="tw-banner-section" aria-label="Sản phẩm nổi bật">
+  <div id="tw-banner-container" class="tw-banner-container">
+    <div id="tw-banner-slides" class="tw-banner-slides"></div>
+    <button type="button" class="tw-banner-nav-btn prev" id="tw-banner-prev" aria-label="Banner trước">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+    </button>
+    <button type="button" class="tw-banner-nav-btn next" id="tw-banner-next" aria-label="Banner sau">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+    </button>
+    <div class="tw-banner-dots" id="tw-banner-dots" aria-label="Chọn banner"></div>
+  </div>
+</section>
+<!-- TW_HERO_BANNER_HTML_END -->
       </div>
 
       <div
@@ -2044,7 +1957,7 @@
     </div>
 
     <script src="js/security.js?v=25"></script>
-    <script src="js/app.js?v=20261222180549"></script>
+    <script src="js/app.js?v=20261222190812"></script>
     <script src="js/liquid-glass.js?v=20261222171626"></script>
     <script src="./js/home-thumb-fit.js?v=1" defer></script>
     <script src="js/legal-pages.js?v=25"></script>
