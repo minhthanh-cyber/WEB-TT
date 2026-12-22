@@ -1,0 +1,459 @@
+/* ==========================================================================
+   WEB-TT (Thanh Wind) — Editorial Paper Matte Background for News & Articles
+   - Giu nguyen phông nen goc cua website/app, chi ap dung cho khu vuc Tin tuc
+   - Ho tro 3 che do doc: Sang (Giay nga #FAF9F6), Giay am (#F4EDE1), Dem (#141821)
+   - Khong dung backdrop-filter len header/cha chua fixed, khong ep transform
+   - Ket hop Google Sans Flex (ExtraBold/Regular/Micro 9pt)
+   ========================================================================== */
+
+:root {
+  --tw-news-ambient: linear-gradient(160deg, #f2f6fb 0%, #f8f9f7 48%, #eef3f9 100%);
+  --tw-news-grain: radial-gradient(rgba(15, 23, 42, 0.022) 0.75px, transparent 0.75px);
+  --tw-news-card-bg: rgba(253, 253, 252, 0.94);
+  --tw-news-card-border: rgba(15, 23, 42, 0.08);
+  --tw-news-card-shine: inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  --tw-news-card-shadow: 0 10px 26px -14px rgba(15, 23, 42, 0.14);
+
+  /* Mau giay doc mac dinh (Light — Warm Alabaster, diu mat hon trang tinh #FFF) */
+  --tw-read-bg: #faf9f6;
+  --tw-read-surface: #f3f1ec;
+  --tw-read-ink: #232b38;
+  --tw-read-heading: #141a24;
+  --tw-read-muted: #4b5563;
+  --tw-read-border: rgba(20, 26, 36, 0.10);
+  --tw-read-accent: #0066cc;
+  --tw-read-quote-bg: #f1f5fa;
+  --tw-read-shadow: 0 22px 52px -18px rgba(15, 23, 42, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  --tw-read-bar-bg: rgba(243, 245, 249, 0.92);
+}
+
+/* Che do Giay am (Sepia) */
+[data-tw-read-theme="sepia"] {
+  --tw-read-bg: #f4ede1;
+  --tw-read-surface: #ebe1d0;
+  --tw-read-ink: #2e261e;
+  --tw-read-heading: #1e1710;
+  --tw-read-muted: #5e5142;
+  --tw-read-border: rgba(94, 81, 66, 0.18);
+  --tw-read-accent: #9a6324;
+  --tw-read-quote-bg: #ece3d3;
+  --tw-read-bar-bg: rgba(235, 225, 208, 0.94);
+}
+
+/* Che do Ban dem (Dark) — ho tro ca cong tac trang va thanh chon doc bao */
+[data-tw-read-theme="dark"],
+body.dark-mode .tw-news-reader,
+[data-theme="dark"] .tw-news-reader,
+body.dark-mode #news-modal .modal-content,
+[data-theme="dark"] #news-modal .modal-content,
+body.dark-mode #article-modal .modal-content,
+[data-theme="dark"] #article-modal .modal-content {
+  --tw-read-bg: #141821;
+  --tw-read-surface: #1b212d;
+  --tw-read-ink: #e5e9f0;
+  --tw-read-heading: #f8fafc;
+  --tw-read-muted: #9aa5b4;
+  --tw-read-border: rgba(255, 255, 255, 0.12);
+  --tw-read-accent: #60a5fa;
+  --tw-read-quote-bg: #1c2230;
+  --tw-read-shadow: 0 24px 56px -18px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --tw-read-bar-bg: rgba(27, 33, 45, 0.94);
+}
+
+/* Dong bo nen khu vuc Tin tuc khi website/app dang bat Dark Mode */
+body.dark-mode,
+[data-theme="dark"] {
+  --tw-news-ambient: linear-gradient(160deg, #10141d 0%, #151a25 50%, #111622 100%);
+  --tw-news-grain: radial-gradient(rgba(255, 255, 255, 0.028) 0.75px, transparent 0.75px);
+  --tw-news-card-bg: rgba(22, 27, 38, 0.94);
+  --tw-news-card-border: rgba(255, 255, 255, 0.09);
+  --tw-news-card-shine: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --tw-news-card-shadow: 0 12px 28px -14px rgba(0, 0, 0, 0.50);
+}
+
+/* 1. Khung nen tong the cua khu vuc Tin tuc (Section Ambient Paper) */
+#news,
+#news-section,
+#tin-tuc,
+#tintuc,
+#news-page,
+#news-view,
+#news-container,
+section[id*="news" i],
+section[class*="news" i],
+.news-section,
+.news-wrapper,
+.news-panel,
+.news-view,
+.news-page,
+.tin-tuc-section,
+.tw-news-section {
+  background-color: #f6f8fa !important;
+  background-image: var(--tw-news-grain), var(--tw-news-ambient) !important;
+  background-size: 16px 16px, 100% 100% !important;
+  border-radius: 24px;
+  border: 1px solid var(--tw-news-card-border);
+  box-shadow: 0 10px 30px -18px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+/* 2. The bai viet Tin tuc (News Cards — nham trang nga de doc nhanh, khong choi) */
+.news-card,
+.news-item,
+.article-card,
+.post-card,
+.story-card,
+.tin-tuc-card,
+.tin-tuc-item,
+[class*="news-card" i],
+[class*="news-item" i],
+[class*="article-card" i],
+.tw-news-card {
+  background-color: var(--tw-news-card-bg) !important;
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(250, 249, 246, 0.45) 100%) !important;
+  border: 1px solid var(--tw-news-card-border) !important;
+  box-shadow: var(--tw-news-card-shadow), var(--tw-news-card-shine) !important;
+  border-radius: 18px;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+body.dark-mode .news-card,
+body.dark-mode .news-item,
+body.dark-mode .article-card,
+body.dark-mode .tw-news-card,
+[data-theme="dark"] .news-card,
+[data-theme="dark"] .news-item,
+[data-theme="dark"] .article-card,
+[data-theme="dark"] .tw-news-card {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0) 100%) !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .news-card:hover,
+  .news-item:hover,
+  .article-card:hover,
+  .tw-news-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 34px -16px rgba(15, 23, 42, 0.20), var(--tw-news-card-shine) !important;
+    border-color: rgba(0, 102, 204, 0.24) !important;
+  }
+}
+
+/* Chu tren the bai viet Tin tuc */
+.news-card h2,
+.news-card h3,
+.news-card h4,
+.news-card .title,
+.news-item h3,
+.news-item .news-title,
+.news-title,
+.article-card-title,
+.tw-news-card h2,
+.tw-news-card h3,
+.tw-news-card h4 {
+  color: var(--tw-read-heading) !important;
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+}
+
+.news-card p,
+.news-item p,
+.news-excerpt,
+.news-summary,
+.article-excerpt,
+.tw-news-card p {
+  color: var(--tw-read-ink) !important;
+  line-height: 1.58;
+}
+
+.news-card .news-meta,
+.news-card .news-date,
+.news-item .news-meta,
+.news-item .news-date,
+.news-meta,
+.news-date,
+.news-author,
+.news-source,
+.article-meta {
+  color: var(--tw-read-muted) !important;
+  font-family: var(--tw-font-micro, 'Google Sans Flex', sans-serif);
+}
+
+/* 3. Khung doc bai bao chi tiet / Modal Tin tuc (Editorial Reader Paper) */
+#news-modal .modal-content,
+#news-modal .modal-dialog,
+#news-modal .modal-box,
+#news-modal .modal-body-wrap,
+#news-detail-modal .modal-content,
+#article-modal .modal-content,
+#article-modal .modal-dialog,
+#article-modal .modal-box,
+.news-modal .modal-content,
+.news-modal-content,
+.news-reader,
+.news-detail,
+.news-detail-content,
+.news-article,
+.article-reader,
+.article-modal-content,
+.article-detail,
+.article-container,
+.article-body,
+.post-content,
+.tw-news-reader {
+  background-color: var(--tw-read-bg) !important;
+  background-image:
+    radial-gradient(rgba(15, 23, 42, 0.016) 0.75px, transparent 0.75px),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, transparent 120px) !important;
+  background-size: 14px 14px, 100% 100% !important;
+  color: var(--tw-read-ink) !important;
+  border: 1px solid var(--tw-read-border) !important;
+  box-shadow: var(--tw-read-shadow) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* Lop nen mo (backdrop) ben ngoai modal doc bao: tach biet em, chong lo mo mat chu */
+#news-modal,
+#news-detail-modal,
+#article-modal,
+.news-modal-backdrop,
+.article-modal-backdrop {
+  background-color: rgba(15, 23, 42, 0.34);
+  -webkit-backdrop-filter: blur(10px) saturate(120%);
+  backdrop-filter: blur(10px) saturate(120%);
+}
+
+/* Tieu de, doan van & trich dan ben trong khung doc bao */
+.tw-news-reader h1,
+.tw-news-reader h2,
+.tw-news-reader h3,
+.news-reader h1,
+.news-reader h2,
+.news-detail h1,
+.news-detail h2,
+.article-reader h1,
+.article-reader h2,
+#news-modal h1,
+#news-modal h2,
+#news-modal h3,
+#article-modal h1,
+#article-modal h2,
+#article-modal h3 {
+  color: var(--tw-read-heading) !important;
+  font-weight: 800;
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.tw-news-reader p,
+.tw-news-reader li,
+.news-reader p,
+.news-reader li,
+.news-detail p,
+.news-detail li,
+.news-article p,
+.article-reader p,
+.article-reader li,
+.article-body p,
+.article-body li,
+.post-content p,
+.post-content li,
+#news-modal p,
+#news-modal li,
+#article-modal p,
+#article-modal li {
+  color: var(--tw-read-ink) !important;
+  font-family: var(--tw-font-sans, 'Google Sans Flex', sans-serif);
+  font-weight: 400;
+  font-size: clamp(16px, 0.35vw + 15px, 17.5px);
+  line-height: 1.75;
+  letter-spacing: 0.002em;
+  margin-bottom: 1.05em;
+  max-width: 72ch;
+}
+
+.tw-news-reader strong,
+.tw-news-reader b,
+.news-reader strong,
+.news-detail strong,
+.article-body strong,
+#news-modal strong,
+#article-modal strong {
+  color: var(--tw-read-heading) !important;
+  font-weight: 700;
+}
+
+.tw-news-reader a,
+.news-reader a,
+.news-detail a,
+.article-body a,
+#news-modal a,
+#article-modal a {
+  color: var(--tw-read-accent) !important;
+  text-underline-offset: 3px;
+}
+
+.tw-news-reader blockquote,
+.news-reader blockquote,
+.news-detail blockquote,
+.article-body blockquote,
+#news-modal blockquote,
+#article-modal blockquote {
+  background-color: var(--tw-read-quote-bg) !important;
+  border-left: 3.5px solid var(--tw-read-accent) !important;
+  color: var(--tw-read-heading) !important;
+  padding: 14px 18px;
+  margin: 18px 0;
+  border-radius: 0 12px 12px 0;
+  font-weight: 500;
+  line-height: 1.65;
+}
+
+.tw-news-reader figcaption,
+.news-reader figcaption,
+.news-detail figcaption,
+.article-body figcaption,
+#news-modal figcaption,
+#article-modal figcaption,
+.tw-news-reader .news-meta,
+.tw-news-reader .news-date,
+#news-modal .news-meta,
+#news-modal .news-date,
+#article-modal .article-meta {
+  color: var(--tw-read-muted) !important;
+  font-family: var(--tw-font-micro, 'Google Sans Flex', sans-serif);
+  line-height: 1.45;
+}
+
+/* Can le thoai mai & do dai dong chuan tren mobile / desktop */
+.tw-news-reader img,
+.news-reader img,
+.news-detail img,
+.article-body img,
+#news-modal article img,
+#article-modal article img {
+  border-radius: 14px;
+  max-width: 100%;
+  height: auto;
+}
+
+/* 4. Thanh chon nhanh 3 phong nen doc bao (Sang / Giay am / Dem) */
+.tw-reader-toolbar {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px;
+  margin: 0 0 14px 0;
+  border-radius: 999px;
+  background: var(--tw-read-bar-bg);
+  border: 1px solid var(--tw-read-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  max-width: 100%;
+  flex-wrap: nowrap;
+}
+
+.tw-reader-toolbar-label {
+  font-family: var(--tw-font-micro, 'Google Sans Flex', sans-serif);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--tw-read-muted);
+  padding: 0 6px 0 8px;
+  white-space: nowrap;
+}
+
+.tw-reader-chip {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--tw-read-ink);
+  font-family: var(--tw-font-sans, 'Google Sans Flex', sans-serif);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1;
+  padding: 7px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  touch-action: manipulation;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.tw-reader-chip .tw-swatch {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1px solid rgba(15, 23, 42, 0.22);
+  flex-shrink: 0;
+}
+
+.tw-reader-chip[data-theme="light"] .tw-swatch { background: #faf9f6; }
+.tw-reader-chip[data-theme="sepia"] .tw-swatch { background: #f4ede1; }
+.tw-reader-chip[data-theme="dark"] .tw-swatch  { background: #141821; border-color: rgba(255, 255, 255, 0.35); }
+
+.tw-reader-chip[aria-pressed="true"] {
+  background: #ffffff;
+  color: #0f172a;
+  border-color: rgba(15, 23, 42, 0.10);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.10);
+  font-weight: 700;
+}
+
+[data-tw-read-theme="sepia"] .tw-reader-chip[aria-pressed="true"] {
+  background: #fdf9f2;
+  color: #1e1710;
+}
+
+[data-tw-read-theme="dark"] .tw-reader-chip[aria-pressed="true"] {
+  background: #252d3d;
+  color: #f8fafc;
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+@media (max-width: 768px) {
+  #news,
+  #news-section,
+  #tin-tuc,
+  section[id*="news" i],
+  section[class*="news" i],
+  .news-section,
+  .tw-news-section {
+    border-radius: 18px;
+  }
+
+  .news-card,
+  .news-item,
+  .article-card,
+  .tw-news-card {
+    border-radius: 15px;
+  }
+
+  .tw-news-reader p,
+  .tw-news-reader li,
+  .news-reader p,
+  .news-detail p,
+  .article-body p,
+  #news-modal p,
+  #article-modal p {
+    font-size: 16px;
+    line-height: 1.72;
+  }
+
+  .tw-reader-toolbar {
+    padding: 4px;
+    gap: 4px;
+  }
+
+  .tw-reader-toolbar-label {
+    display: none;
+  }
+
+  .tw-reader-chip {
+    padding: 7px 10px;
+    font-size: 12px;
+  }
+}
