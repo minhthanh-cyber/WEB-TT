@@ -24,9 +24,9 @@
       },
       {
         "storage": "1 TB",
-        "price": 58490000,
+        "price": 60490000,
         "oldPrice": 61490000,
-        "discount": "-5%"
+        "discount": "-2%"
       },
       {
         "storage": "2 TB",
@@ -103,7 +103,7 @@
       }
     ],
     "rating": 4.9,
-    "sold": "138,8k",
+    "sold": "159,3k",
     "specsSource": [],
     "specsUpdatedAt": "2026-12-21",
     "canonicalKey": "iphone-iphone-18-pro-max-5g-vn",
@@ -112,7 +112,8 @@
     "releaseDate": "2026-09",
     "isNew2026": true,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "priceSource": "Thế Giới Di Động"
   },
   {
     "id": "iphone-18-pro",
@@ -216,7 +217,7 @@
       }
     ],
     "rating": 4.9,
-    "sold": "10,5k",
+    "sold": "11,7k",
     "specsSource": [],
     "specsUpdatedAt": "2026-12-21",
     "canonicalKey": "iphone-iphone-18-pro-5g-vn",
@@ -225,7 +226,8 @@
     "releaseDate": "2026-09",
     "isNew2026": true,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "priceSource": "Thế Giới Di Động"
   },
   {
     "id": "iphone-duo",
@@ -318,8 +320,8 @@
         "hex": "#18202E"
       }
     ],
-    "rating": 5,
-    "sold": "3,7k",
+    "rating": 4.9,
+    "sold": "4,1k",
     "specsSource": [],
     "specsUpdatedAt": "2026-12-21",
     "canonicalKey": "iphone-iphone-duo-5g-vn",
@@ -328,7 +330,8 @@
     "releaseDate": "2026-09",
     "isNew2026": true,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "priceSource": "Thế Giới Di Động"
   },
   {
     "id": "iphone-air",
@@ -428,7 +431,7 @@
       }
     ],
     "rating": 4.9,
-    "sold": "15,7k",
+    "sold": "16,1k",
     "specsSource": [],
     "specsUpdatedAt": "2026-12-21",
     "canonicalKey": "iphone-iphone-air-5g-vn",
@@ -437,7 +440,8 @@
     "releaseDate": "2026-09",
     "isNew2026": true,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "priceSource": "Thế Giới Di Động"
   },
   {
     "id": "iphone-17-pro-max",
@@ -454,22 +458,25 @@
         "storage": "256 GB",
         "price": 33990000,
         "oldPrice": 37990000,
-        "discount": "-11%"
+        "discount": "-10%"
       },
       {
         "storage": "512 GB",
         "price": 41490000,
-        "discount": ""
+        "discount": "-7%",
+        "oldPrice": 44490000
       },
       {
         "storage": "1 TB",
         "price": 47990000,
-        "discount": ""
+        "discount": "-6%",
+        "oldPrice": 50990000
       },
       {
         "storage": "2 TB",
         "price": 60990000,
-        "discount": ""
+        "discount": "-5%",
+        "oldPrice": 63990000
       }
     ],
     "specs": {
@@ -536,7 +543,7 @@
       }
     ],
     "rating": 4.9,
-    "sold": "442,2k",
+    "sold": "453,6k",
     "specsSource": [
       "TGDĐ"
     ],
@@ -547,7 +554,8 @@
     "releaseDate": "2025-09",
     "isNew2026": false,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "priceSource": "Thế Giới Di Động"
   },
   {
     "id": "iphone-17-pro",
@@ -564,17 +572,19 @@
         "storage": "256 GB",
         "price": 31990000,
         "oldPrice": 34990000,
-        "discount": "-9%"
+        "discount": "-8%"
       },
       {
         "storage": "512 GB",
         "price": 38490000,
-        "discount": ""
+        "discount": "-7%",
+        "oldPrice": 41490000
       },
       {
         "storage": "1 TB",
         "price": 43990000,
-        "discount": ""
+        "discount": "-8%",
+        "oldPrice": 47990000
       }
     ],
     "specs": {
@@ -641,7 +651,7 @@
       }
     ],
     "rating": 4.9,
-    "sold": "4,8k",
+    "sold": "42,6k",
     "specsSource": [],
     "specsUpdatedAt": "2026-12-21",
     "canonicalKey": "iphone-iphone-17-pro-5g-vn",
@@ -650,7 +660,8 @@
     "releaseDate": "2025-09",
     "isNew2026": false,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "priceSource": "Thế Giới Di Động"
   },
   {
     "id": "iphone-17",
@@ -747,7 +758,7 @@
       }
     ],
     "rating": 4.9,
-    "sold": "69,9k",
+    "sold": "71k",
     "specsSource": [
       "TGDĐ"
     ],
@@ -758,7 +769,8 @@
     "releaseDate": "2025-09",
     "isNew2026": false,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "priceSource": "Thế Giới Di Động"
   },
   {
     "id": "iphone-17e",
@@ -845,8 +857,8 @@
         "hex": "#1F2937"
       }
     ],
-    "rating": 4.8,
-    "sold": "3,1k",
+    "rating": 4.9,
+    "sold": "4,2k",
     "specsSource": [
       "TGDĐ"
     ],
@@ -857,7 +869,8 @@
     "releaseDate": "2026-03",
     "isNew2026": true,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "priceSource": "Thế Giới Di Động"
   },
   {
     "id": "iphone-16e",
@@ -873,7 +886,8 @@
       {
         "storage": "128 GB",
         "price": 15990000,
-        "discount": ""
+        "discount": "-5%",
+        "oldPrice": 16990000
       },
       {
         "storage": "256 GB",
@@ -955,7 +969,10 @@
     "releaseDate": "2025-02",
     "isNew2026": false,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "sold": "6,8k",
+    "rating": 4.9,
+    "priceSource": "Thế Giới Di Động"
   },
   {
     "id": "iphone-16",
@@ -1065,7 +1082,10 @@
     "releaseDate": "2024-09",
     "isNew2026": false,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "sold": "33,8k",
+    "rating": 4.9,
+    "priceSource": "Thế Giới Di Động"
   },
   {
     "id": "iphone-15",
@@ -1085,7 +1105,7 @@
       },
       {
         "storage": "256 GB",
-        "price": 24490000,
+        "price": 24990000,
         "discount": ""
       }
     ],
@@ -1170,7 +1190,10 @@
     "releaseDate": "2023-09",
     "isNew2026": false,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "sold": "156k",
+    "rating": 4.9,
+    "priceSource": "Thế Giới Di Động"
   },
   {
     "id": "samsung-galaxy-s26-ultra",
@@ -1184,18 +1207,19 @@
       "Snapdragon 8 Elite Gen 5 (3 nm)"
     ],
     "rating": 4.9,
-    "sold": "29,8k",
+    "sold": "30,8k",
     "variants": [
       {
         "storage": "256 GB",
-        "price": 32990000,
+        "price": 31990000,
         "oldPrice": 40990000,
-        "discount": "-20%"
+        "discount": "-21%"
       },
       {
         "storage": "512 GB",
-        "price": 34990000,
-        "discount": ""
+        "price": 37850000,
+        "discount": "-19%",
+        "oldPrice": 46990000
       },
       {
         "storage": "1 TB",
@@ -1268,7 +1292,8 @@
     "releaseDate": "2026-02",
     "isNew2026": true,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "priceSource": "Thế Giới Di Động"
   },
   {
     "id": "samsung-galaxy-s26-plus",
@@ -1373,18 +1398,19 @@
       "Exynos 2600 (2 nm)"
     ],
     "rating": 4.9,
-    "sold": "5,4k",
+    "sold": "5,6k",
     "variants": [
       {
         "storage": "256 GB",
-        "price": 22990000,
+        "price": 22290000,
         "oldPrice": 29990000,
-        "discount": "-23%"
+        "discount": "-25%"
       },
       {
         "storage": "512 GB",
-        "price": 25490000,
-        "discount": ""
+        "price": 28770000,
+        "discount": "-20%",
+        "oldPrice": 35990000
       }
     ],
     "specs": {
@@ -1452,7 +1478,8 @@
     "releaseDate": "2026-02",
     "isNew2026": true,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "priceSource": "Thế Giới Di Động"
   },
   {
     "id": "samsung-galaxy-s26-fe-5g",
@@ -1468,14 +1495,15 @@
     "variants": [
       {
         "storage": "128 GB",
-        "price": 18990000,
-        "discount": ""
+        "price": 17410000,
+        "discount": "-8%",
+        "oldPrice": 18990000
       },
       {
         "storage": "256 GB",
-        "price": 20790000,
+        "price": 20350000,
         "oldPrice": 21990000,
-        "discount": "-5%"
+        "discount": "-7%"
       }
     ],
     "specs": {
@@ -1541,7 +1569,10 @@
     "releaseDate": "2026-10",
     "isNew2026": true,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "sold": "14,1k",
+    "rating": 4.9,
+    "priceSource": "Thế Giới Di Động"
   },
   {
     "id": "samsung-galaxy-s25-ultra",
@@ -1557,14 +1588,15 @@
     "variants": [
       {
         "storage": "256 GB",
-        "price": 26660000,
+        "price": 25490000,
         "oldPrice": 33380000,
-        "discount": "-20%"
+        "discount": "-23%"
       },
       {
         "storage": "512 GB",
-        "price": 30490000,
-        "discount": ""
+        "price": 29700000,
+        "discount": "-25%",
+        "oldPrice": 39490000
       }
     ],
     "specs": {
@@ -1632,7 +1664,10 @@
     "releaseDate": "2025-01",
     "isNew2026": false,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "sold": "44,5k",
+    "rating": 4.9,
+    "priceSource": "Thế Giới Di Động"
   },
   {
     "id": "samsung-galaxy-s25",
@@ -1739,14 +1774,15 @@
     "variants": [
       {
         "storage": "128 GB",
-        "price": 13230000,
+        "price": 12890000,
         "oldPrice": 16690000,
-        "discount": "-21%"
+        "discount": "-22%"
       },
       {
         "storage": "256 GB",
-        "price": 16490000,
-        "discount": ""
+        "price": 16990000,
+        "discount": "-14%",
+        "oldPrice": 19690000
       }
     ],
     "specs": {
@@ -1812,7 +1848,10 @@
     "releaseDate": "2025-09",
     "isNew2026": false,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "sold": "50,8k",
+    "rating": 4.9,
+    "priceSource": "Thế Giới Di Động"
   },
   {
     "id": "samsung-galaxy-z-fold8-ultra-5g",
@@ -2375,14 +2414,15 @@
     "variants": [
       {
         "storage": "128 GB",
-        "price": 11760000,
+        "price": 12720000,
         "oldPrice": 13490000,
-        "discount": "-13%"
+        "discount": "-6%"
       },
       {
         "storage": "256 GB",
-        "price": 15290000,
-        "discount": ""
+        "price": 14960000,
+        "discount": "-9%",
+        "oldPrice": 16490000
       }
     ],
     "specs": {
@@ -2448,7 +2488,10 @@
     "releaseDate": "2026-03",
     "isNew2026": true,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "sold": "102,6k",
+    "rating": 4.9,
+    "priceSource": "Thế Giới Di Động"
   },
   {
     "id": "samsung-galaxy-a37-5g",
@@ -2553,9 +2596,9 @@
     "variants": [
       {
         "storage": "128 GB",
-        "price": 8580000,
+        "price": 8390000,
         "oldPrice": 9090000,
-        "discount": "-6%"
+        "discount": "-7%"
       },
       {
         "storage": "256 GB",
@@ -2626,7 +2669,10 @@
     "releaseDate": "2026-03",
     "isNew2026": true,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "sold": "43,9k",
+    "rating": 4.9,
+    "priceSource": "Thế Giới Di Động"
   },
   {
     "id": "samsung-galaxy-a26-5g",
@@ -2647,9 +2693,9 @@
       },
       {
         "storage": "256 GB",
-        "price": 7400000,
+        "price": 7230000,
         "oldPrice": 8390000,
-        "discount": "-12%"
+        "discount": "-13%"
       }
     ],
     "specs": {
@@ -2717,7 +2763,10 @@
     "releaseDate": "2025-03",
     "isNew2026": false,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "sold": "141,7k",
+    "rating": 4.9,
+    "priceSource": "Thế Giới Di Động"
   },
   {
     "id": "samsung-galaxy-a18",
@@ -2733,8 +2782,9 @@
     "variants": [
       {
         "storage": "128 GB",
-        "price": 6590000,
-        "discount": ""
+        "price": 8120000,
+        "discount": "-4%",
+        "oldPrice": 8490000
       },
       {
         "storage": "256 GB",
@@ -2806,7 +2856,10 @@
     "releaseDate": "2026-08",
     "isNew2026": true,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "sold": "18,1k",
+    "rating": 4.9,
+    "priceSource": "Thế Giới Di Động"
   },
   {
     "id": "samsung-galaxy-a17-5g",
@@ -2822,14 +2875,15 @@
     "variants": [
       {
         "storage": "128 GB",
-        "price": 7380000,
+        "price": 7200000,
         "oldPrice": 8790000,
-        "discount": "-16%"
+        "discount": "-18%"
       },
       {
         "storage": "256 GB",
-        "price": 8190000,
-        "discount": ""
+        "price": 7530000,
+        "discount": "-6%",
+        "oldPrice": 7990000
       }
     ],
     "specs": {
@@ -2895,7 +2949,10 @@
     "releaseDate": "2025-03",
     "isNew2026": false,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "sold": "175,6k",
+    "rating": 4.9,
+    "priceSource": "Thế Giới Di Động"
   },
   {
     "id": "samsung-galaxy-a17-lte",
@@ -3000,13 +3057,15 @@
     "variants": [
       {
         "storage": "64 GB",
-        "price": 4790000,
-        "discount": ""
+        "price": 4690000,
+        "discount": "-2%",
+        "oldPrice": 4790000
       },
       {
         "storage": "128 GB",
-        "price": 5590000,
-        "discount": ""
+        "price": 4910000,
+        "discount": "-12%",
+        "oldPrice": 5590000
       }
     ],
     "specs": {
@@ -3072,7 +3131,10 @@
     "releaseDate": "2026-08",
     "isNew2026": true,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "sold": "19,5k",
+    "rating": 4.9,
+    "priceSource": "Thế Giới Di Động"
   },
   {
     "id": "samsung-galaxy-a07s",
@@ -3088,9 +3150,9 @@
     "variants": [
       {
         "storage": "64 GB",
-        "price": 3770000,
+        "price": 3680000,
         "oldPrice": 4190000,
-        "discount": "-10%"
+        "discount": "-12%"
       },
       {
         "storage": "128 GB",
@@ -3161,7 +3223,10 @@
     "releaseDate": "2025-03",
     "isNew2026": false,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "sold": "22,2k",
+    "rating": 4.9,
+    "priceSource": "Thế Giới Di Động"
   },
   {
     "id": "samsung-galaxy-a07",
@@ -3177,9 +3242,9 @@
     "variants": [
       {
         "storage": "64 GB",
-        "price": 3390000,
+        "price": 3310000,
         "oldPrice": 3890000,
-        "discount": "-13%"
+        "discount": "-14%"
       },
       {
         "storage": "128 GB",
@@ -3250,7 +3315,10 @@
     "releaseDate": "2025-03",
     "isNew2026": false,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "sold": "54,1k",
+    "rating": 4.9,
+    "priceSource": "Thế Giới Di Động"
   },
   {
     "id": "xiaomi-18-pro-max",
@@ -3266,15 +3334,14 @@
     "variants": [
       {
         "storage": "256 GB",
-        "price": 39110000,
+        "price": 38110000,
         "oldPrice": 43990000,
-        "discount": "-11%"
+        "discount": "-13%"
       },
       {
         "storage": "512 GB",
-        "price": 43030000,
-        "oldPrice": 47990000,
-        "discount": "-10%"
+        "price": 42030000,
+        "discount": ""
       }
     ],
     "specs": {
@@ -3345,7 +3412,7 @@
       }
     ],
     "rating": 5,
-    "sold": "1,2k",
+    "sold": "907",
     "specsSource": [],
     "specsUpdatedAt": "2026-12-21",
     "canonicalKey": "xiaomi-xiaomi-18-pro-max-5g-vn",
@@ -3354,7 +3421,8 @@
     "releaseDate": "2026-10",
     "isNew2026": true,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "priceSource": "Thế Giới Di Động"
   },
   {
     "id": "xiaomi-18-pro",
@@ -3370,15 +3438,14 @@
     "variants": [
       {
         "storage": "256 GB",
-        "price": 35190000,
+        "price": 34190000,
         "oldPrice": 39990000,
-        "discount": "-12%"
+        "discount": "-14%"
       },
       {
         "storage": "512 GB",
-        "price": 40090000,
-        "oldPrice": 44990000,
-        "discount": "-11%"
+        "price": 39090000,
+        "discount": ""
       }
     ],
     "specs": {
@@ -3449,7 +3516,7 @@
       }
     ],
     "rating": 5,
-    "sold": "950",
+    "sold": "305",
     "specsSource": [],
     "specsUpdatedAt": "2026-12-21",
     "canonicalKey": "xiaomi-xiaomi-18-pro-5g-vn",
@@ -3458,7 +3525,8 @@
     "releaseDate": "2026-10",
     "isNew2026": true,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "priceSource": "Thế Giới Di Động"
   },
   {
     "id": "xiaomi-17t-pro",
@@ -3474,9 +3542,9 @@
     "variants": [
       {
         "storage": "256 GB",
-        "price": 18590000,
+        "price": 18110000,
         "oldPrice": 23990000,
-        "discount": "-22%"
+        "discount": "-24%"
       },
       {
         "storage": "512 GB",
@@ -3551,7 +3619,7 @@
       }
     ],
     "rating": 4.9,
-    "sold": "8,0k",
+    "sold": "8,9k",
     "specsSource": [],
     "specsUpdatedAt": "2026-12-21",
     "canonicalKey": "xiaomi-xiaomi-17t-pro-5g-5g-vn",
@@ -3560,7 +3628,8 @@
     "releaseDate": "2026-09",
     "isNew2026": true,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "priceSource": "Thế Giới Di Động"
   },
   {
     "id": "xiaomi-17t",
@@ -3576,15 +3645,15 @@
     "variants": [
       {
         "storage": "256 GB",
-        "price": 15580000,
+        "price": 15170000,
         "oldPrice": 20090000,
-        "discount": "-22%"
+        "discount": "-24%"
       },
       {
         "storage": "512 GB",
-        "price": 17490000,
-        "oldPrice": 21990000,
-        "discount": "-20%"
+        "price": 15870000,
+        "oldPrice": 20990000,
+        "discount": "-24%"
       }
     ],
     "specs": {
@@ -3650,8 +3719,8 @@
         "hex": "#3977A5"
       }
     ],
-    "rating": 4.8,
-    "sold": "4,2k",
+    "rating": 4.9,
+    "sold": "26,6k",
     "specsSource": [],
     "specsUpdatedAt": "2026-12-21",
     "canonicalKey": "xiaomi-xiaomi-17t-5g-5g-vn",
@@ -3660,7 +3729,8 @@
     "releaseDate": "2026-09",
     "isNew2026": true,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "priceSource": "Thế Giới Di Động"
   },
   {
     "id": "redmi-17-5g",
@@ -3676,15 +3746,15 @@
     "variants": [
       {
         "storage": "128 GB",
-        "price": 5790000,
-        "oldPrice": 5990000,
-        "discount": "-3%"
+        "price": 6160000,
+        "oldPrice": 6490000,
+        "discount": "-5%"
       },
       {
         "storage": "256 GB",
-        "price": 6290000,
-        "oldPrice": 6490000,
-        "discount": "-3%"
+        "price": 6210000,
+        "oldPrice": 7290000,
+        "discount": "-15%"
       }
     ],
     "specs": {
@@ -3758,7 +3828,10 @@
     "releaseDate": "2026-06",
     "isNew2026": true,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "sold": "10,6k",
+    "rating": 4.9,
+    "priceSource": "Thế Giới Di Động"
   },
   {
     "id": "redmi-17",
@@ -3774,9 +3847,9 @@
     "variants": [
       {
         "storage": "128 GB",
-        "price": 4990000,
-        "oldPrice": 5490000,
-        "discount": "-9%"
+        "price": 5670000,
+        "oldPrice": 5990000,
+        "discount": "-5%"
       },
       {
         "storage": "256 GB",
@@ -3856,7 +3929,10 @@
     "releaseDate": "2026-06",
     "isNew2026": true,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "sold": "61,1k",
+    "rating": 4.9,
+    "priceSource": "Thế Giới Di Động"
   },
   {
     "id": "redmi-15-5g",
@@ -3872,9 +3948,9 @@
     "variants": [
       {
         "storage": "128 GB",
-        "price": 4690000,
+        "price": 4570000,
         "oldPrice": 5690000,
-        "discount": "-18%"
+        "discount": "-19%"
       },
       {
         "storage": "256 GB",
@@ -3954,7 +4030,10 @@
     "releaseDate": "2025-01",
     "isNew2026": false,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "sold": "18,9k",
+    "rating": 4.9,
+    "priceSource": "Thế Giới Di Động"
   },
   {
     "id": "redmi-a7-pro",
@@ -3970,15 +4049,15 @@
     "variants": [
       {
         "storage": "64 GB",
-        "price": 3740000,
+        "price": 3650000,
         "oldPrice": 4490000,
-        "discount": "-17%"
+        "discount": "-18%"
       },
       {
         "storage": "128 GB",
-        "price": 4290000,
-        "oldPrice": 4890000,
-        "discount": "-12%"
+        "price": 4380000,
+        "oldPrice": 5290000,
+        "discount": "-17%"
       }
     ],
     "specs": {
@@ -4052,7 +4131,10 @@
     "releaseDate": "2026-04",
     "isNew2026": true,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "sold": "51k",
+    "rating": 4.9,
+    "priceSource": "Thế Giới Di Động"
   },
   {
     "id": "redmi-a7",
@@ -4068,9 +4150,9 @@
     "variants": [
       {
         "storage": "64 GB",
-        "price": 3490000,
+        "price": 3010000,
         "oldPrice": 4090000,
-        "discount": "-15%"
+        "discount": "-26%"
       },
       {
         "storage": "128 GB",
@@ -4146,7 +4228,10 @@
     "releaseDate": "2026-04",
     "isNew2026": true,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "sold": "10,6k",
+    "rating": 5,
+    "priceSource": "Thế Giới Di Động"
   },
   {
     "id": "redmi-note-17-pro-max",
@@ -4162,15 +4247,15 @@
     "variants": [
       {
         "storage": "256 GB",
-        "price": 14490000,
+        "price": 14170000,
         "oldPrice": 15990000,
-        "discount": "-9%"
+        "discount": "-11%"
       },
       {
         "storage": "512 GB",
-        "price": 15990000,
-        "oldPrice": 17490000,
-        "discount": "-9%"
+        "price": 16130000,
+        "oldPrice": 17990000,
+        "discount": "-10%"
       }
     ],
     "specs": {
@@ -4244,7 +4329,10 @@
     "releaseDate": "2026-08",
     "isNew2026": true,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "sold": "15,3k",
+    "rating": 4.9,
+    "priceSource": "Thế Giới Di Động"
   },
   {
     "id": "redmi-note-17-pro",
@@ -4260,9 +4348,9 @@
     "variants": [
       {
         "storage": "128 GB",
-        "price": 9790000,
+        "price": 9570000,
         "oldPrice": 10990000,
-        "discount": "-11%"
+        "discount": "-12%"
       },
       {
         "storage": "256 GB",
@@ -4335,7 +4423,7 @@
       }
     ],
     "rating": 4.9,
-    "sold": "30,8k",
+    "sold": "35k",
     "specsSource": [],
     "specsUpdatedAt": "2026-12-21",
     "canonicalKey": "xiaomi-xiaomi-redmi-note-17-pro-5g-5g-vn",
@@ -4344,7 +4432,8 @@
     "releaseDate": "2026-08",
     "isNew2026": true,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "priceSource": "Thế Giới Di Động"
   },
   {
     "id": "redmi-note-17-5g",
@@ -4360,15 +4449,15 @@
     "variants": [
       {
         "storage": "128 GB",
-        "price": 8240000,
-        "oldPrice": 9490000,
-        "discount": "-13%"
+        "price": 8510000,
+        "oldPrice": 8990000,
+        "discount": "-5%"
       },
       {
         "storage": "256 GB",
-        "price": 8890000,
-        "oldPrice": 9990000,
-        "discount": "-11%"
+        "price": 8050000,
+        "oldPrice": 9490000,
+        "discount": "-15%"
       }
     ],
     "specs": {
@@ -4442,7 +4531,10 @@
     "releaseDate": "2026-08",
     "isNew2026": true,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "sold": "20,8k",
+    "rating": 4.9,
+    "priceSource": "Thế Giới Di Động"
   },
   {
     "id": "redmi-note-17-4g",
@@ -4458,15 +4550,15 @@
     "variants": [
       {
         "storage": "128 GB",
-        "price": 6690000,
+        "price": 6550000,
         "oldPrice": 6990000,
-        "discount": "-4%"
+        "discount": "-6%"
       },
       {
         "storage": "256 GB",
-        "price": 7390000,
-        "oldPrice": 7890000,
-        "discount": "-6%"
+        "price": 6790000,
+        "oldPrice": 8290000,
+        "discount": "-18%"
       }
     ],
     "specs": {
@@ -4540,7 +4632,10 @@
     "releaseDate": "2026-08",
     "isNew2026": true,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "sold": "46,2k",
+    "rating": 4.9,
+    "priceSource": "Thế Giới Di Động"
   },
   {
     "id": "redmi-note-15-pro-plus-5g",
@@ -4754,9 +4849,9 @@
     "variants": [
       {
         "storage": "256 GB",
-        "price": 7090000,
+        "price": 6290000,
         "oldPrice": 8990000,
-        "discount": "-21%"
+        "discount": "-30%"
       },
       {
         "storage": "512 GB",
@@ -4836,7 +4931,10 @@
     "releaseDate": "2025-01",
     "isNew2026": false,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "sold": "41,4k",
+    "rating": 4.9,
+    "priceSource": "Thế Giới Di Động"
   },
   {
     "id": "poco-f9-ultra-5g",
@@ -5032,7 +5130,10 @@
     "releaseDate": "2026-04",
     "isNew2026": true,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "sold": "7,4k",
+    "rating": 4.9,
+    "priceSource": "Thế Giới Di Động"
   },
   {
     "id": "poco-x8s-5g",
@@ -5422,7 +5523,10 @@
     "releaseDate": "2026-04",
     "isNew2026": true,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "sold": "434",
+    "rating": 5,
+    "priceSource": "Thế Giới Di Động"
   },
   {
     "id": "poco-c71",
@@ -5438,9 +5542,9 @@
     "variants": [
       {
         "storage": "64 GB",
-        "price": 3390000,
+        "price": 3200000,
         "oldPrice": 4390000,
-        "discount": "-23%"
+        "discount": "-27%"
       },
       {
         "storage": "128 GB",
@@ -5522,7 +5626,10 @@
     "releaseDate": "2025-01",
     "isNew2026": false,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "sold": "49,4k",
+    "rating": 4.9,
+    "priceSource": "Thế Giới Di Động"
   },
   {
     "id": "oppo-find-n6",
@@ -5538,9 +5645,9 @@
     "variants": [
       {
         "storage": "512 GB",
-        "price": 46990000,
-        "oldPrice": 49990000,
-        "discount": "-6%"
+        "price": 54690000,
+        "oldPrice": 64990000,
+        "discount": "-15%"
       },
       {
         "storage": "1 TB",
@@ -5615,7 +5722,10 @@
     "releaseDate": "2026-03",
     "isNew2026": true,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "sold": "199",
+    "rating": 5,
+    "priceSource": "Thế Giới Di Động"
   },
   {
     "id": "oppo-find-n3-flip",
@@ -5724,9 +5834,9 @@
     "variants": [
       {
         "storage": "512 GB",
-        "price": 49990000,
-        "oldPrice": 54990000,
-        "discount": "-9%"
+        "price": 45990000,
+        "oldPrice": 49990000,
+        "discount": "-8%"
       },
       {
         "storage": "1 TB",
@@ -5794,7 +5904,7 @@
       }
     ],
     "rating": 4.9,
-    "sold": "820",
+    "sold": "115",
     "specsSource": [],
     "specsUpdatedAt": "2026-12-21",
     "canonicalKey": "oppo-oppo-find-x10-pro-max-5g-vn",
@@ -5803,7 +5913,8 @@
     "releaseDate": "2026-10",
     "isNew2026": true,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "priceSource": "Thế Giới Di Động"
   },
   {
     "id": "oppo-find-x10",
@@ -5819,14 +5930,14 @@
     "variants": [
       {
         "storage": "256 GB",
-        "price": 34990000,
-        "oldPrice": 37990000,
-        "discount": "-8%"
+        "price": 31290000,
+        "discount": ""
       },
       {
         "storage": "512 GB",
-        "price": 39990000,
-        "discount": ""
+        "price": 36190000,
+        "discount": "-9%",
+        "oldPrice": 39990000
       }
     ],
     "specs": {
@@ -5892,8 +6003,8 @@
         "hex": "#F0B48F"
       }
     ],
-    "rating": 4.9,
-    "sold": "1,5k",
+    "rating": 5,
+    "sold": "436",
     "specsSource": [],
     "specsUpdatedAt": "2026-12-21",
     "canonicalKey": "oppo-oppo-find-x10-5g-vn",
@@ -5902,7 +6013,8 @@
     "releaseDate": "2026-10",
     "isNew2026": true,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "priceSource": "Thế Giới Di Động"
   },
   {
     "id": "oppo-find-x9-ultra",
@@ -5918,9 +6030,9 @@
     "variants": [
       {
         "storage": "512 GB",
-        "price": 37990000,
-        "oldPrice": 41990000,
-        "discount": "-10%"
+        "price": 39990000,
+        "oldPrice": 49990000,
+        "discount": "-20%"
       },
       {
         "storage": "1 TB",
@@ -5999,7 +6111,10 @@
     "releaseDate": "2026-04",
     "isNew2026": true,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "sold": "489",
+    "rating": 4.9,
+    "priceSource": "Thế Giới Di Động"
   },
   {
     "id": "oppo-find-x9s",
@@ -6015,14 +6130,15 @@
     "variants": [
       {
         "storage": "256 GB",
-        "price": 24990000,
-        "oldPrice": 27990000,
-        "discount": "-11%"
+        "price": 26390000,
+        "oldPrice": 29990000,
+        "discount": "-12%"
       },
       {
         "storage": "512 GB",
-        "price": 27990000,
-        "discount": ""
+        "price": 28490000,
+        "discount": "-10%",
+        "oldPrice": 31990000
       }
     ],
     "specs": {
@@ -6096,7 +6212,10 @@
     "releaseDate": "2026-04",
     "isNew2026": true,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "sold": "11,5k",
+    "rating": 4.9,
+    "priceSource": "Thế Giới Di Động"
   },
   {
     "id": "oppo-reno16-pro-5g",
@@ -6112,9 +6231,9 @@
     "variants": [
       {
         "storage": "256 GB",
-        "price": 22390000,
-        "oldPrice": 24990000,
-        "discount": "-10%"
+        "price": 22870000,
+        "oldPrice": 25990000,
+        "discount": "-12%"
       },
       {
         "storage": "512 GB",
@@ -6193,7 +6312,10 @@
     "releaseDate": "2026-06",
     "isNew2026": true,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "sold": "2k",
+    "rating": 4.9,
+    "priceSource": "Thế Giới Di Động"
   },
   {
     "id": "oppo-reno16-5g",
@@ -6209,9 +6331,9 @@
     "variants": [
       {
         "storage": "256 GB",
-        "price": 15950000,
+        "price": 18610000,
         "oldPrice": 18990000,
-        "discount": "-16%"
+        "discount": "-2%"
       },
       {
         "storage": "512 GB",
@@ -6286,7 +6408,10 @@
     "releaseDate": "2026-06",
     "isNew2026": true,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "sold": "13,6k",
+    "rating": 4.9,
+    "priceSource": "Thế Giới Di Động"
   },
   {
     "id": "oppo-reno16-f-5g",
@@ -6394,14 +6519,15 @@
     "variants": [
       {
         "storage": "256 GB",
-        "price": 18990000,
-        "oldPrice": 20990000,
-        "discount": "-10%"
+        "price": 17170000,
+        "oldPrice": 18990000,
+        "discount": "-9%"
       },
       {
         "storage": "512 GB",
-        "price": 20990000,
-        "discount": ""
+        "price": 18590000,
+        "discount": "-7%",
+        "oldPrice": 19990000
       }
     ],
     "specs": {
@@ -6475,7 +6601,10 @@
     "releaseDate": "2025-11",
     "isNew2026": false,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "sold": "20,9k",
+    "rating": 4.9,
+    "priceSource": "Thế Giới Di Động"
   },
   {
     "id": "oppo-reno15-5g",
@@ -6491,9 +6620,9 @@
     "variants": [
       {
         "storage": "256 GB",
-        "price": 14990000,
-        "oldPrice": 16490000,
-        "discount": "-9%"
+        "price": 14380000,
+        "oldPrice": 15990000,
+        "discount": "-10%"
       },
       {
         "storage": "512 GB",
@@ -6574,7 +6703,10 @@
     "releaseDate": "2025-11",
     "isNew2026": false,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "sold": "30,5k",
+    "rating": 4.9,
+    "priceSource": "Thế Giới Di Động"
   },
   {
     "id": "oppo-reno13-5g",
@@ -6691,8 +6823,9 @@
       },
       {
         "storage": "256 GB",
-        "price": 14490000,
-        "discount": ""
+        "price": 13200000,
+        "discount": "-8%",
+        "oldPrice": 14490000
       }
     ],
     "specs": {
@@ -6766,7 +6899,10 @@
     "releaseDate": "2026-02",
     "isNew2026": true,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "sold": "20,5k",
+    "rating": 5,
+    "priceSource": "Thế Giới Di Động"
   },
   {
     "id": "oppo-a6-pro-5g",
@@ -6782,9 +6918,9 @@
     "variants": [
       {
         "storage": "256 GB",
-        "price": 9990000,
+        "price": 9780000,
         "oldPrice": 10990000,
-        "discount": "-9%"
+        "discount": "-11%"
       }
     ],
     "specs": {
@@ -6858,7 +6994,10 @@
     "releaseDate": "2026-02",
     "isNew2026": true,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "sold": "43,2k",
+    "rating": 4.9,
+    "priceSource": "Thế Giới Di Động"
   },
   {
     "id": "oppo-a6-pro-4g",
@@ -6955,7 +7094,9 @@
     "releaseDate": "2026-02",
     "isNew2026": true,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "sold": "118,8k",
+    "rating": 4.9
   },
   {
     "id": "oppo-a6",
@@ -6971,14 +7112,15 @@
     "variants": [
       {
         "storage": "128 GB",
-        "price": 8990000,
+        "price": 8790000,
         "oldPrice": 9990000,
-        "discount": "-10%"
+        "discount": "-12%"
       },
       {
         "storage": "256 GB",
-        "price": 9690000,
-        "discount": ""
+        "price": 11250000,
+        "discount": "-6%",
+        "oldPrice": 11990000
       }
     ],
     "specs": {
@@ -7048,7 +7190,10 @@
     "releaseDate": "2026-02",
     "isNew2026": true,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "sold": "55,6k",
+    "rating": 4.9,
+    "priceSource": "Thế Giới Di Động"
   },
   {
     "id": "oppo-a6t-pro",
@@ -7064,8 +7209,9 @@
     "variants": [
       {
         "storage": "128 GB",
-        "price": 10990000,
-        "discount": ""
+        "price": 10770000,
+        "discount": "-2%",
+        "oldPrice": 10990000
       }
     ],
     "specs": {
@@ -7135,7 +7281,10 @@
     "releaseDate": "2026-02",
     "isNew2026": true,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "sold": "2,3k",
+    "rating": 4.9,
+    "priceSource": "Thế Giới Di Động"
   },
   {
     "id": "oppo-a6t",
@@ -7223,7 +7372,9 @@
     "releaseDate": "2026-02",
     "isNew2026": true,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "sold": "3,8k",
+    "rating": 4.9
   },
   {
     "id": "oppo-a6c",
@@ -7239,14 +7390,15 @@
     "variants": [
       {
         "storage": "64 GB",
-        "price": 4690000,
-        "oldPrice": 4990000,
-        "discount": "-6%"
+        "price": 4970000,
+        "oldPrice": 5690000,
+        "discount": "-12%"
       },
       {
         "storage": "128 GB",
-        "price": 5290000,
-        "discount": ""
+        "price": 6340000,
+        "discount": "-11%",
+        "oldPrice": 7090000
       }
     ],
     "specs": {
@@ -7316,7 +7468,10 @@
     "releaseDate": "2026-02",
     "isNew2026": true,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "sold": "69,7k",
+    "rating": 4.9,
+    "priceSource": "Thế Giới Di Động"
   },
   {
     "id": "oppo-a6x",
@@ -7332,14 +7487,15 @@
     "variants": [
       {
         "storage": "128 GB",
-        "price": 7490000,
+        "price": 7330000,
         "oldPrice": 7990000,
-        "discount": "-6%"
+        "discount": "-8%"
       },
       {
         "storage": "256 GB",
-        "price": 8290000,
-        "discount": ""
+        "price": 8410000,
+        "discount": "-6%",
+        "oldPrice": 8990000
       }
     ],
     "specs": {
@@ -7409,7 +7565,10 @@
     "releaseDate": "2026-02",
     "isNew2026": true,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "sold": "204,8k",
+    "rating": 4.9,
+    "priceSource": "Thế Giới Di Động"
   },
   {
     "id": "vivo-x500-pro-max",
@@ -7423,13 +7582,13 @@
       "Camera ZEISS 50 MP + Tele APO 200 MP"
     ],
     "rating": 5,
-    "sold": "640",
+    "sold": "49",
     "variants": [
       {
         "storage": "512 GB",
-        "price": 43990000,
+        "price": 42990000,
         "oldPrice": 49990000,
-        "discount": "-12%"
+        "discount": "-14%"
       },
       {
         "storage": "1 TB",
@@ -7512,7 +7671,8 @@
     "releaseDate": "2026-10",
     "isNew2026": true,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "priceSource": "Thế Giới Di Động"
   },
   {
     "id": "vivo-x500",
@@ -7526,13 +7686,13 @@
       "Camera ZEISS 50 MP OIS + Tele 50 MP"
     ],
     "rating": 5,
-    "sold": "890",
+    "sold": "39",
     "variants": [
       {
         "storage": "256 GB",
-        "price": 30990000,
+        "price": 30290000,
         "oldPrice": 34990000,
-        "discount": "-11%"
+        "discount": "-13%"
       },
       {
         "storage": "512 GB",
@@ -7611,7 +7771,8 @@
     "releaseDate": "2026-10",
     "isNew2026": true,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "priceSource": "Thế Giới Di Động"
   },
   {
     "id": "vivo-x300-ultra",
@@ -7627,9 +7788,9 @@
     "variants": [
       {
         "storage": "512 GB",
-        "price": 37990000,
+        "price": 36990000,
         "oldPrice": 49990000,
-        "discount": "-24%"
+        "discount": "-26%"
       },
       {
         "storage": "1 TB",
@@ -7704,7 +7865,10 @@
     "releaseDate": "2026-04",
     "isNew2026": true,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "sold": "519",
+    "rating": 4.9,
+    "priceSource": "Thế Giới Di Động"
   },
   {
     "id": "vivo-x300-pro-5g",
@@ -7911,13 +8075,13 @@
     "variants": [
       {
         "storage": "128 GB",
-        "price": 17090000,
+        "price": 16710000,
         "oldPrice": 18990000,
-        "discount": "-10%"
+        "discount": "-12%"
       },
       {
         "storage": "256 GB",
-        "price": 18490000,
+        "price": 19350000,
         "discount": ""
       }
     ],
@@ -7992,7 +8156,10 @@
     "releaseDate": "2026-08",
     "isNew2026": true,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "sold": "690",
+    "rating": 5,
+    "priceSource": "Thế Giới Di Động"
   },
   {
     "id": "vivo-v80-lite-5g",
@@ -8014,8 +8181,9 @@
       },
       {
         "storage": "256 GB",
-        "price": 12990000,
-        "discount": ""
+        "price": 13490000,
+        "discount": "-10%",
+        "oldPrice": 14990000
       }
     ],
     "specs": {
@@ -8085,7 +8253,10 @@
     "releaseDate": "2026-08",
     "isNew2026": true,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "sold": "22,3k",
+    "rating": 4.9,
+    "priceSource": "Thế Giới Di Động"
   },
   {
     "id": "vivo-v70-5g",
@@ -8101,9 +8272,9 @@
     "variants": [
       {
         "storage": "256 GB",
-        "price": 17290000,
+        "price": 15040000,
         "oldPrice": 17990000,
-        "discount": "-4%"
+        "discount": "-16%"
       },
       {
         "storage": "512 GB",
@@ -8178,7 +8349,10 @@
     "releaseDate": "2026-02",
     "isNew2026": true,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "sold": "5,5k",
+    "rating": 5,
+    "priceSource": "Thế Giới Di Động"
   },
   {
     "id": "vivo-v70-fe-5g",
@@ -8194,9 +8368,9 @@
     "variants": [
       {
         "storage": "256 GB",
-        "price": 13490000,
+        "price": 11640000,
         "oldPrice": 13990000,
-        "discount": "-4%"
+        "discount": "-16%"
       }
     ],
     "specs": {
@@ -8266,7 +8440,10 @@
     "releaseDate": "2026-02",
     "isNew2026": true,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "sold": "17,6k",
+    "rating": 4.9,
+    "priceSource": "Thế Giới Di Động"
   },
   {
     "id": "vivo-v60-5g",
@@ -8282,14 +8459,15 @@
     "variants": [
       {
         "storage": "256 GB",
-        "price": 14690000,
+        "price": 11690000,
         "oldPrice": 15990000,
-        "discount": "-8%"
+        "discount": "-26%"
       },
       {
         "storage": "512 GB",
-        "price": 16490000,
-        "discount": ""
+        "price": 14390000,
+        "discount": "-15%",
+        "oldPrice": 16990000
       }
     ],
     "specs": {
@@ -8361,7 +8539,10 @@
     "releaseDate": "2025-08",
     "isNew2026": false,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "sold": "7,2k",
+    "rating": 4.9,
+    "priceSource": "Thế Giới Di Động"
   },
   {
     "id": "vivo-v60-lite-5g",
@@ -8377,14 +8558,15 @@
     "variants": [
       {
         "storage": "256 GB",
-        "price": 9740000,
+        "price": 7770000,
         "oldPrice": 10490000,
-        "discount": "-7%"
+        "discount": "-25%"
       },
       {
         "storage": "512 GB",
-        "price": 10990000,
-        "discount": ""
+        "price": 11190000,
+        "discount": "-14%",
+        "oldPrice": 12990000
       }
     ],
     "specs": {
@@ -8456,7 +8638,10 @@
     "releaseDate": "2025-08",
     "isNew2026": false,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "sold": "43,7k",
+    "rating": 4.9,
+    "priceSource": "Thế Giới Di Động"
   },
   {
     "id": "vivo-y39-5g",
@@ -8472,9 +8657,9 @@
     "variants": [
       {
         "storage": "128 GB",
-        "price": 6860000,
+        "price": 5790000,
         "oldPrice": 7360000,
-        "discount": "-7%"
+        "discount": "-21%"
       },
       {
         "storage": "256 GB",
@@ -8551,7 +8736,10 @@
     "releaseDate": "2025-03",
     "isNew2026": false,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "sold": "37,3k",
+    "rating": 4.9,
+    "priceSource": "Thế Giới Di Động"
   },
   {
     "id": "vivo-y32-5g",
@@ -8567,9 +8755,9 @@
     "variants": [
       {
         "storage": "128 GB",
-        "price": 7100000,
-        "oldPrice": 7690000,
-        "discount": "-8%"
+        "price": 9290000,
+        "oldPrice": 9990000,
+        "discount": "-7%"
       }
     ],
     "specs": {
@@ -8639,7 +8827,10 @@
     "releaseDate": "2026-02",
     "isNew2026": true,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "sold": "101",
+    "rating": 5,
+    "priceSource": "Thế Giới Di Động"
   },
   {
     "id": "vivo-y32",
@@ -8727,7 +8918,9 @@
     "releaseDate": "2026-02",
     "isNew2026": true,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "sold": "112",
+    "rating": 5
   },
   {
     "id": "vivo-y11d",
@@ -8743,9 +8936,9 @@
     "variants": [
       {
         "storage": "128 GB",
-        "price": 7190000,
+        "price": 7030000,
         "oldPrice": 7990000,
-        "discount": "-10%"
+        "discount": "-12%"
       }
     ],
     "specs": {
@@ -8815,7 +9008,10 @@
     "releaseDate": "2026-02",
     "isNew2026": true,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "sold": "25,2k",
+    "rating": 5,
+    "priceSource": "Thế Giới Di Động"
   },
   {
     "id": "vivo-y05",
@@ -8831,13 +9027,15 @@
     "variants": [
       {
         "storage": "64 GB",
-        "price": 4990000,
-        "discount": ""
+        "price": 4690000,
+        "discount": "-6%",
+        "oldPrice": 4990000
       },
       {
         "storage": "128 GB",
-        "price": 5490000,
-        "discount": ""
+        "price": 5470000,
+        "discount": "-9%",
+        "oldPrice": 5990000
       }
     ],
     "specs": {
@@ -8909,7 +9107,10 @@
     "releaseDate": "2026-02",
     "isNew2026": true,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "sold": "105,1k",
+    "rating": 4.9,
+    "priceSource": "Thế Giới Di Động"
   },
   {
     "id": "vivo-y05e",
@@ -8997,7 +9198,10 @@
     "releaseDate": "2026-02",
     "isNew2026": true,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "sold": "9,4k",
+    "rating": 5,
+    "priceSource": "Thế Giới Di Động"
   },
   {
     "id": "google-pixel-11-pro-fold",
@@ -14824,12 +15028,13 @@
     ],
     "note": "Nguyên Seal",
     "rating": 4.9,
-    "sold": "920",
+    "sold": "2k",
     "variants": [
       {
         "storage": "256 GB",
-        "price": 9390000,
-        "discount": ""
+        "price": 10340000,
+        "discount": "-31%",
+        "oldPrice": 14990000
       }
     ],
     "specs": {
@@ -14898,7 +15103,8 @@
     "releaseDate": "2025-05",
     "isNew2026": false,
     "variantType": "cn_domestic",
-    "variantLabel": "Nội địa"
+    "variantLabel": "Nội địa",
+    "priceSource": "Thế Giới Di Động"
   },
   {
     "id": "realme-15-5g",
@@ -16438,13 +16644,14 @@
       "Nguồn giá: Thế Giới Di Động"
     ],
     "priceSource": "Thế Giới Di Động",
-    "rating": null,
-    "sold": null,
+    "rating": 4.9,
+    "sold": "57",
     "variants": [
       {
         "storage": "12GB/512GB",
         "price": 22940000,
-        "discount": ""
+        "discount": "-16%",
+        "oldPrice": 27490000
       }
     ],
     "specs": {
@@ -16526,14 +16733,15 @@
       "Phiên bản 12/256 GB",
       "Nguồn giá: Viettablet"
     ],
-    "priceSource": "Viettablet",
-    "rating": null,
-    "sold": null,
+    "priceSource": "Thế Giới Di Động",
+    "rating": 4.9,
+    "sold": "357",
     "variants": [
       {
         "storage": "12GB/256GB",
-        "price": 15199000,
-        "discount": ""
+        "price": 21470000,
+        "discount": "-17%",
+        "oldPrice": 25990000
       }
     ],
     "specs": {
@@ -16790,14 +16998,15 @@
       "Phiên bản 8/256 GB",
       "Nguồn giá: Điện máy XANH"
     ],
-    "priceSource": "Điện máy XANH",
-    "rating": null,
-    "sold": null,
+    "priceSource": "Thế Giới Di Động",
+    "rating": 4.9,
+    "sold": "9,1k",
     "variants": [
       {
         "storage": "8GB/256GB",
         "price": 8990000,
-        "discount": ""
+        "discount": "-18%",
+        "oldPrice": 10990000
       }
     ],
     "specs": {
@@ -16879,19 +17088,20 @@
       "Phiên bản 6/128 GB",
       "Lưu ý: hơi nóng khi chơi game lâu"
     ],
-    "priceSource": "Hoàng Hà Mobile",
+    "priceSource": "Thế Giới Di Động",
     "verifiedNote": {
       "vi": "Lưu ý thực tế: máy có thể hơi nóng khi chơi game liên tục trong thời gian dài.",
       "en": "Verified note: may run warm during extended gaming sessions.",
       "zh": "实测提示：长时间连续游戏时可能略微发热。"
     },
-    "rating": null,
-    "sold": null,
+    "rating": 4.9,
+    "sold": "294",
     "variants": [
       {
         "storage": "6GB/128GB",
         "price": 8590000,
-        "discount": ""
+        "discount": "-18%",
+        "oldPrice": 10490000
       }
     ],
     "specs": {
@@ -17151,13 +17361,14 @@
       "Nguồn giá: Thế Giới Di Động"
     ],
     "priceSource": "Thế Giới Di Động",
-    "rating": null,
-    "sold": null,
+    "rating": 4.9,
+    "sold": "2,2k",
     "variants": [
       {
         "storage": "12GB/256GB",
         "price": 12350000,
-        "discount": ""
+        "discount": "-6%",
+        "oldPrice": 13250000
       }
     ],
     "specs": {
@@ -18146,13 +18357,14 @@
       "Nguồn giá: Thế Giới Di Động"
     ],
     "priceSource": "Thế Giới Di Động",
-    "rating": null,
-    "sold": null,
+    "rating": 5,
+    "sold": "29",
     "variants": [
       {
         "storage": "6GB/128GB",
         "price": 12990000,
-        "discount": ""
+        "discount": "-21%",
+        "oldPrice": 16490000
       },
       {
         "storage": "6GB/256GB",
@@ -18326,14 +18538,15 @@
       "6.79 inch AMOLED 120 Hz, 6000 nits",
       "Snapdragon 6 Gen 4, pin 8300 mAh"
     ],
-    "priceSource": "Viettel Store",
-    "rating": null,
-    "sold": null,
+    "priceSource": "Thế Giới Di Động",
+    "rating": 4.9,
+    "sold": "15,4k",
     "variants": [
       {
         "storage": "12GB/256GB",
-        "price": 12490000,
-        "discount": ""
+        "price": 11490000,
+        "discount": "-14%",
+        "oldPrice": 13490000
       }
     ],
     "specs": {
@@ -18415,14 +18628,15 @@
       "Phiên bản 8/128 GB",
       "Nguồn giá: Viettel Store"
     ],
-    "priceSource": "Viettel Store",
-    "rating": null,
-    "sold": null,
+    "priceSource": "Thế Giới Di Động",
+    "rating": 4.9,
+    "sold": "6,3k",
     "variants": [
       {
         "storage": "8GB/128GB",
-        "price": 6640000,
-        "discount": ""
+        "price": 6540000,
+        "discount": "-19%",
+        "oldPrice": 8090000
       }
     ],
     "specs": {
@@ -18502,14 +18716,15 @@
       "Phiên bản 5G màu Vàng Gold",
       "Hỗ trợ kết nối 5G"
     ],
-    "priceSource": "",
-    "rating": null,
-    "sold": null,
+    "priceSource": "Thế Giới Di Động",
+    "rating": 4.9,
+    "sold": "9,2k",
     "variants": [
       {
         "storage": "5G",
-        "price": "đang cập nhật!",
-        "discount": ""
+        "price": 6290000,
+        "discount": "-21%",
+        "oldPrice": 7990000
       }
     ],
     "specs": {
@@ -18589,14 +18804,15 @@
       "Phiên bản 8/128 GB",
       "Nguồn giá: Viettel Store / Phong Vũ"
     ],
-    "priceSource": "Viettel Store / Phong Vũ",
-    "rating": null,
-    "sold": null,
+    "priceSource": "Thế Giới Di Động",
+    "rating": 4.9,
+    "sold": "8,3k",
     "variants": [
       {
         "storage": "8GB/128GB",
         "price": 5990000,
-        "discount": ""
+        "discount": "-14%",
+        "oldPrice": 6990000
       }
     ],
     "specs": {
@@ -18676,14 +18892,15 @@
       "Phiên bản 4/256 GB",
       "Nguồn giá: CellphoneS"
     ],
-    "priceSource": "CellphoneS",
-    "rating": null,
-    "sold": null,
+    "priceSource": "Thế Giới Di Động",
+    "rating": 5,
+    "sold": "12",
     "variants": [
       {
         "storage": "4GB/256GB",
         "price": 5490000,
-        "discount": ""
+        "discount": "-21%",
+        "oldPrice": 6990000
       }
     ],
     "specs": {
@@ -18764,8 +18981,8 @@
       "Nguồn giá: Fone Smart"
     ],
     "priceSource": "Fone Smart",
-    "rating": null,
-    "sold": null,
+    "rating": 4.9,
+    "sold": "29,7k",
     "variants": [
       {
         "storage": "6GB/128GB",
@@ -18850,14 +19067,15 @@
       "Phiên bản 4/64 GB",
       "Nguồn giá: FPT Shop"
     ],
-    "priceSource": "FPT Shop",
-    "rating": null,
-    "sold": null,
+    "priceSource": "Thế Giới Di Động",
+    "rating": 4.9,
+    "sold": "14,1k",
     "variants": [
       {
         "storage": "4GB/64GB",
         "price": 3490000,
-        "discount": ""
+        "discount": "-5%",
+        "oldPrice": 3690000
       }
     ],
     "specs": {
@@ -18937,14 +19155,15 @@
       "Phiên bản 3/64 GB",
       "Nguồn giá: Viettel Store"
     ],
-    "priceSource": "Viettel Store",
-    "rating": null,
-    "sold": null,
+    "priceSource": "Thế Giới Di Động",
+    "rating": 4.9,
+    "sold": "23,7k",
     "variants": [
       {
         "storage": "3GB/64GB",
-        "price": 3190000,
-        "discount": ""
+        "price": 2990000,
+        "discount": "-23%",
+        "oldPrice": 3890000
       }
     ],
     "specs": {
@@ -19115,7 +19334,8 @@
       {
         "storage": "256 GB",
         "price": 7310000,
-        "discount": ""
+        "discount": "-18%",
+        "oldPrice": 8990000
       }
     ],
     "specs": {
@@ -19178,7 +19398,7 @@
       }
     ],
     "rating": 4.9,
-    "sold": "",
+    "sold": "7,3k",
     "specsSource": [
       "TGDĐ"
     ],
@@ -19189,7 +19409,8 @@
     "releaseDate": "2025-11",
     "isNew2026": false,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "priceSource": "Thế Giới Di Động"
   },
   {
     "id": "motorola-edge-70-fusion",
@@ -19206,12 +19427,14 @@
       {
         "storage": "128 GB",
         "price": 10510000,
-        "discount": ""
+        "discount": "-12%",
+        "oldPrice": 11990000
       },
       {
         "storage": "256 GB",
         "price": 11470000,
-        "discount": ""
+        "discount": "-12%",
+        "oldPrice": 12990000
       }
     ],
     "specs": {
@@ -19278,7 +19501,7 @@
       }
     ],
     "rating": 4.9,
-    "sold": "",
+    "sold": "1k",
     "specsSource": [
       "TGDĐ"
     ],
@@ -19289,7 +19512,8 @@
     "releaseDate": "2026-06",
     "isNew2026": true,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "priceSource": "Thế Giới Di Động"
   },
   {
     "id": "motorola-edge-70",
@@ -19305,8 +19529,9 @@
     "variants": [
       {
         "storage": "256 GB",
-        "price": 11510000,
-        "discount": ""
+        "price": 11990000,
+        "discount": "-14%",
+        "oldPrice": 13990000
       }
     ],
     "specs": {
@@ -19373,7 +19598,7 @@
       }
     ],
     "rating": 4.9,
-    "sold": "",
+    "sold": "2,4k",
     "specsSource": [
       "TGDĐ"
     ],
@@ -19384,7 +19609,8 @@
     "releaseDate": "2026-03",
     "isNew2026": true,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "priceSource": "Thế Giới Di Động"
   },
   {
     "id": "motorola-g06-power",
@@ -19401,12 +19627,14 @@
       {
         "storage": "64 GB",
         "price": 3670000,
-        "discount": ""
+        "discount": "-8%",
+        "oldPrice": 3990000
       },
       {
         "storage": "128 GB",
         "price": 4000000,
-        "discount": ""
+        "discount": "-10%",
+        "oldPrice": 4490000
       }
     ],
     "specs": {
@@ -19469,7 +19697,7 @@
       }
     ],
     "rating": 4.9,
-    "sold": "",
+    "sold": "45,9k",
     "specsSource": [
       "TGDĐ"
     ],
@@ -19480,7 +19708,8 @@
     "releaseDate": "2025-11",
     "isNew2026": false,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "priceSource": "Thế Giới Di Động"
   },
   {
     "id": "motorola-moto-g35-5g",
@@ -19497,7 +19726,8 @@
       {
         "storage": "128 GB",
         "price": 4000000,
-        "discount": ""
+        "discount": "-8%",
+        "oldPrice": 4390000
       }
     ],
     "specs": {
@@ -19560,7 +19790,7 @@
       }
     ],
     "rating": 4.9,
-    "sold": "",
+    "sold": "11k",
     "specsSource": [
       "TGDĐ"
     ],
@@ -19571,7 +19801,8 @@
     "releaseDate": "2025-11",
     "isNew2026": false,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "priceSource": "Thế Giới Di Động"
   },
   {
     "id": "motorola-g37",
@@ -19587,13 +19818,15 @@
     "variants": [
       {
         "storage": "64 GB",
-        "price": 0,
-        "discount": ""
+        "price": 4130000,
+        "discount": "-20%",
+        "oldPrice": 5190000
       },
       {
         "storage": "128 GB",
         "price": 4620000,
-        "discount": ""
+        "discount": "-15%",
+        "oldPrice": 5490000
       }
     ],
     "specs": {
@@ -19659,8 +19892,8 @@
         "hex": "#2563EB"
       }
     ],
-    "rating": 5,
-    "sold": "",
+    "rating": 4.9,
+    "sold": "5k",
     "specsSource": [
       "TGDĐ"
     ],
@@ -19671,7 +19904,8 @@
     "releaseDate": "2026-07",
     "isNew2026": true,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "priceSource": "Thế Giới Di Động"
   },
   {
     "id": "motorola-g57-power-5g",
@@ -19687,8 +19921,9 @@
     "variants": [
       {
         "storage": "128 GB",
-        "price": 6580000,
-        "discount": ""
+        "price": 6440000,
+        "discount": "-7%",
+        "oldPrice": 6990000
       }
     ],
     "specs": {
@@ -19755,7 +19990,7 @@
       }
     ],
     "rating": 4.9,
-    "sold": "",
+    "sold": "3,2k",
     "specsSource": [
       "TGDĐ"
     ],
@@ -19766,7 +20001,8 @@
     "releaseDate": "2026-03",
     "isNew2026": true,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "priceSource": "Thế Giới Di Động"
   },
   {
     "id": "motorola-moto-g86-5g",
@@ -19782,8 +20018,9 @@
     "variants": [
       {
         "storage": "128 GB",
-        "price": 6270000,
-        "discount": ""
+        "price": 5920000,
+        "discount": "-16%",
+        "oldPrice": 7090000
       }
     ],
     "specs": {
@@ -19846,7 +20083,7 @@
       }
     ],
     "rating": 4.9,
-    "sold": "",
+    "sold": "12,3k",
     "specsSource": [
       "TGDĐ"
     ],
@@ -19857,7 +20094,8 @@
     "releaseDate": "2025-11",
     "isNew2026": false,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "priceSource": "Thế Giới Di Động"
   },
   {
     "id": "motorola-razr-60",
@@ -19874,7 +20112,8 @@
       {
         "storage": "256 GB",
         "price": 16990000,
-        "discount": ""
+        "discount": "-15%",
+        "oldPrice": 19990000
       }
     ],
     "specs": {
@@ -19936,8 +20175,8 @@
         "hex": "#F3EDE0"
       }
     ],
-    "rating": 5,
-    "sold": "",
+    "rating": 4.9,
+    "sold": "1,2k",
     "specsSource": [
       "TGDĐ"
     ],
@@ -19948,7 +20187,8 @@
     "releaseDate": "2025-11",
     "isNew2026": false,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "priceSource": "Thế Giới Di Động"
   },
   {
     "id": "motorola-razr-fold",
@@ -19965,7 +20205,8 @@
       {
         "storage": "256 GB",
         "price": 35990000,
-        "discount": ""
+        "discount": "-28%",
+        "oldPrice": 49990000
       }
     ],
     "specs": {
@@ -20028,7 +20269,7 @@
       }
     ],
     "rating": 5,
-    "sold": "",
+    "sold": "48",
     "specsSource": [
       "TGDĐ"
     ],
@@ -20039,7 +20280,8 @@
     "releaseDate": "2026-08",
     "isNew2026": true,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "priceSource": "Thế Giới Di Động"
   },
   {
     "id": "motorola-signature",
@@ -20055,8 +20297,9 @@
     "variants": [
       {
         "storage": "256 GB",
-        "price": 20070000,
-        "discount": ""
+        "price": 20490000,
+        "discount": "-10%",
+        "oldPrice": 22990000
       }
     ],
     "specs": {
@@ -20119,7 +20362,7 @@
       }
     ],
     "rating": 4.9,
-    "sold": "",
+    "sold": "959",
     "specsSource": [
       "TGDĐ"
     ],
@@ -20130,7 +20373,8 @@
     "releaseDate": "2026-03",
     "isNew2026": true,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "priceSource": "Thế Giới Di Động"
   },
   {
     "id": "xperia-1-viii",
