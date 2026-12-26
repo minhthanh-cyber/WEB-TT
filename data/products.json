@@ -1,5 +1,98 @@
 [
   {
+    "id": "redmagic-12-pro-5g-16gb",
+    "name": "REDMAGIC 12 Pro 5G 16GB",
+    "brand": "REDMAGIC",
+    "series": "REDMAGIC 12 Series",
+    "badge": "Mới 2026",
+    "image": "assets/images/phones/redmagic/redmagic-12-pro.webp",
+    "highlights": [
+      "6.85 inch AMOLED BOE X11 1.5K 185 Hz • 5000 nits",
+      "Snapdragon 8 Elite Extreme Gen 6 • Pin 8400 mAh, sạc 80 W"
+    ],
+    "variants": [
+      {
+        "storage": "16 GB / 512 GB",
+        "price": 29490000,
+        "oldPrice": null,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "config": {
+        "os": "REDMAGIC OS 12 (nền tảng Android 17)",
+        "chipset": "Snapdragon 8 Elite Extreme Gen 6 (2 nm)",
+        "cpu": "Oryon 2+6 nhân tối đa 5 GHz (kèm chip chuyên dụng RedCore R5 & G1)",
+        "gpu": "Qualcomm Adreno",
+        "ram": "16 GB",
+        "storage": "512 GB",
+        "availableStorage": "đang cập nhật!",
+        "externalMemory": "Không hỗ trợ"
+      },
+      "cameraDisplay": {
+        "screenSize": "6.85 inch",
+        "displayTech": "AMOLED BOE X11, 100% DCI-P3, Delta E < 1, HDR10, HLG, chứng nhận SGS, tần số quét 185 Hz (lấy mẫu cảm ứng trung bình 500 Hz, tức thời 5.000 Hz), độ sáng 1.900 nits toàn màn hình / 5.000 nits cục bộ",
+        "resolution": "2688 × 1216 pixels (1.5K)",
+        "glassProtection": "Corning Gorilla Glass GG7i",
+        "rearCamera": "Chính 50 MP (OV50J, f/1.89, OIS)\nGóc siêu rộng 50 MP (OV50D40, f/2.2)",
+        "rearVideo": "đang cập nhật!",
+        "frontCamera": "16 MP (OV16A, f/2.0, ẩn dưới màn hình thế hệ thứ 9)",
+        "frontVideo": "đang cập nhật!"
+      },
+      "battery": {
+        "capacity": "8.400 mAh",
+        "chargingPort": "USB-C 3.2 Gen 2 (hỗ trợ xuất hình DisplayPort)",
+        "chargingTech": "Có dây: tối đa 80 W\nKhông dây: tối đa 80 W\nSạc ngược có dây & không dây, công nghệ tách sạc Charge Separation"
+      },
+      "features": {
+        "sensors": "đang cập nhật!",
+        "security": "Vân tay siêu âm 3D dưới màn hình, nhận diện khuôn mặt",
+        "waterDust": "IP68, IP69 (quạt tản nhiệt đạt chuẩn IPX8)",
+        "audio": "Loa kép 1115E Dolby Atmos",
+        "special": "Hệ thống tản nhiệt AquaCore Cooling System 3.0 (tuần hoàn chất lỏng kép, kim loại lỏng 4.0, quạt Turbo Fan 25.500 vòng/phút), 2 phím chơi game Shoulder Trigger 520 Hz, phím Magic Key mở Game Space, đèn RGB mặt lưng, động cơ rung tuyến tính trục X 0815"
+      },
+      "connectivity": {
+        "network": "5G",
+        "sim": "2 Nano-SIM (không hỗ trợ eSIM)",
+        "wifi": "Wi-Fi 7",
+        "bluetooth": "Bluetooth 6.0",
+        "gps": "GPS L1 + L5",
+        "other": "NFC, DisplayPort qua USB-C"
+      },
+      "design": {
+        "dimensions": "Dài 163.03 mm - Ngang 75.96 mm - Dày 8.55 mm",
+        "weight": "223 g",
+        "materials": "đang cập nhật!",
+        "releaseDate": "12/2026",
+        "variantNote": "Chính hãng VN"
+      }
+    },
+    "colors": [
+      {
+        "name": "Nightfreeze",
+        "hex": "#1F2937"
+      },
+      {
+        "name": "Subzero",
+        "hex": "#DCE3EA"
+      }
+    ],
+    "rating": null,
+    "sold": "",
+    "specsSource": [
+      "https://fptshop.com.vn/dien-thoai/redmagic-12-pro-16gb"
+    ],
+    "specsUpdatedAt": "2026-12-26",
+    "canonicalKey": "redmagic-redmagic-12-pro-5g-vn",
+    "canonicalSource": "FPT Shop",
+    "releaseYear": 2026,
+    "releaseDate": "2026-12",
+    "isNew2026": true,
+    "variantType": "official_vn",
+    "variantLabel": "Chính hãng",
+    "priceSource": "FPT Shop"
+  },
+  {
     "id": "iphone-18-pro-max",
     "name": "iPhone 18 Pro Max",
     "brand": "iPhone",

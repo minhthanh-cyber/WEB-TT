@@ -5,12 +5,12 @@
 
   var BRAND_ORDER = [
     'Apple', 'Samsung', 'Xiaomi', 'OPPO', 'vivo', 'Realme',
-    'Honor', 'OnePlus', 'Google', 'ROG Phone', 'Motorola', 'Sony'
+    'Honor', 'OnePlus', 'Google', 'ROG Phone', 'Motorola', 'Sony', 'REDMAGIC'
   ];
   var BRAND_SLUGS = {
     Apple: 'apple', Samsung: 'samsung', Xiaomi: 'xiaomi', OPPO: 'oppo',
     vivo: 'vivo', Realme: 'realme', Honor: 'honor', OnePlus: 'oneplus',
-    Google: 'google', 'ROG Phone': 'rog-phone', Motorola: 'motorola', Sony: 'sony'
+    Google: 'google', 'ROG Phone': 'rog-phone', Motorola: 'motorola', Sony: 'sony', REDMAGIC: 'redmagic'
   };
   var BRAND_LOGOS = {
     Apple: 'assets/brands/apple-iphone.png',
@@ -24,7 +24,8 @@
     Google: 'assets/brands/google-pixel.webp',
     'ROG Phone': 'assets/brands/rogphone.jpg',
     Motorola: 'assets/brands/motorola.png',
-    Sony: 'assets/brands/sony.webp'
+    Sony: 'assets/brands/sony.webp',
+    REDMAGIC: 'assets/brands/redmagic.webp'
   };
   var BANNERS = [
     { url: 'assets/images/banner/hero_iphone_18_pro.jpg', badge: 'Mới 2026', title: 'iPhone 18 Pro Series', desc: 'Camera Pro 48 MP, Apple A20 Pro bứt phá' },
@@ -67,6 +68,7 @@
     if (b === 'rog phone' || b === 'rogphone' || b === 'rog' || b === 'asus') return 'ROG Phone';
     if (b === 'motorola' || b === 'moto') return 'Motorola';
     if (b === 'sony' || b === 'xperia') return 'Sony';
+    if (b === 'redmagic' || b === 'red magic' || b === 'nubia redmagic' || b === 'nubia') return 'REDMAGIC';
     return '';
   }
 

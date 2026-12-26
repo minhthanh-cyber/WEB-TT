@@ -120,6 +120,7 @@
     { brand: "ROG Phone", slug: "rog-phone", label: "ROG Phone", logo: "assets/brands/rogphone.jpg" },
     { brand: "Motorola", slug: "motorola", label: "Motorola", logo: "assets/brands/motorola.png" },
     { brand: "Sony", slug: "sony", label: "Sony", logo: "assets/brands/sony.webp" },
+    { brand: "REDMAGIC", slug: "redmagic", label: "REDMAGIC", logo: "assets/brands/redmagic.webp" },
   ];
 
   const TAB_KEYS = ["home", "phones", "news", "search", "menu"];

@@ -88,6 +88,7 @@ const TRANSLATIONS = {
     "brands.realme": "Realme",
   "brands.motorola": "Motorola",
   "brands.sony": "Sony",
+  "brands.redmagic": "REDMAGIC",
     "price.updating": "đang cập nhật!",
     "product.noReviews": "Chưa có đánh giá xác thực",
     "product.priceSource": "Nguồn giá",
@@ -418,6 +419,7 @@ const TRANSLATIONS = {
     "brands.realme": "Realme",
   "brands.motorola": "Motorola",
   "brands.sony": "Sony",
+  "brands.redmagic": "REDMAGIC",
     "price.updating": "Price updating!",
     "product.noReviews": "No verified reviews yet",
     "product.priceSource": "Price source",
@@ -748,6 +750,7 @@ const TRANSLATIONS = {
     "brands.realme": "Realme",
   "brands.motorola": "摩托罗拉",
   "brands.sony": "索尼",
+  "brands.redmagic": "红魔 REDMAGIC",
     "price.updating": "价格更新中！",
     "product.noReviews": "暂无已验证评价",
     "product.priceSource": "价格来源",
@@ -4754,6 +4757,7 @@ const ALLOWED_BRANDS = [
   "ROG Phone",
   "Motorola",
   "Sony",
+  "REDMAGIC",
 ];
 
 // Chuẩn hóa tên hãng (hỗ trợ nhiều biến thể tên gọi)
@@ -4796,6 +4800,7 @@ function normalizeBrand(brand) {
   if (b === "realme") return "Realme";
   if (b === "motorola" || b === "moto") return "Motorola";
   if (b === "sony" || b === "xperia") return "Sony";
+  if (b === "redmagic" || b === "red magic" || b === "nubia redmagic" || b === "nubia") return "REDMAGIC";
   return "";
 }
 
@@ -4812,6 +4817,7 @@ const BRAND_SLUG_MAP = {
   Realme: "realme",
   Motorola: "motorola",
   Sony: "sony",
+  REDMAGIC: "redmagic",
 };
 
 function getBrandSlug(brand) {
@@ -4859,6 +4865,7 @@ const BRAND_LOGO_IMAGES = {
   Realme: "assets/brands/realme.jpg",
   Motorola: "assets/brands/motorola.png",
   Sony: "assets/brands/sony.webp",
+  REDMAGIC: "assets/brands/redmagic.webp",
 };
 
 const BRAND_FALLBACK_SVGS = {
@@ -4875,6 +4882,7 @@ const BRAND_FALLBACK_SVGS = {
   Realme: `<svg class="h-3.5 w-auto max-w-[58px] shrink-0" viewBox="0 0 76 20" fill="none"><text x="38" y="14" text-anchor="middle" fill="currentColor" font-size="10.5" font-weight="800" letter-spacing="0.8">realme</text></svg>`,
   Motorola: `<svg class="h-3.5 w-auto max-w-[64px] shrink-0" viewBox="0 0 88 20" fill="none"><text x="44" y="14" text-anchor="middle" fill="currentColor" font-size="9.5" font-weight="800" letter-spacing="0.8">MOTOROLA</text></svg>`,
   Sony: `<svg class="h-3.5 w-auto max-w-[58px] shrink-0" viewBox="0 0 76 20" fill="none"><text x="38" y="14" text-anchor="middle" fill="currentColor" font-size="11" font-weight="800" letter-spacing="2">SONY</text></svg>`,
+  REDMAGIC: `<svg class="h-3.5 w-auto max-w-[68px] shrink-0" viewBox="0 0 88 20" fill="none"><text x="44" y="14" text-anchor="middle" fill="currentColor" font-size="10" font-weight="800" letter-spacing="0.8">REDMAGIC</text></svg>`,
 };
 
 const BRAND_LOGOS = Object.fromEntries(
@@ -4911,6 +4919,7 @@ function getBrandDisplayName(brand) {
     Realme: "brands.realme",
   Motorola: "brands.motorola",
   Sony: "brands.sony",
+  REDMAGIC: "brands.redmagic",
   }[norm];
   if (translationKey) return t(translationKey);
   return norm || brand;
@@ -4995,6 +5004,7 @@ function getBrandSearchAliases(brand) {
     Realme: ["realme", "gt series", "neo series", "number series", "q & v", "gt8", "gt7", "neo8", "neo7"],
   Motorola: ["motorola", "moto", "edge", "razr", "signature", "g06", "g35", "g37", "g57", "g86", "power", "fusion"],
   Sony: ["sony", "xperia", "xperia 1", "xperia 5", "xperia 10", "xperia x", "compact", "bravia", "exmor", "zeiss"],
+  REDMAGIC: ["redmagic", "red magic", "nubia", "gaming", "12 pro", "redcore", "aquacore"],
   }[normalizedBrand] || [];
 
   return [...new Set(
@@ -5143,6 +5153,7 @@ const SEARCH_QUICK_LINKS = [
   { brand: "Realme", label: { vi: "Realme", en: "Realme", zh: "真我 Realme" } },
   { brand: "Motorola", label: { vi: "Motorola", en: "Motorola", zh: "摩托罗拉" } },
   { brand: "Sony", label: { vi: "Sony", en: "Sony", zh: "索尼 Sony" } },
+  { brand: "REDMAGIC", label: { vi: "REDMAGIC", en: "REDMAGIC", zh: "红魔 REDMAGIC" } },
 ];
 
 function renderSearchSuggestions(query = "") {

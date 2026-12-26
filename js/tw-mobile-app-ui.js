@@ -5,12 +5,12 @@
 
   var BRAND_ORDER = [
     'Apple', 'Samsung', 'Xiaomi', 'OPPO', 'vivo', 'Realme',
-    'Honor', 'OnePlus', 'Google', 'ROG Phone', 'Motorola', 'Sony'
+    'Honor', 'OnePlus', 'Google', 'ROG Phone', 'Motorola', 'Sony', 'REDMAGIC'
   ];
   var BRAND_SLUGS = {
     Apple: 'apple', Samsung: 'samsung', Xiaomi: 'xiaomi', OPPO: 'oppo',
     vivo: 'vivo', Realme: 'realme', Honor: 'honor', OnePlus: 'oneplus',
-    Google: 'google', 'ROG Phone': 'rog-phone', Motorola: 'motorola', Sony: 'sony'
+    Google: 'google', 'ROG Phone': 'rog-phone', Motorola: 'motorola', Sony: 'sony', REDMAGIC: 'redmagic'
   };
   var BRAND_LOGOS = {
     Apple: 'assets/brands/apple-iphone.png', Samsung: 'assets/brands/samsung.png',
@@ -18,7 +18,8 @@
     vivo: 'assets/brands/vivo.png', Realme: 'assets/brands/realme.jpg',
     Honor: 'assets/brands/honor.png', OnePlus: 'assets/brands/one-plus.jpg',
     Google: 'assets/brands/google-pixel.webp', 'ROG Phone': 'assets/brands/rogphone.jpg',
-    Motorola: 'assets/brands/motorola.png', Sony: 'assets/brands/sony.webp'
+    Motorola: 'assets/brands/motorola.png', Sony: 'assets/brands/sony.webp',
+    REDMAGIC: 'assets/brands/redmagic.webp'
   };
 
   var SVG_USER = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.2" r="3.8"/><path d="M4.8 19.5c1.5-3.4 4.2-5 7.2-5s5.7 1.6 7.2 5"/></svg>';
@@ -250,6 +251,7 @@
     if (b === 'rog phone' || b === 'rogphone' || b === 'rog' || b === 'asus') return 'ROG Phone';
     if (b === 'motorola' || b === 'moto') return 'Motorola';
     if (b === 'sony' || b === 'xperia') return 'Sony';
+    if (b === 'redmagic' || b === 'red magic' || b === 'nubia redmagic' || b === 'nubia') return 'REDMAGIC';
     return '';
   }
 

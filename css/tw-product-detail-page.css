@@ -350,6 +350,16 @@ html.tw-pd-active main > #product-detail-view {
   mix-blend-mode: multiply;
 }
 
+.tw-pd-brand-logo .brand-logo-fill:has(img[src*="redmagic.webp"]) {
+  max-width: none;
+  height: 24px;
+}
+
+.tw-pd-brand-logo img[src*="redmagic.webp"] {
+  height: 22px !important;
+  max-width: 120px !important;
+}
+
 .tw-pd-brand-text {
   font-size: 12px;
   font-weight: 700;
