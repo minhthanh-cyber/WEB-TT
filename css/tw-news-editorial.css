@@ -572,62 +572,46 @@ html body #news-section #news-grid .tw-tz-thumb-img {
   margin-bottom: 8px;
 }
 
-/* Hộp nguồn & nút bài gốc */
-.tw-ed-source-box {
-  margin-top: 34px;
-  padding: 18px 20px;
-  border-radius: 16px;
-  background: var(--tw-ed-surface);
-  border: 1px solid var(--tw-ed-border);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.tw-ed-source-text {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--tw-ed-ink);
-}
-
-.tw-ed-source-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.tw-ed-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 40px;
-  padding: 0 16px;
-  border-radius: 999px;
-  font-size: 13.5px;
-  font-weight: 700;
-  text-decoration: none;
+/* Bảng danh sách giải thưởng trong bài viết */
+.tw-ed-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 16px 0 22px;
+  border-radius: 14px;
   border: 1px solid var(--tw-ed-border);
   background: var(--tw-ed-bg);
+}
+
+.tw-ed-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  min-width: 460px;
+}
+
+.tw-ed-table th,
+.tw-ed-table td {
+  padding: 11px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--tw-ed-border);
+  color: var(--tw-ed-body);
+}
+
+.tw-ed-table th {
+  background: var(--tw-ed-surface);
   color: var(--tw-ed-ink);
-  cursor: pointer;
+  font-weight: 700;
+  font-size: 13.5px;
 }
 
-.tw-ed-btn--primary {
-  background: #0071e3;
-  border-color: #0071e3;
-  color: #ffffff;
-}
-
-.tw-ed-btn--primary:hover {
-  background: #0066cc;
+.tw-ed-table tr:last-child td {
+  border-bottom: 0;
 }
 
 /* Bài viết liên quan */
 .tw-ed-related {
-  margin-top: 40px;
-  padding-top: 26px;
+  margin-top: 38px;
+  padding-top: 28px;
   border-top: 1px solid var(--tw-ed-border);
 }
 

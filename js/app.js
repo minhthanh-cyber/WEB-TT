@@ -1195,6 +1195,119 @@ const NEWS_ARTICLES = [
       }
     }
   },
+    {
+    "id": "ios-27-4-beta-1-co-gi-moi",
+    "isLatest": false,
+    "thumbnail": "assets/images/news/tin tức 9/25ccd265f7869fd8a8c56cb27a3491d4.jpg",
+    "introImage": "cover",
+    "date": "18/12/2026",
+    "source": "Tác giả: Nguyễn Tường Vy, Nguồn: TopZone",
+    "category": {
+      "vi": "Apple / iOS",
+      "en": "Apple / iOS",
+      "zh": "Apple / iOS"
+    },
+    "title": {
+      "vi": "iOS 27.4 beta 1 ra mắt chỉ 1 ngày sau iOS 27.3: Safari tìm ảnh, Siri AI thêm giọng biểu cảm",
+      "en": "iOS 27.4 Beta 1 Arrives a Day After iOS 27.3: Visual Search in Safari and Expressive Siri AI Voices",
+      "zh": "iOS 27.4 Beta 1 发布：Safari 支持以图搜图，Siri AI 新增富有表现力的英语语音"
+    },
+    "summary": {
+      "vi": "Apple phát hành iOS 27.4 beta 1 cho nhà phát triển ngày 16/12/2026 (giờ VN) với nút tìm bằng hình ảnh trong Safari, giọng biểu cảm mới cho Siri AI, hình nền Động cho iPhone Duo và Tìm kiếm hoặc Hỏi (Beta).",
+      "en": "iOS 27.4 developer beta 1 introduces visual search right inside Safari's address bar, expressive Siri AI voices for three more English accents, a Dynamic Dunes wallpaper on iPhone Duo, and Search or Ask (Beta).",
+      "zh": "iOS 27.4 开发者测试版带来 Safari 地址栏拍照/图片搜索、Siri AI 新增 3 种英语口音的表现力语音、iPhone Duo 动态壁纸以及 Apple Music / App Store 的智能问答测试。"
+    },
+    "images": {
+      "cover": "assets/images/news/tin tức 9/25ccd265f7869fd8a8c56cb27a3491d4.jpg",
+      "img1": "assets/images/news/tin tức 9/ios-27-4-beta-1-topzone-1-1797401935822-k880nk639330239359579291.jpg",
+      "img2": "assets/images/news/tin tức 9/ios-27-4-beta-1-topzone-2-1797401937558-vyttdz639330239376800424.jpg",
+      "img3": "assets/images/news/tin tức 9/ios-27-4-beta-1-topzone-3-1797401939125-ce6eyi639330239392643658.jpg"
+    },
+    "captions": {
+      "cover": "iOS 27.4 beta 1 ra mắt với nâng cấp Safari tìm bằng hình ảnh và Siri AI.",
+      "img1": "Safari trên iOS 27.4 beta 1 bổ sung nút tìm kiếm bằng hình ảnh ngay trên thanh địa chỉ.",
+      "img2": "Siri AI mở rộng giọng nói biểu cảm và bổ sung thanh chỉnh tốc độ, độ biểu cảm.",
+      "img3": "Truy cập Cài đặt chung > Cập nhật phần mềm để tải bản beta trên iPhone."
+    },
+    "content": {
+      "vi": {
+        "intro": "Chỉ một ngày sau khi iOS 27.3 chính thức ra mắt, Apple đã phát hành iOS 27.4 beta 1 cho nhà phát triển vào ngày 15/12/2026 giờ Mỹ (rạng sáng 16/12/2026 giờ Việt Nam). Số phiên bản nhảy lên 27.4 vì iOS 27.1 từng dành riêng cho iPhone Duo, còn các mẫu iPhone khác đi thẳng từ iOS 27 lên 27.2.",
+        "sections": [
+          {
+            "heading": "1. Những thay đổi đáng chú ý trong iOS 27.4 beta 1",
+            "paragraphs": [
+              "Dù các bản beta tháng 12 thường nhỏ và chủ yếu tinh chỉnh hệ thống, bản iOS 27.4 beta 1 vẫn mang tới bốn điểm mới đáng chú ý:"
+            ],
+            "image": "img1",
+            "bullets": [
+              "Safari tìm bằng hình ảnh: Thêm nút camera ngay trong ô tìm kiếm thông minh hoặc dấu cộng (+) bên trái thanh địa chỉ để chụp ảnh, chọn ảnh hoặc tệp sẵn có rồi tìm bằng Google hay công cụ bạn chọn. Lần đầu mở sẽ hiện hộp thoại Không phải bây giờ / Tiếp tục; ảnh và tệp thêm vào được chia sẻ trực tiếp với Google để tìm nhanh hơn.",
+              "Giọng biểu cảm cho Siri AI: Bổ sung giọng biểu cảm cho tiếng Anh Úc, tiếng Anh Ireland và tiếng Anh Nam Phi (tổng cộng 5 biến thể tiếng Anh cùng giọng Mỹ và Anh trước đó), đi kèm thanh trượt chỉnh tốc độ (Pace) và độ biểu cảm (Expressivity). Yêu cầu các mẫu iPhone cấu hình cao, không hỗ trợ iPhone 17 bản tiêu chuẩn.",
+              "Hình nền Động trên iPhone Duo: Hình nền Dunes trên iPhone Duo có thêm tùy chọn Động (Dynamic) khi tùy chỉnh Màn hình khóa, tự chuyển sáng/tối theo chế độ hệ thống.",
+              "Tìm kiếm hoặc Hỏi (Beta) trong Apple Music & App Store: Đang thử nghiệm A/B cho phép hỏi Apple Music tìm nghệ sĩ theo tâm trạng/tạo playlist hoặc hỏi App Store so sánh ứng dụng. Không phải máy beta nào cũng thấy ngay."
+            ]
+          },
+          {
+            "heading": "Bản cập nhật đồng loạt trên hệ sinh thái",
+            "paragraphs": [
+              "Cùng thời điểm, Apple cũng phát hành iPadOS 27.4, macOS 27.4, watchOS 27.4, tvOS 27.4 và visionOS 27.4 beta 1. Hai tính năng Live Rewind và Siri Recap trên Apple Watch Ultra 4 và Series 12 (từng bị hoãn khỏi watchOS 27.3 chính thức) hiện vẫn xuất hiện cho người dùng beta nhưng chưa được xác nhận chắc chắn sẽ có ở bản 27.4."
+            ],
+            "image": "img2"
+          },
+          {
+            "heading": "2. Cách cài iOS 27.4 beta trên iPhone",
+            "paragraphs": [
+              "Chỉ cần tài khoản nhà phát triển miễn phí là bạn có thể tải trực tiếp iOS 27.4 beta trong mục Cập nhật phần mềm:"
+            ],
+            "bullets": [
+              "Bước 1: Đăng ký chương trình Apple Developer miễn phí qua ứng dụng Apple Developer hoặc trang web đăng ký (đăng nhập Apple ID và nhấn Submit).",
+              "Bước 2: Trên iPhone, vào Cài đặt → Cài đặt chung → Cập nhật phần mềm.",
+              "Bước 3: Trong mục Bản cập nhật beta, chọn iOS 27 beta dành cho nhà phát triển → quay lại và nhấn Cập nhật bây giờ."
+            ],
+            "image": "img3"
+          }
+        ],
+        "noteBox": "Khuyến nghị an toàn: Nhớ sao lưu iPhone trước khi thử nghiệm và KHÔNG nên cài bản beta 1 lên máy chính cần độ ổn định, vì có thể phát sinh lỗi vặt, hao pin hoặc ảnh hưởng ứng dụng ngân hàng. Bản chính thức thường phát hành vào nửa đầu tháng 2."
+      },
+      "en": {
+        "intro": "A day after iOS 27.3 shipped, Apple rolled out iOS 27.4 developer beta 1 with Safari visual search, expressive Siri AI voices for three more English accents, a Dynamic Dunes wallpaper for iPhone Duo, and Search or Ask (Beta).",
+        "sections": [
+          {
+            "heading": "1. Key New Features",
+            "paragraphs": [
+              "Safari adds an image/file search button right in the address bar. Siri AI gains expressive voices for Australian, Irish, and South African English with Pace and Expressivity sliders (not available on standard iPhone 17). iPhone Duo gains a Dynamic wallpaper option, and Apple Music/App Store are A/B testing Search or Ask."
+            ],
+            "image": "img1"
+          },
+          {
+            "heading": "2. How to Install",
+            "paragraphs": [
+              "Enroll in the free Apple Developer program, then go to Settings → General → Software Update → Beta Updates → iOS 27 Developer Beta."
+            ],
+            "image": "img3"
+          }
+        ]
+      },
+      "zh": {
+        "intro": "iOS 27.3 正式版发布仅一天后，苹果推出了 iOS 27.4 开发者测试版 Beta 1，新增 Safari 图片搜索、Siri AI 表现力语音、iPhone Duo 动态壁纸与智能问答测试功能。",
+        "sections": [
+          {
+            "heading": "1. 主要更新内容",
+            "paragraphs": [
+              "Safari 地址栏新增拍照与图片/文件搜索按钮；Siri AI 为澳式、爱尔兰与南非英语新增表现力语音并支持调节语速与表现力；iPhone Duo 新增 Dunes 动态壁纸；Apple Music 与 App Store 正在 A/B 测试“搜索或提问”功能。"
+            ],
+            "image": "img1"
+          },
+          {
+            "heading": "2. 安装步骤",
+            "paragraphs": [
+              "免费注册 Apple Developer 后，前往“设置”→“通用”→“软件更新”→“Beta 版更新”选择 iOS 27 开发者测试版即可下载。"
+            ],
+            "image": "img3"
+          }
+        ]
+      }
+    }
+  },
   {
     "id": "selfie-sing-apple-music",
     "isLatest": false,
@@ -2383,6 +2496,252 @@ const NEWS_ARTICLES = [
       },
     },
   },
+  {
+    "id": "app-store-awards-2026-ung-dung-game-duoc-vinh-danh",
+    "isLatest": false,
+    "thumbnail": "assets/images/news/tin tức 8/nguoi-thang-app-store-awards-2026-thumbnail-tekzone.jpg",
+    "introImage": "cover",
+    "date": "04/12/2026",
+    "source": "Tác giả: Nguyễn Tường Vy, Nguồn: TopZone",
+    "category": {
+      "vi": "App Store",
+      "en": "App Store",
+      "zh": "App Store"
+    },
+    "title": {
+      "vi": "App Store Awards 2026 vinh danh 17 ứng dụng và game: (Not Boring) Camera dùng Siri AI, BALL x PIT",
+      "en": "App Store Awards 2026 Honors 17 Apps and Games: (Not Boring) Camera with Siri AI, BALL x PIT",
+      "zh": "2026 年 App Store 大奖揭晓 17 款获奖应用与游戏：(Not Boring) Camera、BALL x PIT 领衔"
+    },
+    "summary": {
+      "vi": "Apple công bố 17 ứng dụng và game chiến thắng App Store Awards 2026 từ 45 đề cử trên iPhone, iPad, Mac, Vision Pro, Apple Watch, Apple TV và Apple Arcade, cùng 6 giải Tác động văn hóa.",
+      "en": "Apple announces 17 App Store Awards 2026 winners selected from 45 finalists across iPhone, iPad, Mac, Vision Pro, Watch, TV, and Arcade, plus 6 Cultural Impact winners.",
+      "zh": "苹果从 45 款入围作品中评选出 17 款 2026 年 App Store 大奖获奖应用与游戏，涵盖全部苹果平台以及 6 项文化影响力大奖。"
+    },
+    "images": {
+      "cover": "assets/images/news/tin tức 8/nguoi-thang-app-store-awards-2026-thumbnail-tekzone.jpg",
+      "img1": "assets/images/news/tin tức 8/nguoi-thang-app-store-awards-2026-1.jpg",
+      "img2": "assets/images/news/tin tức 8/nguoi-thang-app-store-awards-2026-2.jpg",
+      "img3": "assets/images/news/tin tức 8/nguoi-thang-app-store-awards-2026-3.jpg",
+      "img4": "assets/images/news/tin tức 8/nguoi-thang-app-store-awards-2026-4.jpg"
+    },
+    "captions": {
+      "cover": "17 ứng dụng và game xuất sắc nhất được vinh danh tại App Store Awards 2026.",
+      "img3": "Game PowerWash Simulator rửa sạch tượng đá trên iPad (Game Apple Arcade của năm).",
+      "img1": "Ứng dụng Mockup phác thảo giao diện app trên iPad (Ứng dụng iPad của năm).",
+      "img2": "Khung cảnh mùa thu trong game Arknights: Endfield (Game iPad của năm).",
+      "img4": "Tiệm sách nhỏ ven biển trong game Tiny Bookshop (giải Tác động văn hóa)."
+    },
+    "content": {
+      "vi": {
+        "intro": "Danh sách ứng dụng và game được vinh danh tại App Store Awards 2026 gồm 17 cái tên được chọn từ 45 đề cử vừa lộ diện tối 03/12/2026 theo giờ Việt Nam. Nổi bật trên iPhone là ứng dụng chụp ảnh (Not Boring) Camera tích hợp Siri AI và tựa game phá gạch hành động BALL x PIT.",
+        "sections": [
+          {
+            "heading": "1. App Store Awards 2026 vinh danh ứng dụng và game nào?",
+            "paragraphs": [
+              "Các ứng dụng và game năm nay được đội ngũ biên tập viên App Store toàn cầu lựa chọn dựa trên tiêu chí xuất sắc về kỹ thuật, thiết kế tinh tế và tác động thực tế tới cuộc sống người dùng, trải rộng trên iPhone, iPad, Mac, Apple Vision Pro, Apple Watch, Apple TV và Apple Arcade."
+            ],
+            "table": {
+              "headers": [
+                "Dòng máy / Nền tảng",
+                "Ứng dụng của năm",
+                "Game của năm"
+              ],
+              "rows": [
+                [
+                  "iPhone",
+                  "(Not Boring) Camera",
+                  "BALL x PIT"
+                ],
+                [
+                  "iPad",
+                  "Mockup",
+                  "Arknights: Endfield"
+                ],
+                [
+                  "Mac",
+                  "Things 3",
+                  "Big Walk"
+                ],
+                [
+                  "Apple Vision Pro",
+                  "Museas",
+                  "Cueva de las Manos"
+                ],
+                [
+                  "Apple Watch",
+                  "Bevel",
+                  "—"
+                ],
+                [
+                  "Apple TV",
+                  "Letterboxd",
+                  "—"
+                ],
+                [
+                  "Apple Arcade",
+                  "—",
+                  "PowerWash Simulator"
+                ]
+              ]
+            },
+            "image": "img3"
+          },
+          {
+            "heading": "2. Chi tiết 4 ứng dụng và game iPhone, iPad được vinh danh năm 2026",
+            "paragraphs": [
+              "(Not Boring) Camera của Not Boring Software giành danh hiệu Ứng dụng iPhone của năm 2026 nhờ thiết kế nhiều màu sắc cùng loạt hiệu ứng hỗ trợ các kỹ thuật chụp sáng tạo. Nhờ tích hợp Siri AI, việc chụp ảnh, chuyển camera hay hẹn giờ trên iPhone trở nên trực quan và nhanh gọn hơn.",
+              "Trên iPad, Mockup của Apprime Studio đạt giải Ứng dụng của năm nhờ khả năng phác thảo thiết kế app và website dễ dàng. Công cụ còn tích hợp Siri mở rộng để tạo bản phác thảo mới hoặc tìm lại dự án chỉ bằng câu lệnh."
+            ],
+            "image": "img1"
+          },
+          {
+            "heading": "Hai tựa game iPhone và iPad nổi bật",
+            "paragraphs": [
+              "BALL x PIT của Devolver đoạt giải Game iPhone của năm 2026, giữ lối chơi phá gạch truyền thống nhưng pha thêm yếu tố hành động, chiến thuật và phong cách retro đầy cuốn hút.",
+              "Trên iPad, Arknights: Endfield từ GRYPH FRONTIER giành giải Game của năm. Tựa game nhập vai hành động đa thể loại này mang lại trải nghiệm vừa xây dựng nhà máy vận hành trơn tru vừa tung chuỗi combo chiến đấu mãn nhãn."
+            ],
+            "image": "img2"
+          },
+          {
+            "heading": "3. Hạng mục Tác động văn hóa vinh danh 6 ứng dụng và game",
+            "paragraphs": [
+              "Sáu đại diện giành giải Cultural Impact (Tác động văn hóa) năm 2026 tạo nên những trải nghiệm kết nối chân thực, mở rộng góc nhìn và hỗ trợ cộng đồng nhờ thiết kế dễ tiếp cận:"
+            ],
+            "image": "img4",
+            "bullets": [
+              "Hearing Buddy (Krager Labs): Hỗ trợ người khiếm thính hoặc nghe kém theo kịp hội thoại hằng ngày bằng phụ đề trực tiếp xử lý hoàn toàn trên máy.",
+              "Unedo: Dạy đọc, nói tiếng Tây Ban Nha và giải thích các biến thể ngôn ngữ giúp người học hiểu sâu văn hóa bản địa.",
+              "setlog - friends camera: Mạng xã hội khép kín cho nhóm bạn thân chia sẻ video ngắn không chỉnh sửa để lưu giữ đời thường.",
+              "and Roger (Kodansha): Câu chuyện tương tác giàu cảm xúc và hy vọng về cuộc sống với chứng sa sút trí tuệ cùng người chăm sóc.",
+              "Consume Me (Hexecutable): Game mô phỏng đời sống bán tự truyện hài hước, ấm áp phản ánh áp lực thường ngày của tuổi teen.",
+              "Tiny Bookshop (Skystone Games): Cho người chơi quản lý tiệm sách nhỏ ven biển và giới thiệu sách đến cư dân thị trấn."
+            ]
+          }
+        ],
+        "noteBox": "Lưu ý: Một số ứng dụng và game có thể chưa hỗ trợ tiếng Việt hoặc chưa phát hành trên App Store Việt Nam. Hãy tìm đúng tên tiếng Anh trên App Store để kiểm tra trước khi tải."
+      },
+      "en": {
+        "intro": "Apple revealed 17 winners of the App Store Awards 2026 from 45 finalists across all Apple platforms, led on iPhone by (Not Boring) Camera with Siri AI and BALL x PIT.",
+        "sections": [
+          {
+            "heading": "1. Full Platform Winners",
+            "paragraphs": [
+              "Selected for technical excellence, thoughtful design, and meaningful real-world impact across iPhone, iPad, Mac, Vision Pro, Apple Watch, Apple TV, and Apple Arcade."
+            ],
+            "table": {
+              "headers": [
+                "Platform",
+                "App of the Year",
+                "Game of the Year"
+              ],
+              "rows": [
+                [
+                  "iPhone",
+                  "(Not Boring) Camera",
+                  "BALL x PIT"
+                ],
+                [
+                  "iPad",
+                  "Mockup",
+                  "Arknights: Endfield"
+                ],
+                [
+                  "Mac",
+                  "Things 3",
+                  "Big Walk"
+                ],
+                [
+                  "Apple Vision Pro",
+                  "Museas",
+                  "Cueva de las Manos"
+                ],
+                [
+                  "Apple Watch",
+                  "Bevel",
+                  "—"
+                ],
+                [
+                  "Apple TV",
+                  "Letterboxd",
+                  "—"
+                ],
+                [
+                  "Apple Arcade",
+                  "—",
+                  "PowerWash Simulator"
+                ]
+              ]
+            },
+            "image": "img3"
+          },
+          {
+            "heading": "2. Cultural Impact Winners",
+            "paragraphs": [
+              "Six Cultural Impact honorees: Hearing Buddy, Unedo, setlog - friends camera, and Roger, Consume Me, and Tiny Bookshop."
+            ],
+            "image": "img4"
+          }
+        ]
+      },
+      "zh": {
+        "intro": "苹果正式公布 2026 年 App Store 大奖 17 款获奖作品，iPhone 年度应用与游戏分别由支持 Siri AI 的 (Not Boring) Camera 与复古打砖块游戏 BALL x PIT 摘得。",
+        "sections": [
+          {
+            "heading": "1. 各平台年度获奖名单",
+            "paragraphs": [
+              "涵盖 iPhone、iPad、Mac、Vision Pro、Apple Watch、Apple TV 和 Apple Arcade 全部平台。"
+            ],
+            "table": {
+              "headers": [
+                "平台",
+                "年度应用",
+                "年度游戏"
+              ],
+              "rows": [
+                [
+                  "iPhone",
+                  "(Not Boring) Camera",
+                  "BALL x PIT"
+                ],
+                [
+                  "iPad",
+                  "Mockup",
+                  "Arknights: Endfield"
+                ],
+                [
+                  "Mac",
+                  "Things 3",
+                  "Big Walk"
+                ],
+                [
+                  "Apple Vision Pro",
+                  "Museas",
+                  "Cueva de las Manos"
+                ],
+                [
+                  "Apple Watch",
+                  "Bevel",
+                  "—"
+                ],
+                [
+                  "Apple TV",
+                  "Letterboxd",
+                  "—"
+                ],
+                [
+                  "Apple Arcade",
+                  "—",
+                  "PowerWash Simulator"
+                ]
+              ]
+            },
+            "image": "img3"
+          }
+        ]
+      }
+    }
+  },
 ];
 
 const PRODUCT_COLOR_TRANSLATIONS = {
@@ -3122,6 +3481,9 @@ function renderNewsArticleContent(article) {
       const paragraphs = (section.paragraphs || [])
         .map((paragraph) => `<p class="tw-ed-p">${escapeHtml(paragraph)}</p>`)
         .join("");
+      const tableHtml = section.table && Array.isArray(section.table.rows)
+        ? `<div class="tw-ed-table-wrap"><table class="tw-ed-table"><thead><tr>${(section.table.headers || []).map((h) => `<th>${escapeHtml(h)}</th>`).join("")}</tr></thead><tbody>${section.table.rows.map((r) => `<tr>${r.map((c) => `<td>${escapeHtml(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`
+        : "";
       const bullets = Array.isArray(section.bullets) && section.bullets.length
         ? `<ul class="tw-ed-ul">${section.bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join("")}</ul>`
         : "";
@@ -3154,6 +3516,7 @@ function renderNewsArticleContent(article) {
         <section class="tw-ed-section">
           <${headingTag} class="${headingCls}">${escapeHtml(section.heading)}</${headingTag}>
           ${paragraphs}
+          ${tableHtml}
           ${bullets}
           ${renderNewsImage(article, section.image, section.heading, false)}
         </section>
@@ -3321,17 +3684,6 @@ function renderNewsModalContent(articleId) {
       <span>${mins} phút đọc</span>
     </div>
     ${renderNewsArticleContent(article)}
-    <div class="tw-ed-source-box">
-      <div class="tw-ed-source-text">${escapeHtml(article.source)}</div>
-      <div class="tw-ed-source-actions">
-        ${
-          article.sourceUrl
-            ? `<a href="${escapeHtml(article.sourceUrl)}" target="_blank" rel="noopener noreferrer" class="tw-ed-btn tw-ed-btn--primary">Đọc bài gốc trên TopZone ↗</a>`
-            : ""
-        }
-        <button type="button" class="tw-ed-btn" data-news-close>← Quay lại danh sách Tin tức</button>
-      </div>
-    </div>
     ${
       related.length
         ? `<section class="tw-ed-related" aria-label="Bài viết liên quan">
