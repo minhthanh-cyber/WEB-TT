@@ -7485,9 +7485,10 @@ function renderVivoSeriesButtons() {
   if (!container) {
     container = document.createElement("div");
     container.id = "vivo-series-filters";
-    container.className = "flex flex-wrap items-center gap-2";
+    container.className = "flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0";
     container.setAttribute("role", "group");
   }
+  container.className = "flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0";
   container.setAttribute("aria-label", t("filters.vivoSeriesGroup"));
 
   const seriesOptions = [
@@ -7495,9 +7496,13 @@ function renderVivoSeriesButtons() {
     { value: "Vivo X", label: "Vivo X" },
     { value: "Vivo V", label: "Vivo V" },
     { value: "Vivo Y", label: "Vivo Y" },
+    { value: "iQOO", label: "iQOO" },
+    { value: "Vivo S", label: "Vivo S" },
+    { value: "Vivo T", label: "Vivo T" },
+    { value: "X Fold", label: "X Fold" },
   ];
   const baseClasses =
-    "inline-flex min-h-8 items-center justify-center rounded-full border px-3 py-1 text-xs font-semibold transition-colors";
+    "inline-flex min-h-8 shrink-0 whitespace-nowrap items-center justify-center rounded-full border px-3 py-1 text-xs font-semibold transition-colors";
   const activeClasses =
     "border-blue-600 bg-blue-600 text-white shadow-sm";
   const inactiveClasses =
@@ -7801,7 +7806,18 @@ function getFilteredProducts() {
     normalizeBrand(selectedBrand) === "vivo" &&
     selectedVivoSeries !== "all"
   ) {
-    list = list.filter((p) => p.series === selectedVivoSeries);
+    list = list.filter((p) => {
+      const s = String(p.series || "").trim();
+      const n = String(p.name || "").trim();
+      if (selectedVivoSeries === "Vivo X") return s === "Vivo X" || s === "X Series" || (!/x\s*fold/i.test(n) && /\bvivo\s+x\d/i.test(n));
+      if (selectedVivoSeries === "Vivo V") return s === "Vivo V" || s === "V Series" || /\bvivo\s+v\d/i.test(n);
+      if (selectedVivoSeries === "Vivo Y") return s === "Vivo Y" || s === "Y Series" || /\bvivo\s+y\d/i.test(n);
+      if (selectedVivoSeries === "iQOO") return s === "iQOO" || /iqoo/i.test(n);
+      if (selectedVivoSeries === "Vivo S") return s === "Vivo S" || s === "S Series" || /\bvivo\s+s\d/i.test(n);
+      if (selectedVivoSeries === "Vivo T") return s === "Vivo T" || s === "T Series" || /\bvivo\s+t\d/i.test(n);
+      if (selectedVivoSeries === "X Fold") return s === "X Fold" || /x\s*fold/i.test(n);
+      return s === selectedVivoSeries;
+    });
   }
 
   if (

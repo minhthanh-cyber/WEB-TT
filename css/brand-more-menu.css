@@ -197,6 +197,26 @@ html body #filter-panel #brand-filters .brand-btn.is-active img {
   mix-blend-mode: normal !important;
 }
 
+/* Giữ màu gốc sắc nét cho các logo nền đặc/trắng (không bị biến thành ô trắng bệt khi active) */
+html body #filter-panel #brand-filters .brand-btn.is-active:has(img[src*="vivo"]),
+html body #filter-panel #brand-filters .brand-btn.is-active:has(img[src*="one-plus"]),
+html body #filter-panel #brand-filters .brand-btn.is-active:has(img[src*="rogphone"]),
+html body #filter-panel #brand-filters .brand-btn.is-active:has(img[src*="realme"]),
+html body #filter-panel #brand-filters .brand-btn.is-active:has(img[src*="redmagic"]) {
+  background: #eff6ff !important;
+  border-color: #0071e3 !important;
+  box-shadow: 0 0 0 1.5px #0071e3, 0 6px 16px -8px rgba(0, 113, 227, 0.35) !important;
+}
+
+html body #filter-panel #brand-filters .brand-btn.is-active img[src*="vivo"],
+html body #filter-panel #brand-filters .brand-btn.is-active img[src*="one-plus"],
+html body #filter-panel #brand-filters .brand-btn.is-active img[src*="rogphone"],
+html body #filter-panel #brand-filters .brand-btn.is-active img[src*="realme"],
+html body #filter-panel #brand-filters .brand-btn.is-active img[src*="redmagic"] {
+  filter: none !important;
+  mix-blend-mode: multiply !important;
+}
+
 html body #filter-panel #brand-filters .brand-btn.is-active svg {
   color: #ffffff !important;
   stroke: #ffffff !important;

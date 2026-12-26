@@ -105,7 +105,7 @@
       id: row.id,
       name: row.name,
       brand: row.brand,
-      series: row.series || undefined,
+      series: row.series || meta.series || undefined,
       badge: row.badge || undefined,
       image: row.image || "",
       highlights: Array.isArray(row.highlights) ? row.highlights : [],
@@ -301,17 +301,25 @@
   async function fetchPublishedProducts() {
     if (!isConfigured()) return null;
     const client = await getClient();
-    const { data, error } = await client
-      .from("products")
-      .select(
-        "id, name, brand, series, badge, image, highlights, variants, specs, colors, rating, sold, price_source, variant_type, variant_label, release_date, meta, is_published, is_legacy, sort_order",
-      )
-      .eq("is_published", true)
-      .order("sort_order", { ascending: true });
+    const PAGE_SIZE = 1000;
+    const allRows = [];
+    for (let from = 0; from < 5000; from += PAGE_SIZE) {
+      const { data, error } = await client
+        .from("products")
+        .select(
+          "id, name, brand, series, badge, image, highlights, variants, specs, colors, rating, sold, price_source, variant_type, variant_label, release_date, meta, is_published, is_legacy, sort_order",
+        )
+        .eq("is_published", true)
+        .order("sort_order", { ascending: true })
+        .range(from, from + PAGE_SIZE - 1);
 
-    if (error) throw error;
-    if (!Array.isArray(data) || data.length === 0) return null;
-    return data.map(mapDbRowToProduct).filter(Boolean);
+      if (error) throw error;
+      if (!Array.isArray(data) || data.length === 0) break;
+      allRows.push(...data);
+      if (data.length < PAGE_SIZE) break;
+    }
+    if (allRows.length === 0) return null;
+    return allRows.map(mapDbRowToProduct).filter(Boolean);
   }
 
   // ---------------------------- PRODUCT REVIEWS ----------------------------
