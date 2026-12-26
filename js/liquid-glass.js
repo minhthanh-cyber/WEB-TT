@@ -121,6 +121,7 @@
     { brand: "Motorola", slug: "motorola", label: "Motorola", logo: "assets/brands/motorola.png" },
     { brand: "Sony", slug: "sony", label: "Sony", logo: "assets/brands/sony.webp" },
     { brand: "REDMAGIC", slug: "redmagic", label: "REDMAGIC", logo: "assets/brands/redmagic.webp" },
+    { brand: "Huawei", slug: "huawei", label: "Huawei", logo: "assets/brands/huawei.png" },
   ];
 
   const TAB_KEYS = ["home", "phones", "news", "search", "menu"];

@@ -350,12 +350,14 @@ html.tw-pd-active main > #product-detail-view {
   mix-blend-mode: multiply;
 }
 
-.tw-pd-brand-logo .brand-logo-fill:has(img[src*="redmagic.webp"]) {
+.tw-pd-brand-logo .brand-logo-fill:has(img[src*="redmagic.webp"]),
+.tw-pd-brand-logo .brand-logo-fill:has(img[src*="huawei.png"]) {
   max-width: none;
   height: 24px;
 }
 
-.tw-pd-brand-logo img[src*="redmagic.webp"] {
+.tw-pd-brand-logo img[src*="redmagic.webp"],
+.tw-pd-brand-logo img[src*="huawei.png"] {
   height: 22px !important;
   max-width: 120px !important;
 }

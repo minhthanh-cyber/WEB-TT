@@ -202,7 +202,8 @@ html body #filter-panel #brand-filters .brand-btn.is-active:has(img[src*="vivo"]
 html body #filter-panel #brand-filters .brand-btn.is-active:has(img[src*="one-plus"]),
 html body #filter-panel #brand-filters .brand-btn.is-active:has(img[src*="rogphone"]),
 html body #filter-panel #brand-filters .brand-btn.is-active:has(img[src*="realme"]),
-html body #filter-panel #brand-filters .brand-btn.is-active:has(img[src*="redmagic"]) {
+html body #filter-panel #brand-filters .brand-btn.is-active:has(img[src*="redmagic"]),
+html body #filter-panel #brand-filters .brand-btn.is-active:has(img[src*="huawei"]) {
   background: #eff6ff !important;
   border-color: #0071e3 !important;
   box-shadow: 0 0 0 1.5px #0071e3, 0 6px 16px -8px rgba(0, 113, 227, 0.35) !important;
@@ -212,7 +213,8 @@ html body #filter-panel #brand-filters .brand-btn.is-active img[src*="vivo"],
 html body #filter-panel #brand-filters .brand-btn.is-active img[src*="one-plus"],
 html body #filter-panel #brand-filters .brand-btn.is-active img[src*="rogphone"],
 html body #filter-panel #brand-filters .brand-btn.is-active img[src*="realme"],
-html body #filter-panel #brand-filters .brand-btn.is-active img[src*="redmagic"] {
+html body #filter-panel #brand-filters .brand-btn.is-active img[src*="redmagic"],
+html body #filter-panel #brand-filters .brand-btn.is-active img[src*="huawei"] {
   filter: none !important;
   mix-blend-mode: multiply !important;
 }
@@ -357,7 +359,7 @@ html body #filter-panel #brand-filters .brand-btn.brand-more-btn.is-open:not(.is
   }
 
   .tw-more-brands-panel.is-2col {
-    width: 368px;
+    width: min(470px, calc(100vw - 24px));
   }
 
   .tw-more-brands-panel.is-open {

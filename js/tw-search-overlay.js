@@ -6,7 +6,7 @@
   var ACTIVE_BRANDS = {
     Apple: 'apple', Samsung: 'samsung', Xiaomi: 'xiaomi', OPPO: 'oppo',
     vivo: 'vivo', Realme: 'realme', Honor: 'honor', OnePlus: 'oneplus',
-    Google: 'google', 'ROG Phone': 'rog-phone', Motorola: 'motorola', Sony: 'sony', REDMAGIC: 'redmagic'
+    Google: 'google', 'ROG Phone': 'rog-phone', Motorola: 'motorola', Sony: 'sony', REDMAGIC: 'redmagic', Huawei: 'huawei'
   };
   var FALLBACK_QUICK_LINKS = [
     { name: 'iPhone 18 Pro Max', brand: 'Apple' },
@@ -45,6 +45,7 @@
     if (b === 'motorola' || b === 'moto') return 'Motorola';
     if (b === 'sony' || b === 'xperia') return 'Sony';
     if (b === 'redmagic' || b === 'red magic' || b === 'nubia redmagic' || b === 'nubia') return 'REDMAGIC';
+    if (b === 'huawei' || b === 'mate' || b === 'pura') return 'Huawei';
     return '';
   }
   function scrubOldSearchArtifacts() {

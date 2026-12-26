@@ -10,6 +10,7 @@ let selectedSamsungSeries = "all";
 let selectedXiaomiSeries = "all";
 let selectedOppoSeries = "all";
 let selectedVivoSeries = "all";
+let selectedHuaweiSeries = "all";
 let selectedGoogleSeries = "all";
 let selectedOnePlusSeries = "all";
 let selectedHonorSeries = "all";
@@ -89,6 +90,7 @@ const TRANSLATIONS = {
   "brands.motorola": "Motorola",
   "brands.sony": "Sony",
   "brands.redmagic": "REDMAGIC",
+  "brands.huawei": "Huawei",
     "price.updating": "đang cập nhật!",
     "product.noReviews": "Chưa có đánh giá xác thực",
     "product.priceSource": "Nguồn giá",
@@ -420,6 +422,7 @@ const TRANSLATIONS = {
   "brands.motorola": "Motorola",
   "brands.sony": "Sony",
   "brands.redmagic": "REDMAGIC",
+  "brands.huawei": "Huawei",
     "price.updating": "Price updating!",
     "product.noReviews": "No verified reviews yet",
     "product.priceSource": "Price source",
@@ -751,6 +754,7 @@ const TRANSLATIONS = {
   "brands.motorola": "摩托罗拉",
   "brands.sony": "索尼",
   "brands.redmagic": "红魔 REDMAGIC",
+  "brands.huawei": "华为 Huawei",
     "price.updating": "价格更新中！",
     "product.noReviews": "暂无已验证评价",
     "product.priceSource": "价格来源",
@@ -4758,6 +4762,7 @@ const ALLOWED_BRANDS = [
   "Motorola",
   "Sony",
   "REDMAGIC",
+  "Huawei",
 ];
 
 // Chuẩn hóa tên hãng (hỗ trợ nhiều biến thể tên gọi)
@@ -4801,6 +4806,7 @@ function normalizeBrand(brand) {
   if (b === "motorola" || b === "moto") return "Motorola";
   if (b === "sony" || b === "xperia") return "Sony";
   if (b === "redmagic" || b === "red magic" || b === "nubia redmagic" || b === "nubia") return "REDMAGIC";
+  if (b === "huawei" || b === "mate" || b === "pura") return "Huawei";
   return "";
 }
 
@@ -4818,6 +4824,7 @@ const BRAND_SLUG_MAP = {
   Motorola: "motorola",
   Sony: "sony",
   REDMAGIC: "redmagic",
+  Huawei: "huawei",
 };
 
 function getBrandSlug(brand) {
@@ -4866,6 +4873,7 @@ const BRAND_LOGO_IMAGES = {
   Motorola: "assets/brands/motorola.png",
   Sony: "assets/brands/sony.webp",
   REDMAGIC: "assets/brands/redmagic.webp",
+  Huawei: "assets/brands/huawei.png",
 };
 
 const BRAND_FALLBACK_SVGS = {
@@ -4883,6 +4891,7 @@ const BRAND_FALLBACK_SVGS = {
   Motorola: `<svg class="h-3.5 w-auto max-w-[64px] shrink-0" viewBox="0 0 88 20" fill="none"><text x="44" y="14" text-anchor="middle" fill="currentColor" font-size="9.5" font-weight="800" letter-spacing="0.8">MOTOROLA</text></svg>`,
   Sony: `<svg class="h-3.5 w-auto max-w-[58px] shrink-0" viewBox="0 0 76 20" fill="none"><text x="38" y="14" text-anchor="middle" fill="currentColor" font-size="11" font-weight="800" letter-spacing="2">SONY</text></svg>`,
   REDMAGIC: `<svg class="h-3.5 w-auto max-w-[68px] shrink-0" viewBox="0 0 88 20" fill="none"><text x="44" y="14" text-anchor="middle" fill="currentColor" font-size="10" font-weight="800" letter-spacing="0.8">REDMAGIC</text></svg>`,
+  Huawei: `<svg class="h-3.5 w-auto max-w-[64px] shrink-0" viewBox="0 0 80 20" fill="none"><text x="40" y="14" text-anchor="middle" fill="currentColor" font-size="10.5" font-weight="800" letter-spacing="1.2">HUAWEI</text></svg>`,
 };
 
 const BRAND_LOGOS = Object.fromEntries(
@@ -4920,6 +4929,7 @@ function getBrandDisplayName(brand) {
   Motorola: "brands.motorola",
   Sony: "brands.sony",
   REDMAGIC: "brands.redmagic",
+  Huawei: "brands.huawei",
   }[norm];
   if (translationKey) return t(translationKey);
   return norm || brand;
@@ -5005,6 +5015,7 @@ function getBrandSearchAliases(brand) {
   Motorola: ["motorola", "moto", "edge", "razr", "signature", "g06", "g35", "g37", "g57", "g86", "power", "fusion"],
   Sony: ["sony", "xperia", "xperia 1", "xperia 5", "xperia 10", "xperia x", "compact", "bravia", "exmor", "zeiss"],
   REDMAGIC: ["redmagic", "red magic", "nubia", "gaming", "12 pro", "redcore", "aquacore"],
+  Huawei: ["huawei", "mate", "pura", "mate x", "mate xt", "pura x", "rs", "ultimate", "enjoy", "harmonyos", "kirin"],
   }[normalizedBrand] || [];
 
   return [...new Set(
@@ -5154,6 +5165,7 @@ const SEARCH_QUICK_LINKS = [
   { brand: "Motorola", label: { vi: "Motorola", en: "Motorola", zh: "摩托罗拉" } },
   { brand: "Sony", label: { vi: "Sony", en: "Sony", zh: "索尼 Sony" } },
   { brand: "REDMAGIC", label: { vi: "REDMAGIC", en: "REDMAGIC", zh: "红魔 REDMAGIC" } },
+  { brand: "Huawei", label: { vi: "Huawei", en: "Huawei", zh: "华为 Huawei" } },
 ];
 
 function renderSearchSuggestions(query = "") {
@@ -5489,6 +5501,7 @@ function resetAllSeriesFilters() {
   selectedOnePlusSeries = "all";
   selectedHonorSeries = "all";
   selectedRealmeSeries = "all";
+  selectedHuaweiSeries = "all";
 }
 
 function renderMobileDrawerBrands() {
@@ -7194,7 +7207,12 @@ function renderBrandButtons() {
       `;
     } else {
       const shownName = activeBrandItem ? activeBrandItem.label : getBrandDisplayName(normSelected);
-      const shownCount = activeBrandItem ? activeBrandItem.count : allProducts.filter((p) => normalizeBrand(p.brand) === normSelected).length;
+      const shownCount =
+        normSelected === "Huawei" && selectedHuaweiSeries !== "all"
+          ? allProducts.filter((p) => normalizeBrand(p.brand) === "Huawei" && matchesHuaweiSeries(p, selectedHuaweiSeries)).length
+          : activeBrandItem
+            ? activeBrandItem.count
+            : allProducts.filter((p) => normalizeBrand(p.brand) === normSelected).length;
       statusEl.innerHTML = `
         <span class="filter-status-pill">
           <span class="filter-status-dot" aria-hidden="true"></span>
@@ -7246,6 +7264,7 @@ function renderBrandButtons() {
   renderOnePlusSeriesButtons();
   renderHonorSeriesButtons();
   renderRealmeSeriesButtons();
+  renderHuaweiSeriesButtons();
 
   // Tự cuộn ngang tới hãng đang chọn trên mobile (không kéo cuộn dọc trang)
   if (window.matchMedia && window.matchMedia("(max-width: 767px)").matches) {
@@ -7465,6 +7484,82 @@ function renderOppoSeriesButtons() {
     button.addEventListener("click", () => {
       selectedOppoSeries = button.dataset.oppoSeries;
       renderOppoSeriesButtons();
+      renderProducts();
+      if (isBrandPageMode()) renderBrandPageHeader();
+    });
+  });
+}
+
+function matchesHuaweiSeries(product, seriesKey) {
+  if (!seriesKey || seriesKey === "all") return true;
+  const s = String(product?.series || "").trim();
+  const n = String(product?.name || "").trim();
+  if (seriesKey === "RS / Ultimate") {
+    return s === "RS / Ultimate" || /rs\s+ultimate|ultimate\s+design|extraordinary/i.test(n);
+  }
+  if (seriesKey === "Mate X") {
+    return s === "Mate X" || /\bmate\s+xt|\bmate\s+x\d/i.test(n);
+  }
+  if (seriesKey === "Pura X") {
+    return s === "Pura X" || /\bpura\s+x\b/i.test(n);
+  }
+  if (seriesKey === "Pura") {
+    return s === "Pura" || (!/\bpura\s+x\b/i.test(n) && /\bpura\s+\d/i.test(n));
+  }
+  if (seriesKey === "Mate") {
+    return s === "Mate" || (!/\bmate\s+x|rs\s+ultimate/i.test(n) && /\bmate\s+\d/i.test(n));
+  }
+  if (seriesKey === "Enjoy") {
+    return s === "Enjoy" || /enjoy/i.test(n);
+  }
+  return s === seriesKey;
+}
+
+function renderHuaweiSeriesButtons() {
+  const productGrid = document.getElementById("product-grid");
+  let container = document.getElementById("huawei-series-filters");
+
+  if (normalizeBrand(selectedBrand) !== "Huawei") {
+    container?.remove();
+    return;
+  }
+
+  if (!productGrid) return;
+
+  if (!container) {
+    container = document.createElement("div");
+    container.id = "huawei-series-filters";
+    container.setAttribute("role", "group");
+  }
+  container.className = "flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0";
+  container.setAttribute("aria-label", "Lọc theo dòng Huawei");
+
+  const seriesOptions = [
+    { value: "all", label: "Tất cả" },
+    { value: "Mate", label: "Mate" },
+    { value: "Pura", label: "Pura" },
+    { value: "Mate X", label: "Mate X" },
+    { value: "Pura X", label: "Pura X" },
+    { value: "RS / Ultimate", label: "RS / Ultimate" },
+    { value: "Enjoy", label: "Enjoy" },
+  ];
+  const baseClasses =
+    "inline-flex min-h-8 shrink-0 whitespace-nowrap items-center justify-center rounded-full border px-3 py-1 text-xs font-semibold transition-colors";
+  const activeClasses = "border-blue-600 bg-blue-600 text-white shadow-sm";
+  const inactiveClasses = "border-slate-200 bg-white/70 text-slate-700 hover:border-blue-300 hover:bg-blue-50 ";
+
+  container.innerHTML = seriesOptions
+    .map(({ value, label }) => {
+      const isActive = selectedHuaweiSeries === value;
+      return `<button type="button" data-huawei-series="${escapeHtml(value)}" aria-pressed="${isActive}" class="${baseClasses} ${isActive ? activeClasses : inactiveClasses}">${escapeHtml(label)}</button>`;
+    })
+    .join("");
+
+  insertSeriesContainer(container, productGrid);
+  container.querySelectorAll("[data-huawei-series]").forEach((button) => {
+    button.addEventListener("click", () => {
+      selectedHuaweiSeries = button.dataset.huaweiSeries || "all";
+      renderBrandButtons();
       renderProducts();
       if (isBrandPageMode()) renderBrandPageHeader();
     });
@@ -7818,6 +7913,13 @@ function getFilteredProducts() {
       if (selectedVivoSeries === "X Fold") return s === "X Fold" || /x\s*fold/i.test(n);
       return s === selectedVivoSeries;
     });
+  }
+
+  if (
+    normalizeBrand(selectedBrand) === "Huawei" &&
+    selectedHuaweiSeries !== "all"
+  ) {
+    list = list.filter((p) => matchesHuaweiSeries(p, selectedHuaweiSeries));
   }
 
   if (
