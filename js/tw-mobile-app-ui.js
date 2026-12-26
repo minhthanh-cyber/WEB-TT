@@ -401,7 +401,7 @@
       + '      <button type="button" class="tw-mi-drawer-viewall" id="tw-mi-drawer-all-phones">Xem tất cả Di động →</button>'
       + '    </div>'
       + '    <button type="button" class="tw-mi-drawer-row" id="tw-mi-drawer-compare-btn">'
-      + '      <span class="tw-mi-drawer-row-lead"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#0071e3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg><span>So sánh điện thoại</span></span>'
+      + '      <span class="tw-mi-drawer-row-lead"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#0071e3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg><span>So Sánh</span></span>'
       + '      <span class="tw-mi-drawer-row-trail"><span id="tw-mi-drawer-compare-badge" class="tw-mi-drawer-row-badge is-empty">0</span>' + SVG_CHEVRON + '</span>'
       + '    </button>'
       + '    <button type="button" class="tw-mi-drawer-row" data-tw-nav="news"><span>Tin tức</span>' + SVG_CHEVRON + '</button>'
