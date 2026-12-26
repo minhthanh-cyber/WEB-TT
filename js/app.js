@@ -6595,6 +6595,9 @@ function readViewFromLocation() {
   }
 
   const hash = window.location.hash;
+  if (hash.startsWith("#so-sanh")) {
+    return { view: "compare", blankTitle: "", detailProductId: null, known: true };
+  }
   if (["#dien-thoai", "#phones", "#phones-section"].includes(hash)) {
     return { view: "phones", blankTitle: "", detailProductId: null, known: true };
   }
@@ -6617,6 +6620,11 @@ function readViewFromLocation() {
 }
 
 function getViewHash() {
+  if (currentView === "compare") {
+    return window.location.hash && window.location.hash.startsWith("#so-sanh")
+      ? window.location.hash
+      : "#so-sanh";
+  }
   if (currentView === "phones") return "#dien-thoai";
   if (currentView === "news") return "#tin-tuc";
   if (currentView === "blank") {
@@ -6633,7 +6641,7 @@ function switchView(
 ) {
   const previousView = currentView;
   const previousBlankTitle = currentBlankTitle;
-  currentView = ["phones", "news", "blank"].includes(view) ? view : "home";
+  currentView = ["phones", "news", "blank", "compare"].includes(view) ? view : "home";
   if (currentView === "blank") {
     currentBlankTitle = blankTitle || "Trang nội dung";
   }
@@ -6665,6 +6673,8 @@ function switchView(
   if (phones) phones.classList.toggle("hidden", currentView !== "phones");
   if (newsSection) newsSection.classList.toggle("hidden", currentView !== "news");
   if (blankPage) blankPage.classList.toggle("hidden", currentView !== "blank");
+  const cmpPage = document.getElementById("tw-compare-page");
+  if (cmpPage) cmpPage.classList.toggle("hidden", currentView !== "compare");
   if (blankTitleElement && currentView === "blank") {
     blankTitleElement.textContent = t(
       PAGE_TITLE_KEYS[currentBlankTitle] || "pages.generic",

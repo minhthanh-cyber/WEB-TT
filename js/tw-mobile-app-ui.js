@@ -396,10 +396,14 @@
       + '    <button type="button" class="tw-mi-drawer-row" data-tw-nav="home"><span>Trang chủ</span>' + SVG_CHEVRON + '</button>'
       + '    <button type="button" class="tw-mi-drawer-row" id="tw-mi-drawer-mobile-toggle" aria-expanded="false" aria-controls="tw-mi-drawer-brands-panel"><span>Di động</span>' + SVG_CHEVRON + '</button>'
       + '    <div class="tw-mi-drawer-subpanel" id="tw-mi-drawer-brands-panel">'
-      + '      <div class="tw-mi-drawer-sublabel">Hãng nổi bật 2026 &amp; tất cả hãng</div>'
+      + '      <div class="tw-mi-drawer-sublabel">14 hãng điện thoại chính hãng &amp; xách tay</div>'
       + '      <div class="tw-mi-drawer-brand-grid" id="tw-mi-drawer-brand-grid"></div>'
       + '      <button type="button" class="tw-mi-drawer-viewall" id="tw-mi-drawer-all-phones">Xem tất cả Di động →</button>'
       + '    </div>'
+      + '    <button type="button" class="tw-mi-drawer-row" id="tw-mi-drawer-compare-btn">'
+      + '      <span class="tw-mi-drawer-row-lead"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#0071e3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg><span>So sánh điện thoại</span></span>'
+      + '      <span class="tw-mi-drawer-row-trail"><span id="tw-mi-drawer-compare-badge" class="tw-mi-drawer-row-badge is-empty">0</span>' + SVG_CHEVRON + '</span>'
+      + '    </button>'
       + '    <button type="button" class="tw-mi-drawer-row" data-tw-nav="news"><span>Tin tức</span>' + SVG_CHEVRON + '</button>'
       + '  </div>'
       + '  <hr class="tw-mi-drawer-divider" />'
@@ -421,10 +425,26 @@
     var mobToggle = document.getElementById('tw-mi-drawer-mobile-toggle');
     var mobPanel = document.getElementById('tw-mi-drawer-brands-panel');
     mobToggle.addEventListener('click', function () {
+      if (window.ThanhWindCatalogCompare && typeof window.ThanhWindCatalogCompare.openCatalog === 'function') {
+        window.ThanhWindCatalogCompare.openCatalog('catalog');
+        return;
+      }
       var expanded = mobToggle.getAttribute('aria-expanded') === 'true';
       mobToggle.setAttribute('aria-expanded', expanded ? 'false' : 'true');
       mobPanel.classList.toggle('is-open', !expanded);
     });
+
+    var cmpBtn = document.getElementById('tw-mi-drawer-compare-btn');
+    if (cmpBtn) {
+      cmpBtn.addEventListener('click', function () {
+        if (window.ThanhWindCatalogCompare && typeof window.ThanhWindCatalogCompare.openCatalog === 'function') {
+          window.ThanhWindCatalogCompare.openCatalog('compare');
+        } else {
+          closeDrawer();
+          window.location.hash = '#so-sanh';
+        }
+      });
+    }
 
     drawerEl.querySelectorAll('.tw-mi-acc-btn').forEach(function (btn) {
       btn.addEventListener('click', function () {
@@ -460,12 +480,17 @@
     if (logoImg) logoImg.src = getLogoSrc();
     drawerEl.classList.add('is-open');
     drawerEl.setAttribute('aria-hidden', 'false');
+    document.documentElement.classList.add('tw-mi-drawer-open');
     document.body.classList.add('tw-mi-drawer-open');
+    if (window.ThanhWindCatalogCompare && typeof window.ThanhWindCatalogCompare.syncBadges === 'function') {
+      window.ThanhWindCatalogCompare.syncBadges();
+    }
   }
   function closeDrawer() {
     if (!drawerEl) return;
     drawerEl.classList.remove('is-open');
     drawerEl.setAttribute('aria-hidden', 'true');
+    document.documentElement.classList.remove('tw-mi-drawer-open');
     document.body.classList.remove('tw-mi-drawer-open');
   }
 
