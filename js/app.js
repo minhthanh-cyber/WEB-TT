@@ -1045,13 +1045,542 @@ const PAGE_TITLE_KEYS = {
 
 const NEWS_ARTICLES = [
   {
+    "id": "ios-27-3-1-ra-mat-co-gi-moi",
+    "isLatest": true,
+    "thumbnail": "assets/images/news/tin tức 6/ios-27-3-1-vao-ban-tz-thumbnail-tekzone.jpg",
+    "introImage": "cover",
+    "date": "22/12/2026",
+    "source": "Tác giả: Nguyễn Tường Vy, Nguồn: TopZone",
+    "sourceUrl": "https://www.topzone.vn/tekzone/ios-27-3-1-ra-mat-co-gi-moi-6600344",
+    "category": {
+      "vi": "Apple / iOS",
+      "en": "Apple / iOS",
+      "zh": "Apple / iOS"
+    },
+    "title": {
+      "vi": "Apple phát hành iOS 27.3.1: Vá lỗ hổng MobileBackup và lỗi Private Relay cho iPhone 11 trở lên",
+      "en": "Apple Releases iOS 27.3.1: Patches MobileBackup Flaw and Private Relay Bug for iPhone 11+",
+      "zh": "苹果发布 iOS 27.3.1：为 iPhone 11 及以上机型修复 MobileBackup 漏洞与专用代理问题"
+    },
+    "summary": {
+      "vi": "Apple tung iOS 27.3.1 (21/12/2026 giờ Mỹ) nhằm vá 3 lỗ hổng bảo mật gồm lỗi MobileBackup có thể bị khai thác tinh vi, lỗi lộ IP khi bật Private Relay và lỗi chặn lưu lượng mạng.",
+      "en": "iOS 27.3.1 delivers urgent security fixes for MobileBackup, a WebKit Private Relay IP leak regression, and a network traffic blocking vulnerability on iPhone 11 and later.",
+      "zh": "iOS 27.3.1 重点修复 MobileBackup 漏洞、Private Relay 泄露 IP 的回归错误以及网络流量拦截漏洞，建议符合条件的 iPhone 用户尽快更新。"
+    },
+    "images": {
+      "cover": "assets/images/news/tin tức 6/ios-27-3-1-vao-ban-tz-thumbnail-tekzone.jpg",
+      "img1": "assets/images/news/tin tức 6/ios-27-3-1-vao-ban-tz-1.jpg",
+      "img2": "assets/images/news/tin tức 6/ios-27-3-1-vao-ban-tz-2.jpg",
+      "img3": "assets/images/news/tin tức 6/ios-27-3-1-vao-ban-tz-3.jpg",
+      "img4": "assets/images/news/tin tức 6/ios-27-3-1-vao-ban-tz-4.jpg"
+    },
+    "captions": {
+      "cover": "Apple phát hành iOS 27.3.1 để vá khẩn ba lỗ hổng bảo mật quan trọng.",
+      "img1": "iOS 27.3.1 và iPadOS 27.3.1 tập trung hoàn toàn vào sửa lỗi và tăng cường bảo mật.",
+      "img2": "Lỗi lộ địa chỉ IP khi bật Private Relay từng được sửa trên iOS 26.6.1 nhưng tái xuất ở iOS 27.3.",
+      "img3": "Apple đồng loạt phát hành bản 27.3.1 cho iPhone, iPad, Mac, Apple Watch, TV và Vision Pro.",
+      "img4": "Cập nhật iOS 27.3.1 trực tiếp trong Cài đặt > Cài đặt chung > Cập nhật phần mềm."
+    },
+    "content": {
+      "vi": {
+        "intro": "Apple phát hành iOS 27.3.1 ngày 21/12/2026 theo giờ Mỹ để sửa lỗi bảo mật trên iPhone 11 trở lên. Bản cập nhật nhỏ này khắc phục một lỗ hổng nghiêm trọng ở MobileBackup có thể đã bị khai thác trong cuộc tấn công tinh vi nhắm vào cá nhân cụ thể, cùng 2 lỗi liên quan đến Private Relay và lưu lượng mạng.",
+        "noteBox": "Khuyến nghị bảo mật: Dù cuộc tấn công chỉ nhắm vào một số đối tượng chọn lọc, người dùng iPhone 11 trở lên và iPad tương thích vẫn nên cập nhật iOS 27.3.1 / iPadOS 27.3.1 càng sớm càng tốt.",
+        "sections": [
+          {
+            "heading": "1. Bản vá bảo mật iOS 27.3.1 sửa những lỗi nào?",
+            "paragraphs": [
+              "Đợt cập nhật này khắc phục ba lỗi gồm lỗ hổng ở MobileBackup, lỗi lộ địa chỉ IP khi bật Private Relay và lỗi chặn lưu lượng mạng. Apple tung ra iOS 27.3.1 và iPadOS 27.3.1 đúng một tuần sau bản iOS 27.3 ra mắt hôm 15/12/2026 theo giờ Việt Nam. Hai phiên bản lần này chỉ tập trung vá lỗ hổng, không bổ sung tính năng mới."
+            ],
+            "image": "img1"
+          },
+          {
+            "heading": "Lỗ hổng MobileBackup khi sao lưu dữ liệu",
+            "paragraphs": [
+              "Thành phần MobileBackup tồn tại lỗi cho phép thực thi mã tùy ý thông qua cơ sở dữ liệu SQLite độc hại. Để khắc phục, Apple giới hạn những thư mục được phép xử lý cơ sở dữ liệu SQLite trong quá trình sao lưu.",
+              "Trên các phiên bản trước iOS 27.3, lỗ hổng này có thể đã bị khai thác trong các cuộc tấn công tinh vi nhắm vào cá nhân cụ thể. OpenAI và The Citizen Lab là hai đơn vị đã phát hiện và báo cáo lỗ hổng cho Apple."
+            ]
+          },
+          {
+            "heading": "Lỗi lộ địa chỉ IP với Private Relay",
+            "paragraphs": [
+              "Một lỗi trong WebKit có thể khiến trang web vẫn nhìn thấy địa chỉ IP thật của người dùng dù thiết bị đã bật Private Relay. Apple từng xử lý sự cố này trên iOS 26.6.1, nhưng lỗi vô tình tái xuất trên bản iOS 27.3. Bản iOS 27.3.1 mới phát hành đã vá lại hoàn toàn vấn đề trên."
+            ],
+            "image": "img2"
+          },
+          {
+            "heading": "Lỗi cho phép kẻ tấn công chặn lưu lượng mạng",
+            "paragraphs": [
+              "Khi ở vị trí đặc quyền trong mạng, kẻ tấn công có thể lợi dụng lỗ hổng này để chặn lưu lượng mạng của thiết bị. Apple đã xử lý đồng bộ lỗi này trên cả iOS 27.3.1 và iPadOS 27.3.1 trong đợt phát hành ngày 21/12/2026."
+            ]
+          },
+          {
+            "heading": "2. iPhone, iPad nào nhận được iOS 27.3.1 và iPadOS 27.3.1?",
+            "paragraphs": [
+              "Bản iOS 27.3.1 tương thích với tất cả các mẫu từ iPhone 11 trở lên. Với dòng iPad, iPadOS 27.3.1 hỗ trợ iPad Pro 12,9 inch thế hệ 4 trở lên, iPad Pro 11 inch thế hệ 2 trở lên, iPad Air thế hệ 4 trở lên, iPad thế hệ 9 trở lên và iPad mini thế hệ 6 trở lên.",
+              "Cùng ngày 21/12/2026 theo giờ Mỹ, Apple cũng tung loạt bản cập nhật vá lỗi cho hệ sinh thái: macOS Golden Gate 27.3.1 (các máy cũ hơn nhận macOS 26.7.5, macOS 15.8.5 và macOS 14.8.10), watchOS 27.3.1 (Apple Watch Series 9 trở lên), tvOS 27.3.1 (Apple TV 4K thế hệ 2 trở lên), visionOS 27.3.1 (Apple Vision Pro) cùng HomePod Software 27.3.1."
+            ],
+            "bullets": [
+              "iPhone: iPhone 11 trở lên (iOS 27.3.1)",
+              "iPad: iPad Pro 12,9\" Gen 4+, iPad Pro 11\" Gen 2+, iPad Air Gen 4+, iPad Gen 9+, iPad mini Gen 6+",
+              "Mac: macOS Golden Gate 27.3.1 (hoặc 26.7.5 / 15.8.5 / 14.8.10 cho đời cũ)",
+              "Thiết bị khác: watchOS 27.3.1, tvOS 27.3.1, visionOS 27.3.1, HomePod Software 27.3.1"
+            ],
+            "image": "img3"
+          },
+          {
+            "heading": "3. Cách cập nhật iOS 27.3.1 trên iPhone và iPad",
+            "paragraphs": [
+              "Bạn có thể tải và cài đặt bản vá miễn phí ngay trong phần Cài đặt trên máy qua 3 bước đơn giản:"
+            ],
+            "bullets": [
+              "Bước 1: Mở Cài đặt (Settings) → chọn Cài đặt chung (General).",
+              "Bước 2: Nhấn vào mục Cập nhật phần mềm (Software Update).",
+              "Bước 3: Chọn tải về và cài đặt bản iOS 27.3.1 (hoặc iPadOS 27.3.1) cho thiết bị."
+            ],
+            "image": "img4"
+          }
+        ]
+      },
+      "en": {
+        "intro": "Apple released iOS 27.3.1 on December 21, 2026 (US time) for iPhone 11 and later, addressing three key security issues including MobileBackup, Private Relay IP leakage, and network traffic blocking.",
+        "sections": [
+          {
+            "heading": "1. What Does iOS 27.3.1 Fix?",
+            "paragraphs": [
+              "MobileBackup allowed arbitrary code execution via a malicious SQLite database (reported by OpenAI and The Citizen Lab). Apple restricted allowed backup directories. The update also fixes a WebKit regression causing Private Relay IP leaks and a privileged network traffic interception bug."
+            ],
+            "image": "img1"
+          },
+          {
+            "heading": "2. Supported Devices",
+            "paragraphs": [
+              "iOS 27.3.1 supports iPhone 11 and later. iPadOS 27.3.1 supports iPad Pro 12.9-inch (4th gen+), iPad Pro 11-inch (2nd gen+), iPad Air (4th gen+), iPad (9th gen+), and iPad mini (6th gen+). Companion updates also rolled out for macOS, watchOS, tvOS, visionOS, and HomePod."
+            ],
+            "image": "img3"
+          },
+          {
+            "heading": "3. How to Update",
+            "paragraphs": [
+              "Go to Settings → General → Software Update, then download and install 27.3.1."
+            ],
+            "image": "img4"
+          }
+        ]
+      },
+      "zh": {
+        "intro": "苹果于美国时间 2026 年 12 月 21 日面向 iPhone 11 及以上机型发布 iOS 27.3.1，集中修复 MobileBackup 漏洞、Private Relay 泄露 IP 问题以及网络流量拦截漏洞。",
+        "sections": [
+          {
+            "heading": "1. iOS 27.3.1 修复了哪些问题？",
+            "paragraphs": [
+              "本次更新修复了由 OpenAI 与 The Citizen Lab 报告的 MobileBackup SQLite 漏洞，并重新修复了 iOS 27.3 中回归的 WebKit 专用代理 IP 泄露问题以及网络流量拦截漏洞。"
+            ],
+            "image": "img1"
+          },
+          {
+            "heading": "2. 支持设备",
+            "paragraphs": [
+              "iPhone 11 及以上机型可升级 iOS 27.3.1；iPadOS 27.3.1 支持对应新款 iPad Pro、Air、基础款及 mini。同日苹果还推送了 macOS、watchOS、tvOS、visionOS 与 HomePod 更新。"
+            ],
+            "image": "img3"
+          },
+          {
+            "heading": "3. 更新步骤",
+            "paragraphs": [
+              "前往“设置”→“通用”→“软件更新”，下载并安装 27.3.1。"
+            ],
+            "image": "img4"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "selfie-sing-apple-music",
+    "isLatest": false,
+    "thumbnail": "assets/images/news/tin tức 5/selfie-sing-la-gi-4-845x475.jpg",
+    "introImage": "cover",
+    "date": "18/12/2026",
+    "source": "Tác giả: Nguyễn Tường Vy, Nguồn: TopZone",
+    "category": {
+      "vi": "Apple Music",
+      "en": "Apple Music",
+      "zh": "Apple Music"
+    },
+    "title": {
+      "vi": "Selfie Sing Apple Music: Cách dùng và các dòng iPhone được hỗ trợ",
+      "en": "Selfie Sing Apple Music: Cách dùng và các dòng iPhone được hỗ trợ",
+      "zh": "Selfie Sing Apple Music: Cách dùng và các dòng iPhone được hỗ trợ"
+    },
+    "summary": {
+      "vi": "Selfie Sing Apple Music cho quay video hát karaoke bằng camera trước iPhone, thêm hiệu ứng micro rồi chia sẻ ngay. Xem máy hỗ trợ. Click xem ngay!",
+      "en": "Selfie Sing Apple Music cho quay video hát karaoke bằng camera trước iPhone, thêm hiệu ứng micro rồi chia sẻ ngay. Xem máy hỗ trợ. Click xem ngay!",
+      "zh": "Selfie Sing Apple Music cho quay video hát karaoke bằng camera trước iPhone, thêm hiệu ứng micro rồi chia sẻ ngay. Xem máy hỗ trợ. Click xem ngay!"
+    },
+    "images": {
+      "cover": "assets/images/news/tin tức 4/tinh-nang-dang-thu-voi-siri-ai-tz-1-1797301581672-497xgu639329235818253872.jpg",
+      "calendar": "assets/images/news/tin tức 4/tinh-nang-dang-thu-voi-siri-ai-tz-2-1797301583483-thqki2639329235836302229.jpg",
+      "nutrition": "assets/images/news/tin tức 4/tinh-nang-dang-thu-voi-siri-ai-tz-3-1797304759637-kwq2td639329267597326595.jpg",
+      "readPage": "assets/images/news/tin tức 4/tinh-nang-dang-thu-voi-siri-ai-tz-4-1797303455773-mhxjpl639329254558940264.jpg",
+      "poster": "assets/images/news/tin tức 4/tinh-nang-dang-thu-voi-siri-ai-tz-5-1797301630415-jq95t7639329236305944129.jpg",
+      "ecosystem": "assets/images/news/tin tức 4/tinh-nang-dang-thu-voi-siri-ai-tz-6-1797301701894-2spfyo639329237020797144.jpg",
+      "visualSearch": "assets/images/news/tin tức 4/tinh-nang-dang-thu-voi-siri-ai-tz-7-1797303460951-gmvckv639329254610418454.jpg"
+    },
+    "content": {
+      "vi": {
+        "intro": "Từ bản cập nhật iOS 27.3, Siri AI tích hợp Apple Intelligence đã hiểu và phản hồi tiếng Việt tự nhiên hơn hẳn thế hệ cũ. Dưới đây là 10 cách sử dụng thực tế giúp bạn khai thác tối đa trợ lý thông minh này trên iPhone, iPad và Mac.",
+        "sections": [
+          {
+            "heading": "1. Dọn hộp thư đến hàng loạt trong ứng dụng Mail",
+            "paragraphs": [
+              "Khi liên kết tài khoản email vào ứng dụng Mail mặc định, bạn có thể ra lệnh cho Siri AI lọc, gom nhóm hoặc di chuyển tối đa 1.000 thư cùng lúc theo chủ đề công việc, học tập hoặc thư quảng cáo."
+            ]
+          },
+          {
+            "heading": "2. Chọn ảnh đẹp và tạo album nhanh trong Ảnh",
+            "paragraphs": [
+              "Thay vì tự lướt hàng trăm tấm hình sau mỗi chuyến đi hoặc buổi tiệc, bạn chỉ cần nhờ Siri chọn những bức ảnh nổi bật nhất và gom tự động vào một album kỷ niệm mới."
+            ]
+          },
+          {
+            "heading": "3. Tìm khung giờ trống và dời lịch họp thông minh",
+            "paragraphs": [
+              "Khi lịch làm việc bị chồng chéo, Siri AI có thể kiểm tra trực tiếp ứng dụng Lịch, tìm khung giờ rảnh tiếp theo và đề xuất dời cuộc hẹn phù hợp chỉ bằng một câu lệnh."
+            ],
+            "image": "calendar"
+          },
+          {
+            "heading": "4. Quản lý tab Safari và hỏi đáp nội dung tài liệu",
+            "paragraphs": [
+              "Siri có thể phân loại, đóng hoặc sắp xếp nhiều tab Safari cùng lúc. Đáng chú ý hơn, trợ lý đọc hiểu toàn bộ trang web hoặc tài liệu đang mở trên màn hình để trả lời ngay câu hỏi chi tiết của bạn."
+            ],
+            "image": "readPage"
+          },
+          {
+            "heading": "5. Tra cứu dữ liệu giấc ngủ và ghi nhanh chỉ số sức khỏe",
+            "paragraphs": [
+              "Bạn có thể hỏi nhanh điểm giấc ngủ trung bình, quãng đường chạy bộ dài nhất trong năm hoặc yêu cầu Siri ghi lại thời điểm uống thuốc, triệu chứng hằng ngày vào ứng dụng Sức Khỏe."
+            ]
+          },
+          {
+            "heading": "6. Nhận diện món ăn và tra cứu giá trị dinh dưỡng",
+            "paragraphs": [
+              "Kết hợp Trí tuệ thị giác (Visual Intelligence), chỉ cần hướng camera hoặc chọn ảnh món ăn, hệ thống sẽ nhận diện tên món và hiển thị thông tin dinh dưỡng trực quan ngay trên màn hình."
+            ],
+            "image": "nutrition"
+          },
+          {
+            "heading": "7. Quét áp phích sự kiện để thêm vào Lịch",
+            "paragraphs": [
+              "Khi chụp hoặc xem tờ rơi, poster sự kiện trên iPhone và iPad, Siri AI tự động trích xuất ngày giờ, lịch trình chi tiết và hiện nút Thêm vào Lịch (Add to Calendar) nhanh chóng."
+            ],
+            "image": "poster"
+          },
+          {
+            "heading": "8. Tìm kiếm hình ảnh sản phẩm trực quan từ màn hình",
+            "paragraphs": [
+              "Khi bắt gặp món đồ ưng ý trên ảnh hoặc trình duyệt, bạn có thể khoanh chọn để tìm kiếm hình ảnh tương tự và đối chiếu giá trên các nền tảng mua sắm quen thuộc."
+            ],
+            "image": "visualSearch"
+          },
+          {
+            "heading": "9. Soạn thảo, tóm tắt văn bản và lọc thông tin từ Spotlight",
+            "paragraphs": [
+              "Từ thanh tìm kiếm Spotlight hoặc giao diện Hỏi Siri, người dùng có thể yêu cầu viết nháp email theo lịch rảnh, tóm tắt ghi chú dài hoặc trích xuất lịch hẹn từ tin nhắn, thư thoại."
+            ]
+          },
+          {
+            "heading": "10. Phối hợp đa ứng dụng & thiết bị Apple đồng bộ",
+            "paragraphs": [
+              "Siri AI hoạt động xuyên suốt giữa iPhone, iPad, Mac và hệ thống Smart Home, cho phép thực hiện chuỗi thao tác nhiều bước chỉ trong một câu nói tiếng Việt tự nhiên.",
+              "Lưu ý: Để sử dụng Siri AI tiếng Việt, thiết bị cần thuộc dòng máy hỗ trợ Apple Intelligence (từ iPhone 15 Pro trở lên, iPad/Mac chip M-series) và đã nâng cấp lên iOS/iPadOS/macOS 27.3 trở lên."
+            ],
+            "image": "ecosystem"
+          }
+        ]
+      },
+      "en": {
+        "intro": "Starting with iOS 27.3, Siri AI powered by Apple Intelligence understands and responds in Vietnamese much more naturally. Here are 10 practical ways to get the most out of this smarter assistant across iPhone, iPad, and Mac.",
+        "sections": [
+          {
+            "heading": "1. Bulk-clean your inbox in Apple Mail",
+            "paragraphs": [
+              "Once your email account is connected to Mail, you can ask Siri AI to sort, group, or move up to 1,000 emails at once into folders for work, school, or newsletters."
+            ]
+          },
+          {
+            "heading": "2. Pick top photos and create albums automatically",
+            "paragraphs": [
+              "Instead of scrolling through hundreds of shots after an event, ask Siri to select the best moments and organize them into a new memory album."
+            ]
+          },
+          {
+            "heading": "3. Find open slots and reschedule conflicting meetings",
+            "paragraphs": [
+              "When meetings overlap, Siri AI checks your Calendar availability, identifies the next open slot, and proposes a clean reschedule in seconds."
+            ],
+            "image": "calendar"
+          },
+          {
+            "heading": "4. Manage Safari tabs and ask about on-screen pages",
+            "paragraphs": [
+              "Siri can group, move, or close multiple Safari tabs together and read the full web page or document on screen to answer specific questions."
+            ],
+            "image": "readPage"
+          },
+          {
+            "heading": "5. Check sleep metrics and log health notes",
+            "paragraphs": [
+              "Ask for your average sleep score or longest run of the year, or have Siri quickly log medication times and daily health notes in the Health app."
+            ]
+          },
+          {
+            "heading": "6. Recognize dishes and look up nutrition facts",
+            "paragraphs": [
+              "With Visual Intelligence, pointing your camera or selecting a food photo lets you identify the dish and view clear nutritional insights on screen."
+            ],
+            "image": "nutrition"
+          },
+          {
+            "heading": "7. Scan event posters and add them to Calendar",
+            "paragraphs": [
+              "When viewing a flyer or event schedule on iPhone or iPad, Siri AI extracts dates and times automatically and surfaces an instant Add to Calendar action."
+            ],
+            "image": "poster"
+          },
+          {
+            "heading": "8. Search visually for products directly from your screen",
+            "paragraphs": [
+              "Spot an item you like in a photo or webpage and trigger visual search to find matching products across popular shopping platforms."
+            ],
+            "image": "visualSearch"
+          },
+          {
+            "heading": "9. Draft text, summarize notes, and query via Spotlight",
+            "paragraphs": [
+              "From Spotlight or Type to Siri, ask Siri to draft emails based on your free calendar slots, summarize long notes, or extract reminders from voicemails and messages."
+            ]
+          },
+          {
+            "heading": "10. Cross-app workflows across the Apple ecosystem",
+            "paragraphs": [
+              "Siri AI works seamlessly across iPhone, iPad, Mac, and Smart Home accessories, handling multi-step requests from a single natural command.",
+              "Note: Vietnamese Siri AI requires an Apple Intelligence-compatible device (iPhone 15 Pro or newer, or Apple silicon iPad/Mac) running version 27.3 or later."
+            ],
+            "image": "ecosystem"
+          }
+        ]
+      },
+      "zh": {
+        "intro": "自 iOS 27.3 起，结合 Apple Intelligence 的 Siri AI 正式支持越南语，语义理解和对话响应更加自然。以下是在 iPhone、iPad 和 Mac 上最值得体验的 10 种实用方式。",
+        "sections": [
+          {
+            "heading": "1. 在邮件应用中批量整理收件箱",
+            "paragraphs": [
+              "将邮箱绑定到系统“邮件”应用后，可让 Siri AI 一次性分类、归档或移动多达 1,000 封邮件，轻松区分工作、学习与推广信息。"
+            ]
+          },
+          {
+            "heading": "2. 自动挑选照片并生成相册",
+            "paragraphs": [
+              "聚会或旅行结束后，无需手动翻找数百张照片，让 Siri 筛选出精彩瞬间并自动创建新的回忆相册。"
+            ]
+          },
+          {
+            "heading": "3. 查找空闲时段并重新安排冲突日程",
+            "paragraphs": [
+              "遇到会议时间重叠时，Siri AI 会查看“日历”中的空档，并快速给出新的会议时间建议。"
+            ],
+            "image": "calendar"
+          },
+          {
+            "heading": "4. 管理 Safari 标签页并针对页面内容提问",
+            "paragraphs": [
+              "Siri 支持批量整理或关闭 Safari 标签页，还能读取当前网页或文档的完整内容，直接回答你的细节问题。"
+            ],
+            "image": "readPage"
+          },
+          {
+            "heading": "5. 查询睡眠数据并记录健康信息",
+            "paragraphs": [
+              "随时询问平均睡眠评分、年度最长跑步记录，或让 Siri 快速在“健康”应用中记录服药时间与日常体征。"
+            ]
+          },
+          {
+            "heading": "6. 识别餐食并查询营养成分",
+            "paragraphs": [
+              "结合视觉智能，对准食物拍照或选取美食图片即可识别菜品并展示营养价值评估。"
+            ],
+            "image": "nutrition"
+          },
+          {
+            "heading": "7. 扫描活动海报并一键添加到日历",
+            "paragraphs": [
+              "在 iPhone 或 iPad 上查看活动海报或日程表时，Siri AI 可自动识别日期与时间并提供“添加到日历”快捷按钮。"
+            ],
+            "image": "poster"
+          },
+          {
+            "heading": "8. 屏幕内直接进行商品视觉搜索",
+            "paragraphs": [
+              "在图片或网页中看到心仪物品时，可直接使用图像搜索在常见购物平台查找同款商品。"
+            ],
+            "image": "visualSearch"
+          },
+          {
+            "heading": "9. 结合聚焦搜索撰写邮件、总结笔记",
+            "paragraphs": [
+              "在聚焦搜索或文字输入 Siri 界面中，可根据日历空闲时间自动起草邮件、提炼长笔记重点，或从语音留言中提取待办提醒。"
+            ]
+          },
+          {
+            "heading": "10. 跨应用与跨设备的 Apple 生态协同",
+            "paragraphs": [
+              "Siri AI 贯通 iPhone、iPad、Mac 及智能家居设备，一条自然指令即可串联多项操作。",
+              "提示：体验越南语 Siri AI 需使用支持 Apple Intelligence 的机型（iPhone 15 Pro 及以上、搭载 M 系列芯片的 iPad/Mac）并升级至 27.3 及以上系统。"
+            ],
+            "image": "ecosystem"
+          }
+        ]
+      }
+    }
+  },
+    {
+    "id": "icloud-plus-apple-tv-apple-arcade",
+    "isLatest": false,
+    "thumbnail": "assets/images/news/tin tức 7/db2fd7efbe18cdb2cc9bc78cb988d380.jpg",
+    "introImage": "cover",
+    "date": "16/12/2026",
+    "source": "Tác giả: Nguyễn Tường Vy, Nguồn: TopZone",
+    "sourceUrl": "https://www.topzone.vn/tekzone/icloud-plus-apple-tv-apple-arcade-6598287",
+    "category": {
+      "vi": "Dịch vụ Apple",
+      "en": "Apple Services",
+      "zh": "Apple 服务"
+    },
+    "title": {
+      "vi": "Gói iCloud+ từ 25.000đ tại Việt Nam nay có thêm Apple TV, Apple Arcade và Apple Music Tuyển Chọn",
+      "en": "iCloud+ From 25,000 VND in Vietnam Now Includes Apple TV, Apple Arcade and Apple Music Curated",
+      "zh": "越南区 25,000 越南盾起的 iCloud+ 现已新增 Apple TV、Apple Arcade 与 Apple Music 精选电台"
+    },
+    "summary": {
+      "vi": "Từ 15/12/2026, người đăng ký iCloud+ tại Việt Nam (giá khởi điểm 25.000đ/tháng) được dùng thêm Apple TV, Apple Arcade và Apple Music Tuyển Chọn không mất thêm phí, chia sẻ tối đa 5 thành viên gia đình.",
+      "en": "Starting December 15, 2026, iCloud+ subscribers in Vietnam gain access to Apple TV, Apple Arcade, and curated Apple Music stations at no extra cost, starting at 25,000 VND/month.",
+      "zh": "自 2026 年 12 月 15 日起，越南区 iCloud+ 订阅用户无需额外付费即可畅享 Apple TV、Apple Arcade 以及 Apple Music 精选内容，月费低至 25,000 越南盾。"
+    },
+    "images": {
+      "cover": "assets/images/news/tin tức 7/db2fd7efbe18cdb2cc9bc78cb988d380.jpg",
+      "img1": "assets/images/news/tin tức 7/icloud-plus-apple-tv-apple-arcade-tz-1-1797304753184-9z58m8639329267534172067.jpg",
+      "img2": "assets/images/news/tin tức 7/icloud-plus-apple-tv-apple-arcade-tz-2-1797301663226-bd0u73639329236633940154.jpg",
+      "img3": "assets/images/news/tin tức 7/icloud-plus-apple-tv-apple-arcade-tz-3-1797301664974-w4r74b639329236651497293.jpg"
+    },
+    "captions": {
+      "cover": "Apple Arcade cùng Apple TV nay được tích hợp sẵn trong gói iCloud+ tại Việt Nam.",
+      "img1": "Áp phích Ted Lasso cùng kho Apple Originals trong ứng dụng Apple TV trên iPhone.",
+      "img2": "Tab Trang Chủ Apple Music hiển thị danh sách đài phát không quảng cáo Tuyển Chọn.",
+      "img3": "Gói iCloud+ từ 25.000đ/tháng kết hợp lưu trữ đám mây với phim ảnh, game và âm nhạc."
+    },
+    "content": {
+      "vi": {
+        "intro": "Từ ngày 15/12/2026, người đăng ký iCloud+ tại Việt Nam được truy cập Apple TV, Apple Arcade và Apple Music Tuyển Chọn mà không phải trả thêm phí. Gói lưu trữ này có giá khởi điểm chỉ từ 25.000đ mỗi tháng, vừa đảm bảo sao lưu an toàn vừa mở rộng kho giải trí trên toàn hệ sinh thái Apple.",
+        "noteBox": "Lưu ý: Giá gói dịch vụ được cập nhật ngày 15/12/2026, có thể thay đổi tùy thời điểm và khu vực. Gói từ 200GB mở thêm nhiều tính năng Siri AI và Apple Intelligence chọn lọc.",
+        "sections": [
+          {
+            "heading": "1. iCloud+ ở Việt Nam có thêm quyền lợi gì?",
+            "paragraphs": [
+              "Bên cạnh dung lượng lưu trữ lớn hơn, Lời Mời Apple và các tính năng bảo vệ quyền riêng tư nâng cao, người dùng iCloud+ tại Việt Nam từ 15/12/2026 được bổ sung thêm ba dịch vụ giải trí miễn phí đi kèm trong gói:"
+            ]
+          },
+          {
+            "heading": "Apple TV với các series và phim đoạt giải",
+            "paragraphs": [
+              "Bạn có thể thưởng thức phim chính kịch, hài kịch, phim lẻ, phim tài liệu cùng nội dung cho trẻ em và gia đình cập nhật hàng tuần. Kho Apple Originals đã đạt hơn 900 chiến thắng và hơn 3.900 đề cử với nhiều tác phẩm nổi bật như Ted Lasso, F1, Cắt Rời Ký Ức (Severance), Giai Điệu Con Tim (CODA), Bí Ẩn Thị Trấn Widow's Bay, Chuyện Hãng Phim (The Studio), Kẻ Lạc Loài (Pluribus) và Hành Trình Bản Lĩnh (Being Heumann).",
+              "Ứng dụng Apple TV hiện có mặt trên hơn 1 tỷ màn hình gồm iPhone, iPad, Mac, Apple TV 4K, TV thông minh, máy chơi game và nền tảng web tv.apple.com."
+            ],
+            "image": "img1"
+          },
+          {
+            "heading": "Apple Arcade có hơn 200 tựa game không quảng cáo",
+            "paragraphs": [
+              "Kho game tuyển chọn không giới hạn, hoàn toàn không chứa quảng cáo và không có mục mua hàng trong ứng dụng, hỗ trợ chơi ngoại tuyến mượt mà trên iPhone, iPad, Mac và Apple TV 4K qua tab Arcade trong App Store hoặc ứng dụng Apple Games."
+            ],
+            "bullets": [
+              "Thể thao & mô phỏng: Football Manager 27 Touch, NBA 2K27 Arcade Edition, Madden NFL 27 Arcade Edition, Ultimate Pool Battle+",
+              "Giải trí & gia đình: Hello Kitty Island Adventure, Angry Birds Reloaded, Sneaky Sasquatch, Cooking Mama: Cuisine!, Block Blast!+, Subway Surfers+"
+            ]
+          },
+          {
+            "heading": "Apple Music Tuyển Chọn và ưu đãi gói Apple Music đầy đủ",
+            "paragraphs": [
+              "Người dùng được nghe các đài phát không quảng cáo, nhạc theo khu vực, Top Bài Hát, thập niên 80 và 90 ngay ở tab Trang Chủ trong ứng dụng Apple Music.",
+              "Nếu muốn sử dụng Âm Thanh Không Gian (Spatial Audio), Dịch Lời Bài Hát và AutoMix, bạn có thể nâng cấp gói Apple Music đầy đủ với giá ưu đãi 55.000đ/tháng (Cá Nhân) hoặc 79.000đ/tháng (Gia Đình). Trường hợp dùng qua Chia Sẻ Trong Gia Đình, mức giảm giá chỉ áp dụng cho người trực tiếp thanh toán gói iCloud+."
+            ],
+            "image": "img2"
+          },
+          {
+            "heading": "2. Giá iCloud+ tại Việt Nam là bao nhiêu?",
+            "paragraphs": [
+              "Gói 50GB có mức giá khởi điểm từ 25.000đ mỗi tháng, kèm các mức dung lượng cao hơn theo nhu cầu. Bạn có thể chia sẻ gói qua Chia Sẻ Trong Gia Đình cho tối đa 5 thành viên khác.",
+              "Đáng chú ý, các gói iCloud+ từ 200GB trở lên cho phép truy cập thêm nhiều tính năng Siri AI và các công cụ Apple Intelligence chọn lọc như chỉnh sửa hình ảnh và tự động hóa cùng Phím Tắt."
+            ],
+            "image": "img3"
+          },
+          {
+            "heading": "3. Người đang đăng ký Apple TV hoặc Apple Arcade riêng lẻ cần biết gì?",
+            "paragraphs": [
+              "Bạn vẫn tiếp tục sử dụng không gián đoạn thông qua gói iCloud+. Hiện tại, Apple TV và Apple Arcade không còn khả dụng dưới dạng đăng ký riêng lẻ trực tiếp qua Apple tại Việt Nam. Để kiểm tra trạng thái hoặc đổi dung lượng, hãy mở ứng dụng Cài Đặt trên iPhone, iPad hoặc Mac."
+            ]
+          }
+        ]
+      },
+      "en": {
+        "intro": "From December 15, 2026, iCloud+ subscribers in Vietnam (starting at 25,000 VND/month) receive Apple TV, Apple Arcade, and Apple Music curated stations at no additional charge.",
+        "sections": [
+          {
+            "heading": "1. New Included Benefits",
+            "paragraphs": [
+              "Includes award-winning Apple Originals on Apple TV, 200+ ad-free games on Apple Arcade with offline play, and curated ad-free Apple Music stations. Subscribers also get discounted full Apple Music plans (55,000 VND Personal / 79,000 VND Family)."
+            ],
+            "image": "img1"
+          },
+          {
+            "heading": "2. Pricing & Family Sharing",
+            "paragraphs": [
+              "Starts at 25,000 VND/month for 50GB and supports Family Sharing with up to 5 others. Plans of 200GB+ unlock additional Siri AI and Apple Intelligence tools."
+            ],
+            "image": "img3"
+          }
+        ]
+      },
+      "zh": {
+        "intro": "自 2026 年 12 月 15 日起，越南区 iCloud+ 用户（50GB 起价 25,000 越南盾/月）可免费享有 Apple TV、Apple Arcade 和 Apple Music 精选电台。",
+        "sections": [
+          {
+            "heading": "1. 新增权益",
+            "paragraphs": [
+              "包含 Apple TV 获奖原创剧集与电影、200 余款无广告离线游戏 Apple Arcade，以及 Apple Music 无广告精选电台；完整版 Apple Music 享受优惠月费（个人 55,000 越南盾 / 家庭 79,000 越南盾）。"
+            ],
+            "image": "img1"
+          },
+          {
+            "heading": "2. 价格与家庭共享",
+            "paragraphs": [
+              "50GB 档位每月 25,000 越南盾起，最多可与 5 位家庭成员共享；200GB 及以上档位还解锁更多 Siri AI 与 Apple Intelligence 功能。"
+            ],
+            "image": "img3"
+          }
+        ]
+      }
+    }
+  },
+  {
     id: "siri-ai-10-cach-dung-dang-thu",
-    isLatest: true,
+    isLatest: false,
     thumbnail:
-      "assets/images/news/4/tinh-nang-dang-thu-voi-siri-ai-tz-1-1797301581672-497xgu639329235818253872.jpg",
+      "assets/images/news/tin tức 4/tinh-nang-dang-thu-voi-siri-ai-tz-1-1797301581672-497xgu639329235818253872.jpg",
     introImage: "cover",
     date: "15/12/2026",
-    source: "Thanh Wind Official • Tổng hợp từ TopZone",
+    source: "Tác giả: Nguyễn Tường Vy, Nguồn: TopZone",
     category: {
       vi: "Apple / iOS",
       en: "Apple / iOS",
@@ -1069,19 +1598,19 @@ const NEWS_ARTICLES = [
     },
     images: {
       cover:
-        "assets/images/news/4/tinh-nang-dang-thu-voi-siri-ai-tz-1-1797301581672-497xgu639329235818253872.jpg",
+        "assets/images/news/tin tức 4/tinh-nang-dang-thu-voi-siri-ai-tz-1-1797301581672-497xgu639329235818253872.jpg",
       calendar:
-        "assets/images/news/4/tinh-nang-dang-thu-voi-siri-ai-tz-2-1797301583483-thqki2639329235836302229.jpg",
+        "assets/images/news/tin tức 4/tinh-nang-dang-thu-voi-siri-ai-tz-2-1797301583483-thqki2639329235836302229.jpg",
       nutrition:
-        "assets/images/news/4/tinh-nang-dang-thu-voi-siri-ai-tz-3-1797304759637-kwq2td639329267597326595.jpg",
+        "assets/images/news/tin tức 4/tinh-nang-dang-thu-voi-siri-ai-tz-3-1797304759637-kwq2td639329267597326595.jpg",
       readPage:
-        "assets/images/news/4/tinh-nang-dang-thu-voi-siri-ai-tz-4-1797303455773-mhxjpl639329254558940264.jpg",
+        "assets/images/news/tin tức 4/tinh-nang-dang-thu-voi-siri-ai-tz-4-1797303455773-mhxjpl639329254558940264.jpg",
       poster:
-        "assets/images/news/4/tinh-nang-dang-thu-voi-siri-ai-tz-5-1797301630415-jq95t7639329236305944129.jpg",
+        "assets/images/news/tin tức 4/tinh-nang-dang-thu-voi-siri-ai-tz-5-1797301630415-jq95t7639329236305944129.jpg",
       ecosystem:
-        "assets/images/news/4/tinh-nang-dang-thu-voi-siri-ai-tz-6-1797301701894-2spfyo639329237020797144.jpg",
+        "assets/images/news/tin tức 4/tinh-nang-dang-thu-voi-siri-ai-tz-6-1797301701894-2spfyo639329237020797144.jpg",
       visualSearch:
-        "assets/images/news/4/tinh-nang-dang-thu-voi-siri-ai-tz-7-1797303460951-gmvckv639329254610418454.jpg",
+        "assets/images/news/tin tức 4/tinh-nang-dang-thu-voi-siri-ai-tz-7-1797303460951-gmvckv639329254610418454.jpg",
     },
     content: {
       vi: {
@@ -1306,263 +1835,13 @@ const NEWS_ARTICLES = [
     },
   },
   {
-    "id": "selfie-sing-apple-music",
-    "isLatest": true,
-    "thumbnail": "assets/images/news/5/selfie-sing-la-gi-4-845x475.jpg",
-    "introImage": "cover",
-    "date": "18/12/2026",
-    "source": "TopZone",
-    "category": {
-      "vi": "Apple Music",
-      "en": "Apple Music",
-      "zh": "Apple Music"
-    },
-    "title": {
-      "vi": "Selfie Sing Apple Music: Cách dùng và các dòng iPhone được hỗ trợ",
-      "en": "Selfie Sing Apple Music: Cách dùng và các dòng iPhone được hỗ trợ",
-      "zh": "Selfie Sing Apple Music: Cách dùng và các dòng iPhone được hỗ trợ"
-    },
-    "summary": {
-      "vi": "Selfie Sing Apple Music cho quay video hát karaoke bằng camera trước iPhone, thêm hiệu ứng micro rồi chia sẻ ngay. Xem máy hỗ trợ. Click xem ngay!",
-      "en": "Selfie Sing Apple Music cho quay video hát karaoke bằng camera trước iPhone, thêm hiệu ứng micro rồi chia sẻ ngay. Xem máy hỗ trợ. Click xem ngay!",
-      "zh": "Selfie Sing Apple Music cho quay video hát karaoke bằng camera trước iPhone, thêm hiệu ứng micro rồi chia sẻ ngay. Xem máy hỗ trợ. Click xem ngay!"
-    },
-    "images": {
-      "cover": "assets/images/news/4/tinh-nang-dang-thu-voi-siri-ai-tz-1-1797301581672-497xgu639329235818253872.jpg",
-      "calendar": "assets/images/news/4/tinh-nang-dang-thu-voi-siri-ai-tz-2-1797301583483-thqki2639329235836302229.jpg",
-      "nutrition": "assets/images/news/4/tinh-nang-dang-thu-voi-siri-ai-tz-3-1797304759637-kwq2td639329267597326595.jpg",
-      "readPage": "assets/images/news/4/tinh-nang-dang-thu-voi-siri-ai-tz-4-1797303455773-mhxjpl639329254558940264.jpg",
-      "poster": "assets/images/news/4/tinh-nang-dang-thu-voi-siri-ai-tz-5-1797301630415-jq95t7639329236305944129.jpg",
-      "ecosystem": "assets/images/news/4/tinh-nang-dang-thu-voi-siri-ai-tz-6-1797301701894-2spfyo639329237020797144.jpg",
-      "visualSearch": "assets/images/news/4/tinh-nang-dang-thu-voi-siri-ai-tz-7-1797303460951-gmvckv639329254610418454.jpg"
-    },
-    "content": {
-      "vi": {
-        "intro": "Từ bản cập nhật iOS 27.3, Siri AI tích hợp Apple Intelligence đã hiểu và phản hồi tiếng Việt tự nhiên hơn hẳn thế hệ cũ. Dưới đây là 10 cách sử dụng thực tế giúp bạn khai thác tối đa trợ lý thông minh này trên iPhone, iPad và Mac.",
-        "sections": [
-          {
-            "heading": "1. Dọn hộp thư đến hàng loạt trong ứng dụng Mail",
-            "paragraphs": [
-              "Khi liên kết tài khoản email vào ứng dụng Mail mặc định, bạn có thể ra lệnh cho Siri AI lọc, gom nhóm hoặc di chuyển tối đa 1.000 thư cùng lúc theo chủ đề công việc, học tập hoặc thư quảng cáo."
-            ]
-          },
-          {
-            "heading": "2. Chọn ảnh đẹp và tạo album nhanh trong Ảnh",
-            "paragraphs": [
-              "Thay vì tự lướt hàng trăm tấm hình sau mỗi chuyến đi hoặc buổi tiệc, bạn chỉ cần nhờ Siri chọn những bức ảnh nổi bật nhất và gom tự động vào một album kỷ niệm mới."
-            ]
-          },
-          {
-            "heading": "3. Tìm khung giờ trống và dời lịch họp thông minh",
-            "paragraphs": [
-              "Khi lịch làm việc bị chồng chéo, Siri AI có thể kiểm tra trực tiếp ứng dụng Lịch, tìm khung giờ rảnh tiếp theo và đề xuất dời cuộc hẹn phù hợp chỉ bằng một câu lệnh."
-            ],
-            "image": "calendar"
-          },
-          {
-            "heading": "4. Quản lý tab Safari và hỏi đáp nội dung tài liệu",
-            "paragraphs": [
-              "Siri có thể phân loại, đóng hoặc sắp xếp nhiều tab Safari cùng lúc. Đáng chú ý hơn, trợ lý đọc hiểu toàn bộ trang web hoặc tài liệu đang mở trên màn hình để trả lời ngay câu hỏi chi tiết của bạn."
-            ],
-            "image": "readPage"
-          },
-          {
-            "heading": "5. Tra cứu dữ liệu giấc ngủ và ghi nhanh chỉ số sức khỏe",
-            "paragraphs": [
-              "Bạn có thể hỏi nhanh điểm giấc ngủ trung bình, quãng đường chạy bộ dài nhất trong năm hoặc yêu cầu Siri ghi lại thời điểm uống thuốc, triệu chứng hằng ngày vào ứng dụng Sức Khỏe."
-            ]
-          },
-          {
-            "heading": "6. Nhận diện món ăn và tra cứu giá trị dinh dưỡng",
-            "paragraphs": [
-              "Kết hợp Trí tuệ thị giác (Visual Intelligence), chỉ cần hướng camera hoặc chọn ảnh món ăn, hệ thống sẽ nhận diện tên món và hiển thị thông tin dinh dưỡng trực quan ngay trên màn hình."
-            ],
-            "image": "nutrition"
-          },
-          {
-            "heading": "7. Quét áp phích sự kiện để thêm vào Lịch",
-            "paragraphs": [
-              "Khi chụp hoặc xem tờ rơi, poster sự kiện trên iPhone và iPad, Siri AI tự động trích xuất ngày giờ, lịch trình chi tiết và hiện nút Thêm vào Lịch (Add to Calendar) nhanh chóng."
-            ],
-            "image": "poster"
-          },
-          {
-            "heading": "8. Tìm kiếm hình ảnh sản phẩm trực quan từ màn hình",
-            "paragraphs": [
-              "Khi bắt gặp món đồ ưng ý trên ảnh hoặc trình duyệt, bạn có thể khoanh chọn để tìm kiếm hình ảnh tương tự và đối chiếu giá trên các nền tảng mua sắm quen thuộc."
-            ],
-            "image": "visualSearch"
-          },
-          {
-            "heading": "9. Soạn thảo, tóm tắt văn bản và lọc thông tin từ Spotlight",
-            "paragraphs": [
-              "Từ thanh tìm kiếm Spotlight hoặc giao diện Hỏi Siri, người dùng có thể yêu cầu viết nháp email theo lịch rảnh, tóm tắt ghi chú dài hoặc trích xuất lịch hẹn từ tin nhắn, thư thoại."
-            ]
-          },
-          {
-            "heading": "10. Phối hợp đa ứng dụng & thiết bị Apple đồng bộ",
-            "paragraphs": [
-              "Siri AI hoạt động xuyên suốt giữa iPhone, iPad, Mac và hệ thống Smart Home, cho phép thực hiện chuỗi thao tác nhiều bước chỉ trong một câu nói tiếng Việt tự nhiên.",
-              "Lưu ý: Để sử dụng Siri AI tiếng Việt, thiết bị cần thuộc dòng máy hỗ trợ Apple Intelligence (từ iPhone 15 Pro trở lên, iPad/Mac chip M-series) và đã nâng cấp lên iOS/iPadOS/macOS 27.3 trở lên."
-            ],
-            "image": "ecosystem"
-          }
-        ]
-      },
-      "en": {
-        "intro": "Starting with iOS 27.3, Siri AI powered by Apple Intelligence understands and responds in Vietnamese much more naturally. Here are 10 practical ways to get the most out of this smarter assistant across iPhone, iPad, and Mac.",
-        "sections": [
-          {
-            "heading": "1. Bulk-clean your inbox in Apple Mail",
-            "paragraphs": [
-              "Once your email account is connected to Mail, you can ask Siri AI to sort, group, or move up to 1,000 emails at once into folders for work, school, or newsletters."
-            ]
-          },
-          {
-            "heading": "2. Pick top photos and create albums automatically",
-            "paragraphs": [
-              "Instead of scrolling through hundreds of shots after an event, ask Siri to select the best moments and organize them into a new memory album."
-            ]
-          },
-          {
-            "heading": "3. Find open slots and reschedule conflicting meetings",
-            "paragraphs": [
-              "When meetings overlap, Siri AI checks your Calendar availability, identifies the next open slot, and proposes a clean reschedule in seconds."
-            ],
-            "image": "calendar"
-          },
-          {
-            "heading": "4. Manage Safari tabs and ask about on-screen pages",
-            "paragraphs": [
-              "Siri can group, move, or close multiple Safari tabs together and read the full web page or document on screen to answer specific questions."
-            ],
-            "image": "readPage"
-          },
-          {
-            "heading": "5. Check sleep metrics and log health notes",
-            "paragraphs": [
-              "Ask for your average sleep score or longest run of the year, or have Siri quickly log medication times and daily health notes in the Health app."
-            ]
-          },
-          {
-            "heading": "6. Recognize dishes and look up nutrition facts",
-            "paragraphs": [
-              "With Visual Intelligence, pointing your camera or selecting a food photo lets you identify the dish and view clear nutritional insights on screen."
-            ],
-            "image": "nutrition"
-          },
-          {
-            "heading": "7. Scan event posters and add them to Calendar",
-            "paragraphs": [
-              "When viewing a flyer or event schedule on iPhone or iPad, Siri AI extracts dates and times automatically and surfaces an instant Add to Calendar action."
-            ],
-            "image": "poster"
-          },
-          {
-            "heading": "8. Search visually for products directly from your screen",
-            "paragraphs": [
-              "Spot an item you like in a photo or webpage and trigger visual search to find matching products across popular shopping platforms."
-            ],
-            "image": "visualSearch"
-          },
-          {
-            "heading": "9. Draft text, summarize notes, and query via Spotlight",
-            "paragraphs": [
-              "From Spotlight or Type to Siri, ask Siri to draft emails based on your free calendar slots, summarize long notes, or extract reminders from voicemails and messages."
-            ]
-          },
-          {
-            "heading": "10. Cross-app workflows across the Apple ecosystem",
-            "paragraphs": [
-              "Siri AI works seamlessly across iPhone, iPad, Mac, and Smart Home accessories, handling multi-step requests from a single natural command.",
-              "Note: Vietnamese Siri AI requires an Apple Intelligence-compatible device (iPhone 15 Pro or newer, or Apple silicon iPad/Mac) running version 27.3 or later."
-            ],
-            "image": "ecosystem"
-          }
-        ]
-      },
-      "zh": {
-        "intro": "自 iOS 27.3 起，结合 Apple Intelligence 的 Siri AI 正式支持越南语，语义理解和对话响应更加自然。以下是在 iPhone、iPad 和 Mac 上最值得体验的 10 种实用方式。",
-        "sections": [
-          {
-            "heading": "1. 在邮件应用中批量整理收件箱",
-            "paragraphs": [
-              "将邮箱绑定到系统“邮件”应用后，可让 Siri AI 一次性分类、归档或移动多达 1,000 封邮件，轻松区分工作、学习与推广信息。"
-            ]
-          },
-          {
-            "heading": "2. 自动挑选照片并生成相册",
-            "paragraphs": [
-              "聚会或旅行结束后，无需手动翻找数百张照片，让 Siri 筛选出精彩瞬间并自动创建新的回忆相册。"
-            ]
-          },
-          {
-            "heading": "3. 查找空闲时段并重新安排冲突日程",
-            "paragraphs": [
-              "遇到会议时间重叠时，Siri AI 会查看“日历”中的空档，并快速给出新的会议时间建议。"
-            ],
-            "image": "calendar"
-          },
-          {
-            "heading": "4. 管理 Safari 标签页并针对页面内容提问",
-            "paragraphs": [
-              "Siri 支持批量整理或关闭 Safari 标签页，还能读取当前网页或文档的完整内容，直接回答你的细节问题。"
-            ],
-            "image": "readPage"
-          },
-          {
-            "heading": "5. 查询睡眠数据并记录健康信息",
-            "paragraphs": [
-              "随时询问平均睡眠评分、年度最长跑步记录，或让 Siri 快速在“健康”应用中记录服药时间与日常体征。"
-            ]
-          },
-          {
-            "heading": "6. 识别餐食并查询营养成分",
-            "paragraphs": [
-              "结合视觉智能，对准食物拍照或选取美食图片即可识别菜品并展示营养价值评估。"
-            ],
-            "image": "nutrition"
-          },
-          {
-            "heading": "7. 扫描活动海报并一键添加到日历",
-            "paragraphs": [
-              "在 iPhone 或 iPad 上查看活动海报或日程表时，Siri AI 可自动识别日期与时间并提供“添加到日历”快捷按钮。"
-            ],
-            "image": "poster"
-          },
-          {
-            "heading": "8. 屏幕内直接进行商品视觉搜索",
-            "paragraphs": [
-              "在图片或网页中看到心仪物品时，可直接使用图像搜索在常见购物平台查找同款商品。"
-            ],
-            "image": "visualSearch"
-          },
-          {
-            "heading": "9. 结合聚焦搜索撰写邮件、总结笔记",
-            "paragraphs": [
-              "在聚焦搜索或文字输入 Siri 界面中，可根据日历空闲时间自动起草邮件、提炼长笔记重点，或从语音留言中提取待办提醒。"
-            ]
-          },
-          {
-            "heading": "10. 跨应用与跨设备的 Apple 生态协同",
-            "paragraphs": [
-              "Siri AI 贯通 iPhone、iPad、Mac 及智能家居设备，一条自然指令即可串联多项操作。",
-              "提示：体验越南语 Siri AI 需使用支持 Apple Intelligence 的机型（iPhone 15 Pro 及以上、搭载 M 系列芯片的 iPad/Mac）并升级至 27.3 及以上系统。"
-            ],
-            "image": "ecosystem"
-          }
-        ]
-      }
-    }
-  },
-  {
     id: "ios-27-3-ra-mat-co-gi-moi",
-    isLatest: true,
+    isLatest: false,
     thumbnail:
-      "assets/images/news/3/ios-27-3-ra-mat-co-gi-moi-tz-1-1797301550321-xzof7p639329235506356975.jpg",
+      "assets/images/news/tin tức 3/ios-27-3-ra-mat-co-gi-moi-tz-1-1797301550321-xzof7p639329235506356975.jpg",
     introImage: "siriCalendar",
     date: "15/12/2026",
-    source: "Thanh Wind Official • Tổng hợp từ TopZone",
+    source: "Tác giả: Nguyễn Tường Vy, Nguồn: TopZone",
     category: {
       vi: "Apple / iOS",
       en: "Apple / iOS",
@@ -1580,13 +1859,13 @@ const NEWS_ARTICLES = [
     },
     images: {
       siriCalendar:
-        "assets/images/news/3/ios-27-3-ra-mat-co-gi-moi-tz-1-1797301550321-xzof7p639329235506356975.jpg",
+        "assets/images/news/tin tức 3/ios-27-3-ra-mat-co-gi-moi-tz-1-1797301550321-xzof7p639329235506356975.jpg",
       healthApp:
-        "assets/images/news/3/ios-27-3-ra-mat-co-gi-moi-tz-2-1797301552248-spabt1639329235525673226.jpg",
+        "assets/images/news/tin tức 3/ios-27-3-ra-mat-co-gi-moi-tz-2-1797301552248-spabt1639329235525673226.jpg",
       iphoneDuo:
-        "assets/images/news/3/ios-27-3-ra-mat-co-gi-moi-tz-3-1797301553797-iu5rf8639329235539660643.jpg",
+        "assets/images/news/tin tức 3/ios-27-3-ra-mat-co-gi-moi-tz-3-1797301553797-iu5rf8639329235539660643.jpg",
       safariEcosystem:
-        "assets/images/news/3/ios-27-3-ra-mat-co-gi-moi-tz-4-1797301555344-llir80639329235555300089.jpg",
+        "assets/images/news/tin tức 3/ios-27-3-ra-mat-co-gi-moi-tz-4-1797301555344-llir80639329235555300089.jpg",
     },
     content: {
       vi: {
@@ -1707,12 +1986,12 @@ const NEWS_ARTICLES = [
   },
   {
     id: "siri-ai-da-ho-tro-tieng-viet-27-3",
-    isLatest: true,
+    isLatest: false,
     thumbnail:
-      "assets/images/news/2/79952cf02e64f4b5ad9164259de12f1e.jpg",
+      "assets/images/news/tin tức 2/79952cf02e64f4b5ad9164259de12f1e.jpg",
     introImage: "cover",
     date: "15/12/2026",
-    source: "Thanh Wind Official • Tổng hợp từ TopZone",
+    source: "Tác giả: Nguyễn Tường Vy, Nguồn: TopZone",
     category: {
       vi: "Apple / iOS",
       en: "Apple / iOS",
@@ -1730,17 +2009,17 @@ const NEWS_ARTICLES = [
     },
     images: {
       cover:
-        "assets/images/news/2/79952cf02e64f4b5ad9164259de12f1e.jpg",
+        "assets/images/news/tin tức 2/79952cf02e64f4b5ad9164259de12f1e.jpg",
       ipadQa:
-        "assets/images/news/2/siri-ai-tieng-viet-tz-1-1797303411236-v7inud639329254115041750.jpg",
+        "assets/images/news/tin tức 2/siri-ai-tieng-viet-tz-1-1797303411236-v7inud639329254115041750.jpg",
       composeEmail:
-        "assets/images/news/2/siri-ai-tieng-viet-tz-2-1797300986757-sh3xio639329229870077446.jpg",
+        "assets/images/news/tin tức 2/siri-ai-tieng-viet-tz-2-1797300986757-sh3xio639329229870077446.jpg",
       writingAssist:
-        "assets/images/news/2/siri-ai-tieng-viet-tz-3-1797300988341-0kgcs0639329229885400009.jpg",
+        "assets/images/news/tin tức 2/siri-ai-tieng-viet-tz-3-1797300988341-0kgcs0639329229885400009.jpg",
       visualMenu:
-        "assets/images/news/2/siri-ai-tieng-viet-tz-4-1797300989916-sd98pv639329229901050097.jpg",
+        "assets/images/news/tin tức 2/siri-ai-tieng-viet-tz-4-1797300989916-sd98pv639329229901050097.jpg",
       askSiriBar:
-        "assets/images/news/2/siri-ai-tieng-viet-tz-5-1797300991481-f534pw639329229916329028.jpg",
+        "assets/images/news/tin tức 2/siri-ai-tieng-viet-tz-5-1797300991481-f534pw639329229916329028.jpg",
     },
     content: {
       vi: {
@@ -1875,9 +2154,9 @@ const NEWS_ARTICLES = [
     id: "ios-27-3-rc",
     isLatest: false,
     thumbnail:
-      "assets/images/news/ios-27-3-rc-co-gi-moi-tz-thumbnail-techconghe.jpg",
+      "assets/images/news/tin tức 1/ios-27-3-rc-co-gi-moi-tz-thumbnail-techconghe.jpg",
     date: "14/12/2026",
-    source: "TopZone • TekZone",
+    source: "Tác giả: Nguyễn Tường Vy, Nguồn: TopZone",
     category: {
       vi: "iOS & Thủ thuật",
       en: "iOS & Tips",
@@ -1894,14 +2173,14 @@ const NEWS_ARTICLES = [
       zh: "Apple 发布 iOS 27.3 RC，为 iPhone Duo 带来四项重要升级（面容解锁、将单手操作功能扩展至外屏、合盖锁定和多任务优化）；Safari 新增垂直标签页与自适应深色模式，健康应用和越南语 Siri 智能助手也有所改进。",
     },
     images: {
-      iphoneDuo: "assets/images/news/ios-27-3-rc-co-gi-moi-tc-1.jpg",
-      safari: "assets/images/news/ios-27-3-rc-co-gi-moi-tc-2.jpg",
-      health: "assets/images/news/ios-27-3-rc-co-gi-moi-tc-3.jpg",
-      siri: "assets/images/news/ios-27-3-rc-co-gi-moi-tc-4.jpg",
-      compatibility: "assets/images/news/ios-27-3-rc-co-gi-moi-tc-5.jpg",
-      updateSettings: "assets/images/news/ios-27-3-beta-3-cap-nhat-6.jpg",
-      updateBeta: "assets/images/news/ios-27-3-beta-3-cap-nhat-7.jpg",
-      updateNow: "assets/images/news/ios-27-3-beta-3-cap-nhat-8.jpg",
+      iphoneDuo: "assets/images/news/tin tức 1/ios-27-3-rc-co-gi-moi-tc-1.jpg",
+      safari: "assets/images/news/tin tức 1/ios-27-3-rc-co-gi-moi-tc-2.jpg",
+      health: "assets/images/news/tin tức 1/ios-27-3-rc-co-gi-moi-tc-3.jpg",
+      siri: "assets/images/news/tin tức 1/ios-27-3-rc-co-gi-moi-tc-4.jpg",
+      compatibility: "assets/images/news/tin tức 1/ios-27-3-rc-co-gi-moi-tc-5.jpg",
+      updateSettings: "assets/images/news/tin tức 1/ios-27-3-beta-3-cap-nhat-6.jpg",
+      updateBeta: "assets/images/news/tin tức 1/ios-27-3-beta-3-cap-nhat-7.jpg",
+      updateNow: "assets/images/news/tin tức 1/ios-27-3-beta-3-cap-nhat-8.jpg",
     },
     content: {
       vi: {
@@ -2774,6 +3053,31 @@ function syncBackgroundEffectsPause() {
   );
 }
 
+let activeNewsCategoryFilter = "ALL";
+
+function safeNewsImgUrl(rawPath = "") {
+  if (!rawPath) return "";
+  try {
+    return encodeURI(decodeURI(String(rawPath)));
+  } catch {
+    return encodeURI(String(rawPath));
+  }
+}
+
+function estimateReadMinutes(article) {
+  const c = article?.content?.[currentLanguage] || article?.content?.vi;
+  if (!c) return 2;
+  const parts = [c.intro || "", c.noteBox || ""];
+  for (const s of c.sections || []) {
+    parts.push(s.heading || "");
+    if (Array.isArray(s.paragraphs)) parts.push(...s.paragraphs);
+    if (Array.isArray(s.bullets)) parts.push(...s.bullets);
+    if (Array.isArray(s.steps)) s.steps.forEach((st) => parts.push(st.heading || "", st.text || ""));
+  }
+  const words = parts.join(" ").trim().split(/\s+/).filter(Boolean).length;
+  return Math.max(2, Math.round(words / 220));
+}
+
 function formatNewsIsoDate(dateStr) {
   const parts = String(dateStr || "").split("/");
   if (parts.length === 3) {
@@ -2782,202 +3086,353 @@ function formatNewsIsoDate(dateStr) {
   return "2026-12-15";
 }
 
-function renderNewsImage(article, imageKey, alt) {
-  const imagePath = article.images?.[imageKey];
-  if (!imagePath) return "";
-  return `<img src="${escapeHtml(imagePath)}" alt="${escapeHtml(alt)}" loading="lazy" class="w-full h-auto rounded-2xl my-4 object-cover border border-zinc-200/70 shadow-sm" />`;
+function renderNewsImage(article, imageKey, alt, isHero = false) {
+  const rawPath = article.images?.[imageKey];
+  if (!rawPath) return "";
+  const imageUrl = safeNewsImgUrl(rawPath);
+  const caption = article.captions?.[imageKey] || "";
+  const figClass = isHero ? "tw-ed-hero-figure" : "tw-ed-figure";
+  return `
+    <figure class="${figClass}">
+      <img
+        src="${escapeHtml(imageUrl)}"
+        alt="${escapeHtml(caption || alt)}"
+        loading="${isHero ? "eager" : "lazy"}"
+        class="tw-ed-img"
+        data-tw-zoom="${escapeHtml(imageUrl)}"
+        data-tw-zoom-cap="${escapeHtml(caption || alt)}"
+      />
+      ${caption ? `<figcaption class="tw-ed-figcaption">${escapeHtml(caption)}</figcaption>` : ""}
+    </figure>
+  `;
 }
 
 function renderNewsArticleContent(article) {
   const content = article.content[currentLanguage] || article.content.vi;
   const title = article.title[currentLanguage] || article.title.vi;
   const coverImageHtml = article.introImage
-    ? renderNewsImage(article, article.introImage, title)
+    ? renderNewsImage(article, article.introImage, title, true)
+    : "";
+  const noteBoxHtml = content.noteBox
+    ? `<aside class="tw-ed-note">${escapeHtml(content.noteBox)}</aside>`
     : "";
 
-  return `
-    ${coverImageHtml}
-    <p class="mb-6 text-base leading-relaxed text-zinc-700">${escapeHtml(content.intro)}</p>
-    ${content.sections
-      .map((section) => {
-        const paragraphs = (section.paragraphs || [])
-          .map(
-            (paragraph) =>
-              `<p class="mt-3 leading-relaxed text-zinc-700">${escapeHtml(paragraph)}</p>`,
-          )
-          .join("");
+  const sectionsHtml = (content.sections || [])
+    .map((section) => {
+      const paragraphs = (section.paragraphs || [])
+        .map((paragraph) => `<p class="tw-ed-p">${escapeHtml(paragraph)}</p>`)
+        .join("");
+      const bullets = Array.isArray(section.bullets) && section.bullets.length
+        ? `<ul class="tw-ed-ul">${section.bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join("")}</ul>`
+        : "";
 
-        if (section.steps) {
-          return `
-            <section class="mt-8">
-              <h3 class="text-xl font-extrabold">${escapeHtml(section.heading)}</h3>
-              <div class="mt-4 space-y-6">
-                ${section.steps
-                  .map(
-                    (step) => `
-                      <div>
-                        <h4 class="font-bold">${escapeHtml(step.heading)}</h4>
-                        <p class="mt-2 leading-relaxed text-zinc-700">${escapeHtml(step.text)}</p>
-                        ${renderNewsImage(article, step.image, step.heading)}
-                      </div>
-                    `,
-                  )
-                  .join("")}
-              </div>
-            </section>
-          `;
-        }
-
+      if (section.steps) {
         return `
-          <section class="mt-8">
-            <h3 class="text-xl font-extrabold">${escapeHtml(section.heading)}</h3>
+          <section class="tw-ed-section">
+            <h2 class="tw-ed-h2">${escapeHtml(section.heading)}</h2>
             ${paragraphs}
-            ${renderNewsImage(article, section.image, section.heading)}
+            ${section.steps
+              .map(
+                (step) => `
+                  <div>
+                    <h3 class="tw-ed-h3">${escapeHtml(step.heading)}</h3>
+                    <p class="tw-ed-p">${escapeHtml(step.text)}</p>
+                    ${renderNewsImage(article, step.image, step.heading, false)}
+                  </div>
+                `,
+              )
+              .join("")}
           </section>
         `;
-      })
-      .join("")}
+      }
+
+      const isSubHeading = !/^\d+\./.test(String(section.heading || "").trim());
+      const headingTag = isSubHeading ? "h3" : "h2";
+      const headingCls = isSubHeading ? "tw-ed-h3" : "tw-ed-h2";
+
+      return `
+        <section class="tw-ed-section">
+          <${headingTag} class="${headingCls}">${escapeHtml(section.heading)}</${headingTag}>
+          ${paragraphs}
+          ${bullets}
+          ${renderNewsImage(article, section.image, section.heading, false)}
+        </section>
+      `;
+    })
+    .join("");
+
+  return `${coverImageHtml}<p class="tw-ed-intro">${escapeHtml(content.intro)}</p>${noteBoxHtml}${sectionsHtml}`;
+}
+
+function getSavedEditorialTheme() {
+  try {
+    const v = localStorage.getItem("tw_news_reader_theme");
+    if (v === "light" || v === "sepia" || v === "dark") return v;
+  } catch {}
+  return "light";
+}
+
+function ensureNewsLightbox() {
+  let lb = document.getElementById("tw-news-lightbox");
+  if (lb) return lb;
+  lb = document.createElement("div");
+  lb.id = "tw-news-lightbox";
+  lb.className = "tw-news-lightbox";
+  lb.setAttribute("role", "dialog");
+  lb.setAttribute("aria-modal", "true");
+  lb.setAttribute("aria-label", "Xem ảnh phóng to");
+  lb.innerHTML = `
+    <button type="button" class="tw-news-lightbox-close" aria-label="Đóng ảnh">&times;</button>
+    <div style="display:flex;flex-direction:column;align-items:center;">
+      <img src="" alt="" />
+      <div class="tw-news-lightbox-cap"></div>
+    </div>
   `;
+  document.body.appendChild(lb);
+  const closeLb = () => lb.classList.remove("is-open");
+  lb.querySelector(".tw-news-lightbox-close")?.addEventListener("click", closeLb);
+  lb.addEventListener("click", (e) => { if (e.target === lb) closeLb(); });
+  return lb;
 }
 
 function ensureNewsModal() {
-  let modal = document.getElementById("news-modal");
-  if (modal) return modal;
+  let overlay = document.getElementById("news-reader-overlay");
+  if (overlay) return overlay;
 
-  modal = document.createElement("div");
-  modal.id = "news-modal";
-  modal.setAttribute("data-pause-background-effects", "");
-  modal.className =
-    "fixed inset-0 z-[80] hidden items-center justify-center bg-black/70 p-2 backdrop-blur-sm sm:p-4";
-  modal.setAttribute("role", "dialog");
-  modal.setAttribute("aria-modal", "true");
-  modal.setAttribute("aria-labelledby", "news-modal-title");
-  modal.innerHTML = `
-    <div class="animate-modal modal-glass-panel relative flex max-h-[92dvh] w-full max-w-4xl flex-col overflow-hidden rounded-[28px] p-4 shadow-2xl sm:p-6">
-      <header class="relative z-10 flex shrink-0 items-start justify-between gap-4 border-b border-zinc-100/80 pb-3 sm:pb-4">
-        <div class="min-w-0">
-          <p id="news-modal-category" class="text-xs font-bold tracking-wide text-blue-600"></p>
-          <h2 id="news-modal-title" class="mt-1 text-xl font-extrabold sm:text-2xl"></h2>
-        </div>
-        <button type="button" data-news-close class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-zinc-100/80 font-bold hover:bg-zinc-200" aria-label="${escapeHtml(t("news.close"))}">
-          ✕
+  overlay = document.createElement("div");
+  overlay.id = "news-reader-overlay";
+  overlay.className = "tw-editorial-overlay";
+  overlay.setAttribute("role", "dialog");
+  overlay.setAttribute("aria-modal", "true");
+  overlay.setAttribute("aria-label", "Đọc bài viết");
+  overlay.setAttribute("data-tw-read-theme", getSavedEditorialTheme());
+  overlay.innerHTML = `
+    <div class="tw-editorial-topbar">
+      <div class="tw-editorial-topbar-inner">
+        <button type="button" class="tw-editorial-back" data-news-close>
+          ← Quay lại Tin tức
         </button>
-      </header>
-      <div id="news-modal-content" class="relative z-10 min-h-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain py-4 pr-1 sm:py-5"></div>
+        <div class="tw-editorial-tools">
+          <div class="tw-ed-paper-switch" role="group" aria-label="Chế độ nền đọc">
+            <button type="button" class="tw-ed-paper-btn" data-ed-theme="light">Sáng</button>
+            <button type="button" class="tw-ed-paper-btn" data-ed-theme="sepia">Giấy ấm</button>
+            <button type="button" class="tw-ed-paper-btn" data-ed-theme="dark">Đêm</button>
+          </div>
+          <button type="button" class="tw-ed-icon-btn" data-news-share title="Sao chép liên kết" aria-label="Sao chép liên kết">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          </button>
+          <button type="button" class="tw-ed-icon-btn" data-news-close aria-label="Đóng bài viết">&times;</button>
+        </div>
+      </div>
     </div>
+    <article id="news-reader-article" class="tw-editorial-article"></article>
   `;
-  document.body.appendChild(modal);
-  document.addEventListener("visibilitychange", syncBackgroundEffectsPause);
-  new MutationObserver(() => {
-    if (!modal.classList.contains("hidden")) syncBackgroundEffectsPause();
-  }).observe(document.documentElement, {
-    attributes: true,
-    attributeFilter: ["class"],
+  document.body.appendChild(overlay);
+
+  const syncPaperBtns = (tVal) => {
+    overlay.setAttribute("data-tw-read-theme", tVal);
+    overlay.querySelectorAll("[data-ed-theme]").forEach((b) => {
+      b.classList.toggle("is-active", b.dataset.edTheme === tVal);
+    });
+  };
+  syncPaperBtns(getSavedEditorialTheme());
+
+  overlay.querySelectorAll("[data-ed-theme]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const next = btn.dataset.edTheme || "light";
+      try { localStorage.setItem("tw_news_reader_theme", next); } catch {}
+      syncPaperBtns(next);
+    });
   });
 
-  modal.querySelector("[data-news-close]")?.addEventListener("click", () => {
-    closeNewsModal();
+  overlay.querySelectorAll("[data-news-close]").forEach((btn) => {
+    btn.addEventListener("click", () => closeNewsModal(true, true));
   });
-  modal.addEventListener("click", (event) => {
-    if (event.target === modal) closeNewsModal();
+
+  overlay.querySelector("[data-news-share]")?.addEventListener("click", async () => {
+    try { await navigator.clipboard?.writeText?.(window.location.href); } catch {}
   });
+
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && !modal.classList.contains("hidden")) {
-      closeNewsModal();
+    if (event.key !== "Escape") return;
+    const lb = document.getElementById("tw-news-lightbox");
+    if (lb?.classList.contains("is-open")) {
+      lb.classList.remove("is-open");
+      return;
+    }
+    if (overlay.classList.contains("is-open")) {
+      closeNewsModal(true, true);
     }
   });
 
-  return modal;
+  window.addEventListener("hashchange", () => {
+    const h = window.location.hash || "";
+    const m = h.match(/^#tin-tuc\/([^/?#]+)/);
+    if (m && m[1]) {
+      if (activeNewsArticleId !== m[1]) openNewsModal(m[1], null, false);
+    } else if (overlay.classList.contains("is-open")) {
+      closeNewsModal(false, false);
+    }
+  });
+
+  return overlay;
 }
 
 function renderNewsModalContent(articleId) {
   const article = NEWS_ARTICLES.find((item) => item.id === articleId);
-  const modal = document.getElementById("news-modal");
-  if (!article || !modal) return;
+  const overlay = document.getElementById("news-reader-overlay");
+  if (!article || !overlay) return;
 
-  const content = article.content[currentLanguage] || article.content.vi;
   const category = article.category[currentLanguage] || article.category.vi;
   const title = article.title[currentLanguage] || article.title.vi;
-  const categoryElement = modal.querySelector("#news-modal-category");
-  const titleElement = modal.querySelector("#news-modal-title");
-  const body = modal.querySelector("#news-modal-content");
-  const closeButton = modal.querySelector("[data-news-close]");
+  const isoDate = formatNewsIsoDate(article.date);
+  const mins = estimateReadMinutes(article);
+  const artEl = overlay.querySelector("#news-reader-article");
+  if (!artEl) return;
 
-  if (categoryElement) categoryElement.textContent = category;
-  if (titleElement) titleElement.textContent = title;
-  if (closeButton) closeButton.setAttribute("aria-label", t("news.close"));
-  if (body) {
-    const isoDate = formatNewsIsoDate(article.date);
-    body.innerHTML = `
-      <div class="mb-6 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-zinc-500">
-        <span>${t("news.published")}: <time datetime="${escapeHtml(isoDate)}">${escapeHtml(article.date)}</time></span>
-        <span>${t("news.source")}: ${escapeHtml(article.source)}</span>
+  const related = NEWS_ARTICLES.filter((x) => x.id !== article.id).slice(0, 3);
+  const relatedHtml = related
+    .map((r) => {
+      const rt = r.title[currentLanguage] || r.title.vi;
+      return `
+        <button type="button" class="tw-ed-rel-card" data-news-open="${escapeHtml(r.id)}">
+          <img src="${escapeHtml(safeNewsImgUrl(r.thumbnail))}" alt="${escapeHtml(rt)}" loading="lazy" class="tw-ed-rel-thumb" />
+          <div>
+            <div class="tw-ed-rel-title">${escapeHtml(rt)}</div>
+            <div class="tw-ed-rel-meta">${escapeHtml(r.date)}</div>
+          </div>
+        </button>
+      `;
+    })
+    .join("");
+
+  artEl.innerHTML = `
+    <nav class="tw-ed-breadcrumb" aria-label="Breadcrumb">
+      <button type="button" data-news-close>Tin tức</button>
+      <span aria-hidden="true">›</span>
+      <span>${escapeHtml(category)}</span>
+    </nav>
+    <h1 class="tw-ed-h1">${escapeHtml(title)}</h1>
+    <div class="tw-ed-meta">
+      <span>Ngày đăng: <strong><time datetime="${escapeHtml(isoDate)}">${escapeHtml(article.date)}</time></strong></span>
+      <span aria-hidden="true">•</span>
+      <span><strong>${escapeHtml(article.source)}</strong></span>
+      <span aria-hidden="true">•</span>
+      <span>${mins} phút đọc</span>
+    </div>
+    ${renderNewsArticleContent(article)}
+    <div class="tw-ed-source-box">
+      <div class="tw-ed-source-text">${escapeHtml(article.source)}</div>
+      <div class="tw-ed-source-actions">
+        ${
+          article.sourceUrl
+            ? `<a href="${escapeHtml(article.sourceUrl)}" target="_blank" rel="noopener noreferrer" class="tw-ed-btn tw-ed-btn--primary">Đọc bài gốc trên TopZone ↗</a>`
+            : ""
+        }
+        <button type="button" class="tw-ed-btn" data-news-close>← Quay lại danh sách Tin tức</button>
       </div>
-      ${renderNewsArticleContent(article)}
-    `;
-    body.scrollTop = 0;
-  }
+    </div>
+    ${
+      related.length
+        ? `<section class="tw-ed-related" aria-label="Bài viết liên quan">
+            <h2 class="tw-ed-related-title">Bài viết liên quan</h2>
+            <div class="tw-ed-related-grid">${relatedHtml}</div>
+          </section>`
+        : ""
+    }
+  `;
+
+  overlay.scrollTop = 0;
+  artEl.querySelectorAll("[data-news-close]").forEach((b) => {
+    b.addEventListener("click", () => closeNewsModal(true, true));
+  });
+  artEl.querySelectorAll("[data-news-open]").forEach((b) => {
+    b.addEventListener("click", () => openNewsModal(b.dataset.newsOpen, b, true));
+  });
+  artEl.querySelectorAll("[data-tw-zoom]").forEach((img) => {
+    img.addEventListener("click", () => {
+      const lb = ensureNewsLightbox();
+      const lbImg = lb.querySelector("img");
+      const lbCap = lb.querySelector(".tw-news-lightbox-cap");
+      if (lbImg) {
+        lbImg.src = img.dataset.twZoom;
+        lbImg.alt = img.dataset.twZoomCap || "";
+      }
+      if (lbCap) lbCap.textContent = img.dataset.twZoomCap || "";
+      lb.classList.add("is-open");
+    });
+  });
 }
 
-function closeNewsModal(restoreFocus = true) {
-  const modal = document.getElementById("news-modal");
-  if (!modal) return;
-
-  modal.classList.add("hidden");
-  modal.classList.remove("flex");
+function closeNewsModal(restoreFocus = true, syncHash = true) {
+  const overlay = document.getElementById("news-reader-overlay");
+  if (!overlay) return;
+  overlay.classList.remove("is-open");
+  document.body.classList.remove("tw-news-reader-open");
+  document.getElementById("tw-news-lightbox")?.classList.remove("is-open");
   activeNewsArticleId = null;
   syncOverlayScrollLock();
   syncBackgroundEffectsPause();
 
+  if (syncHash && /^#tin-tuc\//.test(window.location.hash || "")) {
+    history.replaceState(null, "", "#tin-tuc");
+  }
   if (restoreFocus && newsModalTrigger?.isConnected) {
     newsModalTrigger.focus();
   }
   newsModalTrigger = null;
 }
 
-function openNewsModal(articleId, trigger = null) {
+function openNewsModal(articleId, trigger = null, syncHash = true) {
   const article = NEWS_ARTICLES.find((item) => item.id === articleId);
   if (!article) return;
 
-  const modal = ensureNewsModal();
+  const overlay = ensureNewsModal();
   closeTransientLayers("news");
   activeNewsArticleId = articleId;
   newsModalTrigger = trigger;
   renderNewsModalContent(articleId);
-  modal.classList.remove("hidden");
-  modal.classList.add("flex");
+  overlay.classList.add("is-open");
+  document.body.classList.add("tw-news-reader-open");
   syncOverlayScrollLock();
   syncBackgroundEffectsPause();
-  modal.querySelector("[data-news-close]")?.focus();
+
+  if (syncHash && window.location.hash !== `#tin-tuc/${articleId}`) {
+    history.pushState({ newsId: articleId }, "", `#tin-tuc/${articleId}`);
+  }
+  overlay.querySelector(".tw-editorial-back")?.focus();
 }
 
-function buildNewsCardsHtml() {
-  return NEWS_ARTICLES.map((article) => {
+function buildNewsCardsHtml(list = NEWS_ARTICLES) {
+  return list.map((article) => {
     const category = article.category[currentLanguage] || article.category.vi;
     const title = article.title[currentLanguage] || article.title.vi;
     const summary = article.summary[currentLanguage] || article.summary.vi;
     const isoDate = formatNewsIsoDate(article.date);
+    const thumbUrl = safeNewsImgUrl(article.thumbnail);
     const latestBadge = article.isLatest
-      ? `<span class="inline-flex rounded-full bg-amber-500/10 px-3 py-1 text-xs font-bold text-amber-700">${escapeHtml(t("news.latest"))}</span>`
+      ? `<span class="tw-tz-badge tw-tz-badge--latest">${escapeHtml(t("news.latest"))}</span>`
       : "";
     return `
-      <article class="overflow-hidden rounded-2xl border border-zinc-200/80 bg-white/85 shadow-sm transition hover:-translate-y-1 hover:shadow-lg flex flex-col">
-        <button type="button" data-news-open="${escapeHtml(article.id)}" aria-label="${escapeHtml(t("news.readArticle"))}: ${escapeHtml(title)}" class="flex flex-1 flex-col w-full text-left cursor-pointer">
-          <img src="${escapeHtml(article.thumbnail)}" alt="${escapeHtml(title)}" loading="lazy" class="w-full h-auto aspect-[16/9] object-cover" />
-          <div class="p-5 flex flex-1 flex-col justify-between">
+      <article class="tw-tz-row">
+        <button type="button" class="tw-tz-row-btn" data-news-open="${escapeHtml(article.id)}" aria-label="${escapeHtml(t("news.readArticle"))}: ${escapeHtml(title)}">
+          <div class="tw-tz-thumb-wrap">
+            <img src="${escapeHtml(thumbUrl)}" alt="" aria-hidden="true" loading="lazy" class="tw-tz-thumb-blur" />
+            <img src="${escapeHtml(thumbUrl)}" alt="${escapeHtml(title)}" loading="lazy" class="tw-tz-thumb-img" />
+          </div>
+          <div class="tw-tz-row-body">
             <div>
-              <div class="flex flex-wrap gap-2">
+              <div class="tw-tz-badges">
                 ${latestBadge}
-                <span class="inline-flex rounded-full bg-blue-600/10 px-3 py-1 text-xs font-bold text-blue-700">${escapeHtml(category)}</span>
+                <span class="tw-tz-badge tw-tz-badge--cat">${escapeHtml(category)}</span>
               </div>
-              <h3 class="mt-3 text-lg sm:text-xl font-extrabold leading-snug text-slate-900">${escapeHtml(title)}</h3>
-              <p class="mt-2 line-clamp-3 text-sm leading-relaxed text-zinc-600">${escapeHtml(summary)}</p>
+              <h3 class="tw-tz-title">${escapeHtml(title)}</h3>
+              <p class="tw-tz-summary">${escapeHtml(summary)}</p>
             </div>
-            <div class="mt-4 pt-3 border-t border-slate-100">
-              <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-500">
-                <span>${t("news.published")}: <time datetime="${escapeHtml(isoDate)}">${escapeHtml(article.date)}</time></span>
-              </div>
-              <span class="mt-2.5 inline-flex text-sm font-bold text-blue-600">${escapeHtml(t("news.readArticle"))} →</span>
+            <div class="tw-tz-meta">
+              <span>Ngày đăng: <strong><time datetime="${escapeHtml(isoDate)}">${escapeHtml(article.date)}</time></strong></span>
+              <span aria-hidden="true">•</span>
+              <span>${escapeHtml(article.source)}</span>
             </div>
           </div>
         </button>
@@ -2990,20 +3445,48 @@ function bindNewsOpenButtons(container) {
   if (!container) return;
   container.querySelectorAll("[data-news-open]").forEach((button) => {
     button.addEventListener("click", () => {
-      openNewsModal(button.dataset.newsOpen, button);
+      openNewsModal(button.dataset.newsOpen, button, true);
     });
   });
 }
 
 function renderNewsPage() {
+  const categories = [
+    ...new Set(NEWS_ARTICLES.map((a) => a.category?.[currentLanguage] || a.category?.vi).filter(Boolean)),
+  ];
+  const catSlot = document.getElementById("news-category-pills");
+  if (catSlot) {
+    const allCats = ["ALL", ...categories];
+    catSlot.innerHTML = allCats
+      .map((cat) => {
+        const label = cat === "ALL" ? "Tất cả" : cat;
+        const active = activeNewsCategoryFilter === cat;
+        return `<button type="button" class="tw-news-cat-pill${active ? " is-active" : ""}" data-news-cat="${escapeHtml(cat)}">${escapeHtml(label)}</button>`;
+      })
+      .join("");
+    catSlot.querySelectorAll("[data-news-cat]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeNewsCategoryFilter = btn.dataset.newsCat || "ALL";
+        renderNewsPage();
+      });
+    });
+  }
+
+  const filteredArticles =
+    activeNewsCategoryFilter === "ALL"
+      ? NEWS_ARTICLES
+      : NEWS_ARTICLES.filter(
+          (a) => (a.category?.[currentLanguage] || a.category?.vi) === activeNewsCategoryFilter,
+        );
+
   const cardsHtml =
-    Array.isArray(NEWS_ARTICLES) && NEWS_ARTICLES.length > 0
-      ? buildNewsCardsHtml()
-      : `<div class="col-span-full rounded-2xl border border-zinc-200/80 bg-white/80 p-6 text-sm text-zinc-600">${escapeHtml(t("news.emptyUpdating"))}</div>`;
+    Array.isArray(filteredArticles) && filteredArticles.length > 0
+      ? buildNewsCardsHtml(filteredArticles)
+      : `<div class="rounded-2xl border border-zinc-200/80 bg-white/80 p-6 text-sm text-zinc-600">${escapeHtml(t("news.emptyUpdating"))}</div>`;
 
   const homeNewsGrid = document.getElementById("home-news-grid");
   if (homeNewsGrid) {
-    homeNewsGrid.innerHTML = cardsHtml;
+    homeNewsGrid.innerHTML = buildNewsCardsHtml(NEWS_ARTICLES);
     bindNewsOpenButtons(homeNewsGrid);
   }
 
@@ -3021,20 +3504,18 @@ function renderNewsPage() {
     if (!newsList) {
       newsList = document.createElement("div");
       newsList.id = "news-list";
-      newsList.className = "grid grid-cols-1 gap-5 lg:grid-cols-2";
+      newsList.className = "flex flex-col";
       content.appendChild(newsList);
     }
-
-    const isNewsPage = currentView === "blank" && currentBlankTitle === "Tin tức";
-    placeholder?.classList.toggle("hidden", isNewsPage);
-    newsList.classList.toggle("hidden", !isNewsPage);
-    if (isNewsPage) {
-      newsList.innerHTML = cardsHtml;
-      bindNewsOpenButtons(newsList);
-    }
+    newsList.innerHTML = cardsHtml;
+    bindNewsOpenButtons(newsList);
+    if (placeholder) placeholder.classList.add("hidden");
   }
 
-  if (activeNewsArticleId) renderNewsModalContent(activeNewsArticleId);
+  const hashMatch = (window.location.hash || "").match(/^#tin-tuc\/([^/?#]+)/);
+  if (hashMatch && hashMatch[1] && !activeNewsArticleId) {
+    openNewsModal(hashMatch[1], null, false);
+  }
 }
 
 function setDetailModalScrollLock(locked) {
