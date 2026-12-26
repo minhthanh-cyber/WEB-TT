@@ -78,7 +78,7 @@
       var el = nodes[i];
       if (!el || el.nodeType !== 1) continue;
       if (el.id === 'tw-mi-drawer' || el.id === 'tw-mi-search-overlay' || el.id === 'tw-mi-search-backdrop' || el.id === 'tw-auth-backdrop') continue;
-      if (el.closest('header, footer, #tw-mi-drawer, #tw-mi-search-overlay, #tw-auth-backdrop, #filter-panel, #tw-banner-container, #tw-ax-megamenu')) continue;
+      if (el.closest('header, footer, #tw-mi-drawer, #tw-mi-search-overlay, #tw-auth-backdrop, #filter-panel, #tw-banner-container, #tw-ax-megamenu, #product-detail-view')) continue;
 
       var matched = el.getAttribute('data-tw-app-bottom-nav') === '1';
       if (!matched) {

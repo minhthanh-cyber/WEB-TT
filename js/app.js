@@ -21,6 +21,11 @@ const selectedColorIndex = {};
 let currentView = "home";
 let currentBlankTitle = "";
 let currentDetailProductId = null;
+let twPdReturnScrollY = 0;
+let twPdReturnView = "phones";
+let twPdScrollSpyHandler = null;
+let twPdToastTimer = null;
+let twPdProgrammaticScrollUntil = 0;
 let activeNewsArticleId = null;
 let newsModalTrigger = null;
 let viewTransitionElement = null;
@@ -4145,9 +4150,9 @@ function setLanguage(language) {
   }
   if (
     currentDetailProductId &&
-    !document.getElementById("detail-modal")?.classList.contains("hidden")
+    document.documentElement.classList.contains("tw-pd-active")
   ) {
-    openDetailModal(currentDetailProductId, false, true);
+    openDetailModal(currentDetailProductId, false, true, false);
   }
 }
 
@@ -5996,34 +6001,58 @@ function updateViewNavigation() {
   });
 }
 
+function parseDetailHash(rawHash = window.location.hash) {
+  const h = String(rawHash || "");
+  const m = h.match(/^#(?:dien-thoai|phones)\/([^/?#]+)$/i);
+  if (!m || !m[1]) return null;
+  try {
+    return decodeURIComponent(m[1]).trim() || null;
+  } catch {
+    return m[1].trim() || null;
+  }
+}
+
 function readViewFromLocation() {
+  const detailId = parseDetailHash(window.location.hash);
+  if (detailId) {
+    return {
+      view: "phones",
+      blankTitle: "",
+      detailProductId: detailId,
+      known: true,
+    };
+  }
+
   const state = window.history.state;
   if (state && ["home", "phones", "news", "blank"].includes(state.view)) {
     return {
       view: state.view,
       blankTitle: state.view === "blank" ? state.blankTitle || "Tin tức" : "",
+      detailProductId: null,
       known: true,
     };
   }
 
   const hash = window.location.hash;
   if (["#dien-thoai", "#phones", "#phones-section"].includes(hash)) {
-    return { view: "phones", blankTitle: "", known: true };
+    return { view: "phones", blankTitle: "", detailProductId: null, known: true };
   }
   if (["#tin-tuc", "#news", "#blank-page-section"].includes(hash)) {
-    return { view: "news", blankTitle: "", known: true };
+    return { view: "news", blankTitle: "", detailProductId: null, known: true };
   }
   if (hash.startsWith("#page/")) {
     const encodedTitle = hash.slice("#page/".length);
     const blankTitle = Object.keys(PAGE_TITLE_KEYS).find(
       (title) => encodeURIComponent(title) === encodedTitle,
     );
-    if (blankTitle) return { view: "blank", blankTitle, known: true };
+    if (blankTitle) {
+      return { view: "blank", blankTitle, detailProductId: null, known: true };
+    }
   }
   if (["", "#", "#trang-chu", "#home"].includes(hash)) {
-    return { view: "home", blankTitle: "", known: true };
+    return { view: "home", blankTitle: "", detailProductId: null, known: true };
   }
-  return { view: "home", blankTitle: "", known: false };
+  return { view: "home", blankTitle: "", detailProductId: null, known: false };
 }
 
 function getViewHash() {
@@ -6050,6 +6079,13 @@ function switchView(
   const viewChanged =
     previousView !== currentView ||
     (currentView === "blank" && previousBlankTitle !== currentBlankTitle);
+
+  if (document.documentElement.classList.contains("tw-pd-active")) {
+    const detailInHash = parseDetailHash(window.location.hash);
+    if (!detailInHash || historyMode !== "none") {
+      closeDetailModal({ updateHash: false, restoreScroll: false });
+    }
+  }
 
   const homeView = document.getElementById("home-view-container");
   const hero = document.getElementById("home-hero-section");
@@ -6141,7 +6177,10 @@ function switchView(
     if (typeof stopFeaturedTimer === "function") stopFeaturedTimer();
   }
 
-  if (viewChanged || scrollToContent) {
+  if (
+    (viewChanged || scrollToContent) &&
+    !document.documentElement.classList.contains("tw-pd-active")
+  ) {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
@@ -7775,6 +7814,78 @@ function isUpdatingSpecValue(rawValue) {
   return /^(?:đang cập nhật!?|updating!?|更新中[！!]?)$/i.test(s);
 }
 
+function showDetailToast(message) {
+  let toast = document.getElementById("tw-pd-toast");
+  if (!toast) {
+    toast = document.createElement("div");
+    toast.id = "tw-pd-toast";
+    toast.className = "tw-pd-toast";
+    toast.setAttribute("role", "status");
+    toast.setAttribute("aria-live", "polite");
+    document.body.appendChild(toast);
+  }
+  toast.textContent = message;
+  toast.classList.add("is-show");
+  if (twPdToastTimer !== null) window.clearTimeout(twPdToastTimer);
+  twPdToastTimer = window.setTimeout(() => {
+    toast?.classList.remove("is-show");
+    twPdToastTimer = null;
+  }, 2200);
+}
+
+function ensureProductLightbox() {
+  let lb = document.getElementById("tw-product-lightbox");
+  if (lb) return lb;
+  lb = document.createElement("div");
+  lb.id = "tw-product-lightbox";
+  lb.className = "tw-pd-lightbox";
+  lb.setAttribute("role", "dialog");
+  lb.setAttribute("aria-modal", "true");
+  lb.setAttribute("aria-label", "Ảnh sản phẩm phóng to");
+  lb.innerHTML = `
+    <button type="button" class="tw-pd-lightbox-close" aria-label="Đóng ảnh phóng to">&times;</button>
+    <div class="tw-pd-lightbox-inner">
+      <img class="tw-pd-lightbox-img" src="" alt="" />
+      <div class="tw-pd-lightbox-cap"></div>
+    </div>
+  `;
+  document.body.appendChild(lb);
+
+  const closeLb = () => lb.classList.remove("is-open");
+  lb.querySelector(".tw-pd-lightbox-close")?.addEventListener("click", closeLb);
+  lb.addEventListener("click", (e) => {
+    if (e.target === lb) closeLb();
+  });
+  return lb;
+}
+
+function openProductLightbox(src, alt, caption) {
+  if (!src) return;
+  const lb = ensureProductLightbox();
+  const img = lb.querySelector(".tw-pd-lightbox-img");
+  const cap = lb.querySelector(".tw-pd-lightbox-cap");
+  if (img) {
+    img.src = src;
+    img.alt = alt || "";
+  }
+  if (cap) cap.textContent = caption || alt || "";
+  lb.classList.add("is-open");
+}
+
+function getVariantAvailableStorageText(product, storageLabel) {
+  const raw = String(product?.specs?.config?.availableStorage || "").trim();
+  if (!raw || isUpdatingSpecValue(raw)) return "";
+  const normStorage = String(storageLabel || "").replace(/\s+/g, "").toLowerCase();
+  const parts = raw.split(/\s*\/\s*/).map((p) => p.trim()).filter(Boolean);
+  if (parts.length > 1 && normStorage) {
+    const matched = parts.find((p) =>
+      p.replace(/\s+/g, "").toLowerCase().includes(normStorage),
+    );
+    if (matched) return matched;
+  }
+  return raw.length <= 64 ? raw : "";
+}
+
 function renderDetailSpecTabPanel(product) {
   return DETAIL_SPEC_GROUPS.map((group) => {
     const groupData =
@@ -7803,23 +7914,34 @@ function renderDetailSpecTabPanel(product) {
         ? visibleRows
             .map(
               (row) => `
-                <div class="tgdd-spec-row" role="row">
-                  <div class="tgdd-spec-label" role="rowheader">${escapeHtml(row.label)}</div>
-                  <div class="tgdd-spec-value" role="cell">${row.valueHtml}</div>
+                <div class="tw-pd-spec-row" role="row">
+                  <div class="tw-pd-spec-label" role="rowheader">${escapeHtml(row.label)}</div>
+                  <div class="tw-pd-spec-value" role="cell">${row.valueHtml}</div>
                 </div>
               `,
             )
             .join("")
         : `
-            <div class="tgdd-spec-row" role="row">
-              <div class="tgdd-spec-value tgdd-spec-updating" role="cell" style="grid-column: 1 / -1;">${escapeHtml(t("tgdd.groupUpdating"))}</div>
+            <div class="tw-pd-spec-row" role="row">
+              <div class="tw-pd-spec-updating" role="cell">${escapeHtml(t("tgdd.groupUpdating"))}</div>
             </div>
           `;
 
+    const iconHtml =
+      DETAIL_SPEC_GROUP_ICONS?.[group.key] ||
+      (group.key === "config"
+        ? DETAIL_SPEC_GROUP_ICONS?.performance
+        : group.key === "cameraDisplay"
+          ? DETAIL_SPEC_GROUP_ICONS?.camera
+          : "") ||
+      "";
     return `
-      <section class="tgdd-spec-section" id="tgdd-group-${escapeHtml(group.key)}" data-tgdd-section="${escapeHtml(group.key)}">
-        <h3 class="tgdd-spec-heading">${escapeHtml(t(group.titleKey))}</h3>
-        <div class="tgdd-spec-table" role="table">${tableBodyHtml}</div>
+      <section class="tw-pd-spec-section" id="tw-pd-group-${escapeHtml(group.key)}" data-pd-section="${escapeHtml(group.key)}">
+        <h2 class="tw-pd-spec-heading">
+          ${iconHtml ? `<span class="tw-pd-spec-heading-icon" aria-hidden="true">${iconHtml}</span>` : ""}
+          <span>${escapeHtml(t(group.titleKey))}</span>
+        </h2>
+        <div class="tw-pd-spec-table" role="table">${tableBodyHtml}</div>
       </section>
     `;
   }).join("");
@@ -7827,123 +7949,229 @@ function renderDetailSpecTabPanel(product) {
 
 // Legacy alias kept for compatibility with external callers/tests
 function renderDetailSpecSections(product) {
-  return renderDetailSpecTabPanel(product, activeDetailTabKey);
+  return renderDetailSpecTabPanel(product);
 }
 
-function scrollActiveDetailTabIntoView(smooth = true) {
-  const track = document.getElementById("modal-tabs-track");
+function setActiveDetailTab(nextKey, scrollTabIntoView = true) {
+  activeDetailTabKey = nextKey;
+  const track = document.getElementById("tw-pd-tabs-track");
   if (!track) return;
-  const activeBtn = track.querySelector(
-    `[data-detail-tab="${activeDetailTabKey}"]`,
-  );
-  if (!(activeBtn instanceof HTMLElement)) return;
-  if (track.scrollWidth <= track.clientWidth + 2) return;
-
-  activeBtn.scrollIntoView({
-    behavior:
-      !smooth || window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  let activeBtn = null;
+  track.querySelectorAll("[data-pd-tab]").forEach((btn) => {
+    const isActive = btn.dataset.pdTab === nextKey;
+    btn.classList.toggle("is-active", isActive);
+    btn.setAttribute("aria-selected", String(isActive));
+    if (isActive) activeBtn = btn;
+  });
+  if (scrollTabIntoView && activeBtn && track.scrollWidth > track.clientWidth + 2) {
+    const targetLeft =
+      activeBtn.offsetLeft - track.clientWidth / 2 + activeBtn.offsetWidth / 2;
+    track.scrollTo({
+      left: Math.max(0, targetLeft),
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
         ? "auto"
         : "smooth",
-    inline: "center",
-    block: "nearest",
-  });
-}
-
-function renderDetailTabsNav() {
-  const track = document.getElementById("modal-tabs-track");
-  if (!track) return;
-
-  const titleEl = document.getElementById("detail-modal-title");
-  if (titleEl) titleEl.textContent = t("modal.title");
-
-  track.className = "tgdd-tabs-track";
-  track.innerHTML = DETAIL_SPEC_GROUPS.map((group) => {
-    const isActive = group.key === activeDetailTabKey;
-    return `
-      <button
-        type="button"
-        role="tab"
-        id="modal-tab-${escapeHtml(group.key)}"
-        data-detail-tab="${escapeHtml(group.key)}"
-        aria-selected="${isActive}"
-        class="tgdd-tab-btn${isActive ?" is-active" :""}"
-      >${escapeHtml(t(group.titleKey))}</button>
-    `;
-  }).join("");
-
-  track.querySelectorAll("[data-detail-tab]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const nextKey = btn.dataset.detailTab;
-      if (!nextKey) return;
-      activeDetailTabKey = nextKey;
-      track.querySelectorAll("[data-detail-tab]").forEach((tBtn) => {
-        const active = tBtn.dataset.detailTab === nextKey;
-        tBtn.classList.toggle("is-active", active);
-        tBtn.setAttribute("aria-selected", String(active));
-      });
-      const targetSec = document.getElementById(`tgdd-group-${nextKey}`);
-      const scroller = document.getElementById("modal-scroll-content");
-      if (targetSec && scroller) {
-        scroller.scrollTo({
-          top: Math.max(0, targetSec.offsetTop - 8),
-          behavior: "smooth",
-        });
-      }
-      scrollActiveDetailTabIntoView(true);
     });
-  });
-
-  window.requestAnimationFrame(() => scrollActiveDetailTabIntoView(false));
+  }
 }
 
-function closeDetailModal() {
+function teardownDetailScrollSpy() {
+  if (twPdScrollSpyHandler) {
+    window.removeEventListener("scroll", twPdScrollSpyHandler);
+    twPdScrollSpyHandler = null;
+  }
+}
+
+function syncDetailHeaderOffset() {
+  const view = document.getElementById("product-detail-view");
+  const header = document.querySelector("header");
+  if (!view || !header) return;
+  const h = Math.round(header.getBoundingClientRect().height);
+  if (h >= 40 && h <= 140) {
+    view.style.setProperty("--tw-pd-header-h", `${h}px`);
+  }
+}
+
+function initDetailScrollSpy() {
+  teardownDetailScrollSpy();
+  syncDetailHeaderOffset();
+  const view = document.getElementById("product-detail-view");
+  if (!view) return;
+  const sections = Array.from(view.querySelectorAll("[data-pd-section]"));
+  if (!sections.length) return;
+
+  let rafPending = false;
+  const updateActiveFromScroll = () => {
+    rafPending = false;
+    if (!document.documentElement.classList.contains("tw-pd-active")) return;
+    if (performance.now() < twPdProgrammaticScrollUntil) return;
+
+    syncDetailHeaderOffset();
+    const headerH =
+      parseFloat(view.style.getPropertyValue("--tw-pd-header-h")) || 56;
+    const subbarEl = view.querySelector(".tw-pd-subbar");
+    const tabsEl = view.querySelector(".tw-pd-tabs-wrap");
+    const probeY =
+      headerH +
+      (subbarEl?.offsetHeight || 52) +
+      (tabsEl?.offsetHeight || 48) +
+      36;
+
+    let currentKey = sections[0].dataset.pdSection;
+    for (const sec of sections) {
+      const rect = sec.getBoundingClientRect();
+      if (rect.top <= probeY) {
+        currentKey = sec.dataset.pdSection;
+      } else {
+        break;
+      }
+    }
+    const nearBottom =
+      window.innerHeight + window.scrollY >=
+      document.documentElement.scrollHeight - 24;
+    if (nearBottom) {
+      currentKey = sections[sections.length - 1].dataset.pdSection;
+    }
+
+    if (currentKey && currentKey !== activeDetailTabKey) {
+      setActiveDetailTab(currentKey, true);
+    }
+  };
+
+  twPdScrollSpyHandler = () => {
+    if (rafPending) return;
+    rafPending = true;
+    window.requestAnimationFrame(updateActiveFromScroll);
+  };
+  window.addEventListener("scroll", twPdScrollSpyHandler, { passive: true });
+}
+
+function closeDetailModal(opts = {}) {
+  const { updateHash = true, restoreScroll = true } = opts || {};
+  const view = document.getElementById("product-detail-view");
   const modal = document.getElementById("detail-modal");
-  if (!modal || modal.classList.contains("hidden")) return;
+  const lb = document.getElementById("tw-product-lightbox");
+  lb?.classList.remove("is-open");
 
   if (detailModalCloseTimer !== null) {
     window.clearTimeout(detailModalCloseTimer);
     detailModalCloseTimer = null;
   }
+  modal?.classList.add("hidden");
+  modal?.classList.remove("flex", "is-open", "is-closing");
 
-  const finishClosing = () => {
-    modal.classList.add("hidden");
-    modal.classList.remove("flex", "is-open", "is-closing");
-    detailModalCloseTimer = null;
-    syncOverlayScrollLock();
-    syncBackgroundEffectsPause();
-  };
+  const wasActive = document.documentElement.classList.contains("tw-pd-active");
+  teardownDetailScrollSpy();
+  document.documentElement.classList.remove("tw-pd-active");
+  if (view) {
+    view.classList.add("hidden");
+    view.innerHTML = "";
+  }
+  currentDetailProductId = null;
 
-  const duration = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ? 0
-    : 220;
-
-  if (duration === 0) {
-    finishClosing();
-    return;
+  if (updateHash && wasActive) {
+    const targetHash = isBrandPageMode()
+      ? ""
+      : twPdReturnView === "home"
+        ? "#trang-chu"
+        : twPdReturnView === "news"
+          ? "#tin-tuc"
+          : "#dien-thoai";
+    if (isBrandPageMode()) {
+      const cleanUrl = window.location.pathname + window.location.search;
+      window.history.replaceState({ view: "phones" }, "", cleanUrl);
+    } else if (window.location.hash !== targetHash) {
+      window.history.pushState(
+        { view: twPdReturnView || "phones", blankTitle: "" },
+        "",
+        targetHash,
+      );
+    }
   }
 
-  modal.classList.remove("is-open");
-  modal.classList.add("is-closing");
-  detailModalCloseTimer = window.setTimeout(finishClosing, duration);
+  syncOverlayScrollLock();
+  syncBackgroundEffectsPause();
+
+  if (wasActive && restoreScroll) {
+    const targetY = Math.max(0, Number(twPdReturnScrollY) || 0);
+    window.requestAnimationFrame(() => {
+      window.scrollTo({ top: targetY, behavior: "auto" });
+    });
+  }
 }
 
 window.selectModalVariant = function (productId, variantIdx) {
   selectedVariantIndex[productId] = variantIdx;
   renderProducts();
-  openDetailModal(productId, false, true);
+  openDetailModal(productId, false, true, false);
 };
 
-window.openDetailModal = function (productId, resetScroll = true, preserveTab = false) {
+function renderRelatedProductsStrip(product) {
+  const normBrand = normalizeBrand(product.brand);
+  const siblings = allProducts
+    .filter(
+      (item) =>
+        String(item.id) !== String(product.id) &&
+        normalizeBrand(item.brand) === normBrand,
+    )
+    .slice(0, 4);
+  if (!siblings.length) return "";
+  const brandLabel = getBrandDisplayName(product.brand);
+  return `
+    <section class="tw-pd-related" aria-label="Mẫu máy cùng hãng khác">
+      <div class="tw-pd-related-head">
+        <h2 class="tw-pd-related-title">Mẫu máy ${escapeHtml(brandLabel)} khác</h2>
+      </div>
+      <div class="tw-pd-related-grid">
+        ${siblings
+          .map((item) => {
+            const firstVar =
+              Array.isArray(item.variants) && item.variants[0]
+                ? item.variants[0]
+                : {};
+            const itemImg = item.image || fallbackPhoneSvg;
+            return `
+              <button type="button" class="tw-pd-related-card" data-pd-related-id="${escapeHtml(String(item.id))}">
+                <div class="tw-pd-related-img-wrap">
+                  <img class="tw-pd-related-img" src="${escapeHtml(itemImg)}" alt="${escapeHtml(item.name)}" loading="lazy" />
+                </div>
+                <p class="tw-pd-related-name">${escapeHtml(item.name)}</p>
+                <span class="tw-pd-related-price">${escapeHtml(formatProductPrice(firstVar.price))}</span>
+              </button>
+            `;
+          })
+          .join("")}
+      </div>
+    </section>
+  `;
+}
+
+window.openDetailModal = function (
+  productId,
+  resetScroll = true,
+  preserveTab = false,
+  updateHash = true,
+) {
   const product = allProducts.find((p) => String(p.id) === String(productId));
-  const modal = document.getElementById("detail-modal");
-  if (!product || !modal) return;
+  const view = document.getElementById("product-detail-view");
+  if (!product || !view) return;
+
   if (detailModalCloseTimer !== null) {
     window.clearTimeout(detailModalCloseTimer);
     detailModalCloseTimer = null;
   }
+
+  const wasAlreadyOpen =
+    document.documentElement.classList.contains("tw-pd-active");
+  if (!wasAlreadyOpen) {
+    twPdReturnScrollY = window.scrollY || window.pageYOffset || 0;
+    twPdReturnView = currentView || "phones";
+  }
+
   if (!preserveTab) {
     activeDetailTabKey = "config";
   }
+
   closeTransientLayers("detail");
   currentDetailProductId = product.id;
 
@@ -7954,158 +8182,23 @@ window.openDetailModal = function (productId, resetScroll = true, preserveTab = 
   const selectedColor =
     productColors.find(
       (color) => color.index === selectedColorIndex[product.id],
-    ) ||
-    productColors[0];
+    ) || productColors[0];
   if (selectedColor) selectedColorIndex[product.id] = selectedColor.index;
-  const modalImageSrc = selectedColor?.image || product.image;
+
+  const heroImageSrc = selectedColor?.image || product.image || fallbackPhoneSvg;
   const normBrand = normalizeBrand(product.brand);
   const displayBrand = getBrandDisplayName(product.brand);
   const hasBrandLogoImage = Boolean(normBrand && BRAND_LOGO_IMAGES[normBrand]);
+  const numericPrice = parseNumericPrice(currentVariant.price);
+  const hasVerifiedRating =
+    typeof product.rating === "number" &&
+    Number.isFinite(product.rating) &&
+    product.rating > 0;
+  const availStorageText = getVariantAvailableStorageText(
+    product,
+    currentVariant.storage,
+  );
 
-  const modalBrand = document.getElementById("modal-brand");
-  const modalName = document.getElementById("modal-name");
-  const modalHeaderImage = document.getElementById("modal-header-image");
-  const modalProductGlow = document.getElementById("modal-product-glow");
-  const modalStorageGroup = document.getElementById("modal-storage-group");
-  const modalColorGroup = document.getElementById("modal-color-group");
-  const modalSummaryPrice = document.getElementById("modal-summary-price");
-  const modalOldPriceRow = document.getElementById("modal-old-price-row");
-  const modalPriceNote = document.getElementById("modal-price-note");
-  const modalBody = document.getElementById("modal-body");
-  const modalScrollContent = document.getElementById("modal-scroll-content");
-  const modalLayout = document.getElementById("detail-modal-layout");
-
-  // 1. Chỉ 1 nhãn/logo hãng duy nhất (không lặp logo + chữ)
-  if (modalBrand) {
-    modalBrand.setAttribute("aria-label", displayBrand);
-    modalBrand.setAttribute("title", displayBrand);
-    modalBrand.innerHTML = hasBrandLogoImage
-      ? getBrandLogo(product.brand)
-      : `<span class="text-xs font-extrabold uppercase tracking-wider text-blue-600">${escapeHtml(displayBrand)}</span>`;
-  }
-
-  // 2. Tên sản phẩm cỡ lớn, in đậm
-  if (modalName) {
-    modalName.textContent = product.name;
-  }
-
-  // Ảnh điện thoại lớn sắc nét
-  if (modalHeaderImage) {
-    modalHeaderImage.src = modalImageSrc;
-    modalHeaderImage.alt = product.name;
-    modalHeaderImage.onerror = () => {
-      modalHeaderImage.onerror = null;
-      modalHeaderImage.src = fallbackPhoneSvg;
-    };
-  }
-  if (modalProductGlow) {
-    modalProductGlow.style.setProperty(
-      "--product-glow",
-      selectedColor ? getColorRgba(selectedColor.hex, 0.35) : "transparent",
-    );
-  }
-
-  // 3. Cụm chọn Dung lượng
-  if (modalStorageGroup) {
-    if (variants.length > 1) {
-      modalStorageGroup.classList.remove("hidden");
-      modalStorageGroup.innerHTML = `
-        <span class="detail-modal-option-label">${escapeHtml(t("modal.storageLabel"))}</span>
-        <div class="detail-modal-storage-list" role="group" aria-label="${escapeHtml(t("modal.storageLabel"))}">
-          ${variants
-            .map((variant, idx) => {
-              const isSelected = idx === activeIdx;
-              return `
-                <button
-                  type="button"
-                  onclick="selectModalVariant('${escapeHtml(String(product.id))}', ${idx})"
-                  aria-pressed="${isSelected}"
-                  class="detail-modal-storage-pill${isSelected ?" is-active" :""}"
-                >${escapeHtml(variant.storage)}</button>
-              `;
-            })
-            .join("")}
-        </div>
-      `;
-    } else if (variants.length === 1 && currentVariant.storage) {
-      modalStorageGroup.classList.remove("hidden");
-      modalStorageGroup.innerHTML = `
-        <span class="detail-modal-option-label">${escapeHtml(t("modal.version"))}: <strong>${escapeHtml(currentVariant.storage)}</strong></span>
-      `;
-    } else {
-      modalStorageGroup.classList.add("hidden");
-      modalStorageGroup.innerHTML = "";
-    }
-  }
-
-  // 4. Cụm chọn Màu sắc (nút tròn màu + tên màu đang chọn rõ ràng)
-  if (modalColorGroup) {
-    if (productColors.length > 0 && selectedColor) {
-      modalColorGroup.classList.remove("hidden");
-      modalColorGroup.innerHTML = `
-        <span class="detail-modal-option-label">
-          ${escapeHtml(t("modal.colorLabel"))}: <strong id="modal-selected-color">${escapeHtml(translateProductColorName(selectedColor.name))}</strong>
-        </span>
-        <div class="detail-modal-color-list" role="group" aria-label="${escapeHtml(t("modal.chooseColor"))}">
-          ${productColors
-            .map((color) => {
-              const isSelected = color.index === selectedColor.index;
-              const colorLabel = translateProductColorName(color.name);
-              return `
-                <button
-                  type="button"
-                  class="modal-color-swatch${isSelected ?" is-active" :""}"
-                  style="--swatch-color: ${color.hex}"
-                  data-color-index="${color.index}"
-                  title="${escapeHtml(colorLabel)}"
-                  aria-label="${escapeHtml(colorLabel)}"
-                  aria-pressed="${isSelected}"
-                  onclick="selectProductColor('${escapeHtml(String(product.id))}', ${color.index})"
-                ></button>
-              `;
-            })
-            .join("")}
-        </div>
-      `;
-    } else {
-      modalColorGroup.classList.add("hidden");
-      modalColorGroup.innerHTML = "";
-    }
-  }
-
-  // 5. Giá tham khảo VNĐ nổi bật + chú thích
-  if (modalSummaryPrice) {
-    modalSummaryPrice.textContent = formatProductPrice(currentVariant.price);
-    modalSummaryPrice.classList.toggle(
-      "is-updating",
-      parseNumericPrice(currentVariant.price) === null,
-    );
-  }
-  if (modalOldPriceRow) {
-    const oldHtml =
-      currentVariant.oldPrice &&
-      parseNumericPrice(currentVariant.oldPrice) !== null
-        ? `<span class="text-slate-400 line-through font-medium">${escapeHtml(formatProductPrice(currentVariant.oldPrice))}</span>`
-        : "";
-    const discountHtml = currentVariant.discount
-      ? `<span class="px-1.5 py-0.5 rounded text-[11px] font-bold bg-rose-500/15 text-rose-600">${escapeHtml(currentVariant.discount)}</span>`
-      : "";
-    if (oldHtml || discountHtml) {
-      modalOldPriceRow.innerHTML = `${oldHtml}${discountHtml}`;
-      modalOldPriceRow.classList.remove("hidden");
-    } else {
-      modalOldPriceRow.innerHTML = "";
-      modalOldPriceRow.classList.add("hidden");
-    }
-  }
-  if (modalPriceNote) {
-    const sourceText = product.priceSource
-      ? `${t("product.priceSource")}: ${product.priceSource} • `
-      : "";
-    modalPriceNote.textContent = `${sourceText}${t("modal.priceNote")}`;
-  }
-
-  let verifiedNoteEl = document.getElementById("modal-verified-note");
   const noteObj = product.verifiedNote;
   const noteText =
     noteObj && typeof noteObj === "object"
@@ -8113,53 +8206,312 @@ window.openDetailModal = function (productId, resetScroll = true, preserveTab = 
       : typeof noteObj === "string"
         ? noteObj
         : "";
-  const priceBox = modalPriceNote?.closest(".detail-modal-price-box");
-  if (noteText && priceBox) {
-    if (!verifiedNoteEl) {
-      verifiedNoteEl = document.createElement("p");
-      verifiedNoteEl.id = "modal-verified-note";
-      verifiedNoteEl.className = "modal-verified-note";
-      priceBox.appendChild(verifiedNoteEl);
-    }
-    verifiedNoteEl.textContent = noteText;
-    verifiedNoteEl.classList.remove("hidden");
-  } else if (verifiedNoteEl) {
-    verifiedNoteEl.textContent = "";
-    verifiedNoteEl.classList.add("hidden");
+
+  const oldPriceHtml =
+    currentVariant.oldPrice &&
+    parseNumericPrice(currentVariant.oldPrice) !== null
+      ? `<span class="tw-pd-price-old">${escapeHtml(formatProductPrice(currentVariant.oldPrice))}</span>`
+      : "";
+  const discountHtml = currentVariant.discount
+    ? `<span class="tw-pd-discount-badge">${escapeHtml(currentVariant.discount)}</span>`
+    : "";
+  const sourceLine = product.priceSource
+    ? `Nguồn giá: ${escapeHtml(product.priceSource)} • ${escapeHtml(t("modal.priceNote"))}`
+    : escapeHtml(t("modal.priceNote"));
+
+  const statsHtml = hasVerifiedRating
+    ? `<span class="tw-pd-rating"><span class="tw-pd-rating-star" aria-hidden="true">★</span>${escapeHtml(String(product.rating))}</span>${product.sold ? `<span class="tw-pd-stats-dot" aria-hidden="true">•</span><span class="tw-pd-stats-muted">Đã bán ${escapeHtml(String(product.sold))}</span>` : ""}`
+    : `<span class="tw-pd-stats-muted">${escapeHtml(t("product.noReviews"))}</span>`;
+
+  const storageHtml =
+    variants.length > 1
+      ? `
+        <div class="tw-pd-option-block">
+          <div class="tw-pd-option-label">
+            <span>${escapeHtml(t("modal.storageLabel"))}</span>
+            ${availStorageText ? `<span class="tw-pd-avail-storage">(Khả dụng: ${escapeHtml(availStorageText)})</span>` : ""}
+          </div>
+          <div class="tw-pd-storage-pills" role="group" aria-label="${escapeHtml(t("modal.storageLabel"))}">
+            ${variants
+              .map((variant, idx) => {
+                const isSelected = idx === activeIdx;
+                return `<button type="button" class="tw-pd-storage-pill${isSelected ? " is-active" : ""}" aria-pressed="${isSelected}" data-pd-variant-idx="${idx}">${escapeHtml(variant.storage)}</button>`;
+              })
+              .join("")}
+          </div>
+        </div>
+      `
+      : variants.length === 1 && currentVariant.storage
+        ? `
+          <div class="tw-pd-option-block">
+            <div class="tw-pd-option-label">
+              <span>${escapeHtml(t("modal.version"))}: <strong>${escapeHtml(currentVariant.storage)}</strong></span>
+              ${availStorageText ? `<span class="tw-pd-avail-storage">(Khả dụng: ${escapeHtml(availStorageText)})</span>` : ""}
+            </div>
+          </div>
+        `
+        : "";
+
+  const colorHtml =
+    productColors.length > 0 && selectedColor
+      ? `
+        <div class="tw-pd-option-block">
+          <div class="tw-pd-option-label">
+            <span>${escapeHtml(t("modal.colorLabel"))}: <strong id="tw-pd-selected-color">${escapeHtml(translateProductColorName(selectedColor.name))}</strong></span>
+          </div>
+          <div class="tw-pd-color-swatches" role="group" aria-label="${escapeHtml(t("modal.chooseColor"))}">
+            ${productColors
+              .map((color) => {
+                const isSelected = color.index === selectedColor.index;
+                const colorLabel = translateProductColorName(color.name);
+                return `
+                  <button
+                    type="button"
+                    class="tw-pd-color-swatch${isSelected ? " is-active" : ""}"
+                    style="--swatch-color: ${color.hex}"
+                    data-color-index="${color.index}"
+                    title="${escapeHtml(colorLabel)}"
+                    aria-label="${escapeHtml(colorLabel)}"
+                    aria-pressed="${isSelected}"
+                  ></button>
+                `;
+              })
+              .join("")}
+          </div>
+        </div>
+      `
+      : "";
+
+  const tabsHtml = DETAIL_SPEC_GROUPS.map((group) => {
+    const isActive = group.key === activeDetailTabKey;
+    return `<button type="button" role="tab" class="tw-pd-tab-btn${isActive ? " is-active" : ""}" data-pd-tab="${escapeHtml(group.key)}" aria-selected="${isActive}">${escapeHtml(t(group.titleKey))}</button>`;
+  }).join("");
+
+  view.innerHTML = `
+    <div class="tw-pd-subbar">
+      <div class="tw-pd-subbar-inner">
+        <div class="tw-pd-subbar-left">
+          <button type="button" class="tw-pd-back-btn" data-pd-back aria-label="Quay lại Di động">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+            <span class="tw-pd-back-text-short">Quay lại</span><span class="tw-pd-back-text-full">&nbsp;Di động</span>
+          </button>
+          <nav class="tw-pd-breadcrumb" aria-label="Đường dẫn">
+            <button type="button" class="tw-pd-bc-link" data-pd-bc-phones>Di động</button>
+            <span class="tw-pd-bc-sep" aria-hidden="true">&gt;</span>
+            <button type="button" class="tw-pd-bc-link" data-pd-bc-brand>${escapeHtml(displayBrand)}</button>
+            <span class="tw-pd-bc-sep" aria-hidden="true">&gt;</span>
+            <span class="tw-pd-bc-current">${escapeHtml(product.name)}</span>
+          </nav>
+          <span class="tw-pd-mobile-title">${escapeHtml(product.name)}</span>
+        </div>
+        <button type="button" class="tw-pd-share-btn" data-pd-share aria-label="Sao chép liên kết" title="Sao chép liên kết">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span class="tw-pd-share-label">Sao chép liên kết</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="tw-pd-container">
+      <div class="tw-pd-grid">
+        <aside class="tw-pd-left" id="tw-pd-summary">
+          <button type="button" class="tw-pd-hero-btn" data-pd-zoom aria-label="Phóng to ảnh ${escapeHtml(product.name)}">
+            <span class="tw-pd-hero-glow" id="tw-pd-hero-glow" style="--tw-pd-glow: ${selectedColor ? getColorRgba(selectedColor.hex, 0.32) : "transparent"}" aria-hidden="true"></span>
+            <img id="tw-pd-hero-image" class="tw-pd-hero-img" src="${escapeHtml(heroImageSrc)}" alt="${escapeHtml(product.name)}" decoding="async" />
+            <span class="tw-pd-zoom-hint" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/><path d="M11 8v6M8 11h6"/></svg>
+            </span>
+          </button>
+
+          <div class="tw-pd-identity">
+            <div class="tw-pd-brand-row">
+              ${hasBrandLogoImage
+                ? `<span class="tw-pd-brand-logo" aria-label="${escapeHtml(displayBrand)}" title="${escapeHtml(displayBrand)}">${getBrandLogo(product.brand)}</span>`
+                : `<span class="tw-pd-brand-text">${escapeHtml(displayBrand)}</span>`
+              }
+            </div>
+            <h1 class="tw-pd-title">${escapeHtml(product.name)}</h1>
+            <div class="tw-pd-stats">${statsHtml}</div>
+          </div>
+
+          <div class="tw-pd-price-card">
+            <div class="tw-pd-price-main-row">
+              <span class="tw-pd-price-current${numericPrice === null ? " is-updating" : ""}">${escapeHtml(formatProductPrice(currentVariant.price))}</span>
+              ${oldPriceHtml}
+              ${discountHtml}
+            </div>
+            <p class="tw-pd-price-note">${sourceLine}</p>
+            ${noteText ? `<p class="tw-pd-verified-note">${escapeHtml(noteText)}</p>` : ""}
+          </div>
+
+          ${storageHtml}
+          ${colorHtml}
+        </aside>
+
+        <div class="tw-pd-right">
+          <div class="tw-pd-tabs-wrap">
+            <div id="tw-pd-tabs-track" class="tw-pd-tabs-track" role="tablist" aria-label="Nhóm thông số kỹ thuật">${tabsHtml}</div>
+          </div>
+          <div class="tw-pd-specs-list" id="tw-pd-specs-list">${renderDetailSpecTabPanel(product)}</div>
+          <section id="tw-pd-reviews-section" class="tw-pd-reviews tw-detail-reviews" aria-label="Đánh giá sản phẩm"></section>
+        </div>
+      </div>
+
+      ${renderRelatedProductsStrip(product)}
+    </div>
+  `;
+
+  const heroImgEl = view.querySelector("#tw-pd-hero-image");
+  if (heroImgEl) {
+    heroImgEl.onerror = () => {
+      heroImgEl.onerror = null;
+      heroImgEl.src = fallbackPhoneSvg;
+    };
   }
 
-  renderDetailTabsNav();
-  if (modalBody) {
-    modalBody.innerHTML = renderDetailSpecTabPanel(product, activeDetailTabKey);
-  }
+  view.querySelector("[data-pd-back]")?.addEventListener("click", () => {
+    closeDetailModal({ updateHash: true, restoreScroll: true });
+  });
+
+  view.querySelector("[data-pd-bc-phones]")?.addEventListener("click", () => {
+    if (isBrandPageMode()) {
+      window.location.href = "index.html#dien-thoai";
+      return;
+    }
+    closeDetailModal({ updateHash: true, restoreScroll: true });
+  });
+
+  view.querySelector("[data-pd-bc-brand]")?.addEventListener("click", () => {
+    if (isBrandPageMode()) {
+      closeDetailModal({ updateHash: true, restoreScroll: true });
+      return;
+    }
+    if (normBrand && normBrand !== "ALL") {
+      selectedBrand = normBrand;
+      resetAllSeriesFilters();
+      renderBrandButtons();
+      renderMobileDrawerBrands();
+      renderProducts();
+    }
+    closeDetailModal({ updateHash: true, restoreScroll: false });
+    window.scrollTo({ top: 0, behavior: "auto" });
+  });
+
+  view.querySelector("[data-pd-share]")?.addEventListener("click", async () => {
+    const shareUrl = window.location.href;
+    let copied = false;
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(shareUrl);
+        copied = true;
+      }
+    } catch {}
+    if (!copied) {
+      try {
+        const tmp = document.createElement("textarea");
+        tmp.value = shareUrl;
+        tmp.style.position = "fixed";
+        tmp.style.opacity = "0";
+        document.body.appendChild(tmp);
+        tmp.select();
+        document.execCommand("copy");
+        document.body.removeChild(tmp);
+        copied = true;
+      } catch {}
+    }
+    showDetailToast(copied ? "Đã sao chép liên kết" : "Không thể sao chép liên kết");
+  });
+
+  view.querySelector("[data-pd-zoom]")?.addEventListener("click", () => {
+    const currentSrc = view.querySelector("#tw-pd-hero-image")?.src || heroImageSrc;
+    const activeColorLabel = view.querySelector("#tw-pd-selected-color")?.textContent || "";
+    const cap = activeColorLabel ? `${product.name} — ${activeColorLabel}` : product.name;
+    openProductLightbox(currentSrc, product.name, cap);
+  });
+
+  view.querySelectorAll("[data-pd-variant-idx]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const idx = Number(btn.dataset.pdVariantIdx);
+      if (Number.isFinite(idx)) window.selectModalVariant(product.id, idx);
+    });
+  });
+
+  view.querySelectorAll(".tw-pd-color-swatch").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const cIdx = Number(btn.dataset.colorIndex);
+      if (Number.isFinite(cIdx)) window.selectProductColor(product.id, cIdx);
+    });
+  });
+
+  view.querySelectorAll("[data-pd-tab]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const nextKey = btn.dataset.pdTab;
+      if (!nextKey) return;
+      setActiveDetailTab(nextKey, true);
+      const targetSec = document.getElementById(`tw-pd-group-${nextKey}`);
+      if (!targetSec) return;
+      syncDetailHeaderOffset();
+      const headerH =
+        parseFloat(view.style.getPropertyValue("--tw-pd-header-h")) || 56;
+      const subbarEl = view.querySelector(".tw-pd-subbar");
+      const tabsEl = view.querySelector(".tw-pd-tabs-wrap");
+      const offset =
+        headerH + (subbarEl?.offsetHeight || 52) + (tabsEl?.offsetHeight || 48) + 14;
+      const targetTop = Math.max(
+        0,
+        targetSec.getBoundingClientRect().top + window.scrollY - offset,
+      );
+      twPdProgrammaticScrollUntil = performance.now() + 700;
+      window.scrollTo({
+        top: targetTop,
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? "auto"
+          : "smooth",
+      });
+    });
+  });
+
+  view.querySelectorAll("[data-pd-related-id]").forEach((card) => {
+    card.addEventListener("click", () => {
+      const relId = card.dataset.pdRelatedId;
+      if (relId) window.openDetailModal(relId, true, false, true);
+    });
+  });
+
+  // Hiển thị full-page view
+  view.classList.remove("hidden");
+  document.documentElement.classList.add("tw-pd-active");
   renderDetailProductReviews(product);
 
-  const wasHidden = modal.classList.contains("hidden");
-  modal.classList.remove("hidden", "is-closing");
-  modal.classList.add("flex");
+  // Đóng hẳn modal cũ nếu có
+  const oldModal = document.getElementById("detail-modal");
+  oldModal?.classList.add("hidden");
+  oldModal?.classList.remove("flex", "is-open", "is-closing");
+
+  if (updateHash) {
+    const nextHash = `#dien-thoai/${encodeURIComponent(String(product.id))}`;
+    if (window.location.hash !== nextHash) {
+      window.history.pushState(
+        { view: "phones", detailProductId: String(product.id) },
+        "",
+        nextHash,
+      );
+    }
+  }
+
   syncOverlayScrollLock();
   syncBackgroundEffectsPause();
-  if (wasHidden) {
-    window.requestAnimationFrame(() => {
-      if (!modal.classList.contains("hidden")) {
-        modal.classList.add("is-open");
-        scrollActiveDetailTabIntoView(false);
-      }
-    });
-  } else {
-    modal.classList.add("is-open");
-    scrollActiveDetailTabIntoView(false);
-  }
+  initDetailScrollSpy();
+
   if (resetScroll) {
-    if (modalScrollContent) modalScrollContent.scrollTop = 0;
-    if (modalLayout) modalLayout.scrollTop = 0;
+    window.scrollTo({ top: 0, behavior: "auto" });
   }
+  window.requestAnimationFrame(() => setActiveDetailTab(activeDetailTabKey, false));
 };
 
 let activeDetailReviewRating = 5;
 
 async function renderDetailProductReviews(product) {
-  const container = document.getElementById("detail-reviews-section");
+  const container = document.getElementById("tw-pd-reviews-section") || document.getElementById("detail-reviews-section");
   if (!container || !product?.id) return;
 
   const sb = window.ThanhWindSupabase;
@@ -8314,38 +8666,42 @@ async function renderDetailProductReviews(product) {
 }
 
 window.selectProductColor = function (productId, colorIndex) {
-  const product = allProducts.find((item) => item.id === productId);
+  const product = allProducts.find((item) => String(item.id) === String(productId));
   if (!product) return;
 
   const selectedColor = getProductColors(product).find(
     (color) => color.index === colorIndex,
   );
-  const summary = document.getElementById("modal-product-summary");
+  const summary =
+    document.getElementById("tw-pd-summary") ||
+    document.getElementById("modal-product-summary");
   if (!selectedColor || !summary) return;
 
   selectedColorIndex[product.id] = selectedColor.index;
-  const selectedColorLabel = summary.querySelector("#modal-selected-color");
+  const selectedColorLabel =
+    summary.querySelector("#tw-pd-selected-color") ||
+    summary.querySelector("#modal-selected-color");
   if (selectedColorLabel) {
     selectedColorLabel.textContent = translateProductColorName(
       selectedColor.name,
     );
   }
 
-  const glow = document.getElementById("modal-product-glow");
+  const glow = document.getElementById("tw-pd-hero-glow") || document.getElementById("modal-product-glow");
   if (glow) {
-    glow.style.setProperty(
-      "--product-glow",
-      getColorRgba(selectedColor.hex, 0.38),
-    );
+    glow.style.setProperty("--tw-pd-glow", getColorRgba(selectedColor.hex, 0.32));
+    glow.style.setProperty("--product-glow", getColorRgba(selectedColor.hex, 0.38));
   }
 
-  const nextImageSrc = selectedColor.image || product.image;
-  const modalHeaderImage = document.getElementById("modal-header-image");
-  if (modalHeaderImage) {
-    modalHeaderImage.src = nextImageSrc;
+  const nextImageSrc = selectedColor.image || product.image || fallbackPhoneSvg;
+  const heroImage =
+    document.getElementById("tw-pd-hero-image") ||
+    document.getElementById("modal-header-image");
+  if (heroImage) {
+    heroImage.src = nextImageSrc;
   }
 
-  summary.querySelectorAll(".modal-color-swatch").forEach((button) => {
+  summary.querySelectorAll(".tw-pd-color-swatch, .modal-color-swatch").forEach((button) => {
     const isSelected =
       Number(button.dataset.colorIndex) === selectedColor.index;
     button.classList.toggle("is-active", isSelected);
@@ -8426,8 +8782,36 @@ function initModalEvents() {
   modal.addEventListener("click", (e) => {
     if (e.target === modal) closeModal();
   });
+  let lastOverlayOpenAtEscape = 0;
+  document.addEventListener(
+    "keydown",
+    (e) => {
+      if (e.key !== "Escape") return;
+      const anyBlockingOverlay =
+        Boolean(document.querySelector("#tw-product-lightbox.is-open")) ||
+        Boolean(document.querySelector("#tw-auth-backdrop.open, #tw-auth-backdrop.is-open, #tw-auth-backdrop.tw-force-visible")) ||
+        Boolean(document.querySelector("#tw-mi-search-overlay.is-open, #tw-mi-search-backdrop.is-open, .tw-search-overlay.is-open")) ||
+        Boolean(document.querySelector("#mobile-menu-panel:not(.hidden), #search-modal:not(.hidden), #phones-notice-modal:not(.hidden), #tw-phone-notice-backdrop.open, #pwa-install-guide-modal:not(.hidden)"));
+      if (anyBlockingOverlay) {
+        lastOverlayOpenAtEscape = performance.now();
+      }
+    },
+    true,
+  );
+
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && !modal.classList.contains("hidden")) {
+    if (e.key !== "Escape") return;
+    const lb = document.getElementById("tw-product-lightbox");
+    if (lb?.classList.contains("is-open")) {
+      lb.classList.remove("is-open");
+      return;
+    }
+    if (performance.now() - lastOverlayOpenAtEscape < 120) return;
+    if (document.documentElement.classList.contains("tw-pd-active")) {
+      closeDetailModal({ updateHash: true, restoreScroll: true });
+      return;
+    }
+    if (!modal.classList.contains("hidden")) {
       closeModal();
     }
   });
@@ -8816,9 +9200,9 @@ async function initApp() {
     const initialRoute = readViewFromLocation();
     switchView(
       initialRoute.view,
-      initialRoute.view !== "home",
+      initialRoute.view !== "home" && !initialRoute.detailProductId,
       initialRoute.blankTitle,
-      initialRoute.known ? "replace" : "none",
+      initialRoute.known && !initialRoute.detailProductId ? "replace" : "none",
     );
   }
   initHeroSwipe();
@@ -8872,17 +9256,25 @@ async function initApp() {
 
     renderBrandButtons();
     renderMobileDrawerBrands();
+    const initialDetailId = parseDetailHash(window.location.hash);
     if (isBrandPageMode()) {
       renderBrandPageHeader();
       renderProducts();
       renderSearchSuggestions(searchInput?.value || "");
-      window.scrollTo(0, 0);
+      if (initialDetailId) {
+        window.openDetailModal(initialDetailId, true, false, false);
+      } else {
+        window.scrollTo(0, 0);
+      }
     } else {
       initFeaturedShowcase();
       renderProducts();
       renderSearchSuggestions(searchInput?.value || "");
       switchView(currentView, false, currentBlankTitle, "none");
       syncNewsGridIfEmpty();
+      if (initialDetailId) {
+        window.openDetailModal(initialDetailId, true, false, false);
+      }
     }
   } catch (err) {
     console.error(err);
@@ -9684,6 +10076,15 @@ function initAppEnhancements() {
 
   window.addEventListener("hashchange", () => {
     const route = readViewFromLocation();
+    if (route.detailProductId) {
+      if (String(currentDetailProductId) !== String(route.detailProductId)) {
+        window.openDetailModal(route.detailProductId, true, false, false);
+      }
+      return;
+    }
+    if (document.documentElement.classList.contains("tw-pd-active")) {
+      closeDetailModal({ updateHash: false, restoreScroll: true });
+    }
     switchView(route.view, false, route.blankTitle, "none");
   });
 

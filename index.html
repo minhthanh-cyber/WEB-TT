@@ -1,10 +1,60 @@
 <!doctype html>
 <html lang="vi">
   <head>
-  <!-- TW_APP_MODE_DETECT_START -->
-  <script>(function(){try{var s=(window.matchMedia&&(matchMedia("(display-mode: standalone)").matches||matchMedia("(display-mode: fullscreen)").matches||matchMedia("(display-mode: minimal-ui)").matches))||navigator.standalone===true||document.referrer.indexOf("android-app://")===0;document.documentElement.classList.add(s?"tw-is-standalone-app":"tw-is-mobile-web");}catch(e){document.documentElement.classList.add("tw-is-mobile-web");}})();</script>
-  <!-- TW_APP_MODE_DETECT_END -->
-  <script id="tw-ux-head-guard">(function(){try{var p=(location.pathname||'/').toLowerCase().replace(/\/+$/,'')||'/';var h=(location.hash||'').toLowerCase().trim();var home=(p==='/'||p.slice(-11)==='/index.html')&&(h===''||h==='#'||h==='#trang-chu'||h==='#home'||h==='#top');var phones=/^#(?:dien-thoai|phones?)(?:$|[/?#&=-])/i.test(h)||/\/(?:dien-thoai|phones)(?:\/index\.html|\.html)?$/i.test(p);document.documentElement.setAttribute('data-tw-route',home?'home':(phones?'phones':'other'));var cDone=localStorage.getItem('webtt_cookie_policy_seen_v1')==='1';var cSess=sessionStorage.getItem('webtt_cookie_home_shown_v1')==='1';if(!home||cDone||cSess)document.documentElement.setAttribute('data-tw-cookie-hide','1');if(localStorage.getItem('webtt_phone_notice_seen_v1')==='1')document.documentElement.setAttribute('data-tw-phone-notice-done','1');}catch(e){}})();</script>
+    <!-- TW_APP_MODE_DETECT_START -->
+    <script>
+      (function () {
+        try {
+          var s =
+            (window.matchMedia &&
+              (matchMedia("(display-mode: standalone)").matches ||
+                matchMedia("(display-mode: fullscreen)").matches ||
+                matchMedia("(display-mode: minimal-ui)").matches)) ||
+            navigator.standalone === true ||
+            document.referrer.indexOf("android-app://") === 0;
+          document.documentElement.classList.add(
+            s ? "tw-is-standalone-app" : "tw-is-mobile-web",
+          );
+        } catch (e) {
+          document.documentElement.classList.add("tw-is-mobile-web");
+        }
+      })();
+    </script>
+    <!-- TW_APP_MODE_DETECT_END -->
+    <script id="tw-ux-head-guard">
+      (function () {
+        try {
+          var p =
+            (location.pathname || "/").toLowerCase().replace(/\/+$/, "") || "/";
+          var h = (location.hash || "").toLowerCase().trim();
+          var home =
+            (p === "/" || p.slice(-11) === "/index.html") &&
+            (h === "" ||
+              h === "#" ||
+              h === "#trang-chu" ||
+              h === "#home" ||
+              h === "#top");
+          var phones =
+            /^#(?:dien-thoai|phones?)(?:$|[/?#&=-])/i.test(h) ||
+            /\/(?:dien-thoai|phones)(?:\/index\.html|\.html)?$/i.test(p);
+          document.documentElement.setAttribute(
+            "data-tw-route",
+            home ? "home" : phones ? "phones" : "other",
+          );
+          var cDone =
+            localStorage.getItem("webtt_cookie_policy_seen_v1") === "1";
+          var cSess =
+            sessionStorage.getItem("webtt_cookie_home_shown_v1") === "1";
+          if (!home || cDone || cSess)
+            document.documentElement.setAttribute("data-tw-cookie-hide", "1");
+          if (localStorage.getItem("webtt_phone_notice_seen_v1") === "1")
+            document.documentElement.setAttribute(
+              "data-tw-phone-notice-done",
+              "1",
+            );
+        } catch (e) {}
+      })();
+    </script>
     <script src="js/ui-mode.js?v=27"></script>
     <meta charset="UTF-8" />
     <meta
@@ -145,47 +195,78 @@
     <link rel="stylesheet" href="css/theme-effects.css?v=25" />
     <link rel="stylesheet" href="./css/auth-modal.css?v=4" />
     <link rel="stylesheet" href="./css/supabase-pages.css?v=1" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="Thanh Wind" />
-  <link rel="stylesheet" href="./css/pwa-app.css?v=1" />
-  <link rel="stylesheet" href="./css/mobile-ux-stability.css?v=1" />
-  <link rel="stylesheet" href="./css/hero-banner.css?v=1" />
-    <link rel="stylesheet" href="./css/brand-filter-redesign.css?v=20261222180549" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Thanh Wind" />
+    <link rel="stylesheet" href="./css/pwa-app.css?v=1" />
+    <link rel="stylesheet" href="./css/mobile-ux-stability.css?v=1" />
+    <link rel="stylesheet" href="./css/hero-banner.css?v=1" />
+    <link
+      rel="stylesheet"
+      href="./css/brand-filter-redesign.css?v=20261222180549"
+    />
     <link rel="stylesheet" href="./css/mobile-ui-polish.css?v=1" />
     <link rel="stylesheet" href="./css/home-thumb-fix.css?v=2" />
-  <!-- TW_GOOGLE_SANS_FLEX_START -->
-  <link rel="preload" href="assets/fonts/google-sans-flex/GoogleSansFlex_24pt-Regular.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="preload" href="assets/fonts/google-sans-flex/GoogleSansFlex_36pt-ExtraBold.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="preload" href="assets/fonts/google-sans-flex/GoogleSansFlex_72pt-Black.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="css/google-sans-flex.css?v=20261222132939">
-  <!-- TW_GOOGLE_SANS_FLEX_END -->
-  <!-- TW_FROSTED_FIX_START -->
-  <link rel="stylesheet" href="css/tw-frosted-liquid-fix.css?v=20261222153825">
-  <!-- TW_FROSTED_FIX_END -->
-  <!-- TW_NEWS_READER_CSS_START -->
-  <link rel="stylesheet" href="css/tw-news-reader.css?v=20261222154051">
-  <!-- TW_NEWS_READER_CSS_END -->
-  <!-- TW_QR_FOOTER_CSS_START -->
-  <link rel="stylesheet" href="css/tw-qr-footer-compact.css?v=20261222162659">
-  <!-- TW_QR_FOOTER_CSS_END -->
-  <!-- TW_AI_PROTECT_START -->
-  <meta name="robots" content="noai, noimageai">
-  <meta name="tdm-reservation" content="1">
-  <!-- TW_AI_PROTECT_END -->
-  <!-- TW_APPLE_XIAOMI_CSS_START -->
-  <link rel="stylesheet" href="css/tw-apple-xiaomi-theme.css?v=20261222201703">
-  <!-- TW_APPLE_XIAOMI_CSS_END -->
-  <!-- TW_MOBILE_AX_CSS_START -->
-  <link rel="stylesheet" href="css/tw-mobile-app-ui.css?v=20261222201703">
-  <!-- TW_MOBILE_AX_CSS_END -->
-  <!-- TW_MI_SEARCH_CSS_START -->
-  <link rel="stylesheet" href="css/tw-search-overlay.css?v=20261222201703">
-  <!-- TW_MI_SEARCH_CSS_END -->
-  <link rel="stylesheet" href="./css/brand-more-menu.css?v=1" />
-  <link rel="stylesheet" href="./css/tw-news-editorial.css?v=2" />
-</head>
+    <!-- TW_GOOGLE_SANS_FLEX_START -->
+    <link
+      rel="preload"
+      href="assets/fonts/google-sans-flex/GoogleSansFlex_24pt-Regular.ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="assets/fonts/google-sans-flex/GoogleSansFlex_36pt-ExtraBold.ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="assets/fonts/google-sans-flex/GoogleSansFlex_72pt-Black.ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin
+    />
+    <link rel="stylesheet" href="css/google-sans-flex.css?v=20261222132939" />
+    <!-- TW_GOOGLE_SANS_FLEX_END -->
+    <!-- TW_FROSTED_FIX_START -->
+    <link
+      rel="stylesheet"
+      href="css/tw-frosted-liquid-fix.css?v=20261222153825"
+    />
+    <!-- TW_FROSTED_FIX_END -->
+    <!-- TW_NEWS_READER_CSS_START -->
+    <link rel="stylesheet" href="css/tw-news-reader.css?v=20261222154051" />
+    <!-- TW_NEWS_READER_CSS_END -->
+    <!-- TW_QR_FOOTER_CSS_START -->
+    <link
+      rel="stylesheet"
+      href="css/tw-qr-footer-compact.css?v=20261222162659"
+    />
+    <!-- TW_QR_FOOTER_CSS_END -->
+    <!-- TW_AI_PROTECT_START -->
+    <meta name="robots" content="noai, noimageai" />
+    <meta name="tdm-reservation" content="1" />
+    <!-- TW_AI_PROTECT_END -->
+    <!-- TW_APPLE_XIAOMI_CSS_START -->
+    <link
+      rel="stylesheet"
+      href="css/tw-apple-xiaomi-theme.css?v=20261222201703"
+    />
+    <!-- TW_APPLE_XIAOMI_CSS_END -->
+    <!-- TW_MOBILE_AX_CSS_START -->
+    <link rel="stylesheet" href="css/tw-mobile-app-ui.css?v=20261222201703" />
+    <!-- TW_MOBILE_AX_CSS_END -->
+    <!-- TW_MI_SEARCH_CSS_START -->
+    <link rel="stylesheet" href="css/tw-search-overlay.css?v=20261222201703" />
+    <!-- TW_MI_SEARCH_CSS_END -->
+    <link rel="stylesheet" href="./css/brand-more-menu.css?v=1" />
+    <link rel="stylesheet" href="./css/tw-news-editorial.css?v=2" />
+    <link rel="stylesheet" href="./css/tw-product-detail-page.css?v=2" />
+  </head>
 
   <body
     class="min-h-screen bg-slate-50 text-zinc-950 transition-colors duration-300"
@@ -665,19 +746,55 @@
         class="home-view"
       >
         <!-- TW_HERO_BANNER_HTML_START -->
-<section class="tw-banner-section" aria-label="Sản phẩm nổi bật">
-  <div id="tw-banner-container" class="tw-banner-container">
-    <div id="tw-banner-slides" class="tw-banner-slides"></div>
-    <button type="button" class="tw-banner-nav-btn prev" id="tw-banner-prev" aria-label="Banner trước">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
-    </button>
-    <button type="button" class="tw-banner-nav-btn next" id="tw-banner-next" aria-label="Banner sau">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
-    </button>
-    <div class="tw-banner-dots" id="tw-banner-dots" aria-label="Chọn banner"></div>
-  </div>
-</section>
-<!-- TW_HERO_BANNER_HTML_END -->
+        <section class="tw-banner-section" aria-label="Sản phẩm nổi bật">
+          <div id="tw-banner-container" class="tw-banner-container">
+            <div id="tw-banner-slides" class="tw-banner-slides"></div>
+            <button
+              type="button"
+              class="tw-banner-nav-btn prev"
+              id="tw-banner-prev"
+              aria-label="Banner trước"
+            >
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="m15 18-6-6 6-6" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              class="tw-banner-nav-btn next"
+              id="tw-banner-next"
+              aria-label="Banner sau"
+            >
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="m9 18 6-6-6-6" />
+              </svg>
+            </button>
+            <div
+              class="tw-banner-dots"
+              id="tw-banner-dots"
+              aria-label="Chọn banner"
+            ></div>
+          </div>
+        </section>
+        <!-- TW_HERO_BANNER_HTML_END -->
       </div>
 
       <div
@@ -707,7 +824,11 @@
                 <span class="sort-pill-label" data-i18n="filters.sort"
                   >Sắp xếp:</span
                 >
-                <select id="sort-select" class="sort-pill-select" aria-label="Sắp xếp">
+                <select
+                  id="sort-select"
+                  class="sort-pill-select"
+                  aria-label="Sắp xếp"
+                >
                   <option value="DEFAULT" data-i18n="filters.featured">
                     Nổi bật nhất
                   </option>
@@ -735,7 +856,15 @@
                 aria-label="Xem tất cả hãng"
                 title="Xem tất cả hãng"
               >
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
                   <polyline points="6 9 12 15 18 9"></polyline>
                 </svg>
               </button>
@@ -783,7 +912,12 @@
         </div>
         <div class="tw-news-latest-bar">
           <span class="tw-news-latest-label">Mới nhất</span>
-          <div id="news-category-pills" class="tw-news-cat-pills" role="tablist" aria-label="Chuyên mục tin tức"></div>
+          <div
+            id="news-category-pills"
+            class="tw-news-cat-pills"
+            role="tablist"
+            aria-label="Chuyên mục tin tức"
+          ></div>
         </div>
         <div
           id="news-grid"
@@ -823,6 +957,12 @@
           <!-- Nội dung trang trống: thêm bài viết, thông tin hoặc biểu mẫu tại đây. -->
         </div>
       </section>
+
+      <section
+        id="product-detail-view"
+        class="tw-pd-page hidden"
+        aria-live="polite"
+      ></section>
     </main>
 
     <div
@@ -1115,7 +1255,11 @@
               <div id="modal-body" class="text-sm">
                 <!-- Bảng thông số 2 cột của tab đang chọn -->
               </div>
-              <section id="detail-reviews-section" class="tw-detail-reviews" aria-label="Đánh giá sản phẩm"></section>
+              <section
+                id="detail-reviews-section"
+                class="tw-detail-reviews"
+                aria-label="Đánh giá sản phẩm"
+              ></section>
             </div>
           </div>
         </div>
@@ -1124,8 +1268,8 @@
 
     <!-- TW-APP-QR-START -->
 
-<!-- TW-APP-QR-END -->
-<footer
+    <!-- TW-APP-QR-END -->
+    <footer
       class="relative z-10 border-t border-zinc-200/80 bg-white/75 backdrop-blur-md"
     >
       <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10">
@@ -1317,10 +1461,7 @@
         <div
           class="mt-10 pt-6 border-t border-zinc-200/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs"
         >
-          <p
-            class="text-zinc-500"
-            data-i18n="footer.copyright"
-          >
+          <p class="text-zinc-500" data-i18n="footer.copyright">
             © 2022 - 2026 Thanh Wind. Đã đăng ký bản quyền.
           </p>
           <div
@@ -1945,7 +2086,7 @@
     </div>
 
     <script src="js/security.js?v=25"></script>
-    <script src="js/app.js?v=20261226news2"></script>
+    <script src="js/app.js?v=20261226pd"></script>
     <script src="js/liquid-glass.js?v=20261222171626"></script>
     <script src="./js/home-thumb-fit.js?v=1" defer></script>
     <script src="js/legal-pages.js?v=25"></script>
@@ -2025,29 +2166,29 @@
     <script src="./js/auth-sync.js?v=1"></script>
     <script src="./js/supabase-client.js?v=1"></script>
     <script src="./js/auth-modal.js?v=20261222153825" defer></script>
-  <script src="./js/pwa-app.js?v=2" defer></script>
-  <script src="./js/mobile-ux-stability.js?v=1" defer></script>
-  <script src="./js/hero-banner.js?v=1" defer></script>
-  <!-- TW_STABILITY_SEC_START -->
-  <script src="js/tw-ui-stability.js?v=20261222132939" defer></script>
-  <!-- TW_STABILITY_SEC_END -->
-  <!-- TW_NEWS_READER_JS_START -->
-  <script src="js/tw-news-reader.js?v=20261222154051" defer></script>
-  <!-- TW_NEWS_READER_JS_END -->
-  <!-- TW_QR_FOOTER_JS_START -->
-  <script src="js/tw-qr-footer-compact.js?v=20261222162659" defer></script>
-  <!-- TW_QR_FOOTER_JS_END -->
-  <!-- TW_SEC_JS_START -->
-  <script src="js/tw-security-patch.js?v=20261222201703" defer></script>
-  <!-- TW_SEC_JS_END -->
-  <!-- TW_APPLE_XIAOMI_JS_START -->
-  <script src="js/tw-apple-xiaomi.js?v=20261222201703" defer></script>
-  <!-- TW_APPLE_XIAOMI_JS_END -->
-  <!-- TW_MOBILE_AX_JS_START -->
-  <script src="js/tw-mobile-app-ui.js?v=20261222201703" defer></script>
-  <!-- TW_MOBILE_AX_JS_END -->
-  <!-- TW_MI_SEARCH_JS_START -->
-  <script src="js/tw-search-overlay.js?v=20261222201703" defer></script>
-  <!-- TW_MI_SEARCH_JS_END -->
-</body>
+    <script src="./js/pwa-app.js?v=2" defer></script>
+    <script src="./js/mobile-ux-stability.js?v=1" defer></script>
+    <script src="./js/hero-banner.js?v=1" defer></script>
+    <!-- TW_STABILITY_SEC_START -->
+    <script src="js/tw-ui-stability.js?v=20261222132939" defer></script>
+    <!-- TW_STABILITY_SEC_END -->
+    <!-- TW_NEWS_READER_JS_START -->
+    <script src="js/tw-news-reader.js?v=20261222154051" defer></script>
+    <!-- TW_NEWS_READER_JS_END -->
+    <!-- TW_QR_FOOTER_JS_START -->
+    <script src="js/tw-qr-footer-compact.js?v=20261222162659" defer></script>
+    <!-- TW_QR_FOOTER_JS_END -->
+    <!-- TW_SEC_JS_START -->
+    <script src="js/tw-security-patch.js?v=20261222201703" defer></script>
+    <!-- TW_SEC_JS_END -->
+    <!-- TW_APPLE_XIAOMI_JS_START -->
+    <script src="js/tw-apple-xiaomi.js?v=20261222201703" defer></script>
+    <!-- TW_APPLE_XIAOMI_JS_END -->
+    <!-- TW_MOBILE_AX_JS_START -->
+    <script src="js/tw-mobile-app-ui.js?v=20261226pd" defer></script>
+    <!-- TW_MOBILE_AX_JS_END -->
+    <!-- TW_MI_SEARCH_JS_START -->
+    <script src="js/tw-search-overlay.js?v=20261222201703" defer></script>
+    <!-- TW_MI_SEARCH_JS_END -->
+  </body>
 </html>
