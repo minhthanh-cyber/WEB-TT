@@ -5316,8 +5316,378 @@ function switchView(
 }
 
 // ============================================================
-// 2. THANH LỌC 7 HÃNG: IPHONE, SAMSUNG, XIAOMI, VIVO, OPPO, GOOGLE PIXEL, ONEPLUS
+// 2. THANH LỌC HÃNG TỐI ĐA 10 HÃNG + NÚT "HÃNG KHÁC" (TÁI SỬ DỤNG CHO ĐIỆN THOẠI & LAPTOP)
 // ============================================================
+const MAX_VISIBLE_BRANDS = 10;
+
+let twMoreBrandsState = {
+  open: false,
+  anchorEl: null,
+  category: "phones",
+  lastIsMobile: null,
+  boundGlobal: false,
+};
+
+function partitionBrandsForBar(brandItems, maxVisible = MAX_VISIBLE_BRANDS) {
+  const list = Array.isArray(brandItems) ? brandItems : [];
+  if (list.length <= maxVisible) {
+    return { visible: list, overflow: [], hasOverflow: false };
+  }
+  return {
+    visible: list.slice(0, maxVisible),
+    overflow: list.slice(maxVisible),
+    hasOverflow: true,
+  };
+}
+
+function getMoreBrandsOverlayNodes() {
+  let backdrop = document.getElementById("tw-more-brands-backdrop");
+  let panel = document.getElementById("tw-more-brands-panel");
+  if (!backdrop) {
+    backdrop = document.createElement("div");
+    backdrop.id = "tw-more-brands-backdrop";
+    backdrop.className = "tw-more-brands-backdrop";
+    backdrop.setAttribute("aria-hidden", "true");
+    document.body.appendChild(backdrop);
+  }
+  if (!panel) {
+    panel = document.createElement("div");
+    panel.id = "tw-more-brands-panel";
+    panel.className = "tw-more-brands-panel";
+    panel.setAttribute("aria-label", "Hãng khác");
+    document.body.appendChild(panel);
+  }
+  return { backdrop, panel };
+}
+
+function closeMoreBrandsMenu() {
+  const backdrop = document.getElementById("tw-more-brands-backdrop");
+  const panel = document.getElementById("tw-more-brands-panel");
+  const anchor = twMoreBrandsState.anchorEl;
+  twMoreBrandsState.open = false;
+  twMoreBrandsState.anchorEl = null;
+  if (backdrop) {
+    backdrop.classList.remove("is-open");
+    backdrop.setAttribute("aria-hidden", "true");
+  }
+  if (panel) {
+    panel.classList.remove("is-open");
+  }
+  document.body.classList.remove("tw-more-brands-locked");
+  document.querySelectorAll(".brand-more-btn").forEach((btn) => {
+    btn.classList.remove("is-open");
+    btn.setAttribute("aria-expanded", "false");
+  });
+  if (anchor && anchor.isConnected) {
+    anchor.classList.remove("is-open");
+    anchor.setAttribute("aria-expanded", "false");
+  }
+}
+
+function positionMoreBrandsDropdown(panel, anchorEl) {
+  if (!panel || !anchorEl) return;
+  const isMobile = window.innerWidth < 768;
+  if (isMobile) {
+    panel.style.left = "";
+    panel.style.right = "";
+    panel.style.top = "";
+    panel.style.bottom = "";
+    return;
+  }
+  const rect = anchorEl.getBoundingClientRect();
+  const panelWidth = panel.offsetWidth || (panel.classList.contains("is-2col") ? 368 : 300);
+  const vw = window.innerWidth;
+  // Canh phải theo nút "Hãng khác", tự đẩy vào trong nếu sát mép màn hình
+  let left = rect.right - panelWidth;
+  if (left < 12) left = 12;
+  if (left + panelWidth > vw - 12) left = Math.max(12, vw - panelWidth - 12);
+  let top = rect.bottom + 8;
+  const maxBottom = window.innerHeight - 16;
+  const panelHeight = panel.offsetHeight || 220;
+  if (top + panelHeight > maxBottom && rect.top - panelHeight - 8 > 12) {
+    top = rect.top - panelHeight - 8;
+  }
+  panel.style.left = `${Math.round(left)}px`;
+  panel.style.top = `${Math.round(top)}px`;
+  panel.style.right = "auto";
+  panel.style.bottom = "auto";
+}
+
+function ensureMoreBrandsGlobalListeners() {
+  if (twMoreBrandsState.boundGlobal) return;
+  twMoreBrandsState.boundGlobal = true;
+  twMoreBrandsState.lastIsMobile = window.innerWidth < 768;
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && twMoreBrandsState.open) {
+      const anchor = twMoreBrandsState.anchorEl;
+      closeMoreBrandsMenu();
+      anchor?.focus?.();
+    }
+  });
+
+  window.addEventListener("resize", () => {
+    const isMobileNow = window.innerWidth < 768;
+    if (twMoreBrandsState.open) {
+      if (twMoreBrandsState.lastIsMobile !== null && twMoreBrandsState.lastIsMobile !== isMobileNow) {
+        closeMoreBrandsMenu();
+      } else {
+        const panel = document.getElementById("tw-more-brands-panel");
+        positionMoreBrandsDropdown(panel, twMoreBrandsState.anchorEl);
+      }
+    }
+    twMoreBrandsState.lastIsMobile = isMobileNow;
+  });
+
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (twMoreBrandsState.open && window.innerWidth >= 768) {
+        const panel = document.getElementById("tw-more-brands-panel");
+        positionMoreBrandsDropdown(panel, twMoreBrandsState.anchorEl);
+      }
+    },
+    { passive: true },
+  );
+}
+
+function openMoreBrandsMenu({ anchorEl, category = "phones", overflowItems, selectedValue, getLogoHtml, onSelectBrand }) {
+  ensureMoreBrandsGlobalListeners();
+  const wasSameOpen = twMoreBrandsState.open && twMoreBrandsState.anchorEl === anchorEl;
+  if (wasSameOpen) {
+    closeMoreBrandsMenu();
+    return;
+  }
+  const { backdrop, panel } = getMoreBrandsOverlayNodes();
+  const isMobile = window.innerWidth < 768;
+  const showSearch = overflowItems.length >= 6;
+  const useTwoCols = overflowItems.length > 3;
+
+  panel.classList.toggle("is-2col", useTwoCols);
+  panel.setAttribute("role", isMobile ? "dialog" : "menu");
+  panel.setAttribute("aria-modal", isMobile ? "true" : "false");
+  panel.dataset.category = category;
+
+  const checkSvg = `<svg class="tw-more-brand-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
+
+  const renderRows = (query = "") => {
+    const q = String(query || "").trim().toLowerCase();
+    const filtered = q
+      ? overflowItems.filter((item) => item.label.toLowerCase().includes(q) || String(item.value).toLowerCase().includes(q))
+      : overflowItems;
+    const gridEl = panel.querySelector(".tw-more-brands-grid");
+    if (!gridEl) return;
+    if (!filtered.length) {
+      gridEl.innerHTML = `<div class="tw-more-brands-empty">Không tìm thấy hãng</div>`;
+      return;
+    }
+    gridEl.innerHTML = filtered
+      .map((item) => {
+        const isActive = selectedValue && item.value === selectedValue;
+        return `
+          <button
+            type="button"
+            class="tw-more-brand-option${isActive ? " is-active" : ""}"
+            data-more-brand="${escapeHtml(item.value)}"
+            role="${isMobile ? "button" : "menuitem"}"
+            aria-pressed="${isActive ? "true" : "false"}"
+          >
+            <span class="tw-more-brand-left">
+              <span class="tw-more-brand-logo">${getLogoHtml(item.value)}</span>
+              <span class="tw-more-brand-name">${escapeHtml(item.label)}</span>
+            </span>
+            <span class="tw-more-brand-right">
+              <span class="tw-more-brand-count">${Number(item.count || 0)}</span>
+              ${isActive ? checkSvg : ""}
+            </span>
+          </button>
+        `;
+      })
+      .join("");
+
+    gridEl.querySelectorAll("[data-more-brand]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const picked = btn.dataset.moreBrand;
+        closeMoreBrandsMenu();
+        if (picked && typeof onSelectBrand === "function") {
+          onSelectBrand(picked);
+        }
+      });
+    });
+  };
+
+  panel.innerHTML = `
+    <span class="tw-more-brands-handle" aria-hidden="true"></span>
+    <div class="tw-more-brands-head">
+      <h3 class="tw-more-brands-title">Hãng khác</h3>
+      <button type="button" class="tw-more-brands-close" aria-label="Đóng">Đóng</button>
+    </div>
+    ${
+      showSearch
+        ? `<div class="tw-more-brands-search-wrap">
+            <input type="search" class="tw-more-brands-search" placeholder="Tìm hãng khác..." aria-label="Tìm hãng khác..." />
+          </div>`
+        : ""
+    }
+    <div class="tw-more-brands-grid"></div>
+  `;
+
+  renderRows("");
+
+  const closeBtn = panel.querySelector(".tw-more-brands-close");
+  closeBtn?.addEventListener("click", closeMoreBrandsMenu);
+
+  backdrop.onclick = closeMoreBrandsMenu;
+
+  const searchInput = panel.querySelector(".tw-more-brands-search");
+  if (searchInput) {
+    searchInput.addEventListener("input", (e) => renderRows(e.target.value));
+  }
+
+  twMoreBrandsState.open = true;
+  twMoreBrandsState.anchorEl = anchorEl;
+  twMoreBrandsState.category = category;
+  twMoreBrandsState.lastIsMobile = isMobile;
+
+  anchorEl.classList.add("is-open");
+  anchorEl.setAttribute("aria-expanded", "true");
+
+  backdrop.classList.add("is-open");
+  backdrop.setAttribute("aria-hidden", "false");
+  positionMoreBrandsDropdown(panel, anchorEl);
+  panel.classList.add("is-open");
+
+  if (isMobile) {
+    document.body.classList.add("tw-more-brands-locked");
+  }
+  window.requestAnimationFrame(() => {
+    positionMoreBrandsDropdown(panel, anchorEl);
+    if (showSearch && !isMobile) searchInput?.focus?.();
+  });
+}
+
+/**
+ * Hàm tổng quát render thanh lọc hãng gọn (tối đa MAX_VISIBLE_BRANDS hãng + nút "Hãng khác").
+ * Dùng chung cho danh mục Điện thoại và sẵn sàng tái sử dụng cho danh mục Laptop về sau.
+ */
+function renderCompactBrandFilterBar({
+  container,
+  category = "phones",
+  brandItems = [],
+  maxVisible = MAX_VISIBLE_BRANDS,
+  selectedValue = "ALL",
+  isAllActive = true,
+  allLabel = "Tất cả Model",
+  totalCount = 0,
+  getLogoHtml = getBrandLogo,
+  onSelectAll,
+  onSelectBrand,
+}) {
+  if (!container) return;
+  closeMoreBrandsMenu();
+
+  const { visible, overflow, hasOverflow } = partitionBrandsForBar(brandItems, maxVisible);
+  const activeOverflowItem = !isAllActive
+    ? overflow.find((item) => item.value === selectedValue) || null
+    : null;
+
+  const allBtnHtml = `
+    <button
+      type="button"
+      data-brand="ALL"
+      aria-pressed="${isAllActive ? "true" : "false"}"
+      title="${escapeHtml(allLabel)} (${totalCount})"
+      class="brand-btn brand-all-btn${isAllActive ? " is-active" : ""}"
+    >
+      ${getLogoHtml("ALL")}
+      <span class="brand-all-copy">
+        <span data-i18n="filters.allBrands">${escapeHtml(allLabel)}</span>
+      </span>
+    </button>
+  `;
+
+  const visibleBtnsHtml = visible
+    .map((item) => {
+      const isActive = !isAllActive && selectedValue === item.value;
+      return `
+        <button
+          type="button"
+          data-brand="${escapeHtml(item.value)}"
+          aria-label="${escapeHtml(item.label)}"
+          aria-pressed="${isActive ? "true" : "false"}"
+          title="${escapeHtml(item.label)} (${item.count})"
+          class="brand-btn${isActive ? " is-active" : ""}"
+        >
+          ${getLogoHtml(item.value)}
+        </button>
+      `;
+    })
+    .join("");
+
+  const isMobile = window.innerWidth < 768;
+  const folderSvg = `<svg class="brand-more-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>`;
+  const chevronSvg = `<svg class="brand-more-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>`;
+
+  const moreBtnHtml = hasOverflow
+    ? `
+      <button
+        type="button"
+        id="brand-more-toggle"
+        data-brand-more="1"
+        data-category="${escapeHtml(category)}"
+        aria-haspopup="${isMobile ? "dialog" : "menu"}"
+        aria-expanded="false"
+        aria-controls="tw-more-brands-panel"
+        aria-label="${activeOverflowItem ? escapeHtml(activeOverflowItem.label) : "Hãng khác"}"
+        title="${activeOverflowItem ? escapeHtml(activeOverflowItem.label) : `Hãng khác (${overflow.length})`}"
+        class="brand-btn brand-more-btn${activeOverflowItem ? " is-active" : ""}"
+      >
+        ${
+          activeOverflowItem
+            ? `<span class="brand-more-label">${escapeHtml(activeOverflowItem.label)}</span>`
+            : `${folderSvg}
+               <span class="brand-more-label">Hãng khác</span>
+               <span class="brand-more-badge">${overflow.length}</span>`
+        }
+        ${chevronSvg}
+      </button>
+    `
+    : "";
+
+  container.className = "brand-filters-grid";
+  container.dataset.category = category;
+  container.innerHTML = allBtnHtml + visibleBtnsHtml + moreBtnHtml;
+
+  container.querySelectorAll('.brand-btn:not([data-brand-more="1"])').forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const brand = btn.dataset.brand || "ALL";
+      if (brand === "ALL") {
+        onSelectAll?.();
+      } else {
+        onSelectBrand?.(brand);
+      }
+    });
+  });
+
+  const moreBtn = container.querySelector('[data-brand-more="1"]');
+  if (moreBtn) {
+    moreBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      openMoreBrandsMenu({
+        anchorEl: moreBtn,
+        category,
+        overflowItems: overflow,
+        selectedValue,
+        getLogoHtml,
+        onSelectBrand,
+      });
+    });
+  }
+}
+
+window.renderCompactBrandFilterBar = renderCompactBrandFilterBar;
+window.MAX_VISIBLE_BRANDS = MAX_VISIBLE_BRANDS;
+
 function renderBrandButtons() {
   let container =
     document.getElementById("brand-filters") ||
@@ -5423,68 +5793,33 @@ function renderBrandButtons() {
     }
   }
 
-  const isExpanded = Boolean(window.__webttBrandsExpanded);
-  container.className = isExpanded ? "brand-filters-grid is-expanded" : "brand-filters-grid";
-  const wrapEl = container.closest(".brand-filters-wrap");
-  if (wrapEl) wrapEl.classList.toggle("is-expanded", isExpanded);
-
-  const toggleBtn = document.getElementById("brand-expand-toggle");
-  if (toggleBtn) {
-    toggleBtn.classList.toggle("is-expanded", isExpanded);
-    toggleBtn.setAttribute("aria-expanded", isExpanded ? "true" : "false");
-    toggleBtn.setAttribute("aria-label", isExpanded ? collapseLabel : expandLabel);
-    toggleBtn.setAttribute("title", isExpanded ? collapseLabel : expandLabel);
-    if (!toggleBtn.dataset.boundToggle) {
-      toggleBtn.dataset.boundToggle = "1";
-      toggleBtn.addEventListener("click", () => {
-        window.__webttBrandsExpanded = !window.__webttBrandsExpanded;
-        const expanded = Boolean(window.__webttBrandsExpanded);
-        const gridEl = document.getElementById("brand-filters");
-        const wEl = gridEl?.closest(".brand-filters-wrap");
-        gridEl?.classList.toggle("is-expanded", expanded);
-        wEl?.classList.toggle("is-expanded", expanded);
-        toggleBtn.classList.toggle("is-expanded", expanded);
-        toggleBtn.setAttribute("aria-expanded", expanded ? "true" : "false");
-        toggleBtn.setAttribute("aria-label", expanded ? collapseLabel : expandLabel);
-        toggleBtn.setAttribute("title", expanded ? collapseLabel : expandLabel);
-      });
+  const selectBrandInPlace = (brand) => {
+    if (isBrandPageMode()) {
+      navigateToBrandPage(brand);
+      return;
     }
-  }
+    selectedBrand = brand;
+    resetAllSeriesFilters();
+    renderBrandButtons();
+    renderMobileDrawerBrands();
+    renderProducts();
+    syncMobileBottomNav();
+  };
 
-  const allBtnHtml = `
-    <button
-      type="button"
-      data-brand="${escapeHtml(allItem.value)}"
-      aria-pressed="${isAllActive ? "true" : "false"}"
-      title="${escapeHtml(allItem.label)} (${totalCatalogCount})"
-      class="brand-btn brand-all-btn${isAllActive ? " is-active" : ""}"
-    >
-      ${getBrandLogo(allItem.value)}
-      <span class="brand-all-copy">
-        <span data-i18n="filters.allBrands">${escapeHtml(allItem.label)}</span>
-      </span>
-    </button>
-  `;
+  renderCompactBrandFilterBar({
+    container,
+    category: "phones",
+    brandItems,
+    maxVisible: MAX_VISIBLE_BRANDS,
+    selectedValue: normSelected,
+    isAllActive,
+    allLabel: allItem.label,
+    totalCount: totalCatalogCount,
+    getLogoHtml: getBrandLogo,
+    onSelectAll: goAll,
+    onSelectBrand: selectBrandInPlace,
+  });
 
-  const brandBtnsHtml = brandItems
-    .map((item) => {
-      const isActive = !isAllActive && normSelected === item.value;
-      return `
-        <button
-          type="button"
-          data-brand="${escapeHtml(item.value)}"
-          aria-label="${escapeHtml(item.label)}"
-          aria-pressed="${isActive ? "true" : "false"}"
-          title="${escapeHtml(item.label)} (${item.count})"
-          class="brand-btn${isActive ? " is-active" : ""}"
-        >
-          ${getBrandLogo(item.value)}
-        </button>
-      `;
-    })
-    .join("");
-
-  container.innerHTML = allBtnHtml + brandBtnsHtml;
   renderSamsungSeriesButtons();
   renderXiaomiSeriesButtons();
   renderOppoSeriesButtons();
@@ -5494,19 +5829,8 @@ function renderBrandButtons() {
   renderHonorSeriesButtons();
   renderRealmeSeriesButtons();
 
-  container.querySelectorAll(".brand-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const brand = btn.dataset.brand || "ALL";
-      if (brand === "ALL") {
-        goAll();
-      } else {
-        navigateToBrandPage(brand);
-      }
-    });
-  });
-
   // Tự cuộn ngang tới hãng đang chọn trên mobile (không kéo cuộn dọc trang)
-  if (!isExpanded && window.matchMedia && window.matchMedia("(max-width: 639px)").matches) {
+  if (window.matchMedia && window.matchMedia("(max-width: 767px)").matches) {
     const activeBtn = container.querySelector(".brand-btn.is-active");
     if (activeBtn && container.scrollWidth > container.clientWidth) {
       const targetLeft = activeBtn.offsetLeft - container.clientWidth / 2 + activeBtn.clientWidth / 2;
@@ -8423,6 +8747,10 @@ function initMobileBrandScrubbing() {
     scrubbing = false;
     clearHover();
     if (chosen) {
+      if (chosen.dataset.brandMore === "1") {
+        chosen.click();
+        return;
+      }
       const brand = chosen.dataset.brand || "ALL";
       if (brand === "ALL") {
         selectedBrand = "ALL";
@@ -8431,7 +8759,11 @@ function initMobileBrandScrubbing() {
         renderMobileDrawerBrands();
         renderProducts();
       } else {
-        navigateToBrandPage(brand);
+        selectedBrand = brand;
+        resetAllSeriesFilters();
+        renderBrandButtons();
+        renderMobileDrawerBrands();
+        renderProducts();
       }
     }
   };
