@@ -1,0 +1,195 @@
+/* TW Motion & Smooth Performance Pack */
+:root {
+  --tw-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --tw-ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --tw-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@supports (overflow-x: clip) {
+  html,
+  body {
+    overflow-x: clip;
+  }
+}
+
+/* Thanh tien trinh doc 2px tren dinh viewport (khong dung backdrop-filter len header) */
+#tw-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  z-index: 9998;
+  pointer-events: none;
+  background: linear-gradient(90deg, #0071e3 0%, #38bdf8 100%);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+#tw-scroll-progress.is-visible {
+  opacity: 1;
+}
+
+/* The san pham: chuyen dong chi dung transform/opacity/box-shadow */
+.tw-card-motion {
+  position: relative;
+  transform: translate3d(0, 0, 0);
+  transition:
+    transform 0.38s var(--tw-ease-spring),
+    box-shadow 0.34s var(--tw-ease-smooth),
+    border-color 0.28s ease;
+}
+
+.tw-card-motion .tw-card-img {
+  transform: translate3d(0, 0, 0) scale(1);
+  transition: transform 0.46s var(--tw-ease-smooth);
+}
+
+/* Vet sang kinh luot cheo qua mat the 1 lan khi hover (chi PC) */
+.tw-card-sheen::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 3;
+  opacity: 0;
+  background-image: linear-gradient(
+    115deg,
+    rgba(255, 255, 255, 0) 36%,
+    rgba(255, 255, 255, 0.46) 50%,
+    rgba(255, 255, 255, 0) 64%
+  );
+  background-size: 250% 100%;
+  background-repeat: no-repeat;
+  background-position: 100% 0;
+}
+
+@keyframes twSheenSweep {
+  0% {
+    opacity: 0;
+    background-position: 100% 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  84% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    background-position: 0% 0;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tw-card-motion:hover {
+    transform: translate3d(0, -8px, 0) scale(1.016);
+    box-shadow:
+      0 18px 36px rgba(15, 23, 42, 0.11),
+      0 4px 12px rgba(0, 113, 227, 0.13);
+    border-color: rgba(0, 113, 227, 0.26);
+    z-index: 2;
+    will-change: transform;
+  }
+
+  .tw-card-motion:hover .tw-card-img {
+    transform: translate3d(0, -4px, 0) scale(1.06);
+    will-change: transform;
+  }
+
+  .tw-card-motion.tw-card-sheen:hover::after {
+    animation: twSheenSweep 0.72s var(--tw-ease-smooth) forwards;
+  }
+}
+
+/* Cam giac bam dan hoi nhe tren ca PC lan dien thoai */
+.tw-card-motion:active {
+  transform: translate3d(0, -1px, 0) scale(0.975);
+  transition-duration: 0.13s;
+  transition-timing-function: var(--tw-ease-out);
+}
+
+.tw-tap-motion {
+  transition: transform 0.26s var(--tw-ease-spring), opacity 0.2s ease;
+}
+
+.tw-tap-motion:active {
+  transform: scale(0.95);
+  transition-duration: 0.12s;
+  transition-timing-function: var(--tw-ease-out);
+}
+
+/* Scroll reveal theo nhip noi tiep (chi ap dung cho phan tu duoi man hinh dau) */
+.tw-reveal {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0) scale(0.985);
+  transition:
+    opacity 0.52s var(--tw-ease-smooth) var(--tw-delay, 0ms),
+    transform 0.58s var(--tw-ease-smooth) var(--tw-delay, 0ms);
+}
+
+.tw-reveal.tw-in {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Chuyen canh muot khi loc hang / sub-tab */
+@keyframes twGridEnter {
+  0% {
+    opacity: 0.86;
+    transform: translate3d(0, 10px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.tw-grid-enter {
+  animation: twGridEnter 0.34s var(--tw-ease-out) both;
+}
+
+/* Toi uu render cho muc tin tuc tinh phia duoi (khong chua modal fixed) */
+#tin-tuc {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 480px;
+}
+
+/* Tam dung hieu ung lap khi tab trinh duyet bi an */
+html.tw-tab-hidden .tw-card-sheen::after,
+html.tw-tab-hidden .tw-grid-enter {
+  animation-play-state: paused !important;
+}
+
+/* Ton trong che do giam chuyen dong cua thiet bi */
+@media (prefers-reduced-motion: reduce) {
+  #tw-scroll-progress {
+    display: none !important;
+  }
+  .tw-card-motion,
+  .tw-card-motion .tw-card-img,
+  .tw-tap-motion,
+  .tw-reveal {
+    transition: none !important;
+    animation: none !important;
+  }
+  .tw-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .tw-card-motion:hover,
+  .tw-card-motion:hover .tw-card-img,
+  .tw-card-motion:active,
+  .tw-tap-motion:active {
+    transform: none !important;
+  }
+  .tw-card-sheen::after {
+    display: none !important;
+  }
+}

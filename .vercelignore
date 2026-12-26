@@ -27,3 +27,7 @@ supabase/
 static/
 assets/HUONG-DAN-THEM-ANH.txt
 *.dmp
+*.temp
+Thumbs.db
+.DS_Store
+desktop.ini

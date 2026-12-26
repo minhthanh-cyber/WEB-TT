@@ -20,3 +20,4 @@ static/
 *.swp
 desktop.ini
 *.dmp
+*.temp

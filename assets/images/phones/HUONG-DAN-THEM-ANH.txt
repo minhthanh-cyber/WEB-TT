@@ -1,7 +1,0 @@
-Hãy thả hình ảnh điện thoại (.webp hoặc .png) vào thư mục này với tên khớp trong tệp data/products.json:
-- iphone-17-pro-max.webp
-- galaxy-s26-ultra.webp
-- xiaomi-15-ultra.webp
-- oppo-find-x8-pro.webp
-- redmi-note-14-pro.webp
-- galaxy-a56-5g.webp
