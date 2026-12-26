@@ -1050,8 +1050,333 @@ const PAGE_TITLE_KEYS = {
 
 const NEWS_ARTICLES = [
   {
-    "id": "ios-27-3-1-ra-mat-co-gi-moi",
+    "id": "galaxy-s27-ultra-chip-snapdragon-the-he-moi",
     "isLatest": true,
+    "thumbnail": "assets/images/news/tin tức 11/galaxy-s27.jpg",
+    "introImage": "cover",
+    "date": "25/12/2026",
+    "source": "Nguồn: SamCenter",
+    "sourceUrl": "https://samcenter.vn/tin-tuc/bai-viet/galaxy-s27-ultra-chip-snapdragon-the-he-moi",
+    "category": {
+      "vi": "Samsung / Android",
+      "en": "Samsung / Android",
+      "zh": "Samsung / Android"
+    },
+    "title": {
+      "vi": "Galaxy S27 Ultra có thể dùng chip Snapdragon thế hệ mới, hiệu năng tăng mạnh?",
+      "en": "Galaxy S27 Ultra Rumored to Pack Next-Gen 2nm Snapdragon Chip Up to 5.1 GHz",
+      "zh": "Galaxy S27 Ultra 或搭载新一代 2nm 骁龙芯片，主频最高可达 5.1 GHz"
+    },
+    "summary": {
+      "vi": "Galaxy S27 Ultra được đồn đoán trang bị Snapdragon 8 Elite Extreme Gen 6 for Galaxy tiến trình 2nm với xung nhịp CPU tối đa lên tới 5,1 GHz, hứa hẹn cải thiện chơi game, xử lý AI và đa nhiệm.",
+      "en": "Leaks suggest the Galaxy S27 Ultra could feature Snapdragon 8 Elite Extreme Gen 6 for Galaxy built on a 2nm process with a peak CPU clock of 5.1 GHz.",
+      "zh": "爆料称 Galaxy S27 Ultra 可能搭载 2nm 工艺的 Snapdragon 8 Elite Extreme Gen 6 for Galaxy，CPU 最高主频或达 5.1 GHz。"
+    },
+    "images": {
+      "cover": "assets/images/news/tin tức 11/galaxy-s27.jpg",
+      "ai": "assets/images/news/tin tức 11/galaxy-ai-s27.jpg",
+      "exynos": "assets/images/news/tin tức 11/samsung-exynos-2700-seri.jpg"
+    },
+    "captions": {
+      "cover": "Hình ảnh minh họa thiết kế dự kiến của Samsung Galaxy S27 Ultra.",
+      "ai": "Vi xử lý thế hệ mới được kỳ vọng tăng tốc các tác vụ Galaxy AI trực tiếp trên thiết bị.",
+      "exynos": "Một số phiên bản Galaxy S27 khác có thể dùng Exynos 2700 tùy thị trường."
+    },
+    "content": {
+      "vi": {
+        "intro": "Galaxy S27 Ultra có thể được trang bị vi xử lý Snapdragon 8 Elite Extreme Gen 6 for Galaxy với xung nhịp CPU tối đa lên đến 5,1 GHz. Nếu thông tin rò rỉ mới nhất trở thành hiện thực, đây sẽ là một trong những nâng cấp đáng chú ý về hiệu năng trên thế hệ flagship tiếp theo của Samsung.",
+        "noteBox": "Lưu ý: Những thông tin về vi xử lý Galaxy S27 Ultra hiện vẫn dựa trên nguồn tin rò rỉ và hồ sơ được truyền thông công nghệ phân tích tính đến tháng 12/2026. Samsung chưa công bố cấu hình chính thức của sản phẩm.",
+        "sections": [
+          {
+            "heading": "1. Galaxy S27 Ultra lộ thông tin sử dụng Snapdragon 8 Elite Extreme Gen 6",
+            "paragraphs": [
+              "Theo thông tin được Notebookcheck đăng tải ngày 17/12/2026, leaker Ice Universe cho biết Galaxy S27 Ultra có thể sử dụng phiên bản tùy chỉnh của Snapdragon 8 Elite Extreme Gen 6 với xung nhịp cao hơn phiên bản tiêu chuẩn.",
+              "Vi xử lý này được cho là mang tên Snapdragon 8 Elite Extreme Gen 6 for Galaxy, tiếp nối chiến lược sử dụng chip Snapdragon tùy chỉnh dành riêng cho các dòng điện thoại cao cấp của Samsung.",
+              "Điểm đáng chú ý nằm ở xung nhịp CPU tối đa có thể đạt 5,1 GHz, cao hơn 100 MHz so với mức 5 GHz của phiên bản Extreme thông thường. Trong khi đó, xung nhịp của các lõi CPU còn lại được cho là không thay đổi.",
+              "Bên cạnh thông tin từ leaker, những hồ sơ chứng nhận FCC được truyền thông công nghệ phân tích trong tháng 12/2026 cũng xuất hiện dấu hiệu cho thấy Galaxy S27 Ultra có khả năng tiếp tục sử dụng nền tảng xử lý của Qualcomm."
+            ]
+          },
+          {
+            "heading": "2. Chip Snapdragon trên Galaxy S27 Ultra có gì mới?",
+            "paragraphs": [
+              "Snapdragon 8 Elite Extreme Gen 6 thuộc thế hệ vi xử lý cao cấp được sản xuất trên tiến trình 2nm — bước chuyển đáng chú ý so với tiến trình 3nm của Snapdragon 8 Elite Gen 5 trước đó."
+            ],
+            "bullets": [
+              "Tiến trình 2nm: Mật độ bóng bán dẫn cao hơn giúp cân bằng tốt hơn giữa tốc độ xử lý và mức tiêu thụ điện năng. Tuy nhiên, nhiệt độ và thời lượng pin thực tế vẫn phụ thuộc thiết kế, xung nhịp và khả năng quản lý năng lượng của Samsung.",
+              "Xung nhịp CPU tối đa 5,1 GHz: Cao hơn 2% so với mức 5 GHz của bản tiêu chuẩn, có thể mang lại lợi thế trong các tác vụ đơn nhân như tốc độ phản hồi ứng dụng và tính toán nặng. Lưu ý đây chỉ là chênh lệch xung nhịp, không phải mức tăng hiệu năng tổng thể.",
+              "GPU thế hệ mới: Kỳ vọng xử lý tốt hơn các trò chơi 3D phức tạp, hiệu ứng ánh sáng và độ phân giải cao. Hiện chưa có thông tin xác nhận Samsung sẽ nâng xung nhịp GPU riêng cho bản for Galaxy."
+            ]
+          },
+          {
+            "heading": "3. So sánh chip Galaxy S27 Ultra và Galaxy S26 Ultra",
+            "paragraphs": [
+              "Galaxy S26 Ultra đang sử dụng Snapdragon 8 Elite Gen 5 for Galaxy. Nếu thế hệ kế nhiệm chuyển sang Snapdragon 8 Elite Extreme Gen 6 for Galaxy như tin đồn, khác biệt sẽ đến từ cả thế hệ kiến trúc lẫn tiến trình sản xuất."
+            ],
+            "table": {
+              "headers": [
+                "Tiêu chí",
+                "Galaxy S26 Ultra",
+                "Galaxy S27 Ultra (dự kiến)"
+              ],
+              "rows": [
+                [
+                  "Vi xử lý",
+                  "Snapdragon 8 Elite Gen 5 for Galaxy",
+                  "Snapdragon 8 Elite Extreme Gen 6 for Galaxy"
+                ],
+                [
+                  "Tiến trình",
+                  "3nm",
+                  "2nm"
+                ],
+                [
+                  "Hiệu năng CPU",
+                  "Kiến trúc CPU Oryon thế hệ trước",
+                  "Thế hệ mới, xung nhịp tối đa có thể đạt 5,1 GHz"
+                ],
+                [
+                  "GPU",
+                  "GPU Adreno",
+                  "GPU Adreno thế hệ mới"
+                ],
+                [
+                  "Xử lý AI",
+                  "Hỗ trợ Galaxy AI",
+                  "Kỳ vọng cải thiện khả năng xử lý AI trên thiết bị"
+                ],
+                [
+                  "Hiệu năng duy trì",
+                  "Đánh giá trên sản phẩm thương mại",
+                  "Chưa có kết quả kiểm thử thực tế xác minh"
+                ]
+              ]
+            }
+          },
+          {
+            "heading": "4. Hiệu năng Galaxy S27 Ultra có thể cải thiện ra sao trong thực tế?",
+            "paragraphs": [
+              "Với người dùng chơi các tựa game đồ họa nặng như Genshin Impact, Honkai: Star Rail hoặc PUBG Mobile, sức mạnh GPU kết hợp hệ thống tản nhiệt tối ưu có thể giúp duy trì tốc độ khung hình ổn định hơn trong các phiên chơi kéo dài.",
+              "Ngoài ra, bộ xử lý tín hiệu hình ảnh (ISP) cùng thuật toán nhiếp ảnh điện toán trên nền tảng Snapdragon mới cũng hỗ trợ tăng tốc xử lý ảnh, khử nhiễu và dựng video độ phân giải cao.",
+              "Về đa nhiệm, hiệu năng CPU cao hơn tạo thuận lợi khi chỉnh sửa video, dùng Samsung DeX hoặc mở nhiều ứng dụng cùng lúc, dù khả năng giữ nền vẫn phụ thuộc dung lượng RAM và tối ưu One UI."
+            ]
+          },
+          {
+            "heading": "Tăng tốc các tính năng Galaxy AI ngay trên thiết bị",
+            "paragraphs": [
+              "Việc nâng cấp nền tảng phần cứng tạo thêm dư địa để Galaxy S27 Ultra thực hiện nhiều tác vụ trí tuệ nhân tạo trực tiếp trên máy mà không phải phụ thuộc hoàn toàn vào đám mây."
+            ],
+            "bullets": [
+              "Phân tích và tóm tắt nội dung văn bản nhanh hơn.",
+              "Nhận diện giọng nói và hỗ trợ dịch thuật trực tiếp.",
+              "Chỉnh sửa hình ảnh bằng trí tuệ nhân tạo.",
+              "Xử lý các yêu cầu tìm kiếm và trợ lý thông minh.",
+              "Thực hiện những tác vụ AI tương thích ngay trên thiết bị."
+            ],
+            "image": "ai"
+          },
+          {
+            "heading": "5. Chip Snapdragon mới có khiến Galaxy S27 Ultra nóng hơn không?",
+            "paragraphs": [
+              "Trước đó, một số báo cáo trong tháng 10/2026 cho rằng Snapdragon 8 Elite Extreme Gen 6 gặp vấn đề nhiệt độ khi thử nghiệm, tuy nhiên Qualcomm đã phản hồi rằng thông tin này không chính xác.",
+              "Do đó, chưa thể kết luận Galaxy S27 Ultra sẽ quá nhiệt. Điều quan trọng là cách Samsung cân bằng giữa ba yếu tố: hiệu năng tối đa (CPU/GPU ngắn hạn), hiệu năng duy trì (game/tác vụ nặng kéo dài) và hiệu quả năng lượng."
+            ]
+          },
+          {
+            "heading": "6. Galaxy S27 Ultra có dùng chip Snapdragon trên toàn cầu không?",
+            "paragraphs": [
+              "Theo tổng hợp từ PhoneArena và SamMobile, Galaxy S27 Ultra có khả năng sử dụng Snapdragon 8 Elite Extreme Gen 6 tại nhiều khu vực, trong khi một số phiên bản Galaxy S27 khác có thể trang bị Exynos 2700.",
+              "Các hồ sơ chứng nhận gần đây tiếp tục củng cố khả năng Samsung chọn Qualcomm cho bản Ultra. Tuy nhiên tại Việt Nam, người dùng vẫn cần chờ thông báo chính thức từ Samsung để biết cấu hình chip cuối cùng."
+            ],
+            "image": "exynos"
+          },
+          {
+            "heading": "7. Có nên chờ Galaxy S27 Ultra vì nâng cấp hiệu năng?",
+            "paragraphs": [
+              "Nếu đang dùng điện thoại ra mắt nhiều năm và thường xuyên gặp giật lag khi chơi game, dựng video hoặc đa nhiệm, Galaxy S27 Ultra là thế hệ rất đáng theo dõi.",
+              "Ngược lại, nếu đang sở hữu Galaxy S26 Ultra vẫn đáp ứng tốt nhu cầu hiện tại, người dùng chưa cần vội nâng cấp chỉ vì thông tin xung nhịp CPU cao hơn. Các bài kiểm tra thực tế sau khi ra mắt sẽ là cơ sở rõ ràng nhất."
+            ]
+          },
+          {
+            "heading": "8. Câu hỏi thường gặp về chip Galaxy S27 Ultra",
+            "bullets": [
+              "Galaxy S27 Ultra dùng chip gì? Theo rò rỉ tháng 12/2026 là Snapdragon 8 Elite Extreme Gen 6 for Galaxy (Samsung chưa xác nhận chính thức).",
+              "Galaxy S27 Ultra có mạnh hơn S26 Ultra không? Kỳ vọng cao hơn nhưng chưa có kết quả kiểm thử thực tế để xác định mức chênh lệch cụ thể.",
+              "Chip Snapdragon 2nm có tiết kiệm pin hơn không? Có tiềm năng cải thiện hiệu quả năng lượng, nhưng thời lượng pin còn phụ thuộc dung lượng pin, màn hình, xung nhịp và phần mềm.",
+              "Có phiên bản chip Exynos không? Các nguồn tin nghiêng về Snapdragon cho bản Ultra, dù chưa thể loại trừ khả năng khác nhau giữa các thị trường.",
+              "Điểm AnTuTu và Geekbench là bao nhiêu? Hiện chưa đủ dữ liệu xác minh trên thiết bị thương mại thực tế."
+            ]
+          },
+          {
+            "heading": "9. Kết luận",
+            "paragraphs": [
+              "Nếu được trang bị Snapdragon 8 Elite Extreme Gen 6 for Galaxy trên tiến trình 2nm với xung nhịp tối đa 5,1 GHz, Galaxy S27 Ultra hứa hẹn tạo bước tiến đáng chú ý về tốc độ xử lý, gaming và Galaxy AI. Dù vậy, trải nghiệm thực tế còn phụ thuộc rất lớn vào hệ thống tản nhiệt, quản lý năng lượng và tối ưu phần mềm của Samsung khi máy chính thức ra mắt."
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "cach-chia-doi-man-hinh-dien-thoai-samsung",
+    "isLatest": false,
+    "thumbnail": "assets/images/news/tin tức 12/cach-chia-man-hinh-samsung.jpg",
+    "introImage": "cover",
+    "date": "24/12/2026",
+    "source": "Nguồn: SamCenter",
+    "sourceUrl": "https://samcenter.vn/tin-tuc/bai-viet/cach-chia-doi-man-hinh-dien-thoai-samsung",
+    "category": {
+      "vi": "Samsung / Android",
+      "en": "Samsung / Android",
+      "zh": "Samsung / Android"
+    },
+    "title": {
+      "vi": "Cách chia đôi màn hình điện thoại Samsung đơn giản, hiệu quả",
+      "en": "How to Split Screen on Samsung Galaxy Phones: 3 Easy Methods & Fixes",
+      "zh": "三星手机分屏教程：3 种简单开启方法与常见故障排查"
+    },
+    "summary": {
+      "vi": "Hướng dẫn chi tiết 3 cách chia đôi màn hình (Multi Window) trên điện thoại Samsung bằng ứng dụng gần đây, bảng điều khiển cạnh, cử chỉ vuốt 2 ngón tay và cách sửa lỗi không chia được màn hình.",
+      "en": "Learn how to use two apps side by side on Samsung Galaxy with Recents, Edge Panels, or the two-finger swipe gesture, plus tips to fix split-screen issues.",
+      "zh": "详细介绍三星 Galaxy 手机通过近期任务、侧屏幕面板和双指上滑手势开启分屏的步骤，以及无法分屏时的排查方法。"
+    },
+    "images": {
+      "cover": "assets/images/news/tin tức 12/cach-chia-man-hinh-samsung.jpg",
+      "stepImg": "assets/images/news/tin tức 12/cach-chia-doi-man-hinh-dien-thoai-samsung-1.jpg"
+    },
+    "captions": {
+      "cover": "Chia đôi màn hình trên điện thoại Samsung giúp vừa xem video vừa duyệt nội dung hoặc nhắn tin tiện lợi.",
+      "stepImg": "Hai ứng dụng hoạt động song song trong chế độ đa cửa sổ (Multi Window) trên màn hình dọc."
+    },
+    "content": {
+      "vi": {
+        "intro": "Chia đôi màn hình (Multi Window) trên điện thoại Samsung giúp bạn sử dụng hai ứng dụng cùng lúc mà không cần liên tục chuyển đổi qua lại — từ vừa đọc tài liệu vừa ghi chú, theo dõi email đến vừa xem video vừa nhắn tin.",
+        "noteBox": "Mẹo nhanh: Không phải mọi ứng dụng Android đều hỗ trợ chế độ đa cửa sổ. Nếu không thấy tùy chọn chia đôi màn hình, hãy thử lại với Samsung Internet hoặc Samsung Notes để kiểm tra khả năng tương thích của thiết bị.",
+        "sections": [
+          {
+            "heading": "1. Chia đôi màn hình điện thoại Samsung là gì?",
+            "paragraphs": [
+              "Đây là một chế độ thuộc tính năng Đa cửa sổ (Multi Window) tích hợp sẵn trên giao diện One UI. Thay vì hiển thị một ứng dụng toàn màn hình, điện thoại chia không gian thành hai khu vực (trên dưới hoặc trái phải tùy hướng xoay) để bạn thao tác song song hai ứng dụng tương thích."
+            ],
+            "bullets": [
+              "Hỗ trợ học tập: Vừa đọc tài liệu trên trình duyệt vừa ghi chú bằng Samsung Notes.",
+              "Tăng hiệu quả công việc: Theo dõi email và đối chiếu thông tin trên ứng dụng khác.",
+              "Giải trí linh hoạt: Vừa xem video vừa trò chuyện với bạn bè.",
+              "So sánh thuận tiện: Xem nội dung từ hai ứng dụng mua sắm hoặc trình duyệt cùng lúc.",
+              "Tiết kiệm thao tác: Hạn chế đóng mở và chuyển đổi liên tục giữa các ứng dụng."
+            ]
+          },
+          {
+            "heading": "2. Cách chia đôi màn hình bằng Ứng dụng gần đây",
+            "paragraphs": [
+              "Đây là cách đơn giản nhất, không cần bật thêm cài đặt nâng cao hay tải ứng dụng bên thứ ba:"
+            ],
+            "bullets": [
+              "Bước 1: Mở ứng dụng đầu tiên mà bạn muốn sử dụng.",
+              "Bước 2: Nhấn nút Ứng dụng gần đây (hoặc vuốt từ cạnh dưới lên và giữ nếu dùng điều hướng cử chỉ).",
+              "Bước 3: Nhấn vào biểu tượng ứng dụng nằm phía trên cửa sổ xem trước.",
+              "Bước 4: Chọn Mở ở dạng xem chia đôi màn hình (Open in split screen view).",
+              "Bước 5: Chọn ứng dụng thứ hai bạn muốn sử dụng đồng thời."
+            ],
+            "image": "stepImg"
+          },
+          {
+            "heading": "3. Cách chia đôi màn hình bằng Bảng điều khiển cạnh (Edge Panels)",
+            "paragraphs": [
+              "Bảng điều khiển cạnh giúp truy cập nhanh ứng dụng yêu thích ngay cả khi đang mở ứng dụng khác. Để bật tính năng: vào Cài đặt > Màn hình > bật Bảng ở cạnh (Edge Panels) và đảm bảo bảng Ứng dụng đã kích hoạt."
+            ],
+            "bullets": [
+              "Bước 1: Mở ứng dụng đầu tiên.",
+              "Bước 2: Vuốt tay cầm bảng ở cạnh về phía giữa màn hình.",
+              "Bước 3: Nhấn giữ biểu tượng ứng dụng thứ hai.",
+              "Bước 4: Kéo ứng dụng đến vùng chia màn hình hiển thị trên màn hình rồi thả tay."
+            ]
+          },
+          {
+            "heading": "4. Cách chia đôi màn hình bằng cử chỉ vuốt hai ngón tay",
+            "paragraphs": [
+              "Trên các phiên bản One UI hỗ trợ, thao tác vuốt hai ngón tay giúp chuyển nhanh từ toàn màn hình sang chia đôi màn hình với ít bước nhất. Cách bật: Cài đặt > Tính năng nâng cao > Đa cửa sổ (Multi Window) > bật Vuốt để chia đôi màn hình (trên một số bản One UI cũ có thể nằm trong mục Labs).",
+              "Sau khi kích hoạt, bạn chỉ cần mở một ứng dụng tương thích, dùng hai ngón tay vuốt từ cạnh dưới màn hình lên rồi chọn ứng dụng thứ hai."
+            ]
+          },
+          {
+            "heading": "5. Nên chọn cách chia đôi màn hình Samsung nào?",
+            "table": {
+              "headers": [
+                "Phương pháp",
+                "Ưu điểm",
+                "Điều kiện sử dụng"
+              ],
+              "rows": [
+                [
+                  "Ứng dụng gần đây",
+                  "Dễ thực hiện, không cần thiết lập thêm",
+                  "Thiết bị và ứng dụng hỗ trợ chia màn hình"
+                ],
+                [
+                  "Bảng điều khiển cạnh",
+                  "Mở nhanh ứng dụng yêu thích",
+                  "Thiết bị hỗ trợ và đã bật Edge Panels"
+                ],
+                [
+                  "Vuốt hai ngón tay",
+                  "Thao tác nhanh, ít bước",
+                  "Thiết bị hỗ trợ và đã bật cử chỉ đa cửa sổ"
+                ],
+                [
+                  "Cặp ứng dụng (App Pair)",
+                  "Mở đồng thời hai ứng dụng đã lưu",
+                  "Thiết bị hỗ trợ App Pair và đã tạo cặp"
+                ]
+              ]
+            }
+          },
+          {
+            "heading": "6. Cách điều chỉnh kích thước, đổi vị trí và lưu cặp ứng dụng",
+            "bullets": [
+              "Thay đổi kích thước: Nhấn giữ thanh phân cách ở giữa rồi kéo lên/xuống (hoặc trái/phải khi xoay ngang) để ưu tiên không gian cho ứng dụng chính.",
+              "Đổi vị trí hai ứng dụng: Nhấn biểu tượng ở giữa thanh phân cách và chọn hoán đổi vị trí mà không cần thiết lập lại.",
+              "Lưu cặp ứng dụng (App Pair): Mở 2 ứng dụng chia đôi > nhấn biểu tượng giữa thanh phân cách > chọn biểu tượng thêm cặp ứng dụng > chọn vị trí lưu (ví dụ Bảng ở cạnh).",
+              "Tắt chia đôi màn hình: Kéo thanh phân cách về sát một cạnh màn hình hoặc nhấn Home để quay về màn hình chính."
+            ]
+          },
+          {
+            "heading": "7. Vì sao điện thoại Samsung không chia đôi màn hình được?",
+            "bullets": [
+              "Ứng dụng không hỗ trợ đa cửa sổ: Một số game hoặc app toàn màn hình bị khóa tỉ lệ — thử kiểm tra bằng cặp ứng dụng khác.",
+              "Thiết bị hoặc bản One UI chưa hỗ trợ phương thức đó: Kiểm tra phiên bản trong Cài đặt > Thông tin điện thoại > Thông tin phần mềm.",
+              "Chưa bật cử chỉ hoặc Edge Panels: Kiểm tra lại mục Đa cửa sổ trong Tính năng nâng cao hoặc Bảng ở cạnh trong Màn hình.",
+              "Lỗi phần mềm tạm thời: Khởi động lại máy, cập nhật ứng dụng và kiểm tra bản cập nhật hệ điều hành (không nên vội khôi phục cài đặt gốc)."
+            ]
+          },
+          {
+            "heading": "8. Chia đôi màn hình có ảnh hưởng pin và hiệu năng không?",
+            "paragraphs": [
+              "Chạy đồng thời hai ứng dụng tiêu tốn CPU, RAM và pin nhiều hơn so với một ứng dụng đơn lẻ, tùy thuộc độ nặng ứng dụng và độ sáng màn hình. Để dùng mượt hơn, bạn nên hạn chế chạy cùng lúc nhiều tác vụ nặng, chỉnh độ sáng vừa phải, đóng app thừa và ngừng tải nặng khi máy nóng."
+            ]
+          },
+          {
+            "heading": "9. Câu hỏi thường gặp",
+            "bullets": [
+              "Tất cả máy Samsung đều chia đôi được không? Không — phụ thuộc dòng máy, phiên bản One UI và ứng dụng.",
+              "Có cần tải ứng dụng ngoài không? Không, Multi Window tích hợp sẵn trên hệ thống.",
+              "Có thể vừa xem YouTube vừa nhắn tin không? Có thể nếu cả thiết bị lẫn phiên bản ứng dụng đều hỗ trợ.",
+              "Có thể chia ba màn hình không? Một số dòng màn hình lớn như Galaxy Z Fold hỗ trợ mở 3 ứng dụng cùng lúc.",
+              "Chia đôi màn hình khác cửa sổ nổi (Pop-up View) thế nào? Chia đôi phân bổ vùng riêng biệt cố định; còn cửa sổ nổi hiển thị khung nhỏ di chuyển được phía trên ứng dụng khác."
+            ]
+          },
+          {
+            "heading": "10. Kết luận",
+            "paragraphs": [
+              "Chia đôi màn hình trên điện thoại Samsung dễ thao tác qua Ứng dụng gần đây, Bảng điều khiển cạnh hoặc cử chỉ vuốt hai ngón tay. Tùy phiên bản One UI và thói quen sử dụng, bạn có thể chọn cách thuận tiện nhất kết hợp lưu App Pair để tối ưu đa nhiệm hằng ngày."
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "ios-27-3-1-ra-mat-co-gi-moi",
+    "isLatest": false,
     "thumbnail": "assets/images/news/tin tức 6/ios-27-3-1-vao-ban-tz-thumbnail-tekzone.jpg",
     "introImage": "cover",
     "date": "22/12/2026",
@@ -1558,6 +1883,216 @@ const NEWS_ARTICLES = [
               "提示：体验越南语 Siri AI 需使用支持 Apple Intelligence 的机型（iPhone 15 Pro 及以上、搭载 M 系列芯片的 iPad/Mac）并升级至 27.3 及以上系统。"
             ],
             "image": "ecosystem"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "one-ui-9-5-co-nhung-thay-doi-nao",
+    "isLatest": false,
+    "thumbnail": "assets/images/news/tin tức 10/Samsung-Mobile-One-UI-9.5-Beta_Main1-1.jpg",
+    "introImage": "cover",
+    "date": "17/12/2026",
+    "source": "Nguồn: SamCenter",
+    "sourceUrl": "https://samcenter.vn/tin-tuc/bai-viet/one-ui-9-5-co-nhung-thay-doi-nao",
+    "category": {
+      "vi": "Samsung / Android",
+      "en": "Samsung / Android",
+      "zh": "Samsung / Android"
+    },
+    "title": {
+      "vi": "One UI 9.5 có thể mang đến những thay đổi nào khiến người dùng Galaxy mong chờ?",
+      "en": "What's New in One UI 9.5 Beta: App Lock, Camera Presets, Live Effect & DeX",
+      "zh": "One UI 9.5 Beta 带来哪些值得期待的新变化：应用锁、相机预设与 DeX 升级"
+    },
+    "summary": {
+      "vi": "Tổng hợp các thay đổi nổi bật trong One UI 9.5 Beta (Android 17): khóa ứng dụng App Lock tích hợp, giao diện một tay trực quan, preset camera Pro/Pro Video, đọc DOCX/PPTX trong My Files, DeX đa cửa sổ và Mindful Note.",
+      "en": "Explore expected One UI 9.5 upgrades across security (built-in App Lock), one-handed UI, Pro camera presets, Galaxy AI, DeX multitasking, and Samsung Health.",
+      "zh": "汇总 One UI 9.5 Beta（基于 Android 17）在内置应用锁、单手界面、专业相机预设、Galaxy AI、DeX 多窗口与三星健康方面的重点升级。"
+    },
+    "images": {
+      "cover": "assets/images/news/tin tức 10/Samsung-Mobile-One-UI-9.5-Beta_Main1-1.jpg",
+      "applock": "assets/images/news/tin tức 10/3.-App-Lock.jpg"
+    },
+    "captions": {
+      "cover": "Mindful Note và các cải tiến trải nghiệm mới trên giao diện One UI 9.5 Beta.",
+      "applock": "App Lock bổ sung lớp xác thực vân tay hoặc mã PIN trực tiếp cho từng ứng dụng trên Galaxy."
+    },
+    "content": {
+      "vi": {
+        "intro": "Dù vẫn phát triển trên nền Android 17 tương tự One UI 9, bản cập nhật One UI 9.5 Beta mang tới hàng loạt tinh chỉnh thiết thực tập trung vào trải nghiệm hằng ngày như khóa ứng dụng App Lock, hiệu ứng chiều sâu Live Effect trên màn hình khóa, preset cho Camera Pro/Pro Video và nâng cấp Samsung DeX.",
+        "noteBox": "Lưu ý: Các tính năng dưới đây được tổng hợp từ chương trình One UI 9.5 Beta tính đến ngày 17/12/2026. Một số tính năng thử nghiệm hoặc phát hiện trong firmware có thể thay đổi trước khi bản ổn định phát hành chính thức.",
+        "sections": [
+          {
+            "heading": "1. Lộ trình phát triển One UI 9.5 Beta",
+            "paragraphs": [
+              "Samsung công bố chương trình One UI 9.5 Beta ngày 18/11/2026 cho dòng Galaxy S26 Series tại một số thị trường. Tính đến 17/12/2026, giao diện này đã trải qua 3 bản thử nghiệm liên tiếp."
+            ],
+            "table": {
+              "headers": [
+                "Phiên bản",
+                "Thời điểm công bố",
+                "Nội dung nổi bật"
+              ],
+              "rows": [
+                [
+                  "One UI 9.5 Beta 1",
+                  "18/11/2026",
+                  "Giới thiệu App Lock, cải tiến camera, giao diện và Samsung Health."
+                ],
+                [
+                  "One UI 9.5 Beta 2",
+                  "02/12/2026",
+                  "Khắc phục lỗi và bổ sung bản vá bảo mật tháng 12."
+                ],
+                [
+                  "One UI 9.5 Beta 3",
+                  "15/12/2026",
+                  "Hoàn thiện độ ổn định App Lock, camera, Wi-Fi, Bluetooth và giao diện."
+                ],
+                [
+                  "One UI 9.5 chính thức",
+                  "Dự kiến đầu năm 2027",
+                  "Chưa có lịch phát hành chính thức."
+                ]
+              ]
+            }
+          },
+          {
+            "heading": "2. App Lock: Khóa ứng dụng trực tiếp không cần phần mềm ngoài",
+            "paragraphs": [
+              "App Lock cho phép đặt lớp xác thực sinh trắc học hoặc mã khóa màn hình riêng cho từng ứng dụng ngay trong hệ điều hành. Ngoài việc chặn mở ứng dụng, tính năng còn che nội dung thông báo và thông tin trên widget của ứng dụng được bảo vệ."
+            ],
+            "image": "applock",
+            "table": {
+              "headers": [
+                "Tiêu chí",
+                "App Lock",
+                "Secure Folder"
+              ],
+              "rows": [
+                [
+                  "Phương thức bảo vệ",
+                  "Khóa quyền truy cập từng ứng dụng",
+                  "Tạo không gian bảo mật tách biệt"
+                ],
+                [
+                  "Vị trí ứng dụng",
+                  "Nằm ngay trong giao diện thông thường",
+                  "Quản lý bên trong thư mục bảo mật riêng"
+                ],
+                [
+                  "Nhu cầu phù hợp",
+                  "Hạn chế người khác mở app cá nhân nhanh chóng",
+                  "Tách biệt hẳn tài khoản, app và dữ liệu nhạy cảm"
+                ]
+              ]
+            }
+          },
+          {
+            "heading": "3. Giao diện trực quan hơn và dễ thao tác bằng một tay",
+            "bullets": [
+              "Thanh tìm kiếm tối ưu ngón tay cái: Các ứng dụng Samsung Notes, My Files và Điện thoại đưa thanh tìm kiếm về vị trí dễ chạm hơn; bảng cài đặt nhanh cũng bổ sung ô tìm kiếm riêng.",
+              "Hiệu ứng Live Effect màn hình khóa: Tạo chiều sâu bằng cách dịch chuyển chủ thể theo góc nghiêng của máy, kèm tùy chọn đồng hồ kim và hiển thị giây.",
+              "Good Lock (Home Up) mở rộng: Tùy chỉnh hiệu ứng chuyển trang, biểu tượng, bố cục thư mục, hiệu ứng mở thư mục và gợi ý ứng dụng theo thói quen."
+            ]
+          },
+          {
+            "heading": "4. Camera được sắp xếp gọn hơn với preset Pro & Pro Video",
+            "paragraphs": [
+              "Samsung gom nhóm các thiết lập quan trọng trong ứng dụng Camera về khu vực điều khiển dễ với tay hơn, đồng thời tinh chỉnh thanh zoom quanh nút chụp.",
+              "Điểm nâng cấp nổi bật là khả năng tạo preset lưu sẵn thông số trong chế độ Pro và Pro Video (hữu ích khi chụp đêm, chụp sản phẩm, quay vlog), kèm hiển thị tiêu cự thay cho mức zoom và giao diện kiểm soát micro trực quan hơn. Lưu ý tính năng này áp dụng cho thiết bị hỗ trợ đầy đủ Pro/Pro Video, không gồm bản Lite."
+            ]
+          },
+          {
+            "heading": "5. Galaxy AI và đọc trực tiếp tài liệu DOCX/PPTX",
+            "paragraphs": [
+              "Phân tích firmware One UI 9.5 Beta 1 từ Android Authority hé lộ hơn 30 công cụ AI gắn với thế hệ Galaxy S27 đang được phát triển, như Recompose (đổi góc nhìn/bố cục ảnh bằng AI), Gen Video (tạo video từ ảnh), AI Select nâng cao (nhận diện bảng dữ liệu), Scam Detection nâng cao và Now Brief nâng cao. Tuy nhiên Samsung chưa xác nhận phạm vi thiết bị hay chính sách thu phí.",
+              "Bên cạnh đó, trình đọc tích hợp trong My Files (File của bạn) đã bổ sung khả năng mở trực tiếp tệp Microsoft Word (DOCX) và PowerPoint (PPTX), bên cạnh PDF và TXT trước đó."
+            ]
+          },
+          {
+            "heading": "6. Samsung DeX, bảo mật và sức khỏe số",
+            "bullets": [
+              "Samsung DeX đa nhiệm linh hoạt: Cho phép sắp xếp ứng dụng vào các góc và chia không gian làm việc thành 2, 3 hoặc 4 khu vực tùy dòng máy hỗ trợ.",
+              "Privacy Display tự động theo ứng dụng: Trên phần cứng màn hình tương thích như Galaxy S26 Ultra, hệ thống có thể tự bật chống nhìn trộm cho app đã khóa, duyệt web bí mật, album riêng tư và ghi chú bảo mật.",
+              "Xác thực sinh trắc học linh hoạt: Cho phép chọn giữa nhận diện khuôn mặt hoặc vân tay mượt hơn nếu cả hai đã đăng ký.",
+              "Samsung Health & Digital Wellbeing: Bổ sung Mindful Note (ghi nhật ký cảm xúc), mở rộng Medications (nhắc lịch dùng thuốc/vitamin) và Pause before app launch (tạm dừng 10 giây trước khi mở ứng dụng dễ gây xao nhãng)."
+            ]
+          },
+          {
+            "heading": "7. So sánh nhanh One UI 9 và One UI 9.5 Beta",
+            "paragraphs": [
+              "One UI 9.5 Beta 3 (15/12/2026) ghi nhận 16 hạng mục sửa lỗi (Wi-Fi, Bluetooth, camera, App Lock, âm thanh, giao diện và bản vá bảo mật 05/12/2026), hướng đến độ ổn định tốt hơn dù chưa đủ dữ liệu đo độc lập về tốc độ hay pin."
+            ],
+            "table": {
+              "headers": [
+                "Tiêu chí",
+                "One UI 9",
+                "One UI 9.5 Beta"
+              ],
+              "rows": [
+                [
+                  "Nền tảng Android",
+                  "Android 17",
+                  "Android 17"
+                ],
+                [
+                  "Khóa ứng dụng",
+                  "Secure Folder hoặc giải pháp tương thích",
+                  "Bổ sung App Lock tích hợp"
+                ],
+                [
+                  "Camera",
+                  "Giao diện hiện hành",
+                  "Giao diện gọn hơn, thêm preset Pro/Pro Video"
+                ],
+                [
+                  "Màn hình khóa",
+                  "Tùy chọn hiện hành",
+                  "Live Effect và mở rộng đồng hồ"
+                ],
+                [
+                  "My Files",
+                  "Đọc PDF, TXT",
+                  "Bổ sung đọc DOCX, PPTX"
+                ],
+                [
+                  "Samsung DeX",
+                  "Quản lý cửa sổ hiện hành",
+                  "Chia bố cục 2, 3, 4 cửa sổ"
+                ],
+                [
+                  "Samsung Health",
+                  "Tiện ích hiện hành",
+                  "Thêm Mindful Note & mở rộng Medications"
+                ],
+                [
+                  "Digital Wellbeing",
+                  "Theo dõi thời gian dùng",
+                  "Thêm tạm dừng 10 giây trước khi mở app"
+                ]
+              ]
+            }
+          },
+          {
+            "heading": "8. Thời điểm phát hành và câu hỏi thường gặp",
+            "paragraphs": [
+              "One UI 9.5 được kỳ vọng ra mắt ổn định cùng dòng Galaxy S27 Series vào đầu năm 2027, sau đó mở rộng cho các máy Galaxy đủ điều kiện. Hiện Samsung chưa công bố lịch nâng cấp chính thức tại Việt Nam."
+            ],
+            "bullets": [
+              "One UI 9.5 chạy Android bao nhiêu? Android 17 (tương tự One UI 9).",
+              "App Lock có hỗ trợ vân tay không? Có, hỗ trợ sinh trắc học hoặc mã khóa màn hình.",
+              "Galaxy S25 Ultra có được cập nhật không? Còn nằm trong thời hạn hỗ trợ dài hạn nhưng chưa có lịch cụ thể.",
+              "Có nên cài bản Beta ngay? Nếu dùng máy làm thiết bị chính cho công việc và ngân hàng, nên chờ bản ổn định phát hành chính thức."
+            ]
+          },
+          {
+            "heading": "9. Kết luận",
+            "paragraphs": [
+              "One UI 9.5 tập trung hoàn thiện những trải nghiệm thiết thực nhất cho người dùng Galaxy: bảo mật từng ứng dụng với App Lock, thao tác một tay gọn hơn, điều khiển camera chuyên sâu, đọc nhanh DOCX/PPTX và đa nhiệm Samsung DeX linh hoạt hơn."
+            ]
           }
         ]
       }

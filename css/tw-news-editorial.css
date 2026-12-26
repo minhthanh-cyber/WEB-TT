@@ -173,6 +173,14 @@ html body #news-section #news-grid .tw-tz-thumb-img {
   transform: scale(1.04);
 }
 
+/* Giữ nguyên tỉ lệ ảnh tách nền sản phẩm S27 Ultra để không cắt viền máy hay chữ S27 Ultra */
+html body #news-section #news-grid .tw-tz-thumb-img[src*="galaxy-s27.jpg"] {
+  object-fit: contain !important;
+  background: #ffffff !important;
+  padding: 6px !important;
+  box-sizing: border-box !important;
+}
+
 .tw-tz-row-body {
   display: flex;
   flex-direction: column;
