@@ -1,10 +1,10 @@
-// ============================================================================
+﻿// ============================================================================
 // THANH WIND — SERVICE WORKER PWA (CACHE VERSION: web-tt-v34)
 // Network-First cho HTML/CSS/JS/JSON (nhận giao diện mới ngay sau khi deploy)
 // KHÔNG cache Supabase API, /admin/*, /account, /login, /feedback
 // ============================================================================
 
-const CACHE_NAME = "web-tt-v71";
+const CACHE_NAME = "web-tt-v72";
 const ASSETS_CACHE = "web-tt-assets-v26";
 const ACTIVE_CACHES = [CACHE_NAME, ASSETS_CACHE];
 const MAX_ASSET_ENTRIES = 140;
