@@ -458,7 +458,7 @@
         "storage": "256 GB",
         "price": 33990000,
         "oldPrice": 37990000,
-        "discount": "-10%"
+        "discount": "-11%"
       },
       {
         "storage": "512 GB",
@@ -572,7 +572,7 @@
         "storage": "256 GB",
         "price": 31990000,
         "oldPrice": 34990000,
-        "discount": "-8%"
+        "discount": "-9%"
       },
       {
         "storage": "512 GB",
@@ -886,7 +886,7 @@
       {
         "storage": "128 GB",
         "price": 15990000,
-        "discount": "-5%",
+        "discount": "-6%",
         "oldPrice": 16990000
       },
       {
@@ -1211,14 +1211,14 @@
     "variants": [
       {
         "storage": "256 GB",
-        "price": 31990000,
+        "price": 32810000,
         "oldPrice": 40990000,
-        "discount": "-21%"
+        "discount": "-20%"
       },
       {
         "storage": "512 GB",
-        "price": 37850000,
-        "discount": "-19%",
+        "price": 38790000,
+        "discount": "-17%",
         "oldPrice": 46990000
       },
       {
@@ -1402,14 +1402,14 @@
     "variants": [
       {
         "storage": "256 GB",
-        "price": 22290000,
+        "price": 22890000,
         "oldPrice": 29990000,
-        "discount": "-25%"
+        "discount": "-24%"
       },
       {
         "storage": "512 GB",
-        "price": 28770000,
-        "discount": "-20%",
+        "price": 29490000,
+        "discount": "-18%",
         "oldPrice": 35990000
       }
     ],
@@ -1495,15 +1495,15 @@
     "variants": [
       {
         "storage": "128 GB",
-        "price": 17410000,
-        "discount": "-8%",
+        "price": 17790000,
+        "discount": "-6%",
         "oldPrice": 18990000
       },
       {
         "storage": "256 GB",
-        "price": 20350000,
+        "price": 20790000,
         "oldPrice": 21990000,
-        "discount": "-7%"
+        "discount": "-5%"
       }
     ],
     "specs": {
@@ -1588,14 +1588,14 @@
     "variants": [
       {
         "storage": "256 GB",
-        "price": 25490000,
+        "price": 26160000,
         "oldPrice": 33380000,
-        "discount": "-23%"
+        "discount": "-22%"
       },
       {
         "storage": "512 GB",
-        "price": 29700000,
-        "discount": "-25%",
+        "price": 30490000,
+        "discount": "-23%",
         "oldPrice": 39490000
       }
     ],
@@ -1774,14 +1774,14 @@
     "variants": [
       {
         "storage": "128 GB",
-        "price": 12890000,
+        "price": 13230000,
         "oldPrice": 16690000,
-        "discount": "-22%"
+        "discount": "-21%"
       },
       {
         "storage": "256 GB",
-        "price": 16990000,
-        "discount": "-14%",
+        "price": 17390000,
+        "discount": "-12%",
         "oldPrice": 19690000
       }
     ],
@@ -2414,14 +2414,14 @@
     "variants": [
       {
         "storage": "128 GB",
-        "price": 12720000,
+        "price": 12990000,
         "oldPrice": 13490000,
-        "discount": "-6%"
+        "discount": "-4%"
       },
       {
         "storage": "256 GB",
-        "price": 14960000,
-        "discount": "-9%",
+        "price": 15290000,
+        "discount": "-7%",
         "oldPrice": 16490000
       }
     ],
@@ -2596,9 +2596,9 @@
     "variants": [
       {
         "storage": "128 GB",
-        "price": 8390000,
+        "price": 8580000,
         "oldPrice": 9090000,
-        "discount": "-7%"
+        "discount": "-6%"
       },
       {
         "storage": "256 GB",
@@ -2693,9 +2693,9 @@
       },
       {
         "storage": "256 GB",
-        "price": 7230000,
+        "price": 7400000,
         "oldPrice": 8390000,
-        "discount": "-13%"
+        "discount": "-12%"
       }
     ],
     "specs": {
@@ -2782,8 +2782,8 @@
     "variants": [
       {
         "storage": "128 GB",
-        "price": 8120000,
-        "discount": "-4%",
+        "price": 8290000,
+        "discount": "-2%",
         "oldPrice": 8490000
       },
       {
@@ -2875,14 +2875,14 @@
     "variants": [
       {
         "storage": "128 GB",
-        "price": 7200000,
+        "price": 7380000,
         "oldPrice": 8790000,
-        "discount": "-18%"
+        "discount": "-16%"
       },
       {
         "storage": "256 GB",
-        "price": 7530000,
-        "discount": "-6%",
+        "price": 7690000,
+        "discount": "-4%",
         "oldPrice": 7990000
       }
     ],
@@ -3057,14 +3057,13 @@
     "variants": [
       {
         "storage": "64 GB",
-        "price": 4690000,
-        "discount": "-2%",
-        "oldPrice": 4790000
+        "price": 4790000,
+        "discount": ""
       },
       {
         "storage": "128 GB",
-        "price": 4910000,
-        "discount": "-12%",
+        "price": 5030000,
+        "discount": "-10%",
         "oldPrice": 5590000
       }
     ],
@@ -3150,9 +3149,9 @@
     "variants": [
       {
         "storage": "64 GB",
-        "price": 3680000,
+        "price": 3770000,
         "oldPrice": 4190000,
-        "discount": "-12%"
+        "discount": "-10%"
       },
       {
         "storage": "128 GB",
@@ -3242,9 +3241,9 @@
     "variants": [
       {
         "storage": "64 GB",
-        "price": 3310000,
+        "price": 3390000,
         "oldPrice": 3890000,
-        "discount": "-14%"
+        "discount": "-13%"
       },
       {
         "storage": "128 GB",
@@ -3334,13 +3333,13 @@
     "variants": [
       {
         "storage": "256 GB",
-        "price": 38110000,
+        "price": 38990000,
         "oldPrice": 43990000,
-        "discount": "-13%"
+        "discount": "-11%"
       },
       {
         "storage": "512 GB",
-        "price": 42030000,
+        "price": 42990000,
         "discount": ""
       }
     ],
@@ -3438,13 +3437,13 @@
     "variants": [
       {
         "storage": "256 GB",
-        "price": 34190000,
+        "price": 34990000,
         "oldPrice": 39990000,
-        "discount": "-14%"
+        "discount": "-13%"
       },
       {
         "storage": "512 GB",
-        "price": 39090000,
+        "price": 39990000,
         "discount": ""
       }
     ],
@@ -3542,21 +3541,21 @@
     "variants": [
       {
         "storage": "256 GB",
-        "price": 18110000,
+        "price": 18590000,
         "oldPrice": 23990000,
-        "discount": "-24%"
+        "discount": "-23%"
       },
       {
         "storage": "512 GB",
-        "price": 21290000,
+        "price": 21790000,
         "oldPrice": 24990000,
-        "discount": "-15%"
+        "discount": "-13%"
       },
       {
         "storage": "1 TB",
-        "price": 23250000,
+        "price": 23790000,
         "oldPrice": 26990000,
-        "discount": "-14%"
+        "discount": "-12%"
       }
     ],
     "specs": {
@@ -3645,15 +3644,15 @@
     "variants": [
       {
         "storage": "256 GB",
-        "price": 15170000,
+        "price": 15580000,
         "oldPrice": 20090000,
-        "discount": "-24%"
+        "discount": "-22%"
       },
       {
         "storage": "512 GB",
-        "price": 15870000,
+        "price": 16290000,
         "oldPrice": 20990000,
-        "discount": "-24%"
+        "discount": "-22%"
       }
     ],
     "specs": {
@@ -3746,15 +3745,15 @@
     "variants": [
       {
         "storage": "128 GB",
-        "price": 6160000,
+        "price": 6290000,
         "oldPrice": 6490000,
-        "discount": "-5%"
+        "discount": "-3%"
       },
       {
         "storage": "256 GB",
-        "price": 6210000,
+        "price": 6360000,
         "oldPrice": 7290000,
-        "discount": "-15%"
+        "discount": "-13%"
       }
     ],
     "specs": {
@@ -3847,9 +3846,9 @@
     "variants": [
       {
         "storage": "128 GB",
-        "price": 5670000,
+        "price": 5790000,
         "oldPrice": 5990000,
-        "discount": "-5%"
+        "discount": "-3%"
       },
       {
         "storage": "256 GB",
@@ -3948,9 +3947,9 @@
     "variants": [
       {
         "storage": "128 GB",
-        "price": 4570000,
+        "price": 4190000,
         "oldPrice": 5690000,
-        "discount": "-19%"
+        "discount": "-26%"
       },
       {
         "storage": "256 GB",
@@ -4049,15 +4048,15 @@
     "variants": [
       {
         "storage": "64 GB",
-        "price": 3650000,
+        "price": 3740000,
         "oldPrice": 4490000,
-        "discount": "-18%"
+        "discount": "-17%"
       },
       {
         "storage": "128 GB",
-        "price": 4380000,
+        "price": 4490000,
         "oldPrice": 5290000,
-        "discount": "-17%"
+        "discount": "-15%"
       }
     ],
     "specs": {
@@ -4150,9 +4149,9 @@
     "variants": [
       {
         "storage": "64 GB",
-        "price": 3010000,
+        "price": 3090000,
         "oldPrice": 4090000,
-        "discount": "-26%"
+        "discount": "-24%"
       },
       {
         "storage": "128 GB",
@@ -4247,15 +4246,15 @@
     "variants": [
       {
         "storage": "256 GB",
-        "price": 14170000,
+        "price": 14490000,
         "oldPrice": 15990000,
-        "discount": "-11%"
+        "discount": "-9%"
       },
       {
         "storage": "512 GB",
-        "price": 16130000,
+        "price": 16490000,
         "oldPrice": 17990000,
-        "discount": "-10%"
+        "discount": "-8%"
       }
     ],
     "specs": {
@@ -4348,9 +4347,9 @@
     "variants": [
       {
         "storage": "128 GB",
-        "price": 9570000,
+        "price": 9790000,
         "oldPrice": 10990000,
-        "discount": "-12%"
+        "discount": "-11%"
       },
       {
         "storage": "256 GB",
@@ -4449,15 +4448,15 @@
     "variants": [
       {
         "storage": "128 GB",
-        "price": 8510000,
+        "price": 8690000,
         "oldPrice": 8990000,
-        "discount": "-5%"
+        "discount": "-3%"
       },
       {
         "storage": "256 GB",
-        "price": 8050000,
+        "price": 8240000,
         "oldPrice": 9490000,
-        "discount": "-15%"
+        "discount": "-13%"
       }
     ],
     "specs": {
@@ -4550,15 +4549,15 @@
     "variants": [
       {
         "storage": "128 GB",
-        "price": 6550000,
+        "price": 6690000,
         "oldPrice": 6990000,
-        "discount": "-6%"
+        "discount": "-4%"
       },
       {
         "storage": "256 GB",
-        "price": 6790000,
+        "price": 6960000,
         "oldPrice": 8290000,
-        "discount": "-18%"
+        "discount": "-16%"
       }
     ],
     "specs": {
@@ -5048,9 +5047,9 @@
     "variants": [
       {
         "storage": "256 GB",
-        "price": 11710000,
+        "price": 11990000,
         "oldPrice": 13990000,
-        "discount": "-16%"
+        "discount": "-14%"
       },
       {
         "storage": "512 GB",
@@ -5353,9 +5352,9 @@
       },
       {
         "storage": "512 GB",
-        "price": 7010000,
+        "price": 7190000,
         "oldPrice": 8690000,
-        "discount": "-19%"
+        "discount": "-17%"
       }
     ],
     "specs": {
@@ -5429,7 +5428,10 @@
     "releaseDate": "2026-04",
     "isNew2026": true,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "sold": "5k",
+    "rating": 4.9,
+    "priceSource": "Thế Giới Di Động"
   },
   {
     "id": "poco-c95-pro",
@@ -5445,15 +5447,15 @@
     "variants": [
       {
         "storage": "128 GB",
-        "price": 5960000,
+        "price": 6090000,
         "oldPrice": 6490000,
-        "discount": "-8%"
+        "discount": "-6%"
       },
       {
         "storage": "256 GB",
-        "price": 7130000,
+        "price": 7290000,
         "oldPrice": 7690000,
-        "discount": "-7%"
+        "discount": "-5%"
       }
     ],
     "specs": {
@@ -5542,9 +5544,9 @@
     "variants": [
       {
         "storage": "64 GB",
-        "price": 3200000,
+        "price": 3290000,
         "oldPrice": 4390000,
-        "discount": "-27%"
+        "discount": "-25%"
       },
       {
         "storage": "128 GB",
@@ -5645,9 +5647,9 @@
     "variants": [
       {
         "storage": "512 GB",
-        "price": 54690000,
+        "price": 55990000,
         "oldPrice": 64990000,
-        "discount": "-15%"
+        "discount": "-14%"
       },
       {
         "storage": "1 TB",
@@ -5834,9 +5836,9 @@
     "variants": [
       {
         "storage": "512 GB",
-        "price": 45990000,
+        "price": 46990000,
         "oldPrice": 49990000,
-        "discount": "-8%"
+        "discount": "-6%"
       },
       {
         "storage": "1 TB",
@@ -5930,13 +5932,13 @@
     "variants": [
       {
         "storage": "256 GB",
-        "price": 31290000,
+        "price": 31990000,
         "discount": ""
       },
       {
         "storage": "512 GB",
-        "price": 36190000,
-        "discount": "-9%",
+        "price": 36990000,
+        "discount": "-8%",
         "oldPrice": 39990000
       }
     ],
@@ -6030,9 +6032,9 @@
     "variants": [
       {
         "storage": "512 GB",
-        "price": 39990000,
+        "price": 40990000,
         "oldPrice": 49990000,
-        "discount": "-20%"
+        "discount": "-18%"
       },
       {
         "storage": "1 TB",
@@ -6130,14 +6132,14 @@
     "variants": [
       {
         "storage": "256 GB",
-        "price": 26390000,
+        "price": 26990000,
         "oldPrice": 29990000,
-        "discount": "-12%"
+        "discount": "-10%"
       },
       {
         "storage": "512 GB",
-        "price": 28490000,
-        "discount": "-10%",
+        "price": 28990000,
+        "discount": "-9%",
         "oldPrice": 31990000
       }
     ],
@@ -6231,9 +6233,9 @@
     "variants": [
       {
         "storage": "256 GB",
-        "price": 22870000,
+        "price": 23390000,
         "oldPrice": 25990000,
-        "discount": "-12%"
+        "discount": "-10%"
       },
       {
         "storage": "512 GB",
@@ -6331,9 +6333,8 @@
     "variants": [
       {
         "storage": "256 GB",
-        "price": 18610000,
-        "oldPrice": 18990000,
-        "discount": "-2%"
+        "price": 18990000,
+        "discount": ""
       },
       {
         "storage": "512 GB",
@@ -6519,14 +6520,14 @@
     "variants": [
       {
         "storage": "256 GB",
-        "price": 17170000,
+        "price": 17540000,
         "oldPrice": 18990000,
-        "discount": "-9%"
+        "discount": "-8%"
       },
       {
         "storage": "512 GB",
-        "price": 18590000,
-        "discount": "-7%",
+        "price": 18990000,
+        "discount": "-5%",
         "oldPrice": 19990000
       }
     ],
@@ -6620,9 +6621,9 @@
     "variants": [
       {
         "storage": "256 GB",
-        "price": 14380000,
+        "price": 14690000,
         "oldPrice": 15990000,
-        "discount": "-10%"
+        "discount": "-8%"
       },
       {
         "storage": "512 GB",
@@ -6722,9 +6723,9 @@
     "variants": [
       {
         "storage": "256 GB",
-        "price": 12990000,
-        "oldPrice": 14990000,
-        "discount": "-13%"
+        "price": 12200000,
+        "oldPrice": 15700000,
+        "discount": "-22%"
       },
       {
         "storage": "512 GB",
@@ -6801,7 +6802,10 @@
     "releaseDate": "2025-01",
     "isNew2026": false,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "sold": "29,1k",
+    "rating": 4.9,
+    "priceSource": "Thế Giới Di Động"
   },
   {
     "id": "oppo-a7-pro-5g",
@@ -6823,8 +6827,8 @@
       },
       {
         "storage": "256 GB",
-        "price": 13200000,
-        "discount": "-8%",
+        "price": 13490000,
+        "discount": "-7%",
         "oldPrice": 14490000
       }
     ],
@@ -6918,9 +6922,9 @@
     "variants": [
       {
         "storage": "256 GB",
-        "price": 9780000,
+        "price": 9990000,
         "oldPrice": 10990000,
-        "discount": "-11%"
+        "discount": "-9%"
       }
     ],
     "specs": {
@@ -7112,14 +7116,14 @@
     "variants": [
       {
         "storage": "128 GB",
-        "price": 8790000,
+        "price": 8990000,
         "oldPrice": 9990000,
-        "discount": "-12%"
+        "discount": "-10%"
       },
       {
         "storage": "256 GB",
-        "price": 11250000,
-        "discount": "-6%",
+        "price": 11490000,
+        "discount": "-4%",
         "oldPrice": 11990000
       }
     ],
@@ -7209,9 +7213,8 @@
     "variants": [
       {
         "storage": "128 GB",
-        "price": 10770000,
-        "discount": "-2%",
-        "oldPrice": 10990000
+        "price": 10990000,
+        "discount": ""
       }
     ],
     "specs": {
@@ -7390,14 +7393,14 @@
     "variants": [
       {
         "storage": "64 GB",
-        "price": 4970000,
+        "price": 5090000,
         "oldPrice": 5690000,
-        "discount": "-12%"
+        "discount": "-11%"
       },
       {
         "storage": "128 GB",
-        "price": 6340000,
-        "discount": "-11%",
+        "price": 6490000,
+        "discount": "-8%",
         "oldPrice": 7090000
       }
     ],
@@ -7487,14 +7490,14 @@
     "variants": [
       {
         "storage": "128 GB",
-        "price": 7330000,
+        "price": 7490000,
         "oldPrice": 7990000,
-        "discount": "-8%"
+        "discount": "-6%"
       },
       {
         "storage": "256 GB",
-        "price": 8410000,
-        "discount": "-6%",
+        "price": 8590000,
+        "discount": "-4%",
         "oldPrice": 8990000
       }
     ],
@@ -7586,9 +7589,9 @@
     "variants": [
       {
         "storage": "512 GB",
-        "price": 42990000,
+        "price": 43990000,
         "oldPrice": 49990000,
-        "discount": "-14%"
+        "discount": "-12%"
       },
       {
         "storage": "1 TB",
@@ -7690,9 +7693,9 @@
     "variants": [
       {
         "storage": "256 GB",
-        "price": 30290000,
+        "price": 30990000,
         "oldPrice": 34990000,
-        "discount": "-13%"
+        "discount": "-11%"
       },
       {
         "storage": "512 GB",
@@ -7788,9 +7791,9 @@
     "variants": [
       {
         "storage": "512 GB",
-        "price": 36990000,
+        "price": 37990000,
         "oldPrice": 49990000,
-        "discount": "-26%"
+        "discount": "-24%"
       },
       {
         "storage": "1 TB",
@@ -8075,13 +8078,13 @@
     "variants": [
       {
         "storage": "128 GB",
-        "price": 16710000,
+        "price": 17090000,
         "oldPrice": 18990000,
-        "discount": "-12%"
+        "discount": "-10%"
       },
       {
         "storage": "256 GB",
-        "price": 19350000,
+        "price": 19790000,
         "discount": ""
       }
     ],
@@ -8175,14 +8178,14 @@
     "variants": [
       {
         "storage": "128 GB",
-        "price": 11790000,
+        "price": 12290000,
         "oldPrice": 12990000,
-        "discount": "-9%"
+        "discount": "-5%"
       },
       {
         "storage": "256 GB",
-        "price": 13490000,
-        "discount": "-10%",
+        "price": 14290000,
+        "discount": "-5%",
         "oldPrice": 14990000
       }
     ],
@@ -8272,9 +8275,9 @@
     "variants": [
       {
         "storage": "256 GB",
-        "price": 15040000,
+        "price": 16790000,
         "oldPrice": 17990000,
-        "discount": "-16%"
+        "discount": "-7%"
       },
       {
         "storage": "512 GB",
@@ -8368,9 +8371,9 @@
     "variants": [
       {
         "storage": "256 GB",
-        "price": 11640000,
+        "price": 12990000,
         "oldPrice": 13990000,
-        "discount": "-16%"
+        "discount": "-7%"
       }
     ],
     "specs": {
@@ -8459,14 +8462,14 @@
     "variants": [
       {
         "storage": "256 GB",
-        "price": 11690000,
+        "price": 13090000,
         "oldPrice": 15990000,
-        "discount": "-26%"
+        "discount": "-18%"
       },
       {
         "storage": "512 GB",
-        "price": 14390000,
-        "discount": "-15%",
+        "price": 16090000,
+        "discount": "-5%",
         "oldPrice": 16990000
       }
     ],
@@ -8564,8 +8567,8 @@
       },
       {
         "storage": "512 GB",
-        "price": 11190000,
-        "discount": "-14%",
+        "price": 10890000,
+        "discount": "-16%",
         "oldPrice": 12990000
       }
     ],
@@ -8755,9 +8758,9 @@
     "variants": [
       {
         "storage": "128 GB",
-        "price": 9290000,
+        "price": 9490000,
         "oldPrice": 9990000,
-        "discount": "-7%"
+        "discount": "-5%"
       }
     ],
     "specs": {
@@ -8936,9 +8939,9 @@
     "variants": [
       {
         "storage": "128 GB",
-        "price": 7030000,
+        "price": 7190000,
         "oldPrice": 7990000,
-        "discount": "-12%"
+        "discount": "-10%"
       }
     ],
     "specs": {
@@ -9027,14 +9030,14 @@
     "variants": [
       {
         "storage": "64 GB",
-        "price": 4690000,
-        "discount": "-6%",
+        "price": 4790000,
+        "discount": "-4%",
         "oldPrice": 4990000
       },
       {
         "storage": "128 GB",
-        "price": 5470000,
-        "discount": "-9%",
+        "price": 5590000,
+        "discount": "-7%",
         "oldPrice": 5990000
       }
     ],
@@ -9126,9 +9129,9 @@
     "variants": [
       {
         "storage": "64 GB",
-        "price": 4260000,
+        "price": 4290000,
         "oldPrice": 4490000,
-        "discount": "-5%"
+        "discount": "-4%"
       }
     ],
     "specs": {
@@ -9751,15 +9754,13 @@
     "variants": [
       {
         "storage": "256 GB",
-        "price": 19200000,
-        "oldPrice": 24990000,
-        "discount": "-23%"
+        "price": 27590000,
+        "discount": ""
       },
       {
         "storage": "512 GB",
-        "price": 23490000,
-        "oldPrice": 28990000,
-        "discount": "-19%"
+        "price": 31000000,
+        "discount": ""
       }
     ],
     "specs": {
@@ -9835,7 +9836,8 @@
     "releaseDate": "2025-08",
     "isNew2026": false,
     "variantType": "global_imported",
-    "variantLabel": "Xách tay"
+    "variantLabel": "Xách tay",
+    "priceSource": "SonPixel"
   },
   {
     "id": "google-pixel-10-pro",
@@ -9853,15 +9855,13 @@
     "variants": [
       {
         "storage": "128 GB",
-        "price": 17700000,
-        "oldPrice": 21990000,
-        "discount": "-20%"
+        "price": 20900000,
+        "discount": ""
       },
       {
         "storage": "256 GB",
-        "price": 19990000,
-        "oldPrice": 24490000,
-        "discount": "-18%"
+        "price": 25700000,
+        "discount": ""
       },
       {
         "storage": "512 GB",
@@ -9942,7 +9942,8 @@
     "releaseDate": "2025-08",
     "isNew2026": false,
     "variantType": "global_imported",
-    "variantLabel": "Xách tay"
+    "variantLabel": "Xách tay",
+    "priceSource": "SonPixel"
   },
   {
     "id": "google-pixel-10",
@@ -10062,15 +10063,13 @@
     "variants": [
       {
         "storage": "128 GB",
-        "price": 11700000,
-        "oldPrice": 13490000,
-        "discount": "-13%"
+        "price": 13500000,
+        "discount": ""
       },
       {
         "storage": "256 GB",
-        "price": 13690000,
-        "oldPrice": 15490000,
-        "discount": "-12%"
+        "price": 13000000,
+        "discount": ""
       }
     ],
     "specs": {
@@ -10146,7 +10145,8 @@
     "releaseDate": "2026-03",
     "isNew2026": true,
     "variantType": "global_imported",
-    "variantLabel": "Xách tay"
+    "variantLabel": "Xách tay",
+    "priceSource": "SonPixel"
   },
   {
     "id": "google-pixel-9-pro-xl",
@@ -10485,9 +10485,8 @@
       },
       {
         "storage": "256 GB",
-        "price": 11490000,
-        "oldPrice": 13490000,
-        "discount": "-15%"
+        "price": 12000000,
+        "discount": ""
       }
     ],
     "specs": {
@@ -10563,7 +10562,8 @@
     "releaseDate": "2025-03",
     "isNew2026": false,
     "variantType": "global_imported",
-    "variantLabel": "Xách tay"
+    "variantLabel": "Xách tay",
+    "priceSource": "SonPixel"
   },
   {
     "id": "oneplus-16",
@@ -10581,19 +10581,17 @@
     "variants": [
       {
         "storage": "256 GB",
-        "price": 21990000,
-        "oldPrice": 23990000,
-        "discount": "-8%"
+        "price": 21390000,
+        "discount": ""
       },
       {
         "storage": "512 GB",
-        "price": 25490000,
-        "oldPrice": 27490000,
-        "discount": "-7%"
+        "price": 28290000,
+        "discount": ""
       },
       {
         "storage": "1 TB",
-        "price": 30990000,
+        "price": 32790000,
         "discount": ""
       }
     ],
@@ -10670,7 +10668,8 @@
     "releaseDate": "2026-11",
     "isNew2026": true,
     "variantType": "cn_domestic",
-    "variantLabel": "Nội địa"
+    "variantLabel": "Nội địa",
+    "priceSource": "HungMobile"
   },
   {
     "id": "oneplus-15t",
@@ -10688,9 +10687,8 @@
     "variants": [
       {
         "storage": "256 GB",
-        "price": 15990000,
-        "oldPrice": 17490000,
-        "discount": "-9%"
+        "price": 18000000,
+        "discount": ""
       },
       {
         "storage": "512 GB",
@@ -10700,7 +10698,7 @@
       },
       {
         "storage": "1 TB",
-        "price": 21490000,
+        "price": 20290000,
         "discount": ""
       }
     ],
@@ -10777,7 +10775,8 @@
     "releaseDate": "2026-04",
     "isNew2026": true,
     "variantType": "cn_domestic",
-    "variantLabel": "Nội địa"
+    "variantLabel": "Nội địa",
+    "priceSource": "SonPixel"
   },
   {
     "id": "oneplus-15",
@@ -10795,19 +10794,17 @@
     "variants": [
       {
         "storage": "256 GB",
-        "price": 17990000,
-        "oldPrice": 19990000,
-        "discount": "-10%"
+        "price": 17690000,
+        "discount": ""
       },
       {
         "storage": "512 GB",
-        "price": 20490000,
-        "oldPrice": 22490000,
-        "discount": "-9%"
+        "price": 23000000,
+        "discount": ""
       },
       {
         "storage": "1 TB",
-        "price": 23990000,
+        "price": 22000000,
         "discount": ""
       }
     ],
@@ -10884,7 +10881,8 @@
     "releaseDate": "2025-10",
     "isNew2026": false,
     "variantType": "cn_domestic",
-    "variantLabel": "Nội địa"
+    "variantLabel": "Nội địa",
+    "priceSource": "SonPixel"
   },
   {
     "id": "oneplus-13t",
@@ -10902,9 +10900,8 @@
     "variants": [
       {
         "storage": "256 GB",
-        "price": 11990000,
-        "oldPrice": 13990000,
-        "discount": "-14%"
+        "price": 10590000,
+        "discount": ""
       },
       {
         "storage": "512 GB",
@@ -10986,7 +10983,8 @@
     "releaseDate": "2025-05",
     "isNew2026": false,
     "variantType": "cn_domestic",
-    "variantLabel": "Nội địa"
+    "variantLabel": "Nội địa",
+    "priceSource": "HungMobile"
   },
   {
     "id": "oneplus-13",
@@ -11004,9 +11002,8 @@
     "variants": [
       {
         "storage": "256 GB",
-        "price": 14490000,
-        "oldPrice": 17990000,
-        "discount": "-19%"
+        "price": 13290000,
+        "discount": ""
       },
       {
         "storage": "512 GB",
@@ -11093,7 +11090,8 @@
     "releaseDate": "2024-11",
     "isNew2026": false,
     "variantType": "cn_domestic",
-    "variantLabel": "Nội địa"
+    "variantLabel": "Nội địa",
+    "priceSource": "HungMobile"
   },
   {
     "id": "oneplus-ace-7-pro",
@@ -11111,9 +11109,8 @@
     "variants": [
       {
         "storage": "256 GB",
-        "price": 18490000,
-        "oldPrice": 19990000,
-        "discount": "-8%"
+        "price": 16090000,
+        "discount": ""
       },
       {
         "storage": "512 GB",
@@ -11123,7 +11120,7 @@
       },
       {
         "storage": "1 TB",
-        "price": 23490000,
+        "price": 24290000,
         "discount": ""
       }
     ],
@@ -11200,7 +11197,8 @@
     "releaseDate": "2026-11",
     "isNew2026": true,
     "variantType": "cn_domestic",
-    "variantLabel": "Nội địa"
+    "variantLabel": "Nội địa",
+    "priceSource": "HungMobile"
   },
   {
     "id": "oneplus-ace-7",
@@ -11218,9 +11216,8 @@
     "variants": [
       {
         "storage": "256 GB",
-        "price": 16490000,
-        "oldPrice": 17990000,
-        "discount": "-8%"
+        "price": 14490000,
+        "discount": ""
       },
       {
         "storage": "512 GB",
@@ -11302,7 +11299,8 @@
     "releaseDate": "2026-11",
     "isNew2026": true,
     "variantType": "cn_domestic",
-    "variantLabel": "Nội địa"
+    "variantLabel": "Nội địa",
+    "priceSource": "HungMobile"
   },
   {
     "id": "oneplus-ace-6-ultra",
@@ -11320,9 +11318,8 @@
     "variants": [
       {
         "storage": "256 GB",
-        "price": 11490000,
-        "oldPrice": 12990000,
-        "discount": "-12%"
+        "price": 13690000,
+        "discount": ""
       },
       {
         "storage": "512 GB",
@@ -11332,7 +11329,7 @@
       },
       {
         "storage": "1 TB",
-        "price": 15990000,
+        "price": 18990000,
         "discount": ""
       }
     ],
@@ -11409,7 +11406,8 @@
     "releaseDate": "2026-03",
     "isNew2026": true,
     "variantType": "cn_domestic",
-    "variantLabel": "Nội địa"
+    "variantLabel": "Nội địa",
+    "priceSource": "HungMobile"
   },
   {
     "id": "oneplus-ace-6t",
@@ -11427,19 +11425,17 @@
     "variants": [
       {
         "storage": "256 GB",
-        "price": 9990000,
-        "oldPrice": 11290000,
-        "discount": "-12%"
+        "price": 11690000,
+        "discount": ""
       },
       {
         "storage": "512 GB",
-        "price": 11790000,
-        "oldPrice": 12990000,
-        "discount": "-9%"
+        "price": 13800000,
+        "discount": ""
       },
       {
         "storage": "1 TB",
-        "price": 13990000,
+        "price": 18990000,
         "discount": ""
       }
     ],
@@ -11516,7 +11512,8 @@
     "releaseDate": "2026-03",
     "isNew2026": true,
     "variantType": "cn_domestic",
-    "variantLabel": "Nội địa"
+    "variantLabel": "Nội địa",
+    "priceSource": "SonPixel"
   },
   {
     "id": "oneplus-ace-6",
@@ -11534,9 +11531,8 @@
     "variants": [
       {
         "storage": "256 GB",
-        "price": 9490000,
-        "oldPrice": 10990000,
-        "discount": "-14%"
+        "price": 12390000,
+        "discount": ""
       },
       {
         "storage": "512 GB",
@@ -11623,7 +11619,8 @@
     "releaseDate": "2026-03",
     "isNew2026": true,
     "variantType": "cn_domestic",
-    "variantLabel": "Nội địa"
+    "variantLabel": "Nội địa",
+    "priceSource": "HungMobile"
   },
   {
     "id": "oneplus-ace-5-ultra",
@@ -12151,9 +12148,8 @@
     "variants": [
       {
         "storage": "128 GB",
-        "price": 7490000,
-        "oldPrice": 8290000,
-        "discount": "-10%"
+        "price": 7190000,
+        "discount": ""
       },
       {
         "storage": "256 GB",
@@ -12235,7 +12231,8 @@
     "releaseDate": "2026-05",
     "isNew2026": true,
     "variantType": "cn_domestic",
-    "variantLabel": "Nội địa"
+    "variantLabel": "Nội địa",
+    "priceSource": "HungMobile"
   },
   {
     "id": "oneplus-turbo-6x",
@@ -12253,9 +12250,8 @@
     "variants": [
       {
         "storage": "128 GB",
-        "price": 6690000,
-        "oldPrice": 7490000,
-        "discount": "-11%"
+        "price": 5990000,
+        "discount": ""
       },
       {
         "storage": "256 GB",
@@ -12337,7 +12333,8 @@
     "releaseDate": "2026-05",
     "isNew2026": true,
     "variantType": "cn_domestic",
-    "variantLabel": "Nội địa"
+    "variantLabel": "Nội địa",
+    "priceSource": "HungMobile"
   },
   {
     "id": "oneplus-turbo-6",
@@ -12463,9 +12460,8 @@
       },
       {
         "storage": "512 GB",
-        "price": 8190000,
-        "oldPrice": 8990000,
-        "discount": "-9%"
+        "price": 10490000,
+        "discount": ""
       }
     ],
     "specs": {
@@ -12541,7 +12537,8 @@
     "releaseDate": "2026-05",
     "isNew2026": true,
     "variantType": "cn_domestic",
-    "variantLabel": "Nội địa"
+    "variantLabel": "Nội địa",
+    "priceSource": "HungMobile"
   },
   {
     "id": "pura-80-ultra",
@@ -12659,12 +12656,11 @@
       {
         "storage": "512 GB",
         "price": 27990000,
-        "oldPrice": 29990000,
-        "discount": "-7%"
+        "discount": ""
       },
       {
         "storage": "1 TB",
-        "price": 32990000,
+        "price": 44090000,
         "discount": ""
       }
     ],
@@ -12734,7 +12730,8 @@
     "releaseDate": "2024-11",
     "isNew2026": false,
     "variantType": "cn_domestic",
-    "variantLabel": "Nội địa"
+    "variantLabel": "Nội địa",
+    "priceSource": "HungMobile"
   },
   {
     "id": "asus-rog-phone-9-5g",
@@ -12753,12 +12750,11 @@
       {
         "storage": "256 GB",
         "price": 17390000,
-        "oldPrice": 18990000,
-        "discount": "-8%"
+        "discount": ""
       },
       {
         "storage": "512 GB",
-        "price": 19990000,
+        "price": 19290000,
         "discount": ""
       }
     ],
@@ -12828,7 +12824,8 @@
     "releaseDate": "2024-11",
     "isNew2026": false,
     "variantType": "cn_domestic",
-    "variantLabel": "Nội địa"
+    "variantLabel": "Nội địa",
+    "priceSource": "HungMobile"
   },
   {
     "id": "asus-rog-phone-8",
@@ -13397,7 +13394,8 @@
     "releaseDate": "2026-01",
     "isNew2026": true,
     "variantType": "cn_domestic",
-    "variantLabel": "Nội địa"
+    "variantLabel": "Nội địa",
+    "priceSource": "HungMobile"
   },
   {
     "id": "realme-gt8-5g",
@@ -13486,7 +13484,8 @@
     "releaseDate": "2026-01",
     "isNew2026": true,
     "variantType": "cn_domestic",
-    "variantLabel": "Nội địa"
+    "variantLabel": "Nội địa",
+    "priceSource": "HungMobile"
   },
   {
     "id": "realme-gt-10000mah",
@@ -13575,7 +13574,8 @@
     "releaseDate": "2026-01",
     "isNew2026": true,
     "variantType": "cn_domestic",
-    "variantLabel": "Nội địa"
+    "variantLabel": "Nội địa",
+    "priceSource": "HungMobile"
   },
   {
     "id": "realme-gt7-pro-5g",
@@ -14304,7 +14304,7 @@
     "variants": [
       {
         "storage": "8GB/256GB",
-        "price": 7590000,
+        "price": 7390000,
         "discount": ""
       },
       {
@@ -14314,7 +14314,7 @@
       },
       {
         "storage": "12GB/512GB",
-        "price": 9790000,
+        "price": 9390000,
         "discount": ""
       },
       {
@@ -14389,7 +14389,8 @@
     "releaseDate": "2025-05",
     "isNew2026": false,
     "variantType": "cn_domestic",
-    "variantLabel": "Nội địa"
+    "variantLabel": "Nội địa",
+    "priceSource": "HungMobile"
   },
   {
     "id": "realme-neo7-5g",
@@ -15459,7 +15460,8 @@
     "releaseDate": "2023-08",
     "isNew2026": false,
     "variantType": "cn_domestic",
-    "variantLabel": "Nội địa"
+    "variantLabel": "Nội địa",
+    "priceSource": "HungMobile"
   },
   {
     "id": "realme-q5-pro-5g",
@@ -15826,13 +15828,13 @@
       "Flagship Honor Magic 9",
       "Nguồn giá: Showroom123"
     ],
-    "priceSource": "Showroom123",
+    "priceSource": "SonPixel",
     "rating": null,
     "sold": null,
     "variants": [
       {
         "storage": "12GB/256GB",
-        "price": 25490000,
+        "price": 26500000,
         "discount": ""
       }
     ],
@@ -15913,13 +15915,13 @@
       "Thiết kế mỏng nhẹ",
       "Nguồn giá: Viettablet"
     ],
-    "priceSource": "Viettablet",
+    "priceSource": "HungMobile",
     "rating": null,
     "sold": null,
     "variants": [
       {
         "storage": "12GB/256GB",
-        "price": 18899000,
+        "price": 18890000,
         "discount": ""
       }
     ],
@@ -16018,7 +16020,7 @@
       },
       {
         "storage": "16GB/1TB",
-        "price": 26490000,
+        "price": 25790000,
         "discount": ""
       }
     ],
@@ -16113,7 +16115,7 @@
       },
       {
         "storage": "16GB/512GB",
-        "price": 18490000,
+        "price": 20090000,
         "discount": ""
       }
     ],
@@ -16283,13 +16285,13 @@
       "6.78 inch LTPO OLED 120 Hz, 5000 nits",
       "Snapdragon 8 Elite, sạc 100 W"
     ],
-    "priceSource": "Shopee",
+    "priceSource": "HungMobile",
     "rating": null,
     "sold": null,
     "variants": [
       {
         "storage": "12GB/256GB",
-        "price": 15600000,
+        "price": 14790000,
         "discount": ""
       }
     ],
@@ -16464,13 +16466,13 @@
       "Thiết kế gập ngoài thời trang",
       "Màn hình OLED gập"
     ],
-    "priceSource": "",
+    "priceSource": "SonPixel",
     "rating": null,
     "sold": null,
     "variants": [
       {
         "storage": "16GB/256GB",
-        "price": "đang cập nhật!",
+        "price": 14000000,
         "discount": ""
       }
     ],
@@ -16562,7 +16564,7 @@
       },
       {
         "storage": "16GB/512GB",
-        "price": 19990000,
+        "price": 19780000,
         "discount": ""
       }
     ],
@@ -16649,8 +16651,8 @@
     "variants": [
       {
         "storage": "12GB/512GB",
-        "price": 22940000,
-        "discount": "-16%",
+        "price": 21440000,
+        "discount": "-22%",
         "oldPrice": 27490000
       }
     ],
@@ -16739,8 +16741,8 @@
     "variants": [
       {
         "storage": "12GB/256GB",
-        "price": 21470000,
-        "discount": "-17%",
+        "price": 19970000,
+        "discount": "-23%",
         "oldPrice": 25990000
       }
     ],
@@ -17181,13 +17183,13 @@
       "Phiên bản 12/256 GB",
       "Nguồn giá: Viettablet"
     ],
-    "priceSource": "Viettablet",
+    "priceSource": "HungMobile",
     "rating": null,
     "sold": null,
     "variants": [
       {
         "storage": "12GB/256GB",
-        "price": 13399000,
+        "price": 14190000,
         "discount": ""
       }
     ],
@@ -17367,7 +17369,7 @@
       {
         "storage": "12GB/256GB",
         "price": 12350000,
-        "discount": "-6%",
+        "discount": "-7%",
         "oldPrice": 13250000
       }
     ],
@@ -17450,13 +17452,13 @@
       "6.89 inch AMOLED 185 Hz, quạt tản nhiệt",
       "Snapdragon 8 Elite Gen 5, pin 10.000 mAh"
     ],
-    "priceSource": "Đức Huy Mobile",
+    "priceSource": "HungMobile",
     "rating": null,
     "sold": null,
     "variants": [
       {
         "storage": "12GB/256GB",
-        "price": 14959000,
+        "price": 15390000,
         "discount": ""
       }
     ],
@@ -17539,13 +17541,13 @@
       "6.89 inch AMOLED 2K+ 185 Hz, 10.000 nits",
       "Quạt tản nhiệt chủ động, pin 12.070 mAh"
     ],
-    "priceSource": "HungMobile",
+    "priceSource": "SonPixel",
     "rating": null,
     "sold": null,
     "variants": [
       {
         "storage": "12GB/256GB",
-        "price": 15990000,
+        "price": 17000000,
         "discount": ""
       },
       {
@@ -17631,7 +17633,7 @@
       "6.83 inch AMOLED 185 Hz, pin 10.000 mAh",
       "Đánh giá: chơi game vỏ mát 34–35°C"
     ],
-    "priceSource": "HungMobile",
+    "priceSource": "SonPixel",
     "verifiedNote": {
       "vi": "Đánh giá thực tế: pin 10.000 mAh, chơi game giữ nhiệt độ vỏ khoảng 34–35°C.",
       "en": "Verified note: 10,000 mAh battery; shell stays around 34–35°C during gaming.",
@@ -17642,7 +17644,7 @@
     "variants": [
       {
         "storage": "12GB/256GB",
-        "price": 12490000,
+        "price": 13590000,
         "discount": ""
       }
     ],
@@ -17734,7 +17736,7 @@
       },
       {
         "storage": "16GB/512GB",
-        "price": 7990000,
+        "price": 9890000,
         "discount": ""
       }
     ],
@@ -17821,7 +17823,7 @@
     "variants": [
       {
         "storage": "12GB/256GB",
-        "price": 8990000,
+        "price": 11550000,
         "discount": ""
       },
       {
@@ -17907,13 +17909,13 @@
       "Thiết kế cụm camera ngang đặc trưng",
       "Dòng pin siêu bền Honor Power 2"
     ],
-    "priceSource": "",
+    "priceSource": "HungMobile",
     "rating": null,
     "sold": null,
     "variants": [
       {
         "storage": "12GB/256GB",
-        "price": "đang cập nhật!",
+        "price": 10200000,
         "discount": ""
       }
     ],
@@ -17996,13 +17998,13 @@
       "Thiết kế viên thuốc màn hình trước",
       "Dòng pin lớn Honor Power"
     ],
-    "priceSource": "",
+    "priceSource": "SonPixel",
     "rating": null,
     "sold": null,
     "variants": [
       {
         "storage": "12GB/256GB",
-        "price": "đang cập nhật!",
+        "price": 8550000,
         "discount": ""
       }
     ],
@@ -18544,8 +18546,8 @@
     "variants": [
       {
         "storage": "12GB/256GB",
-        "price": 11490000,
-        "discount": "-14%",
+        "price": 12490000,
+        "discount": "-7%",
         "oldPrice": 13490000
       }
     ],
@@ -18810,8 +18812,8 @@
     "variants": [
       {
         "storage": "8GB/128GB",
-        "price": 5990000,
-        "discount": "-14%",
+        "price": 5490000,
+        "discount": "-21%",
         "oldPrice": 6990000
       }
     ],
@@ -18898,8 +18900,8 @@
     "variants": [
       {
         "storage": "4GB/256GB",
-        "price": 5490000,
-        "discount": "-21%",
+        "price": 5690000,
+        "discount": "-19%",
         "oldPrice": 6990000
       }
     ],
@@ -19073,8 +19075,8 @@
     "variants": [
       {
         "storage": "4GB/64GB",
-        "price": 3490000,
-        "discount": "-5%",
+        "price": 3190000,
+        "discount": "-14%",
         "oldPrice": 3690000
       }
     ],
@@ -19333,8 +19335,8 @@
     "variants": [
       {
         "storage": "256 GB",
-        "price": 7310000,
-        "discount": "-18%",
+        "price": 7490000,
+        "discount": "-17%",
         "oldPrice": 8990000
       }
     ],
@@ -19426,14 +19428,14 @@
     "variants": [
       {
         "storage": "128 GB",
-        "price": 10510000,
-        "discount": "-12%",
+        "price": 10990000,
+        "discount": "-8%",
         "oldPrice": 11990000
       },
       {
         "storage": "256 GB",
-        "price": 11470000,
-        "discount": "-12%",
+        "price": 11990000,
+        "discount": "-8%",
         "oldPrice": 12990000
       }
     ],
@@ -19529,8 +19531,8 @@
     "variants": [
       {
         "storage": "256 GB",
-        "price": 11990000,
-        "discount": "-14%",
+        "price": 12490000,
+        "discount": "-11%",
         "oldPrice": 13990000
       }
     ],
@@ -19626,14 +19628,14 @@
     "variants": [
       {
         "storage": "64 GB",
-        "price": 3670000,
-        "discount": "-8%",
+        "price": 3790000,
+        "discount": "-5%",
         "oldPrice": 3990000
       },
       {
         "storage": "128 GB",
-        "price": 4000000,
-        "discount": "-10%",
+        "price": 4090000,
+        "discount": "-9%",
         "oldPrice": 4490000
       }
     ],
@@ -19725,8 +19727,8 @@
     "variants": [
       {
         "storage": "128 GB",
-        "price": 4000000,
-        "discount": "-8%",
+        "price": 4090000,
+        "discount": "-7%",
         "oldPrice": 4390000
       }
     ],
@@ -19818,14 +19820,14 @@
     "variants": [
       {
         "storage": "64 GB",
-        "price": 4130000,
-        "discount": "-20%",
+        "price": 4290000,
+        "discount": "-17%",
         "oldPrice": 5190000
       },
       {
         "storage": "128 GB",
-        "price": 4620000,
-        "discount": "-15%",
+        "price": 4790000,
+        "discount": "-13%",
         "oldPrice": 5490000
       }
     ],
@@ -19921,8 +19923,8 @@
     "variants": [
       {
         "storage": "128 GB",
-        "price": 6440000,
-        "discount": "-7%",
+        "price": 6790000,
+        "discount": "-3%",
         "oldPrice": 6990000
       }
     ],
@@ -20018,8 +20020,8 @@
     "variants": [
       {
         "storage": "128 GB",
-        "price": 5920000,
-        "discount": "-16%",
+        "price": 6130000,
+        "discount": "-14%",
         "oldPrice": 7090000
       }
     ],
@@ -20111,8 +20113,8 @@
     "variants": [
       {
         "storage": "256 GB",
-        "price": 16990000,
-        "discount": "-15%",
+        "price": 17990000,
+        "discount": "-10%",
         "oldPrice": 19990000
       }
     ],
@@ -20204,8 +20206,8 @@
     "variants": [
       {
         "storage": "256 GB",
-        "price": 35990000,
-        "discount": "-28%",
+        "price": 37990000,
+        "discount": "-24%",
         "oldPrice": 49990000
       }
     ],
@@ -20297,8 +20299,8 @@
     "variants": [
       {
         "storage": "256 GB",
-        "price": 20490000,
-        "discount": "-10%",
+        "price": 20990000,
+        "discount": "-9%",
         "oldPrice": 22990000
       }
     ],
