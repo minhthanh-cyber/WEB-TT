@@ -341,6 +341,8 @@
 
   function initHero() {
     if (!isHomeRoute()) return;
+    // Bỏ qua slider trang chủ mới (#tw-banner-container) vì đã tự quản lý full-bleed <picture>, arrows & autoplay
+    if (document.getElementById('tw-banner-container')) return;
     const found = findHeroBox();
     if (!found) return;
     heroBox = found;

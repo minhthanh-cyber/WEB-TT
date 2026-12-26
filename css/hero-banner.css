@@ -1,10 +1,270 @@
-/* === WEB-TT HERO BANNER FULL-BLEED & CLEAN ARROWS === */
-:root {
-  --tw-hero-pos: center center;
+/* ==========================================================================
+   WEB-TT — VIVO.COM/VN STYLE FULL-BLEED <picture> HERO BANNER (2026-12-26)
+   Tràn viền 100% (edge-to-edge) cho PC (>=1024), Tablet (768–1023), Mobile (<768)
+   Không phủ màng đen, không chữ HTML chồng đè, không phá header/modal z-index
+   ========================================================================== */
+
+html body .tw-banner-section {
+  position: relative !important;
+  z-index: 1 !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
 }
 
-/* runtime arrow hiding active */
+html body .tw-banner-container {
+  position: relative !important;
+  width: 100% !important;
+  max-width: none !important;
+  height: clamp(320px, 34vw, 520px) !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: #f5f5f7 !important;
+  overflow: hidden !important;
+  isolation: isolate !important;
+  touch-action: pan-y !important;
+}
 
+html body .tw-banner-slides {
+  position: relative !important;
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+html body .tw-banner-slide {
+  position: absolute !important;
+  inset: 0 !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  text-decoration: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.6s ease !important;
+  z-index: 1 !important;
+  cursor: pointer !important;
+}
+
+html body .tw-banner-slide.is-active {
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  z-index: 2 !important;
+}
+
+html body .tw-banner-picture {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+html body .tw-banner-img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  object-fit: var(--tw-pc-fit, cover) !important;
+  object-position: var(--tw-pc-pos, center center) !important;
+  animation: none !important;
+  transform: none !important;
+  filter: none !important;
+}
+
+/* Tablet (768px – 1023px): ưu tiên ảnh -pad (Mate X8 / Pura X Max) */
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  html body .tw-banner-container {
+    height: clamp(420px, 66vw, 660px) !important;
+  }
+  html body .tw-banner-img {
+    object-fit: var(--tw-mob-fit, cover) !important;
+    object-position: var(--tw-mob-pos, center center) !important;
+  }
+}
+
+/* Mobile (< 768px): tràn sát 2 mép màn hình, hiển thị ảnh dọc Mob */
+
+/* Loại bỏ hoàn toàn màng đen & chữ HTML chồng đè */
+html body .tw-banner-overlay,
+html body .tw-banner-content {
+  display: none !important;
+}
+
+/* Mũi tên Trái/Phải tinh gọn (ẩn trên mobile, mờ hiện khi hover trên PC) */
+html body .tw-banner-nav-btn {
+  position: absolute !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  width: 42px !important;
+  height: 42px !important;
+  border-radius: 999px !important;
+  border: 1px solid rgba(15, 23, 42, 0.1) !important;
+  background: rgba(255, 255, 255, 0.72) !important;
+  color: #1d1d1f !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  z-index: 5 !important;
+  opacity: 0 !important;
+  transition: opacity 0.25s ease, background-color 0.2s ease, transform 0.2s ease !important;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.1) !important;
+}
+html body .tw-banner-container:hover .tw-banner-nav-btn,
+html body .tw-banner-nav-btn:focus-visible {
+  opacity: 0.92 !important;
+}
+html body .tw-banner-nav-btn:hover {
+  opacity: 1 !important;
+  background: rgba(255, 255, 255, 0.96) !important;
+  transform: translateY(-50%) scale(1.06) !important;
+}
+html body .tw-banner-container.is-dark-slide .tw-banner-nav-btn {
+  background: rgba(255, 255, 255, 0.18) !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
+  color: #ffffff !important;
+}
+html body .tw-banner-container.is-dark-slide .tw-banner-nav-btn:hover {
+  background: rgba(255, 255, 255, 0.34) !important;
+}
+html body .tw-banner-nav-btn.prev { left: 18px !important; }
+html body .tw-banner-nav-btn.next { right: 18px !important; }
+
+/* Dải chấm tròn phân trang tối giản căn giữa mép đáy */
+html body .tw-banner-dots {
+  position: absolute !important;
+  left: 50% !important;
+  right: auto !important;
+  bottom: 16px !important;
+  transform: translateX(-50%) !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+  padding: 6px 12px !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, 0.56) !important;
+  z-index: 5 !important;
+}
+html body .tw-banner-container.is-dark-slide .tw-banner-dots {
+  background: rgba(15, 23, 42, 0.42) !important;
+}
+html body .tw-banner-dot {
+  width: 7px !important;
+  height: 7px !important;
+  padding: 0 !important;
+  border: none !important;
+  border-radius: 999px !important;
+  background: rgba(29, 29, 31, 0.28) !important;
+  cursor: pointer !important;
+  transition: width 0.25s ease, background-color 0.25s ease !important;
+}
+html body .tw-banner-dot.is-active {
+  width: 24px !important;
+  background: #1d1d1f !important;
+}
+html body .tw-banner-container.is-dark-slide .tw-banner-dot {
+  background: rgba(255, 255, 255, 0.45) !important;
+}
+html body .tw-banner-container.is-dark-slide .tw-banner-dot.is-active {
+  background: #ffffff !important;
+}
+
+/* Đảm bảo khoảng thở gọn phía trên section tiếp theo mà không tạo khung quanh banner */
+html body #home-view-container {
+  width: 100% !important;
+  max-width: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/* Nút pause (nếu được inject bởi tw-mobile-app-ui.js) đồng bộ tương phản sáng/tối */
+html body .tw-banner-container .tw-banner-pause-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 20px !important;
+  height: 20px !important;
+  padding: 0 !important;
+  margin-left: 2px !important;
+  border-radius: 999px !important;
+  border: 1px solid rgba(29, 29, 31, 0.16) !important;
+  background: rgba(29, 29, 31, 0.08) !important;
+  color: #1d1d1f !important;
+  font-size: 9px !important;
+  line-height: 1 !important;
+  cursor: pointer !important;
+}
+html body .tw-banner-container.is-dark-slide .tw-banner-pause-btn {
+  border-color: rgba(255, 255, 255, 0.28) !important;
+  background: rgba(255, 255, 255, 0.18) !important;
+  color: #ffffff !important;
+}
+
+/* Mobile (< 768px): đặt cuối file để luôn ẩn mũi tên & tràn sát 2 mép */
+@media (max-width: 767.98px) {
+  html body .tw-banner-section {
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+  }
+  html body .tw-banner-container {
+    width: 100% !important;
+    height: min(520px, 78svh) !important;
+    min-height: 360px !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+  html body .tw-banner-img {
+    object-fit: var(--tw-mob-fit, cover) !important;
+    object-position: var(--tw-mob-pos, center center) !important;
+  }
+  html body .tw-banner-slide.is-pc-only .tw-banner-img {
+    object-fit: cover !important;
+    object-position: 73% center !important;
+  }
+  html body .tw-banner-nav-btn {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+  html body .tw-banner-dots {
+    bottom: 12px !important;
+    gap: 5px !important;
+    padding: 5px 10px !important;
+  }
+  html body .tw-banner-dot {
+    width: 6px !important;
+    height: 6px !important;
+  }
+  html body .tw-banner-dot.is-active {
+    width: 20px !important;
+  }
+}
+
+/* Giữ tương thích fallback cũ (nếu còn class ẩn mũi tên) */
 .tw-hero-arrow-hidden {
   display: none !important;
   visibility: hidden !important;
@@ -12,96 +272,8 @@
   pointer-events: none !important;
 }
 
-/* Khung banner chính: bỏ padding thừa, cắt bo góc sạch & tắt blur nền vô ích */
-.tw-hero-box {
-  padding: 0 !important;
-  overflow: hidden !important;
-  isolation: isolate;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-}
-
-.tw-hero-box.tw-hero-rel {
-  position: relative !important;
-}
-
-/* Viewport & track bên trong phủ kín chiều cao khung (giữ nguyên transform trượt ngang) */
-.tw-hero-viewport,
-.tw-hero-track {
-  padding: 0 !important;
-  margin-top: 0 !important;
-  margin-bottom: 0 !important;
-  height: 100% !important;
-  min-height: 100% !important;
-  max-height: none !important;
-  box-sizing: border-box !important;
-}
-
-.tw-hero-stretch {
-  align-items: stretch !important;
-}
-
-/* Từng slide và wrapper ảnh (a, picture) */
-.tw-hero-slide,
-.tw-hero-slide-inner {
-  padding: 0 !important;
-  margin-top: 0 !important;
-  margin-bottom: 0 !important;
-  height: 100% !important;
-  min-height: 100% !important;
-  max-height: none !important;
-  align-self: stretch !important;
-  box-sizing: border-box !important;
-}
-
-/* Ảnh thumbnail phủ full khung không để khoảng hở trên/dưới */
-.tw-hero-img {
-  width: 100% !important;
-  height: 100% !important;
-  min-width: 100% !important;
-  min-height: 100% !important;
-  max-width: none !important;
-  max-height: none !important;
-  object-fit: cover !important;
-  object-position: var(--tw-hero-pos, center center) !important;
-  display: block !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  border: none !important;
-  border-radius: 0 !important;
-}
-
-.tw-hero-bg-slide {
-  background-size: cover !important;
-  background-position: var(--tw-hero-pos, center center) !important;
-  background-repeat: no-repeat !important;
-}
-
-/* Khóa chiều cao dự phòng khi khung cha dùng min-height khiến % không tự giãn */
-.tw-hero-box.tw-hero-lock-h .tw-hero-viewport,
-.tw-hero-box.tw-hero-lock-h .tw-hero-track,
-.tw-hero-box.tw-hero-lock-h .tw-hero-slide,
-.tw-hero-box.tw-hero-lock-h .tw-hero-slide-inner,
-.tw-hero-box.tw-hero-lock-h .tw-hero-img {
-  height: var(--tw-hero-h) !important;
-  min-height: var(--tw-hero-h) !important;
-}
-
-/* Giữ dải chấm tròn phân trang nổi gọn ở đáy giữa */
-.tw-hero-dots {
-  z-index: 6 !important;
-}
-
-.tw-hero-dots.tw-hero-dots-float {
-  position: absolute !important;
-  left: 50% !important;
-  bottom: 14px !important;
-  transform: translateX(-50%) !important;
-  margin: 0 !important;
-}
-
-@media (max-width: 767px) {
-  .tw-hero-dots.tw-hero-dots-float {
-    bottom: 10px !important;
+@media (prefers-reduced-motion: reduce) {
+  html body .tw-banner-slide {
+    transition: none !important;
   }
 }

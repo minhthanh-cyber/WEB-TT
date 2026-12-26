@@ -29,15 +29,176 @@
     Huawei: 'assets/brands/huawei.png'
   };
   var BANNERS = [
-    { url: 'assets/images/banner/hero_iphone_18_pro.jpg', badge: 'Mới 2026', title: 'iPhone 18 Pro Series', desc: 'Camera Pro 48 MP, Apple A20 Pro bứt phá' },
-    { url: 'assets/images/banner/iPhone Duo.jpg', badge: 'Nổi bật', title: 'iPhone Duo', desc: 'Thiết kế đột phá, trải nghiệm hai màn hình' },
-    { url: 'assets/images/banner/Xiaomi 18 Pro.webp', badge: 'Leica Optics', title: 'Xiaomi 18 Pro', desc: 'Ống kính Leica thế hệ mới, hiệu năng đỉnh cao' },
-    { url: 'assets/images/banner/xiaomi.webp', badge: 'Flagship', title: 'Xiaomi Flagship', desc: 'Cấu hình mạnh mẽ, hoàn thiện tối giản' },
-    { url: 'assets/images/banner/Vivo X500 series.jpg', badge: 'Nhiếp ảnh', title: 'vivo X500 Series', desc: 'Cảm biến lớn, bắt nét chân dung sắc sảo' },
-    { url: 'assets/images/banner/honorx9e-kv-bg.avif', badge: 'Mỏng nhẹ 5G', title: 'HONOR X9e 5G', desc: 'Thiết kế mỏng bền bỉ, pin dùng dài ngày' },
-    { url: 'assets/images/banner/honorx9e-highlights-card1.avif', badge: 'Điểm nhấn', title: 'HONOR X9e Highlights', desc: 'Màn hình cong tràn viền, hiển thị rực rỡ' },
-    { url: 'assets/images/banner/color-en_main-color-ti-2.pc.png', badge: 'Titanium', title: 'Bản sắc Titanium mới', desc: 'Tùy chọn màu tinh tế, hoàn thiện sắc sảo' },
-    { url: 'assets/images/banner/ksp-en_main-card-4.pc.png', badge: 'Công nghệ', title: 'Tính năng tiên phong', desc: 'Trải nghiệm nâng cấp toàn diện năm 2026' }
+    {
+      title: 'Vivo X300 Ultra (ZEISS 400mm)',
+      href: '#dien-thoai/vivo-x300-ultra',
+      pc: 'assets/images/banner/pc-vv-3.jpg',
+      mob: 'assets/images/banner/mob-vv-3.jpg',
+      bg: '#f4f4f4',
+      theme: 'light',
+      pcFit: 'cover',
+      pcPos: 'center center',
+      mobFit: 'cover',
+      mobPos: 'center 68%'
+    },
+    {
+      title: 'iPhone 18 Pro',
+      href: '#dien-thoai/iphone-18-pro',
+      pc: 'assets/images/banner/iphone-18-pro-pc.jpg',
+      mob: 'assets/images/banner/iphone-18-pro-mob.jpg',
+      bg: '#000000',
+      theme: 'dark',
+      pcFit: 'contain',
+      pcPos: 'center center',
+      mobFit: 'cover',
+      mobPos: 'center center'
+    },
+    {
+      title: 'Huawei Mate X8',
+      href: '#dien-thoai/huawei-mate-x8',
+      pc: 'assets/images/banner/mate-x8-pc.webp',
+      pad: 'assets/images/banner/mate-x8-pad.webp',
+      mob: 'assets/images/banner/mate-x8-mob.webp',
+      bg: '#ffffff',
+      theme: 'light',
+      pcFit: 'contain',
+      pcPos: 'center bottom',
+      mobFit: 'cover',
+      mobPos: 'center bottom'
+    },
+    {
+      title: 'Huawei Pura X Max',
+      href: '#dien-thoai/huawei-pura-x-max',
+      pc: 'assets/images/banner/pura-x-max-pc-v1.webp',
+      pad: 'assets/images/banner/pura-x-max-pad-v1.webp',
+      mob: 'assets/images/banner/pura-x-max-mob-v1.webp',
+      bg: '#efefef',
+      theme: 'light',
+      pcFit: 'contain',
+      pcPos: 'center bottom',
+      mobFit: 'cover',
+      mobPos: 'center bottom'
+    },
+    {
+      title: 'iPhone Duo',
+      href: '#dien-thoai/iphone-duo',
+      pc: 'assets/images/banner/iphone-duo-pc.jpg',
+      mob: 'assets/images/banner/iphone-duo-mob.jpg',
+      bg: '#f5f5f7',
+      theme: 'light',
+      pcFit: 'contain',
+      pcPos: 'center center',
+      mobFit: 'cover',
+      mobPos: 'center center'
+    },
+    {
+      title: 'OPPO Find X9 Ultra',
+      href: '#dien-thoai/oppo-find-x9-ultra',
+      pc: 'assets/images/banner/5120-1280-pc.jpg',
+      mob: 'assets/images/banner/720-1060-mo (1).jpg',
+      bg: '#1a242d',
+      theme: 'dark',
+      pcFit: 'cover',
+      pcPos: 'center center',
+      mobFit: 'cover',
+      mobPos: 'center center'
+    },
+    {
+      title: 'OPPO Find X10 Pro Max',
+      href: '#dien-thoai/oppo-find-x10-pro-max',
+      pc: 'assets/images/banner/2624-920.jpg',
+      mob: 'assets/images/banner/656-900.jpg',
+      bg: '#f5f5f5',
+      theme: 'light',
+      pcFit: 'cover',
+      pcPos: '65% center',
+      mobFit: 'cover',
+      mobPos: 'center center'
+    },
+    {
+      title: 'OPPO Find X9s',
+      href: '#dien-thoai/oppo-find-x9s',
+      pc: 'assets/images/banner/2624-920-white-tai-v1.jpg',
+      mob: 'assets/images/banner/656-900-white-tai.jpg',
+      bg: '#f7efe7',
+      theme: 'light',
+      pcFit: 'cover',
+      pcPos: 'center center',
+      mobFit: 'cover',
+      mobPos: 'center center'
+    },
+    {
+      title: 'Vivo S70 Series',
+      href: '#dien-thoai/vivo-s70-5g',
+      pc: 'assets/images/banner/pc-vv.jpg',
+      mob: 'assets/images/banner/mob-vv.jpg',
+      bg: '#f6f6f6',
+      theme: 'light',
+      pcFit: 'contain',
+      pcPos: 'center center',
+      mobFit: 'cover',
+      mobPos: 'center 72%'
+    },
+    {
+      title: 'OPPO Reno16 Series',
+      href: '#dien-thoai/oppo-reno16-5g',
+      pc: 'assets/images/banner/5120-1280.jpg',
+      mob: 'assets/images/banner/720-1060.jpg',
+      bg: '#c7dcff',
+      theme: 'light',
+      pcFit: 'cover',
+      pcPos: 'center center',
+      mobFit: 'cover',
+      mobPos: 'center 78%'
+    },
+    {
+      title: 'OPPO Reno16 Pro',
+      href: '#dien-thoai/oppo-reno16-pro-5g',
+      pc: 'assets/images/banner/5120-1280-pc-v1.jpg',
+      mob: 'assets/images/banner/720-1060-mo.jpg',
+      bg: '#f5f5f5',
+      theme: 'light',
+      pcFit: 'cover',
+      pcPos: 'center center',
+      mobFit: 'cover',
+      mobPos: 'center 76%'
+    },
+    {
+      title: 'OPPO A7 Pro 5G (12000mAh)',
+      href: '#dien-thoai/oppo-a7-pro-5g',
+      pc: 'assets/images/banner/pc-v3.jpg',
+      mob: 'assets/images/banner/mob-v3.jpg',
+      bg: '#f5f5f5',
+      theme: 'light',
+      pcFit: 'cover',
+      pcPos: 'center center',
+      mobFit: 'cover',
+      mobPos: 'center 78%'
+    },
+    {
+      title: 'Xiaomi 18 Pro',
+      href: '#dien-thoai/xiaomi-18-pro',
+      pc: 'assets/images/banner/pc-x-1.jpg',
+      bg: '#f2f3f5',
+      theme: 'light',
+      pcFit: 'cover',
+      pcPos: 'center center',
+      mobFit: 'cover',
+      mobPos: '73% center',
+      pcOnly: true
+    },
+    {
+      title: 'Điện thoại Vivo chính hãng',
+      href: '#dien-thoai',
+      pc: 'assets/images/banner/pc-vv-2.jpg',
+      mob: 'assets/images/banner/mob-vv-2.jpg',
+      bg: '#08113b',
+      theme: 'dark',
+      pcFit: 'cover',
+      pcPos: 'center center',
+      mobFit: 'cover',
+      mobPos: 'center center'
+    }
   ];
 
   var SVG_SEARCH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7.2"/><path d="m20 20-3.5-3.5"/></svg>';
@@ -434,21 +595,59 @@
     var timerId = null;
     var paused = false;
     var touchStartX = 0;
+    var touchStartY = 0;
+    var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var AUTO_MS = 5000;
+
+    function encSrc(path) {
+      return encodeURI(String(path || ''));
+    }
 
     slidesEl.innerHTML = BANNERS.map(function (b, i) {
-      return '<div class="tw-banner-slide ' + (i === 0 ? 'is-active' : '') + '" data-index="' + i + '">'
-        + '<img src="' + encodeURI(b.url) + '" alt="' + esc(b.title) + '" class="tw-banner-img" decoding="async" loading="' + (i <= 1 ? 'eager' : 'lazy') + '" fetchpriority="' + (i === 0 ? 'high' : 'auto') + '" />'
-        + '<div class="tw-banner-overlay"></div>'
-        + '<div class="tw-banner-content">'
-        + '<span class="tw-banner-badge">' + esc(b.badge) + '</span>'
-        + '<h2 class="tw-banner-title">' + esc(b.title) + '</h2>'
-        + '<p class="tw-banner-desc">' + esc(b.desc) + '</p>'
-        + '</div></div>';
+      var mobSource = b.mob
+        ? '<source media="(max-width: 767px)" srcset="' + encSrc(b.mob) + '" />'
+        : '';
+      var padSource = b.pad
+        ? '<source media="(min-width: 768px) and (max-width: 1023px)" srcset="' + encSrc(b.pad) + '" />'
+        : '';
+      var isFirst = i === 0;
+      var styleVars = [
+        'background-color:' + (b.bg || '#f5f5f7'),
+        '--tw-pc-fit:' + (b.pcFit || 'cover'),
+        '--tw-pc-pos:' + (b.pcPos || 'center center'),
+        '--tw-mob-fit:' + (b.mobFit || 'cover'),
+        '--tw-mob-pos:' + (b.mobPos || 'center center')
+      ].join(';');
+      return '<a class="tw-banner-slide ' + (isFirst ? 'is-active' : '') + (b.pcOnly ? ' is-pc-only' : '') + '" '
+        + 'href="' + esc(b.href || '#dien-thoai') + '" '
+        + 'data-index="' + i + '" '
+        + 'data-theme="' + esc(b.theme || 'light') + '" '
+        + 'aria-label="Xem ' + esc(b.title) + '" '
+        + 'style="' + styleVars + '">'
+        + '<picture class="tw-banner-picture">'
+        + mobSource
+        + padSource
+        + '<img src="' + encSrc(b.pc) + '" alt="' + esc(b.title) + '" class="tw-banner-img" '
+        + 'decoding="async" '
+        + 'loading="' + (isFirst ? 'eager' : 'lazy') + '" '
+        + 'fetchpriority="' + (isFirst ? 'high' : 'auto') + '" />'
+        + '</picture>'
+        + '</a>';
     }).join('');
 
-    dotsEl.innerHTML = BANNERS.map(function (_, i) {
-      return '<button type="button" class="tw-banner-dot ' + (i === 0 ? 'is-active' : '') + '" data-index="' + i + '" aria-label="Banner ' + (i + 1) + '"></button>';
+    dotsEl.innerHTML = BANNERS.map(function (b, i) {
+      return '<button type="button" class="tw-banner-dot ' + (i === 0 ? 'is-active' : '') + '" '
+        + 'data-index="' + i + '" '
+        + 'aria-label="Chuyển tới ' + esc(b.title) + '" '
+        + 'aria-pressed="' + (i === 0 ? 'true' : 'false') + '"></button>';
     }).join('');
+
+    function syncThemeControls(idx) {
+      var item = BANNERS[idx];
+      var isDark = item && item.theme === 'dark';
+      container.classList.toggle('is-dark-slide', isDark);
+      container.classList.toggle('is-light-slide', !isDark);
+    }
 
     function showSlide(nextIdx) {
       var slides = slidesEl.querySelectorAll('.tw-banner-slide');
@@ -456,34 +655,53 @@
       if (!slides.length) return;
       currentIndex = (nextIdx + slides.length) % slides.length;
       slides.forEach(function (s, i) { s.classList.toggle('is-active', i === currentIndex); });
-      dots.forEach(function (d, i) { d.classList.toggle('is-active', i === currentIndex); });
+      dots.forEach(function (d, i) {
+        var active = i === currentIndex;
+        d.classList.toggle('is-active', active);
+        d.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+      syncThemeControls(currentIndex);
     }
+
     function stopAuto() { if (timerId) { clearInterval(timerId); timerId = null; } }
     function startAuto() {
       stopAuto();
-      if (paused || document.hidden || BANNERS.length < 2) return;
-      timerId = setInterval(function () { showSlide(currentIndex + 1); }, 3000);
+      if (reducedMotion || paused || document.hidden || BANNERS.length < 2) return;
+      timerId = setInterval(function () { showSlide(currentIndex + 1); }, AUTO_MS);
     }
 
     var prevBtn = document.getElementById('tw-banner-prev');
     var nextBtn = document.getElementById('tw-banner-next');
-    if (prevBtn) prevBtn.addEventListener('click', function () { showSlide(currentIndex - 1); startAuto(); });
-    if (nextBtn) nextBtn.addEventListener('click', function () { showSlide(currentIndex + 1); startAuto(); });
+    if (prevBtn) prevBtn.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); showSlide(currentIndex - 1); startAuto(); });
+    if (nextBtn) nextBtn.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); showSlide(currentIndex + 1); startAuto(); });
     dotsEl.addEventListener('click', function (e) {
       var dot = e.target.closest('.tw-banner-dot');
       if (!dot) return;
+      e.preventDefault();
+      e.stopPropagation();
       var idx = parseInt(dot.getAttribute('data-index'), 10);
       if (!Number.isNaN(idx)) { showSlide(idx); startAuto(); }
     });
-    container.addEventListener('touchstart', function (e) { touchStartX = e.changedTouches[0].screenX; stopAuto(); }, { passive: true });
+    container.addEventListener('touchstart', function (e) {
+      if (!e.changedTouches || !e.changedTouches.length) return;
+      touchStartX = e.changedTouches[0].screenX;
+      touchStartY = e.changedTouches[0].screenY;
+      stopAuto();
+    }, { passive: true });
     container.addEventListener('touchend', function (e) {
-      var diff = touchStartX - e.changedTouches[0].screenX;
-      if (Math.abs(diff) > 36) showSlide(diff > 0 ? currentIndex + 1 : currentIndex - 1);
+      if (!e.changedTouches || !e.changedTouches.length) return;
+      var dx = touchStartX - e.changedTouches[0].screenX;
+      var dy = touchStartY - e.changedTouches[0].screenY;
+      if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy)) {
+        showSlide(dx > 0 ? currentIndex + 1 : currentIndex - 1);
+      }
       startAuto();
     }, { passive: true });
     container.addEventListener('mouseenter', function () { paused = true; stopAuto(); });
     container.addEventListener('mouseleave', function () { paused = false; startAuto(); });
     document.addEventListener('visibilitychange', function () { if (document.hidden) stopAuto(); else startAuto(); });
+
+    syncThemeControls(0);
     startAuto();
   }
 
