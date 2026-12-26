@@ -8102,6 +8102,12 @@ function renderProductCardHtml(product, index) {
     Number.isFinite(product.rating) &&
     product.rating > 0;
   const priceSourceText = "Tổng hợp";
+  const primaryCardImage =
+    (product.image && String(product.image).trim()) ||
+    (Array.isArray(product.colors)
+      ? product.colors.find((c) => c && c.image && String(c.image).trim())?.image
+      : "") ||
+    fallbackPhoneSvg;
 
   return `
     <article
@@ -8138,7 +8144,7 @@ function renderProductCardHtml(product, index) {
           class="product-card-image-wrap w-full rounded-2xl bg-white border border-slate-100 flex items-center justify-center cursor-pointer"
         >
           <img
-            src="${escapeHtml(product.image)}"
+            src="${escapeHtml(primaryCardImage)}"
             alt="${escapeHtml(product.name)}"
             loading="lazy"
             decoding="async"
@@ -9989,7 +9995,20 @@ async function initApp() {
 
   try {
     let rawProducts = null;
-    if (window.ThanhWindSupabase?.isConfigured?.() && window.ThanhWindSupabase?.fetchPublishedProducts) {
+    const isLocalPreview =
+      /^(localhost|127\.0\.0\.1)$/i.test(window.location.hostname || "") &&
+      new URLSearchParams(window.location.search).get("source") !== "supabase";
+
+    if (isLocalPreview) {
+      try {
+        const res = await fetch(`data/products.json?v=${Date.now()}`, { cache: "no-store" });
+        if (res.ok) rawProducts = await res.json();
+      } catch (localErr) {
+        console.warn("[Local] Không tải được data/products.json, thử Supabase:", localErr?.message || localErr);
+      }
+    }
+
+    if ((!Array.isArray(rawProducts) || rawProducts.length === 0) && window.ThanhWindSupabase?.isConfigured?.() && window.ThanhWindSupabase?.fetchPublishedProducts) {
       try {
         rawProducts = await window.ThanhWindSupabase.fetchPublishedProducts();
       } catch (sbErr) {

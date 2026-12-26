@@ -41132,5 +41132,994 @@
     "specsUpdatedAt": "2026-12-26",
     "canonicalKey": "sony-sony-xperia-c5-ultra-vs",
     "canonicalSource": "VioStore"
+  },
+  {
+    "id": "sony-xperia-xz3",
+    "name": "Sony Xperia XZ3",
+    "brand": "Sony",
+    "series": "Xperia XZ / Z / Khác",
+    "badge": "Đời cổ",
+    "image": "assets/images/phones/sony/sony-xperia-xz3.webp",
+    "highlights": [
+      "6 inch",
+      "Snapdragon 845"
+    ],
+    "variants": [
+      {
+        "storage": "4/64 GB",
+        "price": 2190000,
+        "oldPrice": null,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "config": {
+        "os": "Android 9",
+        "chipset": "Snapdragon 845",
+        "cpu": "đang cập nhật!",
+        "gpu": "đang cập nhật!",
+        "ram": "4 GB",
+        "storage": "4GB | 64GB",
+        "availableStorage": "đang cập nhật!",
+        "externalMemory": "đang cập nhật!"
+      },
+      "cameraDisplay": {
+        "screenSize": "6 inch",
+        "displayTech": "Full HD+",
+        "resolution": "đang cập nhật!",
+        "glassProtection": "đang cập nhật!",
+        "rearCamera": "19 MP",
+        "rearVideo": "đang cập nhật!",
+        "frontCamera": "5 MP",
+        "frontVideo": "đang cập nhật!"
+      },
+      "battery": {
+        "capacity": "đang cập nhật!",
+        "chargingPort": "USB Type-C",
+        "chargingTech": "đang cập nhật!"
+      },
+      "features": {
+        "sensors": "đang cập nhật!",
+        "security": "đang cập nhật!",
+        "waterDust": "đang cập nhật!",
+        "audio": "đang cập nhật!",
+        "special": "đang cập nhật!"
+      },
+      "connectivity": {
+        "network": "4G LTE",
+        "sim": "đang cập nhật!",
+        "wifi": "đang cập nhật!",
+        "bluetooth": "đang cập nhật!",
+        "gps": "đang cập nhật!",
+        "other": "đang cập nhật!"
+      },
+      "design": {
+        "dimensions": "đang cập nhật!",
+        "weight": "đang cập nhật!",
+        "materials": "146 x 72 x 7,3 mm",
+        "releaseDate": "2018",
+        "variantNote": "Bản Nhật / Likenew"
+      }
+    },
+    "colors": [
+      {
+        "name": "Đen",
+        "hex": "#18181B"
+      },
+      {
+        "name": "Xanh lá",
+        "hex": "#3F6212"
+      }
+    ],
+    "rating": null,
+    "sold": "",
+    "priceSource": "Tổng hợp",
+    "variantType": "cn_domestic",
+    "variantLabel": "Bản Nhật / Likenew",
+    "releaseYear": 2018,
+    "releaseDate": "2018",
+    "isNew2026": false,
+    "hidden": false,
+    "is_legacy": false,
+    "specsSource": [
+      "https://viostore.vn/sony-xperia-xz3/"
+    ],
+    "specsUpdatedAt": "2026-12-26",
+    "canonicalKey": "sony-sony-xperia-xz3-vs",
+    "canonicalSource": "VioStore"
+  },
+  {
+    "id": "sony-xperia-xz2-compact",
+    "name": "Sony Xperia XZ2 Compact",
+    "brand": "Sony",
+    "series": "Xperia XZ / Z / Khác",
+    "badge": "Đời cổ",
+    "image": "assets/images/phones/sony/sony-xperia-xz2-compact.webp",
+    "highlights": [
+      "5 inch",
+      "Snapdragon 845 • Pin 2870 mAh"
+    ],
+    "variants": [
+      {
+        "storage": "4/64 GB",
+        "price": 1490000,
+        "oldPrice": null,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "config": {
+        "os": "Android 9",
+        "chipset": "Snapdragon 845",
+        "cpu": "đang cập nhật!",
+        "gpu": "đang cập nhật!",
+        "ram": "4 GB",
+        "storage": "4GB | 64GB",
+        "availableStorage": "đang cập nhật!",
+        "externalMemory": "đang cập nhật!"
+      },
+      "cameraDisplay": {
+        "screenSize": "5 inch",
+        "displayTech": "Full HD+",
+        "resolution": "đang cập nhật!",
+        "glassProtection": "đang cập nhật!",
+        "rearCamera": "19 MP chính, f/2.0\nĐèn flash LED",
+        "rearVideo": "đang cập nhật!",
+        "frontCamera": "5 MP, f/2.2",
+        "frontVideo": "đang cập nhật!"
+      },
+      "battery": {
+        "capacity": "2870 mAh",
+        "chargingPort": "USB Type-C",
+        "chargingTech": "đang cập nhật!"
+      },
+      "features": {
+        "sensors": "đang cập nhật!",
+        "security": "đang cập nhật!",
+        "waterDust": "đang cập nhật!",
+        "audio": "đang cập nhật!",
+        "special": "đang cập nhật!"
+      },
+      "connectivity": {
+        "network": "4G LTE",
+        "sim": "đang cập nhật!",
+        "wifi": "đang cập nhật!",
+        "bluetooth": "đang cập nhật!",
+        "gps": "đang cập nhật!",
+        "other": "đang cập nhật!"
+      },
+      "design": {
+        "dimensions": "đang cập nhật!",
+        "weight": "đang cập nhật!",
+        "materials": "đang cập nhật!",
+        "releaseDate": "2018",
+        "variantNote": "Bản Nhật / Quốc tế"
+      }
+    },
+    "colors": [
+      {
+        "name": "Xanh lá",
+        "hex": "#3F6212"
+      },
+      {
+        "name": "Hồng",
+        "hex": "#EC4899"
+      },
+      {
+        "name": "Bạc",
+        "hex": "#E2E8F0"
+      },
+      {
+        "name": "Đen",
+        "hex": "#18181B"
+      }
+    ],
+    "rating": null,
+    "sold": "",
+    "priceSource": "Tổng hợp",
+    "variantType": "cn_domestic",
+    "variantLabel": "Bản Nhật / Quốc tế",
+    "releaseYear": 2018,
+    "releaseDate": "2018",
+    "isNew2026": false,
+    "hidden": false,
+    "is_legacy": false,
+    "specsSource": [
+      "https://viostore.vn/sony-xperia-xz2-compact-64gb/"
+    ],
+    "specsUpdatedAt": "2026-12-26",
+    "canonicalKey": "sony-sony-xperia-xz2-compact-vs",
+    "canonicalSource": "VioStore"
+  },
+  {
+    "id": "sony-xperia-xz2",
+    "name": "Sony Xperia XZ2",
+    "brand": "Sony",
+    "series": "Xperia XZ / Z / Khác",
+    "badge": "Đời cổ",
+    "image": "assets/images/phones/sony/sony-xperia-xz2.webp",
+    "highlights": [
+      "5.7 inch",
+      "Snapdragon 845 • Pin 3180 mAh"
+    ],
+    "variants": [
+      {
+        "storage": "4/64 GB",
+        "price": 2290000,
+        "oldPrice": null,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "config": {
+        "os": "Android 9",
+        "chipset": "Snapdragon 845",
+        "cpu": "đang cập nhật!",
+        "gpu": "đang cập nhật!",
+        "ram": "4 GB",
+        "storage": "4GB | 64GB",
+        "availableStorage": "đang cập nhật!",
+        "externalMemory": "đang cập nhật!"
+      },
+      "cameraDisplay": {
+        "screenSize": "5,7 inch",
+        "displayTech": "Full HD+",
+        "resolution": "đang cập nhật!",
+        "glassProtection": "đang cập nhật!",
+        "rearCamera": "19 MP",
+        "rearVideo": "đang cập nhật!",
+        "frontCamera": "5 MP",
+        "frontVideo": "đang cập nhật!"
+      },
+      "battery": {
+        "capacity": "3180 mAh",
+        "chargingPort": "USB Type-C",
+        "chargingTech": "đang cập nhật!"
+      },
+      "features": {
+        "sensors": "đang cập nhật!",
+        "security": "đang cập nhật!",
+        "waterDust": "đang cập nhật!",
+        "audio": "đang cập nhật!",
+        "special": "đang cập nhật!"
+      },
+      "connectivity": {
+        "network": "4G LTE",
+        "sim": "đang cập nhật!",
+        "wifi": "đang cập nhật!",
+        "bluetooth": "đang cập nhật!",
+        "gps": "đang cập nhật!",
+        "other": "đang cập nhật!"
+      },
+      "design": {
+        "dimensions": "đang cập nhật!",
+        "weight": "đang cập nhật!",
+        "materials": "146 x 72 x 7,3 mm",
+        "releaseDate": "2018",
+        "variantNote": "Quốc tế / 2 SIM"
+      }
+    },
+    "colors": [
+      {
+        "name": "Bạc",
+        "hex": "#E2E8F0"
+      },
+      {
+        "name": "Đen",
+        "hex": "#18181B"
+      },
+      {
+        "name": "Hồng",
+        "hex": "#EC4899"
+      }
+    ],
+    "rating": null,
+    "sold": "",
+    "priceSource": "Tổng hợp",
+    "variantType": "cn_domestic",
+    "variantLabel": "Quốc tế / 2 SIM",
+    "releaseYear": 2018,
+    "releaseDate": "2018",
+    "isNew2026": false,
+    "hidden": false,
+    "is_legacy": false,
+    "specsSource": [
+      "https://viostore.vn/sony-xperia-xz2-quoc-te-2-sim/",
+      "https://viostore.vn/sony-xperia-xz2/"
+    ],
+    "specsUpdatedAt": "2026-12-26",
+    "canonicalKey": "sony-sony-xperia-xz2-vs",
+    "canonicalSource": "VioStore"
+  },
+  {
+    "id": "sony-xperia-xz1-compact",
+    "name": "Sony Xperia XZ1 Compact",
+    "brand": "Sony",
+    "series": "Xperia XZ / Z / Khác",
+    "badge": "Đời cổ",
+    "image": "assets/images/phones/sony/sony-xperia-xz1-compact.webp",
+    "highlights": [
+      "4.6 inch IPS LCD",
+      "Snapdragon 835 • Pin 2700 mAh"
+    ],
+    "variants": [
+      {
+        "storage": "4/32 GB",
+        "price": 1390000,
+        "oldPrice": null,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "config": {
+        "os": "Android 10",
+        "chipset": "Snapdragon 835",
+        "cpu": "đang cập nhật!",
+        "gpu": "Adreno 540",
+        "ram": "4 GB",
+        "storage": "4GB | 32GB",
+        "availableStorage": "đang cập nhật!",
+        "externalMemory": "đang cập nhật!"
+      },
+      "cameraDisplay": {
+        "screenSize": "4,6 inch",
+        "displayTech": "IPS LCD, HD",
+        "resolution": "đang cập nhật!",
+        "glassProtection": "đang cập nhật!",
+        "rearCamera": "đang cập nhật!",
+        "rearVideo": "đang cập nhật!",
+        "frontCamera": "8 MP",
+        "frontVideo": "đang cập nhật!"
+      },
+      "battery": {
+        "capacity": "2700 mAh",
+        "chargingPort": "USB Type-C",
+        "chargingTech": "đang cập nhật!"
+      },
+      "features": {
+        "sensors": "đang cập nhật!",
+        "security": "đang cập nhật!",
+        "waterDust": "đang cập nhật!",
+        "audio": "đang cập nhật!",
+        "special": "đang cập nhật!"
+      },
+      "connectivity": {
+        "network": "4G LTE",
+        "sim": "1 Nano-SIM, hỗ trợ 4G",
+        "wifi": "đang cập nhật!",
+        "bluetooth": "đang cập nhật!",
+        "gps": "đang cập nhật!",
+        "other": "đang cập nhật!"
+      },
+      "design": {
+        "dimensions": "đang cập nhật!",
+        "weight": "đang cập nhật!",
+        "materials": "đang cập nhật!",
+        "releaseDate": "2017",
+        "variantNote": "Bản Nhật / Likenew"
+      }
+    },
+    "colors": [
+      {
+        "name": "Đen",
+        "hex": "#18181B"
+      },
+      {
+        "name": "Xanh dương",
+        "hex": "#2563EB"
+      },
+      {
+        "name": "Hồng",
+        "hex": "#EC4899"
+      }
+    ],
+    "rating": null,
+    "sold": "",
+    "priceSource": "Tổng hợp",
+    "variantType": "cn_domestic",
+    "variantLabel": "Bản Nhật / Likenew",
+    "releaseYear": 2017,
+    "releaseDate": "2017",
+    "isNew2026": false,
+    "hidden": false,
+    "is_legacy": false,
+    "specsSource": [
+      "https://viostore.vn/sony-xperia-xz1-compact-32gb/"
+    ],
+    "specsUpdatedAt": "2026-12-26",
+    "canonicalKey": "sony-sony-xperia-xz1-compact-vs",
+    "canonicalSource": "VioStore"
+  },
+  {
+    "id": "sony-xperia-xz1",
+    "name": "Sony Xperia XZ1",
+    "brand": "Sony",
+    "series": "Xperia XZ / Z / Khác",
+    "badge": "Đời cổ",
+    "image": "assets/images/phones/sony/sony-xperia-xz1.webp",
+    "highlights": [
+      "5.2 inch",
+      "Snapdragon 835 • Pin 2700 mAh"
+    ],
+    "variants": [
+      {
+        "storage": "4/64 GB",
+        "price": 1790000,
+        "oldPrice": null,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "config": {
+        "os": "Android 8",
+        "chipset": "Snapdragon 835",
+        "cpu": "đang cập nhật!",
+        "gpu": "Adreno 540",
+        "ram": "4 GB",
+        "storage": "4GB | 64GB",
+        "availableStorage": "đang cập nhật!",
+        "externalMemory": "đang cập nhật!"
+      },
+      "cameraDisplay": {
+        "screenSize": "5,2 inch",
+        "displayTech": "Full HD",
+        "resolution": "1080 x 1920 pixel",
+        "glassProtection": "đang cập nhật!",
+        "rearCamera": "19 MP",
+        "rearVideo": "đang cập nhật!",
+        "frontCamera": "13 MP",
+        "frontVideo": "đang cập nhật!"
+      },
+      "battery": {
+        "capacity": "2700 mAh",
+        "chargingPort": "USB Type-C",
+        "chargingTech": "đang cập nhật!"
+      },
+      "features": {
+        "sensors": "đang cập nhật!",
+        "security": "đang cập nhật!",
+        "waterDust": "đang cập nhật!",
+        "audio": "đang cập nhật!",
+        "special": "đang cập nhật!"
+      },
+      "connectivity": {
+        "network": "4G LTE",
+        "sim": "2 Nano-SIM",
+        "wifi": "đang cập nhật!",
+        "bluetooth": "đang cập nhật!",
+        "gps": "đang cập nhật!",
+        "other": "đang cập nhật!"
+      },
+      "design": {
+        "dimensions": "đang cập nhật!",
+        "weight": "đang cập nhật!",
+        "materials": "146 x 72 x 7,3 mm",
+        "releaseDate": "2017",
+        "variantNote": "Quốc tế / 2 SIM"
+      }
+    },
+    "colors": [
+      {
+        "name": "Đen",
+        "hex": "#18181B"
+      },
+      {
+        "name": "Hồng",
+        "hex": "#EC4899"
+      },
+      {
+        "name": "Đỏ",
+        "hex": "#991B1B"
+      },
+      {
+        "name": "Xanh dương",
+        "hex": "#2563EB"
+      }
+    ],
+    "rating": null,
+    "sold": "",
+    "priceSource": "Tổng hợp",
+    "variantType": "cn_domestic",
+    "variantLabel": "Quốc tế / 2 SIM",
+    "releaseYear": 2017,
+    "releaseDate": "2017",
+    "isNew2026": false,
+    "hidden": false,
+    "is_legacy": false,
+    "specsSource": [
+      "https://viostore.vn/sony-xperia-xz1-new-100-nobox/",
+      "https://viostore.vn/sony-xperia-xz1-quoc-te-2-sim/",
+      "https://viostore.vn/sony-xperia-xz1/"
+    ],
+    "specsUpdatedAt": "2026-12-26",
+    "canonicalKey": "sony-sony-xperia-xz1-vs",
+    "canonicalSource": "VioStore"
+  },
+  {
+    "id": "sony-xperia-xz",
+    "name": "Sony Xperia XZ",
+    "brand": "Sony",
+    "series": "Xperia XZ / Z / Khác",
+    "badge": "Đời cổ",
+    "image": "assets/images/phones/sony/sony-xperia-xz.webp",
+    "highlights": [
+      "5.2 inch",
+      "Snapdragon 820"
+    ],
+    "variants": [
+      {
+        "storage": "3/32 GB",
+        "price": 1990000,
+        "oldPrice": null,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "config": {
+        "os": "Android 7",
+        "chipset": "Snapdragon 820",
+        "cpu": "đang cập nhật!",
+        "gpu": "đang cập nhật!",
+        "ram": "3 GB",
+        "storage": "3GB | 32GB",
+        "availableStorage": "đang cập nhật!",
+        "externalMemory": "đang cập nhật!"
+      },
+      "cameraDisplay": {
+        "screenSize": "5,2 inch",
+        "displayTech": "đang cập nhật!",
+        "resolution": "1080 x 1920 pixel",
+        "glassProtection": "đang cập nhật!",
+        "rearCamera": "23 MP",
+        "rearVideo": "đang cập nhật!",
+        "frontCamera": "13 MP",
+        "frontVideo": "đang cập nhật!"
+      },
+      "battery": {
+        "capacity": "đang cập nhật!",
+        "chargingPort": "USB Type-C",
+        "chargingTech": "đang cập nhật!"
+      },
+      "features": {
+        "sensors": "đang cập nhật!",
+        "security": "đang cập nhật!",
+        "waterDust": "đang cập nhật!",
+        "audio": "đang cập nhật!",
+        "special": "đang cập nhật!"
+      },
+      "connectivity": {
+        "network": "4G LTE",
+        "sim": "đang cập nhật!",
+        "wifi": "đang cập nhật!",
+        "bluetooth": "đang cập nhật!",
+        "gps": "đang cập nhật!",
+        "other": "đang cập nhật!"
+      },
+      "design": {
+        "dimensions": "đang cập nhật!",
+        "weight": "đang cập nhật!",
+        "materials": "đang cập nhật!",
+        "releaseDate": "2016",
+        "variantNote": "Quốc tế / 2 SIM"
+      }
+    },
+    "colors": [
+      {
+        "name": "Bạc",
+        "hex": "#E2E8F0"
+      },
+      {
+        "name": "Xanh dương",
+        "hex": "#2563EB"
+      }
+    ],
+    "rating": null,
+    "sold": "",
+    "priceSource": "Tổng hợp",
+    "variantType": "cn_domestic",
+    "variantLabel": "Quốc tế / 2 SIM",
+    "releaseYear": 2016,
+    "releaseDate": "2016",
+    "isNew2026": false,
+    "hidden": false,
+    "is_legacy": false,
+    "specsSource": [
+      "https://viostore.vn/sony-xperia-xz-2-sim/"
+    ],
+    "specsUpdatedAt": "2026-12-26",
+    "canonicalKey": "sony-sony-xperia-xz-vs",
+    "canonicalSource": "VioStore"
+  },
+  {
+    "id": "sony-xperia-z5-premium",
+    "name": "Sony Xperia Z5 Premium",
+    "brand": "Sony",
+    "series": "Xperia XZ / Z / Khác",
+    "badge": "Đời cổ",
+    "image": "assets/images/phones/sony/sony-xperia-z5-premium.webp",
+    "highlights": [
+      "5.5 inch",
+      "Snapdragon 810 • Pin 3430 mAh"
+    ],
+    "variants": [
+      {
+        "storage": "3/32 GB",
+        "price": 3690000,
+        "oldPrice": null,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "config": {
+        "os": "Android 7",
+        "chipset": "Snapdragon 810",
+        "cpu": "8 nhân (4x1.5 GHz + 4x2 GHz)",
+        "gpu": "Adreno 430",
+        "ram": "3 GB",
+        "storage": "3GB | 32GB",
+        "availableStorage": "đang cập nhật!",
+        "externalMemory": "đang cập nhật!"
+      },
+      "cameraDisplay": {
+        "screenSize": "5,5 inch",
+        "displayTech": "4K",
+        "resolution": "đang cập nhật!",
+        "glassProtection": "đang cập nhật!",
+        "rearCamera": "23 MP",
+        "rearVideo": "đang cập nhật!",
+        "frontCamera": "5 MP",
+        "frontVideo": "đang cập nhật!"
+      },
+      "battery": {
+        "capacity": "3430 mAh",
+        "chargingPort": "MicroUSB 2.0",
+        "chargingTech": "đang cập nhật!"
+      },
+      "features": {
+        "sensors": "đang cập nhật!",
+        "security": "đang cập nhật!",
+        "waterDust": "đang cập nhật!",
+        "audio": "đang cập nhật!",
+        "special": "đang cập nhật!"
+      },
+      "connectivity": {
+        "network": "4G LTE",
+        "sim": "đang cập nhật!",
+        "wifi": "đang cập nhật!",
+        "bluetooth": "đang cập nhật!",
+        "gps": "đang cập nhật!",
+        "other": "đang cập nhật!"
+      },
+      "design": {
+        "dimensions": "đang cập nhật!",
+        "weight": "đang cập nhật!",
+        "materials": "146 x 72 x 7,3 mm",
+        "releaseDate": "2015",
+        "variantNote": "Quốc tế / 2 SIM"
+      }
+    },
+    "colors": [
+      {
+        "name": "Bạc",
+        "hex": "#E2E8F0"
+      },
+      {
+        "name": "Vàng",
+        "hex": "#D4AF37"
+      },
+      {
+        "name": "Đen",
+        "hex": "#18181B"
+      }
+    ],
+    "rating": null,
+    "sold": "",
+    "priceSource": "Tổng hợp",
+    "variantType": "cn_domestic",
+    "variantLabel": "Quốc tế / 2 SIM",
+    "releaseYear": 2015,
+    "releaseDate": "2015",
+    "isNew2026": false,
+    "hidden": false,
+    "is_legacy": false,
+    "specsSource": [
+      "https://viostore.vn/sony-xperia-z5-premium-quoc-te-2-sim/"
+    ],
+    "specsUpdatedAt": "2026-12-26",
+    "canonicalKey": "sony-sony-xperia-z5-premium-vs",
+    "canonicalSource": "VioStore"
+  },
+  {
+    "id": "sony-xperia-xa-ultra",
+    "name": "Sony Xperia XA Ultra",
+    "brand": "Sony",
+    "series": "Xperia XZ / Z / Khác",
+    "badge": "Đời cổ",
+    "image": "assets/images/phones/sony/sony-xperia-xa-ultra.webp",
+    "highlights": [
+      "6 inch",
+      "Helio P10"
+    ],
+    "variants": [
+      {
+        "storage": "3/32 GB",
+        "price": 1990000,
+        "oldPrice": null,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "config": {
+        "os": "Android 5.1",
+        "chipset": "Helio P10",
+        "cpu": "8 nhân (4x1.5 GHz + 4x2 GHz)",
+        "gpu": "Adreno 430",
+        "ram": "3 GB",
+        "storage": "3GB | 32GB",
+        "availableStorage": "đang cập nhật!",
+        "externalMemory": "đang cập nhật!"
+      },
+      "cameraDisplay": {
+        "screenSize": "6 inch",
+        "displayTech": "đang cập nhật!",
+        "resolution": "1080 x 1920 pixel",
+        "glassProtection": "đang cập nhật!",
+        "rearCamera": "23 MP",
+        "rearVideo": "đang cập nhật!",
+        "frontCamera": "5 MP",
+        "frontVideo": "đang cập nhật!"
+      },
+      "battery": {
+        "capacity": "đang cập nhật!",
+        "chargingPort": "MicroUSB 2.0",
+        "chargingTech": "đang cập nhật!"
+      },
+      "features": {
+        "sensors": "đang cập nhật!",
+        "security": "đang cập nhật!",
+        "waterDust": "đang cập nhật!",
+        "audio": "đang cập nhật!",
+        "special": "đang cập nhật!"
+      },
+      "connectivity": {
+        "network": "4G LTE",
+        "sim": "đang cập nhật!",
+        "wifi": "đang cập nhật!",
+        "bluetooth": "đang cập nhật!",
+        "gps": "đang cập nhật!",
+        "other": "đang cập nhật!"
+      },
+      "design": {
+        "dimensions": "đang cập nhật!",
+        "weight": "đang cập nhật!",
+        "materials": "146 x 72 x 7,3 mm",
+        "releaseDate": "2016",
+        "variantNote": "Quốc tế / 2 SIM"
+      }
+    },
+    "colors": [
+      {
+        "name": "Trắng",
+        "hex": "#E2E8F0"
+      },
+      {
+        "name": "Vàng chanh",
+        "hex": "#D4AF37"
+      },
+      {
+        "name": "Đen",
+        "hex": "#18181B"
+      }
+    ],
+    "rating": null,
+    "sold": "",
+    "priceSource": "Tổng hợp",
+    "variantType": "cn_domestic",
+    "variantLabel": "Quốc tế / 2 SIM",
+    "releaseYear": 2016,
+    "releaseDate": "2016",
+    "isNew2026": false,
+    "hidden": false,
+    "is_legacy": false,
+    "specsSource": [
+      "https://viostore.vn/sony-xperia-xa-ultra-2-sim-quoc-te/"
+    ],
+    "specsUpdatedAt": "2026-12-26",
+    "canonicalKey": "sony-sony-xperia-xa-ultra-vs",
+    "canonicalSource": "VioStore"
+  },
+  {
+    "id": "sony-xperia-zr",
+    "name": "Sony Xperia ZR",
+    "brand": "Sony",
+    "series": "Xperia XZ / Z / Khác",
+    "badge": "Đời cổ",
+    "image": "assets/images/phones/sony/sony-xperia-zr.webp",
+    "highlights": [
+      "4.55 inch",
+      "Pin 2300 mAh"
+    ],
+    "variants": [
+      {
+        "storage": "2/32 GB",
+        "price": 1490000,
+        "oldPrice": null,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "config": {
+        "os": "Android 4.4",
+        "chipset": "đang cập nhật!",
+        "cpu": "đang cập nhật!",
+        "gpu": "đang cập nhật!",
+        "ram": "2 GB",
+        "storage": "2GB | 32GB\nThẻ nhớ MicroSD tối đa 32GB",
+        "availableStorage": "đang cập nhật!",
+        "externalMemory": "đang cập nhật!"
+      },
+      "cameraDisplay": {
+        "screenSize": "4,55 inch",
+        "displayTech": "TFT, HD",
+        "resolution": "đang cập nhật!",
+        "glassProtection": "đang cập nhật!",
+        "rearCamera": "13 MP",
+        "rearVideo": "đang cập nhật!",
+        "frontCamera": "2,2 MP",
+        "frontVideo": "đang cập nhật!"
+      },
+      "battery": {
+        "capacity": "2300 mAh",
+        "chargingPort": "MicroUSB 2.0",
+        "chargingTech": "đang cập nhật!"
+      },
+      "features": {
+        "sensors": "đang cập nhật!",
+        "security": "đang cập nhật!",
+        "waterDust": "đang cập nhật!",
+        "audio": "đang cập nhật!",
+        "special": "đang cập nhật!"
+      },
+      "connectivity": {
+        "network": "4G LTE",
+        "sim": "1 Micro-SIM, hỗ trợ 4G",
+        "wifi": "đang cập nhật!",
+        "bluetooth": "đang cập nhật!",
+        "gps": "đang cập nhật!",
+        "other": "đang cập nhật!"
+      },
+      "design": {
+        "dimensions": "đang cập nhật!",
+        "weight": "đang cập nhật!",
+        "materials": "Nguyên khối",
+        "releaseDate": "2013",
+        "variantNote": "Docomo / Likenew"
+      }
+    },
+    "colors": [
+      {
+        "name": "Đen",
+        "hex": "#18181B"
+      },
+      {
+        "name": "Hồng",
+        "hex": "#EC4899"
+      },
+      {
+        "name": "Trắng",
+        "hex": "#E2E8F0"
+      }
+    ],
+    "rating": null,
+    "sold": "",
+    "priceSource": "Tổng hợp",
+    "variantType": "cn_domestic",
+    "variantLabel": "Docomo / Likenew",
+    "releaseYear": 2013,
+    "releaseDate": "2013",
+    "isNew2026": false,
+    "hidden": false,
+    "is_legacy": false,
+    "specsSource": [
+      "https://viostore.vn/sony-xperia-zr-docomo/"
+    ],
+    "specsUpdatedAt": "2026-12-26",
+    "canonicalKey": "sony-sony-xperia-zr-vs",
+    "canonicalSource": "VioStore"
+  },
+  {
+    "id": "sony-xperia-zl2-z2a",
+    "name": "Sony Xperia ZL2 (Z2a)",
+    "brand": "Sony",
+    "series": "Xperia XZ / Z / Khác",
+    "badge": "Đời cổ",
+    "image": "assets/images/phones/sony/sony-xperia-zl2-z2a.jpg",
+    "highlights": [
+      "5 inch IPS LCD",
+      "Snapdragon 801 • Pin 3000 mAh"
+    ],
+    "variants": [
+      {
+        "storage": "3/32 GB",
+        "price": 2390000,
+        "oldPrice": null,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "config": {
+        "os": "Android 4.4",
+        "chipset": "Snapdragon 801",
+        "cpu": "4 nhân 32-bit, 2.5 GHz",
+        "gpu": "đang cập nhật!",
+        "ram": "3 GB",
+        "storage": "3GB | 32GB\nThẻ nhớ MicroSD tối đa 128GB",
+        "availableStorage": "đang cập nhật!",
+        "externalMemory": "đang cập nhật!"
+      },
+      "cameraDisplay": {
+        "screenSize": "5 inch",
+        "displayTech": "IPS LCD, Full HD",
+        "resolution": "đang cập nhật!",
+        "glassProtection": "đang cập nhật!",
+        "rearCamera": "20,7 MP chính",
+        "rearVideo": "đang cập nhật!",
+        "frontCamera": "0,3 MP",
+        "frontVideo": "đang cập nhật!"
+      },
+      "battery": {
+        "capacity": "3000 mAh",
+        "chargingPort": "MicroUSB 2.0",
+        "chargingTech": "đang cập nhật!"
+      },
+      "features": {
+        "sensors": "đang cập nhật!",
+        "security": "đang cập nhật!",
+        "waterDust": "đang cập nhật!",
+        "audio": "đang cập nhật!",
+        "special": "đang cập nhật!"
+      },
+      "connectivity": {
+        "network": "4G LTE",
+        "sim": "1 Nano-SIM, hỗ trợ 4G",
+        "wifi": "đang cập nhật!",
+        "bluetooth": "đang cập nhật!",
+        "gps": "đang cập nhật!",
+        "other": "đang cập nhật!"
+      },
+      "design": {
+        "dimensions": "đang cập nhật!",
+        "weight": "đang cập nhật!",
+        "materials": "Nguyên khối",
+        "releaseDate": "2014",
+        "variantNote": "Bản Nhật / Likenew"
+      }
+    },
+    "colors": [
+      {
+        "name": "Trắng",
+        "hex": "#E2E8F0"
+      },
+      {
+        "name": "Đen",
+        "hex": "#18181B"
+      }
+    ],
+    "rating": null,
+    "sold": "",
+    "priceSource": "Tổng hợp",
+    "variantType": "cn_domestic",
+    "variantLabel": "Bản Nhật / Likenew",
+    "releaseYear": 2014,
+    "releaseDate": "2014",
+    "isNew2026": false,
+    "hidden": false,
+    "is_legacy": false,
+    "specsSource": [
+      "https://viostore.vn/sony-xperia-zl2-z2a-moi-likenew/"
+    ],
+    "specsUpdatedAt": "2026-12-26",
+    "canonicalKey": "sony-sony-xperia-zl2-z2a-vs",
+    "canonicalSource": "VioStore"
   }
 ]
