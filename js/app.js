@@ -11,6 +11,7 @@ let selectedXiaomiSeries = "all";
 let selectedOppoSeries = "all";
 let selectedVivoSeries = "all";
 let selectedHuaweiSeries = "all";
+let selectedSonySeries = "all";
 let selectedGoogleSeries = "all";
 let selectedOnePlusSeries = "all";
 let selectedHonorSeries = "all";
@@ -5502,6 +5503,7 @@ function resetAllSeriesFilters() {
   selectedHonorSeries = "all";
   selectedRealmeSeries = "all";
   selectedHuaweiSeries = "all";
+  selectedSonySeries = "all";
 }
 
 function renderMobileDrawerBrands() {
@@ -7210,7 +7212,9 @@ function renderBrandButtons() {
       const shownCount =
         normSelected === "Huawei" && selectedHuaweiSeries !== "all"
           ? allProducts.filter((p) => normalizeBrand(p.brand) === "Huawei" && matchesHuaweiSeries(p, selectedHuaweiSeries)).length
-          : activeBrandItem
+          : normSelected === "Sony" && selectedSonySeries !== "all"
+            ? allProducts.filter((p) => normalizeBrand(p.brand) === "Sony" && matchesSonySeries(p, selectedSonySeries)).length
+            : activeBrandItem
             ? activeBrandItem.count
             : allProducts.filter((p) => normalizeBrand(p.brand) === normSelected).length;
       statusEl.innerHTML = `
@@ -7265,6 +7269,7 @@ function renderBrandButtons() {
   renderHonorSeriesButtons();
   renderRealmeSeriesButtons();
   renderHuaweiSeriesButtons();
+  renderSonySeriesButtons();
 
   // Tự cuộn ngang tới hãng đang chọn trên mobile (không kéo cuộn dọc trang)
   if (window.matchMedia && window.matchMedia("(max-width: 767px)").matches) {
@@ -7559,6 +7564,87 @@ function renderHuaweiSeriesButtons() {
   container.querySelectorAll("[data-huawei-series]").forEach((button) => {
     button.addEventListener("click", () => {
       selectedHuaweiSeries = button.dataset.huaweiSeries || "all";
+      renderBrandButtons();
+      renderProducts();
+      if (isBrandPageMode()) renderBrandPageHeader();
+    });
+  });
+}
+
+function matchesSonySeries(product, seriesKey) {
+  if (!seriesKey || seriesKey === "all") return true;
+  const s = String(product?.series || "").trim();
+  const n = String(product?.name || "").trim();
+  if (seriesKey === "Xperia 1") {
+    return s === "Xperia 1" || /xperia\s+1(\b|\s+(ii|iii|iv|v|vi|vii|viii|ix))/i.test(n);
+  }
+  if (seriesKey === "Xperia 5") {
+    return s === "Xperia 5" || /xperia\s+5(\b|\s+(ii|iii|iv|v|vi))/i.test(n);
+  }
+  if (seriesKey === "Xperia 10") {
+    return s === "Xperia 10" || /xperia\s+10(\b|\s+(ii|iii|iv|v|vi|vii|viii))/i.test(n);
+  }
+  if (seriesKey === "Xperia PRO") {
+    return s === "Xperia PRO" || /xperia\s+pro/i.test(n);
+  }
+  if (seriesKey === "Xperia XZ / Z / Khác") {
+    return s === "Xperia XZ / Z / Khác" || (!/xperia\s+(1|5|10|pro)\b/i.test(n));
+  }
+  return s === seriesKey;
+}
+
+function renderSonySeriesButtons() {
+  const productGrid = document.getElementById("product-grid");
+  let container = document.getElementById("sony-series-filters");
+
+  if (normalizeBrand(selectedBrand) !== "Sony") {
+    container?.remove();
+    return;
+  }
+
+  if (!productGrid) return;
+
+  if (!container) {
+    container = document.createElement("div");
+    container.id = "sony-series-filters";
+    container.setAttribute("role", "group");
+  }
+  container.className = "flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0";
+  container.setAttribute("aria-label", "Lọc theo dòng Sony");
+
+  const sonyProducts = allProducts.filter((p) => normalizeBrand(p.brand) === "Sony");
+  const allOptions = [
+    { value: "all", label: "Tất cả" },
+    { value: "Xperia 1", label: "Xperia 1" },
+    { value: "Xperia 5", label: "Xperia 5" },
+    { value: "Xperia 10", label: "Xperia 10" },
+    { value: "Xperia PRO", label: "Xperia PRO" },
+    { value: "Xperia XZ / Z / Khác", label: "Xperia XZ / Z / Khác" },
+  ];
+  // Tự động ẩn mọi nút phân khúc con có 0 sản phẩm
+  const seriesOptions = allOptions.filter(({ value }) =>
+    value === "all" ? sonyProducts.length > 0 : sonyProducts.some((p) => matchesSonySeries(p, value))
+  );
+  if (selectedSonySeries !== "all" && !seriesOptions.some((o) => o.value === selectedSonySeries)) {
+    selectedSonySeries = "all";
+  }
+
+  const baseClasses =
+    "inline-flex min-h-8 shrink-0 whitespace-nowrap items-center justify-center rounded-full border px-3 py-1 text-xs font-semibold transition-colors";
+  const activeClasses = "border-blue-600 bg-blue-600 text-white shadow-sm";
+  const inactiveClasses = "border-slate-200 bg-white/70 text-slate-700 hover:border-blue-300 hover:bg-blue-50 ";
+
+  container.innerHTML = seriesOptions
+    .map(({ value, label }) => {
+      const isActive = selectedSonySeries === value;
+      return `<button type="button" data-sony-series="${escapeHtml(value)}" aria-pressed="${isActive}" class="${baseClasses} ${isActive ? activeClasses : inactiveClasses}">${escapeHtml(label)}</button>`;
+    })
+    .join("");
+
+  insertSeriesContainer(container, productGrid);
+  container.querySelectorAll("[data-sony-series]").forEach((button) => {
+    button.addEventListener("click", () => {
+      selectedSonySeries = button.dataset.sonySeries || "all";
       renderBrandButtons();
       renderProducts();
       if (isBrandPageMode()) renderBrandPageHeader();
@@ -7923,6 +8009,13 @@ function getFilteredProducts() {
   }
 
   if (
+    normalizeBrand(selectedBrand) === "Sony" &&
+    selectedSonySeries !== "all"
+  ) {
+    list = list.filter((p) => matchesSonySeries(p, selectedSonySeries));
+  }
+
+  if (
     normalizeBrand(selectedBrand) === "Google" &&
     selectedGoogleSeries !== "all"
   ) {
@@ -8008,7 +8101,7 @@ function renderProductCardHtml(product, index) {
     typeof product.rating === "number" &&
     Number.isFinite(product.rating) &&
     product.rating > 0;
-  const priceSourceText = product.priceSource ? String(product.priceSource).trim() : "";
+  const priceSourceText = "Tổng hợp";
 
   return `
     <article
@@ -8879,9 +8972,7 @@ window.openDetailModal = function (
   const discountHtml = currentVariant.discount
     ? `<span class="tw-pd-discount-badge">${escapeHtml(currentVariant.discount)}</span>`
     : "";
-  const sourceLine = product.priceSource
-    ? `Nguồn giá: ${escapeHtml(product.priceSource)} • ${escapeHtml(t("modal.priceNote"))}`
-    : escapeHtml(t("modal.priceNote"));
+  const sourceLine = `Nguồn giá: Tổng hợp • ${escapeHtml(t("modal.priceNote"))}`;
 
   const statsHtml = hasVerifiedRating
     ? `<span class="tw-pd-rating"><span class="tw-pd-rating-star" aria-hidden="true">★</span>${escapeHtml(String(product.rating))}</span>${product.sold ? `<span class="tw-pd-stats-dot" aria-hidden="true">•</span><span class="tw-pd-stats-muted">Đã bán ${escapeHtml(String(product.sold))}</span>` : ""}`
@@ -9914,7 +10005,10 @@ async function initApp() {
     // Giữ lại sản phẩm thuộc 12 hãng đang bật (bao gồm Sony, ẩn legacy Huawei)
     allProducts = Array.isArray(rawProducts)
       ? rawProducts.filter((p) =>
-          ALLOWED_BRANDS.includes(normalizeBrand(p.brand)),
+          ALLOWED_BRANDS.includes(normalizeBrand(p.brand)) &&
+          p.hidden !== true &&
+          p.is_legacy !== true &&
+          p.is_published !== false,
         )
       : [];
 

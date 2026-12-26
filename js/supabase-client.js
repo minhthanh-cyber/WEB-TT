@@ -114,7 +114,7 @@
       colors: Array.isArray(row.colors) ? row.colors : [],
       rating: row.rating !== null && row.rating !== undefined ? Number(row.rating) : undefined,
       sold: row.sold || undefined,
-      priceSource: row.price_source || undefined,
+      priceSource: "Tổng hợp",
       variantType: row.variant_type || undefined,
       variantLabel: row.variant_label || undefined,
       releaseDate: row.release_date || undefined,

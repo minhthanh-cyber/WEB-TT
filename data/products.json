@@ -90,7 +90,7 @@
     "isNew2026": true,
     "variantType": "official_vn",
     "variantLabel": "Chính hãng",
-    "priceSource": "FPT Shop"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "iphone-18-pro-max",
@@ -206,7 +206,7 @@
     "isNew2026": true,
     "variantType": "official_vn",
     "variantLabel": "Chính hãng",
-    "priceSource": "Thế Giới Di Động"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "iphone-18-pro",
@@ -320,7 +320,7 @@
     "isNew2026": true,
     "variantType": "official_vn",
     "variantLabel": "Chính hãng",
-    "priceSource": "Thế Giới Di Động"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "iphone-duo",
@@ -424,7 +424,7 @@
     "isNew2026": true,
     "variantType": "official_vn",
     "variantLabel": "Chính hãng",
-    "priceSource": "Thế Giới Di Động"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "iphone-air",
@@ -534,7 +534,7 @@
     "isNew2026": true,
     "variantType": "official_vn",
     "variantLabel": "Chính hãng",
-    "priceSource": "Thế Giới Di Động"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "iphone-17-pro-max",
@@ -648,7 +648,7 @@
     "isNew2026": false,
     "variantType": "official_vn",
     "variantLabel": "Chính hãng",
-    "priceSource": "Thế Giới Di Động"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "iphone-17-pro",
@@ -754,7 +754,7 @@
     "isNew2026": false,
     "variantType": "official_vn",
     "variantLabel": "Chính hãng",
-    "priceSource": "Thế Giới Di Động"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "iphone-17",
@@ -863,7 +863,7 @@
     "isNew2026": false,
     "variantType": "official_vn",
     "variantLabel": "Chính hãng",
-    "priceSource": "Thế Giới Di Động"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "iphone-17e",
@@ -963,7 +963,7 @@
     "isNew2026": true,
     "variantType": "official_vn",
     "variantLabel": "Chính hãng",
-    "priceSource": "Thế Giới Di Động"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "iphone-16e",
@@ -1065,7 +1065,7 @@
     "variantLabel": "Chính hãng",
     "sold": "6,8k",
     "rating": 4.9,
-    "priceSource": "Thế Giới Di Động"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "iphone-16",
@@ -1178,7 +1178,7 @@
     "variantLabel": "Chính hãng",
     "sold": "33,8k",
     "rating": 4.9,
-    "priceSource": "Thế Giới Di Động"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "iphone-15",
@@ -1286,7 +1286,7 @@
     "variantLabel": "Chính hãng",
     "sold": "156k",
     "rating": 4.9,
-    "priceSource": "Thế Giới Di Động"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "samsung-galaxy-s26-ultra",
@@ -1386,7 +1386,7 @@
     "isNew2026": true,
     "variantType": "official_vn",
     "variantLabel": "Chính hãng",
-    "priceSource": "Thế Giới Di Động"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "samsung-galaxy-s26-plus",
@@ -1477,7 +1477,8 @@
     "releaseDate": "2026-02",
     "isNew2026": true,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "samsung-galaxy-s26",
@@ -1572,7 +1573,7 @@
     "isNew2026": true,
     "variantType": "official_vn",
     "variantLabel": "Chính hãng",
-    "priceSource": "Thế Giới Di Động"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "samsung-galaxy-s26-fe-5g",
@@ -1665,7 +1666,7 @@
     "variantLabel": "Chính hãng",
     "sold": "14,1k",
     "rating": 4.9,
-    "priceSource": "Thế Giới Di Động"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "samsung-galaxy-s25-ultra",
@@ -1760,7 +1761,7 @@
     "variantLabel": "Chính hãng",
     "sold": "44,5k",
     "rating": 4.9,
-    "priceSource": "Thế Giới Di Động"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "samsung-galaxy-s25",
@@ -1851,7 +1852,8 @@
     "releaseDate": "2025-01",
     "isNew2026": false,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "samsung-galaxy-s25-fe-5g",
@@ -1944,7 +1946,7 @@
     "variantLabel": "Chính hãng",
     "sold": "50,8k",
     "rating": 4.9,
-    "priceSource": "Thế Giới Di Động"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "samsung-galaxy-z-fold8-ultra-5g",
@@ -2038,7 +2040,8 @@
     "releaseDate": "2026-07",
     "isNew2026": true,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "samsung-galaxy-z-fold8-5g",
@@ -2129,7 +2132,8 @@
     "releaseDate": "2026-07",
     "isNew2026": true,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "samsung-galaxy-z-fold7-5g",
@@ -2220,7 +2224,8 @@
     "releaseDate": "2025-07",
     "isNew2026": false,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "samsung-galaxy-z-flip8-5g",
@@ -2311,7 +2316,8 @@
     "releaseDate": "2026-07",
     "isNew2026": true,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "samsung-galaxy-z-flip7-5g",
@@ -2402,7 +2408,8 @@
     "releaseDate": "2025-07",
     "isNew2026": false,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "samsung-galaxy-z-flip7-fe-5g",
@@ -2491,7 +2498,8 @@
     "releaseDate": "2025-07",
     "isNew2026": false,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "samsung-galaxy-a57-5g",
@@ -2584,7 +2592,7 @@
     "variantLabel": "Chính hãng",
     "sold": "102,6k",
     "rating": 4.9,
-    "priceSource": "Thế Giới Di Động"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "samsung-galaxy-a37-5g",
@@ -2673,7 +2681,8 @@
     "releaseDate": "2026-03",
     "isNew2026": true,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "samsung-galaxy-a27",
@@ -2765,7 +2774,7 @@
     "variantLabel": "Chính hãng",
     "sold": "43,9k",
     "rating": 4.9,
-    "priceSource": "Thế Giới Di Động"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "samsung-galaxy-a26-5g",
@@ -2859,7 +2868,7 @@
     "variantLabel": "Chính hãng",
     "sold": "141,7k",
     "rating": 4.9,
-    "priceSource": "Thế Giới Di Động"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "samsung-galaxy-a18",
@@ -2952,7 +2961,7 @@
     "variantLabel": "Chính hãng",
     "sold": "18,1k",
     "rating": 4.9,
-    "priceSource": "Thế Giới Di Động"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "samsung-galaxy-a17-5g",
@@ -3045,7 +3054,7 @@
     "variantLabel": "Chính hãng",
     "sold": "175,6k",
     "rating": 4.9,
-    "priceSource": "Thế Giới Di Động"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "samsung-galaxy-a17-lte",
@@ -3134,7 +3143,8 @@
     "releaseDate": "2025-03",
     "isNew2026": false,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "samsung-galaxy-a08",
@@ -3226,7 +3236,7 @@
     "variantLabel": "Chính hãng",
     "sold": "19,5k",
     "rating": 4.9,
-    "priceSource": "Thế Giới Di Động"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "samsung-galaxy-a07s",
@@ -3318,7 +3328,7 @@
     "variantLabel": "Chính hãng",
     "sold": "22,2k",
     "rating": 4.9,
-    "priceSource": "Thế Giới Di Động"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "samsung-galaxy-a07",
@@ -3410,7 +3420,7 @@
     "variantLabel": "Chính hãng",
     "sold": "54,1k",
     "rating": 4.9,
-    "priceSource": "Thế Giới Di Động"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "xiaomi-18-pro-max",
@@ -3514,7 +3524,7 @@
     "isNew2026": true,
     "variantType": "official_vn",
     "variantLabel": "Chính hãng",
-    "priceSource": "Thế Giới Di Động"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "xiaomi-18-pro",
@@ -3618,7 +3628,7 @@
     "isNew2026": true,
     "variantType": "official_vn",
     "variantLabel": "Chính hãng",
-    "priceSource": "Thế Giới Di Động"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "xiaomi-17t-pro",
@@ -3721,7 +3731,7 @@
     "isNew2026": true,
     "variantType": "official_vn",
     "variantLabel": "Chính hãng",
-    "priceSource": "Thế Giới Di Động"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "xiaomi-17t",
@@ -3822,7 +3832,7 @@
     "isNew2026": true,
     "variantType": "official_vn",
     "variantLabel": "Chính hãng",
-    "priceSource": "Thế Giới Di Động"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "redmi-17-5g",
@@ -3923,7 +3933,7 @@
     "variantLabel": "Chính hãng",
     "sold": "10,6k",
     "rating": 4.9,
-    "priceSource": "Thế Giới Di Động"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "redmi-17",
@@ -4024,7 +4034,7 @@
     "variantLabel": "Chính hãng",
     "sold": "61,1k",
     "rating": 4.9,
-    "priceSource": "Thế Giới Di Động"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "redmi-15-5g",
@@ -4125,7 +4135,7 @@
     "variantLabel": "Chính hãng",
     "sold": "18,9k",
     "rating": 4.9,
-    "priceSource": "Thế Giới Di Động"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "redmi-a7-pro",
@@ -4226,7 +4236,7 @@
     "variantLabel": "Chính hãng",
     "sold": "51k",
     "rating": 4.9,
-    "priceSource": "Thế Giới Di Động"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "redmi-a7",
@@ -4323,7 +4333,7 @@
     "variantLabel": "Chính hãng",
     "sold": "10,6k",
     "rating": 5,
-    "priceSource": "Thế Giới Di Động"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "redmi-note-17-pro-max",
@@ -4424,7 +4434,7 @@
     "variantLabel": "Chính hãng",
     "sold": "15,3k",
     "rating": 4.9,
-    "priceSource": "Thế Giới Di Động"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "redmi-note-17-pro",
@@ -4525,7 +4535,7 @@
     "isNew2026": true,
     "variantType": "official_vn",
     "variantLabel": "Chính hãng",
-    "priceSource": "Thế Giới Di Động"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "redmi-note-17-5g",
@@ -4626,7 +4636,7 @@
     "variantLabel": "Chính hãng",
     "sold": "20,8k",
     "rating": 4.9,
-    "priceSource": "Thế Giới Di Động"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "redmi-note-17-4g",
@@ -4727,7 +4737,7 @@
     "variantLabel": "Chính hãng",
     "sold": "46,2k",
     "rating": 4.9,
-    "priceSource": "Thế Giới Di Động"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "redmi-note-15-pro-plus-5g",
@@ -4825,7 +4835,8 @@
     "releaseDate": "2025-01",
     "isNew2026": false,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "redmi-note-15-pro-5g",
@@ -4925,7 +4936,8 @@
     "releaseDate": "2025-01",
     "isNew2026": false,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "redmi-note-15-pro",
@@ -5026,7 +5038,7 @@
     "variantLabel": "Chính hãng",
     "sold": "41,4k",
     "rating": 4.9,
-    "priceSource": "Thế Giới Di Động"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "poco-f9-ultra-5g",
@@ -5124,7 +5136,8 @@
     "releaseDate": "2026-05",
     "isNew2026": true,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "poco-x8-pro-5g",
@@ -5225,7 +5238,7 @@
     "variantLabel": "Chính hãng",
     "sold": "7,4k",
     "rating": 4.9,
-    "priceSource": "Thế Giới Di Động"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "poco-x8s-5g",
@@ -5323,7 +5336,8 @@
     "releaseDate": "2026-04",
     "isNew2026": true,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "poco-x7-pro-5g",
@@ -5423,7 +5437,8 @@
     "releaseDate": "2025-01",
     "isNew2026": false,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "poco-m8-5g",
@@ -5524,7 +5539,7 @@
     "variantLabel": "Chính hãng",
     "sold": "5k",
     "rating": 4.9,
-    "priceSource": "Thế Giới Di Động"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "poco-c95-pro",
@@ -5621,7 +5636,7 @@
     "variantLabel": "Chính hãng",
     "sold": "434",
     "rating": 5,
-    "priceSource": "Thế Giới Di Động"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "poco-c71",
@@ -5724,7 +5739,7 @@
     "variantLabel": "Chính hãng",
     "sold": "49,4k",
     "rating": 4.9,
-    "priceSource": "Thế Giới Di Động"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "oppo-find-n6",
@@ -5820,7 +5835,7 @@
     "variantLabel": "Chính hãng",
     "sold": "199",
     "rating": 5,
-    "priceSource": "Thế Giới Di Động"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "oppo-find-n3-flip",
@@ -5913,7 +5928,8 @@
     "releaseDate": "2023-10",
     "isNew2026": false,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "oppo-find-x10-pro-max",
@@ -6009,7 +6025,7 @@
     "isNew2026": true,
     "variantType": "official_vn",
     "variantLabel": "Chính hãng",
-    "priceSource": "Thế Giới Di Động"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "oppo-find-x10",
@@ -6109,7 +6125,7 @@
     "isNew2026": true,
     "variantType": "official_vn",
     "variantLabel": "Chính hãng",
-    "priceSource": "Thế Giới Di Động"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "oppo-find-x9-ultra",
@@ -6209,7 +6225,7 @@
     "variantLabel": "Chính hãng",
     "sold": "489",
     "rating": 4.9,
-    "priceSource": "Thế Giới Di Động"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "oppo-find-x9s",
@@ -6310,7 +6326,7 @@
     "variantLabel": "Chính hãng",
     "sold": "11,5k",
     "rating": 4.9,
-    "priceSource": "Thế Giới Di Động"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "oppo-reno16-pro-5g",
@@ -6410,7 +6426,7 @@
     "variantLabel": "Chính hãng",
     "sold": "2k",
     "rating": 4.9,
-    "priceSource": "Thế Giới Di Động"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "oppo-reno16-5g",
@@ -6505,7 +6521,7 @@
     "variantLabel": "Chính hãng",
     "sold": "13,6k",
     "rating": 4.9,
-    "priceSource": "Thế Giới Di Động"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "oppo-reno16-f-5g",
@@ -6597,7 +6613,8 @@
     "releaseDate": "2026-06",
     "isNew2026": true,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "oppo-reno15-pro-5g",
@@ -6698,7 +6715,7 @@
     "variantLabel": "Chính hãng",
     "sold": "20,9k",
     "rating": 4.9,
-    "priceSource": "Thế Giới Di Động"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "oppo-reno15-5g",
@@ -6800,7 +6817,7 @@
     "variantLabel": "Chính hãng",
     "sold": "30,5k",
     "rating": 4.9,
-    "priceSource": "Thế Giới Di Động"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "oppo-reno13-5g",
@@ -6898,7 +6915,7 @@
     "variantLabel": "Chính hãng",
     "sold": "29,1k",
     "rating": 4.9,
-    "priceSource": "Thế Giới Di Động"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "oppo-a7-pro-5g",
@@ -6999,7 +7016,7 @@
     "variantLabel": "Chính hãng",
     "sold": "20,5k",
     "rating": 5,
-    "priceSource": "Thế Giới Di Động"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "oppo-a6-pro-5g",
@@ -7094,7 +7111,7 @@
     "variantLabel": "Chính hãng",
     "sold": "43,2k",
     "rating": 4.9,
-    "priceSource": "Thế Giới Di Động"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "oppo-a6-pro-4g",
@@ -7193,7 +7210,8 @@
     "variantType": "official_vn",
     "variantLabel": "Chính hãng",
     "sold": "118,8k",
-    "rating": 4.9
+    "rating": 4.9,
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "oppo-a6",
@@ -7290,7 +7308,7 @@
     "variantLabel": "Chính hãng",
     "sold": "55,6k",
     "rating": 4.9,
-    "priceSource": "Thế Giới Di Động"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "oppo-a6t-pro",
@@ -7380,7 +7398,7 @@
     "variantLabel": "Chính hãng",
     "sold": "2,3k",
     "rating": 4.9,
-    "priceSource": "Thế Giới Di Động"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "oppo-a6t",
@@ -7470,7 +7488,8 @@
     "variantType": "official_vn",
     "variantLabel": "Chính hãng",
     "sold": "3,8k",
-    "rating": 4.9
+    "rating": 4.9,
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "oppo-a6c",
@@ -7567,7 +7586,7 @@
     "variantLabel": "Chính hãng",
     "sold": "69,7k",
     "rating": 4.9,
-    "priceSource": "Thế Giới Di Động"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "oppo-a6x",
@@ -7664,7 +7683,7 @@
     "variantLabel": "Chính hãng",
     "sold": "204,8k",
     "rating": 4.9,
-    "priceSource": "Thế Giới Di Động"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-x500-pro-max",
@@ -7768,7 +7787,7 @@
     "isNew2026": true,
     "variantType": "official_vn",
     "variantLabel": "Chính hãng",
-    "priceSource": "Thế Giới Di Động"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-x500",
@@ -7868,7 +7887,7 @@
     "isNew2026": true,
     "variantType": "official_vn",
     "variantLabel": "Chính hãng",
-    "priceSource": "Thế Giới Di Động"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-x300-ultra",
@@ -7964,7 +7983,7 @@
     "variantLabel": "Chính hãng",
     "sold": "519",
     "rating": 4.9,
-    "priceSource": "Thế Giới Di Động"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-x300-pro-5g",
@@ -8056,7 +8075,8 @@
     "releaseDate": "2026-04",
     "isNew2026": true,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-v80",
@@ -8155,7 +8175,8 @@
     "releaseDate": "2026-08",
     "isNew2026": true,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-v80-fe",
@@ -8255,7 +8276,7 @@
     "variantLabel": "Chính hãng",
     "sold": "690",
     "rating": 5,
-    "priceSource": "Thế Giới Di Động"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-v80-lite-5g",
@@ -8352,7 +8373,7 @@
     "variantLabel": "Chính hãng",
     "sold": "22,3k",
     "rating": 4.9,
-    "priceSource": "Thế Giới Di Động"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-v70-5g",
@@ -8448,7 +8469,7 @@
     "variantLabel": "Chính hãng",
     "sold": "5,5k",
     "rating": 5,
-    "priceSource": "Thế Giới Di Động"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-v70-fe-5g",
@@ -8539,7 +8560,7 @@
     "variantLabel": "Chính hãng",
     "sold": "17,6k",
     "rating": 4.9,
-    "priceSource": "Thế Giới Di Động"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-v60-5g",
@@ -8638,7 +8659,7 @@
     "variantLabel": "Chính hãng",
     "sold": "7,2k",
     "rating": 4.9,
-    "priceSource": "Thế Giới Di Động"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-v60-lite-5g",
@@ -8737,7 +8758,7 @@
     "variantLabel": "Chính hãng",
     "sold": "43,7k",
     "rating": 4.9,
-    "priceSource": "Thế Giới Di Động"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-y39-5g",
@@ -8835,7 +8856,7 @@
     "variantLabel": "Chính hãng",
     "sold": "37,3k",
     "rating": 4.9,
-    "priceSource": "Thế Giới Di Động"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-y32-5g",
@@ -8926,7 +8947,7 @@
     "variantLabel": "Chính hãng",
     "sold": "101",
     "rating": 5,
-    "priceSource": "Thế Giới Di Động"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-y32",
@@ -9016,7 +9037,8 @@
     "variantType": "official_vn",
     "variantLabel": "Chính hãng",
     "sold": "112",
-    "rating": 5
+    "rating": 5,
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-y11d",
@@ -9107,7 +9129,7 @@
     "variantLabel": "Chính hãng",
     "sold": "25,2k",
     "rating": 5,
-    "priceSource": "Thế Giới Di Động"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-y05",
@@ -9206,7 +9228,7 @@
     "variantLabel": "Chính hãng",
     "sold": "105,1k",
     "rating": 4.9,
-    "priceSource": "Thế Giới Di Động"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-y05e",
@@ -9297,7 +9319,7 @@
     "variantLabel": "Chính hãng",
     "sold": "9,4k",
     "rating": 5,
-    "priceSource": "Thế Giới Di Động"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "google-pixel-11-pro-fold",
@@ -9404,7 +9426,8 @@
     "releaseDate": "2026-08",
     "isNew2026": true,
     "variantType": "global_imported",
-    "variantLabel": "Xách tay"
+    "variantLabel": "Xách tay",
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "google-pixel-11-pro-xl",
@@ -9515,7 +9538,8 @@
     "releaseDate": "2026-08",
     "isNew2026": true,
     "variantType": "global_imported",
-    "variantLabel": "Xách tay"
+    "variantLabel": "Xách tay",
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "google-pixel-11-pro",
@@ -9626,7 +9650,8 @@
     "releaseDate": "2026-08",
     "isNew2026": true,
     "variantType": "global_imported",
-    "variantLabel": "Xách tay"
+    "variantLabel": "Xách tay",
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "google-pixel-11",
@@ -9731,7 +9756,8 @@
     "releaseDate": "2026-08",
     "isNew2026": true,
     "variantType": "global_imported",
-    "variantLabel": "Xách tay"
+    "variantLabel": "Xách tay",
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "google-pixel-10-pro-fold",
@@ -9829,7 +9855,8 @@
     "releaseDate": "2025-08",
     "isNew2026": false,
     "variantType": "global_imported",
-    "variantLabel": "Xách tay"
+    "variantLabel": "Xách tay",
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "google-pixel-10-pro-xl",
@@ -9930,7 +9957,7 @@
     "isNew2026": false,
     "variantType": "global_imported",
     "variantLabel": "Xách tay",
-    "priceSource": "SonPixel"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "google-pixel-10-pro",
@@ -10036,7 +10063,7 @@
     "isNew2026": false,
     "variantType": "global_imported",
     "variantLabel": "Xách tay",
-    "priceSource": "SonPixel"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "google-pixel-10",
@@ -10138,7 +10165,8 @@
     "releaseDate": "2025-08",
     "isNew2026": false,
     "variantType": "global_imported",
-    "variantLabel": "Xách tay"
+    "variantLabel": "Xách tay",
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "google-pixel-10a",
@@ -10239,7 +10267,7 @@
     "isNew2026": true,
     "variantType": "global_imported",
     "variantLabel": "Xách tay",
-    "priceSource": "SonPixel"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "google-pixel-9-pro-xl",
@@ -10349,7 +10377,8 @@
     "releaseDate": "2024-08",
     "isNew2026": false,
     "variantType": "global_imported",
-    "variantLabel": "Xách tay"
+    "variantLabel": "Xách tay",
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "google-pixel-9-pro",
@@ -10454,7 +10483,8 @@
     "releaseDate": "2024-08",
     "isNew2026": false,
     "variantType": "global_imported",
-    "variantLabel": "Xách tay"
+    "variantLabel": "Xách tay",
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "google-pixel-9",
@@ -10554,7 +10584,8 @@
     "releaseDate": "2024-08",
     "isNew2026": false,
     "variantType": "global_imported",
-    "variantLabel": "Xách tay"
+    "variantLabel": "Xách tay",
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "google-pixel-9a",
@@ -10656,7 +10687,7 @@
     "isNew2026": false,
     "variantType": "global_imported",
     "variantLabel": "Xách tay",
-    "priceSource": "SonPixel"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "oneplus-16",
@@ -10762,7 +10793,7 @@
     "isNew2026": true,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "HungMobile"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "oneplus-15t",
@@ -10869,7 +10900,7 @@
     "isNew2026": true,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "SonPixel"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "oneplus-15",
@@ -10975,7 +11006,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "SonPixel"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "oneplus-13t",
@@ -11077,7 +11108,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "HungMobile"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "oneplus-13",
@@ -11184,7 +11215,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "HungMobile"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "oneplus-ace-7-pro",
@@ -11291,7 +11322,7 @@
     "isNew2026": true,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "HungMobile"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "oneplus-ace-7",
@@ -11393,7 +11424,7 @@
     "isNew2026": true,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "HungMobile"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "oneplus-ace-6-ultra",
@@ -11500,7 +11531,7 @@
     "isNew2026": true,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "HungMobile"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "oneplus-ace-6t",
@@ -11606,7 +11637,7 @@
     "isNew2026": true,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "SonPixel"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "oneplus-ace-6",
@@ -11713,7 +11744,7 @@
     "isNew2026": true,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "HungMobile"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "oneplus-ace-5-ultra",
@@ -11815,7 +11846,8 @@
     "releaseDate": "2025-05",
     "isNew2026": false,
     "variantType": "cn_domestic",
-    "variantLabel": "Nội địa"
+    "variantLabel": "Nội địa",
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "oneplus-ace-5-racing-edition",
@@ -11917,7 +11949,8 @@
     "releaseDate": "2025-05",
     "isNew2026": false,
     "variantType": "cn_domestic",
-    "variantLabel": "Nội địa"
+    "variantLabel": "Nội địa",
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "oneplus-ace-5",
@@ -12019,7 +12052,8 @@
     "releaseDate": "2024-11",
     "isNew2026": false,
     "variantType": "cn_domestic",
-    "variantLabel": "Nội địa"
+    "variantLabel": "Nội địa",
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "oneplus-nord-5",
@@ -12121,7 +12155,8 @@
     "releaseDate": "2025-05",
     "isNew2026": false,
     "variantType": "cn_domestic",
-    "variantLabel": "Nội địa"
+    "variantLabel": "Nội địa",
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "oneplus-nord-ce5",
@@ -12223,7 +12258,8 @@
     "releaseDate": "2025-05",
     "isNew2026": false,
     "variantType": "cn_domestic",
-    "variantLabel": "Nội địa"
+    "variantLabel": "Nội địa",
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "oneplus-turbo-6x-pro",
@@ -12325,7 +12361,7 @@
     "isNew2026": true,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "HungMobile"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "oneplus-turbo-6x",
@@ -12427,7 +12463,7 @@
     "isNew2026": true,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "HungMobile"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "oneplus-turbo-6",
@@ -12529,7 +12565,8 @@
     "releaseDate": "2026-05",
     "isNew2026": true,
     "variantType": "cn_domestic",
-    "variantLabel": "Nội địa"
+    "variantLabel": "Nội địa",
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "oneplus-turbo-6v",
@@ -12631,7 +12668,7 @@
     "isNew2026": true,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "HungMobile"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "asus-rog-phone-9-pro",
@@ -12725,7 +12762,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "HungMobile"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "asus-rog-phone-9-5g",
@@ -12819,7 +12856,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "HungMobile"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "asus-rog-phone-8",
@@ -12918,7 +12955,8 @@
     "releaseDate": "2024-01",
     "isNew2026": false,
     "variantType": "cn_domestic",
-    "variantLabel": "Nội địa"
+    "variantLabel": "Nội địa",
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "asus-rog-phone-6-pro",
@@ -13012,7 +13050,8 @@
     "releaseDate": "2022-07",
     "isNew2026": false,
     "variantType": "cn_domestic",
-    "variantLabel": "Nội địa"
+    "variantLabel": "Nội địa",
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "asus-rog-phone-5-ultimate",
@@ -13101,7 +13140,8 @@
     "releaseDate": "2021-03",
     "isNew2026": false,
     "variantType": "cn_domestic",
-    "variantLabel": "Nội địa"
+    "variantLabel": "Nội địa",
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "asus-rog-phone-5",
@@ -13200,7 +13240,8 @@
     "releaseDate": "2021-03",
     "isNew2026": false,
     "variantType": "cn_domestic",
-    "variantLabel": "Nội địa"
+    "variantLabel": "Nội địa",
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "asus-rog-phone-3",
@@ -13299,7 +13340,8 @@
     "releaseDate": "2020-07",
     "isNew2026": false,
     "variantType": "cn_domestic",
-    "variantLabel": "Nội địa"
+    "variantLabel": "Nội địa",
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "realme-gt8-pro-5g",
@@ -13389,7 +13431,7 @@
     "isNew2026": true,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "HungMobile"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "realme-gt8-5g",
@@ -13479,7 +13521,7 @@
     "isNew2026": true,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "HungMobile"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "realme-gt-10000mah",
@@ -13569,7 +13611,7 @@
     "isNew2026": true,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "HungMobile"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "realme-gt7-pro-5g",
@@ -13659,7 +13701,8 @@
     "releaseDate": "2025-01",
     "isNew2026": false,
     "variantType": "cn_domestic",
-    "variantLabel": "Nội địa"
+    "variantLabel": "Nội địa",
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "realme-gt7-pro-racing-edition",
@@ -13748,7 +13791,8 @@
     "releaseDate": "2025-05",
     "isNew2026": false,
     "variantType": "cn_domestic",
-    "variantLabel": "Nội địa"
+    "variantLabel": "Nội địa",
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "realme-gt7-5g",
@@ -13837,7 +13881,8 @@
     "releaseDate": "2025-05",
     "isNew2026": false,
     "variantType": "cn_domestic",
-    "variantLabel": "Nội địa"
+    "variantLabel": "Nội địa",
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "realme-gt6-5g",
@@ -13926,7 +13971,8 @@
     "releaseDate": "2024-06",
     "isNew2026": false,
     "variantType": "cn_domestic",
-    "variantLabel": "Nội địa"
+    "variantLabel": "Nội địa",
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "realme-gt-6t-5g",
@@ -14014,7 +14060,8 @@
     "releaseDate": "2024-06",
     "isNew2026": false,
     "variantType": "cn_domestic",
-    "variantLabel": "Nội địa"
+    "variantLabel": "Nội địa",
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "realme-gt5-pro-5g",
@@ -14102,7 +14149,8 @@
     "releaseDate": "2023-08",
     "isNew2026": false,
     "variantType": "cn_domestic",
-    "variantLabel": "Nội địa"
+    "variantLabel": "Nội địa",
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "realme-gt5-5g",
@@ -14190,7 +14238,8 @@
     "releaseDate": "2023-08",
     "isNew2026": false,
     "variantType": "cn_domestic",
-    "variantLabel": "Nội địa"
+    "variantLabel": "Nội địa",
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "realme-neo8-5g",
@@ -14279,7 +14328,8 @@
     "releaseDate": "2026-01",
     "isNew2026": true,
     "variantType": "cn_domestic",
-    "variantLabel": "Nội địa"
+    "variantLabel": "Nội địa",
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "realme-neo7-turbo",
@@ -14384,7 +14434,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "HungMobile"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "realme-neo7-5g",
@@ -14478,7 +14528,8 @@
     "releaseDate": "2025-01",
     "isNew2026": false,
     "variantType": "cn_domestic",
-    "variantLabel": "Nội địa"
+    "variantLabel": "Nội địa",
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "realme-neo7-se-5g",
@@ -14567,7 +14618,8 @@
     "releaseDate": "2025-01",
     "isNew2026": false,
     "variantType": "cn_domestic",
-    "variantLabel": "Nội địa"
+    "variantLabel": "Nội địa",
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "realme-neo7x-5g",
@@ -14656,7 +14708,8 @@
     "releaseDate": "2025-01",
     "isNew2026": false,
     "variantType": "cn_domestic",
-    "variantLabel": "Nội địa"
+    "variantLabel": "Nội địa",
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "realme-gt-neo-6-se",
@@ -14744,7 +14797,8 @@
     "releaseDate": "2024-06",
     "isNew2026": false,
     "variantType": "cn_domestic",
-    "variantLabel": "Nội địa"
+    "variantLabel": "Nội địa",
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "realme-gt-neo-5-240w",
@@ -14832,7 +14886,8 @@
     "releaseDate": "2023-08",
     "isNew2026": false,
     "variantType": "cn_domestic",
-    "variantLabel": "Nội địa"
+    "variantLabel": "Nội địa",
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "realme-gt-neo-5-150w",
@@ -14920,7 +14975,8 @@
     "releaseDate": "2023-08",
     "isNew2026": false,
     "variantType": "cn_domestic",
-    "variantLabel": "Nội địa"
+    "variantLabel": "Nội địa",
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "realme-gt-neo-5-se",
@@ -15008,7 +15064,8 @@
     "releaseDate": "2023-08",
     "isNew2026": false,
     "variantType": "cn_domestic",
-    "variantLabel": "Nội địa"
+    "variantLabel": "Nội địa",
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "realme-15-pro-5g",
@@ -15099,7 +15156,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "Thế Giới Di Động"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "realme-15-5g",
@@ -15188,7 +15245,8 @@
     "releaseDate": "2025-05",
     "isNew2026": false,
     "variantType": "cn_domestic",
-    "variantLabel": "Nội địa"
+    "variantLabel": "Nội địa",
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "realme-14-pro-5g",
@@ -15277,7 +15335,8 @@
     "releaseDate": "2025-01",
     "isNew2026": false,
     "variantType": "cn_domestic",
-    "variantLabel": "Nội địa"
+    "variantLabel": "Nội địa",
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "realme-12-pro-plus",
@@ -15365,7 +15424,8 @@
     "releaseDate": "2023-08",
     "isNew2026": false,
     "variantType": "cn_domestic",
-    "variantLabel": "Nội địa"
+    "variantLabel": "Nội địa",
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "realme-11-pro-plus",
@@ -15455,7 +15515,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "HungMobile"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "realme-q5-pro-5g",
@@ -15544,7 +15604,8 @@
     "releaseDate": "2022-04",
     "isNew2026": false,
     "variantType": "cn_domestic",
-    "variantLabel": "Nội địa"
+    "variantLabel": "Nội địa",
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "realme-v60-5g",
@@ -15633,7 +15694,8 @@
     "releaseDate": "2024-06",
     "isNew2026": false,
     "variantType": "cn_domestic",
-    "variantLabel": "Nội địa"
+    "variantLabel": "Nội địa",
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "realme-v50-5g",
@@ -15721,7 +15783,8 @@
     "releaseDate": "2023-08",
     "isNew2026": false,
     "variantType": "cn_domestic",
-    "variantLabel": "Nội địa"
+    "variantLabel": "Nội địa",
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "realme-v30-5g",
@@ -15809,7 +15872,8 @@
     "releaseDate": "2023-08",
     "isNew2026": false,
     "variantType": "cn_domestic",
-    "variantLabel": "Nội địa"
+    "variantLabel": "Nội địa",
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "honor-magic-9-pro-max",
@@ -15822,7 +15886,7 @@
       "Flagship Honor Magic 9",
       "Nguồn giá: Showroom123"
     ],
-    "priceSource": "SonPixel",
+    "priceSource": "Tổng hợp",
     "rating": null,
     "sold": null,
     "variants": [
@@ -15909,7 +15973,7 @@
       "Thiết kế mỏng nhẹ",
       "Nguồn giá: Viettablet"
     ],
-    "priceSource": "HungMobile",
+    "priceSource": "Tổng hợp",
     "rating": null,
     "sold": null,
     "variants": [
@@ -15998,7 +16062,7 @@
       "6.71 inch LTPO OLED 120 Hz, 6000 nits",
       "Snapdragon 8 Elite Gen 5, pin 7200 mAh"
     ],
-    "priceSource": "HungMobile",
+    "priceSource": "Tổng hợp",
     "rating": null,
     "sold": null,
     "variants": [
@@ -16098,7 +16162,7 @@
       "6.58 inch LTPO OLED 120 Hz, 6000 nits",
       "Snapdragon 8 Elite Gen 5, pin 7000 mAh"
     ],
-    "priceSource": "HungMobile",
+    "priceSource": "Tổng hợp",
     "rating": null,
     "sold": null,
     "variants": [
@@ -16190,7 +16254,7 @@
       "Flagship Honor Magic 7 Pro",
       "Nguồn giá: Vio Store"
     ],
-    "priceSource": "Vio Store",
+    "priceSource": "Tổng hợp",
     "rating": null,
     "sold": null,
     "variants": [
@@ -16279,7 +16343,7 @@
       "6.78 inch LTPO OLED 120 Hz, 5000 nits",
       "Snapdragon 8 Elite, sạc 100 W"
     ],
-    "priceSource": "HungMobile",
+    "priceSource": "Tổng hợp",
     "rating": null,
     "sold": null,
     "variants": [
@@ -16366,7 +16430,7 @@
       "Flagship gập siêu mỏng",
       "Đánh giá: zoom tốt hơn Fold 7"
     ],
-    "priceSource": "Đức Huy Mobile",
+    "priceSource": "Tổng hợp",
     "verifiedNote": {
       "vi": "Đánh giá thực tế: khả năng zoom được khen tốt hơn Galaxy Z Fold 7.",
       "en": "Verified note: camera zoom is praised as better than Galaxy Z Fold 7.",
@@ -16460,7 +16524,7 @@
       "Thiết kế gập ngoài thời trang",
       "Màn hình OLED gập"
     ],
-    "priceSource": "SonPixel",
+    "priceSource": "Tổng hợp",
     "rating": null,
     "sold": null,
     "variants": [
@@ -16547,7 +16611,7 @@
       "6.57 inch AMOLED 1.5K 120 Hz, 8000 nits",
       "Snapdragon 8 Gen 5, pin 9000 mAh"
     ],
-    "priceSource": "HungMobile",
+    "priceSource": "Tổng hợp",
     "rating": null,
     "sold": null,
     "variants": [
@@ -16639,7 +16703,7 @@
       "Phiên bản giới hạn Molly 12/512 GB",
       "Nguồn giá: Thế Giới Di Động"
     ],
-    "priceSource": "Thế Giới Di Động",
+    "priceSource": "Tổng hợp",
     "rating": 4.9,
     "sold": "57",
     "variants": [
@@ -16729,7 +16793,7 @@
       "Phiên bản 12/256 GB",
       "Nguồn giá: Viettablet"
     ],
-    "priceSource": "Thế Giới Di Động",
+    "priceSource": "Tổng hợp",
     "rating": 4.9,
     "sold": "357",
     "variants": [
@@ -16820,7 +16884,7 @@
       "Phiên bản 12/256 GB",
       "Nguồn giá: Viettablet"
     ],
-    "priceSource": "Viettablet",
+    "priceSource": "Tổng hợp",
     "rating": null,
     "sold": null,
     "variants": [
@@ -16907,7 +16971,7 @@
       "Phiên bản 8/256 GB",
       "Nguồn giá: Hoàng Hà Mobile"
     ],
-    "priceSource": "Hoàng Hà Mobile",
+    "priceSource": "Tổng hợp",
     "rating": null,
     "sold": null,
     "variants": [
@@ -16994,7 +17058,7 @@
       "Phiên bản 8/256 GB",
       "Nguồn giá: Điện máy XANH"
     ],
-    "priceSource": "Thế Giới Di Động",
+    "priceSource": "Tổng hợp",
     "rating": 4.9,
     "sold": "9,1k",
     "variants": [
@@ -17084,7 +17148,7 @@
       "Phiên bản 6/128 GB",
       "Lưu ý: hơi nóng khi chơi game lâu"
     ],
-    "priceSource": "Thế Giới Di Động",
+    "priceSource": "Tổng hợp",
     "verifiedNote": {
       "vi": "Lưu ý thực tế: máy có thể hơi nóng khi chơi game liên tục trong thời gian dài.",
       "en": "Verified note: may run warm during extended gaming sessions.",
@@ -17177,7 +17241,7 @@
       "Phiên bản 12/256 GB",
       "Nguồn giá: Viettablet"
     ],
-    "priceSource": "HungMobile",
+    "priceSource": "Tổng hợp",
     "rating": null,
     "sold": null,
     "variants": [
@@ -17264,7 +17328,7 @@
       "6.55 inch AMOLED 1.5K 120 Hz, pin 8000 mAh",
       "Snapdragon 8s Gen 4, camera 200 MP"
     ],
-    "priceSource": "HungMobile",
+    "priceSource": "Tổng hợp",
     "rating": null,
     "sold": null,
     "variants": [
@@ -17356,7 +17420,7 @@
       "Phiên bản 12/256 GB",
       "Nguồn giá: Thế Giới Di Động"
     ],
-    "priceSource": "Thế Giới Di Động",
+    "priceSource": "Tổng hợp",
     "rating": 4.9,
     "sold": "2,2k",
     "variants": [
@@ -17446,7 +17510,7 @@
       "6.89 inch AMOLED 185 Hz, quạt tản nhiệt",
       "Snapdragon 8 Elite Gen 5, pin 10.000 mAh"
     ],
-    "priceSource": "HungMobile",
+    "priceSource": "Tổng hợp",
     "rating": null,
     "sold": null,
     "variants": [
@@ -17535,7 +17599,7 @@
       "6.89 inch AMOLED 2K+ 185 Hz, 10.000 nits",
       "Quạt tản nhiệt chủ động, pin 12.070 mAh"
     ],
-    "priceSource": "SonPixel",
+    "priceSource": "Tổng hợp",
     "rating": null,
     "sold": null,
     "variants": [
@@ -17627,7 +17691,7 @@
       "6.83 inch AMOLED 185 Hz, pin 10.000 mAh",
       "Đánh giá: chơi game vỏ mát 34–35°C"
     ],
-    "priceSource": "SonPixel",
+    "priceSource": "Tổng hợp",
     "verifiedNote": {
       "vi": "Đánh giá thực tế: pin 10.000 mAh, chơi game giữ nhiệt độ vỏ khoảng 34–35°C.",
       "en": "Verified note: 10,000 mAh battery; shell stays around 34–35°C during gaming.",
@@ -17719,7 +17783,7 @@
       "6.7 inch AMOLED 120 Hz",
       "Snapdragon 8 Gen 3 (4 nm), sạc 100 W"
     ],
-    "priceSource": "HungMobile",
+    "priceSource": "Tổng hợp",
     "rating": null,
     "sold": null,
     "variants": [
@@ -17811,7 +17875,7 @@
       "6.8 inch LTPS phẳng 1.5K 120 Hz",
       "Dimensity 8600 (4 nm), pin 12.000 mAh"
     ],
-    "priceSource": "HungMobile",
+    "priceSource": "Tổng hợp",
     "rating": null,
     "sold": null,
     "variants": [
@@ -17903,7 +17967,7 @@
       "Thiết kế cụm camera ngang đặc trưng",
       "Dòng pin siêu bền Honor Power 2"
     ],
-    "priceSource": "HungMobile",
+    "priceSource": "Tổng hợp",
     "rating": null,
     "sold": null,
     "variants": [
@@ -17992,7 +18056,7 @@
       "Thiết kế viên thuốc màn hình trước",
       "Dòng pin lớn Honor Power"
     ],
-    "priceSource": "SonPixel",
+    "priceSource": "Tổng hợp",
     "rating": null,
     "sold": null,
     "variants": [
@@ -18079,7 +18143,7 @@
       "6.79 inch AMOLED 1.5K 120 Hz",
       "Camera 108 MP OIS, pin 10.000 mAh"
     ],
-    "priceSource": "HungMobile",
+    "priceSource": "Tổng hợp",
     "rating": null,
     "sold": null,
     "variants": [
@@ -18171,7 +18235,7 @@
       "6.8 inch AMOLED 120 Hz",
       "Pin siêu khủng 11.000 mAh, sạc 66 W"
     ],
-    "priceSource": "HungMobile",
+    "priceSource": "Tổng hợp",
     "rating": null,
     "sold": null,
     "variants": [
@@ -18258,7 +18322,7 @@
       "6.79 inch AMOLED 1.5K 120 Hz, 6000 nits",
       "Snapdragon 6 Gen 4, pin 8300 mAh, sạc 80 W"
     ],
-    "priceSource": "HungMobile",
+    "priceSource": "Tổng hợp",
     "rating": null,
     "sold": null,
     "variants": [
@@ -18352,7 +18416,7 @@
       "Hai phiên bản 6/128 & 6/256 GB",
       "Nguồn giá: Thế Giới Di Động"
     ],
-    "priceSource": "Thế Giới Di Động",
+    "priceSource": "Tổng hợp",
     "rating": 5,
     "sold": "29",
     "variants": [
@@ -18447,7 +18511,7 @@
       "Phiên bản 6/128 GB",
       "X Series bền bỉ"
     ],
-    "priceSource": "",
+    "priceSource": "Tổng hợp",
     "rating": null,
     "sold": null,
     "variants": [
@@ -18534,7 +18598,7 @@
       "6.79 inch AMOLED 120 Hz, 6000 nits",
       "Snapdragon 6 Gen 4, pin 8300 mAh"
     ],
-    "priceSource": "Thế Giới Di Động",
+    "priceSource": "Tổng hợp",
     "rating": 4.9,
     "sold": "15,4k",
     "variants": [
@@ -18624,7 +18688,7 @@
       "Phiên bản 8/128 GB",
       "Nguồn giá: Viettel Store"
     ],
-    "priceSource": "Thế Giới Di Động",
+    "priceSource": "Tổng hợp",
     "rating": 4.9,
     "sold": "6,3k",
     "variants": [
@@ -18712,7 +18776,7 @@
       "Phiên bản 5G màu Vàng Gold",
       "Hỗ trợ kết nối 5G"
     ],
-    "priceSource": "Thế Giới Di Động",
+    "priceSource": "Tổng hợp",
     "rating": 4.9,
     "sold": "9,2k",
     "variants": [
@@ -18800,7 +18864,7 @@
       "Phiên bản 8/128 GB",
       "Nguồn giá: Viettel Store / Phong Vũ"
     ],
-    "priceSource": "Thế Giới Di Động",
+    "priceSource": "Tổng hợp",
     "rating": 4.9,
     "sold": "8,3k",
     "variants": [
@@ -18888,7 +18952,7 @@
       "Phiên bản 4/256 GB",
       "Nguồn giá: CellphoneS"
     ],
-    "priceSource": "Thế Giới Di Động",
+    "priceSource": "Tổng hợp",
     "rating": 5,
     "sold": "12",
     "variants": [
@@ -18976,7 +19040,7 @@
       "Phiên bản 6/128 GB",
       "Nguồn giá: Fone Smart"
     ],
-    "priceSource": "Fone Smart",
+    "priceSource": "Tổng hợp",
     "rating": 4.9,
     "sold": "29,7k",
     "variants": [
@@ -19063,7 +19127,7 @@
       "Phiên bản 4/64 GB",
       "Nguồn giá: FPT Shop"
     ],
-    "priceSource": "Thế Giới Di Động",
+    "priceSource": "Tổng hợp",
     "rating": 4.9,
     "sold": "14,1k",
     "variants": [
@@ -19151,7 +19215,7 @@
       "Phiên bản 3/64 GB",
       "Nguồn giá: Viettel Store"
     ],
-    "priceSource": "Thế Giới Di Động",
+    "priceSource": "Tổng hợp",
     "rating": 4.9,
     "sold": "23,7k",
     "variants": [
@@ -19239,7 +19303,7 @@
       "Dòng Honor Play phổ thông",
       "Màu xanh ngọc nổi bật"
     ],
-    "priceSource": "",
+    "priceSource": "Tổng hợp",
     "rating": null,
     "sold": null,
     "variants": [
@@ -19406,7 +19470,7 @@
     "isNew2026": false,
     "variantType": "official_vn",
     "variantLabel": "Chính hãng",
-    "priceSource": "Thế Giới Di Động"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "motorola-edge-70-fusion",
@@ -19509,7 +19573,7 @@
     "isNew2026": true,
     "variantType": "official_vn",
     "variantLabel": "Chính hãng",
-    "priceSource": "Thế Giới Di Động"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "motorola-edge-70",
@@ -19606,7 +19670,7 @@
     "isNew2026": true,
     "variantType": "official_vn",
     "variantLabel": "Chính hãng",
-    "priceSource": "Thế Giới Di Động"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "motorola-g06-power",
@@ -19705,7 +19769,7 @@
     "isNew2026": false,
     "variantType": "official_vn",
     "variantLabel": "Chính hãng",
-    "priceSource": "Thế Giới Di Động"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "motorola-moto-g35-5g",
@@ -19798,7 +19862,7 @@
     "isNew2026": false,
     "variantType": "official_vn",
     "variantLabel": "Chính hãng",
-    "priceSource": "Thế Giới Di Động"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "motorola-g37",
@@ -19901,7 +19965,7 @@
     "isNew2026": true,
     "variantType": "official_vn",
     "variantLabel": "Chính hãng",
-    "priceSource": "Thế Giới Di Động"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "motorola-g57-power-5g",
@@ -19998,7 +20062,7 @@
     "isNew2026": true,
     "variantType": "official_vn",
     "variantLabel": "Chính hãng",
-    "priceSource": "Thế Giới Di Động"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "motorola-moto-g86-5g",
@@ -20091,7 +20155,7 @@
     "isNew2026": false,
     "variantType": "official_vn",
     "variantLabel": "Chính hãng",
-    "priceSource": "Thế Giới Di Động"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "motorola-razr-60",
@@ -20184,7 +20248,7 @@
     "isNew2026": false,
     "variantType": "official_vn",
     "variantLabel": "Chính hãng",
-    "priceSource": "Thế Giới Di Động"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "motorola-razr-fold",
@@ -20277,7 +20341,7 @@
     "isNew2026": true,
     "variantType": "official_vn",
     "variantLabel": "Chính hãng",
-    "priceSource": "Thế Giới Di Động"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "motorola-signature",
@@ -20370,62 +20434,80 @@
     "isNew2026": true,
     "variantType": "official_vn",
     "variantLabel": "Chính hãng",
-    "priceSource": "Thế Giới Di Động"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "xperia-1-viii",
     "name": "Sony Xperia 1 VIII",
     "brand": "Sony",
     "badge": "Mới 2026",
-    "image": "assets/images/phones/sony/sony-xperia-1-viii-black-05.webp",
+    "image": "assets/images/phones/sony/sony-xperia-1-mark-viii-mark-8-256gb-moi-nguyen-seal-13-500x500.png.webp",
     "highlights": [
-      "6.5 inch OLED FHD+ HDR 120 Hz",
-      "Snapdragon 8 Elite Gen 5"
+      "6.5 inch OLED 120Hz",
+      "Snapdragon 8 Elite Gen 5 • Pin 5000 mAh"
     ],
     "variants": [
       {
-        "storage": "256 GB",
-        "price": 33290000,
+        "storage": "12/256 GB",
+        "price": 35990000,
+        "oldPrice": null,
+        "discount": ""
+      },
+      {
+        "storage": "12/512 GB",
+        "price": 37990000,
+        "oldPrice": null,
+        "discount": ""
+      },
+      {
+        "storage": "16/512 GB",
+        "price": 38990000,
+        "oldPrice": null,
+        "discount": ""
+      },
+      {
+        "storage": "16/1 TB",
+        "price": 39990000,
         "oldPrice": null,
         "discount": ""
       }
     ],
     "specs": {
       "config": {
-        "os": "Android 16",
+        "os": "Android 16, lên được Android 17, nâng cấp tối đa 4 đời Android",
         "chipset": "Snapdragon 8 Elite Gen 5",
-        "cpu": "đang cập nhật!",
-        "gpu": "đang cập nhật!",
+        "cpu": "8 nhân (2x4.6 GHz Oryon V3 Phoenix L + 6x3.62 GHz Oryon V3 Phoenix M)",
+        "gpu": "Adreno 840",
         "ram": "12 GB",
-        "storage": "256 GB",
+        "storage": "16GB | 1TB, UFS 4.0",
         "availableStorage": "đang cập nhật!",
         "externalMemory": "Hỗ trợ thẻ nhớ mở rộng 2 TB"
       },
       "cameraDisplay": {
-        "screenSize": "6.5 inches",
+        "screenSize": "6,5 inch, ~86,5% mặt trước",
         "displayTech": "OLED 120 Hz, HDR, DCI-P3 100%, BRAVIA Sunlight Vision",
         "resolution": "1080 x 2340 pixels (FullHD+)",
-        "glassProtection": "đang cập nhật!",
-        "rearCamera": "Chính 52 MP (f/1.9) + Tele 50 MP (f/2.8) + Góc siêu rộng 50 MP (f/2.0)",
-        "rearVideo": "đang cập nhật!",
+        "glassProtection": "kính (Gorilla Glass Victus 2)",
+        "rearCamera": "48 MP chính, f/1.9, OIS\n48 MP tele tiềm vọng, f/2.8, OIS, zoom quang 2,9x\n48 MP góc siêu rộng, f/2.0\nỐng kính Zeiss, cảm biến quang phổ màu, đèn flash LED, HDR, panorama",
+        "rearVideo": "4K@24/30/60/120fps, 1080p@30/60/120fps, HDR, chống rung điện tử",
         "frontCamera": "12 MP (f/2.0)",
-        "frontVideo": "đang cập nhật!"
+        "frontVideo": "4K@30/60fps, 1080p@30/60fps, chống rung điện tử"
       },
       "battery": {
         "capacity": "5000 mAh",
-        "chargingPort": "đang cập nhật!",
-        "chargingTech": "đang cập nhật!"
+        "chargingPort": "USB Type-C",
+        "chargingTech": "Sạc nhanh có dây 30W\nSạc không dây 15W\nSạc ngược không dây"
       },
       "features": {
-        "sensors": "đang cập nhật!",
-        "security": "đang cập nhật!",
-        "waterDust": "đang cập nhật!",
+        "sensors": "Vân tay cạnh viền, gia tốc, con quay hồi chuyển, tiệm cận, la bàn, khí áp kế",
+        "security": "Vân tay cạnh viền, gia tốc, con quay hồi chuyển, tiệm cận, la bàn, khí áp kế",
+        "waterDust": "IP65/IP68",
         "audio": "đang cập nhật!",
-        "special": "đang cập nhật!"
+        "special": "Ống kính ZEISS T*"
       },
       "connectivity": {
         "network": "5G",
-        "sim": "2 SIM (Nano-SIM)",
+        "sim": "1 Nano-SIM + eSIM, dùng 2 SIM cùng lúc",
         "wifi": "đang cập nhật!",
         "bluetooth": "đang cập nhật!",
         "gps": "đang cập nhật!",
@@ -20434,85 +20516,109 @@
       "design": {
         "dimensions": "đang cập nhật!",
         "weight": "đang cập nhật!",
-        "materials": "đang cập nhật!",
+        "materials": "Mặt trước kính (Gorilla Glass Victus 2), mặt sau kính (Gorilla Glass Victus), khung nhôm",
         "releaseDate": "08/2026",
-        "variantNote": "Chính hãng VN"
+        "variantNote": "New Seal / Quốc tế"
       }
     },
     "colors": [
       {
+        "name": "Bạc",
+        "hex": "#E2E8F0",
+        "image": "assets/images/phones/sony/sony-xperia-1-mark-viii-mark-8-256gb-moi-nguyen-seal-13-500x500.png.webp"
+      },
+      {
+        "name": "Đỏ",
+        "hex": "#991B1B",
+        "image": "assets/images/phones/sony/sony-xperia-1-mark-viii-mark-8-256gb-moi-nguyen-seal-14-500x500.png.webp"
+      },
+      {
         "name": "Đen",
-        "hex": "#18181B"
+        "hex": "#18181B",
+        "image": "assets/images/phones/sony/sony-xperia-1-mark-viii-mark-8-256gb-moi-nguyen-seal-15-500x500.png.webp"
       }
     ],
     "rating": null,
     "sold": "",
     "specsSource": [
-      "https://cellphones.com.vn/dien-thoai-sony-xperia-1-viii.html"
+      "https://viostore.vn/xperia-1-viii-mark-8-16gb-1tb/",
+      "https://viostore.vn/xperia-1-viii-mark-8-16gb-512gb/",
+      "https://viostore.vn/xperia-1-viii-mark-8-12gb-512gb/",
+      "https://viostore.vn/xperia-1-viii-mark-8/"
     ],
-    "specsUpdatedAt": "2026-12-22",
-    "canonicalKey": "sony-sony-xperia-1-viii-5g-vn",
-    "canonicalSource": "",
+    "specsUpdatedAt": "2026-12-26",
+    "canonicalKey": "sony-xperia-1-viii-vs",
+    "canonicalSource": "VioStore",
     "releaseYear": 2026,
-    "releaseDate": "2026-08",
+    "releaseDate": "2026",
     "isNew2026": true,
-    "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantType": "cn_domestic",
+    "variantLabel": "New Seal / Quốc tế",
+    "series": "Xperia 1",
+    "priceSource": "Tổng hợp",
+    "hidden": false,
+    "is_legacy": false
   },
   {
     "id": "xperia-1-vii",
     "name": "Sony Xperia 1 VII",
     "brand": "Sony",
-    "badge": "Ống kính ZEISS",
-    "image": "assets/images/phones/sony/dien-thoai-sony-xperia-1-vii.webp",
+    "badge": "Flagship",
+    "image": "assets/images/phones/sony/sony-xperia-1-mark-vii-mark-7-moi-12gb-256gb-nguyen-seal-12-500x500.png.webp",
     "highlights": [
-      "6.5 inch OLED FHD+ 120 Hz",
-      "Snapdragon 8 Elite"
+      "6.5 inch OLED 120Hz",
+      "Snapdragon 8 Elite • Pin 5000 mAh"
     ],
     "variants": [
       {
-        "storage": "256 GB",
-        "price": 23490000,
+        "storage": "12/256 GB",
+        "price": 24990000,
+        "oldPrice": null,
+        "discount": ""
+      },
+      {
+        "storage": "12/512 GB",
+        "price": 26990000,
         "oldPrice": null,
         "discount": ""
       }
     ],
     "specs": {
       "config": {
-        "os": "Android 15",
+        "os": "Android 15, nâng cấp tối đa 4 đời Android",
         "chipset": "Snapdragon 8 Elite",
-        "cpu": "Kryo",
+        "cpu": "8 nhân (2x4.32 GHz Oryon V2 Phoenix L + 6x3.53 GHz Oryon V2 Phoenix M)",
         "gpu": "Adreno",
         "ram": "12 GB",
-        "storage": "256 GB",
+        "storage": "12GB | 512GB, UFS 4.0",
         "availableStorage": "đang cập nhật!",
         "externalMemory": "Hỗ trợ thẻ nhớ mở rộng 2 TB"
       },
       "cameraDisplay": {
-        "screenSize": "6.5 inches",
+        "screenSize": "6,5 inch, ~86,5% mặt trước",
         "displayTech": "OLED 120 Hz, DCI-P3 100%, BT.2020, 10-bit, cảm biến ánh sáng trước/sau",
         "resolution": "1080 x 2340 pixels (FullHD+)",
-        "glassProtection": "đang cập nhật!",
-        "rearCamera": "Chính 52 MP (f/1.9) + Tele 12 MP (f/2.3–f/3.5) + Góc siêu rộng 50 MP (f/2.0)",
-        "rearVideo": "đang cập nhật!",
+        "glassProtection": "kính (Gorilla Glass Victus 2)",
+        "rearCamera": "48 MP chính, f/1.9, OIS\n12 MP tele, f/2.3, OIS, zoom quang 3,5x\n48 MP góc siêu rộng, f/2.0\nỐng kính Zeiss, cảm biến quang phổ màu, đèn flash LED, HDR, panorama",
+        "rearVideo": "4K@24/30/60/120fps, 1080p@30/60/120fps, HDR, chống rung điện tử",
         "frontCamera": "12 MP (f/2.0)",
-        "frontVideo": "đang cập nhật!"
+        "frontVideo": "4K@30/60fps, 1080p@30/60fps, chống rung điện tử"
       },
       "battery": {
         "capacity": "5000 mAh",
-        "chargingPort": "đang cập nhật!",
-        "chargingTech": "đang cập nhật!"
+        "chargingPort": "USB Type-C",
+        "chargingTech": "Sạc nhanh có dây 30W\nSạc không dây 15W\nSạc ngược không dây"
       },
       "features": {
-        "sensors": "đang cập nhật!",
-        "security": "đang cập nhật!",
-        "waterDust": "đang cập nhật!",
+        "sensors": "Vân tay cạnh viền, gia tốc, con quay hồi chuyển, tiệm cận, la bàn, khí áp kế",
+        "security": "Vân tay cạnh viền, gia tốc, con quay hồi chuyển, tiệm cận, la bàn, khí áp kế",
+        "waterDust": "IP65/IP68",
         "audio": "đang cập nhật!",
-        "special": "đang cập nhật!"
+        "special": "Ống kính ZEISS T*"
       },
       "connectivity": {
         "network": "5G",
-        "sim": "2 SIM (Nano-SIM)",
+        "sim": "1 Nano-SIM + eSIM hoặc 2 Nano-SIM",
         "wifi": "đang cập nhật!",
         "bluetooth": "đang cập nhật!",
         "gps": "đang cập nhật!",
@@ -20521,38 +20627,45 @@
       "design": {
         "dimensions": "đang cập nhật!",
         "weight": "197 g",
-        "materials": "đang cập nhật!",
+        "materials": "Mặt trước kính (Gorilla Glass Victus 2), mặt sau kính (Gorilla Glass Victus), khung nhôm",
         "releaseDate": "06/2025",
-        "variantNote": "Chính hãng VN"
+        "variantNote": "New Seal / Quốc tế"
       }
     },
     "colors": [
       {
-        "name": "Xanh rêu",
-        "hex": "#4D5D53"
+        "name": "Tím",
+        "hex": "#6D28D9",
+        "image": "assets/images/phones/sony/sony-xperia-1-mark-vii-mark-7-moi-12gb-256gb-nguyen-seal-12-500x500.png.webp"
       },
       {
-        "name": "Tím hoa lan",
-        "hex": "#7B6888"
+        "name": "Đen",
+        "hex": "#18181B",
+        "image": "assets/images/phones/sony/sony-xperia-1-mark-vii-mark-7-moi-12gb-256gb-nguyen-seal-13-500x500.png.webp"
       },
       {
-        "name": "Đen chì",
-        "hex": "#1C1C1E"
+        "name": "Xanh lá",
+        "hex": "#3F6212"
       }
     ],
     "rating": 4.8,
     "sold": "680",
     "specsSource": [
-      "https://cellphones.com.vn/dien-thoai-sony-xperia-1-vii.html"
+      "https://viostore.vn/xperia-1-vii-mark-7-512gb/",
+      "https://viostore.vn/xperia-1-vii-mark-7-moi/"
     ],
-    "specsUpdatedAt": "2026-12-22",
-    "canonicalKey": "sony-sony-xperia-1-vii-5g-vn",
-    "canonicalSource": "",
+    "specsUpdatedAt": "2026-12-26",
+    "canonicalKey": "sony-xperia-1-vii-vs",
+    "canonicalSource": "VioStore",
     "releaseYear": 2025,
-    "releaseDate": "2025-06",
+    "releaseDate": "2025",
     "isNew2026": false,
-    "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantType": "cn_domestic",
+    "variantLabel": "New Seal / Quốc tế",
+    "series": "Xperia 1",
+    "priceSource": "Tổng hợp",
+    "hidden": false,
+    "is_legacy": false
   },
   {
     "id": "xperia-10-viii",
@@ -20634,31 +20747,35 @@
     "releaseDate": "2026",
     "isNew2026": true,
     "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantLabel": "Chính hãng",
+    "hidden": true,
+    "is_legacy": true,
+    "priceSource": "Tổng hợp",
+    "series": "Xperia 10"
   },
   {
     "id": "xperia-5-iv",
     "name": "Sony Xperia 5 IV",
     "brand": "Sony",
-    "badge": "Nhỏ gọn cao cấp",
-    "image": "assets/images/phones/sony/1_245.webp",
+    "badge": "Compact",
+    "image": "assets/images/phones/sony/PDX-224_Primary-Image_Black_hyperc.png.webp",
     "highlights": [
-      "6.1 inch OLED 120 Hz nhỏ gọn",
-      "Pin 5000 mAh, mạng 5G"
+      "6.1 inch OLED 120Hz",
+      "SM8450 Snapdragon 8 thế hệ 1 • Pin 5000 mAh"
     ],
     "variants": [
       {
         "storage": "128 GB",
-        "price": null,
+        "price": 5190000,
         "oldPrice": null,
         "discount": ""
       }
     ],
     "specs": {
       "config": {
-        "os": "Android",
+        "os": "Android 12, lên được Android 13",
         "chipset": "Qualcomm SM8450 Snapdragon 8 thế hệ 1 (4 nm)",
-        "cpu": "đang cập nhật!",
+        "cpu": "GPU: Adreno 730",
         "gpu": "Adreno 730",
         "ram": "8 GB",
         "storage": "128 GB",
@@ -20667,7 +20784,7 @@
       },
       "cameraDisplay": {
         "screenSize": "6.1 inches",
-        "displayTech": "đang cập nhật!",
+        "displayTech": "OLED, (21:9), 1 tỷ màu, 120Hz, HDR",
         "resolution": "đang cập nhật!",
         "glassProtection": "đang cập nhật!",
         "rearCamera": "Camera góc rộng: 12MP, f/1.7, 1.8µm Camera tele: 12MP, f/2.4, 60 mm, OIS Camera góc siêu rộng: 12MP, f/2.2, 124˚, 16mm, PDAF",
@@ -20677,7 +20794,7 @@
       },
       "battery": {
         "capacity": "5000 mAh",
-        "chargingPort": "đang cập nhật!",
+        "chargingPort": "USB Type-C",
         "chargingTech": "Sạc nhanh, 50% trong 30 phút (được quảng cáo) Sạc không dây Sạc không dây ngược USB Power Delivery 3.0"
       },
       "features": {
@@ -20700,38 +20817,56 @@
         "weight": "đang cập nhật!",
         "materials": "đang cập nhật!",
         "releaseDate": "09/2022",
-        "variantNote": "Chính hãng"
+        "variantNote": "Bản Nhật / 2 SIM"
       }
     },
-    "colors": [],
+    "colors": [
+      {
+        "name": "Đen",
+        "hex": "#18181B",
+        "image": "assets/images/phones/sony/PDX-224_Primary-Image_Black_hyperc.png.webp"
+      },
+      {
+        "name": "Xanh lá",
+        "hex": "#3F6212"
+      },
+      {
+        "name": "Trắng",
+        "hex": "#E2E8F0"
+      }
+    ],
     "rating": null,
     "sold": "",
     "specsSource": [
-      "https://cellphones.com.vn/mobile/sony.html"
+      "https://viostore.vn/sony-xperia-5-iv-5-mark-4-5g-128gb-nhat-2-sim/"
     ],
-    "specsUpdatedAt": "2026-12-22",
-    "canonicalKey": "sony-sony-xperia-5-iv-5g-vn",
-    "canonicalSource": "",
+    "specsUpdatedAt": "2026-12-26",
+    "canonicalKey": "sony-xperia-5-iv-vs",
+    "canonicalSource": "VioStore",
     "releaseYear": 2022,
-    "releaseDate": "2022-09",
+    "releaseDate": "2022",
     "isNew2026": false,
-    "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantType": "cn_domestic",
+    "variantLabel": "Bản Nhật / 2 SIM",
+    "series": "Xperia 5",
+    "priceSource": "Tổng hợp",
+    "hidden": false,
+    "is_legacy": false
   },
   {
     "id": "xperia-5-v",
     "name": "Sony Xperia 5 V",
     "brand": "Sony",
-    "badge": "Ống kính ZEISS",
-    "image": "assets/images/phones/sony/sony-xperia-5v.webp",
+    "badge": "Compact",
+    "image": "assets/images/phones/sony/132.png.webp",
     "highlights": [
-      "~6.1 inch OLED FHD+ 120 Hz",
-      "Snapdragon 8 Gen 2 (tham khảo)"
+      "6.1 inch OLED 120Hz",
+      "Snapdragon 8 Gen 2 • Pin 5000 mAh"
     ],
     "variants": [
       {
         "storage": "128 GB",
-        "price": null,
+        "price": 8590000,
         "oldPrice": null,
         "discount": ""
       }
@@ -20739,39 +20874,39 @@
     "specs": {
       "config": {
         "os": "Android 13 (có thể nâng cấp)",
-        "chipset": "~Snapdragon 8 Gen 2",
-        "cpu": "đang cập nhật!",
-        "gpu": "đang cập nhật!",
+        "chipset": "Snapdragon 8 Gen 2",
+        "cpu": "8 nhân (1x3.2 GHz Cortex-X3 + 2x2.8 GHz Cortex-A715 + 2x2.8 GHz Cortex-A710 + 3x2.0 GHz Cortex-A510)",
+        "gpu": "Adreno 740",
         "ram": "~8 GB",
         "storage": "128 GB / 256 GB",
         "availableStorage": "đang cập nhật!",
         "externalMemory": "microSDXC"
       },
       "cameraDisplay": {
-        "screenSize": "~6.1 inches",
+        "screenSize": "6,1 inch, ~83,0% mặt trước",
         "displayTech": "OLED FHD+ 120 Hz (21:9)",
-        "resolution": "đang cập nhật!",
-        "glassProtection": "đang cập nhật!",
-        "rearCamera": "48 MP (Exmor T) + 12 MP góc rộng",
-        "rearVideo": "đang cập nhật!",
+        "resolution": "1080 x 2520 pixel (~449 ppi)",
+        "glassProtection": "kính (Gorilla Glass Victus 2)",
+        "rearCamera": "48 MP chính, f/1.9, OIS\n12 MP góc siêu rộng, f/2.2\nỐng kính Zeiss, cảm biến quang phổ màu, đèn flash LED, HDR, panorama",
+        "rearVideo": "4K@24/25/30/60/120fps, 1080p@30/60/120fps, HDR",
         "frontCamera": "12 MP",
-        "frontVideo": "đang cập nhật!"
+        "frontVideo": "4K@30fps, 1080p@30/60fps, chống rung điện tử"
       },
       "battery": {
         "capacity": "~5000 mAh",
-        "chargingPort": "đang cập nhật!",
-        "chargingTech": "Sạc nhanh ~30 W"
+        "chargingPort": "USB Type-C",
+        "chargingTech": "Sạc nhanh có dây 30W\nCó sạc không dây\nSạc ngược không dây"
       },
       "features": {
-        "sensors": "đang cập nhật!",
-        "security": "đang cập nhật!",
+        "sensors": "Vân tay cạnh viền, gia tốc, con quay hồi chuyển, tiệm cận, la bàn, khí áp kế",
+        "security": "Vân tay cạnh viền, gia tốc, con quay hồi chuyển, tiệm cận, la bàn, khí áp kế",
         "waterDust": "IP65/IP68",
         "audio": "Loa stereo, jack 3.5 mm",
-        "special": "đang cập nhật!"
+        "special": "Ống kính ZEISS T*"
       },
       "connectivity": {
         "network": "5G",
-        "sim": "đang cập nhật!",
+        "sim": "1 Nano-SIM + eSIM hoặc 2 Nano-SIM, hỗ trợ 5G",
         "wifi": "đang cập nhật!",
         "bluetooth": "đang cập nhật!",
         "gps": "đang cập nhật!",
@@ -20780,40 +20915,58 @@
       "design": {
         "dimensions": "đang cập nhật!",
         "weight": "đang cập nhật!",
-        "materials": "đang cập nhật!",
+        "materials": "Mặt trước kính (Gorilla Glass Victus 2), mặt sau kính, khung nhôm",
         "releaseDate": "09/2023",
-        "variantNote": "Thông số tham khảo, đang đối chiếu CellphoneS"
+        "variantNote": "Bản Nhật / 2 SIM"
       }
     },
-    "colors": [],
+    "colors": [
+      {
+        "name": "Đen",
+        "hex": "#18181B",
+        "image": "assets/images/phones/sony/132.png.webp"
+      },
+      {
+        "name": "Bạc",
+        "hex": "#E2E8F0"
+      },
+      {
+        "name": "Xanh dương",
+        "hex": "#2563EB"
+      }
+    ],
     "rating": null,
     "sold": "",
     "specsSource": [
-      "https://cellphones.com.vn/mobile/sony.html"
+      "https://viostore.vn/sony-xperia-5-v-5-mark-5-5g-128gb-nhat-2-sim/"
     ],
-    "specsUpdatedAt": "2026-12-22",
-    "canonicalKey": "sony-sony-xperia-5-v-5g-vn",
-    "canonicalSource": "",
+    "specsUpdatedAt": "2026-12-26",
+    "canonicalKey": "sony-xperia-5-v-vs",
+    "canonicalSource": "VioStore",
     "releaseYear": 2023,
-    "releaseDate": "2023-09",
+    "releaseDate": "2023",
     "isNew2026": false,
-    "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantType": "cn_domestic",
+    "variantLabel": "Bản Nhật / 2 SIM",
+    "series": "Xperia 5",
+    "priceSource": "Tổng hợp",
+    "hidden": false,
+    "is_legacy": false
   },
   {
     "id": "xperia-10-v",
     "name": "Sony Xperia 10 V",
     "brand": "Sony",
-    "badge": "Pin bền, siêu nhẹ",
-    "image": "assets/images/phones/sony/sony-xperia-10v.webp",
+    "badge": "Tầm trung",
+    "image": "assets/images/phones/sony/155.png.webp",
     "highlights": [
-      "~6.1 inch OLED FHD+ (21:9)",
-      "Pin ~5000 mAh, nhẹ ~159 g"
+      "6.1 inch OLED",
+      "Snapdragon 695 5G • Pin 5000 mAh"
     ],
     "variants": [
       {
         "storage": "128 GB",
-        "price": null,
+        "price": 3990000,
         "oldPrice": null,
         "discount": ""
       }
@@ -20821,9 +20974,9 @@
     "specs": {
       "config": {
         "os": "Android 13 (có thể nâng cấp)",
-        "chipset": "~Snapdragon 695 5G",
-        "cpu": "đang cập nhật!",
-        "gpu": "đang cập nhật!",
+        "chipset": "Snapdragon 695 5G",
+        "cpu": "8 nhân (2x2.2 GHz + 6x1.7 GHz) GPU: Adreno 619",
+        "gpu": "Adreno 619",
         "ram": "~6 GB / 8 GB",
         "storage": "128 GB",
         "availableStorage": "đang cập nhật!",
@@ -20831,8 +20984,8 @@
       },
       "cameraDisplay": {
         "screenSize": "~6.1 inches",
-        "displayTech": "OLED FHD+ 60 Hz (21:9)",
-        "resolution": "đang cập nhật!",
+        "displayTech": "OLED, Gorilla Glass Victus 1 tỷ màu, HDR, Triluminos display, 60Hz",
+        "resolution": "1080 x 2520 pixel",
         "glassProtection": "đang cập nhật!",
         "rearCamera": "48 MP + 8 MP góc rộng + 8 MP tele 2x",
         "rearVideo": "đang cập nhật!",
@@ -20841,8 +20994,8 @@
       },
       "battery": {
         "capacity": "~5000 mAh",
-        "chargingPort": "đang cập nhật!",
-        "chargingTech": "đang cập nhật!"
+        "chargingPort": "USB Type-C",
+        "chargingTech": "Sạc nhanh có dây 21W"
       },
       "features": {
         "sensors": "đang cập nhật!",
@@ -20853,7 +21006,7 @@
       },
       "connectivity": {
         "network": "5G",
-        "sim": "đang cập nhật!",
+        "sim": "1 Nano-SIM, hỗ trợ 5G",
         "wifi": "đang cập nhật!",
         "bluetooth": "đang cập nhật!",
         "gps": "đang cập nhật!",
@@ -20864,23 +21017,45 @@
         "weight": "~159 g",
         "materials": "đang cập nhật!",
         "releaseDate": "05/2023",
-        "variantNote": "Thông số tham khảo, đang đối chiếu CellphoneS"
+        "variantNote": "Bản Nhật / 5G"
       }
     },
-    "colors": [],
+    "colors": [
+      {
+        "name": "Trắng",
+        "hex": "#E2E8F0",
+        "image": "assets/images/phones/sony/155.png.webp"
+      },
+      {
+        "name": "Xanh lá",
+        "hex": "#3F6212"
+      },
+      {
+        "name": "Tím",
+        "hex": "#6D28D9"
+      },
+      {
+        "name": "Đen",
+        "hex": "#18181B"
+      }
+    ],
     "rating": null,
     "sold": "",
     "specsSource": [
-      "https://cellphones.com.vn/mobile/sony.html"
+      "https://viostore.vn/sony-xperia-10-v-mark-5-5g-128g/"
     ],
-    "specsUpdatedAt": "2026-12-22",
-    "canonicalKey": "sony-sony-xperia-10-v-5g-vn",
-    "canonicalSource": "",
+    "specsUpdatedAt": "2026-12-26",
+    "canonicalKey": "sony-xperia-10-v-vs",
+    "canonicalSource": "VioStore",
     "releaseYear": 2023,
-    "releaseDate": "2023-05",
+    "releaseDate": "2023",
     "isNew2026": false,
-    "variantType": "official_vn",
-    "variantLabel": "Chính hãng"
+    "variantType": "cn_domestic",
+    "variantLabel": "Bản Nhật / 5G",
+    "series": "Xperia 10",
+    "priceSource": "Tổng hợp",
+    "hidden": false,
+    "is_legacy": false
   },
   {
     "id": "xperia-x-compact",
@@ -20889,7 +21064,7 @@
     "badge": "Đời cổ 2016",
     "image": "assets/images/phones/sony/sony-xperia-x-compact_2_.webp",
     "highlights": [
-      "~4.6 inch HD nhỏ gọn",
+      "4.6 inch HD nhỏ gọn",
       "Camera sau 23 MP"
     ],
     "variants": [
@@ -20960,7 +21135,11 @@
     "releaseDate": "2016-09",
     "isNew2026": false,
     "variantType": "official_vn",
-    "variantLabel": "Tham khảo"
+    "variantLabel": "Tham khảo",
+    "hidden": true,
+    "is_legacy": true,
+    "priceSource": "Tổng hợp",
+    "series": "Xperia XZ / Z / Khác"
   },
   {
     "id": "vivo-iqoo-z11x",
@@ -21081,7 +21260,7 @@
     "isNew2026": true,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-iqoo-z11-turbo",
@@ -21194,7 +21373,7 @@
     "isNew2026": true,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-iqoo-neo-12",
@@ -21315,7 +21494,7 @@
     "isNew2026": true,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-iqoo-15",
@@ -21438,7 +21617,7 @@
     "isNew2026": true,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-iqoo-16",
@@ -21553,7 +21732,7 @@
     "isNew2026": true,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-y04-chinh-hang",
@@ -21658,7 +21837,7 @@
     "isNew2026": false,
     "variantType": "official_vn",
     "variantLabel": "Chính hãng",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-y19s-pro-chinh-hang",
@@ -21761,7 +21940,7 @@
     "isNew2026": false,
     "variantType": "official_vn",
     "variantLabel": "Chính hãng",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-y21d-chinh-hang",
@@ -21866,7 +22045,7 @@
     "isNew2026": true,
     "variantType": "official_vn",
     "variantLabel": "Chính hãng",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-iqoo-z10x-5g",
@@ -21981,7 +22160,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-y78-5g",
@@ -22078,7 +22257,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-iqoo-z9-turbo-endurance-edition",
@@ -22193,7 +22372,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-y31d-chinh-hang",
@@ -22292,7 +22471,7 @@
     "isNew2026": true,
     "variantType": "official_vn",
     "variantLabel": "Chính hãng",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-iqoo-z11",
@@ -22413,7 +22592,7 @@
     "isNew2026": true,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-iqoo-z10-turbo",
@@ -22532,7 +22711,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-iqoo-z10-turbo-plus",
@@ -22647,7 +22826,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-x200-5g",
@@ -22760,7 +22939,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-iqoo-15t",
@@ -22881,7 +23060,7 @@
     "isNew2026": true,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-x200-pro-mini",
@@ -22998,7 +23177,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-x200s-5g",
@@ -23117,7 +23296,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-iqoo-13-5g",
@@ -23236,7 +23415,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-x300-5g",
@@ -23361,7 +23540,7 @@
     "isNew2026": true,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-x200-pro-5g",
@@ -23480,7 +23659,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-x200-ultra",
@@ -23589,7 +23768,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-iqoo-z10-lite-5g",
@@ -23694,7 +23873,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-y300-5g",
@@ -23809,7 +23988,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-y300t-5g",
@@ -23924,7 +24103,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-iqoo-z11-lite-44w-5g",
@@ -24035,7 +24214,7 @@
     "isNew2026": true,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-y500-5g",
@@ -24150,7 +24329,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-y28s-5g-global",
@@ -24243,7 +24422,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-iqoo-z10r-dgw",
@@ -24348,7 +24527,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-y200-gt-5g",
@@ -24459,7 +24638,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-y29-chinh-hang",
@@ -24564,7 +24743,7 @@
     "isNew2026": false,
     "variantType": "official_vn",
     "variantLabel": "Chính hãng",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-v40-lite-chinh-hang",
@@ -24661,7 +24840,7 @@
     "isNew2026": false,
     "variantType": "official_vn",
     "variantLabel": "Chính hãng",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-t3-5g",
@@ -24760,7 +24939,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-y400-pro-plus",
@@ -24844,7 +25023,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-s20-5g",
@@ -24959,7 +25138,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-y300-pro-plus",
@@ -25074,7 +25253,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-y37-pro-5g",
@@ -25171,7 +25350,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-iqoo-z10-5g",
@@ -25255,7 +25434,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-y300-gt",
@@ -25360,7 +25539,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-iqoo-neo-9-pro-5g",
@@ -25469,7 +25648,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-y100-chinh-hang",
@@ -25568,7 +25747,7 @@
     "isNew2026": false,
     "variantType": "official_vn",
     "variantLabel": "Chính hãng",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-v40-lite-5g-tich-hop-ai",
@@ -25667,7 +25846,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-iqoo-neo-10r-5g",
@@ -25772,7 +25951,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-iqoo-z11s",
@@ -25887,7 +26066,7 @@
     "isNew2026": true,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-y700-pro-max",
@@ -25971,7 +26150,7 @@
     "isNew2026": true,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-y600-pro",
@@ -26096,7 +26275,7 @@
     "isNew2026": true,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-iqoo-neo-10s",
@@ -26180,7 +26359,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-v40e-5g",
@@ -26279,7 +26458,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-v50e-5g",
@@ -26378,7 +26557,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-v60e-5g",
@@ -26483,7 +26662,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-iqoo-neo-10s-pro",
@@ -26567,7 +26746,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-t3-ultra-5g",
@@ -26672,7 +26851,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-s30-5g",
@@ -26785,7 +26964,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-v50-lite-5g-chinh-hang",
@@ -26888,7 +27067,7 @@
     "isNew2026": false,
     "variantType": "official_vn",
     "variantLabel": "Chính hãng",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-x300-fe-5g",
@@ -26972,7 +27151,7 @@
     "isNew2026": true,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-v40-5g",
@@ -27087,7 +27266,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-iqoo-15-mini",
@@ -27171,7 +27350,7 @@
     "isNew2026": true,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-s50-5g",
@@ -27290,7 +27469,7 @@
     "isNew2026": true,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-iqoo-neo-11-pro",
@@ -27374,7 +27553,7 @@
     "isNew2026": true,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-s30-pro-mini",
@@ -27487,7 +27666,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-iqoo-15r",
@@ -27592,7 +27771,7 @@
     "isNew2026": true,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-v70-lite",
@@ -27676,7 +27855,7 @@
     "isNew2026": true,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-s70-5g",
@@ -27785,7 +27964,7 @@
     "isNew2026": true,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-iqoo-16s",
@@ -27884,7 +28063,7 @@
     "isNew2026": true,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-s50-pro-mini",
@@ -27993,7 +28172,7 @@
     "isNew2026": true,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-iqoo-z12-turbo",
@@ -28095,7 +28274,7 @@
     "isNew2026": true,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-iqoo-16r",
@@ -28203,7 +28382,7 @@
     "isNew2026": true,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-v40-pro-5g",
@@ -28312,7 +28491,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-s70-flagship-edition",
@@ -28421,7 +28600,7 @@
     "isNew2026": true,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-x300-pro-mini",
@@ -28505,7 +28684,7 @@
     "isNew2026": true,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-x200-fe",
@@ -28612,7 +28791,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-x100s-pro-5g",
@@ -28721,7 +28900,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-x300-e",
@@ -28824,7 +29003,7 @@
     "isNew2026": true,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-x300s",
@@ -28943,7 +29122,7 @@
     "isNew2026": true,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-x100-ultra-5g",
@@ -29052,7 +29231,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-x500-e-5g",
@@ -29151,7 +29330,7 @@
     "isNew2026": true,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-iqoo-15-ultra",
@@ -29256,7 +29435,7 @@
     "isNew2026": true,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-x500s-5g",
@@ -29352,7 +29531,7 @@
     "isNew2026": true,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-x500-pro",
@@ -29465,7 +29644,7 @@
     "isNew2026": true,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-x-fold-5",
@@ -29580,7 +29759,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-x500-ultra",
@@ -29682,7 +29861,7 @@
     "isNew2026": true,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-x-fold-6-5g",
@@ -29801,7 +29980,7 @@
     "isNew2026": true,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-x-fold-3-pro-5g",
@@ -29900,7 +30079,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-iqoo-13-pro-5g",
@@ -29984,7 +30163,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-iqoo-neo-9-racing-edition-5g",
@@ -30068,7 +30247,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-y19s-chinh-hang",
@@ -30177,7 +30356,7 @@
     "isNew2026": false,
     "variantType": "official_vn",
     "variantLabel": "Chính hãng",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-iqoo-z9x-5g",
@@ -30286,7 +30465,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-iqoo-neo-9-5g",
@@ -30399,7 +30578,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-iqoo-neo-9s-pro-5g",
@@ -30502,7 +30681,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-iqoo-neo-9s-pro-plus-5g",
@@ -30611,7 +30790,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-iqoo-neo-10-pro",
@@ -30726,7 +30905,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-x100s-5g",
@@ -30839,7 +31018,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-iqoo-neo-11-5g",
@@ -30958,7 +31137,7 @@
     "isNew2026": true,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-iqoo-z9-turbo-5g",
@@ -31073,7 +31252,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-iqoo-z9-5g",
@@ -31182,7 +31361,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-iqoo-z9-turbo-plus",
@@ -31291,7 +31470,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-iqoo-neo-10",
@@ -31406,7 +31585,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-iqoo-z10-turbo-pro",
@@ -31525,7 +31704,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-iqoo-neo-10-pro-plus",
@@ -31640,7 +31819,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-y17-chinh-hang",
@@ -31739,7 +31918,7 @@
     "isNew2026": false,
     "variantType": "official_vn",
     "variantLabel": "Chính hãng",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-iqoo-z9-lite-5g",
@@ -31838,7 +32017,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-y03-chinh-hang",
@@ -31937,7 +32116,7 @@
     "isNew2026": false,
     "variantType": "official_vn",
     "variantLabel": "Chính hãng",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-iqoo-z7i-5g",
@@ -32042,7 +32221,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-iqoo-z8x-5g",
@@ -32151,7 +32330,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-y200t-5g",
@@ -32262,7 +32441,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-y17s",
@@ -32355,7 +32534,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-y27s",
@@ -32454,7 +32633,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-y78t-5g",
@@ -32563,7 +32742,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-iqoo-z7x-5g",
@@ -32672,7 +32851,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-y77t-5g",
@@ -32775,7 +32954,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-v19-chinh-hang",
@@ -32874,7 +33053,7 @@
     "isNew2026": false,
     "variantType": "official_vn",
     "variantLabel": "Chính hãng",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-iqoo-z7",
@@ -32983,7 +33162,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-y300-pro-5g",
@@ -33102,7 +33281,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-y100i-5g",
@@ -33195,7 +33374,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-y35m-plus-5g",
@@ -33294,7 +33473,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-iqoo-z9s-5g",
@@ -33399,7 +33578,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-y35-plus-5g",
@@ -33514,7 +33693,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-y28-chinh-hang",
@@ -33613,7 +33792,7 @@
     "isNew2026": false,
     "variantType": "official_vn",
     "variantLabel": "Chính hãng",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-iqoo-neo-8-5g",
@@ -33722,7 +33901,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-iqoo-z8-5g",
@@ -33831,7 +34010,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-y200-5g",
@@ -33924,7 +34103,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-s17e-5g",
@@ -34033,7 +34212,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-s15e",
@@ -34142,7 +34321,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-iqoo-z7-pro-5g",
@@ -34241,7 +34420,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-t2-pro-5g",
@@ -34340,7 +34519,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-y78m-5g",
@@ -34433,7 +34612,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-s18e-5g",
@@ -34536,7 +34715,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-t2-4g",
@@ -34633,7 +34812,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "vivo-t3-pro-5g-global",
@@ -34732,7 +34911,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "Nội địa",
-    "priceSource": "MobileCity"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "huawei-mate-90-rs-ultimate",
@@ -34844,7 +35023,7 @@
     "isNew2026": true,
     "variantType": "cn_domestic",
     "variantLabel": "New Seal / Nội địa",
-    "priceSource": "VioStore"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "huawei-mate-90-pro-max-collector-s-edition",
@@ -34961,7 +35140,7 @@
     "isNew2026": true,
     "variantType": "cn_domestic",
     "variantLabel": "New Seal / Nội địa",
-    "priceSource": "VioStore"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "huawei-mate-90-pro-max",
@@ -35078,7 +35257,7 @@
     "isNew2026": true,
     "variantType": "cn_domestic",
     "variantLabel": "New Seal / Nội địa",
-    "priceSource": "VioStore"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "huawei-mate-90-pro",
@@ -35201,7 +35380,7 @@
     "isNew2026": true,
     "variantType": "cn_domestic",
     "variantLabel": "New Seal / Nội địa",
-    "priceSource": "VioStore"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "huawei-mate-90",
@@ -35317,7 +35496,7 @@
     "isNew2026": true,
     "variantType": "cn_domestic",
     "variantLabel": "New Seal / Nội địa",
-    "priceSource": "VioStore"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "huawei-mate-80",
@@ -35434,7 +35613,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "New Seal / Nội địa",
-    "priceSource": "VioStore"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "huawei-mate-80-pro-max-wind",
@@ -35535,7 +35714,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "New Seal / Nội địa",
-    "priceSource": "VioStore"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "huawei-mate-80-pro-max",
@@ -35646,7 +35825,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "New Seal / Nội địa",
-    "priceSource": "VioStore"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "huawei-mate-80-pro",
@@ -35769,7 +35948,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "New Seal / Nội địa",
-    "priceSource": "VioStore"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "huawei-mate-70-pro-plus",
@@ -35871,7 +36050,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "New Seal / Nội địa",
-    "priceSource": "VioStore"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "huawei-mate-70-pro-premium-edition",
@@ -35974,7 +36153,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "New Seal / Nội địa",
-    "priceSource": "VioStore"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "huawei-mate-70-pro",
@@ -36077,7 +36256,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "New Seal / Nội địa",
-    "priceSource": "VioStore"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "huawei-mate-70-air",
@@ -36182,7 +36361,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "New Seal / Nội địa",
-    "priceSource": "VioStore"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "huawei-mate-50-pro",
@@ -36291,7 +36470,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "New Seal / Nội địa",
-    "priceSource": "VioStore"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "huawei-hi-enjoy-80-plus",
@@ -36396,7 +36575,7 @@
     "isNew2026": true,
     "variantType": "cn_domestic",
     "variantLabel": "New Seal / Nội địa",
-    "priceSource": "VioStore"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "huawei-pura-90-pro-max",
@@ -36523,7 +36702,7 @@
     "isNew2026": true,
     "variantType": "cn_domestic",
     "variantLabel": "New Seal / Nội địa",
-    "priceSource": "VioStore"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "huawei-pura-90-pro",
@@ -36650,7 +36829,7 @@
     "isNew2026": true,
     "variantType": "cn_domestic",
     "variantLabel": "New Seal / Nội địa",
-    "priceSource": "VioStore"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "huawei-pura-90",
@@ -36762,7 +36941,7 @@
     "isNew2026": true,
     "variantType": "cn_domestic",
     "variantLabel": "New Seal / Nội địa",
-    "priceSource": "VioStore"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "pura-80-ultra",
@@ -36863,7 +37042,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "New Seal / Nội địa",
-    "priceSource": "VioStore"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "huawei-pura-80-pro-plus",
@@ -36972,7 +37151,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "New Seal / Nội địa",
-    "priceSource": "VioStore"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "huawei-pura-80-pro",
@@ -37088,7 +37267,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "New Seal / Nội địa",
-    "priceSource": "VioStore"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "huawei-pura-80",
@@ -37204,7 +37383,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "New Seal / Nội địa",
-    "priceSource": "VioStore"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "huawei-pura-x-collector-s-edition",
@@ -37331,7 +37510,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "New Seal / Nội địa",
-    "priceSource": "VioStore"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "huawei-pura-x",
@@ -37449,7 +37628,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "New Seal / Nội địa",
-    "priceSource": "VioStore"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "huawei-pura-x-view",
@@ -37565,7 +37744,7 @@
     "isNew2026": true,
     "variantType": "cn_domestic",
     "variantLabel": "New Seal / Nội địa",
-    "priceSource": "VioStore"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "huawei-pura-x-max-collector-s-edition",
@@ -37692,7 +37871,7 @@
     "isNew2026": true,
     "variantType": "cn_domestic",
     "variantLabel": "New Seal / Nội địa",
-    "priceSource": "VioStore"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "huawei-pura-x-max",
@@ -37819,7 +37998,7 @@
     "isNew2026": true,
     "variantType": "cn_domestic",
     "variantLabel": "New Seal / Nội địa",
-    "priceSource": "VioStore"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "huawei-mate-xt-2-ultimate-design",
@@ -37931,7 +38110,7 @@
     "isNew2026": true,
     "variantType": "cn_domestic",
     "variantLabel": "New Seal / Nội địa",
-    "priceSource": "VioStore"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "huawei-mate-x6-collector-s-edition",
@@ -38058,7 +38237,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "New Seal / Nội địa",
-    "priceSource": "VioStore"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "huawei-mate-x6",
@@ -38185,7 +38364,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "New Seal / Nội địa",
-    "priceSource": "VioStore"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "huawei-mate-x7-collector-s-edition",
@@ -38319,7 +38498,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "New Seal / Nội địa",
-    "priceSource": "VioStore"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "huawei-mate-x7",
@@ -38448,7 +38627,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "New Seal / Nội địa",
-    "priceSource": "VioStore"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "huawei-mate-x8-collector-s-edition",
@@ -38582,7 +38761,7 @@
     "isNew2026": true,
     "variantType": "cn_domestic",
     "variantLabel": "New Seal / Nội địa",
-    "priceSource": "VioStore"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "huawei-mate-x8",
@@ -38716,7 +38895,7 @@
     "isNew2026": true,
     "variantType": "cn_domestic",
     "variantLabel": "New Seal / Nội địa",
-    "priceSource": "VioStore"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "huawei-mate-xts-ultimate-design",
@@ -38832,7 +39011,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "New Seal / Nội địa",
-    "priceSource": "VioStore"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "huawei-mate-xt-2-ultimate-design-lingdun-anti-spy-screen",
@@ -38944,7 +39123,7 @@
     "isNew2026": true,
     "variantType": "cn_domestic",
     "variantLabel": "New Seal / Nội địa",
-    "priceSource": "VioStore"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "huawei-mate-xt-ultimate-design",
@@ -39038,7 +39217,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "New Seal / Nội địa",
-    "priceSource": "VioStore"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "huawei-enjoy-50z",
@@ -39142,7 +39321,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "New Seal / Nội địa",
-    "priceSource": "VioStore"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "huawei-enjoy-50-pro",
@@ -39251,7 +39430,7 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "New Seal / Nội địa",
-    "priceSource": "VioStore"
+    "priceSource": "Tổng hợp"
   },
   {
     "id": "huawei-enjoy-60-pro",
@@ -39355,6 +39534,1603 @@
     "isNew2026": false,
     "variantType": "cn_domestic",
     "variantLabel": "New Seal / Nội địa",
-    "priceSource": "VioStore"
+    "priceSource": "Tổng hợp"
+  },
+  {
+    "id": "sony-xperia-1-vi",
+    "name": "Sony Xperia 1 VI",
+    "brand": "Sony",
+    "series": "Xperia 1",
+    "badge": "Flagship",
+    "image": "assets/images/phones/sony/sony-xperia-1-mark-vi-mark-6-256gb-nhat-2-sim-11-500x500.png.webp",
+    "highlights": [
+      "6.5 inch OLED 120Hz",
+      "Snapdragon 8 Gen 3 • Pin 5000 mAh"
+    ],
+    "variants": [
+      {
+        "storage": "256 GB",
+        "price": 13290000,
+        "oldPrice": null,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "config": {
+        "os": "Android 14, lên được Android 16, nâng cấp tối đa 3 đời Android",
+        "chipset": "Snapdragon 8 Gen 3 (4 nm)",
+        "cpu": "8 nhân (1x3.3 GHz Cortex-X4 + 3x3.2 GHz Cortex-A720 + 2x3.0 GHz Cortex-A720 + 2x2.3 GHz Cortex-A520)",
+        "gpu": "Adreno 750",
+        "ram": "12GB",
+        "storage": "12GB | 256GB, UFS 4.0",
+        "availableStorage": "đang cập nhật!",
+        "externalMemory": "đang cập nhật!"
+      },
+      "cameraDisplay": {
+        "screenSize": "6,5 inch, ~86,5% mặt trước",
+        "displayTech": "OLED LTPO, 1 tỷ màu, 120Hz, HDR",
+        "resolution": "1080 x 2340 pixel (~396 ppi)",
+        "glassProtection": "kính (Gorilla Glass Victus 2)",
+        "rearCamera": "48 MP chính, f/1.9, OIS\n12 MP tele, f/2.3, OIS, zoom quang 3,5x\n12 MP góc siêu rộng, f/2.2, 123˚\nỐng kính Zeiss, cảm biến quang phổ màu, đèn flash LED, HDR, panorama",
+        "rearVideo": "4K@24/30/60/120fps, 1080p@30/60/120fps, HDR, chống rung điện tử",
+        "frontCamera": "12 MP, f/2.0\nHDR",
+        "frontVideo": "4K@30/60fps, 1080p@30/60fps, chống rung điện tử"
+      },
+      "battery": {
+        "capacity": "5000 mAh",
+        "chargingPort": "đang cập nhật!",
+        "chargingTech": "Sạc nhanh có dây 30W\nSạc không dây 15W\nSạc ngược không dây"
+      },
+      "features": {
+        "sensors": "Vân tay cạnh viền, gia tốc, con quay hồi chuyển, tiệm cận, la bàn, khí áp kế",
+        "security": "Vân tay cạnh viền, gia tốc, con quay hồi chuyển, tiệm cận, la bàn, khí áp kế",
+        "waterDust": "IP65/IP68",
+        "audio": "đang cập nhật!",
+        "special": "Ống kính ZEISS T*"
+      },
+      "connectivity": {
+        "network": "4G LTE",
+        "sim": "1 Nano-SIM + eSIM hoặc 2 Nano-SIM",
+        "wifi": "đang cập nhật!",
+        "bluetooth": "đang cập nhật!",
+        "gps": "đang cập nhật!",
+        "other": "đang cập nhật!"
+      },
+      "design": {
+        "dimensions": "đang cập nhật!",
+        "weight": "đang cập nhật!",
+        "materials": "Mặt trước kính (Gorilla Glass Victus 2), mặt sau kính (Gorilla Glass Victus), khung nhôm",
+        "releaseDate": "2024",
+        "variantNote": "Bản Nhật / Likenew"
+      }
+    },
+    "colors": [
+      {
+        "name": "Đỏ",
+        "hex": "#991B1B",
+        "image": "assets/images/phones/sony/sony-xperia-1-mark-vi-mark-6-256gb-nhat-2-sim-11-500x500.png.webp"
+      },
+      {
+        "name": "Đen",
+        "hex": "#18181B"
+      },
+      {
+        "name": "Bạc",
+        "hex": "#E2E8F0"
+      },
+      {
+        "name": "Xanh rêu",
+        "hex": "#3F6212"
+      }
+    ],
+    "rating": null,
+    "sold": "",
+    "priceSource": "Tổng hợp",
+    "variantType": "cn_domestic",
+    "variantLabel": "Bản Nhật / Likenew",
+    "releaseYear": 2024,
+    "releaseDate": "2024",
+    "isNew2026": false,
+    "hidden": false,
+    "is_legacy": false,
+    "specsSource": [
+      "https://viostore.vn/sony-xperia-1-mark-6-cu/"
+    ],
+    "specsUpdatedAt": "2026-12-26",
+    "canonicalKey": "sony-sony-xperia-1-vi-vs",
+    "canonicalSource": "VioStore"
+  },
+  {
+    "id": "sony-xperia-1-v",
+    "name": "Sony Xperia 1 V",
+    "brand": "Sony",
+    "series": "Xperia 1",
+    "badge": "Flagship",
+    "image": "assets/images/phones/sony/136.png.webp",
+    "highlights": [
+      "6.5 inch OLED 120Hz",
+      "Snapdragon 8 Gen 2 • Pin 5000 mAh"
+    ],
+    "variants": [
+      {
+        "storage": "12/256 GB",
+        "price": 11490000,
+        "oldPrice": null,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "config": {
+        "os": "Android 13, lên được Android 15",
+        "chipset": "Snapdragon 8 Gen 2 (4 nm)",
+        "cpu": "8 nhân (1x3.2 GHz Cortex-X3 + 2x2.8 GHz Cortex-A715 + 2x2.8 GHz Cortex-A710 + 3x2.0 GHz Cortex-A510)",
+        "gpu": "Adreno 740",
+        "ram": "12GB",
+        "storage": "12GB | 256GB, UFS 4.0",
+        "availableStorage": "đang cập nhật!",
+        "externalMemory": "đang cập nhật!"
+      },
+      "cameraDisplay": {
+        "screenSize": "6,5 inch, ~84,2% mặt trước",
+        "displayTech": "OLED, 1 tỷ màu, 120Hz, HDR",
+        "resolution": "1644 x 3840 pixel (~643 ppi)",
+        "glassProtection": "kính (Gorilla Glass Victus 2)",
+        "rearCamera": "48 MP chính, f/1.9, OIS\n12 MP tele, f/2.3, OIS, zoom quang 3,5x\n12 MP góc siêu rộng, f/2.2\nỐng kính Zeiss, cảm biến quang phổ màu, đèn flash LED, HDR, panorama",
+        "rearVideo": "4K@24/25/30/60/120fps, 1080p@30/60/120fps, HDR",
+        "frontCamera": "12 MP, f/2.0",
+        "frontVideo": "4K@30/60fps, 1080p@30/60fps, chống rung điện tử"
+      },
+      "battery": {
+        "capacity": "5000 mAh",
+        "chargingPort": "USB Type-C",
+        "chargingTech": "Sạc nhanh có dây 30W\nCó sạc không dây\nSạc ngược không dây"
+      },
+      "features": {
+        "sensors": "đang cập nhật!",
+        "security": "đang cập nhật!",
+        "waterDust": "IP65/IP68",
+        "audio": "đang cập nhật!",
+        "special": "Ống kính ZEISS T*"
+      },
+      "connectivity": {
+        "network": "4G LTE",
+        "sim": "1 Nano-SIM + eSIM hoặc 2 Nano-SIM, hỗ trợ 5G",
+        "wifi": "đang cập nhật!",
+        "bluetooth": "đang cập nhật!",
+        "gps": "đang cập nhật!",
+        "other": "đang cập nhật!"
+      },
+      "design": {
+        "dimensions": "đang cập nhật!",
+        "weight": "đang cập nhật!",
+        "materials": "Mặt trước kính (Gorilla Glass Victus 2), mặt sau kính (Gorilla Glass Victus), khung nhôm",
+        "releaseDate": "2023",
+        "variantNote": "Bản Nhật / 2 SIM"
+      }
+    },
+    "colors": [
+      {
+        "name": "Bạc",
+        "hex": "#E2E8F0",
+        "image": "assets/images/phones/sony/136.png.webp"
+      },
+      {
+        "name": "Đen",
+        "hex": "#18181B"
+      },
+      {
+        "name": "Xanh rêu",
+        "hex": "#3F6212"
+      }
+    ],
+    "rating": null,
+    "sold": "",
+    "priceSource": "Tổng hợp",
+    "variantType": "cn_domestic",
+    "variantLabel": "Bản Nhật / 2 SIM",
+    "releaseYear": 2023,
+    "releaseDate": "2023",
+    "isNew2026": false,
+    "hidden": false,
+    "is_legacy": false,
+    "specsSource": [
+      "https://viostore.vn/sony-xperia-1-mark-v-mark-5-256gb-nhat-2-sim/",
+      "https://viostore.vn/sony-xperia-1-mark-v-mark-5-snapdragon-8-gen-2/"
+    ],
+    "specsUpdatedAt": "2026-12-26",
+    "canonicalKey": "sony-sony-xperia-1-v-vs",
+    "canonicalSource": "VioStore"
+  },
+  {
+    "id": "sony-xperia-1-iv",
+    "name": "Sony Xperia 1 IV",
+    "brand": "Sony",
+    "series": "Xperia 1",
+    "badge": "Flagship",
+    "image": "assets/images/phones/sony/2-2.png.webp",
+    "highlights": [
+      "6.5 inch OLED 120Hz",
+      "Snapdragon 8 Gen 1 • Pin 5000 mAh"
+    ],
+    "variants": [
+      {
+        "storage": "256 GB",
+        "price": 6990000,
+        "oldPrice": null,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "config": {
+        "os": "Android 12",
+        "chipset": "Snapdragon 8 Gen 1",
+        "cpu": "8 nhân (1x3 GHz + 3x2.42 GHz + 4x1.8 GHz)",
+        "gpu": "Adreno 730",
+        "ram": "12GB",
+        "storage": "12GB | 256GB",
+        "availableStorage": "đang cập nhật!",
+        "externalMemory": "đang cập nhật!"
+      },
+      "cameraDisplay": {
+        "screenSize": "6,5 inch",
+        "displayTech": "OLED, 4K, 120Hz",
+        "resolution": "1644 x 3840 pixel",
+        "glassProtection": "đang cập nhật!",
+        "rearCamera": "12 MP + 12 MP + 12 MP",
+        "rearVideo": "đang cập nhật!",
+        "frontCamera": "12 MP",
+        "frontVideo": "đang cập nhật!"
+      },
+      "battery": {
+        "capacity": "5000 mAh",
+        "chargingPort": "USB Type-C",
+        "chargingTech": "đang cập nhật!"
+      },
+      "features": {
+        "sensors": "đang cập nhật!",
+        "security": "đang cập nhật!",
+        "waterDust": "đang cập nhật!",
+        "audio": "đang cập nhật!",
+        "special": "đang cập nhật!"
+      },
+      "connectivity": {
+        "network": "4G LTE",
+        "sim": "1 Nano-SIM + eSIM, hỗ trợ 5G",
+        "wifi": "đang cập nhật!",
+        "bluetooth": "đang cập nhật!",
+        "gps": "đang cập nhật!",
+        "other": "đang cập nhật!"
+      },
+      "design": {
+        "dimensions": "đang cập nhật!",
+        "weight": "đang cập nhật!",
+        "materials": "đang cập nhật!",
+        "releaseDate": "2022",
+        "variantNote": "Bản Nhật / 2 SIM"
+      }
+    },
+    "colors": [
+      {
+        "name": "Đen",
+        "hex": "#18181B",
+        "image": "assets/images/phones/sony/2-2.png.webp"
+      },
+      {
+        "name": "Trắng",
+        "hex": "#E2E8F0"
+      },
+      {
+        "name": "Tím",
+        "hex": "#6D28D9"
+      }
+    ],
+    "rating": null,
+    "sold": "",
+    "priceSource": "Tổng hợp",
+    "variantType": "cn_domestic",
+    "variantLabel": "Bản Nhật / 2 SIM",
+    "releaseYear": 2022,
+    "releaseDate": "2022",
+    "isNew2026": false,
+    "hidden": false,
+    "is_legacy": false,
+    "specsSource": [
+      "https://viostore.vn/sony-xperia-1-mark-iv-mark-4-256gb-nhat-2-sim/"
+    ],
+    "specsUpdatedAt": "2026-12-26",
+    "canonicalKey": "sony-sony-xperia-1-iv-vs",
+    "canonicalSource": "VioStore"
+  },
+  {
+    "id": "sony-xperia-1-iii",
+    "name": "Sony Xperia 1 III",
+    "brand": "Sony",
+    "series": "Xperia 1",
+    "badge": "Cận cao cấp",
+    "image": "assets/images/phones/sony/sony-xperia-1-ii-600x600-600x600_1665560671_1681805055.jpg.webp",
+    "highlights": [
+      "6.5 inch OLED",
+      "Snapdragon 888 • Pin 4500 mAh"
+    ],
+    "variants": [
+      {
+        "storage": "256 GB",
+        "price": 5690000,
+        "oldPrice": null,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "config": {
+        "os": "Android 12",
+        "chipset": "Snapdragon 888",
+        "cpu": "đang cập nhật!",
+        "gpu": "đang cập nhật!",
+        "ram": "12GB",
+        "storage": "12GB | 256GB",
+        "availableStorage": "đang cập nhật!",
+        "externalMemory": "đang cập nhật!"
+      },
+      "cameraDisplay": {
+        "screenSize": "6,5 inch",
+        "displayTech": "OLED Ultra HD (4K)",
+        "resolution": "đang cập nhật!",
+        "glassProtection": "đang cập nhật!",
+        "rearCamera": "12 MP + 12 MP, 12 MP, 0.3 MP",
+        "rearVideo": "đang cập nhật!",
+        "frontCamera": "8 MP",
+        "frontVideo": "đang cập nhật!"
+      },
+      "battery": {
+        "capacity": "4500 mAh",
+        "chargingPort": "USB Type-C",
+        "chargingTech": "Sạc nhanh có dây 30W"
+      },
+      "features": {
+        "sensors": "đang cập nhật!",
+        "security": "đang cập nhật!",
+        "waterDust": "đang cập nhật!",
+        "audio": "đang cập nhật!",
+        "special": "đang cập nhật!"
+      },
+      "connectivity": {
+        "network": "5G",
+        "sim": "1 Nano-SIM, hỗ trợ 5G",
+        "wifi": "đang cập nhật!",
+        "bluetooth": "đang cập nhật!",
+        "gps": "đang cập nhật!",
+        "other": "đang cập nhật!"
+      },
+      "design": {
+        "dimensions": "đang cập nhật!",
+        "weight": "đang cập nhật!",
+        "materials": "đang cập nhật!",
+        "releaseDate": "2021",
+        "variantNote": "Xách tay / 5G"
+      }
+    },
+    "colors": [
+      {
+        "name": "Tím",
+        "hex": "#6D28D9",
+        "image": "assets/images/phones/sony/sony-xperia-1-ii-600x600-600x600_1665560671_1681805055.jpg.webp"
+      },
+      {
+        "name": "Đen",
+        "hex": "#18181B"
+      },
+      {
+        "name": "Xám",
+        "hex": "#64748B"
+      }
+    ],
+    "rating": null,
+    "sold": "",
+    "priceSource": "Tổng hợp",
+    "variantType": "cn_domestic",
+    "variantLabel": "Xách tay / 5G",
+    "releaseYear": 2021,
+    "releaseDate": "2021",
+    "isNew2026": false,
+    "hidden": false,
+    "is_legacy": false,
+    "specsSource": [
+      "https://viostore.vn/sony-xperia-1-mark-iii-mark-3-5g-256gb-snapdragon-888/"
+    ],
+    "specsUpdatedAt": "2026-12-26",
+    "canonicalKey": "sony-sony-xperia-1-iii-vs",
+    "canonicalSource": "VioStore"
+  },
+  {
+    "id": "sony-xperia-1-ii",
+    "name": "Sony Xperia 1 II",
+    "brand": "Sony",
+    "series": "Xperia 1",
+    "badge": "Cổ điển",
+    "image": "assets/images/phones/sony/sony-xperia-1-ii-600x600-600x600.jpg.webp",
+    "highlights": [
+      "6.5 inch OLED",
+      "Snapdragon 865 5G • Pin 4000 mAh"
+    ],
+    "variants": [
+      {
+        "storage": "128 GB",
+        "price": 3790000,
+        "oldPrice": null,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "config": {
+        "os": "Android 10, lên được Android 12",
+        "chipset": "Snapdragon 865 5G (7 nm)",
+        "cpu": "8 nhân (1x2.84 GHz Cortex-A77 + 3x2.42 GHz Cortex-A77 + 4x1.8 GHz Cortex-A55)",
+        "gpu": "Adreno 650",
+        "ram": "8GB",
+        "storage": "8GB | 128GB",
+        "availableStorage": "đang cập nhật!",
+        "externalMemory": "đang cập nhật!"
+      },
+      "cameraDisplay": {
+        "screenSize": "6,5 inch",
+        "displayTech": "OLED, Gorilla Glass 6",
+        "resolution": "1644 x 3840 pixel",
+        "glassProtection": "đang cập nhật!",
+        "rearCamera": "12 MP + 12 MP + 12 MP",
+        "rearVideo": "đang cập nhật!",
+        "frontCamera": "8 MP",
+        "frontVideo": "đang cập nhật!"
+      },
+      "battery": {
+        "capacity": "4000 mAh",
+        "chargingPort": "đang cập nhật!",
+        "chargingTech": "đang cập nhật!"
+      },
+      "features": {
+        "sensors": "Vân tay",
+        "security": "Vân tay",
+        "waterDust": "đang cập nhật!",
+        "audio": "đang cập nhật!",
+        "special": "đang cập nhật!"
+      },
+      "connectivity": {
+        "network": "5G",
+        "sim": "đang cập nhật!",
+        "wifi": "đang cập nhật!",
+        "bluetooth": "đang cập nhật!",
+        "gps": "đang cập nhật!",
+        "other": "đang cập nhật!"
+      },
+      "design": {
+        "dimensions": "đang cập nhật!",
+        "weight": "đang cập nhật!",
+        "materials": "đang cập nhật!",
+        "releaseDate": "2020",
+        "variantNote": "Bản Nhật"
+      }
+    },
+    "colors": [
+      {
+        "name": "Tím",
+        "hex": "#6D28D9",
+        "image": "assets/images/phones/sony/sony-xperia-1-ii-600x600-600x600.jpg.webp"
+      },
+      {
+        "name": "Đen",
+        "hex": "#18181B"
+      }
+    ],
+    "rating": null,
+    "sold": "",
+    "priceSource": "Tổng hợp",
+    "variantType": "cn_domestic",
+    "variantLabel": "Bản Nhật",
+    "releaseYear": 2020,
+    "releaseDate": "2020",
+    "isNew2026": false,
+    "hidden": false,
+    "is_legacy": false,
+    "specsSource": [
+      "https://viostore.vn/sony-xperia-1-mark-ii-mark-2-128gb-nhat/"
+    ],
+    "specsUpdatedAt": "2026-12-26",
+    "canonicalKey": "sony-sony-xperia-1-ii-vs",
+    "canonicalSource": "VioStore"
+  },
+  {
+    "id": "sony-xperia-1",
+    "name": "Sony Xperia 1",
+    "brand": "Sony",
+    "series": "Xperia 1",
+    "badge": "Cổ điển",
+    "image": "assets/images/phones/sony/dien-thoai-sony-xperia-1.jpg.webp",
+    "highlights": [
+      "6.5 inch",
+      "Snapdragon 855 • Pin 3330 mAh"
+    ],
+    "variants": [
+      {
+        "storage": "64 GB",
+        "price": 2500000,
+        "oldPrice": null,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "config": {
+        "os": "Android 9",
+        "chipset": "Snapdragon 855",
+        "cpu": "đang cập nhật!",
+        "gpu": "Adreno 640",
+        "ram": "6GB",
+        "storage": "6GB | 64GB",
+        "availableStorage": "đang cập nhật!",
+        "externalMemory": "đang cập nhật!"
+      },
+      "cameraDisplay": {
+        "screenSize": "6,5 inch",
+        "displayTech": "4K",
+        "resolution": "đang cập nhật!",
+        "glassProtection": "đang cập nhật!",
+        "rearCamera": "12 MP",
+        "rearVideo": "đang cập nhật!",
+        "frontCamera": "đang cập nhật!",
+        "frontVideo": "đang cập nhật!"
+      },
+      "battery": {
+        "capacity": "3330 mAh",
+        "chargingPort": "đang cập nhật!",
+        "chargingTech": "đang cập nhật!"
+      },
+      "features": {
+        "sensors": "đang cập nhật!",
+        "security": "đang cập nhật!",
+        "waterDust": "đang cập nhật!",
+        "audio": "đang cập nhật!",
+        "special": "đang cập nhật!"
+      },
+      "connectivity": {
+        "network": "4G LTE",
+        "sim": "đang cập nhật!",
+        "wifi": "đang cập nhật!",
+        "bluetooth": "đang cập nhật!",
+        "gps": "đang cập nhật!",
+        "other": "đang cập nhật!"
+      },
+      "design": {
+        "dimensions": "đang cập nhật!",
+        "weight": "đang cập nhật!",
+        "materials": "đang cập nhật!",
+        "releaseDate": "2019",
+        "variantNote": "Bản Nhật"
+      }
+    },
+    "colors": [
+      {
+        "name": "Đen",
+        "hex": "#18181B",
+        "image": "assets/images/phones/sony/dien-thoai-sony-xperia-1.jpg.webp"
+      },
+      {
+        "name": "Xám",
+        "hex": "#64748B"
+      },
+      {
+        "name": "Tím",
+        "hex": "#6D28D9"
+      },
+      {
+        "name": "Trắng",
+        "hex": "#E2E8F0"
+      }
+    ],
+    "rating": null,
+    "sold": "",
+    "priceSource": "Tổng hợp",
+    "variantType": "cn_domestic",
+    "variantLabel": "Bản Nhật",
+    "releaseYear": 2019,
+    "releaseDate": "2019",
+    "isNew2026": false,
+    "hidden": false,
+    "is_legacy": false,
+    "specsSource": [
+      "https://viostore.vn/sony-xperia-1-64gb-nhat-new-100-fullbox/",
+      "https://viostore.vn/sony-xperia-1-likenew-ban-nhat-man-hinh-am/",
+      "https://viostore.vn/sony-xperia-1-nhat/"
+    ],
+    "specsUpdatedAt": "2026-12-26",
+    "canonicalKey": "sony-sony-xperia-1-vs",
+    "canonicalSource": "VioStore"
+  },
+  {
+    "id": "sony-xperia-5-iii",
+    "name": "Sony Xperia 5 III",
+    "brand": "Sony",
+    "series": "Xperia 5",
+    "badge": "Compact",
+    "image": "assets/images/phones/sony/6-1.png.webp",
+    "highlights": [
+      "6.1 inch",
+      "Snapdragon 888 • Pin 4500 mAh"
+    ],
+    "variants": [
+      {
+        "storage": "128 GB",
+        "price": 4690000,
+        "oldPrice": null,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "config": {
+        "os": "Android 12",
+        "chipset": "Snapdragon 888",
+        "cpu": "đang cập nhật!",
+        "gpu": "đang cập nhật!",
+        "ram": "8GB",
+        "storage": "8GB | 128GB",
+        "availableStorage": "đang cập nhật!",
+        "externalMemory": "đang cập nhật!"
+      },
+      "cameraDisplay": {
+        "screenSize": "6,1 inch",
+        "displayTech": "Full HD+",
+        "resolution": "đang cập nhật!",
+        "glassProtection": "đang cập nhật!",
+        "rearCamera": "12 MP",
+        "rearVideo": "đang cập nhật!",
+        "frontCamera": "đang cập nhật!",
+        "frontVideo": "đang cập nhật!"
+      },
+      "battery": {
+        "capacity": "4500 mAh",
+        "chargingPort": "đang cập nhật!",
+        "chargingTech": "đang cập nhật!"
+      },
+      "features": {
+        "sensors": "đang cập nhật!",
+        "security": "đang cập nhật!",
+        "waterDust": "đang cập nhật!",
+        "audio": "đang cập nhật!",
+        "special": "đang cập nhật!"
+      },
+      "connectivity": {
+        "network": "4G LTE",
+        "sim": "đang cập nhật!",
+        "wifi": "đang cập nhật!",
+        "bluetooth": "đang cập nhật!",
+        "gps": "đang cập nhật!",
+        "other": "đang cập nhật!"
+      },
+      "design": {
+        "dimensions": "đang cập nhật!",
+        "weight": "đang cập nhật!",
+        "materials": "đang cập nhật!",
+        "releaseDate": "2021",
+        "variantNote": "Quốc tế / Nhật"
+      }
+    },
+    "colors": [
+      {
+        "name": "Đen",
+        "hex": "#18181B",
+        "image": "assets/images/phones/sony/6-1.png.webp"
+      },
+      {
+        "name": "Hồng",
+        "hex": "#EC4899",
+        "image": "assets/images/phones/sony/7-1.png.webp"
+      },
+      {
+        "name": "Xanh lá",
+        "hex": "#3F6212"
+      }
+    ],
+    "rating": null,
+    "sold": "",
+    "priceSource": "Tổng hợp",
+    "variantType": "cn_domestic",
+    "variantLabel": "Quốc tế / Nhật",
+    "releaseYear": 2021,
+    "releaseDate": "2021",
+    "isNew2026": false,
+    "hidden": false,
+    "is_legacy": false,
+    "specsSource": [
+      "https://viostore.vn/sony-xperia-5-mark-iii/",
+      "https://viostore.vn/sony-xperia-5-mark-iii-8gb128gb-nhat/",
+      "https://viostore.vn/sony-xperia-5-mark-iii-8gb128gb-2-sim-quoc-te-99/"
+    ],
+    "specsUpdatedAt": "2026-12-26",
+    "canonicalKey": "sony-sony-xperia-5-iii-vs",
+    "canonicalSource": "VioStore"
+  },
+  {
+    "id": "sony-xperia-5-ii",
+    "name": "Sony Xperia 5 II",
+    "brand": "Sony",
+    "series": "Xperia 5",
+    "badge": "Compact",
+    "image": "assets/images/phones/sony/sony-xperia-5-ii-215020-015023-600x600.jpg.webp",
+    "highlights": [
+      "6.1 inch OLED",
+      "Snapdragon 865 5G • Pin 4000 mAh"
+    ],
+    "variants": [
+      {
+        "storage": "128 GB",
+        "price": 3490000,
+        "oldPrice": null,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "config": {
+        "os": "Android 10, lên được Android 12",
+        "chipset": "Snapdragon 865 5G (7 nm)",
+        "cpu": "8 nhân (1x2.84 GHz Cortex-A77 + 3x2.42 GHz Cortex-A77 + 4x1.8 GHz Cortex-A55)",
+        "gpu": "Adreno 650",
+        "ram": "8GB",
+        "storage": "8GB | 128GB",
+        "availableStorage": "đang cập nhật!",
+        "externalMemory": "đang cập nhật!"
+      },
+      "cameraDisplay": {
+        "screenSize": "6,1 inch",
+        "displayTech": "OLED, Gorilla Glass 6",
+        "resolution": "1080 x 2520 pixel",
+        "glassProtection": "đang cập nhật!",
+        "rearCamera": "12 MP + 12 MP + 12 MP",
+        "rearVideo": "đang cập nhật!",
+        "frontCamera": "8 MP",
+        "frontVideo": "đang cập nhật!"
+      },
+      "battery": {
+        "capacity": "4000 mAh",
+        "chargingPort": "đang cập nhật!",
+        "chargingTech": "đang cập nhật!"
+      },
+      "features": {
+        "sensors": "Vân tay",
+        "security": "Vân tay",
+        "waterDust": "đang cập nhật!",
+        "audio": "đang cập nhật!",
+        "special": "đang cập nhật!"
+      },
+      "connectivity": {
+        "network": "5G",
+        "sim": "đang cập nhật!",
+        "wifi": "đang cập nhật!",
+        "bluetooth": "đang cập nhật!",
+        "gps": "đang cập nhật!",
+        "other": "đang cập nhật!"
+      },
+      "design": {
+        "dimensions": "đang cập nhật!",
+        "weight": "đang cập nhật!",
+        "materials": "đang cập nhật!",
+        "releaseDate": "2020",
+        "variantNote": "Bản Nhật"
+      }
+    },
+    "colors": [
+      {
+        "name": "Đen",
+        "hex": "#18181B",
+        "image": "assets/images/phones/sony/sony-xperia-5-ii-215020-015023-600x600.jpg.webp"
+      },
+      {
+        "name": "Hồng",
+        "hex": "#EC4899"
+      },
+      {
+        "name": "Xanh dương",
+        "hex": "#2563EB"
+      },
+      {
+        "name": "Xám",
+        "hex": "#64748B"
+      }
+    ],
+    "rating": null,
+    "sold": "",
+    "priceSource": "Tổng hợp",
+    "variantType": "cn_domestic",
+    "variantLabel": "Bản Nhật",
+    "releaseYear": 2020,
+    "releaseDate": "2020",
+    "isNew2026": false,
+    "hidden": false,
+    "is_legacy": false,
+    "specsSource": [
+      "https://viostore.vn/sony-xperia-5-mark-ii-mark-2-128gb-nhat/"
+    ],
+    "specsUpdatedAt": "2026-12-26",
+    "canonicalKey": "sony-sony-xperia-5-ii-vs",
+    "canonicalSource": "VioStore"
+  },
+  {
+    "id": "sony-xperia-5",
+    "name": "Sony Xperia 5",
+    "brand": "Sony",
+    "series": "Xperia 5",
+    "badge": "Compact",
+    "image": "assets/images/phones/sony/3.jpg.webp",
+    "highlights": [
+      "6.1 inch",
+      "Snapdragon 855 • Pin 3140 mAh"
+    ],
+    "variants": [
+      {
+        "storage": "64 GB",
+        "price": 1890000,
+        "oldPrice": null,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "config": {
+        "os": "Android 11",
+        "chipset": "Snapdragon 855",
+        "cpu": "đang cập nhật!",
+        "gpu": "Adreno 640",
+        "ram": "6GB",
+        "storage": "6GB | 64GB",
+        "availableStorage": "đang cập nhật!",
+        "externalMemory": "đang cập nhật!"
+      },
+      "cameraDisplay": {
+        "screenSize": "6,1 inch",
+        "displayTech": "Full HD+",
+        "resolution": "đang cập nhật!",
+        "glassProtection": "đang cập nhật!",
+        "rearCamera": "12 MP",
+        "rearVideo": "đang cập nhật!",
+        "frontCamera": "đang cập nhật!",
+        "frontVideo": "đang cập nhật!"
+      },
+      "battery": {
+        "capacity": "3140 mAh",
+        "chargingPort": "đang cập nhật!",
+        "chargingTech": "đang cập nhật!"
+      },
+      "features": {
+        "sensors": "đang cập nhật!",
+        "security": "đang cập nhật!",
+        "waterDust": "đang cập nhật!",
+        "audio": "đang cập nhật!",
+        "special": "đang cập nhật!"
+      },
+      "connectivity": {
+        "network": "4G LTE",
+        "sim": "đang cập nhật!",
+        "wifi": "đang cập nhật!",
+        "bluetooth": "đang cập nhật!",
+        "gps": "đang cập nhật!",
+        "other": "đang cập nhật!"
+      },
+      "design": {
+        "dimensions": "đang cập nhật!",
+        "weight": "đang cập nhật!",
+        "materials": "đang cập nhật!",
+        "releaseDate": "2019",
+        "variantNote": "Quốc tế / Likenew"
+      }
+    },
+    "colors": [
+      {
+        "name": "Đen",
+        "hex": "#18181B",
+        "image": "assets/images/phones/sony/3.jpg.webp"
+      },
+      {
+        "name": "Trắng",
+        "hex": "#E2E8F0"
+      },
+      {
+        "name": "Xanh",
+        "hex": "#0EA5E9"
+      },
+      {
+        "name": "đỏ",
+        "hex": "#991B1B"
+      }
+    ],
+    "rating": null,
+    "sold": "",
+    "priceSource": "Tổng hợp",
+    "variantType": "cn_domestic",
+    "variantLabel": "Quốc tế / Likenew",
+    "releaseYear": 2019,
+    "releaseDate": "2019",
+    "isNew2026": false,
+    "hidden": false,
+    "is_legacy": false,
+    "specsSource": [
+      "https://viostore.vn/sony-xperia-5-64gb/",
+      "https://viostore.vn/sony-xperia-5-64gb-new-nobox/"
+    ],
+    "specsUpdatedAt": "2026-12-26",
+    "canonicalKey": "sony-sony-xperia-5-vs",
+    "canonicalSource": "VioStore"
+  },
+  {
+    "id": "sony-xperia-10-iv",
+    "name": "Sony Xperia 10 IV",
+    "brand": "Sony",
+    "series": "Xperia 10",
+    "badge": "Tầm trung",
+    "image": "assets/images/phones/sony/xperia_10_mark_3_blue_-_digiphone_9a450ed7cb7f484ab32103233b38c994_master-1080-500x500.jpg.webp",
+    "highlights": [
+      "6 inch OLED",
+      "Snapdragon 695 5G • Pin 5000 mAh"
+    ],
+    "variants": [
+      {
+        "storage": "128 GB",
+        "price": 3490000,
+        "oldPrice": null,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "config": {
+        "os": "đang cập nhật!",
+        "chipset": "Snapdragon 695 5G (6 nm)",
+        "cpu": "8 nhân (2x2.2 GHz + 6x1.7 GHz) GPU: Adreno 619",
+        "gpu": "Adreno 619",
+        "ram": "6GB",
+        "storage": "6GB | 128GB",
+        "availableStorage": "đang cập nhật!",
+        "externalMemory": "đang cập nhật!"
+      },
+      "cameraDisplay": {
+        "screenSize": "6 inch",
+        "displayTech": "OLED, 1 tỷ màu, HDR, Gorilla Glass Victus, Triluminos display",
+        "resolution": "1080 x 2520 pixel",
+        "glassProtection": "đang cập nhật!",
+        "rearCamera": "12 MP + 8 MP + 8 MP",
+        "rearVideo": "đang cập nhật!",
+        "frontCamera": "8 MP",
+        "frontVideo": "đang cập nhật!"
+      },
+      "battery": {
+        "capacity": "5000 mAh",
+        "chargingPort": "USB Type-C",
+        "chargingTech": "Sạc nhanh có dây 21W"
+      },
+      "features": {
+        "sensors": "đang cập nhật!",
+        "security": "đang cập nhật!",
+        "waterDust": "đang cập nhật!",
+        "audio": "đang cập nhật!",
+        "special": "đang cập nhật!"
+      },
+      "connectivity": {
+        "network": "5G",
+        "sim": "1 Nano-SIM + eSIM, hỗ trợ 5G",
+        "wifi": "đang cập nhật!",
+        "bluetooth": "đang cập nhật!",
+        "gps": "đang cập nhật!",
+        "other": "đang cập nhật!"
+      },
+      "design": {
+        "dimensions": "đang cập nhật!",
+        "weight": "đang cập nhật!",
+        "materials": "đang cập nhật!",
+        "releaseDate": "2022",
+        "variantNote": "Bản Nhật / 5G"
+      }
+    },
+    "colors": [
+      {
+        "name": "Tím",
+        "hex": "#6D28D9",
+        "image": "assets/images/phones/sony/xperia_10_mark_3_blue_-_digiphone_9a450ed7cb7f484ab32103233b38c994_master-1080-500x500.jpg.webp"
+      },
+      {
+        "name": "Trắng",
+        "hex": "#E2E8F0"
+      },
+      {
+        "name": "Đen",
+        "hex": "#18181B"
+      },
+      {
+        "name": "Xanh bạc hà",
+        "hex": "#E2E8F0"
+      }
+    ],
+    "rating": null,
+    "sold": "",
+    "priceSource": "Tổng hợp",
+    "variantType": "cn_domestic",
+    "variantLabel": "Bản Nhật / 5G",
+    "releaseYear": 2022,
+    "releaseDate": "2022",
+    "isNew2026": false,
+    "hidden": false,
+    "is_legacy": false,
+    "specsSource": [
+      "https://viostore.vn/sony-xperia-10-iv-10-mark-4-5g-128g-nhat/"
+    ],
+    "specsUpdatedAt": "2026-12-26",
+    "canonicalKey": "sony-sony-xperia-10-iv-vs",
+    "canonicalSource": "VioStore"
+  },
+  {
+    "id": "sony-xperia-xz2-premium",
+    "name": "Sony Xperia XZ2 Premium",
+    "brand": "Sony",
+    "series": "Xperia XZ / Z / Khác",
+    "badge": "Đời cổ",
+    "image": "assets/images/phones/sony/817LeJvietL._SX569_.jpg.webp",
+    "highlights": [
+      "5.8 inch",
+      "Snapdragon 845 • Pin 3540 mAh"
+    ],
+    "variants": [
+      {
+        "storage": "6/64 GB",
+        "price": 2190000,
+        "oldPrice": null,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "config": {
+        "os": "Android 9",
+        "chipset": "Snapdragon 845",
+        "cpu": "đang cập nhật!",
+        "gpu": "đang cập nhật!",
+        "ram": "6GB",
+        "storage": "6GB | 64GB",
+        "availableStorage": "đang cập nhật!",
+        "externalMemory": "đang cập nhật!"
+      },
+      "cameraDisplay": {
+        "screenSize": "5,8 inch",
+        "displayTech": "4K",
+        "resolution": "đang cập nhật!",
+        "glassProtection": "đang cập nhật!",
+        "rearCamera": "19 MP + 12 MP + 13 MP",
+        "rearVideo": "đang cập nhật!",
+        "frontCamera": "đang cập nhật!",
+        "frontVideo": "đang cập nhật!"
+      },
+      "battery": {
+        "capacity": "3540 mAh",
+        "chargingPort": "USB Type-C",
+        "chargingTech": "đang cập nhật!"
+      },
+      "features": {
+        "sensors": "đang cập nhật!",
+        "security": "đang cập nhật!",
+        "waterDust": "đang cập nhật!",
+        "audio": "đang cập nhật!",
+        "special": "đang cập nhật!"
+      },
+      "connectivity": {
+        "network": "4G LTE",
+        "sim": "đang cập nhật!",
+        "wifi": "đang cập nhật!",
+        "bluetooth": "đang cập nhật!",
+        "gps": "đang cập nhật!",
+        "other": "đang cập nhật!"
+      },
+      "design": {
+        "dimensions": "đang cập nhật!",
+        "weight": "đang cập nhật!",
+        "materials": "146 x 72 x 7,3 mm",
+        "releaseDate": "2018",
+        "variantNote": "Quốc tế / Nhật"
+      }
+    },
+    "colors": [
+      {
+        "name": "Bạc",
+        "hex": "#E2E8F0",
+        "image": "assets/images/phones/sony/817LeJvietL._SX569_.jpg.webp"
+      },
+      {
+        "name": "Đen",
+        "hex": "#18181B"
+      }
+    ],
+    "rating": null,
+    "sold": "",
+    "priceSource": "Tổng hợp",
+    "variantType": "cn_domestic",
+    "variantLabel": "Quốc tế / Nhật",
+    "releaseYear": 2018,
+    "releaseDate": "2018",
+    "isNew2026": false,
+    "hidden": false,
+    "is_legacy": false,
+    "specsSource": [
+      "https://viostore.vn/sony-xperia-xz2-premium-quoc-te-2-sim/",
+      "https://viostore.vn/sony-xperia-xz2-nhat/"
+    ],
+    "specsUpdatedAt": "2026-12-26",
+    "canonicalKey": "sony-sony-xperia-xz2-premium-vs",
+    "canonicalSource": "VioStore"
+  },
+  {
+    "id": "sony-xperia-xz-premium",
+    "name": "Sony Xperia XZ Premium",
+    "brand": "Sony",
+    "series": "Xperia XZ / Z / Khác",
+    "badge": "Đời cổ",
+    "image": "assets/images/phones/sony/xperia-XZ-Premium-Silver-product-shot-2000x2000-eb3b7f375688f9b33780aed533d4f6eb.png.webp",
+    "highlights": [
+      "5.5 inch",
+      "Snapdragon 835 • Pin 3230 mAh"
+    ],
+    "variants": [
+      {
+        "storage": "4/64 GB",
+        "price": 4390000,
+        "oldPrice": null,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "config": {
+        "os": "Android 8",
+        "chipset": "Snapdragon 835",
+        "cpu": "đang cập nhật!",
+        "gpu": "Adreno 540",
+        "ram": "4GB",
+        "storage": "4GB | 64GB",
+        "availableStorage": "đang cập nhật!",
+        "externalMemory": "đang cập nhật!"
+      },
+      "cameraDisplay": {
+        "screenSize": "5,5 inch",
+        "displayTech": "4K",
+        "resolution": "đang cập nhật!",
+        "glassProtection": "đang cập nhật!",
+        "rearCamera": "19 MP",
+        "rearVideo": "đang cập nhật!",
+        "frontCamera": "13 MP",
+        "frontVideo": "đang cập nhật!"
+      },
+      "battery": {
+        "capacity": "3230 mAh",
+        "chargingPort": "USB Type-C",
+        "chargingTech": "đang cập nhật!"
+      },
+      "features": {
+        "sensors": "đang cập nhật!",
+        "security": "đang cập nhật!",
+        "waterDust": "đang cập nhật!",
+        "audio": "đang cập nhật!",
+        "special": "đang cập nhật!"
+      },
+      "connectivity": {
+        "network": "4G LTE",
+        "sim": "2 Nano-SIM",
+        "wifi": "đang cập nhật!",
+        "bluetooth": "đang cập nhật!",
+        "gps": "đang cập nhật!",
+        "other": "đang cập nhật!"
+      },
+      "design": {
+        "dimensions": "đang cập nhật!",
+        "weight": "đang cập nhật!",
+        "materials": "146 x 72 x 7,3 mm",
+        "releaseDate": "2017",
+        "variantNote": "Quốc tế / 2 SIM"
+      }
+    },
+    "colors": [
+      {
+        "name": "Bạc",
+        "hex": "#E2E8F0",
+        "image": "assets/images/phones/sony/xperia-XZ-Premium-Silver-product-shot-2000x2000-eb3b7f375688f9b33780aed533d4f6eb.png.webp"
+      },
+      {
+        "name": "Đỏ",
+        "hex": "#991B1B"
+      }
+    ],
+    "rating": null,
+    "sold": "",
+    "priceSource": "Tổng hợp",
+    "variantType": "cn_domestic",
+    "variantLabel": "Quốc tế / 2 SIM",
+    "releaseYear": 2017,
+    "releaseDate": "2017",
+    "isNew2026": false,
+    "hidden": false,
+    "is_legacy": false,
+    "specsSource": [
+      "https://viostore.vn/sony-xperia-xz-premium-quoc-te-2-sim-new-fullbox/",
+      "https://viostore.vn/sony-xperia-xz-premium-quoc-te-2-sim/",
+      "https://viostore.vn/sony-xperia-xz-premium-quoc-te/"
+    ],
+    "specsUpdatedAt": "2026-12-26",
+    "canonicalKey": "sony-sony-xperia-xz-premium-vs",
+    "canonicalSource": "VioStore"
+  },
+  {
+    "id": "sony-xperia-z2",
+    "name": "Sony Xperia Z2",
+    "brand": "Sony",
+    "series": "Xperia XZ / Z / Khác",
+    "badge": "Đời cổ",
+    "image": "assets/images/phones/sony/xperia-Z2-1080-500x500.jpg.webp",
+    "highlights": [
+      "5.2 inch IPS LCD",
+      "MSM8974AB • Pin 3200 mAh"
+    ],
+    "variants": [
+      {
+        "storage": "3/32 GB",
+        "price": 1590000,
+        "oldPrice": null,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "config": {
+        "os": "Android 4.4",
+        "chipset": "Qualcomm MSM8974AB",
+        "cpu": "2.3 GHz",
+        "gpu": "đang cập nhật!",
+        "ram": "3GB",
+        "storage": "3GB | 32GB\nThẻ nhớ MicroSD tối đa 64GB",
+        "availableStorage": "đang cập nhật!",
+        "externalMemory": "đang cập nhật!"
+      },
+      "cameraDisplay": {
+        "screenSize": "5,2 inch",
+        "displayTech": "IPS LCD, Full HD",
+        "resolution": "đang cập nhật!",
+        "glassProtection": "đang cập nhật!",
+        "rearCamera": "20,7 MP chính",
+        "rearVideo": "đang cập nhật!",
+        "frontCamera": "2,2 MP",
+        "frontVideo": "đang cập nhật!"
+      },
+      "battery": {
+        "capacity": "3200 mAh",
+        "chargingPort": "đang cập nhật!",
+        "chargingTech": "đang cập nhật!"
+      },
+      "features": {
+        "sensors": "đang cập nhật!",
+        "security": "đang cập nhật!",
+        "waterDust": "đang cập nhật!",
+        "audio": "đang cập nhật!",
+        "special": "đang cập nhật!"
+      },
+      "connectivity": {
+        "network": "4G LTE",
+        "sim": "1 Micro-SIM, hỗ trợ 4G",
+        "wifi": "đang cập nhật!",
+        "bluetooth": "đang cập nhật!",
+        "gps": "đang cập nhật!",
+        "other": "đang cập nhật!"
+      },
+      "design": {
+        "dimensions": "đang cập nhật!",
+        "weight": "đang cập nhật!",
+        "materials": "Nguyên khối",
+        "releaseDate": "2014",
+        "variantNote": "Likenew"
+      }
+    },
+    "colors": [
+      {
+        "name": "Trắng",
+        "hex": "#E2E8F0",
+        "image": "assets/images/phones/sony/xperia-Z2-1080-500x500.jpg.webp"
+      },
+      {
+        "name": "Tím",
+        "hex": "#6D28D9"
+      }
+    ],
+    "rating": null,
+    "sold": "",
+    "priceSource": "Tổng hợp",
+    "variantType": "cn_domestic",
+    "variantLabel": "Likenew",
+    "releaseYear": 2014,
+    "releaseDate": "2014",
+    "isNew2026": false,
+    "hidden": false,
+    "is_legacy": false,
+    "specsSource": [
+      "https://viostore.vn/sony-xperia-z2/",
+      "https://viostore.vn/sony-xperia-z2-32gb/"
+    ],
+    "specsUpdatedAt": "2026-12-26",
+    "canonicalKey": "sony-sony-xperia-z2-vs",
+    "canonicalSource": "VioStore"
+  },
+  {
+    "id": "sony-xperia-z1-compact",
+    "name": "Sony Xperia Z1 Compact",
+    "brand": "Sony",
+    "series": "Xperia XZ / Z / Khác",
+    "badge": "Đời cổ",
+    "image": "assets/images/phones/sony/xperia-z1-compact-gallery-03-1240x840-379a94f1ecf7a07d51b8e1393ed8c189.jpg.webp",
+    "highlights": [
+      "4.3 inch",
+      "Snapdragon 800 • Pin 2300 mAh"
+    ],
+    "variants": [
+      {
+        "storage": "2/16 GB",
+        "price": 2100000,
+        "oldPrice": 2500000,
+        "discount": "-16%"
+      }
+    ],
+    "specs": {
+      "config": {
+        "os": "Android 4.3, lên được Android 5.1",
+        "chipset": "Snapdragon 800 (28 nm)",
+        "cpu": "4 nhân 2.2 GHz Krait 400",
+        "gpu": "Adreno 330",
+        "ram": "2GB",
+        "storage": "2GB | 16GB\nThẻ nhớ MicroSD tối đa 64GB",
+        "availableStorage": "đang cập nhật!",
+        "externalMemory": "đang cập nhật!"
+      },
+      "cameraDisplay": {
+        "screenSize": "4,3 inch",
+        "displayTech": "Triluminos",
+        "resolution": "720 x 1280 pixel (~342 ppi)",
+        "glassProtection": "đang cập nhật!",
+        "rearCamera": "20,7 MP, f/2.0\nĐèn flash LED, HDR, panorama",
+        "rearVideo": "1080p@30fps, HDR",
+        "frontCamera": "2 MP",
+        "frontVideo": "1080p@30fps"
+      },
+      "battery": {
+        "capacity": "2300 mAh",
+        "chargingPort": "đang cập nhật!",
+        "chargingTech": "đang cập nhật!"
+      },
+      "features": {
+        "sensors": "Gia tốc, con quay hồi chuyển, tiệm cận, la bàn",
+        "security": "đang cập nhật!",
+        "waterDust": "IP58",
+        "audio": "đang cập nhật!",
+        "special": "đang cập nhật!"
+      },
+      "connectivity": {
+        "network": "4G LTE",
+        "sim": "1 Micro-SIM, hỗ trợ 4G",
+        "wifi": "đang cập nhật!",
+        "bluetooth": "đang cập nhật!",
+        "gps": "đang cập nhật!",
+        "other": "đang cập nhật!"
+      },
+      "design": {
+        "dimensions": "đang cập nhật!",
+        "weight": "đang cập nhật!",
+        "materials": "Mặt trước kính, mặt sau nhựa, khung nhôm",
+        "releaseDate": "2014",
+        "variantNote": "Likenew"
+      }
+    },
+    "colors": [],
+    "rating": null,
+    "sold": "",
+    "priceSource": "Tổng hợp",
+    "variantType": "cn_domestic",
+    "variantLabel": "Likenew",
+    "releaseYear": 2014,
+    "releaseDate": "2014",
+    "isNew2026": false,
+    "hidden": false,
+    "is_legacy": false,
+    "specsSource": [
+      "https://viostore.vn/sony-xperia-z1-compact/"
+    ],
+    "specsUpdatedAt": "2026-12-26",
+    "canonicalKey": "sony-sony-xperia-z1-compact-vs",
+    "canonicalSource": "VioStore"
+  },
+  {
+    "id": "sony-xperia-z",
+    "name": "Sony Xperia Z",
+    "brand": "Sony",
+    "series": "Xperia XZ / Z / Khác",
+    "badge": "Đời cổ",
+    "image": "assets/images/phones/sony/z.jpg.webp",
+    "highlights": [
+      "5 inch",
+      "Pin 2330 mAh"
+    ],
+    "variants": [
+      {
+        "storage": "2/16 GB",
+        "price": 1790000,
+        "oldPrice": null,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "config": {
+        "os": "Android 5",
+        "chipset": "đang cập nhật!",
+        "cpu": "4 nhân (4x1.5 GHz Krait)",
+        "gpu": "đang cập nhật!",
+        "ram": "2GB",
+        "storage": "2GB | 16GB\nThẻ nhớ MicroSD tối đa 32GB",
+        "availableStorage": "đang cập nhật!",
+        "externalMemory": "đang cập nhật!"
+      },
+      "cameraDisplay": {
+        "screenSize": "5 inch",
+        "displayTech": "TFT, Full HD",
+        "resolution": "đang cập nhật!",
+        "glassProtection": "đang cập nhật!",
+        "rearCamera": "13 MP",
+        "rearVideo": "đang cập nhật!",
+        "frontCamera": "2,2 MP",
+        "frontVideo": "đang cập nhật!"
+      },
+      "battery": {
+        "capacity": "2330 mAh",
+        "chargingPort": "đang cập nhật!",
+        "chargingTech": "đang cập nhật!"
+      },
+      "features": {
+        "sensors": "đang cập nhật!",
+        "security": "đang cập nhật!",
+        "waterDust": "đang cập nhật!",
+        "audio": "đang cập nhật!",
+        "special": "đang cập nhật!"
+      },
+      "connectivity": {
+        "network": "4G LTE",
+        "sim": "1 Micro-SIM, hỗ trợ 4G",
+        "wifi": "đang cập nhật!",
+        "bluetooth": "đang cập nhật!",
+        "gps": "đang cập nhật!",
+        "other": "đang cập nhật!"
+      },
+      "design": {
+        "dimensions": "đang cập nhật!",
+        "weight": "đang cập nhật!",
+        "materials": "Nguyên khối",
+        "releaseDate": "2013",
+        "variantNote": "Likenew"
+      }
+    },
+    "colors": [
+      {
+        "name": "Đen",
+        "hex": "#18181B",
+        "image": "assets/images/phones/sony/z.jpg.webp"
+      },
+      {
+        "name": "Tím",
+        "hex": "#6D28D9"
+      }
+    ],
+    "rating": null,
+    "sold": "",
+    "priceSource": "Tổng hợp",
+    "variantType": "cn_domestic",
+    "variantLabel": "Likenew",
+    "releaseYear": 2013,
+    "releaseDate": "2013",
+    "isNew2026": false,
+    "hidden": false,
+    "is_legacy": false,
+    "specsSource": [
+      "https://viostore.vn/sony-xperia-z/"
+    ],
+    "specsUpdatedAt": "2026-12-26",
+    "canonicalKey": "sony-sony-xperia-z-vs",
+    "canonicalSource": "VioStore"
+  },
+  {
+    "id": "sony-xperia-c5-ultra",
+    "name": "Sony Xperia C5 Ultra",
+    "brand": "Sony",
+    "series": "Xperia XZ / Z / Khác",
+    "badge": "Đời cổ",
+    "image": "assets/images/phones/sony/sony-xperia-c5-ultra-pppp-400x533.png.webp",
+    "highlights": [
+      "6 inch IPS LCD",
+      "MediaTek MT6752 • Pin 2930 mAh"
+    ],
+    "variants": [
+      {
+        "storage": "2/16 GB",
+        "price": 2590000,
+        "oldPrice": null,
+        "discount": ""
+      }
+    ],
+    "specs": {
+      "config": {
+        "os": "Android 5",
+        "chipset": "MediaTek MT6752",
+        "cpu": "8 nhân",
+        "gpu": "đang cập nhật!",
+        "ram": "2GB",
+        "storage": "2GB | 16GB\nThẻ nhớ MicroSD tối đa 128GB",
+        "availableStorage": "đang cập nhật!",
+        "externalMemory": "đang cập nhật!"
+      },
+      "cameraDisplay": {
+        "screenSize": "6 inch",
+        "displayTech": "IPS LCD, Full HD",
+        "resolution": "đang cập nhật!",
+        "glassProtection": "đang cập nhật!",
+        "rearCamera": "13 MP",
+        "rearVideo": "đang cập nhật!",
+        "frontCamera": "13 MP",
+        "frontVideo": "đang cập nhật!"
+      },
+      "battery": {
+        "capacity": "2930 mAh",
+        "chargingPort": "đang cập nhật!",
+        "chargingTech": "đang cập nhật!"
+      },
+      "features": {
+        "sensors": "đang cập nhật!",
+        "security": "đang cập nhật!",
+        "waterDust": "đang cập nhật!",
+        "audio": "đang cập nhật!",
+        "special": "đang cập nhật!"
+      },
+      "connectivity": {
+        "network": "4G LTE",
+        "sim": "1 Nano-SIM, hỗ trợ 4G",
+        "wifi": "đang cập nhật!",
+        "bluetooth": "đang cập nhật!",
+        "gps": "đang cập nhật!",
+        "other": "đang cập nhật!"
+      },
+      "design": {
+        "dimensions": "đang cập nhật!",
+        "weight": "đang cập nhật!",
+        "materials": "Nguyên khối",
+        "releaseDate": "2015",
+        "variantNote": "Likenew"
+      }
+    },
+    "colors": [
+      {
+        "name": "Trắng",
+        "hex": "#E2E8F0",
+        "image": "assets/images/phones/sony/sony-xperia-c5-ultra-pppp-400x533.png.webp"
+      },
+      {
+        "name": "Đen",
+        "hex": "#18181B"
+      },
+      {
+        "name": "Xanh bạc hà",
+        "hex": "#E2E8F0"
+      }
+    ],
+    "rating": null,
+    "sold": "",
+    "priceSource": "Tổng hợp",
+    "variantType": "cn_domestic",
+    "variantLabel": "Likenew",
+    "releaseYear": 2015,
+    "releaseDate": "2015",
+    "isNew2026": false,
+    "hidden": false,
+    "is_legacy": false,
+    "specsSource": [
+      "https://viostore.vn/sony-xperia-c5-ultra-likenew/"
+    ],
+    "specsUpdatedAt": "2026-12-26",
+    "canonicalKey": "sony-sony-xperia-c5-ultra-vs",
+    "canonicalSource": "VioStore"
   }
 ]
