@@ -1,0 +1,282 @@
+/* TW Motion Pack V2 — Fresh Liquid Glass & One UI Interactions (60fps GPU-safe) */
+:root {
+  --tw-v2-blue: #0071e3;
+  --tw-v2-sky: #38bdf8;
+  --tw-v2-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --tw-v2-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 1. Header noi bong mem khi cuon trang (TUYET DOI KHONG dung backdrop-filter) */
+header {
+  transition: box-shadow 0.32s var(--tw-v2-smooth), border-bottom-color 0.32s ease;
+}
+
+header.tw-v2-header-scrolled {
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+  border-bottom-color: rgba(0, 113, 227, 0.16);
+}
+
+/* 2. The san pham & tin tuc: nghieng 3D + vet sang kinh bam con tro (::before khong dung ::after) */
+.tw-v2-pos-rel {
+  position: relative;
+}
+
+.tw-v2-card {
+  transition:
+    transform 0.42s var(--tw-v2-spring),
+    box-shadow 0.36s var(--tw-v2-smooth),
+    border-color 0.28s ease;
+}
+
+.tw-v2-spot::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  background: radial-gradient(
+    230px circle at var(--tw-mx, 50%) var(--tw-my, 50%),
+    rgba(0, 113, 227, 0.13),
+    rgba(56, 189, 248, 0.06) 38%,
+    rgba(255, 255, 255, 0) 72%
+  );
+  transition: opacity 0.26s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tw-v2-spot:hover::before {
+    opacity: 1;
+  }
+
+  .tw-v2-card.tw-v2-tilting {
+    transform: perspective(900px) translate3d(0, -8px, 0) scale(1.018) rotateX(var(--tw-rx, 0deg)) rotateY(var(--tw-ry, 0deg)) !important;
+    transition: transform 0.14s ease-out, box-shadow 0.3s ease, border-color 0.25s ease !important;
+    box-shadow:
+      0 20px 42px rgba(15, 23, 42, 0.12),
+      0 6px 16px rgba(0, 113, 227, 0.15);
+    border-color: rgba(0, 113, 227, 0.28);
+    will-change: transform;
+    z-index: 3;
+  }
+}
+
+/* 3. Hieu ung song cham kinh mo (Ripple Ring) tren layer fixed khong chan chuot */
+#tw-v2-ripple-layer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 9996;
+  overflow: hidden;
+}
+
+.tw-v2-ripple {
+  position: absolute;
+  width: 46px;
+  height: 46px;
+  margin-left: -23px;
+  margin-top: -23px;
+  border-radius: 999px;
+  pointer-events: none;
+  border: 1.5px solid rgba(0, 113, 227, 0.45);
+  background: radial-gradient(
+    circle,
+    rgba(0, 113, 227, 0.24) 0%,
+    rgba(56, 189, 248, 0.1) 50%,
+    rgba(0, 113, 227, 0) 76%
+  );
+  transform: scale(0.22);
+  opacity: 0.85;
+  animation: twV2Ripple 0.56s var(--tw-v2-smooth) forwards;
+}
+
+@keyframes twV2Ripple {
+  0% {
+    transform: scale(0.22);
+    opacity: 0.82;
+  }
+  100% {
+    transform: scale(2.75);
+    opacity: 0;
+  }
+}
+
+/* 4. Tia sang dinh man hinh khi chuyen route / doi hang */
+#tw-v2-route-beam {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 113, 227, 0) 0%,
+    rgba(0, 113, 227, 0.92) 45%,
+    rgba(125, 211, 252, 0.98) 65%,
+    rgba(56, 189, 248, 0) 100%
+  );
+  transform: translate3d(-100%, 0, 0);
+}
+
+#tw-v2-route-beam.is-firing {
+  animation: twV2Beam 0.68s var(--tw-v2-smooth) forwards;
+}
+
+@keyframes twV2Beam {
+  0% {
+    opacity: 0;
+    transform: translate3d(-100%, 0, 0);
+  }
+  18% {
+    opacity: 1;
+  }
+  82% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(100%, 0, 0);
+  }
+}
+
+/* 5. Song xep lop the khi loc hang / chuyen tab (tu go class sau khi xong, khong giu transform) */
+@keyframes twV2WaveIn {
+  0% {
+    opacity: 0.25;
+    transform: translate3d(0, 18px, 0) scale(0.968);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.tw-v2-wave-in {
+  animation: twV2WaveIn 0.44s var(--tw-v2-smooth) var(--tw-wd, 0ms) backwards;
+}
+
+/* 6. Duong gach chan gradient cho tieu de section */
+.tw-v2-h-line {
+  display: block;
+  width: 48px;
+  height: 3px;
+  margin-top: 8px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #0071e3 0%, #38bdf8 100%);
+  transform-origin: left center;
+  transform: scaleX(0);
+  opacity: 0;
+  transition: transform 0.64s var(--tw-v2-spring), opacity 0.36s ease;
+}
+
+.tw-v2-h-line.is-center {
+  margin-left: auto;
+  margin-right: auto;
+  transform-origin: center center;
+}
+
+.tw-v2-h-line.is-drawn {
+  transform: scaleX(1);
+  opacity: 1;
+}
+
+/* 7. Chuyen canh nhe khi chuyen route tren vung noi dung (khong dung transform lau dai) */
+@keyframes twV2SectionIn {
+  0% {
+    opacity: 0.68;
+    transform: translate3d(0, 12px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.tw-v2-section-in {
+  animation: twV2SectionIn 0.38s var(--tw-v2-smooth);
+}
+
+/* 8. Nhip tho sang nhe cho badge Moi / -X% / v1.0.2 */
+@keyframes twV2BadgeGlow {
+  0%, 72%, 100% {
+    box-shadow: 0 0 0 0 rgba(0, 113, 227, 0);
+  }
+  84% {
+    box-shadow: 0 0 0 5px rgba(0, 113, 227, 0.14);
+  }
+}
+
+.tw-v2-badge-pulse {
+  animation: twV2BadgeGlow 3.8s ease-in-out infinite;
+}
+
+/* 9. Nut nam cham nhe & the Zeiss Pro o Footer */
+.tw-v2-mag {
+  transition: transform 0.34s var(--tw-v2-spring), box-shadow 0.25s ease, background-color 0.22s ease;
+}
+
+.tw-v2-zeiss-box {
+  transition: transform 0.36s var(--tw-v2-spring), box-shadow 0.34s var(--tw-v2-smooth), border-color 0.28s ease;
+}
+
+.tw-v2-zeiss-logo {
+  transition: transform 0.42s var(--tw-v2-spring);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tw-v2-zeiss-box:hover {
+    transform: translate3d(0, -3px, 0);
+    box-shadow: 0 12px 28px rgba(0, 113, 227, 0.12);
+    border-color: rgba(0, 113, 227, 0.24);
+  }
+
+  .tw-v2-zeiss-box:hover .tw-v2-zeiss-logo {
+    transform: scale(1.08) rotate(-2deg);
+  }
+}
+
+/* Tam dung animation lap khi an tab trinh duyet */
+html.tw-v2-tab-hidden .tw-v2-badge-pulse,
+html.tw-v2-tab-hidden .tw-v2-ripple,
+html.tw-v2-tab-hidden #tw-v2-route-beam {
+  animation-play-state: paused !important;
+}
+
+/* Ton trong che do giam chuyen dong */
+@media (prefers-reduced-motion: reduce) {
+  #tw-v2-ripple-layer,
+  #tw-v2-route-beam {
+    display: none !important;
+  }
+
+  .tw-v2-card,
+  .tw-v2-mag,
+  .tw-v2-zeiss-box,
+  .tw-v2-zeiss-logo,
+  .tw-v2-h-line,
+  .tw-v2-badge-pulse,
+  .tw-v2-wave-in,
+  .tw-v2-section-in {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .tw-v2-h-line {
+    opacity: 1 !important;
+    transform: scaleX(1) !important;
+  }
+
+  .tw-v2-spot::before {
+    display: none !important;
+  }
+}
