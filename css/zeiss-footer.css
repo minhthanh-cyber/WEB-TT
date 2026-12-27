@@ -1,0 +1,195 @@
+/* ==========================================================================
+   WEB-TT — KHỐI ỨNG DỤNG "ZEISS PRO" TRONG FOOTER (2 MÃ QR THẬT ANDROID / iOS)
+   Đồng bộ màu sáng sạch, viền mảnh rgba(15,23,42,0.08), nhấn xanh #0071e3
+   ========================================================================== */
+
+.tw-footer-top-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) auto minmax(0, 1fr);
+  gap: 28px 36px;
+  align-items: start;
+}
+
+.tw-zeiss-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 6px 20px -14px rgba(15, 23, 42, 0.16);
+  width: fit-content;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.tw-zeiss-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.tw-zeiss-logo {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  object-fit: cover;
+  display: block;
+  flex-shrink: 0;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  background: #0f172a;
+}
+
+.tw-zeiss-head-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.25;
+}
+
+.tw-zeiss-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  color: #111827;
+}
+
+.tw-zeiss-subtitle {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #6b7280;
+  white-space: nowrap;
+}
+
+.tw-zeiss-qr-grid {
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  gap: 10px;
+  align-items: start;
+}
+
+.tw-zeiss-qr-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+}
+
+.tw-zeiss-qr-frame {
+  padding: 5px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.tw-zeiss-qr-img {
+  width: 76px;
+  height: 76px;
+  display: block;
+  object-fit: contain;
+}
+
+.tw-zeiss-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  box-sizing: border-box;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+}
+
+.tw-zeiss-btn svg {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+  display: block;
+}
+
+.tw-zeiss-btn--android {
+  background: #0071e3;
+  color: #ffffff !important;
+  border: 1px solid #0071e3;
+}
+
+.tw-zeiss-btn--android:hover {
+  background: #0066cc;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px -4px rgba(0, 113, 227, 0.55);
+}
+
+.tw-zeiss-btn--ios {
+  background: #ffffff;
+  color: #111827 !important;
+  border: 1px solid #d1d5db;
+}
+
+.tw-zeiss-btn--ios:hover {
+  background: #f9fafb;
+  border-color: #9ca3af;
+  transform: translateY(-1px);
+}
+
+.tw-zeiss-btn:active {
+  transform: scale(0.97);
+}
+
+/* Tablet (768px – 1023px): 2 hàng cân đối để không đè nhau */
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .tw-footer-top-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 24px 28px;
+  }
+  .tw-zeiss-box {
+    grid-column: 1 / -1;
+    order: 3;
+    justify-self: start;
+  }
+}
+
+/* Mobile (< 768px): THANH WIND -> Zeiss Pro (2 QR cạnh nhau gọn <=170px) -> KẾT NỐI */
+@media (max-width: 767.98px) {
+  .tw-footer-top-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .tw-zeiss-box {
+    width: 100%;
+    max-width: 280px;
+    padding: 10px 12px;
+    gap: 8px;
+  }
+  .tw-zeiss-qr-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .tw-zeiss-qr-img {
+    width: 80px;
+    height: 80px;
+  }
+  .tw-zeiss-btn {
+    width: 100%;
+    height: 28px;
+    padding: 0 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tw-zeiss-btn {
+    transition: none !important;
+  }
+}
