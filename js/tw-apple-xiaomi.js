@@ -456,15 +456,8 @@
   }
 
   function openMegaMenu() {
-    if (window.innerWidth <= 900) return;
-    if (megaCloseTimer) { clearTimeout(megaCloseTimer); megaCloseTimer = null; }
-    var els = buildMegaMenuDom();
-    els.backdrop.classList.add('is-open');
-    els.menu.classList.add('is-open');
-    els.menu.setAttribute('aria-hidden', 'false');
-    var trig = document.querySelector('[data-tw-ax-mobile-trigger]');
-    if (trig) trig.classList.add('is-mega-open');
-    populateMegaMenuContent();
+    /* Vô hiệu hóa mega-menu cũ để nhường cho js/desktop-di-dong-mega.js */
+    return;
   }
 
   function closeMegaMenu() {
@@ -521,10 +514,7 @@
     if (phonesEl) {
       phonesEl.textContent = 'Di động';
       phonesEl.setAttribute('data-tw-ax-mobile-trigger', '1');
-      phonesEl.addEventListener('mouseenter', openMegaMenu);
-      phonesEl.addEventListener('mouseleave', scheduleCloseMegaMenu);
-      phonesEl.addEventListener('focus', openMegaMenu);
-      phonesEl.addEventListener('click', closeMegaMenu);
+      /* Mega-menu "Di động" kiểu vivo trên desktop (>=1024px) đã chuyển sang js/desktop-di-dong-mega.js */
     }
 
     var mobileMenuBtn = header.querySelector('#mobile-menu-toggle, .mobile-menu-toggle, [aria-controls="mobile-menu-panel"]');

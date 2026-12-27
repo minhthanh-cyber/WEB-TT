@@ -1,0 +1,333 @@
+/* ==========================================================================
+   WEB-TT — DESKTOP "DI ĐỘNG" MEGA-MENU (VIVO.COM/EN/ORIGINOS STYLE)
+   Chỉ hoạt động trên Desktop >= 1024px (không đụng popup mobile < 1024px)
+   TUYỆT ĐỐI KHÔNG đặt backdrop-filter lên <header>
+   100% GPU transform + opacity, không will-change tràn lan
+   ========================================================================== */
+
+@media (max-width: 1023.98px) {
+  .tw-dd-mega,
+  .tw-dd-backdrop {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .tw-dd-backdrop {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    top: var(--tw-header-h, 69px);
+    z-index: 990;
+    background: rgba(15, 23, 42, 0.14);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.24s ease;
+  }
+
+  .tw-dd-backdrop.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .tw-dd-mega {
+    position: fixed;
+    left: 0;
+    right: 0;
+    top: var(--tw-header-h, 69px);
+    width: 100%;
+    z-index: 995;
+    background: #ffffff;
+    border-top: 1px solid rgba(15, 23, 42, 0.06);
+    border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+    box-shadow: 0 22px 48px -20px rgba(15, 23, 42, 0.14);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translate3d(0, -10px, 0);
+    transition:
+      opacity 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0.26s ease;
+  }
+
+  /* Hover bridge liền mạch giữa chữ "Di động" và panel để không bị khép hụt */
+  .tw-dd-mega::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -16px;
+    height: 16px;
+    pointer-events: auto;
+  }
+
+  .tw-dd-mega.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translate3d(0, 0, 0);
+  }
+
+  .tw-dd-inner {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 28px clamp(28px, 3.2vw, 48px) 22px;
+    box-sizing: border-box;
+  }
+
+  .tw-dd-strip-wrap {
+    position: relative;
+  }
+
+  .tw-dd-track {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 18px;
+    overflow-x: auto;
+    overflow-y: visible;
+    scroll-snap-type: x proximity;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding: 6px 2px 10px;
+    margin: -6px -2px 0;
+  }
+
+  .tw-dd-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Đúng 6 thẻ gọn đẹp trong 1 hàng ngang tại 1440px */
+  .tw-dd-card {
+    flex: 0 0 calc((100% - 90px) / 6);
+    min-width: 164px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    text-decoration: none;
+    color: #1d1d1f;
+    background: transparent;
+    border: none;
+    padding: 4px 2px 6px;
+    cursor: pointer;
+    scroll-snap-align: start;
+    box-sizing: border-box;
+    border-radius: 18px;
+    opacity: 0;
+    transform: translate3d(0, 16px, 0) scale(0.97);
+    transition:
+      opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1) var(--tw-dd-delay, 0ms),
+      transform 0.44s cubic-bezier(0.22, 1, 0.36, 1) var(--tw-dd-delay, 0ms);
+  }
+
+  .tw-dd-mega.is-open .tw-dd-card {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  /* Khi đã mở ổn định, bỏ delay để hover nẩy tức thì mượt 60fps */
+  .tw-dd-mega.is-settled .tw-dd-card {
+    transition:
+      transform 0.44s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.4s ease;
+  }
+
+  .tw-dd-img-box {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 16px;
+    background: #f4f6f9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+    box-sizing: border-box;
+    overflow: hidden;
+    border: 1px solid rgba(15, 23, 42, 0.04);
+    transition:
+      background-color 0.3s ease,
+      box-shadow 0.4s ease,
+      border-color 0.3s ease;
+  }
+
+  .tw-dd-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    mix-blend-mode: multiply;
+    transform: scale(1);
+    transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .tw-dd-meta {
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    width: 100%;
+    min-height: 36px;
+  }
+
+  .tw-dd-name {
+    font-size: 13px;
+    line-height: 1.32;
+    font-weight: 600;
+    color: #1d1d1f;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    transition: color 0.24s ease;
+  }
+
+  .tw-dd-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: rgba(0, 113, 227, 0.1);
+    color: #0071e3;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    line-height: 1.35;
+  }
+
+  /* Hover trên thẻ trong Mega-Menu: nẩy nhẹ + gương CHỈ lướt qua khung ảnh */
+  @media (hover: hover) and (pointer: fine) {
+    .tw-dd-mega.is-settled .tw-dd-card:hover {
+      transform: translate3d(0, -6px, 0) scale(1.012);
+    }
+
+    .tw-dd-card:hover .tw-dd-img-box {
+      background: #ffffff;
+      border-color: rgba(0, 113, 227, 0.2);
+      box-shadow: 0 14px 28px rgba(15, 23, 42, 0.08);
+    }
+
+    .tw-dd-card:hover .tw-dd-img {
+      transform: scale(1.035);
+    }
+
+    .tw-dd-card:hover .tw-dd-name {
+      color: #0071e3;
+    }
+  }
+
+  .tw-dd-card:active {
+    transform: translate3d(0, -1px, 0) scale(0.985);
+    transition-duration: 0.14s;
+  }
+
+  /* Nút mũi tên tròn mảnh ‹ / › trượt ngang */
+  .tw-dd-arrow {
+    position: absolute;
+    top: calc(50% - 26px);
+    transform: translateY(-50%);
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    background: #ffffff;
+    border: 1px solid rgba(15, 23, 42, 0.12);
+    color: #1d1d1f;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 4;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.1);
+    transition: opacity 0.22s ease, transform 0.22s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+
+  .tw-dd-arrow:hover {
+    border-color: #0071e3;
+    color: #0071e3;
+    transform: translateY(-50%) scale(1.06);
+  }
+
+  .tw-dd-arrow.is-disabled {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .tw-dd-arrow.prev {
+    left: -18px;
+  }
+
+  .tw-dd-arrow.next {
+    right: -18px;
+  }
+
+  /* Hàng đáy căn giữa: Tất cả điện thoại | So sánh */
+  .tw-dd-footer {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(15, 23, 42, 0.06);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+  }
+
+  .tw-dd-footer-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #1d1d1f;
+    text-decoration: none;
+    padding: 6px 10px;
+    border-radius: 999px;
+    transition: color 0.2s ease, background-color 0.2s ease;
+  }
+
+  .tw-dd-footer-link:hover {
+    color: #0071e3;
+    background: rgba(0, 113, 227, 0.06);
+  }
+
+  .tw-dd-footer-link svg {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+  }
+
+  .tw-dd-divider {
+    width: 1px;
+    height: 16px;
+    background: rgba(15, 23, 42, 0.14);
+    flex-shrink: 0;
+  }
+
+  /* Đánh dấu nút "Di động" trên header khi mega-menu mở */
+  header [data-tw-ax-mobile-trigger].is-dd-open,
+  header [data-tw-dd-trigger].is-dd-open {
+    color: #0071e3 !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tw-dd-backdrop,
+  .tw-dd-mega,
+  .tw-dd-card,
+  .tw-dd-img-box,
+  .tw-dd-img,
+  .tw-dd-arrow {
+    transition: none !important;
+  }
+  .tw-dd-mega.is-open .tw-dd-card {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

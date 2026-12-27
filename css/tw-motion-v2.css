@@ -1,8 +1,9 @@
 /* ==========================================================================
-   WEB-TT — MOTION PACK V2 (CALM POLISH, 2026-12-27)
-   Đã gỡ bỏ quy tắc nghiêng 3D !important (tránh xung đột hiệu ứng lượn sóng
-   ở tw-motion.css). Giữ bóng mềm header khi cuộn (KHÔNG backdrop-filter),
-   tia sáng chuyển route, ripple chạm nhẹ, gạch chân gradient h2 & Zeiss Pro.
+   WEB-TT — MOTION PACK V2 (CLEAN ZERO-LAG POLISH, 2026-12-27)
+   Đã gỡ bỏ hoàn toàn: nghiêng 3D, spotlight radial-gradient, sóng dọc rìa
+   trái, và tw-v2-badge-pulse lặp vô hạn gây nặng GPU.
+   Giữ nhẹ: bóng mềm <header> khi cuộn (KHÔNG backdrop-filter), tia sáng
+   route, gạch chân gradient h2 & hiệu ứng thẻ Zeiss Pro.
    ========================================================================== */
 :root {
   --tw-v2-blue: #0071e3;
@@ -18,53 +19,10 @@ header {
 
 header.tw-v2-header-scrolled {
   box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
-  border-bottom-color: rgba(0, 113, 227, 0.16);
+  border-bottom-color: rgba(0, 113, 227, 0.14);
 }
 
-/* 2. Hiệu ứng sóng chạm kính mờ (Ripple Ring) trên layer fixed không chặn chuột */
-#tw-v2-ripple-layer {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  pointer-events: none;
-  z-index: 9996;
-  overflow: hidden;
-}
-
-.tw-v2-ripple {
-  position: absolute;
-  width: 46px;
-  height: 46px;
-  margin-left: -23px;
-  margin-top: -23px;
-  border-radius: 999px;
-  pointer-events: none;
-  border: 1.5px solid rgba(0, 113, 227, 0.42);
-  background: radial-gradient(
-    circle,
-    rgba(0, 113, 227, 0.22) 0%,
-    rgba(56, 189, 248, 0.08) 50%,
-    rgba(0, 113, 227, 0) 76%
-  );
-  transform: scale(0.22);
-  opacity: 0.85;
-  animation: twV2Ripple 0.56s var(--tw-v2-smooth) forwards;
-}
-
-@keyframes twV2Ripple {
-  0% {
-    transform: scale(0.22);
-    opacity: 0.82;
-  }
-  100% {
-    transform: scale(2.7);
-    opacity: 0;
-  }
-}
-
-/* 3. Tia sáng mảnh đỉnh màn hình khi chuyển route / đổi hãng */
+/* 2. Tia sáng mảnh đỉnh màn hình khi chuyển route / đổi hãng */
 #tw-v2-route-beam {
   position: fixed;
   top: 0;
@@ -85,7 +43,7 @@ header.tw-v2-header-scrolled {
 }
 
 #tw-v2-route-beam.is-firing {
-  animation: twV2Beam 0.64s var(--tw-v2-smooth) forwards;
+  animation: twV2Beam 0.62s var(--tw-v2-smooth) forwards;
 }
 
 @keyframes twV2Beam {
@@ -105,7 +63,7 @@ header.tw-v2-header-scrolled {
   }
 }
 
-/* 4. Đường gạch chân gradient cho tiêu đề section h2 */
+/* 3. Đường gạch chân gradient cho tiêu đề section h2 */
 .tw-v2-h-line {
   display: block;
   width: 48px;
@@ -116,7 +74,7 @@ header.tw-v2-header-scrolled {
   transform-origin: left center;
   transform: scaleX(0);
   opacity: 0;
-  transition: transform 0.64s var(--tw-v2-spring), opacity 0.36s ease;
+  transition: transform 0.6s var(--tw-v2-spring), opacity 0.34s ease;
 }
 
 .tw-v2-h-line.is-center {
@@ -130,80 +88,37 @@ header.tw-v2-header-scrolled {
   opacity: 1;
 }
 
-/* 5. Chuyển cảnh nhẹ khi chuyển route */
-@keyframes twV2SectionIn {
-  0% {
-    opacity: 0.72;
-    transform: translate3d(0, 10px, 0);
-  }
-  100% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
-}
-
-.tw-v2-section-in {
-  animation: twV2SectionIn 0.36s var(--tw-v2-smooth);
-}
-
-/* 6. Nhịp thở sáng rất nhẹ cho badge Mới / -X% / v1.0.2 */
-@keyframes twV2BadgeGlow {
-  0%, 74%, 100% {
-    box-shadow: 0 0 0 0 rgba(0, 113, 227, 0);
-  }
-  85% {
-    box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.13);
-  }
-}
-
-.tw-v2-badge-pulse {
-  animation: twV2BadgeGlow 4s ease-in-out infinite;
-}
-
-/* 7. Thẻ Zeiss Pro ở Footer */
+/* 4. Thẻ Zeiss Pro ở Footer */
 .tw-v2-zeiss-box {
-  transition: transform 0.36s var(--tw-v2-spring), box-shadow 0.34s var(--tw-v2-smooth), border-color 0.28s ease;
+  transition: transform 0.36s var(--tw-v2-smooth), box-shadow 0.34s ease, border-color 0.28s ease;
 }
 
 .tw-v2-zeiss-logo {
-  transition: transform 0.42s var(--tw-v2-spring);
+  transition: transform 0.4s var(--tw-v2-smooth);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .tw-v2-zeiss-box:hover {
     transform: translate3d(0, -3px, 0);
-    box-shadow: 0 12px 28px rgba(0, 113, 227, 0.12);
-    border-color: rgba(0, 113, 227, 0.24);
+    box-shadow: 0 12px 24px rgba(0, 113, 227, 0.1);
+    border-color: rgba(0, 113, 227, 0.22);
   }
 
   .tw-v2-zeiss-box:hover .tw-v2-zeiss-logo {
-    transform: scale(1.06);
+    transform: scale(1.05);
   }
 }
 
-/* Tạm dừng animation lặp khi ẩn tab trình duyệt */
-html.tw-v2-tab-hidden .tw-v2-badge-pulse,
-html.tw-v2-tab-hidden .tw-v2-ripple,
-html.tw-v2-tab-hidden #tw-v2-route-beam {
-  animation-play-state: paused !important;
-}
-
-/* Tôn trọng chế độ giảm chuyển động */
 @media (prefers-reduced-motion: reduce) {
-  #tw-v2-ripple-layer,
   #tw-v2-route-beam {
     display: none !important;
   }
-
   .tw-v2-zeiss-box,
   .tw-v2-zeiss-logo,
-  .tw-v2-h-line,
-  .tw-v2-badge-pulse,
-  .tw-v2-section-in {
+  .tw-v2-h-line {
     animation: none !important;
     transition: none !important;
   }
-
   .tw-v2-h-line {
     opacity: 1 !important;
     transform: scaleX(1) !important;

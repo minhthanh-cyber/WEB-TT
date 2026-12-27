@@ -1,15 +1,16 @@
 /* ==========================================================================
-   WEB-TT — UNIFIED "WAVE FROM LEFT EDGE DOWN" MOTION SYSTEM (2026-12-27)
-   60fps GPU-safe (transform / opacity / box-shadow / border-color)
-   Tách biệt sạch hover PC vs scroll reveal PC & Mobile
+   WEB-TT — ULTRA-SMOOTH 60FPS CARD HOVER & IMAGE-ONLY SHINE (2026-12-27)
+   - Đã gỡ bỏ hoàn toàn tráng gương cả thẻ, spotlight radial-gradient,
+     thanh sóng dọc rìa trái & nghiêng 3D xoay lắc
+   - Thẻ sản phẩm nẩy lên từ từ nhẹ nhàng (@media hover:hover & pointer:fine)
+   - Dải gương sáng CHỈ lướt qua khung hình ảnh (.tw-img-shine) bằng transform
+   - Không đặt will-change tràn lan trên hàng trăm thẻ
    ========================================================================== */
 
 :root {
   --tw-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-  --tw-ease-wave: cubic-bezier(0.22, 1, 0.36, 1);
+  --tw-ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
   --tw-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --tw-wave-blue: #0071e3;
-  --tw-wave-sky: #38bdf8;
 }
 
 @supports (overflow-x: clip) {
@@ -39,172 +40,145 @@
   opacity: 1;
 }
 
+/* Gỡ will-change mặc định trên hàng trăm thẻ để tiết kiệm VRAM & hết giật */
+.product-card.animate-card,
+.product-card.tw-card-motion,
+.tw-card-motion {
+  will-change: auto;
+  position: relative;
+  transform: translate3d(0, 0, 0) scale(1);
+  transition:
+    transform 0.44s var(--tw-ease-smooth),
+    box-shadow 0.4s ease,
+    border-color 0.3s ease;
+}
+
 /* ==========================================================================
-   THẺ SẢN PHẨM — LƯỢN SÓNG TỪ RÌA TRÁI XUỐNG
+   GƯƠNG SÁNG CHỈ TRONG KHUNG HÌNH ẢNH (.tw-img-shine) — 100% GPU transform
    ========================================================================== */
-.tw-card-motion,
-.product-card.tw-card-motion {
+.tw-img-shine {
   position: relative;
   overflow: hidden;
-  transform: translate3d(0, 0, 0) scale(1);
-  transition:
-    transform 0.42s var(--tw-ease-wave),
-    box-shadow 0.36s var(--tw-ease-wave),
-    border-color 0.28s ease;
+  border-radius: inherit;
 }
 
-.tw-card-motion .tw-card-img,
-.product-card.tw-card-motion .product-card-image {
-  transform: translate3d(0, 0, 0) scale(1);
-  transition: transform 0.5s var(--tw-ease-wave);
+.product-card-image-wrap.tw-img-shine {
+  border-radius: 1rem;
 }
 
-/* Thanh nhấn sóng gradient mảnh 3px dọc rìa trái thẻ (::before) */
-.tw-card-wave-fx::before {
+.tw-dd-img-box.tw-img-shine {
+  border-radius: 16px;
+}
+
+.tw-img-shine img {
+  transform: scale(1);
+  transition: transform 0.48s var(--tw-ease-smooth);
+}
+
+.tw-img-shine::after {
   content: "";
   position: absolute;
+  top: -12%;
+  bottom: -12%;
   left: 0;
-  top: 0;
-  bottom: 0;
-  width: 3px;
-  z-index: 4;
+  width: 62%;
   pointer-events: none;
-  border-radius: 3px 0 0 3px;
-  background: linear-gradient(
-    180deg,
-    #0071e3 0%,
-    #38bdf8 62%,
-    rgba(56, 189, 248, 0) 100%
-  );
-  transform-origin: top center;
-  transform: scaleY(0);
+  z-index: 2;
   opacity: 0;
-  transition:
-    transform 0.52s var(--tw-ease-wave),
-    opacity 0.32s ease;
+  background: linear-gradient(
+    108deg,
+    rgba(255, 255, 255, 0) 32%,
+    rgba(255, 255, 255, 0.58) 50%,
+    rgba(255, 255, 255, 0) 68%
+  );
+  transform: translate3d(-120%, 0, 0) skewX(-18deg);
 }
 
-/* Dải sóng ánh sáng kính mờ chéo từ góc trên-trái xuống góc dưới-phải (::after) */
-.tw-card-wave-fx::after {
-  content: "";
-  position: absolute;
-  top: -50%;
-  left: -50%;
-  width: 200%;
-  height: 200%;
-  z-index: 3;
-  pointer-events: none;
-  opacity: 0;
-  transform: translate3d(-120%, -60%, 0);
-  background: linear-gradient(
-    125deg,
-    rgba(255, 255, 255, 0) 30%,
-    rgba(56, 189, 248, 0.12) 41%,
-    rgba(255, 255, 255, 0.52) 50%,
-    rgba(0, 113, 227, 0.18) 59%,
-    rgba(255, 255, 255, 0) 70%
-  );
-}
-
-@keyframes twWaveDiagonalSweep {
+@keyframes twImgShineSweep {
   0% {
     opacity: 0;
-    transform: translate3d(-120%, -60%, 0);
+    transform: translate3d(-120%, 0, 0) skewX(-18deg);
   }
-  16% {
+  18% {
     opacity: 1;
   }
   82% {
-    opacity: 0.92;
+    opacity: 1;
   }
   100% {
     opacity: 0;
-    transform: translate3d(120%, 60%, 0);
+    transform: translate3d(210%, 0, 0) skewX(-18deg);
   }
 }
 
-/* Chạy 1 lượt ánh sáng lượn sóng khi thẻ mới xuất hiện (tự gỡ class sau ~850ms) */
-.tw-card-wave-fx.tw-wave-sweep::after {
-  animation: twWaveDiagonalSweep 0.78s var(--tw-ease-wave) var(--tw-wave-delay, 0ms) forwards;
-}
-
-/* PC Hover (chỉ thiết bị có chuột chuẩn) */
+/* PC Hover (chỉ thiết bị có chuột chuẩn để mobile không bị kẹt hover) */
 @media (hover: hover) and (pointer: fine) {
   .tw-card-motion:hover,
   .product-card.tw-card-motion:hover {
-    transform: translate3d(0, -6px, 0) scale(1.012) !important;
-    box-shadow:
-      0 18px 36px rgba(15, 23, 42, 0.10),
-      0 4px 14px rgba(0, 113, 227, 0.14) !important;
-    border-color: rgba(0, 113, 227, 0.24) !important;
+    transform: translate3d(0, -6px, 0) scale(1.012);
+    box-shadow: 0 14px 28px rgba(15, 23, 42, 0.08);
+    border-color: rgba(0, 113, 227, 0.22);
     z-index: 2;
   }
 
-  .tw-card-motion:hover .tw-card-img,
-  .product-card.tw-card-motion:hover .product-card-image {
-    transform: translate3d(0, 0, 0) scale(1.045) !important;
+  .tw-card-motion:hover .tw-img-shine img,
+  .product-card:hover .tw-img-shine img,
+  .tw-dd-card:hover .tw-img-shine img {
+    transform: scale(1.035);
   }
 
-  .tw-card-wave-fx:hover::before {
-    transform: scaleY(1);
-    opacity: 1;
-  }
-
-  .tw-card-wave-fx:hover::after {
-    animation: twWaveDiagonalSweep 0.78s var(--tw-ease-wave) forwards;
+  .tw-card-motion:hover .tw-img-shine::after,
+  .product-card:hover .tw-img-shine::after,
+  .tw-dd-card:hover .tw-img-shine::after {
+    animation: twImgShineSweep 0.78s var(--tw-ease-smooth) forwards;
   }
 }
 
-/* Cảm giác bấm đàn hồi nhẹ trên cả PC & Mobile */
+/* Cảm giác nhấn xuống nhẹ nhàng trên cả PC & Mobile */
 .tw-card-motion:active,
 .product-card.tw-card-motion:active {
-  transform: translate3d(0, -1px, 0) scale(0.98) !important;
-  transition-duration: 0.13s !important;
-  transition-timing-function: var(--tw-ease-out) !important;
+  transform: translate3d(0, -1px, 0) scale(0.985);
+  transition-duration: 0.14s;
+  transition-timing-function: var(--tw-ease-out);
 }
 
 .tw-tap-motion {
-  transition: transform 0.24s var(--tw-ease-spring), opacity 0.2s ease;
+  transition: transform 0.22s var(--tw-ease-spring), opacity 0.2s ease;
 }
 
 .tw-tap-motion:active {
   transform: scale(0.95);
   transition-duration: 0.12s;
-  transition-timing-function: var(--tw-ease-out);
 }
 
-/* Scroll Reveal & Chuyển hãng/sub-tab: lượn sóng chéo từ trái-dưới lên */
-.tw-wave-pending,
+/* Scroll Reveal nhẹ 1 lần cho Mobile & phần dưới màn hình đầu (chống kẹt opacity: 0) */
 .tw-reveal {
-  opacity: 0 !important;
-  transform: translate3d(-18px, 24px, 0) scale(0.965) !important;
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
   animation: none !important;
-  transition: none !important;
 }
 
-.tw-wave-in,
 .tw-reveal.tw-in {
-  opacity: 1 !important;
-  transform: translate3d(0, 0, 0) scale(1) !important;
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
   animation: none !important;
   transition:
-    opacity 0.62s var(--tw-ease-wave) var(--tw-wave-delay, 0ms),
-    transform 0.62s var(--tw-ease-wave) var(--tw-wave-delay, 0ms),
-    box-shadow 0.36s var(--tw-ease-wave),
-    border-color 0.28s ease !important;
+    opacity 0.48s var(--tw-ease-smooth) var(--tw-delay, 0ms),
+    transform 0.52s var(--tw-ease-smooth) var(--tw-delay, 0ms),
+    box-shadow 0.4s ease,
+    border-color 0.3s ease;
 }
 
-/* Sau khi hoàn tất reveal: gỡ transition delay để hover phản hồi tức thì */
-.tw-wave-settled {
+.tw-settled {
   opacity: 1 !important;
   animation: none !important;
 }
 
-/* Chuyển cảnh nhẹ cho khung lưới khi lọc hãng / sub-tab */
+/* Chuyển cảnh nhẹ cho lưới khi đổi hãng / sub-tab */
 @keyframes twGridEnter {
   0% {
     opacity: 0.88;
-    transform: translate3d(-8px, 8px, 0);
+    transform: translate3d(0, 8px, 0);
   }
   100% {
     opacity: 1;
@@ -213,7 +187,7 @@
 }
 
 .tw-grid-enter {
-  animation: twGridEnter 0.36s var(--tw-ease-wave) both;
+  animation: twGridEnter 0.32s var(--tw-ease-out) both;
 }
 
 /* Tối ưu render cho mục Tin tức phía dưới */
@@ -222,8 +196,8 @@
   contain-intrinsic-size: auto 480px;
 }
 
-/* Tạm dừng hiệu ứng khi tab trình duyệt bị ẩn */
-html.tw-tab-hidden .tw-card-wave-fx::after,
+/* Tạm dừng hiệu ứng khi ẩn tab trình duyệt */
+html.tw-tab-hidden .tw-img-shine::after,
 html.tw-tab-hidden .tw-grid-enter {
   animation-play-state: paused !important;
 }
@@ -235,30 +209,24 @@ html.tw-tab-hidden .tw-grid-enter {
   }
   .tw-card-motion,
   .product-card.tw-card-motion,
-  .tw-card-motion .tw-card-img,
-  .product-card.tw-card-motion .product-card-image,
+  .tw-img-shine img,
   .tw-tap-motion,
-  .tw-wave-pending,
-  .tw-wave-in,
   .tw-reveal {
     transition: none !important;
     animation: none !important;
   }
-  .tw-wave-pending,
-  .tw-wave-in,
-  .tw-wave-settled,
-  .tw-reveal {
+  .tw-reveal,
+  .tw-settled {
     opacity: 1 !important;
     transform: none !important;
   }
-  .tw-card-wave-fx::before,
-  .tw-card-wave-fx::after {
+  .tw-img-shine::after {
     display: none !important;
   }
   .tw-card-motion:hover,
   .product-card.tw-card-motion:hover,
-  .tw-card-motion:hover .tw-card-img,
-  .product-card.tw-card-motion:hover .product-card-image,
+  .tw-card-motion:hover .tw-img-shine img,
+  .tw-dd-card:hover .tw-img-shine img,
   .tw-card-motion:active,
   .product-card.tw-card-motion:active,
   .tw-tap-motion:active {
