@@ -1,8 +1,23 @@
 /* ==========================================================================
-   WEB-TT — VIVO.COM/VN STYLE FULL-BLEED <picture> HERO BANNER (2026-12-26)
-   Tràn viền 100% (edge-to-edge) cho PC (>=1024), Tablet (768–1023), Mobile (<768)
-   Không phủ màng đen, không chữ HTML chồng đè, không phá header/modal z-index
+   WEB-TT — FULL-VIEWPORT EDGE-TO-EDGE <picture> HERO BANNER (2026-12-27)
+   Chiếm trọn 100% khung nhìn ngay dưới <header> trên cả PC & Mobile
+   Ẩn hoàn toàn chấm phân trang, nút pause "||", mũi tên & thẻ thông tin nổi
    ========================================================================== */
+
+:root {
+  --tw-header-h: 64px;
+  --tw-hero-cycle-ms: 5000ms;
+  --tw-hero-hold-ms: 5000ms;
+  --tw-hero-trans-ms: 1050ms;
+  --tw-hero-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html body #home-view-container {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
 
 html body .tw-banner-section {
   position: relative !important;
@@ -11,6 +26,7 @@ html body .tw-banner-section {
   max-width: none !important;
   margin: 0 !important;
   padding: 0 !important;
+  border: none !important;
   border-radius: 0 !important;
   box-shadow: none !important;
   overflow: hidden !important;
@@ -21,8 +37,9 @@ html body .tw-banner-container {
   position: relative !important;
   width: 100% !important;
   max-width: none !important;
-  height: clamp(320px, 34vw, 520px) !important;
-  min-height: 0 !important;
+  height: calc(100vh - var(--tw-header-h, 64px)) !important;
+  height: calc(100svh - var(--tw-header-h, 64px)) !important;
+  min-height: 520px !important;
   margin: 0 !important;
   padding: 0 !important;
   border: none !important;
@@ -40,6 +57,7 @@ html body .tw-banner-slides {
   height: 100% !important;
   margin: 0 !important;
   padding: 0 !important;
+  overflow: hidden !important;
 }
 
 html body .tw-banner-slide {
@@ -53,19 +71,15 @@ html body .tw-banner-slide {
   border: none !important;
   border-radius: 0 !important;
   text-decoration: none !important;
+  overflow: hidden !important;
   opacity: 0 !important;
   visibility: hidden !important;
   pointer-events: none !important;
-  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.6s ease !important;
+  transition: none !important;
+  filter: none !important;
+  will-change: auto !important;
   z-index: 1 !important;
   cursor: pointer !important;
-}
-
-html body .tw-banner-slide.is-active {
-  opacity: 1 !important;
-  visibility: visible !important;
-  pointer-events: auto !important;
-  z-index: 2 !important;
 }
 
 html body .tw-banner-picture {
@@ -74,6 +88,12 @@ html body .tw-banner-picture {
   height: 100% !important;
   margin: 0 !important;
   padding: 0 !important;
+  transform: translate3d(0, 0, 0) scale(1);
+  transform-origin: center center;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  filter: none;
+  will-change: auto;
 }
 
 html body .tw-banner-img {
@@ -93,10 +113,114 @@ html body .tw-banner-img {
   filter: none !important;
 }
 
+/* Trạng thái slide: giữ nét 5s (zoom chậm), chuyển cảnh zoom + blur mượt 1.05s */
+html body .tw-banner-slide.is-active {
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  z-index: 2 !important;
+  will-change: transform, opacity !important;
+}
+
+html body .tw-banner-slide.is-active .tw-banner-picture {
+  opacity: 1;
+  filter: none;
+  will-change: transform;
+  animation: twHeroHoldZoom var(--tw-hero-hold-ms, 5000ms) linear forwards;
+}
+
+html body .tw-banner-slide.is-entering {
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  z-index: 3 !important;
+  will-change: transform, opacity, filter !important;
+}
+
+html body .tw-banner-slide.is-entering .tw-banner-picture {
+  will-change: transform, opacity, filter;
+  animation: twHeroEnterBlur var(--tw-hero-trans-ms, 1050ms) var(--tw-hero-ease) forwards;
+}
+
+html body .tw-banner-slide.is-exiting {
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: none !important;
+  z-index: 2 !important;
+  will-change: transform, opacity, filter !important;
+}
+
+html body .tw-banner-slide.is-exiting .tw-banner-picture {
+  will-change: transform, opacity, filter;
+  animation: twHeroExitBlur var(--tw-hero-trans-ms, 1050ms) var(--tw-hero-ease) forwards;
+}
+
+html.tw-tab-hidden .tw-banner-slide .tw-banner-picture,
+html body .tw-banner-container.is-tw-paused .tw-banner-slide .tw-banner-picture {
+  animation-play-state: paused !important;
+}
+
+@keyframes twHeroHoldZoom {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: none;
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1.045);
+    filter: none;
+  }
+}
+
+@keyframes twHeroEnterBlur {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(1.09);
+    filter: blur(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0px);
+  }
+}
+
+@keyframes twHeroExitBlur {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(var(--tw-exit-scale, 1.045));
+    filter: blur(0px);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(1.13);
+    filter: blur(14px);
+  }
+}
+
+/* ẨN HOÀN TOÀN chấm phân trang, nút pause "||", mũi tên, overlay, chữ nổi, thẻ thông tin & progress */
+html body .tw-banner-dots,
+html body #tw-banner-dots,
+html body .tw-banner-pause-btn,
+html body #tw-banner-pause-btn,
+html body .tw-banner-nav-btn,
+html body #tw-banner-prev,
+html body #tw-banner-next,
+html body .tw-banner-overlay,
+html body .tw-banner-content,
+html body .tw-banner-cta,
+html body .tw-hero-info-card,
+html body .tw-hero-progress-track,
+.tw-hero-arrow-hidden {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
 /* Tablet (768px – 1023px): ưu tiên ảnh -pad (Mate X8 / Pura X Max) */
 @media (min-width: 768px) and (max-width: 1023.98px) {
   html body .tw-banner-container {
-    height: clamp(420px, 66vw, 660px) !important;
+    min-height: 480px !important;
   }
   html body .tw-banner-img {
     object-fit: var(--tw-mob-fit, cover) !important;
@@ -104,125 +228,7 @@ html body .tw-banner-img {
   }
 }
 
-/* Mobile (< 768px): tràn sát 2 mép màn hình, hiển thị ảnh dọc Mob */
-
-/* Loại bỏ hoàn toàn màng đen & chữ HTML chồng đè */
-html body .tw-banner-overlay,
-html body .tw-banner-content {
-  display: none !important;
-}
-
-/* Mũi tên Trái/Phải tinh gọn (ẩn trên mobile, mờ hiện khi hover trên PC) */
-html body .tw-banner-nav-btn {
-  position: absolute !important;
-  top: 50% !important;
-  transform: translateY(-50%) !important;
-  width: 42px !important;
-  height: 42px !important;
-  border-radius: 999px !important;
-  border: 1px solid rgba(15, 23, 42, 0.1) !important;
-  background: rgba(255, 255, 255, 0.72) !important;
-  color: #1d1d1f !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  cursor: pointer !important;
-  z-index: 5 !important;
-  opacity: 0 !important;
-  transition: opacity 0.25s ease, background-color 0.2s ease, transform 0.2s ease !important;
-  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.1) !important;
-}
-html body .tw-banner-container:hover .tw-banner-nav-btn,
-html body .tw-banner-nav-btn:focus-visible {
-  opacity: 0.92 !important;
-}
-html body .tw-banner-nav-btn:hover {
-  opacity: 1 !important;
-  background: rgba(255, 255, 255, 0.96) !important;
-  transform: translateY(-50%) scale(1.06) !important;
-}
-html body .tw-banner-container.is-dark-slide .tw-banner-nav-btn {
-  background: rgba(255, 255, 255, 0.18) !important;
-  border-color: rgba(255, 255, 255, 0.28) !important;
-  color: #ffffff !important;
-}
-html body .tw-banner-container.is-dark-slide .tw-banner-nav-btn:hover {
-  background: rgba(255, 255, 255, 0.34) !important;
-}
-html body .tw-banner-nav-btn.prev { left: 18px !important; }
-html body .tw-banner-nav-btn.next { right: 18px !important; }
-
-/* Dải chấm tròn phân trang tối giản căn giữa mép đáy */
-html body .tw-banner-dots {
-  position: absolute !important;
-  left: 50% !important;
-  right: auto !important;
-  bottom: 16px !important;
-  transform: translateX(-50%) !important;
-  display: flex !important;
-  align-items: center !important;
-  gap: 7px !important;
-  padding: 6px 12px !important;
-  border-radius: 999px !important;
-  background: rgba(255, 255, 255, 0.56) !important;
-  z-index: 5 !important;
-}
-html body .tw-banner-container.is-dark-slide .tw-banner-dots {
-  background: rgba(15, 23, 42, 0.42) !important;
-}
-html body .tw-banner-dot {
-  width: 7px !important;
-  height: 7px !important;
-  padding: 0 !important;
-  border: none !important;
-  border-radius: 999px !important;
-  background: rgba(29, 29, 31, 0.28) !important;
-  cursor: pointer !important;
-  transition: width 0.25s ease, background-color 0.25s ease !important;
-}
-html body .tw-banner-dot.is-active {
-  width: 24px !important;
-  background: #1d1d1f !important;
-}
-html body .tw-banner-container.is-dark-slide .tw-banner-dot {
-  background: rgba(255, 255, 255, 0.45) !important;
-}
-html body .tw-banner-container.is-dark-slide .tw-banner-dot.is-active {
-  background: #ffffff !important;
-}
-
-/* Đảm bảo khoảng thở gọn phía trên section tiếp theo mà không tạo khung quanh banner */
-html body #home-view-container {
-  width: 100% !important;
-  max-width: none !important;
-  padding: 0 !important;
-  margin: 0 !important;
-}
-
-/* Nút pause (nếu được inject bởi tw-mobile-app-ui.js) đồng bộ tương phản sáng/tối */
-html body .tw-banner-container .tw-banner-pause-btn {
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  width: 20px !important;
-  height: 20px !important;
-  padding: 0 !important;
-  margin-left: 2px !important;
-  border-radius: 999px !important;
-  border: 1px solid rgba(29, 29, 31, 0.16) !important;
-  background: rgba(29, 29, 31, 0.08) !important;
-  color: #1d1d1f !important;
-  font-size: 9px !important;
-  line-height: 1 !important;
-  cursor: pointer !important;
-}
-html body .tw-banner-container.is-dark-slide .tw-banner-pause-btn {
-  border-color: rgba(255, 255, 255, 0.28) !important;
-  background: rgba(255, 255, 255, 0.18) !important;
-  color: #ffffff !important;
-}
-
-/* Mobile (< 768px): đặt cuối file để luôn ẩn mũi tên & tràn sát 2 mép */
+/* Mobile (< 768px): tràn sát 2 mép màn hình, chiếm trọn viewport đầu */
 @media (max-width: 767.98px) {
   html body .tw-banner-section {
     width: 100% !important;
@@ -232,8 +238,9 @@ html body .tw-banner-container.is-dark-slide .tw-banner-pause-btn {
   }
   html body .tw-banner-container {
     width: 100% !important;
-    height: min(520px, 78svh) !important;
-    min-height: 360px !important;
+    height: calc(100vh - var(--tw-header-h, 52px)) !important;
+    height: calc(100svh - var(--tw-header-h, 52px)) !important;
+    min-height: 440px !important;
     border-radius: 0 !important;
     box-shadow: none !important;
   }
@@ -245,35 +252,15 @@ html body .tw-banner-container.is-dark-slide .tw-banner-pause-btn {
     object-fit: cover !important;
     object-position: 73% center !important;
   }
-  html body .tw-banner-nav-btn {
-    display: none !important;
-    visibility: hidden !important;
-    pointer-events: none !important;
-  }
-  html body .tw-banner-dots {
-    bottom: 12px !important;
-    gap: 5px !important;
-    padding: 5px 10px !important;
-  }
-  html body .tw-banner-dot {
-    width: 6px !important;
-    height: 6px !important;
-  }
-  html body .tw-banner-dot.is-active {
-    width: 20px !important;
-  }
 }
 
-/* Giữ tương thích fallback cũ (nếu còn class ẩn mũi tên) */
-.tw-hero-arrow-hidden {
-  display: none !important;
-  visibility: hidden !important;
-  opacity: 0 !important;
-  pointer-events: none !important;
-}
-
+/* Tôn trọng chế độ giảm chuyển động */
 @media (prefers-reduced-motion: reduce) {
-  html body .tw-banner-slide {
+  html body .tw-banner-slide,
+  html body .tw-banner-slide .tw-banner-picture {
     transition: none !important;
+    animation: none !important;
+    filter: none !important;
+    transform: none !important;
   }
 }

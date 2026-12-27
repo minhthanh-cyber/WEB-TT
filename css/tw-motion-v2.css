@@ -1,4 +1,9 @@
-/* TW Motion Pack V2 — Fresh Liquid Glass & One UI Interactions (60fps GPU-safe) */
+/* ==========================================================================
+   WEB-TT — MOTION PACK V2 (CALM POLISH, 2026-12-27)
+   Đã gỡ bỏ quy tắc nghiêng 3D !important (tránh xung đột hiệu ứng lượn sóng
+   ở tw-motion.css). Giữ bóng mềm header khi cuộn (KHÔNG backdrop-filter),
+   tia sáng chuyển route, ripple chạm nhẹ, gạch chân gradient h2 & Zeiss Pro.
+   ========================================================================== */
 :root {
   --tw-v2-blue: #0071e3;
   --tw-v2-sky: #38bdf8;
@@ -6,7 +11,7 @@
   --tw-v2-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* 1. Header noi bong mem khi cuon trang (TUYET DOI KHONG dung backdrop-filter) */
+/* 1. Header nổi bóng mềm khi cuộn trang (TUYỆT ĐỐI KHÔNG dùng backdrop-filter) */
 header {
   transition: box-shadow 0.32s var(--tw-v2-smooth), border-bottom-color 0.32s ease;
 }
@@ -16,56 +21,7 @@ header.tw-v2-header-scrolled {
   border-bottom-color: rgba(0, 113, 227, 0.16);
 }
 
-/* 2. The san pham & tin tuc: nghieng 3D + vet sang kinh bam con tro (::before khong dung ::after) */
-.tw-v2-pos-rel {
-  position: relative;
-}
-
-.tw-v2-card {
-  transition:
-    transform 0.42s var(--tw-v2-spring),
-    box-shadow 0.36s var(--tw-v2-smooth),
-    border-color 0.28s ease;
-}
-
-.tw-v2-spot::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  z-index: 2;
-  opacity: 0;
-  background: radial-gradient(
-    230px circle at var(--tw-mx, 50%) var(--tw-my, 50%),
-    rgba(0, 113, 227, 0.13),
-    rgba(56, 189, 248, 0.06) 38%,
-    rgba(255, 255, 255, 0) 72%
-  );
-  transition: opacity 0.26s ease;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .tw-v2-spot:hover::before {
-    opacity: 1;
-  }
-
-  .tw-v2-card.tw-v2-tilting {
-    transform: perspective(900px) translate3d(0, -8px, 0) scale(1.018) rotateX(var(--tw-rx, 0deg)) rotateY(var(--tw-ry, 0deg)) !important;
-    transition: transform 0.14s ease-out, box-shadow 0.3s ease, border-color 0.25s ease !important;
-    box-shadow:
-      0 20px 42px rgba(15, 23, 42, 0.12),
-      0 6px 16px rgba(0, 113, 227, 0.15);
-    border-color: rgba(0, 113, 227, 0.28);
-    will-change: transform;
-    z-index: 3;
-  }
-}
-
-/* 3. Hieu ung song cham kinh mo (Ripple Ring) tren layer fixed khong chan chuot */
+/* 2. Hiệu ứng sóng chạm kính mờ (Ripple Ring) trên layer fixed không chặn chuột */
 #tw-v2-ripple-layer {
   position: fixed;
   top: 0;
@@ -85,11 +41,11 @@ header.tw-v2-header-scrolled {
   margin-top: -23px;
   border-radius: 999px;
   pointer-events: none;
-  border: 1.5px solid rgba(0, 113, 227, 0.45);
+  border: 1.5px solid rgba(0, 113, 227, 0.42);
   background: radial-gradient(
     circle,
-    rgba(0, 113, 227, 0.24) 0%,
-    rgba(56, 189, 248, 0.1) 50%,
+    rgba(0, 113, 227, 0.22) 0%,
+    rgba(56, 189, 248, 0.08) 50%,
     rgba(0, 113, 227, 0) 76%
   );
   transform: scale(0.22);
@@ -103,33 +59,33 @@ header.tw-v2-header-scrolled {
     opacity: 0.82;
   }
   100% {
-    transform: scale(2.75);
+    transform: scale(2.7);
     opacity: 0;
   }
 }
 
-/* 4. Tia sang dinh man hinh khi chuyen route / doi hang */
+/* 3. Tia sáng mảnh đỉnh màn hình khi chuyển route / đổi hãng */
 #tw-v2-route-beam {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
-  height: 3px;
+  height: 2px;
   pointer-events: none;
   z-index: 9999;
   opacity: 0;
   background: linear-gradient(
     90deg,
     rgba(0, 113, 227, 0) 0%,
-    rgba(0, 113, 227, 0.92) 45%,
-    rgba(125, 211, 252, 0.98) 65%,
+    rgba(0, 113, 227, 0.9) 45%,
+    rgba(125, 211, 252, 0.96) 65%,
     rgba(56, 189, 248, 0) 100%
   );
   transform: translate3d(-100%, 0, 0);
 }
 
 #tw-v2-route-beam.is-firing {
-  animation: twV2Beam 0.68s var(--tw-v2-smooth) forwards;
+  animation: twV2Beam 0.64s var(--tw-v2-smooth) forwards;
 }
 
 @keyframes twV2Beam {
@@ -149,23 +105,7 @@ header.tw-v2-header-scrolled {
   }
 }
 
-/* 5. Song xep lop the khi loc hang / chuyen tab (tu go class sau khi xong, khong giu transform) */
-@keyframes twV2WaveIn {
-  0% {
-    opacity: 0.25;
-    transform: translate3d(0, 18px, 0) scale(0.968);
-  }
-  100% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-}
-
-.tw-v2-wave-in {
-  animation: twV2WaveIn 0.44s var(--tw-v2-smooth) var(--tw-wd, 0ms) backwards;
-}
-
-/* 6. Duong gach chan gradient cho tieu de section */
+/* 4. Đường gạch chân gradient cho tiêu đề section h2 */
 .tw-v2-h-line {
   display: block;
   width: 48px;
@@ -190,11 +130,11 @@ header.tw-v2-header-scrolled {
   opacity: 1;
 }
 
-/* 7. Chuyen canh nhe khi chuyen route tren vung noi dung (khong dung transform lau dai) */
+/* 5. Chuyển cảnh nhẹ khi chuyển route */
 @keyframes twV2SectionIn {
   0% {
-    opacity: 0.68;
-    transform: translate3d(0, 12px, 0);
+    opacity: 0.72;
+    transform: translate3d(0, 10px, 0);
   }
   100% {
     opacity: 1;
@@ -203,28 +143,24 @@ header.tw-v2-header-scrolled {
 }
 
 .tw-v2-section-in {
-  animation: twV2SectionIn 0.38s var(--tw-v2-smooth);
+  animation: twV2SectionIn 0.36s var(--tw-v2-smooth);
 }
 
-/* 8. Nhip tho sang nhe cho badge Moi / -X% / v1.0.2 */
+/* 6. Nhịp thở sáng rất nhẹ cho badge Mới / -X% / v1.0.2 */
 @keyframes twV2BadgeGlow {
-  0%, 72%, 100% {
+  0%, 74%, 100% {
     box-shadow: 0 0 0 0 rgba(0, 113, 227, 0);
   }
-  84% {
-    box-shadow: 0 0 0 5px rgba(0, 113, 227, 0.14);
+  85% {
+    box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.13);
   }
 }
 
 .tw-v2-badge-pulse {
-  animation: twV2BadgeGlow 3.8s ease-in-out infinite;
+  animation: twV2BadgeGlow 4s ease-in-out infinite;
 }
 
-/* 9. Nut nam cham nhe & the Zeiss Pro o Footer */
-.tw-v2-mag {
-  transition: transform 0.34s var(--tw-v2-spring), box-shadow 0.25s ease, background-color 0.22s ease;
-}
-
+/* 7. Thẻ Zeiss Pro ở Footer */
 .tw-v2-zeiss-box {
   transition: transform 0.36s var(--tw-v2-spring), box-shadow 0.34s var(--tw-v2-smooth), border-color 0.28s ease;
 }
@@ -241,31 +177,28 @@ header.tw-v2-header-scrolled {
   }
 
   .tw-v2-zeiss-box:hover .tw-v2-zeiss-logo {
-    transform: scale(1.08) rotate(-2deg);
+    transform: scale(1.06);
   }
 }
 
-/* Tam dung animation lap khi an tab trinh duyet */
+/* Tạm dừng animation lặp khi ẩn tab trình duyệt */
 html.tw-v2-tab-hidden .tw-v2-badge-pulse,
 html.tw-v2-tab-hidden .tw-v2-ripple,
 html.tw-v2-tab-hidden #tw-v2-route-beam {
   animation-play-state: paused !important;
 }
 
-/* Ton trong che do giam chuyen dong */
+/* Tôn trọng chế độ giảm chuyển động */
 @media (prefers-reduced-motion: reduce) {
   #tw-v2-ripple-layer,
   #tw-v2-route-beam {
     display: none !important;
   }
 
-  .tw-v2-card,
-  .tw-v2-mag,
   .tw-v2-zeiss-box,
   .tw-v2-zeiss-logo,
   .tw-v2-h-line,
   .tw-v2-badge-pulse,
-  .tw-v2-wave-in,
   .tw-v2-section-in {
     animation: none !important;
     transition: none !important;
@@ -274,9 +207,5 @@ html.tw-v2-tab-hidden #tw-v2-route-beam {
   .tw-v2-h-line {
     opacity: 1 !important;
     transform: scaleX(1) !important;
-  }
-
-  .tw-v2-spot::before {
-    display: none !important;
   }
 }

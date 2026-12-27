@@ -495,32 +495,10 @@
   }
 
   function enhanceHeroBannerControls() {
-    var container = document.getElementById('tw-banner-container');
+    var existingPause = document.getElementById('tw-banner-pause-btn');
+    if (existingPause && existingPause.parentNode) existingPause.parentNode.removeChild(existingPause);
     var dotsEl = document.getElementById('tw-banner-dots');
-    if (!container) return;
-    container.querySelectorAll('.tw-banner-slide').forEach(function (slide) {
-      var content = slide.querySelector('.tw-banner-content');
-      if (!content || content.querySelector('.tw-banner-cta')) return;
-      var t = (content.querySelector('.tw-banner-title') || {}).textContent || '';
-      var brand = /iphone/i.test(t) ? 'Apple' : /xiaomi/i.test(t) ? 'Xiaomi' : /vivo/i.test(t) ? 'vivo' : /honor/i.test(t) ? 'Honor' : /sony/i.test(t) ? 'Sony' : '';
-      var cta = document.createElement('button');
-      cta.type = 'button'; cta.className = 'tw-banner-cta'; cta.textContent = 'Tìm hiểu thêm';
-      cta.addEventListener('click', function (e) { e.stopPropagation(); if (brand) triggerBrandFilter(brand); else triggerNavTarget('phones'); });
-      content.appendChild(cta);
-    });
-    if (dotsEl && !document.getElementById('tw-banner-pause-btn')) {
-      var pb = document.createElement('button');
-      pb.type = 'button'; pb.id = 'tw-banner-pause-btn'; pb.className = 'tw-banner-pause-btn';
-      pb.setAttribute('aria-label', 'Tạm dừng chuyển banner'); pb.textContent = 'II';
-      pb.addEventListener('click', function (e) {
-        e.stopPropagation();
-        var isPaused = container.classList.toggle('is-tw-paused');
-        pb.textContent = isPaused ? '▶' : 'II';
-        pb.setAttribute('aria-label', isPaused ? 'Tiếp tục chuyển banner' : 'Tạm dừng chuyển banner');
-        try { container.dispatchEvent(new Event(isPaused ? 'mouseenter' : 'mouseleave')); } catch (_) {}
-      });
-      dotsEl.appendChild(pb);
-    }
+    if (dotsEl) { dotsEl.setAttribute('aria-hidden', 'true'); dotsEl.setAttribute('tabindex', '-1'); }
   }
 
   window.addEventListener('click', function (e) {

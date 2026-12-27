@@ -201,7 +201,7 @@
     <meta name="apple-mobile-web-app-title" content="Thanh Wind" />
     <link rel="stylesheet" href="./css/pwa-app.css?v=1" />
     <link rel="stylesheet" href="./css/mobile-ux-stability.css?v=1" />
-    <link rel="stylesheet" href="./css/hero-banner.css?v=20261226banner2" />
+    <link rel="stylesheet" href="./css/hero-banner.css?v=20261227hw1" />
     <link
       rel="stylesheet"
       href="./css/mobile-catalog-compare.css?v=20261226ox"
@@ -274,10 +274,10 @@
       rel="stylesheet"
       href="./css/tw-product-detail-page.css?v=20261226hw"
     />
-    <link rel="stylesheet" href="css/hero-banner-motion.css" />
-    <link rel="stylesheet" href="css/tw-motion.css" />
-    <link rel="stylesheet" href="css/tw-motion-v2.css" />
-</head>
+    <link rel="stylesheet" href="css/hero-banner-motion.css?v=20261227hw1" />
+    <link rel="stylesheet" href="css/tw-motion.css?v=20261227hw1" />
+    <link rel="stylesheet" href="css/tw-motion-v2.css?v=20261227hw1" />
+  </head>
 
   <body
     class="min-h-screen bg-slate-50 text-zinc-950 transition-colors duration-300"
@@ -765,6 +765,8 @@
               class="tw-banner-nav-btn prev"
               id="tw-banner-prev"
               aria-label="Banner trước"
+              aria-hidden="true"
+              tabindex="-1"
             >
               <svg
                 width="18"
@@ -784,6 +786,8 @@
               class="tw-banner-nav-btn next"
               id="tw-banner-next"
               aria-label="Banner sau"
+              aria-hidden="true"
+              tabindex="-1"
             >
               <svg
                 width="18"
@@ -802,6 +806,7 @@
               class="tw-banner-dots"
               id="tw-banner-dots"
               aria-label="Chọn banner"
+              aria-hidden="true"
             ></div>
           </div>
         </section>
@@ -1378,7 +1383,11 @@
                 loading="lazy"
                 decoding="async"
                 class="tw-zeiss-logo"
-                onerror="this.onerror=null;this.src='https://minhthanh-cyber.github.io/zeissxprocam/logo-zeiss-pro.png';"
+                onerror="
+                  this.onerror = null;
+                  this.src =
+                    'https://minhthanh-cyber.github.io/zeissxprocam/logo-zeiss-pro.png';
+                "
               />
               <div class="tw-zeiss-head-text">
                 <div class="tw-zeiss-title-row">
@@ -1415,7 +1424,15 @@
                   title="Tải trực tiếp Android (APK)"
                   aria-label="Tải trực tiếp Android (APK)"
                 >
-                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 9.4l1.4-2.4a.5.5 0 0 0-.86-.5L16.6 9a8.7 8.7 0 0 0-9.2 0L5.96 6.5a.5.5 0 1 0-.86.5L6.5 9.4A7.6 7.6 0 0 0 3 15.6v.4h18v-.4a7.6 7.6 0 0 0-3.5-6.2ZM8.5 13.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2Zm7 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"/></svg>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M17.5 9.4l1.4-2.4a.5.5 0 0 0-.86-.5L16.6 9a8.7 8.7 0 0 0-9.2 0L5.96 6.5a.5.5 0 1 0-.86.5L6.5 9.4A7.6 7.6 0 0 0 3 15.6v.4h18v-.4a7.6 7.6 0 0 0-3.5-6.2ZM8.5 13.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2Zm7 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"
+                    />
+                  </svg>
                   <span>Tải APK</span>
                 </a>
               </div>
@@ -1446,12 +1463,22 @@
                   title="Cài đặt cho iOS (iPhone)"
                   aria-label="Cài đặt cho iOS (iPhone)"
                 >
-                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.9 12.6c0-2 1.6-3 1.7-3-.9-1.4-2.4-1.6-2.9-1.6-1.2-.1-2.4.7-3 .7-.6 0-1.6-.7-2.6-.7-1.3 0-2.6.8-3.3 2-1.4 2.4-.4 6 1 8 .7 1 1.5 2 2.5 2 1 0 1.4-.6 2.6-.6 1.2 0 1.5.6 2.6.6 1.1 0 1.8-1 2.4-1.9.8-1.1 1.1-2.2 1.1-2.3 0 0-2.1-.8-2.1-3.2ZM14.9 6.6c.6-.7 1-1.7.9-2.6-.8 0-1.9.6-2.5 1.3-.5.6-1 1.6-.8 2.5.9.1 1.9-.5 2.4-1.2Z"/></svg>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M16.9 12.6c0-2 1.6-3 1.7-3-.9-1.4-2.4-1.6-2.9-1.6-1.2-.1-2.4.7-3 .7-.6 0-1.6-.7-2.6-.7-1.3 0-2.6.8-3.3 2-1.4 2.4-.4 6 1 8 .7 1 1.5 2 2.5 2 1 0 1.4-.6 2.6-.6 1.2 0 1.5.6 2.6.6 1.1 0 1.8-1 2.4-1.9.8-1.1 1.1-2.2 1.1-2.3 0 0-2.1-.8-2.1-3.2ZM14.9 6.6c.6-.7 1-1.7.9-2.6-.8 0-1.9.6-2.5 1.3-.5.6-1 1.6-.8 2.5.9.1 1.9-.5 2.4-1.2Z"
+                    />
+                  </svg>
                   <span>Cài cho iOS</span>
                 </a>
               </div>
             </div>
-            <p class="tw-zeiss-ios-hint">iOS: Mở bằng Safari → Chia sẻ → Thêm vào Màn hình chính</p>
+            <p class="tw-zeiss-ios-hint">
+              iOS: Mở bằng Safari → Chia sẻ → Thêm vào Màn hình chính
+            </p>
           </section>
 
           <div class="sm:text-right">
@@ -2280,17 +2307,17 @@
     <script src="js/tw-security-patch.js?v=20261222201703" defer></script>
     <!-- TW_SEC_JS_END -->
     <!-- TW_APPLE_XIAOMI_JS_START -->
-    <script src="js/tw-apple-xiaomi.js?v=20261226banner2" defer></script>
+    <script src="js/tw-apple-xiaomi.js?v=20261227hw1" defer></script>
     <!-- TW_APPLE_XIAOMI_JS_END -->
     <!-- TW_MOBILE_AX_JS_START -->
-    <script src="js/tw-mobile-app-ui.js?v=20261226ox" defer></script>
+    <script src="js/tw-mobile-app-ui.js?v=20261227hw1" defer></script>
     <script src="js/mobile-catalog-compare.js?v=20261226ox" defer></script>
     <!-- TW_MOBILE_AX_JS_END -->
     <!-- TW_MI_SEARCH_JS_START -->
     <script src="js/tw-search-overlay.js?v=20261226hw" defer></script>
     <!-- TW_MI_SEARCH_JS_END -->
-    <script src="js/hero-banner-motion.js" defer></script>
-    <script src="js/tw-motion.js" defer></script>
-    <script src="js/tw-motion-v2.js" defer></script>
-</body>
+    <script src="js/hero-banner-motion.js?v=20261227hw1" defer></script>
+    <script src="js/tw-motion.js?v=20261227hw1" defer></script>
+    <script src="js/tw-motion-v2.js?v=20261227hw1" defer></script>
+  </body>
 </html>
