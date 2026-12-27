@@ -1,11 +1,29 @@
 /* ==========================================================================
    WEB-TT — KHỐI ỨNG DỤNG "ZEISS PRO" TRONG FOOTER (2 MÃ QR THẬT ANDROID / iOS)
-   Đồng bộ màu sáng sạch, viền mảnh rgba(15,23,42,0.08), nhấn xanh #0071e3
+   Bo squircle / Liquid Glass nhẹ, nhấn xanh #0071e3, nền QR trắng cứng #FFFFFF
    ========================================================================== */
+
+:root {
+  --tw-zeiss-bg: rgba(255, 255, 255, 0.92);
+  --tw-zeiss-border: rgba(15, 23, 42, 0.08);
+  --tw-zeiss-text: #111827;
+  --tw-zeiss-muted: #6b7280;
+  --tw-zeiss-accent: #0071e3;
+  --tw-zeiss-accent-soft: rgba(0, 113, 227, 0.1);
+}
+
+html.dark,
+:root[data-theme="dark"] {
+  --tw-zeiss-bg: rgba(24, 24, 27, 0.86);
+  --tw-zeiss-border: rgba(255, 255, 255, 0.12);
+  --tw-zeiss-text: #f9fafb;
+  --tw-zeiss-muted: #a1a1aa;
+  --tw-zeiss-accent-soft: rgba(56, 189, 248, 0.16);
+}
 
 .tw-footer-top-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) auto minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.2fr) auto minmax(0, 1fr);
   gap: 28px 36px;
   align-items: start;
 }
@@ -13,12 +31,12 @@
 .tw-zeiss-box {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding: 12px 14px;
-  border-radius: 16px;
-  background: rgba(255, 255, 255, 0.92);
-  border: 1px solid rgba(15, 23, 42, 0.08);
-  box-shadow: 0 6px 20px -14px rgba(15, 23, 42, 0.16);
+  gap: 11px;
+  padding: 13px 15px;
+  border-radius: 18px;
+  background: var(--tw-zeiss-bg);
+  border: 1px solid var(--tw-zeiss-border);
+  box-shadow: 0 8px 24px -16px rgba(15, 23, 42, 0.18);
   width: fit-content;
   max-width: 100%;
   box-sizing: border-box;
@@ -32,13 +50,16 @@
 }
 
 .tw-zeiss-logo {
-  width: 34px;
-  height: 34px;
-  border-radius: 9px;
+  width: 40px;
+  height: 40px;
+  aspect-ratio: 1 / 1;
+  border-radius: 11px;
   object-fit: cover;
+  object-position: 62% center;
   display: block;
   flex-shrink: 0;
-  border: 1px solid rgba(15, 23, 42, 0.08);
+  border: 1px solid var(--tw-zeiss-border);
+  box-shadow: 0 3px 10px -4px rgba(15, 23, 42, 0.25);
   background: #0f172a;
 }
 
@@ -49,25 +70,45 @@
   line-height: 1.25;
 }
 
+.tw-zeiss-title-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
 .tw-zeiss-title {
   margin: 0;
-  font-size: 14px;
+  font-size: 14.5px;
   font-weight: 800;
   letter-spacing: -0.015em;
-  color: #111827;
+  color: var(--tw-zeiss-text);
+}
+
+.tw-zeiss-ver {
+  display: inline-flex;
+  align-items: center;
+  padding: 1.5px 6px;
+  border-radius: 999px;
+  background: var(--tw-zeiss-accent-soft);
+  color: var(--tw-zeiss-accent);
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: nowrap;
 }
 
 .tw-zeiss-subtitle {
   font-size: 11.5px;
   font-weight: 500;
-  color: #6b7280;
+  color: var(--tw-zeiss-muted);
   white-space: nowrap;
+  margin-top: 1px;
 }
 
 .tw-zeiss-qr-grid {
   display: grid;
   grid-template-columns: repeat(2, auto);
-  gap: 10px;
+  gap: 12px;
   align-items: start;
 }
 
@@ -79,19 +120,33 @@
 }
 
 .tw-zeiss-qr-frame {
-  padding: 5px;
-  border-radius: 10px;
+  appearance: none;
+  outline: none;
+  padding: 6px;
+  border-radius: 12px;
   background: #ffffff;
-  border: 1px solid rgba(15, 23, 42, 0.08);
+  border: 1px solid rgba(15, 23, 42, 0.09);
   display: flex;
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
+  cursor: zoom-in;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.tw-zeiss-qr-frame:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px -8px rgba(15, 23, 42, 0.22);
+}
+
+.tw-zeiss-qr-frame:focus-visible {
+  outline: 2px solid rgba(0, 113, 227, 0.45);
+  outline-offset: 2px;
 }
 
 .tw-zeiss-qr-img {
-  width: 76px;
-  height: 76px;
+  width: 88px;
+  height: 88px;
   display: block;
   object-fit: contain;
 }
@@ -101,8 +156,8 @@
   align-items: center;
   justify-content: center;
   gap: 4px;
-  height: 28px;
-  padding: 0 10px;
+  height: 29px;
+  padding: 0 11px;
   border-radius: 999px;
   font-size: 11.5px;
   font-weight: 600;
@@ -110,7 +165,7 @@
   white-space: nowrap;
   text-decoration: none;
   box-sizing: border-box;
-  transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+  transition: transform 0.16s ease, opacity 0.16s ease;
 }
 
 .tw-zeiss-btn svg {
@@ -127,9 +182,8 @@
 }
 
 .tw-zeiss-btn--android:hover {
-  background: #0066cc;
+  opacity: 0.92;
   transform: translateY(-1px);
-  box-shadow: 0 4px 10px -4px rgba(0, 113, 227, 0.55);
 }
 
 .tw-zeiss-btn--ios {
@@ -140,7 +194,6 @@
 
 .tw-zeiss-btn--ios:hover {
   background: #f9fafb;
-  border-color: #9ca3af;
   transform: translateY(-1px);
 }
 
@@ -148,7 +201,114 @@
   transform: scale(0.97);
 }
 
-/* Tablet (768px – 1023px): 2 hàng cân đối để không đè nhau */
+.tw-zeiss-ios-hint {
+  margin: 0;
+  max-width: 224px;
+  text-align: center;
+  font-size: 10.5px;
+  line-height: 1.38;
+  color: var(--tw-zeiss-muted);
+}
+
+/* Modal phóng to mã QR (Liquid Glass, dưới search/auth z-index) */
+.tw-zeiss-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 2147481400;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(15, 23, 42, 0.42);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.tw-zeiss-modal.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.tw-zeiss-modal-card {
+  width: min(320px, 100%);
+  padding: 18px 20px 20px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.94);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 24px 60px -20px rgba(15, 23, 42, 0.35);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  transform: scale(0.95);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tw-zeiss-modal.is-open .tw-zeiss-modal-card {
+  transform: scale(1);
+}
+
+.tw-zeiss-modal-head {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.tw-zeiss-modal-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 800;
+  color: #111827;
+}
+
+.tw-zeiss-modal-close {
+  appearance: none;
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.06);
+  color: #111827;
+  font-size: 20px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.tw-zeiss-modal-frame {
+  padding: 12px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.tw-zeiss-modal-img {
+  width: 240px;
+  height: 240px;
+  display: block;
+  object-fit: contain;
+}
+
+.tw-zeiss-modal-hint {
+  margin: 0;
+  text-align: center;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #4b5563;
+}
+
+/* Tablet (768px – 1023px) */
 @media (min-width: 768px) and (max-width: 1023.98px) {
   .tw-footer-top-grid {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -161,7 +321,7 @@
   }
 }
 
-/* Mobile (< 768px): THANH WIND -> Zeiss Pro (2 QR cạnh nhau gọn <=170px) -> KẾT NỐI */
+/* Mobile (< 768px) */
 @media (max-width: 767.98px) {
   .tw-footer-top-grid {
     grid-template-columns: 1fr;
@@ -169,27 +329,35 @@
   }
   .tw-zeiss-box {
     width: 100%;
-    max-width: 280px;
-    padding: 10px 12px;
-    gap: 8px;
+    max-width: 290px;
+    padding: 12px 14px;
+  }
+  .tw-zeiss-logo {
+    width: 38px;
+    height: 38px;
   }
   .tw-zeiss-qr-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
   }
   .tw-zeiss-qr-img {
-    width: 80px;
-    height: 80px;
+    width: 88px;
+    height: 88px;
   }
   .tw-zeiss-btn {
     width: 100%;
-    height: 28px;
     padding: 0 8px;
+  }
+  .tw-zeiss-ios-hint {
+    max-width: none;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tw-zeiss-btn {
+  .tw-zeiss-qr-frame,
+  .tw-zeiss-btn,
+  .tw-zeiss-modal,
+  .tw-zeiss-modal-card {
     transition: none !important;
   }
 }
