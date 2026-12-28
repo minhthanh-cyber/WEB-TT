@@ -1,8 +1,9 @@
 /* ==========================================================================
-   WEB-TT — LIGHTWEIGHT 60FPS MOTION ENGINE (2026-12-27)
-   - Gắn .tw-card-motion lên thẻ sản phẩm và .tw-img-shine CHỈ lên khung ảnh
-   - Không listener mousemove, không tính tọa độ 3D, không will-change tràn lan
-   - Scroll Reveal 1 lần (1 IntersectionObserver + chốt bảo hiểm 900ms)
+   WEB-TT — LIGHTWEIGHT 60FPS MOTION ENGINE (ES5 / SAFARI iOS 12 SAFE)
+   - Tách riêng bước đọc DOM (getBoundingClientRect) trước bước ghi
+   - MutationObserver debounce 180ms, bỏ qua vùng transient
+   - Mobile: bỏ .tw-img-shine, tối đa 6 thẻ stagger/đợt, fallback 700ms
+   - Không forced reflow (offsetWidth), không will-change tràn lan
    ========================================================================== */
 (function () {
   "use strict";
@@ -10,8 +11,10 @@
   window.__TW_MOTION_INIT__ = true;
 
   var reduced = false;
+  var finePointer = false;
   try {
     reduced = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    finePointer = !!(window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches);
   } catch (e) {}
 
   function matchesSel(el, sel) {
@@ -37,7 +40,16 @@
     );
   }
 
-  /* Thanh tiến trình đọc 2px trên đỉnh viewport */
+  function isScrollLocked() {
+    var doc = document.documentElement;
+    var b = document.body;
+    if (doc && doc.classList.contains("tw-mi-drawer-open")) return true;
+    if (b && b.classList.contains("tw-mi-drawer-open")) return true;
+    if (document.querySelector("#tw-cc-sheet.is-open, #tw-cmp-sheet.is-open, #tw-mi-drawer.is-open")) return true;
+    return false;
+  }
+
+  /* Thanh tiến trình đọc 2px (1 rAF, { passive: true }, bỏ qua khi khóa cuộn) */
   var bar = null;
   var scrollTick = false;
 
@@ -53,7 +65,7 @@
   }
 
   function updateProgress() {
-    if (!bar) return;
+    if (!bar || isScrollLocked()) return;
     var doc = document.documentElement;
     var max = Math.max(0, (doc.scrollHeight || 0) - (window.innerHeight || doc.clientHeight || 0));
     var y = window.pageYOffset || doc.scrollTop || 0;
@@ -63,52 +75,65 @@
     else bar.classList.remove("is-visible");
   }
 
-  /* 1 IntersectionObserver duy nhất + fallback chống kẹt opacity: 0 */
+  /* 1 IntersectionObserver duy nhất + tách pha đọc/ghi + tối đa 6 thẻ stagger */
   var revealQueue = [];
   var io = null;
   if (!reduced && "IntersectionObserver" in window) {
     io = new IntersectionObserver(
       function (entries) {
-        var idx = 0;
+        var toShow = [];
         for (var i = 0; i < entries.length; i++) {
           var ent = entries[i];
           if (ent.isIntersecting || ent.intersectionRatio > 0) {
-            var target = ent.target;
-            var delay = Math.min(idx * 42, 240);
-            target.style.setProperty("--tw-delay", delay + "ms");
-            target.classList.add("tw-in");
-            io.unobserve(target);
-            var qi = revealQueue.indexOf(target);
+            toShow.push(ent.target);
+            io.unobserve(ent.target);
+            var qi = revealQueue.indexOf(ent.target);
             if (qi !== -1) revealQueue.splice(qi, 1);
-            (function (el, d) {
-              setTimeout(function () {
-                el.classList.remove("tw-reveal", "tw-in");
-                el.classList.add("tw-settled");
-                el.style.removeProperty("--tw-delay");
-              }, d + 560);
-            })(target, delay);
-            idx++;
           }
         }
+        var maxStagger = finePointer ? 8 : 6;
+        for (var j = 0; j < toShow.length; j++) {
+          var el = toShow[j];
+          var delay = j < maxStagger ? j * 38 : 0;
+          if (delay > 0) el.style.setProperty("--tw-delay", delay + "ms");
+          el.classList.add("tw-in");
+          (function (node, d) {
+            setTimeout(function () {
+              node.classList.remove("tw-reveal", "tw-in");
+              node.classList.add("tw-settled");
+              node.style.removeProperty("--tw-delay");
+            }, d + 380);
+          })(el, delay);
+        }
       },
-      { root: null, rootMargin: "0px 0px -16px 0px", threshold: 0.04 }
+      { root: null, rootMargin: "0px 0px -12px 0px", threshold: 0.04 }
     );
   }
 
   function flushVisibleReveals() {
+    if (!revealQueue.length) return;
     var vh = window.innerHeight || document.documentElement.clientHeight || 800;
-    for (var i = revealQueue.length - 1; i >= 0; i--) {
-      var el = revealQueue[i];
-      if (!el || !el.parentNode || el.classList.contains("tw-settled") || el.classList.contains("tw-in")) {
-        revealQueue.splice(i, 1);
+    /* Pha đọc trước */
+    var tops = [];
+    var i;
+    for (i = 0; i < revealQueue.length; i++) {
+      var node = revealQueue[i];
+      if (!node || !node.parentNode || node.classList.contains("tw-settled") || node.classList.contains("tw-in")) {
+        tops.push({ remove: true });
         continue;
       }
-      var r = el.getBoundingClientRect();
-      if (r.width === 0 && r.height === 0) continue;
-      if (r.top <= vh + 50) {
-        el.classList.remove("tw-reveal");
-        el.classList.add("tw-settled");
-        if (io) io.unobserve(el);
+      var r = node.getBoundingClientRect();
+      tops.push({ remove: false, el: node, top: r.top, visible: r.width > 0 && r.height > 0 && r.top <= vh + 60 });
+    }
+    /* Pha ghi sau */
+    for (i = tops.length - 1; i >= 0; i--) {
+      var item = tops[i];
+      if (item.remove) {
+        revealQueue.splice(i, 1);
+      } else if (item.visible) {
+        item.el.classList.remove("tw-reveal", "tw-in");
+        item.el.classList.add("tw-settled");
+        if (io) io.unobserve(item.el);
         revealQueue.splice(i, 1);
       }
     }
@@ -125,63 +150,84 @@
     });
   }
 
-  function markReveal(el, vh) {
-    if (reduced || !el || el.getAttribute("data-tw-rev") === "1") return;
-    el.setAttribute("data-tw-rev", "1");
-    var r = el.getBoundingClientRect();
-    if (r.width === 0 && r.height === 0) return;
-
-    if (r.top <= vh * 0.98 || !io) {
-      el.classList.add("tw-settled");
-      return;
-    }
-
-    el.classList.add("tw-reveal");
-    revealQueue.push(el);
-    io.observe(el);
-  }
-
-  function findImageWrap(card) {
-    return card.querySelector(".product-card-image-wrap, .tw-dd-img-box, .phone-card-image, .card-image-wrap");
-  }
-
-  function enhanceCard(card, vh) {
-    if (!card || card.getAttribute("data-tw-card") === "1" || isExcluded(card)) return;
-    card.setAttribute("data-tw-card", "1");
-    card.classList.add("tw-card-motion");
-
-    /* Gắn .tw-img-shine CHỈ lên khung hình ảnh sản phẩm (không phủ toàn thẻ) */
-    var imgWrap = findImageWrap(card);
-    if (imgWrap && !imgWrap.classList.contains("tw-img-shine")) {
-      imgWrap.classList.add("tw-img-shine");
-    }
-
-    markReveal(card, vh);
-  }
-
   function enhanceAll() {
     var vh = window.innerHeight || document.documentElement.clientHeight || 800;
-
-    var cards = document.querySelectorAll(
+    var cardList = document.querySelectorAll(
       "#product-grid .product-card, .product-card, .phone-card, .tw-product-card, [data-product-card]"
     );
-    for (var i = 0; i < cards.length; i++) {
-      enhanceCard(cards[i], vh);
+
+    /* Pha 1: ĐỌC vị trí & lọc thẻ mới */
+    var newCards = [];
+    var i;
+    for (i = 0; i < cardList.length; i++) {
+      var card = cardList[i];
+      if (card.getAttribute("data-tw-card") === "1" || isExcluded(card)) continue;
+      var rect = card.getBoundingClientRect();
+      newCards.push({ el: card, rect: rect });
+    }
+
+    var newNews = [];
+    var newsCards = document.querySelectorAll("#tin-tuc article, #tin-tuc .news-card");
+    for (i = 0; i < newsCards.length; i++) {
+      var nc = newsCards[i];
+      if (nc.getAttribute("data-tw-rev") === "1") continue;
+      newNews.push({ el: nc, rect: nc.getBoundingClientRect() });
+    }
+
+    /* Pha 2: GHI class hàng loạt (không xen kẽ read/write) */
+    for (i = 0; i < newCards.length; i++) {
+      var cObj = newCards[i];
+      var cEl = cObj.el;
+      cEl.setAttribute("data-tw-card", "1");
+      cEl.classList.add("tw-card-motion");
+
+      /* Chỉ gắn gương lướt .tw-img-shine trên PC có chuột chuẩn */
+      if (finePointer) {
+        var imgWrap = cEl.querySelector(".product-card-image-wrap, .tw-dd-img-box, .phone-card-image, .card-image-wrap");
+        if (imgWrap && !imgWrap.classList.contains("tw-img-shine")) {
+          imgWrap.classList.add("tw-img-shine");
+        }
+      }
+
+      if (!reduced && cEl.getAttribute("data-tw-rev") !== "1") {
+        cEl.setAttribute("data-tw-rev", "1");
+        if (cObj.rect.width === 0 && cObj.rect.height === 0) continue;
+        if (cObj.rect.top <= vh * 0.98 || !io) {
+          cEl.classList.add("tw-settled");
+        } else {
+          cEl.classList.add("tw-reveal");
+          revealQueue.push(cEl);
+          io.observe(cEl);
+        }
+      }
+    }
+
+    for (i = 0; i < newNews.length; i++) {
+      var nObj = newNews[i];
+      var nEl = nObj.el;
+      nEl.setAttribute("data-tw-rev", "1");
+      if (reduced || !io || nObj.rect.top <= vh * 0.98 || nObj.rect.height === 0) {
+        nEl.classList.add("tw-settled");
+      } else {
+        nEl.classList.add("tw-reveal");
+        revealQueue.push(nEl);
+        io.observe(nEl);
+      }
     }
 
     var chips = document.querySelectorAll(
       "#filter-panel button, .brand-filter button, .sub-filter button, .tw-subtab, [role='tab']"
     );
-    for (var c = 0; c < chips.length; c++) {
-      var ch = chips[c];
+    for (i = 0; i < chips.length; i++) {
+      var ch = chips[i];
       if (ch.getAttribute("data-tw-tap") === "1" || isExcluded(ch)) continue;
       ch.setAttribute("data-tw-tap", "1");
       ch.classList.add("tw-tap-motion");
     }
 
-    var newsCards = document.querySelectorAll("#tin-tuc article, #tin-tuc .news-card");
-    for (var s = 0; s < newsCards.length; s++) {
-      markReveal(newsCards[s], vh);
+    /* Fallback sau khi mutation DOM mới xuất hiện: đảm bảo 0 thẻ kẹt opacity: 0 khi đổi hãng */
+    if (newCards.length > 0 && revealQueue.length > 0) {
+      setTimeout(flushVisibleReveals, 700);
     }
 
     flushVisibleReveals();
@@ -192,22 +238,35 @@
     var grid = document.getElementById("product-grid");
     if (!grid) return;
     grid.classList.remove("tw-grid-enter");
-    void grid.offsetWidth;
-    grid.classList.add("tw-grid-enter");
+    var raf = window.requestAnimationFrame || function (cb) { return setTimeout(cb, 16); };
+    raf(function () {
+      grid.classList.add("tw-grid-enter");
+    });
+  }
+
+  function isTransientMutation(mutations) {
+    for (var i = 0; i < mutations.length; i++) {
+      var t = mutations[i].target;
+      if (!t) continue;
+      if (closestEl(t, "#tw-v2-ripple-layer, #tw-v2-route-beam, #tw-scroll-progress, #tw-banner-container, .tw-hero-kb-host, #tw-dd-mega")) {
+        continue;
+      }
+      return false;
+    }
+    return true;
   }
 
   function setupListeners() {
-    var mutPending = false;
-    var raf = window.requestAnimationFrame || function (cb) { return setTimeout(cb, 16); };
+    var mutTimer = null;
 
     if ("MutationObserver" in window && document.body) {
-      var mo = new MutationObserver(function () {
-        if (mutPending) return;
-        mutPending = true;
-        raf(function () {
-          mutPending = false;
+      var mo = new MutationObserver(function (mutations) {
+        if (isTransientMutation(mutations)) return;
+        if (mutTimer) clearTimeout(mutTimer);
+        mutTimer = setTimeout(function () {
+          mutTimer = null;
           enhanceAll();
-        });
+        }, 180);
       });
       mo.observe(document.body, { childList: true, subtree: true });
     }
@@ -220,10 +279,10 @@
           setTimeout(function () {
             triggerGridPulse();
             enhanceAll();
-          }, 50);
+          }, 60);
         }
       },
-      true
+      { capture: true, passive: true }
     );
 
     document.addEventListener("visibilitychange", function () {
@@ -231,9 +290,9 @@
       else document.documentElement.classList.remove("tw-tab-hidden");
     });
 
-    /* Chốt bảo hiểm 900ms & 1600ms: 0 thẻ bao giờ kẹt opacity: 0 */
-    setTimeout(flushVisibleReveals, 900);
-    setTimeout(flushVisibleReveals, 1600);
+    /* Fallback 700ms & 1400ms bảo đảm 0 thẻ kẹt mờ */
+    setTimeout(flushVisibleReveals, 700);
+    setTimeout(flushVisibleReveals, 1400);
   }
 
   function boot() {

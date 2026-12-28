@@ -109,6 +109,16 @@ header.tw-v2-header-scrolled {
   }
 }
 
+@media (max-width: 767.98px), (hover: none) and (pointer: coarse) {
+  #tw-v2-route-beam {
+    display: none !important;
+  }
+}
+
+.tw-v2-badge-pulse {
+  animation: none !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   #tw-v2-route-beam {
     display: none !important;

@@ -369,6 +369,10 @@
   }
 
   function init() {
+    /* Không khởi tạo mega-menu PC trên thiết bị cảm ứng / mobile (tránh tốn tài nguyên & listener) */
+    var finePointer = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    if (!finePointer) return;
+
     syncHeaderH();
     bindTrigger();
     setTimeout(bindTrigger, 250);

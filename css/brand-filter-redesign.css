@@ -468,3 +468,17 @@ html[data-theme="dark"] body #filter-panel #brand-filters .brand-btn:not(.is-act
   mix-blend-mode: normal !important;
 }
 /* TW_SONY_FILTER_BTN_END */
+
+/* Mobile perf cap: giảm blur nặng & nền đặc hơn cho Snapdragon 685 / iOS */
+@media (max-width: 767.98px) {
+  html body #filter-panel {
+    background: rgba(255, 255, 255, 0.94) !important;
+    -webkit-backdrop-filter: blur(8px) saturate(130%) !important;
+    backdrop-filter: blur(8px) saturate(130%) !important;
+  }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  html body #filter-panel {
+    background: rgba(255, 255, 255, 0.98) !important;
+  }
+}

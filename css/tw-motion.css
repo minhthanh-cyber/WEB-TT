@@ -1,10 +1,8 @@
 /* ==========================================================================
-   WEB-TT — ULTRA-SMOOTH 60FPS CARD HOVER & IMAGE-ONLY SHINE (2026-12-27)
-   - Đã gỡ bỏ hoàn toàn tráng gương cả thẻ, spotlight radial-gradient,
-     thanh sóng dọc rìa trái & nghiêng 3D xoay lắc
-   - Thẻ sản phẩm nẩy lên từ từ nhẹ nhàng (@media hover:hover & pointer:fine)
-   - Dải gương sáng CHỈ lướt qua khung hình ảnh (.tw-img-shine) bằng transform
-   - Không đặt will-change tràn lan trên hàng trăm thẻ
+   WEB-TT — ULTRA-SMOOTH 60FPS MOTION (PC HOVER + MOBILE OPTIMIZED)
+   - PC (hover: hover) & (pointer: fine): nẩy nhẹ + gương CHỈ lướt qua khung ảnh
+   - Mobile (<= 767px / pointer: coarse): tắt gương lướt, phản hồi chạm CSS thuần
+   - Không will-change tràn lan, không transition: all, không infinite pulse
    ========================================================================== */
 
 :root {
@@ -40,17 +38,31 @@
   opacity: 1;
 }
 
-/* Gỡ will-change mặc định trên hàng trăm thẻ để tiết kiệm VRAM & hết giật */
+/* Gỡ will-change cố định trên hàng trăm thẻ để tiết kiệm VRAM & hết giật */
 .product-card.animate-card,
 .product-card.tw-card-motion,
 .tw-card-motion {
-  will-change: auto;
+  will-change: auto !important;
   position: relative;
   transform: translate3d(0, 0, 0) scale(1);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
   transition:
     transform 0.44s var(--tw-ease-smooth),
     box-shadow 0.4s ease,
     border-color 0.3s ease;
+}
+
+/* Chống nháy chạm & tăng độ nhạy nút trên thiết bị cảm ứng */
+button,
+a,
+[role="tab"],
+.brand-btn,
+.tw-ox-acc-head,
+.tw-ox-prod-card,
+.tw-oppo-card {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 
 /* ==========================================================================
@@ -111,7 +123,7 @@
   }
 }
 
-/* PC Hover (chỉ thiết bị có chuột chuẩn để mobile không bị kẹt hover) */
+/* PC Hover (chỉ thiết bị có chuột chuẩn) */
 @media (hover: hover) and (pointer: fine) {
   .tw-card-motion:hover,
   .product-card.tw-card-motion:hover {
@@ -134,27 +146,29 @@
   }
 }
 
-/* Cảm giác nhấn xuống nhẹ nhàng trên cả PC & Mobile */
+/* Phản hồi chạm CSS thuần nhẹ trên mobile / cảm ứng */
 .tw-card-motion:active,
 .product-card.tw-card-motion:active {
-  transform: translate3d(0, -1px, 0) scale(0.985);
-  transition-duration: 0.14s;
+  transform: translate3d(0, 0, 0) scale(0.975);
+  opacity: 0.9;
+  transition-duration: 0.12s;
   transition-timing-function: var(--tw-ease-out);
 }
 
 .tw-tap-motion {
-  transition: transform 0.22s var(--tw-ease-spring), opacity 0.2s ease;
+  transition: transform 0.18s var(--tw-ease-out), opacity 0.16s ease;
 }
 
 .tw-tap-motion:active {
-  transform: scale(0.95);
-  transition-duration: 0.12s;
+  transform: scale(0.96);
+  opacity: 0.88;
+  transition-duration: 0.11s;
 }
 
-/* Scroll Reveal nhẹ 1 lần cho Mobile & phần dưới màn hình đầu (chống kẹt opacity: 0) */
+/* Scroll Reveal nhẹ 1 lần (opacity + translate3d) */
 .tw-reveal {
   opacity: 0;
-  transform: translate3d(0, 16px, 0);
+  transform: translate3d(0, 14px, 0);
   animation: none !important;
 }
 
@@ -163,22 +177,21 @@
   transform: translate3d(0, 0, 0);
   animation: none !important;
   transition:
-    opacity 0.48s var(--tw-ease-smooth) var(--tw-delay, 0ms),
-    transform 0.52s var(--tw-ease-smooth) var(--tw-delay, 0ms),
-    box-shadow 0.4s ease,
-    border-color 0.3s ease;
+    opacity 0.34s var(--tw-ease-smooth) var(--tw-delay, 0ms),
+    transform 0.34s var(--tw-ease-smooth) var(--tw-delay, 0ms);
 }
 
 .tw-settled {
   opacity: 1 !important;
+  will-change: auto !important;
   animation: none !important;
 }
 
 /* Chuyển cảnh nhẹ cho lưới khi đổi hãng / sub-tab */
 @keyframes twGridEnter {
   0% {
-    opacity: 0.88;
-    transform: translate3d(0, 8px, 0);
+    opacity: 0.9;
+    transform: translate3d(0, 6px, 0);
   }
   100% {
     opacity: 1;
@@ -187,13 +200,32 @@
 }
 
 .tw-grid-enter {
-  animation: twGridEnter 0.32s var(--tw-ease-out) both;
+  animation: twGridEnter 0.28s var(--tw-ease-out) both;
 }
 
-/* Tối ưu render cho mục Tin tức phía dưới */
+/* Tối ưu render cho vùng nội dung tĩnh phía dưới */
 #tin-tuc {
   content-visibility: auto;
-  contain-intrinsic-size: auto 480px;
+  contain-intrinsic-size: auto 380px;
+}
+
+/* Tắt hoàn toàn hiệu ứng gương/spotlight PC & badge pulse trên mobile / cảm ứng */
+@media (max-width: 767.98px), (hover: none) and (pointer: coarse) {
+  .tw-img-shine::after,
+  .tw-card-sheen::after,
+  .tw-v2-spot::before {
+    display: none !important;
+    content: none !important;
+  }
+
+  .tw-v2-badge-pulse {
+    animation: none !important;
+  }
+
+  .product-card.tw-card-motion,
+  .tw-card-motion {
+    transition: transform 0.16s var(--tw-ease-out), opacity 0.16s ease;
+  }
 }
 
 /* Tạm dừng hiệu ứng khi ẩn tab trình duyệt */

@@ -1,7 +1,9 @@
 /* ==========================================================================
-   WEB-TT — FULL-VIEWPORT EDGE-TO-EDGE <picture> HERO BANNER (2026-12-27)
-   Chiếm trọn 100% khung nhìn ngay dưới <header> trên cả PC & Mobile
-   Ẩn hoàn toàn chấm phân trang, nút pause "||", mũi tên & thẻ thông tin nổi
+   WEB-TT — FULL-VIEWPORT EDGE-TO-EDGE <picture> HERO BANNER (2026-12-28)
+   - PC (>= 1024px, fine pointer): giữ zoom-out + blur crossfade 1.05s mượt mà
+   - Mobile (<= 767px / pointer: coarse): BỎ filter: blur() -> pure GPU opacity + zoom nhẹ 0.8s
+   - Hỗ trợ fallback vh trước svh cho Safari cũ (iOS 12)
+   - Ẩn hoàn toàn chấm phân trang, nút pause "||", mũi tên & thẻ thông tin nổi
    ========================================================================== */
 
 :root {
@@ -63,6 +65,10 @@ html body .tw-banner-slides {
 html body .tw-banner-slide {
   position: absolute !important;
   inset: 0 !important;
+  top: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  left: 0 !important;
   display: block !important;
   width: 100% !important;
   height: 100% !important;
@@ -111,9 +117,10 @@ html body .tw-banner-img {
   animation: none !important;
   transform: none !important;
   filter: none !important;
+  will-change: auto !important;
 }
 
-/* Trạng thái slide: giữ nét 5s (zoom chậm), chuyển cảnh zoom + blur mượt 1.05s */
+/* Trạng thái slide mặc định (PC >= 1024px, fine pointer): zoom + blur crossfade 1.05s */
 html body .tw-banner-slide.is-active {
   opacity: 1 !important;
   visibility: visible !important;
@@ -197,6 +204,65 @@ html body .tw-banner-container.is-tw-paused .tw-banner-slide .tw-banner-picture 
   }
 }
 
+/* Mobile / thiết bị cảm ứng: pure GPU opacity + zoom nhẹ 0.8s (KHÔNG filter: blur) */
+@keyframes twHeroMobHold {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1.04);
+  }
+}
+
+@keyframes twHeroMobEnter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes twHeroMobExit {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(var(--tw-exit-scale, 1.04));
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(1.07);
+  }
+}
+
+@media (max-width: 767.98px), (hover: none) and (pointer: coarse) {
+  html body .tw-banner-slide.is-active {
+    will-change: auto !important;
+  }
+  html body .tw-banner-slide.is-active .tw-banner-picture {
+    filter: none !important;
+    will-change: transform;
+    animation: twHeroMobHold var(--tw-hero-hold-ms, 5000ms) linear forwards;
+  }
+  html body .tw-banner-slide.is-entering {
+    will-change: transform, opacity !important;
+  }
+  html body .tw-banner-slide.is-entering .tw-banner-picture {
+    filter: none !important;
+    will-change: transform, opacity;
+    animation: twHeroMobEnter 800ms var(--tw-hero-ease) forwards;
+  }
+  html body .tw-banner-slide.is-exiting {
+    will-change: transform, opacity !important;
+  }
+  html body .tw-banner-slide.is-exiting .tw-banner-picture {
+    filter: none !important;
+    will-change: transform, opacity;
+    animation: twHeroMobExit 800ms var(--tw-hero-ease) forwards;
+  }
+}
+
 /* ẨN HOÀN TOÀN chấm phân trang, nút pause "||", mũi tên, overlay, chữ nổi, thẻ thông tin & progress */
 html body .tw-banner-dots,
 html body #tw-banner-dots,
@@ -262,5 +328,6 @@ html body .tw-hero-progress-track,
     animation: none !important;
     filter: none !important;
     transform: none !important;
+    will-change: auto !important;
   }
 }

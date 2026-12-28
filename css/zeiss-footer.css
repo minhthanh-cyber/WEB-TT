@@ -348,6 +348,11 @@ html.dark,
     width: 100%;
     padding: 0 8px;
   }
+  .tw-zeiss-modal-card {
+    background: rgba(255, 255, 255, 0.96);
+    -webkit-backdrop-filter: blur(8px) saturate(130%);
+    backdrop-filter: blur(8px) saturate(130%);
+  }
   .tw-zeiss-ios-hint {
     max-width: none;
   }

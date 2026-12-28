@@ -601,13 +601,38 @@
     var timerId = null;
     var cleanupTimerId = null;
     var enterDoneTimerId = null;
-    var paused = false;
+    var pausedByHover = false;
+    var heroInView = true;
+    var modalBlocking = false;
     var touchStartX = 0;
     var touchStartY = 0;
     var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var isTouchOrMobile = function () {
+      if (window.innerWidth < 768) return true;
+      return !!(window.matchMedia && window.matchMedia('(hover: none) and (pointer: coarse)').matches);
+    };
     var AUTO_MS = 5000;
-    var TRANS_MS = 1050;
-    var HOLD_AFTER_ENTER_MS = Math.max(2500, AUTO_MS - TRANS_MS);
+    var getTransMs = function () { return isTouchOrMobile() ? 800 : 1050; };
+
+    function isAnyModalOpen() {
+      return !!document.querySelector(
+        '#tw-cc-sheet.is-open, #tw-cmp-sheet.is-open, #tw-mi-drawer.is-open, ' +
+        '.tw-mi-search-overlay.is-open, #tw-auth-backdrop.is-open, #tw-zeiss-qr-modal.is-open, ' +
+        '[role="dialog"].open'
+      );
+    }
+
+    function canRunAuto() {
+      return !reducedMotion && !pausedByHover && heroInView && !modalBlocking && !document.hidden && BANNERS.length >= 2;
+    }
+
+    function syncPauseState() {
+      modalBlocking = isAnyModalOpen();
+      var shouldPause = !canRunAuto();
+      container.classList.toggle('is-tw-paused', shouldPause);
+      if (shouldPause) stopAuto();
+      else if (!timerId) startAuto();
+    }
 
     function encSrc(path) {
       return encodeURI(String(path || ''));
@@ -670,8 +695,15 @@
       var nextSlide = slides[(idx + 1) % slides.length];
       if (!nextSlide) return;
       var img = nextSlide.querySelector('img');
-      if (img && img.getAttribute('loading') !== 'eager') {
+      if (!img) return;
+      if (img.getAttribute('loading') !== 'eager') {
         img.setAttribute('loading', 'eager');
+      }
+      if (typeof img.decode === 'function') {
+        try {
+          var p = img.decode();
+          if (p && typeof p.catch === 'function') p.catch(function () {});
+        } catch (_) {}
       }
     }
 
@@ -743,7 +775,6 @@
         var exitScale = readCurrentScale(prevSlide);
         prevSlide.style.setProperty('--tw-exit-scale', exitScale);
         prevSlide.classList.remove('is-active', 'is-entering');
-        void prevSlide.offsetWidth;
         prevSlide.classList.add('is-exiting');
         prevSlide.setAttribute('aria-hidden', 'true');
         prevSlide.setAttribute('tabindex', '-1');
@@ -752,31 +783,33 @@
       nextSlide.classList.remove('is-active', 'is-exiting', 'is-entering');
       nextSlide.setAttribute('aria-hidden', 'false');
       nextSlide.setAttribute('tabindex', '0');
-      void nextSlide.offsetWidth;
       nextSlide.classList.add('is-entering');
 
       syncThemeControls(currentIndex);
       preloadNextSlide(currentIndex);
 
+      var transMs = getTransMs();
+      var holdAfterMs = Math.max(2500, AUTO_MS - transMs);
+
       enterDoneTimerId = setTimeout(function () {
         enterDoneTimerId = null;
         if (currentIndex === targetIdx) {
-          nextSlide.style.setProperty('--tw-hero-hold-ms', HOLD_AFTER_ENTER_MS + 'ms');
+          nextSlide.style.setProperty('--tw-hero-hold-ms', holdAfterMs + 'ms');
           nextSlide.classList.remove('is-entering');
           nextSlide.classList.add('is-active');
         }
-      }, TRANS_MS + 20);
+      }, transMs + 20);
 
       cleanupTimerId = setTimeout(function () {
         cleanupTimerId = null;
         cleanupInactiveSlides(currentIndex);
-      }, TRANS_MS + 80);
+      }, transMs + 80);
     }
 
     function stopAuto() { if (timerId) { clearInterval(timerId); timerId = null; } }
     function startAuto() {
       stopAuto();
-      if (reducedMotion || paused || document.hidden || BANNERS.length < 2) return;
+      if (!canRunAuto()) return;
       timerId = setInterval(function () { showSlide(currentIndex + 1); }, AUTO_MS);
     }
 
@@ -796,15 +829,31 @@
       startAuto();
     }, { passive: true });
     container.addEventListener('mouseenter', function () {
-      paused = true;
-      container.classList.add('is-tw-paused');
-      stopAuto();
+      pausedByHover = true;
+      syncPauseState();
     });
     container.addEventListener('mouseleave', function () {
-      paused = false;
-      container.classList.remove('is-tw-paused');
-      startAuto();
+      pausedByHover = false;
+      syncPauseState();
     });
+
+    /* Tạm dừng hoàn toàn khi cuộn qua khỏi Hero */
+    if ('IntersectionObserver' in window) {
+      try {
+        var heroIO = new IntersectionObserver(function (entries) {
+          for (var i = 0; i < entries.length; i++) {
+            heroInView = entries[i].isIntersecting && entries[i].intersectionRatio >= 0.12;
+          }
+          syncPauseState();
+        }, { threshold: [0, 0.12] });
+        heroIO.observe(container);
+      } catch (_) {}
+    }
+
+    /* Tạm dừng khi mở bất kỳ modal/popup nào (click/hashchange/esc, không polling) */
+    document.addEventListener('click', function () { setTimeout(syncPauseState, 80); }, { passive: true });
+    document.addEventListener('keyup', function (e) { if (e.key === 'Escape') setTimeout(syncPauseState, 80); });
+    window.addEventListener('hashchange', function () { setTimeout(syncPauseState, 100); });
 
     /* Hỗ trợ phím ← / → trên desktop khi đang xem #trang-chu */
     document.addEventListener('keydown', function (e) {
