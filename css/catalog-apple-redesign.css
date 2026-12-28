@@ -1,0 +1,766 @@
+/* ==========================================================================
+   WEB-TT — #dien-thoai APPLE STORE GALLERY REDESIGN (2026-12-28)
+   Ngôn ngữ thiết kế: apple.com/iphone + Google Sans Flex + bản sắc Thanh Wind
+   - Chủ đạo #1d1d1f, nhấn #0071e3, cam mới tinh tế #bf4800
+   - Không box-in-box, không lặp nhãn hãng, logo cân đối đều hàng
+   - TUYỆT ĐỐI KHÔNG đặt backdrop-filter lên <header> hoặc thẻ sản phẩm
+   ========================================================================== */
+
+html body #phones-section {
+  background: #ffffff;
+  max-width: 1320px !important;
+  margin: 0 auto !important;
+  padding: 44px clamp(20px, 3vw, 40px) 64px !important;
+  box-sizing: border-box;
+}
+
+/* Ẩn tuyệt đối hiệu ứng rơi theo mùa khi đang xem #dien-thoai */
+body:has(#phones-section:not(.hidden)) #tw-lixi-layer,
+body:has(#phones-section:not(.hidden)) #xmas-night-actors,
+body:has(#phones-section:not(.hidden)) #xmas-snow-canvas {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* 1. Editorial Header kiểu Apple Store */
+html body #phones-section > section:first-child {
+  margin-bottom: 18px !important;
+}
+
+html body #phones-section > section:first-child h1 {
+  font-family: "Google Sans Flex", system-ui, -apple-system, sans-serif !important;
+  font-size: clamp(30px, 3.6vw, 44px) !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.03em !important;
+  line-height: 1.08 !important;
+  color: #1d1d1f !important;
+  margin: 0 !important;
+}
+
+/* 2. BỎ HẲN hộp viền bọc ngoài thanh lọc hãng */
+html body #phones-section #filter-panel {
+  position: relative !important;
+  background: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  padding: 0 0 18px !important;
+  margin: 0 0 12px !important;
+  overflow: visible !important;
+}
+
+html body #phones-section #filter-panel .filter-content {
+  gap: 16px !important;
+}
+
+/* Hàng trạng thái số lượng động (trái) + Sắp xếp (phải) */
+html body #phones-section .sort-toolbar-row {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  flex-wrap: wrap !important;
+  padding: 0 !important;
+  border: none !important;
+}
+
+html body #phones-section #filter-bar-status {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+}
+
+html body #phones-section .filter-status-pill {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  color: #6e6e73 !important;
+  font-size: 15px !important;
+  font-weight: 400 !important;
+}
+
+html body #phones-section .filter-status-dot {
+  display: none !important;
+}
+
+html body #phones-section .filter-status-name {
+  color: #1d1d1f !important;
+  font-weight: 500 !important;
+}
+
+html body #phones-section .filter-status-count {
+  color: #6e6e73 !important;
+  font-weight: 400 !important;
+  font-variant-numeric: tabular-nums;
+}
+
+html body #phones-section .filter-reset-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  height: 28px !important;
+  padding: 0 11px !important;
+  border-radius: 999px !important;
+  border: none !important;
+  background: #f5f5f7 !important;
+  color: #0071e3 !important;
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+  cursor: pointer !important;
+  transition: background-color 0.2s ease !important;
+}
+
+html body #phones-section .filter-reset-btn:hover {
+  background: #e8e8ed !important;
+}
+
+html body #phones-section .sort-pill-wrap {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
+html body #phones-section .sort-pill-label {
+  font-size: 13.5px !important;
+  font-weight: 400 !important;
+  color: #6e6e73 !important;
+}
+
+html body #phones-section #sort-select {
+  height: 36px !important;
+  min-height: 36px !important;
+  padding: 0 32px 0 14px !important;
+  border-radius: 999px !important;
+  background-color: #f5f5f7 !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+  color: #1d1d1f !important;
+  font-size: 13.5px !important;
+  font-weight: 500 !important;
+  cursor: pointer !important;
+  outline: none !important;
+  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+html body #phones-section #sort-select:hover {
+  background-color: #e8e8ed !important;
+}
+
+html body #phones-section #sort-select:focus-visible {
+  border-color: #0071e3 !important;
+  box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.14) !important;
+}
+
+/* 3. Thanh pill 14 hãng phẳng mịn, chuẩn hóa logo đều tăm tắp */
+html body #phones-section .brand-filters-wrap {
+  padding: 0 !important;
+  background: transparent !important;
+  border: none !important;
+}
+
+html body #phones-section #brand-filters {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  gap: 6px !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  padding: 2px 2px 4px !important;
+  margin: 0 !important;
+  scrollbar-width: none !important;
+  -webkit-overflow-scrolling: touch !important;
+  overscroll-behavior-x: contain !important;
+}
+
+html body #phones-section #brand-filters::-webkit-scrollbar {
+  display: none !important;
+}
+
+html body #phones-section #brand-filters .brand-btn {
+  flex: 0 0 auto !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  height: 36px !important;
+  min-height: 36px !important;
+  min-width: 0 !important;
+  width: auto !important;
+  padding: 0 13px !important;
+  border-radius: 999px !important;
+  background-color: #f5f5f7 !important;
+  background-image: none !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+  color: #1d1d1f !important;
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
+  cursor: pointer !important;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease !important;
+}
+
+html body #phones-section #brand-filters .brand-btn:hover {
+  background-color: #e8e8ed !important;
+  background-image: none !important;
+}
+
+/* Active trên mọi nút logo hãng: viền mảnh đen Apple #1d1d1f + nền #ffffff + multiply (100% logo rõ nét dù PNG/JPG/WebP) */
+html body #phones-section #filter-panel #brand-filters .brand-btn.is-active,
+html body #phones-section #filter-panel #brand-filters .brand-btn.is-active:hover {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  background-image: none !important;
+  border: 1.5px solid #1d1d1f !important;
+  color: #1d1d1f !important;
+  box-shadow: none !important;
+}
+
+html body #phones-section #filter-panel #brand-filters .brand-btn.is-active img,
+html body #phones-section #filter-panel #brand-filters .brand-btn.is-active svg {
+  filter: none !important;
+  mix-blend-mode: multiply !important;
+}
+
+/* Riêng nút chữ "Tất cả Model" và "Hãng khác" active dùng nền đen Apple #1d1d1f chữ trắng */
+html body #phones-section #filter-panel #brand-filters .brand-all-btn.is-active,
+html body #phones-section #filter-panel #brand-filters .brand-all-btn.is-active:hover,
+html body #phones-section #filter-panel #brand-filters .brand-more-btn.is-active,
+html body #phones-section #filter-panel #brand-filters .brand-more-btn.is-active:hover {
+  background: #1d1d1f !important;
+  background-color: #1d1d1f !important;
+  background-image: none !important;
+  border: 1.5px solid #1d1d1f !important;
+  color: #ffffff !important;
+}
+
+html body #phones-section #filter-panel #brand-filters .brand-all-btn.is-active svg,
+html body #phones-section #filter-panel #brand-filters .brand-more-btn.is-active svg {
+  filter: brightness(0) invert(1) !important;
+  mix-blend-mode: normal !important;
+}
+
+/* Chuẩn hóa kích thước mọi logo trên 1 đường cơ sở */
+html body #phones-section #brand-filters .brand-logo-fill {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 19px !important;
+  max-width: 66px !important;
+  overflow: visible !important;
+  flex-shrink: 0 !important;
+}
+
+html body #phones-section #brand-filters .brand-logo-fill img {
+  height: 16px !important;
+  width: auto !important;
+  max-width: 64px !important;
+  object-fit: contain !important;
+  display: block !important;
+  flex-shrink: 0 !important;
+  mix-blend-mode: multiply !important;
+}
+
+/* Sửa riêng 3 logo đang lệch kích thước: realme, OnePlus, ROG Phone */
+html body #phones-section #brand-filters .brand-btn img[src*="realme"] {
+  height: 18px !important;
+  transform: scale(1.16) !important;
+}
+
+html body #phones-section #brand-filters .brand-btn img[src*="one-plus"] {
+  height: 20px !important;
+  transform: scale(1.2) !important;
+}
+
+html body #phones-section #brand-filters .brand-btn.has-brand-label {
+  padding: 0 12px !important;
+  gap: 5px !important;
+}
+
+html body #phones-section #brand-filters .brand-btn.has-brand-label .brand-logo-fill {
+  max-width: 24px !important;
+}
+
+html body #phones-section #brand-filters .brand-btn img[src*="rogphone"] {
+  height: 18px !important;
+  max-width: 24px !important;
+}
+
+html body #phones-section #brand-filters .brand-btn-inline-label {
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  color: inherit !important;
+  line-height: 1 !important;
+}
+
+/* Nút "Hãng khác 4 ⌄" phân biệt nhẹ bằng viền mảnh */
+html body #phones-section #brand-filters .brand-more-btn {
+  background-color: #ffffff !important;
+  background-image: none !important;
+  border: 1px solid rgba(0, 0, 0, 0.1) !important;
+  color: #1d1d1f !important;
+  padding: 0 12px !important;
+}
+
+html body #phones-section #brand-filters .brand-more-btn:hover {
+  background-color: #f5f5f7 !important;
+  background-image: none !important;
+  border-color: rgba(0, 0, 0, 0.18) !important;
+}
+
+html body #phones-section #brand-filters .brand-more-btn.is-active {
+  background-color: #1d1d1f !important;
+  background-image: none !important;
+  border-color: #1d1d1f !important;
+  color: #ffffff !important;
+}
+
+@media (max-width: 1319.98px) and (min-width: 768px) {
+  html body #phones-section #brand-filters .brand-btn {
+    padding: 0 10px !important;
+    font-size: 12px !important;
+  }
+  html body #phones-section #brand-filters .brand-logo-fill img {
+    height: 15px !important;
+    max-width: 56px !important;
+  }
+}
+
+html body #phones-section #brand-filters .brand-more-badge {
+  background: #f5f5f7 !important;
+  color: #6e6e73 !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  min-width: 18px !important;
+  height: 18px !important;
+  padding: 0 5px !important;
+  border-radius: 999px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* Sub-tabs series (Mate / Pura, Xperia 1/5/10, Find X/Reno...) gọn phẳng dưới đường kẻ */
+html body #phones-section [class*="series-filter"],
+html body #phones-section [id*="series-filter"] {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 8px 0 4px !important;
+}
+
+/* 4. Thanh nhóm từng hãng (BỎ HẲN hộp viền chữ nhật) */
+html body #phones-section .brand-group-header {
+  display: flex !important;
+  align-items: baseline !important;
+  justify-content: space-between !important;
+  gap: 16px !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0 2px !important;
+  margin: 40px 0 10px !important;
+}
+
+html body #phones-section .brand-group-header:first-child {
+  margin-top: 22px !important;
+}
+
+html body #phones-section .brand-group-trigger {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  cursor: pointer !important;
+  min-width: 0 !important;
+}
+
+html body #phones-section .brand-group-logo-box {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 28px !important;
+  width: auto !important;
+  max-width: 72px !important;
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  flex-shrink: 0 !important;
+}
+
+html body #phones-section .brand-group-logo-box .brand-logo-fill {
+  height: 24px !important;
+  max-width: 68px !important;
+}
+
+html body #phones-section .brand-group-logo-box img {
+  height: 22px !important;
+  width: auto !important;
+  max-width: 64px !important;
+  object-fit: contain !important;
+  mix-blend-mode: multiply !important;
+}
+
+html body #phones-section .brand-group-title {
+  font-size: clamp(22px, 2.2vw, 28px) !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.025em !important;
+  line-height: 1.15 !important;
+  color: #1d1d1f !important;
+  white-space: nowrap !important;
+}
+
+/* Ẩn chữ lặp bên cạnh logo wordmark đã có sẵn tên hãng (chỉ giữ chữ cho ROG Phone dạng icon) */
+html body #phones-section .brand-group-header:not([data-group-brand="ROG Phone"]) .brand-group-title {
+  display: none !important;
+}
+
+html body #phones-section .brand-group-header:not([data-group-brand="ROG Phone"]) .brand-group-logo-box {
+  height: 30px !important;
+  max-width: 112px !important;
+}
+
+html body #phones-section .brand-group-header:not([data-group-brand="ROG Phone"]) .brand-group-logo-box .brand-logo-fill {
+  height: 28px !important;
+  max-width: 108px !important;
+}
+
+html body #phones-section .brand-group-header:not([data-group-brand="ROG Phone"]) .brand-group-logo-box img {
+  height: 26px !important;
+  max-width: 104px !important;
+}
+
+html body #phones-section .brand-group-count {
+  font-size: 15px !important;
+  font-weight: 400 !important;
+  color: #86868b !important;
+  white-space: nowrap !important;
+  margin-left: 2px !important;
+}
+
+html body #phones-section .brand-group-view-all {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  background: transparent !important;
+  border: none !important;
+  padding: 4px 0 !important;
+  color: #0071e3 !important;
+  font-size: 14.5px !important;
+  font-weight: 500 !important;
+  text-decoration: none !important;
+  cursor: pointer !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+}
+
+html body #phones-section .brand-group-chevron {
+  display: inline-block;
+  font-size: 17px;
+  line-height: 1;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html body #phones-section .brand-group-view-all:hover .brand-group-chevron {
+  transform: translateX(3px);
+}
+
+/* 5. Lưới & Thẻ sản phẩm Apple Gallery */
+html body #phones-section #product-grid {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 22px !important;
+  margin-top: 8px !important;
+}
+
+@media (max-width: 1279.98px) {
+  html body #phones-section #product-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 18px !important;
+  }
+}
+
+@media (max-width: 1023.98px) {
+  html body #phones-section #product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 16px !important;
+  }
+}
+
+@media (max-width: 639.98px) {
+  html body #phones-section #product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+  }
+}
+
+html body #phones-section .product-card {
+  background: #ffffff !important;
+  background-image: none !important;
+  border: 1px solid rgba(0, 0, 0, 0.05) !important;
+  border-radius: 22px !important;
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.035) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  padding: 18px 20px 20px !important;
+  gap: 0 !important;
+  will-change: auto !important;
+}
+
+/* PC Hover giữ mượt 60fps: nẩy nhẹ + gương CHỈ trong khung ảnh */
+@media (hover: hover) and (pointer: fine) {
+  html body #phones-section .product-card:hover {
+    transform: translate3d(0, -5px, 0) !important;
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.075) !important;
+    border-color: rgba(0, 0, 0, 0.09) !important;
+  }
+}
+
+/* Eyebrow tinh gọn không nền pill sặc sỡ */
+html body #phones-section .product-card-eyebrow-row {
+  min-height: 18px !important;
+}
+
+html body #phones-section .product-card-badge {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.015em !important;
+  color: #6e6e73 !important;
+}
+
+html body #phones-section .product-card-badge.is-eyebrow-new {
+  color: #bf4800 !important;
+}
+
+html body #phones-section .product-card-brand-solo {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  color: #86868b !important;
+  cursor: pointer !important;
+}
+
+html body #phones-section .product-card-brand-solo:hover {
+  color: #0071e3 !important;
+}
+
+/* Khung ảnh studio liền mạch (#f5f5f7 + multiply blend cho JPG trắng) */
+html body #phones-section .product-card-image-wrap {
+  background: #f5f5f7 !important;
+  border: none !important;
+  border-radius: 16px !important;
+  aspect-ratio: 1 / 1 !important;
+  padding: 14px !important;
+  box-shadow: none !important;
+}
+
+html body #phones-section .product-card-image {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  mix-blend-mode: multiply !important;
+}
+
+/* Điểm nhấn thông số 1 dòng gọn */
+html body #phones-section .product-card-highlights {
+  margin-top: 12px !important;
+  gap: 4px 8px !important;
+}
+
+html body #phones-section .product-card-tag {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  color: #6e6e73 !important;
+  line-height: 1.35 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  max-width: 100% !important;
+}
+
+/* Tên máy sắc nét chuẩn Apple */
+html body #phones-section .product-card-title {
+  margin-top: 6px !important;
+  font-size: 17px !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.02em !important;
+  line-height: 1.28 !important;
+  color: #1d1d1f !important;
+}
+
+html body #phones-section .product-card:hover .product-card-title {
+  color: #0071e3 !important;
+}
+
+/* Nút dung lượng tinh giản */
+html body #phones-section .product-card-variant {
+  border-radius: 999px !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  padding: 3px 9px !important;
+  background: #f5f5f7 !important;
+  color: #1d1d1f !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+}
+
+html body #phones-section .product-card-variant.bg-blue-600 {
+  background: #1d1d1f !important;
+  color: #ffffff !important;
+  border-color: #1d1d1f !important;
+}
+
+/* Giá bán + Nguồn giá: Tổng hợp */
+html body #phones-section .product-card-footer {
+  border-top: 1px solid rgba(0, 0, 0, 0.055) !important;
+  margin-top: 14px !important;
+  padding-top: 12px !important;
+}
+
+html body #phones-section .product-card-price {
+  color: #1d1d1f !important;
+  font-size: 15.5px !important;
+  font-weight: 600 !important;
+  font-variant-numeric: tabular-nums !important;
+  letter-spacing: -0.015em !important;
+}
+
+html body #phones-section .product-price-source {
+  font-size: 11px !important;
+  font-weight: 400 !important;
+  color: #86868b !important;
+  margin-top: 2px !important;
+}
+
+/* Hàng nút đáy: Xem chi tiết (pill xanh) | So sánh › */
+html body #phones-section .product-card-actions {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+}
+
+html body #phones-section .product-card-cta-pill {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 30px !important;
+  padding: 0 13px !important;
+  border-radius: 999px !important;
+  border: none !important;
+  background: #0071e3 !important;
+  color: #ffffff !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  text-decoration: none !important;
+  transition: background-color 0.2s ease, transform 0.14s ease !important;
+}
+
+html body #phones-section .product-card-cta-pill:hover {
+  background: #0077ed !important;
+  text-decoration: none !important;
+}
+
+html body #phones-section .product-card-compare-link {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 2px !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  color: #0071e3 !important;
+  text-decoration: none !important;
+}
+
+html body #phones-section .product-card-compare-link:hover {
+  text-decoration: underline !important;
+}
+
+/* Mobile (< 768px) gọn gàng, đều khung CLS = 0 */
+@media (max-width: 767.98px) {
+  html body #phones-section {
+    padding: 24px 14px 44px !important;
+  }
+
+  html body #phones-section #brand-filters {
+    padding: 2px 4px 4px !important;
+    gap: 7px !important;
+  }
+
+  html body #phones-section .brand-group-header {
+    margin: 30px 0 8px !important;
+  }
+
+  html body #phones-section .brand-group-title {
+    font-size: 20px !important;
+  }
+
+  html body #phones-section .brand-group-count {
+    font-size: 13px !important;
+  }
+
+  html body #phones-section .brand-group-view-all {
+    font-size: 13px !important;
+  }
+
+  html body #phones-section .product-card {
+    border-radius: 18px !important;
+    padding: 12px 12px 14px !important;
+  }
+
+  html body #phones-section .product-card-image-wrap {
+    padding: 10px !important;
+    border-radius: 13px !important;
+  }
+
+  html body #phones-section .product-card-title {
+    font-size: 14px !important;
+  }
+
+  html body #phones-section .product-card-price {
+    font-size: 14px !important;
+  }
+
+  html body #phones-section .product-card-actions {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 6px !important;
+  }
+
+  html body #phones-section .product-card-cta-pill {
+    width: 100% !important;
+    height: 30px !important;
+  }
+
+  html body #phones-section .product-card-compare-link {
+    justify-content: center !important;
+  }
+}

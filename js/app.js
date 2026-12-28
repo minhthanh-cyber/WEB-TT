@@ -7205,6 +7205,7 @@ function renderCompactBrandFilterBar({
   const visibleBtnsHtml = visible
     .map((item) => {
       const isActive = !isAllActive && selectedValue === item.value;
+      const needsLabel = item.value === "ROG Phone";
       return `
         <button
           type="button"
@@ -7212,9 +7213,10 @@ function renderCompactBrandFilterBar({
           aria-label="${escapeHtml(item.label)}"
           aria-pressed="${isActive ? "true" : "false"}"
           title="${escapeHtml(item.label)} (${item.count})"
-          class="brand-btn${isActive ? " is-active" : ""}"
+          class="brand-btn${isActive ? " is-active" : ""}${needsLabel ? " has-brand-label" : ""}"
         >
           ${getLogoHtml(item.value)}
+          ${needsLabel ? `<span class="brand-btn-inline-label">ROG Phone</span>` : ""}
         </button>
       `;
     })
@@ -8248,13 +8250,14 @@ function getFilteredProducts() {
   return list;
 }
 
-function renderProductCardHtml(product, index) {
+function renderProductCardHtml(product, index, isGroupedByBrand = false) {
   const activeIdx = selectedVariantIndex[product.id] || 0;
   const currentVariant =
     product.variants?.[activeIdx] || product.variants?.[0] || {};
   const normBrand = normalizeBrand(product.brand);
   const displayBrand = getBrandDisplayName(product.brand);
-  const hasBrandLogoImage = Boolean(normBrand && BRAND_LOGO_IMAGES[normBrand]);
+  const badgeRaw = translateProductText(product.badge || t("product.official"));
+  const isNewEyebrow = /mới|new|2026/i.test(String(badgeRaw || ""));
   const delayMs = Math.min(index, 11) * 40;
   const visibleHighlights = (product.highlights || []).filter(
     (tag) => !/^nguồn giá\s*:/i.test(String(tag || "").trim()),
@@ -8280,26 +8283,16 @@ function renderProductCardHtml(product, index) {
       class="lg-glass lg-glass--card product-card animate-card opacity-0 group cursor-pointer p-3 sm:p-4 hover:-translate-y-1.5 active:scale-[0.98] transition-all duration-300 flex flex-col h-full min-w-0"
     >
       <div class="product-card-top min-w-0">
-        <!-- Nhãn nổi bật & Logo hãng đơn lẻ (không lặp tên hãng) -->
-        <div class="flex items-center justify-between gap-1.5 sm:gap-2 mb-2 sm:mb-3 min-w-0">
-          <span class="product-card-badge px-2 py-0.5 rounded-md text-[10px] sm:text-[11px] font-bold bg-blue-50 text-blue-700 truncate max-w-[68%]">
-            ${escapeHtml(
-              translateProductText(product.badge || t("product.official")),
-            )}
+        <!-- Eyebrow nhỏ gọn & tên hãng đơn lẻ (ẩn khi đang ở trong block nhóm hãng để không lặp nhãn) -->
+        <div class="product-card-eyebrow-row flex items-center justify-between gap-2 mb-2 sm:mb-2.5 min-w-0">
+          <span class="product-card-badge${isNewEyebrow ? " is-eyebrow-new" : ""} truncate">
+            ${escapeHtml(badgeRaw)}
           </span>
-          <button
-            type="button"
-            data-brand-select="${escapeHtml(normBrand || product.brand)}"
-            aria-label="${escapeHtml(displayBrand)}"
-            title="${escapeHtml(displayBrand)}"
-            class="product-card-brand-btn shrink-0"
-          >
-            ${
-              hasBrandLogoImage
-                ? `<span class="inline-flex items-center gap-1 min-w-0">${getBrandLogo(product.brand)}<span class="product-card-brand-pill hidden sm:inline-flex">${escapeHtml(displayBrand)}</span></span>`
-                : `<span class="product-card-brand-pill">${escapeHtml(displayBrand)}</span>`
-            }
-          </button>
+          ${
+            isGroupedByBrand
+              ? ""
+              : `<button type="button" data-brand-select="${escapeHtml(normBrand || product.brand)}" class="product-card-brand-solo shrink-0">${escapeHtml(displayBrand)}</button>`
+          }
         </div>
 
         <!-- Khung ảnh sản phẩm responsive (1:1 trên mobile) -->
@@ -8398,19 +8391,29 @@ function renderProductCardHtml(product, index) {
           }
         </div>
 
-        <div class="product-card-meta-row flex flex-wrap items-center justify-between gap-x-2 gap-y-1 mt-2 sm:mt-3 text-[10.5px] sm:text-xs">
+        <div class="product-card-meta-row flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5 mt-2 sm:mt-2.5 text-[11px]">
           ${
             hasVerifiedRating
-              ? `<span class="font-semibold text-amber-500">★ ${escapeHtml(String(product.rating))}${product.sold ? ` <span class="text-slate-500 font-normal">(${escapeHtml(product.sold)})</span>` :""}</span>`
+              ? `<span class="product-card-rating font-medium text-amber-500">★ ${escapeHtml(String(product.rating))}${product.sold ? ` <span class="text-slate-500 font-normal">(${escapeHtml(product.sold)})</span>` :""}</span>`
               : `<span class="product-no-review">${escapeHtml(t("product.noReviews"))}</span>`
           }
+        </div>
+
+        <div class="product-card-actions mt-2.5 sm:mt-3 flex items-center justify-between gap-2">
           <button
             type="button"
             onclick="openDetailModal('${escapeHtml(String(product.id))}')"
-            class="product-card-spec-btn font-bold text-blue-600 hover:underline cursor-pointer whitespace-nowrap"
+            class="product-card-spec-btn product-card-cta-pill cursor-pointer whitespace-nowrap"
           >
-            ${escapeHtml(t("product.specs"))}
+            Xem chi tiết
           </button>
+          <a
+            href="#so-sanh?a=${encodeURIComponent(String(product.id))}"
+            onclick="event.stopPropagation()"
+            class="product-card-compare-link whitespace-nowrap"
+          >
+            So sánh <span aria-hidden="true">›</span>
+          </a>
         </div>
       </div>
     </article>
@@ -8446,11 +8449,10 @@ function renderProducts() {
       );
       if (brandProducts.length === 0) return "";
       const displayBrand = getBrandDisplayName(brand);
-      const countLabel = t("phones.brandCount", {
-        count: brandProducts.length,
-      });
+      const countShort = `${brandProducts.length} ${currentLanguage === "zh" ? "款" : currentLanguage === "en" ? "models" : "mẫu"}`;
+      const viewAllText = currentLanguage === "zh" ? "查看全部" : currentLanguage === "en" ? "View all" : "Xem tất cả";
       return `
-        <div class="col-span-full brand-group-header">
+        <div class="col-span-full brand-group-header" data-group-brand="${escapeHtml(brand)}">
           <button
             type="button"
             data-brand-select="${escapeHtml(brand)}"
@@ -8458,20 +8460,20 @@ function renderProducts() {
             class="brand-group-trigger"
           >
             <span class="brand-group-logo-box">${getBrandLogo(brand)}</span>
-            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-blue-600/10 text-blue-700">
-              ${escapeHtml(countLabel)}
-            </span>
+            <span class="brand-group-title">${escapeHtml(displayBrand)}</span>
+            <span class="brand-group-count">${escapeHtml(countShort)}</span>
           </button>
           <button
             type="button"
             data-brand-select="${escapeHtml(brand)}"
-            class="text-xs sm:text-sm font-bold text-blue-600 hover:underline cursor-pointer"
+            class="brand-group-view-all"
           >
-            ${escapeHtml(t("phones.viewBrandAll"))}
+            <span>${escapeHtml(viewAllText)}</span>
+            <span class="brand-group-chevron" aria-hidden="true">›</span>
           </button>
         </div>
         ${brandProducts
-          .map((product, idx) => renderProductCardHtml(product, idx))
+          .map((product, idx) => renderProductCardHtml(product, idx, true))
           .join("")}
       `;
     }).join("");
