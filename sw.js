@@ -1,132 +1,107 @@
-// ============================================================================
-// THANH WIND — SERVICE WORKER PWA (CACHE VERSION: web-tt-v34)
-// Network-First cho HTML/CSS/JS/JSON (nhận giao diện mới ngay sau khi deploy)
-// KHÔNG cache Supabase API, /admin/*, /account, /login, /feedback
-// ============================================================================
+/* TW Anti-Flash Service Worker (Network-First for App Code, Safe Offline Fallback) */
+var CACHE_NAME = "web-tt-v91";
 
-const CACHE_NAME = "web-tt-v90";
-const ASSETS_CACHE = "web-tt-assets-v26";
-const ACTIVE_CACHES = [CACHE_NAME, ASSETS_CACHE];
-const MAX_ASSET_ENTRIES = 140;
-
-const CRITICAL_PRECACHE_URLS = [
-  "/",
-  "/index.html",
-  "/brand.html",
-  "/offline.html",
-  "/manifest.webmanifest",
-  "/assets/icons/icon-192.png",
-  "/assets/icons/icon-512.png",
-  "/assets/icons/apple-touch-icon.png",
-  "/assets/images/logo.png",
-];
-
-self.addEventListener("install", (event) => {
+self.addEventListener("install", function () {
   self.skipWaiting();
-  event.waitUntil(
-    (async () => {
-      try {
-        const cache = await caches.open(CACHE_NAME);
-        await Promise.allSettled(
-          CRITICAL_PRECACHE_URLS.map((url) =>
-            cache.add(new Request(url, { cache: "reload" })),
-          ),
-        );
-      } catch (_) {}
-    })(),
-  );
 });
 
-self.addEventListener("activate", (event) => {
+self.addEventListener("activate", function (event) {
   event.waitUntil(
-    (async () => {
-      const keys = await caches.keys();
-      await Promise.all(
-        keys.map((key) => {
-          if (!ACTIVE_CACHES.includes(key)) {
+    caches.keys().then(function (keys) {
+      return Promise.all(
+        keys.map(function (key) {
+          if (key !== CACHE_NAME) {
             return caches.delete(key);
           }
-          return Promise.resolve();
-        }),
+          return null;
+        })
       );
-      await self.clients.claim();
-    })(),
+    }).then(function () {
+      return self.clients.claim();
+    })
   );
 });
 
-async function trimCache(cacheName, maxItems) {
-  try {
-    const cache = await caches.open(cacheName);
-    const keys = await cache.keys();
-    if (keys.length > maxItems) {
-      await Promise.all(
-        keys.slice(0, keys.length - maxItems).map((req) => cache.delete(req)),
-      );
-    }
-  } catch (_) {}
+function isCacheFirstAsset(pathname) {
+  if (/^\/assets\/fonts\//i.test(pathname)) return true;
+  if (/\.(?:woff2?|ttf|otf)$/i.test(pathname)) return true;
+  if (/^\/assets\/images\/(?:phones|news)\//i.test(pathname)) return true;
+  return false;
 }
 
-self.addEventListener("fetch", (event) => {
-  const { request } = event;
-  if (request.method !== "GET") return;
+function isNetworkFirstAsset(req, url) {
+  if (req.mode === "navigate") return true;
+  var p = url.pathname;
+  if (p === "/" || /\.(?:html?|css|js|mjs|json|webmanifest)$/i.test(p)) return true;
+  if (/^\/assets\/images\/banner\//i.test(p)) return true;
+  if (/^\/assets\/images\/(?:logo\.png|favicon\.png|apple-touch-icon\.png|Zeiss\.jpg|qr-zeiss-.*\.svg)$/i.test(p)) return true;
+  if (p === "/favicon.ico") return true;
+  return false;
+}
 
-  const url = new URL(request.url);
-  if (/\.supabase\.co$/i.test(url.hostname)) return;
+function saveToCache(keyUrl, response) {
+  if (!response || !response.ok || response.status !== 200 || response.type !== "basic") {
+    return;
+  }
+  var copy = response.clone();
+  caches.open(CACHE_NAME).then(function (cache) {
+    return cache.put(keyUrl, copy);
+  }).catch(function () {});
+}
+
+self.addEventListener("fetch", function (event) {
+  var req = event.request;
+  if (!req || req.method !== "GET") return;
+
+  var url;
+  try {
+    url = new URL(req.url);
+  } catch (e) {
+    return;
+  }
+
+  // Bỏ qua localhost, cross-origin (Supabase/GitHub), sw.js, request kiểm tra bản mới, Range & Auth
+  if (url.hostname === "localhost" || url.hostname === "127.0.0.1") return;
   if (url.origin !== self.location.origin) return;
   if (url.pathname === "/sw.js") return;
-  if (/^\/admin(?:\/|$)/i.test(url.pathname)) return;
-  if (/^\/(?:account|login|feedback)(?:\.html)?(?:\/|$)/i.test(url.pathname)) return;
+  if (url.search && url.search.indexOf("__tw_chk=") !== -1) return;
+  if (req.headers) {
+    if (req.headers.get("range") || req.headers.get("authorization")) return;
+  }
 
-  const isAssetFile =
-    url.pathname.startsWith("/assets/") ||
-    /\.(?:png|jpe?g|webp|gif|svg|ico|otf|ttf|woff2?)$/i.test(url.pathname);
-
-  /* Ảnh & Font trong /assets/: Stale-While-Revalidate giới hạn dung lượng */
-  if (isAssetFile) {
+  // Code giao diện & dữ liệu: LUÔN kiểm tra bản mới từ Vercel trước -> hết nháy giao diện cũ
+  if (isNetworkFirstAsset(req, url)) {
     event.respondWith(
-      (async () => {
-        const cache = await caches.open(ASSETS_CACHE);
-        const cached = await cache.match(request);
-        const networkPromise = fetch(request)
-          .then((response) => {
-            if (response && response.ok) {
-              cache.put(request, response.clone());
-              trimCache(ASSETS_CACHE, MAX_ASSET_ENTRIES);
+      fetch(req.url, { cache: "no-cache", credentials: "same-origin", redirect: "follow" })
+        .then(function (res) {
+          saveToCache(req.url, res);
+          return res;
+        })
+        .catch(function () {
+          return caches.match(req.url).then(function (cached) {
+            if (cached) return cached;
+            if (req.mode === "navigate") {
+              return caches.match("/index.html").then(function (idx) {
+                return idx || caches.match("/");
+              });
             }
-            return response;
-          })
-          .catch(() => null);
-
-        return cached || (await networkPromise) || Response.error();
-      })(),
+            return new Response("Offline", { status: 503, statusText: "Offline" });
+          });
+        })
     );
     return;
   }
 
-  /* HTML, CSS, JS, JSON: Network-First (luôn lấy bản mới nhất từ Vercel khi có mạng) */
-  event.respondWith(
-    (async () => {
-      const cache = await caches.open(CACHE_NAME);
-      try {
-        const freshResponse = await fetch(
-          new Request(request, { cache: "no-cache" }),
-        );
-        if (freshResponse && freshResponse.ok) {
-          cache.put(request, freshResponse.clone());
-        }
-        return freshResponse;
-      } catch (_) {
-        const cached =
-          (await cache.match(request, { ignoreSearch: true })) ||
-          (await caches.match(request, { ignoreSearch: true }));
+  // Font & ảnh tĩnh ít đổi (phones/news): Cache-First để cuộn mượt không lag
+  if (isCacheFirstAsset(url.pathname) || (url.search && url.search.indexOf("v=") !== -1)) {
+    event.respondWith(
+      caches.match(req.url).then(function (cached) {
         if (cached) return cached;
-
-        if (request.mode === "navigate") {
-          const offlineFallback = await cache.match("/offline.html");
-          if (offlineFallback) return offlineFallback;
-        }
-        return Response.error();
-      }
-    })(),
-  );
+        return fetch(req.url, { credentials: "same-origin" }).then(function (res) {
+          saveToCache(req.url, res);
+          return res;
+        });
+      })
+    );
+  }
 });

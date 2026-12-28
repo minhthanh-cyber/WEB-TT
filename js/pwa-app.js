@@ -23,7 +23,7 @@
     window.addEventListener('load', () => {
       navigator.serviceWorker.getRegistration('./sw.js').then((reg) => {
         if (!reg) {
-          navigator.serviceWorker.register('./sw.js').catch(() => {});
+          navigator.serviceWorker.register('./sw.js', { updateViaCache: "none" }).catch(() => {});
         }
       }).catch(() => {});
     });
