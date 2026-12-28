@@ -1,0 +1,37 @@
+/* TW No-Shine Override: loai bo hieu ung trang guong, chi giu nho nhe 60fps */
+.tw-mi-mega-img-wrap::after,
+.tw-mi-mega-card:hover .tw-mi-mega-img-wrap::after {
+  content: none !important;
+  display: none !important;
+  background: none !important;
+  animation: none !important;
+  opacity: 0 !important;
+}
+
+.tw-img-shine::after,
+.tw-img-shine:hover::after,
+.tw-card-motion:hover .tw-img-shine::after,
+.product-card:hover .tw-img-shine::after,
+.tw-dd-card:hover .tw-img-shine::after {
+  content: none !important;
+  display: none !important;
+  background: none !important;
+  animation: none !important;
+  opacity: 0 !important;
+  transition: none !important;
+  pointer-events: none !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tw-mi-mega-card.is-in:hover {
+    transform: translate3d(0, -4px, 0) !important;
+    background: #ffffff;
+    box-shadow: 0 12px 26px rgba(15, 23, 42, 0.08);
+  }
+  .tw-mi-mega-card:hover .tw-mi-mega-img {
+    transform: none !important;
+  }
+  .tw-cmp-phone-img-box:hover .tw-cmp-phone-img {
+    transform: translate3d(0, -4px, 0) !important;
+  }
+}
