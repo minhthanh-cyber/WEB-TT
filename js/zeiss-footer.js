@@ -8,8 +8,8 @@
   if (window.__TW_ZEISS_FOOTER_READY) return;
   window.__TW_ZEISS_FOOTER_READY = true;
 
-  var VERSION_URL = "https://raw.githubusercontent.com/minhthanh-cyber/zeissxprocam/main/version.json";
-  var DEFAULT_VERSION = "v1.0.2";
+  var VERSION_URL = "https://minhthanh-cyber.github.io/zeissxprocam/version.json";
+  var DEFAULT_VERSION = "v1.2.3";
   var modalEl = null;
 
   function fetchLatestVersion() {
@@ -42,7 +42,7 @@
           }
         })
         .catch(function () {
-          // Silently keep default v1.0.2
+          // Silently keep default v1.2.3
         })
         .then(function () {
           if (timer) window.clearTimeout(timer);
