@@ -1058,8 +1058,161 @@ const PAGE_TITLE_KEYS = {
 
 const NEWS_ARTICLES = [
   {
-    "id": "galaxy-s27-ultra-chip-snapdragon-the-he-moi",
+    "id": "galaxy-s27-ultra-nang-cap-cong-nghe-sac-nhanh",
     "isLatest": true,
+    "thumbnail": "assets/images/news/tin tức 13/cau-hinh-galaxy-s27-ultra-2.jpg",
+    "introImage": "cover",
+    "date": "26/12/2026",
+    "source": "Nguồn: SamCenter",
+    "sourceUrl": "https://samcenter.vn/tin-tuc/bai-viet/galaxy-s27-ultra-nang-cap-cong-nghe-sac-nhanh",
+    "category": {
+      "vi": "Samsung / Android",
+      "en": "Samsung / Android",
+      "zh": "Samsung / Android"
+    },
+    "title": {
+      "vi": "Samsung có thể nâng cấp sạc nhanh trên Galaxy S27 Ultra sau nhiều thế hệ?",
+      "en": "Could Samsung Upgrade Fast Charging on Galaxy S27 Ultra After Several Generations?",
+      "zh": "三星是否会在 Galaxy S27 Ultra 上进一步升级快充技术？"
+    },
+    "summary": {
+      "vi": "Thông tin chứng nhận CB cho thấy Galaxy S27 Ultra (mã SM-S958) có thể tiếp tục dùng sạc nhanh có dây 60W (20V/3A) cùng pin dự kiến 5.700 mAh, tập trung tối ưu đường cong sạc và kiểm soát nhiệt.",
+      "en": "CB certification leaks suggest Galaxy S27 Ultra (SM-S958) may retain 60W wired charging (20V/3A) alongside a rumored 5,700 mAh battery, optimizing charging curves and thermals.",
+      "zh": "CB 认证信息显示 Galaxy S27 Ultra（型号 SM-S958）或继续采用 60W 有线快充（20V/3A）并配备预计 5,700 mAh 电池，重点优化充电曲线与温控。"
+    },
+    "images": {
+      "cover": "assets/images/news/tin tức 13/cau-hinh-galaxy-s27-ultra-2.jpg",
+      "screen": "assets/images/news/tin tức 13/galaxy-s27-pro-va-s27-ultra-ro-ri-camera.jpg",
+      "battery": "assets/images/news/tin tức 13/q90_1183802_ddeddd0e044976490336a7662.jpeg"
+    },
+    "captions": {
+      "cover": "Hình ảnh concept minh họa thiết kế Galaxy S27 Ultra kèm bút S Pen trước thời điểm ra mắt.",
+      "screen": "Mức pin và tốc độ sạc thực tế phụ thuộc vào đường cong sạc, kiểm soát nhiệt và tối ưu phần mềm.",
+      "battery": "Galaxy S27 Ultra được kỳ vọng sở hữu viên pin 5.700 mAh lớn hơn khoảng 14% so với thế hệ tiền nhiệm."
+    },
+    "content": {
+      "vi": {
+        "intro": "Những thông tin rò rỉ mới nhất cho thấy Samsung Galaxy S27 Ultra có khả năng tiếp tục sử dụng công nghệ sạc nhanh có dây 60W tương tự Galaxy S26 Ultra. Tuy nhiên, hãng được kỳ vọng sẽ cải thiện khả năng quản lý năng lượng, kiểm soát nhiệt và tối ưu tốc độ sạc thực tế cùng viên pin dự kiến lớn hơn.",
+        "noteBox": "Lưu ý: Tính đến ngày 26/12/2026, Samsung chưa công bố thông số sạc chính thức của Galaxy S27 Ultra. Toàn bộ thông tin dưới đây được tổng hợp từ tài liệu chứng nhận và các nguồn tin công nghệ trước thời điểm ra mắt.",
+        "sections": [
+          {
+            "heading": "1. Galaxy S27 Ultra lộ thông tin công nghệ sạc nhanh 60W",
+            "paragraphs": [
+              "Theo thông tin được Gizmochina và GSMArena đăng tải, một thiết bị Samsung thuộc nhóm mã model SM-S958 — được cho là Galaxy S27 Ultra — đã xuất hiện trong tài liệu chứng nhận CB do UL Solutions (Demko) cấp ngày 17/11/2026.",
+              "Tài liệu ghi nhận điện áp đầu vào 20V và cường độ dòng điện 3A, tương ứng công suất định mức 60W. Đây cũng là mức công suất sạc có dây tối đa trên Galaxy S26 Ultra, phần nào làm giảm kỳ vọng về khả năng Samsung nâng lên 80W như một số đồn đoán trước đó.",
+              "Tuy vậy, việc duy trì công suất đỉnh 60W không đồng nghĩa Galaxy S27 Ultra thiếu cải tiến. Samsung vẫn có thể điều chỉnh thuật toán quản lý pin, kiểm soát nhiệt độ và kéo dài thời gian duy trì công suất cao trong mỗi chu kỳ sạc."
+            ]
+          },
+          {
+            "heading": "2. Công nghệ sạc nhanh trên dòng Galaxy Ultra đã thay đổi thế nào?",
+            "paragraphs": [
+              "Samsung từng duy trì công suất sạc nhanh 45W qua nhiều thế hệ Galaxy Ultra liên tiếp trước khi nâng lên 60W trên Galaxy S26 Ultra:"
+            ],
+            "table": {
+              "headers": [
+                "Thế hệ Galaxy Ultra",
+                "Dung lượng pin điển hình",
+                "Sạc nhanh có dây"
+              ],
+              "rows": [
+                [
+                  "Galaxy S21 Ultra",
+                  "5.000 mAh",
+                  "25W"
+                ],
+                [
+                  "Galaxy S22 Ultra",
+                  "5.000 mAh",
+                  "45W"
+                ],
+                [
+                  "Galaxy S23 Ultra",
+                  "5.000 mAh",
+                  "45W"
+                ],
+                [
+                  "Galaxy S24 Ultra",
+                  "5.000 mAh",
+                  "45W"
+                ],
+                [
+                  "Galaxy S25 Ultra",
+                  "5.000 mAh",
+                  "45W"
+                ],
+                [
+                  "Galaxy S26 Ultra",
+                  "5.000 mAh",
+                  "60W"
+                ],
+                [
+                  "Galaxy S27 Ultra",
+                  "5.700 mAh (rò rỉ)",
+                  "60W (theo chứng nhận được đưa tin)"
+                ]
+              ]
+            }
+          },
+          {
+            "heading": "3. Galaxy S27 Ultra có thể sạc nhanh hơn dù giữ nguyên 60W?",
+            "paragraphs": [
+              "Công suất sạc tối đa không phải yếu tố duy nhất quyết định thời gian nạp đầy pin. Nếu Samsung kéo dài thời gian duy trì công suất cao trong giới hạn an toàn, thời gian sạc thực tế vẫn có thể rút ngắn đáng kể.",
+              "Theo SamMobile, một nguồn tin rò rỉ cho rằng Galaxy S27 Ultra có thể sạc đầy nhanh hơn khoảng 2–3% so với Galaxy S26 Ultra nhờ tối ưu đường cong sạc (chưa được kiểm chứng độc lập). Bên cạnh đó, cải thiện hệ thống quản lý nhiệt sẽ giúp máy giữ công suất sạc ổn định hơn khi pin nóng lên."
+            ],
+            "image": "screen"
+          },
+          {
+            "heading": "4. Viên pin 5.700 mAh có ảnh hưởng đến tốc độ sạc?",
+            "paragraphs": [
+              "Theo các thông tin chứng nhận được truyền thông công nghệ đăng tải, viên pin trên Galaxy S27 Ultra có dung lượng định mức 5.534 mAh, tương ứng dung lượng điển hình dự kiến khoảng 5.700 mAh — tăng khoảng 14% so với viên pin 5.000 mAh trên Galaxy S26 Ultra.",
+              "Về nguyên tắc, pin lớn hơn có thể khiến thời gian sạc kéo dài hơn nếu giữ nguyên công suất đỉnh, nhưng kết quả thực tế còn phụ thuộc vào điện áp pin, hiệu suất chuyển đổi năng lượng và thuật toán quản lý sạc.",
+              "Để tham chiếu, trong các bài kiểm thử độc lập, Galaxy S26 Ultra mất khoảng 45 phút (GSMArena) hoặc 54 phút (Digital Trends) để sạc đầy tùy điều kiện và phụ kiện. Hiện chưa đủ dữ liệu để xác minh thời gian sạc 0–100% của Galaxy S27 Ultra."
+            ],
+            "image": "battery"
+          },
+          {
+            "heading": "5. Vì sao Samsung chưa chạy đua sạc nhanh 100W?",
+            "paragraphs": [
+              "Xét về kỹ thuật, Samsung luôn lựa chọn lộ trình nâng cấp thận trọng nhằm cân bằng nhiều yếu tố (đây là phân tích kỹ thuật chung, không phải tuyên bố chính thức riêng cho Galaxy S27 Ultra):"
+            ],
+            "bullets": [
+              "Khả năng kiểm soát nhiệt: Hạn chế nhiệt lượng phát sinh trong suốt quá trình nạp năng lượng.",
+              "Tuổi thọ pin: Kiểm soát điều kiện sạc nhằm hạn chế tốc độ lão hóa pin về lâu dài.",
+              "Khả năng tương thích: Hoạt động ổn định với nhiều bộ sạc và dây cáp chuẩn phổ biến.",
+              "Thiết kế phần cứng: Cân đối không gian bên trong cho pin, tản nhiệt và các linh kiện khác.",
+              "Hiệu quả sử dụng thực tế: Tối ưu thời gian bổ sung năng lượng thay vì chỉ chạy theo con số đỉnh."
+            ]
+          },
+          {
+            "heading": "6. Sạc không dây và tính thực tiễn của sạc 60W",
+            "paragraphs": [
+              "Galaxy S26 Ultra đã hỗ trợ sạc không dây tối đa 25W. Đối với Galaxy S27 Ultra, tin đồn về việc tích hợp nam châm cho hệ sinh thái phụ kiện sạc không dây đang thu hút nhiều sự chú ý. Tuy nhiên, tài liệu chứng nhận CB tháng 11/2026 không đề cập đến công suất sạc không dây, nên chưa thể khẳng định Samsung giữ nguyên 25W hay nâng cấp.",
+              "Trong sử dụng hằng ngày, sạc nhanh 60W kết hợp viên pin dự kiến 5.700 mAh vẫn đáp ứng tốt nhu cầu của nhân viên văn phòng, người hay di chuyển, game thủ lẫn người sáng tạo nội dung nhờ giảm tần suất phải cắm sạc."
+            ]
+          },
+          {
+            "heading": "7. Câu hỏi thường gặp về sạc Galaxy S27 Ultra",
+            "bullets": [
+              "Galaxy S27 Ultra có hỗ trợ sạc nhanh 80W không? Thông tin chứng nhận mới nhất nghiêng về khả năng giữ mức 60W; chưa có xác nhận chính thức về 80W.",
+              "Galaxy S27 Ultra có sạc nhanh hơn Galaxy S26 Ultra không? Một số nguồn tin dự đoán máy có thể tối ưu thuật toán sạc để rút ngắn thời gian đầy pin, nhưng chưa có kết quả kiểm thử độc lập.",
+              "Có thể dùng củ sạc Samsung 45W không? Nếu giữ chuẩn sạc tương thích như các đời trước, củ sạc 45W vẫn dùng được nhưng không đạt tối đa 60W.",
+              "Máy có tặng kèm củ sạc 60W không? Samsung chưa công bố phụ kiện trong hộp; cần chờ thông tin chính thức theo từng thị trường.",
+              "Galaxy S27 Ultra dự kiến ra mắt khi nào? Nhiều nguồn tin dự đoán đầu năm 2027, Samsung hiện chưa xác nhận."
+            ]
+          },
+          {
+            "heading": "8. Kết luận",
+            "paragraphs": [
+              "Dù có thể không tiếp tục nâng công suất đỉnh vượt mốc 60W sau bước nhảy từ 45W của Galaxy S26 Ultra, Galaxy S27 Ultra vẫn rất đáng chờ đợi nhờ thuật toán quản lý pin cải tiến, tối ưu đường cong sạc và viên pin dự kiến 5.700 mAh. Trải nghiệm thực tế sẽ cần chờ các bài đánh giá chính thức khi sản phẩm ra mắt."
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "galaxy-s27-ultra-chip-snapdragon-the-he-moi",
+    "isLatest": false,
     "thumbnail": "assets/images/news/tin tức 11/galaxy-s27.jpg",
     "introImage": "cover",
     "date": "25/12/2026",
