@@ -7,35 +7,33 @@ const OUT_ROOT = path.join(ROOT, "assets", "images", "products");
 const OUT_JSON = path.join(ROOT, "data", "product-colors.json");
 const MANUAL_MAP_FILE = path.join(OUT_ROOT, "_MANUAL-MAP.json");
 const APPLE_REPORT_CSV = path.join(OUT_ROOT, "_DANH-SACH-APPLE-CAN-THEM.csv");
-const GUIDE_FILE = path.join(OUT_ROOT, "_HUONG-DAN.txt");
 const IMG_EXT = new Set([".jpg", ".jpeg", ".png", ".webp", ".avif"]);
 
-// Map co dinh cho 3 anh trong D:\image-web\Product\Apple khong ghi ten mau trong ten file
+// Map co dinh cho 3 anh Apple khong ghi ten mau trong ten file
 const NO_COLOR_OVERRIDES = {
   "ip16-thumb-1-650x650": { slug: "iphone-16", color: "Xanh dương" },
   "iphone-17-pro-max-thumb-650x650": { slug: "iphone-17-pro-max", color: "Xanh dương" },
   "iphone-18-pro-max-thumb-650x650": { slug: "iphone-18-pro-max", color: "Đỏ" }
 };
 
-// Tu dien mau sac (tu dai -> ngan, kem bat loi go "sliver")
 const COLOR_DICT = [
   { keys: ["titan-sa-mac", "desert-titanium", "sa-mac", "desert"], canon: "Titan Sa Mạc" },
   { keys: ["titan-tu-nhien", "natural-titanium", "tu-nhien", "natural"], canon: "Titan Tự Nhiên" },
   { keys: ["titan-trang", "white-titanium"], canon: "Titan Trắng" },
   { keys: ["titan-den", "black-titanium"], canon: "Titan Đen" },
   { keys: ["titan-xanh", "blue-titanium"], canon: "Titan Xanh" },
-  { keys: ["bang-thanh", "ice-blue", "xanh-bang", "glacier", "mist-blue", "sky-blue", "xanh-troi"], canon: "Băng thanh" },
-  { keys: ["xanh-duong", "ultramarine", "pacific-blue", "sierra-blue", "deep-blue", "navy", "cobalt", "xanh-dam", "xanh-bien", "xanh-da-troi", "blue"], canon: "Xanh dương" },
-  { keys: ["xanh-la", "wintergreen", "mint", "sage", "emerald", "jade", "teal", "alpine-green", "hazel", "xanh-reu", "xanh-ngoc", "green"], canon: "Xanh lá" },
+  { keys: ["bang-thanh", "ice-blue", "xanh-bang", "glacier", "mist-blue", "sky-blue", "xanh-troi", "xanh-nhat", "xanh-da-troi-nhat"], canon: "Băng thanh" },
+  { keys: ["xanh-mong-ket", "mong-ket", "xanh-la", "xanh-reu", "xanh-ngoc", "wintergreen", "mint", "sage", "emerald", "jade", "teal", "alpine-green", "hazel", "green"], canon: "Xanh lá" },
+  { keys: ["xanh-luu-ly", "luu-ly", "xanh-duong", "ultramarine", "pacific-blue", "sierra-blue", "deep-blue", "navy", "cobalt", "xanh-dam", "xanh-bien", "xanh-da-troi", "blue"], canon: "Xanh dương" },
   { keys: ["rose-quartz", "sakura", "peony", "blush", "hong", "pink", "rose"], canon: "Hồng" },
-  { keys: ["burgundy", "do-ruou", "do-man", "wine", "crimson", "maroon", "do", "red"], canon: "Đỏ" },
+  { keys: ["burgundy", "do-ruou", "do-do", "do-man", "wine", "crimson", "maroon", "do", "red"], canon: "Đỏ" },
   { keys: ["cosmic-orange", "cam-vu-tru", "orange", "cam", "coral", "peach"], canon: "Cam" },
-  { keys: ["light-gold", "lemongrass", "champagne", "vang-dong", "vang-nhat", "vang", "gold", "yellow", "amber", "bronze", "copper"], canon: "Vàng" },
-  { keys: ["tim-oai-huong", "lavender", "violet", "purple", "iris", "indigo", "tim"], canon: "Tím" },
-  { keys: ["obsidian", "midnight", "graphite", "space-black", "jet-black", "phantom-black", "matte-black", "den", "black"], canon: "Đen" },
-  { keys: ["cloud-white", "porcelain", "starlight", "trang-su", "kem", "cream", "pearl", "ivory", "trang", "white"], canon: "Trắng" },
-  { keys: ["moonstone", "silver", "sliver", "bac", "chrome", "platinum"], canon: "Bạc" },
-  { keys: ["slate", "charcoal", "gray", "grey", "xam", "titan-xam"], canon: "Xám" },
+  { keys: ["light-gold", "vang-nhat", "vang-cat", "lemongrass", "champagne", "vang-dong", "vang", "gold", "yellow", "amber", "bronze", "copper"], canon: "Vàng" },
+  { keys: ["tim-oai-huong", "oai-huong", "lavender", "violet", "purple", "iris", "indigo", "tim"], canon: "Tím" },
+  { keys: ["den-nham", "den-vu-tru", "obsidian", "midnight", "graphite", "space-black", "jet-black", "phantom-black", "matte-black", "den", "black"], canon: "Đen" },
+  { keys: ["cloud-white", "porcelain", "starlight", "trang-su", "trang-may", "kem", "cream", "pearl", "ivory", "trang", "white"], canon: "Trắng" },
+  { keys: ["bac-anh-sao", "moonstone", "silver", "sliver", "bac", "chrome", "platinum"], canon: "Bạc" },
+  { keys: ["xam-khong-gian", "space-gray", "space-grey", "slate", "charcoal", "gray", "grey", "xam", "titan-xam"], canon: "Xám" },
   { keys: ["xanh"], canon: "Xanh dương" }
 ];
 
@@ -51,12 +49,14 @@ function stripAccents(str) {
 
 function normToken(str) {
   return stripAccents(str)
-    .replace(/\bpromax\b/g, "pro-max")
-    .replace(/\bproxl\b/g, "pro-xl")
-    .replace(/\bprofold\b/g, "pro-fold")
+    .replace(/(^|[^a-z0-9])ip-?(\d{1,2}[a-z]?)(?=$|[^a-z0-9])/gi, "$1iphone-$2")
+    .replace(/(^|[^a-z0-9])iphone(\d{1,2}[a-z]?)/gi, "$1iphone-$2")
+    .replace(/(\d{1,2})(pro|air|plus|mini|max|ultra|fold)\b/gi, "$1-$2")
+    .replace(/pro[\s\-_]*max/gi, "pro-max")
+    .replace(/pro[\s\-_]*xl/gi, "pro-xl")
+    .replace(/pro[\s\-_]*fold/gi, "pro-fold")
     .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "")
-    .replace(/(^|-)ip-?(\d{1,2}[a-z]?)(?=-|$)/g, "$1iphone-$2");
+    .replace(/^-+|-+$/g, "");
 }
 
 function escRx(s) {
@@ -100,14 +100,17 @@ function extractColors(item) {
     }
     if (Array.isArray(v)) { v.forEach(pushVal); return; }
     if (typeof v === "object") {
-      const lbl = v.name || v.label || v.title || v.color_name || v.color || v.ten;
+      const lbl = v.name || v.label || v.title || v.color_name || v.colorName || v.color || v.ten;
       if (lbl && typeof lbl === "string") pushVal(lbl);
     }
   };
   pushVal(item.colors);
   pushVal(item.color_options);
   pushVal(item.colorOptions);
+  pushVal(item.color_list);
   pushVal(item.colours);
+  pushVal(item.mau_sac);
+  pushVal(item.mau);
   if (Array.isArray(item.variants)) {
     for (const vr of item.variants) {
       if (vr && typeof vr === "object") pushVal(vr.color || vr.color_name || vr.colorName);
@@ -132,7 +135,7 @@ function cleanColorRemainder(rem) {
     .split("-")
     .filter((t) => {
       if (!t) return false;
-      if (/^(thumb|color|mau|anh|hero|front|back|side|series|all|chung|chinh|hang|full|new)$/.test(t)) return false;
+      if (/^(thumb|thumbnail|color|mau|anh|hero|front|back|side|series|all|chung|chinh|hang|full|new|chup|goc|img|image|photo)$/.test(t)) return false;
       if (/^\d+x\d+$/.test(t)) return false;
       if (/^\d+(gb|tb)$/.test(t)) return false;
       if (/^\d{8,}$/.test(t)) return false;
@@ -159,6 +162,11 @@ function pickColorLabel(rem, productColors) {
       const pCanon = detectCanonFromToken(normToken(pc));
       if (pCanon && pCanon === canon) return pc;
     }
+    // Neu ten file chi ghi chung "xanh" va may chi co duy nhat 1 mau chua "xanh"
+    if (/(?:^|-)xanh(?:$|-)/.test(cleaned)) {
+      const blueOrGreen = productColors.filter((pc) => /xanh|bang thanh/i.test(stripAccents(pc)));
+      if (blueOrGreen.length === 1) return blueOrGreen[0];
+    }
     return canon;
   }
   return "";
@@ -182,7 +190,6 @@ function toWebUrl(absPath) {
   return "./" + rel.map((seg) => encodeURIComponent(seg)).join("/");
 }
 
-// 1) Doc data/products.json
 const raw = fs.readFileSync(PRODUCTS_FILE, "utf8").replace(/^\uFEFF/, "");
 const parsed = JSON.parse(raw);
 const list = Array.isArray(parsed)
@@ -195,34 +202,32 @@ if (!list.length) {
 
 const products = [];
 const seenSlugs = new Set();
-const allSlugs = new Set();
 
 for (const item of list) {
   if (!item || typeof item !== "object") continue;
   const name = String(item.name || item.title || item.model || item.product_name || "").trim();
   if (!name) continue;
-  const slug = normToken(String(item.slug || "").trim() || name);
+  const rawSlug = String(item.slug || "").trim() || name;
+  const slug = stripAccents(rawSlug).replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
   if (!slug || seenSlugs.has(slug)) continue;
   seenSlugs.add(slug);
-  allSlugs.add(slug);
 
   const brand = inferBrand(item, name);
   const colors = extractColors(item);
   const bNorm = normToken(brand);
-  const aliases = new Set([slug, normToken(name)]);
-  if (bNorm && slug.startsWith(bNorm + "-")) aliases.add(slug.slice(bNorm.length + 1));
-  const nNorm = normToken(name);
-  if (bNorm && nNorm.startsWith(bNorm + "-")) aliases.add(nNorm.slice(bNorm.length + 1));
+  const aliases = new Set([slug, normToken(rawSlug), normToken(name)]);
+  for (const base of [slug, normToken(name)]) {
+    if (bNorm && base.startsWith(bNorm + "-")) aliases.add(base.slice(bNorm.length + 1));
+    if (/-5g$/.test(base)) aliases.add(base.replace(/-5g$/, ""));
+  }
   products.push({ slug, name, brand, colors, aliases: Array.from(aliases).filter((a) => a.length >= 2) });
 }
 
-// Ho tro alias iphone-air <-> iphone-17-air neu web chi co 1 trong 2 ten
 const hasIpAir = products.find((p) => p.aliases.includes("iphone-air"));
 const hasIp17Air = products.find((p) => p.aliases.includes("iphone-17-air"));
 if (hasIpAir && !hasIp17Air) hasIpAir.aliases.push("iphone-17-air");
 if (hasIp17Air && !hasIpAir) hasIp17Air.aliases.push("iphone-air");
 
-// Sap xep alias dai -> ngan (tranh nham iphone-18-pro-max thanh iphone-18-pro, iphone-17e thanh iphone-17)
 const aliasTable = [];
 for (const p of products) {
   for (const a of p.aliases) {
@@ -233,18 +238,15 @@ aliasTable.sort((a, b) => b.len - a.len);
 
 function findProductByHint(slugHint) {
   const nh = normToken(slugHint);
-  const exact = products.find((p) => p.slug === nh || p.aliases.includes(nh));
-  if (exact) return exact;
-  return null;
+  return products.find((p) => p.slug === nh || p.aliases.includes(nh)) || null;
 }
 
-// 2) Tao template _MANUAL-MAP.json neu chua co (de ban gan tay file khong ghi ten mau)
 fs.mkdirSync(OUT_ROOT, { recursive: true });
 if (!fs.existsSync(MANUAL_MAP_FILE)) {
   fs.writeFileSync(
     MANUAL_MAP_FILE,
     JSON.stringify({
-      "_huong_dan": "Neu co file nao chua tu dong nhan ra mau/may, them theo mau: \"Apple/ten-file.jpg\": { \"slug\": \"iphone-air\", \"color\": \"Vang\" }"
+      "_huong_dan": "Them tay file chua nhan ra: \"Apple/ten-file.jpg\": { \"slug\": \"iphone-air\", \"color\": \"Vàng\" }"
     }, null, 2) + "\n",
     "utf8"
   );
@@ -256,7 +258,6 @@ try {
   manualMap = {};
 }
 
-// 3) Quet toan bo anh trong assets/images/products (ca thu muc phang Apple/ lan thu muc Series)
 const imageFiles = collectImages(OUT_ROOT);
 const bestMatch = new Map();
 const unmatched = [];
@@ -266,7 +267,7 @@ function recordCandidate(slug, color, absPath, score) {
   const size = fs.statSync(absPath).size;
   const prev = bestMatch.get(key);
   if (!prev || score > prev.score || (score === prev.score && size > prev.size)) {
-    bestMatch.set(key, { slug, color, url: toWebUrl(absPath), score, size });
+    bestMatch.set(key, { slug, color, url: toWebUrl(absPath), file: path.relative(OUT_ROOT, absPath).split(path.sep).join("/"), score, size });
   }
 }
 
@@ -278,7 +279,6 @@ for (const absPath of imageFiles) {
 
   if (/(?:^|-)200x200(?:$|-)/.test(baseNorm)) continue;
 
-  // Uu tien 1: Khai bao tay trong _MANUAL-MAP.json
   const mEntry = manualMap[relPosix] || manualMap[fileName];
   if (mEntry && typeof mEntry === "object" && mEntry.slug && mEntry.color) {
     const mp = findProductByHint(mEntry.slug);
@@ -286,16 +286,17 @@ for (const absPath of imageFiles) {
     continue;
   }
 
-  // Uu tien 2: Map co dinh cho 3 anh Apple khong ghi mau trong ten file
   const rawBaseKey = stripAccents(baseRaw).replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
   if (NO_COLOR_OVERRIDES[rawBaseKey]) {
     const ov = NO_COLOR_OVERRIDES[rawBaseKey];
     const op = findProductByHint(ov.slug);
     if (op) {
-      const alignedColor = pickColorLabel(normToken(ov.color), op.colors) || ov.color;
-      recordCandidate(op.slug, alignedColor, absPath, 150);
+      const aligned = pickColorLabel(normToken(ov.color), op.colors) || ov.color;
+      recordCandidate(op.slug, aligned, absPath, 150);
       continue;
     }
+    unmatched.push(`${relPosix} --> override slug "${ov.slug}" khong co trong data/products.json`);
+    continue;
   }
 
   const isFeatureSlide = /-(?:[2-9]|1\d)-\d{8,}/.test(baseNorm);
@@ -313,7 +314,6 @@ for (const absPath of imageFiles) {
     const rem = baseNorm.replace(rx, "-").replace(/-+/g, "-").replace(/^-+|-+$/g, "");
     let color = pickColorLabel(rem, hit.product.colors);
 
-    // Fallback neu ten thu muc cha la ten mau (vd: ...\Đen\01.jpg)
     if (!color) {
       const parentName = path.basename(path.dirname(absPath));
       if (!IGNORE_FOLDER_NAMES.has(normToken(parentName))) {
@@ -325,14 +325,13 @@ for (const absPath of imageFiles) {
       recordCandidate(hit.product.slug, color, absPath, score);
       continue;
     }
-    unmatched.push(`${relPosix}  --> khop may "${hit.product.name}" nhung thieu ten mau`);
+    unmatched.push(`${relPosix} --> khop may "${hit.product.name}" (${hit.product.slug}) nhung thieu/khong ro mau`);
     continue;
   }
 
-  unmatched.push(`${relPosix}  --> chua tim thay may khop trong products.json`);
+  unmatched.push(`${relPosix} --> chua thay may nao khop trong data/products.json`);
 }
 
-// 4) Xuat data/product-colors.json
 const outMap = {};
 for (const m of bestMatch.values()) {
   if (!outMap[m.slug]) outMap[m.slug] = {};
@@ -341,53 +340,41 @@ for (const m of bestMatch.values()) {
 fs.mkdirSync(path.dirname(OUT_JSON), { recursive: true });
 fs.writeFileSync(OUT_JSON, JSON.stringify(outMap, null, 2) + "\n", "utf8");
 
-// 5) Xuat bang doi chieu rieng cho hang Apple (mau nao da co / mau nao con thieu)
+// Bao cao chi tiet rieng cho iPhone / Apple
+const appleProducts = products.filter((x) => /apple/i.test(x.brand) || /iphone/i.test(x.name));
 const appleRows = [
-  ["Ten may Apple", "Slug", "Mau sac tren web", "Trang thai", "File anh dang dung"].map(csvEsc).join(",")
+  ["Ten may Apple", "Slug", "Mau tren web (products.json)", "Trang thai anh", "File anh"].map(csvEsc).join(",")
 ];
-for (const p of products.filter((x) => /apple/i.test(x.brand))) {
-  const matchedColors = outMap[p.slug] || {};
-  const matchedKeys = Object.keys(matchedColors);
-  const allColors = new Set([...p.colors, ...matchedKeys]);
-  if (!allColors.size) {
-    appleRows.push([p.name, p.slug, "(chua khai bao)", "Chua co anh", `${p.slug}-den.jpg`].map(csvEsc).join(","));
-    continue;
-  }
-  for (const c of allColors) {
+
+console.log(`\n=== BAO CAO MAU SAC IPHONE (${appleProducts.length} may trong products.json) ===`);
+for (const p of appleProducts) {
+  const matched = outMap[p.slug] || {};
+  const matchedKeys = Object.keys(matched);
+  const missingColors = [];
+  for (const c of p.colors) {
     const cCanon = detectCanonFromToken(normToken(c));
-    const hitKey = matchedKeys.find((k) => normToken(k) === normToken(c) || (cCanon && detectCanonFromToken(normToken(k)) === cCanon));
-    appleRows.push([
-      p.name,
-      p.slug,
-      c,
-      hitKey ? "DA CO" : "CHUA CO",
-      hitKey ? matchedColors[hitKey] : `(goi y: ${p.slug}-${normToken(c)}.jpg)`
-    ].map(csvEsc).join(","));
+    const hasHit = matchedKeys.some((k) => normToken(k) === normToken(c) || (cCanon && detectCanonFromToken(normToken(k)) === cCanon));
+    if (!hasHit) missingColors.push(c);
+    appleRows.push([p.name, p.slug, c, hasHit ? "DA CO" : "THIEU ANH", hasHit ? "ok" : `${p.slug}-${normToken(c)}.jpg`].map(csvEsc).join(","));
+  }
+  if (!p.colors.length) {
+    appleRows.push([p.name, p.slug, "(chua khai bao colors)", matchedKeys.length ? "CO ANH" : "CHUA CO", matchedKeys.join(" | ")].map(csvEsc).join(","));
+  }
+  if (matchedKeys.length || p.colors.length) {
+    console.log(`- ${p.name} [${p.slug}]`);
+    console.log(`    Web khai bao (${p.colors.length}): ${p.colors.join(", ") || "(trong!)"}`);
+    console.log(`    Anh da khop  (${matchedKeys.length}): ${matchedKeys.join(", ") || "(chua co)"}`);
+    if (missingColors.length) console.log(`    Thieu anh    (${missingColors.length}): ${missingColors.join(", ")}`);
   }
 }
+
 fs.writeFileSync(APPLE_REPORT_CSV, "\uFEFF" + appleRows.join("\r\n") + "\r\n", "utf8");
 
-const guide = [
-  "HUONG DAN THEM ANH MAU SAC THU CONG (WEB-TT)",
-  "===========================================",
-  "1. Mo D:\\WEB-TT\\assets\\images\\products\\Apple\\ (hoac thu muc hang khac: Samsung, Google...)",
-  "2. Chep anh vao va dat ten theo dang: <ten-may>-<mau>.jpg (.webp/.png/.avif)",
-  "   Vi du: iphone-18-pro-den.jpg, iphone-18-pro-max-bac.jpg, iphone-16-hong.jpg",
-  "3. Neu file khong co ten mau hoac chua khop, mo file _MANUAL-MAP.json va khai bao tay:",
-  '   "Apple/ten-file.jpg": { "slug": "iphone-air", "color": "Vàng" }',
-  "4. Xem danh sach may Apple nao da co / thieu mau tai: _DANH-SACH-APPLE-CAN-THEM.csv",
-  "5. Sau khi them anh xong, chay lenh cap nhat va deploy:",
-  '   cd D:\\WEB-TT; node scripts/sync-colors.mjs; git add -A; git commit -m "chore(colors): add colors"; git push origin main; npx vercel --prod --yes'
-].join("\r\n") + "\r\n";
-fs.writeFileSync(GUIDE_FILE, guide, "utf8");
-
-const matchedModels = Object.keys(outMap).sort();
-console.log(`\n[OK] Da quet ${imageFiles.length} anh -> gan dung ${matchedModels.length} thiet bi trong data/product-colors.json:`);
-for (const slug of matchedModels) {
-  console.log(`  - ${slug}: [${Object.keys(outMap[slug]).join(", ")}]`);
-}
 if (unmatched.length) {
-  console.log(`\n[LUU Y] ${unmatched.length} file chua tu dong khop (hay xem hoac them vao _MANUAL-MAP.json):`);
+  console.log(`\n=== FILE CHUA KHOP TU DONG (${unmatched.length} file) ===`);
   for (const u of unmatched) console.log(`  ? ${u}`);
+} else {
+  console.log("\n[OK] 100% file anh trong thu muc da khop dung may & mau!");
 }
-console.log(`\n[OK] Bao cao mau Apple: ${APPLE_REPORT_CSV}`);
+console.log(`\n[OK] Da cap nhat data/product-colors.json (${Object.keys(outMap).length} may co anh).`);
+console.log(`[OK] Bang chi tiet: ${APPLE_REPORT_CSV}`);

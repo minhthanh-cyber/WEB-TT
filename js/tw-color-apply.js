@@ -6,9 +6,9 @@
   var CANON_LIST = [
     { canon: "titan sa mac", rx: /titan[\s\-_]*sa[\s\-_]*mac|desert[\s\-_]*titanium|\bsa[\s\-_]*mac\b|desert/i },
     { canon: "titan tu nhien", rx: /titan[\s\-_]*tu[\s\-_]*nhien|natural[\s\-_]*titanium|\btu[\s\-_]*nhien\b/i },
-    { canon: "bang thanh", rx: /bang[\s\-_]*thanh|glacier|ice[\s\-_]*blue|xanh[\s\-_]*bang|mist[\s\-_]*blue|sky[\s\-_]*blue|xanh[\s\-_]*troi/i },
-    { canon: "xanh la", rx: /xanh[\s\-_]*la|xanh[\s\-_]*reu|xanh[\s\-_]*ngoc|green|wintergreen|mint|sage|emerald|jade|teal|hazel/i },
-    { canon: "xanh duong", rx: /xanh[\s\-_]*duong|xanh[\s\-_]*bien|xanh[\s\-_]*dam|deep[\s\-_]*blue|blue|navy|ultramarine|cobalt|pacific|\bxanh\b/i },
+    { canon: "bang thanh", rx: /bang[\s\-_]*thanh|glacier|ice[\s\-_]*blue|xanh[\s\-_]*bang|mist[\s\-_]*blue|sky[\s\-_]*blue|xanh[\s\-_]*troi|xanh[\s\-_]*nhat/i },
+    { canon: "xanh la", rx: /xanh[\s\-_]*mong[\s\-_]*ket|mong[\s\-_]*ket|xanh[\s\-_]*la|xanh[\s\-_]*reu|xanh[\s\-_]*ngoc|green|wintergreen|mint|sage|emerald|jade|teal|hazel/i },
+    { canon: "xanh duong", rx: /xanh[\s\-_]*luu[\s\-_]*ly|luu[\s\-_]*ly|xanh[\s\-_]*duong|xanh[\s\-_]*bien|xanh[\s\-_]*dam|deep[\s\-_]*blue|blue|navy|ultramarine|cobalt|pacific|\bxanh\b/i },
     { canon: "do", rx: /\bdo\b|red|burgundy|wine|ruou|crimson|maroon/i },
     { canon: "den", rx: /\bden\b|black|obsidian|midnight|graphite|space[\s\-_]*black/i },
     { canon: "bac", rx: /\bbac\b|silver|sliver|moonstone|chrome|platinum/i },
@@ -21,8 +21,6 @@
   ];
 
   var SAFE_FALLBACKS = {
-    "bang thanh": ["xanh duong"],
-    "xanh duong": ["bang thanh"],
     "titan sa mac": ["vang"],
     "vang": ["titan sa mac"],
     "titan tu nhien": ["bac", "xam"]
@@ -59,6 +57,13 @@
     return "";
   }
 
+  function parseRgbString(str) {
+    var m = String(str || "").match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)(?:\s*,\s*([\d.]+))?\s*\)/i);
+    if (!m) return null;
+    if (m[4] !== undefined && parseFloat(m[4]) < 0.25) return null;
+    return [parseInt(m[1], 10), parseInt(m[2], 10), parseInt(m[3], 10)];
+  }
+
   function classifyBtnRgb(btn) {
     if (!btn || !window.getComputedStyle) return "";
     var nodes = [btn];
@@ -66,11 +71,10 @@
     if (inner) nodes.push(inner);
     if (btn.firstElementChild && btn.firstElementChild !== inner) nodes.push(btn.firstElementChild);
     for (var i = 0; i < nodes.length; i++) {
-      var bg = window.getComputedStyle(nodes[i]).backgroundColor || "";
-      var m = bg.match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)(?:\s*,\s*([\d.]+))?\s*\)/i);
-      if (!m) continue;
-      if (m[4] !== undefined && parseFloat(m[4]) < 0.25) continue;
-      var r = parseInt(m[1], 10), g = parseInt(m[2], 10), b = parseInt(m[3], 10);
+      var st = window.getComputedStyle(nodes[i]);
+      var rgb = parseRgbString(st.backgroundColor) || parseRgbString(st.backgroundImage);
+      if (!rgb) continue;
+      var r = rgb[0], g = rgb[1], b = rgb[2];
       var max = Math.max(r, g, b), min = Math.min(r, g, b);
       var lum = 0.299 * r + 0.587 * g + 0.114 * b;
       var sat = max === 0 ? 0 : (max - min) / max;
@@ -115,7 +119,7 @@
     }
     if (typeof window.fetch !== "function") { finish({}); return; }
     var meta = document.querySelector('meta[name="tw-build"]');
-    var ver = meta && meta.content ? "?v=" + encodeURIComponent(meta.content) : "";
+    var ver = meta && meta.content ? "?v=" + encodeURIComponent(meta.content) : "?t=" + Date.now();
     window.fetch("./data/product-colors.json" + ver, { cache: "no-cache" })
       .then(function (r) { return r && r.ok ? r.json() : {}; })
       .then(finish)
@@ -164,7 +168,7 @@
     }
 
     if (fallbackBtn) {
-      var bt = fallbackBtn.getAttribute("aria-label") || fallbackBtn.getAttribute("title") || fallbackBtn.textContent || "";
+      var bt = fallbackBtn.getAttribute("data-color") || fallbackBtn.getAttribute("aria-label") || fallbackBtn.getAttribute("title") || fallbackBtn.textContent || "";
       var bc = canonColor(bt) || classifyBtnRgb(fallbackBtn);
       var bHit = matchKeyByCanon(entry, bc);
       if (bHit) return bHit;
@@ -190,7 +194,7 @@
       var n = els[i];
       if (isExcluded(n)) continue;
       var txt = (n.textContent || "").replace(/\s+/g, " ").trim();
-      if (!txt || txt.length > 64) continue;
+      if (!txt || txt.length > 72) continue;
       if (!/^mau(?:\s+sac)?\s*[:\-]/i.test(stripKeepColon(txt))) continue;
       if (!lbl || lbl.contains(n)) lbl = n;
     }
@@ -201,7 +205,7 @@
     if (!activeName && lbl.parentElement) {
       var pFull = (lbl.parentElement.textContent || "").replace(/\s+/g, " ").trim();
       var pName = extractAfterSep(pFull);
-      if (pFull.length <= 64 && pName) {
+      if (pFull.length <= 72 && pName) {
         lbl = lbl.parentElement;
         activeName = pName;
       }
@@ -217,7 +221,7 @@
       var cand = cands[c];
       if (!cand || isExcluded(cand)) continue;
       var btns = cand.querySelectorAll("button, [role='button'], [role='radio']");
-      if (btns.length >= 2 && btns.length <= 16) { wrap = cand; break; }
+      if (btns.length >= 1 && btns.length <= 16) { wrap = cand; break; }
     }
     if (!wrap) {
       for (var c2 = 0; c2 < cands.length; c2++) {
@@ -237,7 +241,7 @@
     var imgs = root.querySelectorAll("img");
     var tokens = slugify(slug).split("-").filter(function (t) { return t.length >= 2; });
     var vw = window.innerWidth || 1280;
-    var vh = window.innerHeight || 800;
+    var scrollY = window.scrollY || window.pageYOffset || 0;
     var best = null, bestScore = -1;
 
     for (var i = 0; i < imgs.length; i++) {
@@ -245,7 +249,8 @@
       if (isExcluded(img)) continue;
       if (img.classList && img.classList.contains("tw-dc-pill-logo-img")) continue;
       var r = img.getBoundingClientRect();
-      if (!r || r.width < 120 || r.height < 90 || r.top > Math.max(vh, 920)) continue;
+      var topAbs = r.top + scrollY;
+      if (!r || r.width < 110 || r.height < 90 || topAbs > 1400) continue;
       var st = window.getComputedStyle ? window.getComputedStyle(img) : null;
       if (st && (st.display === "none" || st.visibility === "hidden" || st.opacity === "0")) continue;
 
@@ -262,9 +267,34 @@
     return best;
   }
 
+  function restorePictureSources(img) {
+    var pic = img && img.closest ? img.closest("picture") : null;
+    if (!pic) return;
+    var sources = pic.querySelectorAll("source");
+    for (var s = 0; s < sources.length; s++) {
+      if (sources[s].dataset.twOrigSrcset) {
+        sources[s].setAttribute("srcset", sources[s].dataset.twOrigSrcset);
+        delete sources[s].dataset.twOrigSrcset;
+      }
+    }
+  }
+
+  function stripPictureSources(img) {
+    var pic = img && img.closest ? img.closest("picture") : null;
+    if (!pic) return;
+    var sources = pic.querySelectorAll("source");
+    for (var s = 0; s < sources.length; s++) {
+      if (!sources[s].dataset.twOrigSrcset && sources[s].getAttribute("srcset")) {
+        sources[s].dataset.twOrigSrcset = sources[s].getAttribute("srcset");
+      }
+      sources[s].removeAttribute("srcset");
+    }
+  }
+
   function restoreHero(img) {
     if (!img) return;
     try {
+      restorePictureSources(img);
       if (lastApplied && (img.getAttribute("src") || "") === lastApplied && img.dataset.twOrigSrc) {
         img.setAttribute("src", img.dataset.twOrigSrc);
         if (img.dataset.twOrigSrcset) img.setAttribute("srcset", img.dataset.twOrigSrcset);
@@ -298,6 +328,7 @@
       var ss = hero.getAttribute("srcset");
       if (ss) hero.dataset.twOrigSrcset = ss;
     }
+    stripPictureSources(hero);
     hero.removeAttribute("srcset");
     hero.style.objectFit = "contain";
     if ((hero.getAttribute("src") || "") !== url) {
@@ -313,10 +344,10 @@
     var tries = 0;
     waitTimer = setInterval(function () {
       tries++;
-      if (applyNow(null) || tries >= 18) {
+      if (applyNow(null) || tries >= 20) {
         clearInterval(waitTimer);
         waitTimer = 0;
-        if (tries < 18) setTimeout(function () { applyNow(null); }, 450);
+        if (tries < 20) setTimeout(function () { applyNow(null); }, 450);
       }
     }, 180);
   }
@@ -345,16 +376,31 @@
     if (!activeSlug || !ev.target) return;
     var ui = findColorUI();
     if (!ui || !ui.swatchWrap || !ui.swatchWrap.contains(ev.target)) return;
-    var btn = ev.target.closest ? ev.target.closest("button, [role='button'], [role='radio']") : null;
-    setTimeout(function () { applyNow(btn); }, 35);
-    setTimeout(function () { applyNow(btn); }, 160);
-    setTimeout(function () { applyNow(btn); }, 380);
+    var btn = ev.target.closest ? ev.target.closest("button, [role='button'], [role='radio']") : ev.target;
+    setTimeout(function () { applyNow(btn); }, 30);
+    setTimeout(function () { applyNow(btn); }, 140);
+    setTimeout(function () { applyNow(btn); }, 320);
+    setTimeout(function () { applyNow(btn); }, 700);
   }
+
+  window.__TW_COLOR_DEBUG__ = function () {
+    var slug = getDetailSlug();
+    return {
+      slug: slug,
+      dbLoaded: colorDb !== null,
+      dbCount: colorDb ? Object.keys(colorDb).length : 0,
+      entry: getEntryForSlug(slug),
+      ui: findColorUI(),
+      hero: findHeroImg(slug),
+      lastApplied: lastApplied
+    };
+  };
 
   function boot() {
     onRouteChange();
     window.addEventListener("hashchange", onRouteChange);
-    document.addEventListener("click", onDocClick);
+    // Capture phase de khong bi host stopPropagation chan click
+    document.addEventListener("click", onDocClick, true);
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
