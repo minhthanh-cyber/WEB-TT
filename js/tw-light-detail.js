@@ -7,18 +7,34 @@
   var LB_ID = "tw-ld-lightbox";
   var ZOOM_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/><path d="M11 8v6M8 11h6"/></svg>';
 
+  var COLOR_MATCHERS = [
+    { canon: "Băng thanh", rx: /bang[\s\-_]*thanh|glacier|ice[\s\-_]*blue|xanh[\s\-_]*bang/i },
+    { canon: "Xanh lá", rx: /xanh[\s\-_]*la|green|mint|sage|teal/i },
+    { canon: "Xanh dương", rx: /xanh[\s\-_]*duong|\bxanh\b|blue|navy|sierra/i },
+    { canon: "Đỏ", rx: /\bdo\b|red|burgundy|wine|ruou|man/i },
+    { canon: "Đen", rx: /\bden\b|black|obsidian|midnight|graphite/i },
+    { canon: "Bạc", rx: /\bbac\b|silver|natural|tu[\s\-_]*nhien/i },
+    { canon: "Trắng", rx: /\btrang\b|white|starlight|kem|cream/i },
+    { canon: "Vàng", rx: /\bvang\b|gold|desert|sa[\s\-_]*mac/i },
+    { canon: "Cam", rx: /\bcam\b|orange|coral/i },
+    { canon: "Tím", rx: /\btim\b|purple|violet|lavender/i },
+    { canon: "Hồng", rx: /\bhong\b|pink|rose/i },
+    { canon: "Xám", rx: /\bxam\b|gray|grey/i }
+  ];
+
   var state = {
     manifest: null,
     loadingManifest: false,
     manifestCbs: [],
     slug: "",
-    entry: null,
     images: [],
     colors: [],
     activeIdx: 0,
     activeColorIdx: 0,
     heroImg: null,
     lastAppliedUrl: "",
+    hasNativeColorUI: false,
+    manualSlide: false,
     observer: null,
     timer: 0,
     lbEl: null,
@@ -61,6 +77,62 @@
     var m = base.match(/^#(?:dien-thoai|di-dong)\/([^\/?#]+)\/?$/i);
     if (!m) return "";
     try { return decodeURIComponent(m[1]).trim(); } catch (e) { return m[1].trim(); }
+  }
+
+  function detectColorCanon(text) {
+    var s = stripAccents(text);
+    if (!s) return "";
+    for (var i = 0; i < COLOR_MATCHERS.length; i++) {
+      if (COLOR_MATCHERS[i].rx.test(s)) return COLOR_MATCHERS[i].canon;
+    }
+    return "";
+  }
+
+  function classifyRgbColor(btn) {
+    if (!btn) return "";
+    var targets = [btn];
+    if (btn.firstElementChild) targets.push(btn.firstElementChild);
+    for (var i = 0; i < targets.length; i++) {
+      var bg = "";
+      try { bg = window.getComputedStyle(targets[i]).backgroundColor || ""; } catch (e) {}
+      var m = bg.match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)(?:\s*,\s*([\d.]+))?\s*\)/i);
+      if (!m) continue;
+      var a = m[4] !== undefined ? parseFloat(m[4]) : 1;
+      if (a < 0.25) continue;
+      var r = parseInt(m[1], 10), g = parseInt(m[2], 10), b = parseInt(m[3], 10);
+      var max = Math.max(r, g, b), min = Math.min(r, g, b);
+      var lum = 0.299 * r + 0.587 * g + 0.114 * b;
+      var sat = max === 0 ? 0 : (max - min) / max;
+      if (lum < 60 && sat < 0.45) return "Đen";
+      if (r > 90 && r > g * 1.4 && r > b * 1.25) return "Đỏ";
+      if (b > 110 && b > r * 1.08 && b >= g * 0.92) return "Băng thanh";
+      if (g > 110 && g > r * 1.12 && g > b * 1.05) return "Xanh lá";
+      if (lum >= 165 && sat < 0.2) return "Bạc";
+      if (lum >= 225) return "Trắng";
+      if (r > 150 && g > 120 && b < 110) return "Vàng";
+    }
+    return "";
+  }
+
+  function findColorEntryByName(name) {
+    if (!name || !state.colors.length) return -1;
+    var normTarget = stripAccents(name);
+    var canonTarget = detectColorCanon(name);
+    for (var i = 0; i < state.colors.length; i++) {
+      var cn = stripAccents(state.colors[i].name);
+      if (cn === normTarget) return i;
+    }
+    if (canonTarget) {
+      for (var j = 0; j < state.colors.length; j++) {
+        if (detectColorCanon(state.colors[j].name) === canonTarget) return j;
+      }
+      if (canonTarget === "Bạc") {
+        for (var k = 0; k < state.colors.length; k++) {
+          if (detectColorCanon(state.colors[k].name) === "Trắng") return k;
+        }
+      }
+    }
+    return -1;
   }
 
   function loadManifest(cb) {
@@ -106,6 +178,43 @@
     );
   }
 
+  function findNativeColorUI() {
+    var root = document.querySelector("main") || document.body;
+    var els = root.querySelectorAll("div, p, span, label, h3, h4");
+    var labelEl = null;
+    for (var i = 0; i < els.length; i++) {
+      var node = els[i];
+      if (isExcludedNode(node)) continue;
+      var txt = (node.textContent || "").replace(/\s+/g, " ").trim();
+      if (!txt || txt.length > 52) continue;
+      var norm = stripAccents(txt);
+      if (!/^mau(?:\s+sac)?\s*[:\-]/.test(norm)) continue;
+      if (!labelEl || labelEl.contains(node)) {
+        labelEl = node;
+      }
+    }
+    if (!labelEl) return null;
+
+    var fullText = (labelEl.textContent || "").replace(/\s+/g, " ").trim();
+    var activeName = "";
+    var colonIdx = fullText.indexOf(":");
+    if (colonIdx !== -1) activeName = fullText.slice(colonIdx + 1).trim();
+
+    var swatchWrap = null;
+    var cands = [labelEl.nextElementSibling];
+    if (labelEl.parentElement) cands.push(labelEl.parentElement.nextElementSibling);
+    for (var c = 0; c < cands.length; c++) {
+      var cand = cands[c];
+      if (!cand || isExcludedNode(cand)) continue;
+      var btns = cand.querySelectorAll("button, [role='button'], [role='radio']");
+      if (btns.length >= 2 && btns.length <= 16) {
+        swatchWrap = cand;
+        break;
+      }
+    }
+    return { labelEl: labelEl, activeName: activeName, swatchWrap: swatchWrap };
+  }
+
   function findHeroImage(slug) {
     var root = document.querySelector("main") || document.body;
     var imgs = root.querySelectorAll("img");
@@ -121,14 +230,14 @@
       if (isExcludedNode(img)) continue;
       if (img.classList && img.classList.contains("tw-dc-pill-logo-img")) continue;
       var rect = img.getBoundingClientRect();
-      if (!rect || rect.width < 130 || rect.height < 110) continue;
+      if (!rect || rect.width < 120 || rect.height < 90) continue;
       if (rect.top > Math.max(vh, 920)) continue;
 
       var style = window.getComputedStyle ? window.getComputedStyle(img) : null;
       if (style && (style.display === "none" || style.visibility === "hidden" || style.opacity === "0")) continue;
 
       var score = Math.min(rect.width * rect.height, 260000) / 1000;
-      if (vw >= 900 && rect.left < vw * 0.55) score += 200;
+      if (vw >= 900 && rect.left < vw * 0.55) score += 220;
 
       var metaText = stripAccents((img.getAttribute("alt") || "") + " " + (img.getAttribute("src") || ""));
       var hits = 0;
@@ -147,7 +256,6 @@
 
   function findInsertAnchor(heroImg) {
     if (!heroImg) return null;
-    var heroRect = heroImg.getBoundingClientRect();
     var cur = heroImg;
     while (cur && cur.parentElement) {
       var parent = cur.parentElement;
@@ -155,7 +263,7 @@
       if (tag === "MAIN" || tag === "BODY" || tag === "HTML") break;
       if (parent.querySelector("h1, table, [role='tablist']")) break;
       var pr = parent.getBoundingClientRect();
-      if (!pr || pr.width > Math.max(heroRect.width + 180, 620) || pr.height > 660) break;
+      if (!pr || pr.width > 680 || pr.height > 660) break;
       cur = parent;
     }
     return cur;
@@ -197,11 +305,12 @@
       }
       state.heroImg.removeAttribute("srcset");
       state.heroImg.classList.add("tw-ld-preview-img");
-      state.heroImg.src = chosen;
+      if ((state.heroImg.getAttribute("src") || "") !== chosen) {
+        state.heroImg.src = chosen;
+      }
       state.lastAppliedUrl = chosen;
     }
 
-    // Dong bo trang thai active tren thumbnail
     var addon = document.getElementById(ADDON_ID);
     if (addon) {
       var ths = addon.querySelectorAll(".tw-ld-thumb");
@@ -214,7 +323,6 @@
         try { activeEl.scrollIntoView({ behavior: "smooth", inline: "nearest", block: "nearest" }); } catch (e) {}
       }
 
-      // Dong bo mau neu trung anh mau
       if (state.colors.length) {
         var matchedColor = -1;
         for (var c = 0; c < state.colors.length; c++) {
@@ -239,15 +347,39 @@
     }
   }
 
+  function syncFromNativeColor(fallbackBtn) {
+    if (!state.slug || !state.colors.length) return;
+    if (!state.heroImg || !document.body.contains(state.heroImg)) {
+      state.heroImg = findHeroImage(state.slug);
+    }
+    var ui = findNativeColorUI();
+    var colorName = ui && ui.activeName ? ui.activeName : "";
+
+    if (!colorName && fallbackBtn) {
+      colorName = fallbackBtn.getAttribute("aria-label") || fallbackBtn.getAttribute("title") || fallbackBtn.textContent || "";
+      if (!colorName) colorName = classifyRgbColor(fallbackBtn);
+    }
+    var cIdx = findColorEntryByName(colorName);
+    if (cIdx === -1 && fallbackBtn) {
+      var rgbName = classifyRgbColor(fallbackBtn);
+      cIdx = findColorEntryByName(rgbName);
+    }
+    if (cIdx === -1) return;
+
+    var col = state.colors[cIdx];
+    if (!col || !col.image) return;
+    state.activeColorIdx = cIdx;
+    var imgIdx = state.images.indexOf(col.image);
+    if (imgIdx !== -1) applyImageIndex(imgIdx, true);
+  }
+
   function ensureLightbox() {
     if (state.lbEl) return;
     var lb = el("div");
     lb.id = LB_ID;
     lb.setAttribute("role", "dialog");
     lb.setAttribute("aria-modal", "true");
-    lb.addEventListener("click", function (ev) {
-      if (ev.target === lb) closeLightbox();
-    });
+    lb.addEventListener("click", function (ev) { if (ev.target === lb) closeLightbox(); });
 
     var frame = el("div", "tw-ld-lb-frame");
     var img = el("img", "tw-ld-lb-img");
@@ -268,13 +400,13 @@
     var prev = el("button", "tw-ld-lb-nav is-prev", "‹");
     prev.type = "button";
     prev.setAttribute("aria-label", "Ảnh trước");
-    prev.addEventListener("click", function () { applyImageIndex(state.activeIdx - 1, true); });
+    prev.addEventListener("click", function () { state.manualSlide = true; applyImageIndex(state.activeIdx - 1, true); });
     lb.appendChild(prev);
 
     var next = el("button", "tw-ld-lb-nav is-next", "›");
     next.type = "button";
     next.setAttribute("aria-label", "Ảnh tiếp theo");
-    next.addEventListener("click", function () { applyImageIndex(state.activeIdx + 1, true); });
+    next.addEventListener("click", function () { state.manualSlide = true; applyImageIndex(state.activeIdx + 1, true); });
     lb.appendChild(next);
 
     document.body.appendChild(lb);
@@ -305,7 +437,6 @@
     box.id = ADDON_ID;
     box.setAttribute("data-slug", state.slug);
 
-    // Header: Tieu de + Nhan vang so luong anh + Nut phong to
     var head = el("div", "tw-ld-head");
     var left = el("div", "tw-ld-head-left");
     left.appendChild(el("span", "tw-ld-label", "Hình ảnh chi tiết"));
@@ -319,7 +450,6 @@
     head.appendChild(zBtn);
     box.appendChild(head);
 
-    // Dai thumbnail ngang
     var tWrap = el("div", "tw-ld-thumbs-wrap");
     var thumbs = el("div", "tw-ld-thumbs");
     for (var i = 0; i < state.images.length; i++) {
@@ -333,7 +463,10 @@
         tim.loading = "lazy";
         tim.onerror = function () { btn.style.display = "none"; };
         btn.appendChild(tim);
-        btn.addEventListener("click", function () { applyImageIndex(idx, true); });
+        btn.addEventListener("click", function () {
+          state.manualSlide = true;
+          applyImageIndex(idx, true);
+        });
         thumbs.appendChild(btn);
       })(i, state.images[i]);
     }
@@ -354,8 +487,8 @@
     }
     box.appendChild(tWrap);
 
-    // Chon mau sac (nen trang, vien xam, cham mau ro net, active vien do)
-    if (state.colors.length) {
+    // Chi hien thi hang chon mau du phong khi trang goc KHONG co san Muc "Mau sac:"
+    if (state.colors.length && !state.hasNativeColorUI) {
       var cBox = el("div", "tw-ld-colors-box");
       var cLbl = el("p", "tw-ld-colors-label");
       cLbl.appendChild(document.createTextNode("Màu sắc: "));
@@ -374,14 +507,8 @@
           cb.appendChild(dot);
           cb.appendChild(el("span", "", col.name));
           cb.addEventListener("click", function () {
+            state.manualSlide = false;
             state.activeColorIdx = ci;
-            var all = cRow.querySelectorAll(".tw-ld-color-btn");
-            for (var x = 0; x < all.length; x++) {
-              if (x === ci) all[x].classList.add("is-active");
-              else all[x].classList.remove("is-active");
-            }
-            var lblStrong = cBox.querySelector("strong");
-            if (lblStrong) lblStrong.textContent = col.name;
             if (col.image) {
               var idx = state.images.indexOf(col.image);
               if (idx !== -1) applyImageIndex(idx, true);
@@ -401,40 +528,46 @@
     var slug = getDetailSlug();
     if (!slug || slug !== state.slug || !state.images.length) return;
 
-    var existing = document.getElementById(ADDON_ID);
-    if (existing && existing.getAttribute("data-slug") === slug && state.heroImg && document.body.contains(state.heroImg)) {
-      return;
-    }
-
     var hero = findHeroImage(slug);
     if (!hero) return;
-
-    var anchor = findInsertAnchor(hero);
-    if (!anchor || !anchor.parentNode) return;
-
-    // Neu container cha la flex-row hoac grid (nhieu cot), chen ben trong anchor hoac bo qua de tranh vo bo cuc
-    var pStyle = window.getComputedStyle ? window.getComputedStyle(anchor.parentNode) : null;
-    if (pStyle && (pStyle.display === "grid" || (pStyle.display === "flex" && pStyle.flexDirection.indexOf("row") === 0))) {
-      return;
-    }
-
     state.heroImg = hero;
 
-    // Khop san o thumbnail voi anh dang hien tren web (neu trung ten file)
-    var curName = ((hero.getAttribute("src") || "").split("/").pop() || "").split("?")[0].toLowerCase();
-    if (curName) {
-      for (var i = 0; i < state.images.length; i++) {
-        var tn = ((state.images[i] || "").split("/").pop() || "").toLowerCase();
-        if (tn && tn === curName) {
-          state.activeIdx = i;
-          break;
+    var nativeUI = findNativeColorUI();
+    state.hasNativeColorUI = !!(nativeUI && nativeUI.swatchWrap);
+
+    var existing = document.getElementById(ADDON_ID);
+    var needMount = !existing || existing.getAttribute("data-slug") !== slug ||
+      (existing.getAttribute("data-has-native") !== (state.hasNativeColorUI ? "1" : "0"));
+
+    if (needMount) {
+      var anchor = findInsertAnchor(hero);
+      if (anchor && anchor.parentNode) {
+        var ps = window.getComputedStyle ? window.getComputedStyle(anchor.parentNode) : null;
+        if (!ps || (ps.display !== "grid" && !(ps.display === "flex" && ps.flexDirection.indexOf("row") === 0))) {
+          removeAddon();
+          var addon = buildAddon();
+          addon.setAttribute("data-has-native", state.hasNativeColorUI ? "1" : "0");
+          anchor.parentNode.insertBefore(addon, anchor.nextSibling);
         }
       }
     }
 
-    removeAddon();
-    var addon = buildAddon();
-    anchor.parentNode.insertBefore(addon, anchor.nextSibling);
+    // Tu dong dong bo anh theo mau goc dang duoc chon (vd: "Mau sac: Den") khi khong xem slide thu cong
+    if (state.hasNativeColorUI && !state.manualSlide) {
+      syncFromNativeColor(null);
+    }
+  }
+
+  function onGlobalClick(ev) {
+    if (!state.slug || !state.colors.length) return;
+    var btn = ev.target && ev.target.closest ? ev.target.closest("button, [role='button'], [role='radio']") : null;
+    if (!btn || isExcludedNode(btn)) return;
+    var ui = findNativeColorUI();
+    if (!ui || !ui.swatchWrap || !ui.swatchWrap.contains(btn)) return;
+
+    state.manualSlide = false;
+    setTimeout(function () { syncFromNativeColor(btn); }, 35);
+    setTimeout(function () { syncFromNativeColor(btn); }, 140);
   }
 
   function scheduleMount() {
@@ -464,7 +597,7 @@
         return;
       }
     });
-    state.observer.observe(target, { childList: true, subtree: true });
+    state.observer.observe(target, { childList: true, subtree: true, characterData: true });
   }
 
   function syncRoute() {
@@ -478,9 +611,9 @@
       removeAddon();
       restoreHeroImgIfOurs();
       state.slug = "";
-      state.entry = null;
       state.images = [];
       state.colors = [];
+      state.manualSlide = false;
       return;
     }
 
@@ -491,9 +624,10 @@
       state.slug = slug;
       state.activeIdx = 0;
       state.activeColorIdx = 0;
-      state.entry = null;
       state.images = [];
       state.colors = [];
+      state.manualSlide = false;
+      state.hasNativeColorUI = false;
     }
 
     loadManifest(function (manifest) {
@@ -504,26 +638,27 @@
         removeAddon();
         return;
       }
-      state.entry = entry;
       state.images = entry.images.map(safeUrl).filter(Boolean);
       state.colors = (entry.colors || []).map(function (c) {
         return { name: c.name, hex: c.hex, image: safeUrl(c.image) };
       });
       startObserver();
       tryMount();
-      setTimeout(tryMount, 220);
-      setTimeout(tryMount, 650);
+      setTimeout(tryMount, 180);
+      setTimeout(tryMount, 500);
+      setTimeout(tryMount, 950);
     });
   }
 
   function boot() {
     syncRoute();
     window.addEventListener("hashchange", syncRoute);
+    document.addEventListener("click", onGlobalClick);
     document.addEventListener("keydown", function (ev) {
       if (!state.lbEl || !state.lbEl.classList.contains("is-open")) return;
       if (ev.key === "Escape") closeLightbox();
-      else if (ev.key === "ArrowLeft") applyImageIndex(state.activeIdx - 1, true);
-      else if (ev.key === "ArrowRight") applyImageIndex(state.activeIdx + 1, true);
+      else if (ev.key === "ArrowLeft") { state.manualSlide = true; applyImageIndex(state.activeIdx - 1, true); }
+      else if (ev.key === "ArrowRight") { state.manualSlide = true; applyImageIndex(state.activeIdx + 1, true); }
     });
   }
 

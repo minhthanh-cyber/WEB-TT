@@ -25,7 +25,7 @@ const COLOR_RULES = [
   { rx: /(?:^|[-_])(cam|orange)(?:[-_.]|$)/i, name: "Cam", hex: "#e86a2c" }
 ];
 
-const COLOR_SORT_ORDER = ["Đen", "Đỏ", "Bạc", "Băng thanh", "Trắng", "Vàng", "Xanh dương", "Xanh lá", "Tím", "Hồng", "Cam"];
+const COLOR_ORDER = ["Đỏ", "Băng thanh", "Bạc", "Đen", "Trắng", "Vàng", "Xanh dương", "Xanh lá", "Tím", "Hồng", "Cam"];
 
 function detectColor(base) {
   for (const c of COLOR_RULES) {
@@ -49,36 +49,32 @@ function getFeatureSlot(base) {
   return m ? Number(m[1]) : 99;
 }
 
-function isSharedSeriesFolder(folderName) {
-  return /(?:^|[-_])(series|chung|shared|and|pro-max)(?:[-_]|$)/i.test(folderName) && /iphone-18-pro/i.test(folderName);
+function isSharedIp18Folder(name) {
+  return /iphone-18-pro/i.test(name) && /(?:series|chung|shared|pro-max|and)/i.test(name);
 }
 
-function processSharedIp18ProFolder(folderName, dirPath, manifest) {
-  const rawFiles = fs.readdirSync(dirPath, { withFileTypes: true })
+function processSharedIp18(folderName, dirPath, manifest) {
+  const files = fs.readdirSync(dirPath, { withFileTypes: true })
     .filter((f) => f.isFile() && IMG_EXT.has(path.extname(f.name).toLowerCase()))
     .map((f) => {
       const full = path.join(dirPath, f.name);
       const buf = fs.readFileSync(full);
-      const hash = crypto.createHash("sha1").update(buf).digest("hex");
       return {
         file: f.name,
         base: path.parse(f.name).name.toLowerCase(),
         relUrl: `./assets/gallery/${folderName}/${f.name}`,
-        size: buf.length,
-        hash
+        hash: crypto.createHash("sha1").update(buf).digest("hex")
       };
     })
-    .filter((x) => !/200x200/i.test(x.base));
+    .filter((x) => !/200x200/i.test(x.base) && !/^iphone-18-256gb-/i.test(x.base));
 
   const proColors = [];
   const proMaxColors = [];
   const featureBySlot = new Map();
   const seenHashes = new Set();
 
-  for (const item of rawFiles) {
+  for (const item of files) {
     const b = item.base;
-    if (/^iphone-18-256gb-/i.test(b)) continue;
-
     const isProMaxHero = /(?:promax|pro-max).*thumb/i.test(b) || /^thumb-650x650$/i.test(b);
     const isProHero = /^iphone-18-pro-.*thumb/i.test(b) && !/(?:promax|pro-max)/i.test(b);
 
@@ -89,7 +85,6 @@ function processSharedIp18ProFolder(folderName, dirPath, manifest) {
       }
       continue;
     }
-
     if (isProHero) {
       const col = detectColor(b);
       if (col && !proColors.some((c) => c.name === col.name)) {
@@ -98,7 +93,6 @@ function processSharedIp18ProFolder(folderName, dirPath, manifest) {
       continue;
     }
 
-    // Slide tinh nang dung chung cho ca 18 Pro & 18 Pro Max (loc trung theo slot + SHA1)
     if (seenHashes.has(item.hash)) continue;
     const slot = getFeatureSlot(b);
     const existing = featureBySlot.get(slot);
@@ -108,12 +102,24 @@ function processSharedIp18ProFolder(folderName, dirPath, manifest) {
     }
   }
 
+  // Fallback tam neu iPhone 18 Pro Max chua co anh Bang thanh rieng
+  if (!proMaxColors.some((c) => c.name === "Băng thanh")) {
+    const proBangThanh = proColors.find((c) => c.name === "Băng thanh");
+    if (proBangThanh) {
+      proMaxColors.push({
+        name: proBangThanh.name,
+        hex: proBangThanh.hex,
+        image: proBangThanh.image,
+        fallback: true
+      });
+    }
+  }
+
   const sortColors = (arr) => arr.sort((a, b) => {
-    const ia = COLOR_SORT_ORDER.indexOf(a.name);
-    const ib = COLOR_SORT_ORDER.indexOf(b.name);
+    const ia = COLOR_ORDER.indexOf(a.name);
+    const ib = COLOR_ORDER.indexOf(b.name);
     return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
   });
-
   sortColors(proColors);
   sortColors(proMaxColors);
 
@@ -121,15 +127,17 @@ function processSharedIp18ProFolder(folderName, dirPath, manifest) {
     .sort((a, b) => a[0] - b[0])
     .map((entry) => entry[1].relUrl);
 
+  const uniq = (list) => Array.from(new Set(list));
+
   if (proColors.length || sharedFeatures.length) {
     manifest["iphone-18-pro"] = {
-      images: [...proColors.map((c) => c.image), ...sharedFeatures],
+      images: uniq([...proColors.map((c) => c.image), ...sharedFeatures]),
       colors: proColors
     };
   }
   if (proMaxColors.length || sharedFeatures.length) {
     manifest["iphone-18-pro-max"] = {
-      images: [...proMaxColors.map((c) => c.image), ...sharedFeatures],
+      images: uniq([...proMaxColors.map((c) => c.image), ...sharedFeatures]),
       colors: proMaxColors
     };
   }
@@ -146,8 +154,8 @@ export function buildManifest() {
 
   for (const folder of dirs) {
     const dirPath = path.join(GALLERY_ROOT, folder);
-    if (isSharedSeriesFolder(folder)) {
-      processSharedIp18ProFolder(folder, dirPath, manifest);
+    if (isSharedIp18Folder(folder)) {
+      processSharedIp18(folder, dirPath, manifest);
       continue;
     }
 
@@ -181,8 +189,8 @@ export function buildManifest() {
 }
 
 const res = buildManifest();
-console.log(`[OK] Da dong bo data/gallery-manifest.json (${Object.keys(res).length} may):`);
+console.log(`[OK] Da cap nhat data/gallery-manifest.json (${Object.keys(res).length} may):`);
 for (const [slug, info] of Object.entries(res)) {
-  const colorList = info.colors.map((c) => c.name).join(", ");
-  console.log(`  - ${slug}: ${info.images.length} anh | Mau: [${colorList}]`);
+  const cList = info.colors.map((c) => c.fallback ? `${c.name} (tam dung 18 Pro)` : c.name).join(", ");
+  console.log(`  - ${slug}: ${info.images.length} anh | Mau: [${cList}]`);
 }
