@@ -556,6 +556,9 @@
     if (state.hasNativeColorUI && !state.manualSlide) {
       syncFromNativeColor(null);
     }
+    if (document.getElementById(ADDON_ID) && state.heroImg && document.body.contains(state.heroImg)) {
+      stopObserver();
+    }
   }
 
   function onGlobalClick(ev) {
@@ -575,7 +578,7 @@
     state.timer = setTimeout(function () {
       state.timer = 0;
       tryMount();
-    }, 90);
+    }, 200);
   }
 
   function stopObserver() {
@@ -597,7 +600,7 @@
         return;
       }
     });
-    state.observer.observe(target, { childList: true, subtree: true, characterData: true });
+    state.observer.observe(target, { childList: true, subtree: true });
   }
 
   function syncRoute() {
