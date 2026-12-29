@@ -3,7 +3,7 @@
   if (window.__TW_CACHE_FRESH_INIT__) return;
   window.__TW_CACHE_FRESH_INIT__ = true;
 
-  var ACTIVE_CACHE = "web-tt-v97";
+  var ACTIVE_CACHE = "web-tt-v98";
   var BUILD_KEY = "tw_web_build_id";
   var host = (window.location.hostname || "").toLowerCase();
   var isLocal = host === "localhost" || host === "127.0.0.1" || host === "[::1]";

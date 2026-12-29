@@ -1,43 +1,138 @@
 import fs from "node:fs";
 import path from "node:path";
+import crypto from "node:crypto";
 
 const ROOT = process.cwd();
 const GALLERY_ROOT = path.join(ROOT, "assets", "gallery");
 const OUT_FILE = path.join(ROOT, "data", "gallery-manifest.json");
 const IMG_EXT = new Set([".webp", ".jpg", ".jpeg", ".png", ".avif"]);
 
-const COLOR_MAP = [
-  { key: "bang-thanh", name: "Băng thanh", hex: "#b8cde0" },
-  { key: "glacier", name: "Băng thanh", hex: "#b8cde0" },
-  { key: "titan-sa-mac", name: "Titan Sa Mạc", hex: "#c2a288" },
-  { key: "titan-tu-nhien", name: "Titan Tự Nhiên", hex: "#9e988f" },
-  { key: "titan-trang", name: "Titan Trắng", hex: "#e8e6e1" },
-  { key: "titan-den", name: "Titan Đen", hex: "#2b2b2d" },
-  { key: "den", name: "Đen", hex: "#1f2022" },
-  { key: "black", name: "Đen", hex: "#1f2022" },
-  { key: "do", name: "Đỏ", hex: "#7c1f2c" },
-  { key: "red", name: "Đỏ", hex: "#7c1f2c" },
-  { key: "bac", name: "Bạc", hex: "#d8dade" },
-  { key: "silver", name: "Bạc", hex: "#d8dade" },
-  { key: "trang", name: "Trắng", hex: "#f5f5f7" },
-  { key: "white", name: "Trắng", hex: "#f5f5f7" },
-  { key: "vang", name: "Vàng", hex: "#dfc28c" },
-  { key: "gold", name: "Vàng", hex: "#dfc28c" },
-  { key: "xanh-la", name: "Xanh lá", hex: "#3c8c64" },
-  { key: "xanh", name: "Xanh dương", hex: "#4f86c6" },
-  { key: "blue", name: "Xanh dương", hex: "#4f86c6" },
-  { key: "tim", name: "Tím", hex: "#8b78b8" },
-  { key: "hong", name: "Hồng", hex: "#f2a7be" },
-  { key: "cam", name: "Cam", hex: "#e86a2c" }
+const COLOR_RULES = [
+  { rx: /(?:^|[-_])(bang[-_]?thanh|glacier)(?:[-_.]|$)/i, name: "Băng thanh", hex: "#b8cde0" },
+  { rx: /(?:^|[-_])titan[-_]?sa[-_]?mac(?:[-_.]|$)/i, name: "Titan Sa Mạc", hex: "#c2a288" },
+  { rx: /(?:^|[-_])titan[-_]?tu[-_]?nhien(?:[-_.]|$)/i, name: "Titan Tự Nhiên", hex: "#9e988f" },
+  { rx: /(?:^|[-_])titan[-_]?trang(?:[-_.]|$)/i, name: "Titan Trắng", hex: "#e8e6e1" },
+  { rx: /(?:^|[-_])titan[-_]?den(?:[-_.]|$)/i, name: "Titan Đen", hex: "#2b2b2d" },
+  { rx: /(?:^|[-_])(den|black)(?:[-_.]|$)/i, name: "Đen", hex: "#1f2022" },
+  { rx: /(?:^|[-_])(do|red)(?:[-_.]|$)/i, name: "Đỏ", hex: "#7c1f2c" },
+  { rx: /(?:^|[-_])(bac|silver)(?:[-_.]|$)/i, name: "Bạc", hex: "#d8dade" },
+  { rx: /(?:^|[-_])(trang|white)(?:[-_.]|$)/i, name: "Trắng", hex: "#f5f5f7" },
+  { rx: /(?:^|[-_])(vang|gold)(?:[-_.]|$)/i, name: "Vàng", hex: "#dfc28c" },
+  { rx: /(?:^|[-_])xanh[-_]?la(?:[-_.]|$)/i, name: "Xanh lá", hex: "#3c8c64" },
+  { rx: /(?:^|[-_])(xanh|blue)(?:[-_.]|$)/i, name: "Xanh dương", hex: "#4f86c6" },
+  { rx: /(?:^|[-_])(tim|purple|violet)(?:[-_.]|$)/i, name: "Tím", hex: "#8b78b8" },
+  { rx: /(?:^|[-_])(hong|pink)(?:[-_.]|$)/i, name: "Hồng", hex: "#f2a7be" },
+  { rx: /(?:^|[-_])(cam|orange)(?:[-_.]|$)/i, name: "Cam", hex: "#e86a2c" }
 ];
 
-function detectColorFromName(base) {
-  const low = base.toLowerCase();
-  if (!/(?:^|[-_])color[-_]/i.test(low)) return null;
-  for (const c of COLOR_MAP) {
-    if (low.includes(c.key)) return c;
+const COLOR_SORT_ORDER = ["Đen", "Đỏ", "Bạc", "Băng thanh", "Trắng", "Vàng", "Xanh dương", "Xanh lá", "Tím", "Hồng", "Cam"];
+
+function detectColor(base) {
+  for (const c of COLOR_RULES) {
+    if (c.rx.test(base)) return { name: c.name, hex: c.hex };
   }
+  if (/^iphone-18-pro-max-thumb/i.test(base)) return { name: "Đỏ", hex: "#7c1f2c" };
+  if (/^thumb-650x650$/i.test(base)) return { name: "Bạc", hex: "#d8dade" };
   return null;
+}
+
+function getFeatureSlot(base) {
+  if (/^iphone-18-pro-den-2-/i.test(base)) return 10;
+  if (/^iphone-18-pro-(?:den-3|glacier-4)-/i.test(base)) return 11;
+  if (/^iphone-18-pro-(?:den-4|glacier-5)-/i.test(base)) return 12;
+  if (/^iphone-18-pro-(?:den-5|silver-5)-/i.test(base)) return 13;
+  if (/^iphone-18-pro-(?:den-6|glacier-7)-/i.test(base)) return 14;
+  if (/^iphone-18-pro-black-7-/i.test(base)) return 15;
+  if (/^iphone-18-pro-glacier-9-/i.test(base)) return 16;
+  if (/^iphone-18-pro-den-9-/i.test(base)) return 17;
+  const m = base.match(/(?:^|[-_])(\d{1,2})[-_]/);
+  return m ? Number(m[1]) : 99;
+}
+
+function isSharedSeriesFolder(folderName) {
+  return /(?:^|[-_])(series|chung|shared|and|pro-max)(?:[-_]|$)/i.test(folderName) && /iphone-18-pro/i.test(folderName);
+}
+
+function processSharedIp18ProFolder(folderName, dirPath, manifest) {
+  const rawFiles = fs.readdirSync(dirPath, { withFileTypes: true })
+    .filter((f) => f.isFile() && IMG_EXT.has(path.extname(f.name).toLowerCase()))
+    .map((f) => {
+      const full = path.join(dirPath, f.name);
+      const buf = fs.readFileSync(full);
+      const hash = crypto.createHash("sha1").update(buf).digest("hex");
+      return {
+        file: f.name,
+        base: path.parse(f.name).name.toLowerCase(),
+        relUrl: `./assets/gallery/${folderName}/${f.name}`,
+        size: buf.length,
+        hash
+      };
+    })
+    .filter((x) => !/200x200/i.test(x.base));
+
+  const proColors = [];
+  const proMaxColors = [];
+  const featureBySlot = new Map();
+  const seenHashes = new Set();
+
+  for (const item of rawFiles) {
+    const b = item.base;
+    if (/^iphone-18-256gb-/i.test(b)) continue;
+
+    const isProMaxHero = /(?:promax|pro-max).*thumb/i.test(b) || /^thumb-650x650$/i.test(b);
+    const isProHero = /^iphone-18-pro-.*thumb/i.test(b) && !/(?:promax|pro-max)/i.test(b);
+
+    if (isProMaxHero) {
+      const col = detectColor(b);
+      if (col && !proMaxColors.some((c) => c.name === col.name)) {
+        proMaxColors.push({ name: col.name, hex: col.hex, image: item.relUrl });
+      }
+      continue;
+    }
+
+    if (isProHero) {
+      const col = detectColor(b);
+      if (col && !proColors.some((c) => c.name === col.name)) {
+        proColors.push({ name: col.name, hex: col.hex, image: item.relUrl });
+      }
+      continue;
+    }
+
+    // Slide tinh nang dung chung cho ca 18 Pro & 18 Pro Max (loc trung theo slot + SHA1)
+    if (seenHashes.has(item.hash)) continue;
+    const slot = getFeatureSlot(b);
+    const existing = featureBySlot.get(slot);
+    if (!existing || (/-den-/i.test(b) && !/-den-/i.test(existing.base))) {
+      seenHashes.add(item.hash);
+      featureBySlot.set(slot, item);
+    }
+  }
+
+  const sortColors = (arr) => arr.sort((a, b) => {
+    const ia = COLOR_SORT_ORDER.indexOf(a.name);
+    const ib = COLOR_SORT_ORDER.indexOf(b.name);
+    return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+  });
+
+  sortColors(proColors);
+  sortColors(proMaxColors);
+
+  const sharedFeatures = Array.from(featureBySlot.entries())
+    .sort((a, b) => a[0] - b[0])
+    .map((entry) => entry[1].relUrl);
+
+  if (proColors.length || sharedFeatures.length) {
+    manifest["iphone-18-pro"] = {
+      images: [...proColors.map((c) => c.image), ...sharedFeatures],
+      colors: proColors
+    };
+  }
+  if (proMaxColors.length || sharedFeatures.length) {
+    manifest["iphone-18-pro-max"] = {
+      images: [...proMaxColors.map((c) => c.image), ...sharedFeatures],
+      colors: proMaxColors
+    };
+  }
 }
 
 export function buildManifest() {
@@ -49,33 +144,35 @@ export function buildManifest() {
     .map((d) => d.name)
     .sort();
 
-  for (const slug of dirs) {
-    const dirPath = path.join(GALLERY_ROOT, slug);
+  for (const folder of dirs) {
+    const dirPath = path.join(GALLERY_ROOT, folder);
+    if (isSharedSeriesFolder(folder)) {
+      processSharedIp18ProFolder(folder, dirPath, manifest);
+      continue;
+    }
+
     const files = fs.readdirSync(dirPath, { withFileTypes: true })
       .filter((f) => f.isFile() && IMG_EXT.has(path.extname(f.name).toLowerCase()))
       .map((f) => f.name)
+      .filter((n) => !/200x200/i.test(n))
       .sort((a, b) => a.localeCompare(b, "en", { numeric: true }));
 
     if (!files.length) continue;
 
     const images = [];
     const colors = [];
-
     for (const file of files) {
-      const relUrl = `./assets/gallery/${slug}/${file}`;
+      const relUrl = `./assets/gallery/${folder}/${file}`;
       images.push(relUrl);
       const base = path.parse(file).name;
-      const cInfo = detectColorFromName(base);
-      if (cInfo && !colors.some((x) => x.name === cInfo.name)) {
-        colors.push({
-          name: cInfo.name,
-          hex: cInfo.hex,
-          image: relUrl
-        });
+      if (/(?:^|[-_])(color|thumb)(?:[-_.]|$)/i.test(base)) {
+        const cInfo = detectColor(base);
+        if (cInfo && !colors.some((x) => x.name === cInfo.name)) {
+          colors.push({ name: cInfo.name, hex: cInfo.hex, image: relUrl });
+        }
       }
     }
-
-    manifest[slug] = { images, colors };
+    manifest[folder] = { images, colors };
   }
 
   fs.mkdirSync(path.dirname(OUT_FILE), { recursive: true });
@@ -84,8 +181,8 @@ export function buildManifest() {
 }
 
 const res = buildManifest();
-const keys = Object.keys(res);
-console.log(`[OK] Da cap nhat data/gallery-manifest.json (${keys.length} may):`);
-for (const k of keys) {
-  console.log(`  - ${k}: ${res[k].images.length} anh, ${res[k].colors.length} mau`);
+console.log(`[OK] Da dong bo data/gallery-manifest.json (${Object.keys(res).length} may):`);
+for (const [slug, info] of Object.entries(res)) {
+  const colorList = info.colors.map((c) => c.name).join(", ");
+  console.log(`  - ${slug}: ${info.images.length} anh | Mau: [${colorList}]`);
 }

@@ -1,5 +1,5 @@
 /* TW Anti-Flash Service Worker (Network-First for App Code, Safe Offline Fallback) */
-var CACHE_NAME = "web-tt-v97";
+var CACHE_NAME = "web-tt-v98";
 
 self.addEventListener("install", function () {
   self.skipWaiting();
