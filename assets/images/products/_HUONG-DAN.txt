@@ -1,0 +1,10 @@
+HUONG DAN THEM HINH ANH MAU SAC SAN PHAM (WEB-TT)
+=================================================
+Cau truc thu muc: Hang \ Dong may \ Ten may \ Mau sac
+
+1. Mo dung Hang -> Dong may -> Ten may.
+2. Neu da co san thu muc mau (vd: Den, Do, Bac, Bang thanh), chi can tha anh mau do vao.
+3. Neu may chua co thu muc mau (hoac co mau moi), ban tu bam Chuot phai -> New Folder, dat dung ten mau (vd: Titan Sa Mac, Xanh la, Trang) roi tha anh vao.
+4. Luu y: Git/Vercel chi day cac thu muc CO ANH ben trong. Thu muc trong van nam tren o D:\ de ban bo sung dan.
+5. Cac anh cu cua iPhone 18 Pro / Pro Max van duoc giu an toan trong D:\WEB-TT-backups\old-gallery-removed-...\old-gallery.
+6. Tra cuu nhanh toan bo dong may & ten mau tai file: _DANH-SACH-MAU-SAC.csv

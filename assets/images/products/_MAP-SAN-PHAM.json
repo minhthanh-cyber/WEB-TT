@@ -1,0 +1,4286 @@
+{
+  "redmagic-12-pro-5g-16gb": {
+    "name": "REDMAGIC 12 Pro 5G 16GB",
+    "brand": "REDMAGIC",
+    "line": "REDMAGIC 12 Series",
+    "folder": "assets/images/products/REDMAGIC/REDMAGIC 12 Series/REDMAGIC 12 Pro 5G 16GB",
+    "colors": [
+      "Nightfreeze",
+      "Subzero"
+    ]
+  },
+  "iphone-18-pro-max": {
+    "name": "iPhone 18 Pro Max",
+    "brand": "iPhone",
+    "line": "iPhone 18",
+    "folder": "assets/images/products/iPhone/iPhone 18/iPhone 18 Pro Max",
+    "colors": [
+      "Đỏ Burgundy",
+      "Băng Thanh",
+      "Bạc",
+      "Đen"
+    ]
+  },
+  "iphone-18-pro": {
+    "name": "iPhone 18 Pro",
+    "brand": "iPhone",
+    "line": "iPhone 18",
+    "folder": "assets/images/products/iPhone/iPhone 18/iPhone 18 Pro",
+    "colors": [
+      "Băng Thanh",
+      "Đỏ Burgundy",
+      "Bạc",
+      "Đen"
+    ]
+  },
+  "iphone-duo": {
+    "name": "iPhone Duo",
+    "brand": "iPhone",
+    "line": "iPhone Khác",
+    "folder": "assets/images/products/iPhone/iPhone Khác/iPhone Duo",
+    "colors": [
+      "Trắng Tinh Khôi",
+      "Trời Đêm"
+    ]
+  },
+  "iphone-air": {
+    "name": "iPhone Air",
+    "brand": "iPhone",
+    "line": "iPhone Air",
+    "folder": "assets/images/products/iPhone/iPhone Air/iPhone Air",
+    "colors": [
+      "Vàng Nhạt",
+      "Xanh Da Trời",
+      "Trắng Mây",
+      "Đen Không Gian"
+    ]
+  },
+  "iphone-17-pro-max": {
+    "name": "iPhone 17 Pro Max",
+    "brand": "iPhone",
+    "line": "iPhone 17",
+    "folder": "assets/images/products/iPhone/iPhone 17/iPhone 17 Pro Max",
+    "colors": [
+      "Cam Vũ Trụ",
+      "Xanh Đậm",
+      "Bạc"
+    ]
+  },
+  "iphone-17-pro": {
+    "name": "iPhone 17 Pro",
+    "brand": "iPhone",
+    "line": "iPhone 17",
+    "folder": "assets/images/products/iPhone/iPhone 17/iPhone 17 Pro",
+    "colors": [
+      "Cam Vũ Trụ",
+      "Xanh Đậm",
+      "Bạc"
+    ]
+  },
+  "iphone-17": {
+    "name": "iPhone 17",
+    "brand": "iPhone",
+    "line": "iPhone 17",
+    "folder": "assets/images/products/iPhone/iPhone 17/iPhone 17",
+    "colors": [
+      "Trắng",
+      "Đen",
+      "Xanh Lam Khói",
+      "Xanh Lá Xô Thơm",
+      "Tím Oải Hương"
+    ]
+  },
+  "iphone-17e": {
+    "name": "iPhone 17e",
+    "brand": "iPhone",
+    "line": "iPhone 17",
+    "folder": "assets/images/products/iPhone/iPhone 17/iPhone 17e",
+    "colors": [
+      "Hồng Nhạt",
+      "Trắng",
+      "Đen"
+    ]
+  },
+  "iphone-16e": {
+    "name": "iPhone 16e",
+    "brand": "iPhone",
+    "line": "iPhone 16",
+    "folder": "assets/images/products/iPhone/iPhone 16/iPhone 16e",
+    "colors": [
+      "Đen",
+      "Trắng"
+    ]
+  },
+  "iphone-16": {
+    "name": "iPhone 16",
+    "brand": "iPhone",
+    "line": "iPhone 16",
+    "folder": "assets/images/products/iPhone/iPhone 16/iPhone 16",
+    "colors": [
+      "Trắng",
+      "Đen",
+      "Hồng",
+      "Xanh Lưu Ly",
+      "Xanh Mòng Két"
+    ]
+  },
+  "iphone-15": {
+    "name": "iPhone 15",
+    "brand": "iPhone",
+    "line": "iPhone 15",
+    "folder": "assets/images/products/iPhone/iPhone 15/iPhone 15",
+    "colors": [
+      "Hồng",
+      "Đen",
+      "Xanh Dương",
+      "Xanh Lá",
+      "Vàng"
+    ]
+  },
+  "samsung-galaxy-s26-ultra": {
+    "name": "Samsung Galaxy S26 Ultra",
+    "brand": "Samsung",
+    "line": "Galaxy S",
+    "folder": "assets/images/products/Samsung/Galaxy S/Samsung Galaxy S26 Ultra",
+    "colors": [
+      "Tím"
+    ]
+  },
+  "samsung-galaxy-s26-plus": {
+    "name": "Samsung Galaxy S26 Plus",
+    "brand": "Samsung",
+    "line": "Galaxy S",
+    "folder": "assets/images/products/Samsung/Galaxy S/Samsung Galaxy S26 Plus",
+    "colors": [
+      "Xanh dương"
+    ]
+  },
+  "samsung-galaxy-s26": {
+    "name": "Samsung Galaxy S26",
+    "brand": "Samsung",
+    "line": "Galaxy S",
+    "folder": "assets/images/products/Samsung/Galaxy S/Samsung Galaxy S26",
+    "colors": [
+      "Xanh"
+    ]
+  },
+  "samsung-galaxy-s26-fe-5g": {
+    "name": "Samsung Galaxy S26 FE 5G",
+    "brand": "Samsung",
+    "line": "Galaxy S",
+    "folder": "assets/images/products/Samsung/Galaxy S/Samsung Galaxy S26 FE 5G",
+    "colors": [
+      "Xanh dương"
+    ]
+  },
+  "samsung-galaxy-s25-ultra": {
+    "name": "Samsung Galaxy S25 Ultra",
+    "brand": "Samsung",
+    "line": "Galaxy S",
+    "folder": "assets/images/products/Samsung/Galaxy S/Samsung Galaxy S25 Ultra",
+    "colors": [
+      "Xanh Titan"
+    ]
+  },
+  "samsung-galaxy-s25": {
+    "name": "Samsung Galaxy S25",
+    "brand": "Samsung",
+    "line": "Galaxy S",
+    "folder": "assets/images/products/Samsung/Galaxy S/Samsung Galaxy S25",
+    "colors": [
+      "Xanh"
+    ]
+  },
+  "samsung-galaxy-s25-fe-5g": {
+    "name": "Samsung Galaxy S25 FE 5G",
+    "brand": "Samsung",
+    "line": "Galaxy S",
+    "folder": "assets/images/products/Samsung/Galaxy S/Samsung Galaxy S25 FE 5G",
+    "colors": [
+      "Đen"
+    ]
+  },
+  "samsung-galaxy-z-fold8-ultra-5g": {
+    "name": "Samsung Galaxy Z Fold8 Ultra 5G",
+    "brand": "Samsung",
+    "line": "Galaxy Fold",
+    "folder": "assets/images/products/Samsung/Galaxy Fold/Samsung Galaxy Z Fold8 Ultra 5G",
+    "colors": [
+      "Xám"
+    ]
+  },
+  "samsung-galaxy-z-fold8-5g": {
+    "name": "Samsung Galaxy Z Fold8 5G",
+    "brand": "Samsung",
+    "line": "Galaxy Fold",
+    "folder": "assets/images/products/Samsung/Galaxy Fold/Samsung Galaxy Z Fold8 5G",
+    "colors": [
+      "Xám"
+    ]
+  },
+  "samsung-galaxy-z-fold7-5g": {
+    "name": "Samsung Galaxy Z Fold7 5G",
+    "brand": "Samsung",
+    "line": "Galaxy Fold",
+    "folder": "assets/images/products/Samsung/Galaxy Fold/Samsung Galaxy Z Fold7 5G",
+    "colors": [
+      "Xanh Navy"
+    ]
+  },
+  "samsung-galaxy-z-flip8-5g": {
+    "name": "Samsung Galaxy Z Flip8 5G",
+    "brand": "Samsung",
+    "line": "Galaxy Fold",
+    "folder": "assets/images/products/Samsung/Galaxy Fold/Samsung Galaxy Z Flip8 5G",
+    "colors": [
+      "Kem"
+    ]
+  },
+  "samsung-galaxy-z-flip7-5g": {
+    "name": "Samsung Galaxy Z Flip7 5G",
+    "brand": "Samsung",
+    "line": "Galaxy Fold",
+    "folder": "assets/images/products/Samsung/Galaxy Fold/Samsung Galaxy Z Flip7 5G",
+    "colors": [
+      "Đỏ"
+    ]
+  },
+  "samsung-galaxy-z-flip7-fe-5g": {
+    "name": "Samsung Galaxy Z Flip7 FE 5G",
+    "brand": "Samsung",
+    "line": "Galaxy Fold",
+    "folder": "assets/images/products/Samsung/Galaxy Fold/Samsung Galaxy Z Flip7 FE 5G",
+    "colors": [
+      "Trắng"
+    ]
+  },
+  "samsung-galaxy-a57-5g": {
+    "name": "Samsung Galaxy A57 5G",
+    "brand": "Samsung",
+    "line": "Galaxy A",
+    "folder": "assets/images/products/Samsung/Galaxy A/Samsung Galaxy A57 5G",
+    "colors": [
+      "Tím"
+    ]
+  },
+  "samsung-galaxy-a37-5g": {
+    "name": "Samsung Galaxy A37 5G",
+    "brand": "Samsung",
+    "line": "Galaxy A",
+    "folder": "assets/images/products/Samsung/Galaxy A/Samsung Galaxy A37 5G",
+    "colors": [
+      "Trắng"
+    ]
+  },
+  "samsung-galaxy-a27": {
+    "name": "Samsung Galaxy A27",
+    "brand": "Samsung",
+    "line": "Galaxy A",
+    "folder": "assets/images/products/Samsung/Galaxy A/Samsung Galaxy A27",
+    "colors": [
+      "Đen"
+    ]
+  },
+  "samsung-galaxy-a26-5g": {
+    "name": "Samsung Galaxy A26 5G",
+    "brand": "Samsung",
+    "line": "Galaxy A",
+    "folder": "assets/images/products/Samsung/Galaxy A/Samsung Galaxy A26 5G",
+    "colors": [
+      "Đen"
+    ]
+  },
+  "samsung-galaxy-a18": {
+    "name": "Samsung Galaxy A18",
+    "brand": "Samsung",
+    "line": "Galaxy A",
+    "folder": "assets/images/products/Samsung/Galaxy A/Samsung Galaxy A18",
+    "colors": [
+      "Đen"
+    ]
+  },
+  "samsung-galaxy-a17-5g": {
+    "name": "Samsung Galaxy A17 5G",
+    "brand": "Samsung",
+    "line": "Galaxy A",
+    "folder": "assets/images/products/Samsung/Galaxy A/Samsung Galaxy A17 5G",
+    "colors": [
+      "Xanh dương"
+    ]
+  },
+  "samsung-galaxy-a17-lte": {
+    "name": "Samsung Galaxy A17 LTE",
+    "brand": "Samsung",
+    "line": "Galaxy A",
+    "folder": "assets/images/products/Samsung/Galaxy A/Samsung Galaxy A17 LTE",
+    "colors": [
+      "Đen"
+    ]
+  },
+  "samsung-galaxy-a08": {
+    "name": "Samsung Galaxy A08",
+    "brand": "Samsung",
+    "line": "Galaxy A",
+    "folder": "assets/images/products/Samsung/Galaxy A/Samsung Galaxy A08",
+    "colors": [
+      "Xanh đen"
+    ]
+  },
+  "samsung-galaxy-a07s": {
+    "name": "Samsung Galaxy A07s",
+    "brand": "Samsung",
+    "line": "Galaxy A",
+    "folder": "assets/images/products/Samsung/Galaxy A/Samsung Galaxy A07s",
+    "colors": [
+      "Xanh lá"
+    ]
+  },
+  "samsung-galaxy-a07": {
+    "name": "Samsung Galaxy A07",
+    "brand": "Samsung",
+    "line": "Galaxy A",
+    "folder": "assets/images/products/Samsung/Galaxy A/Samsung Galaxy A07",
+    "colors": [
+      "Đen"
+    ]
+  },
+  "xiaomi-18-pro-max": {
+    "name": "Xiaomi 18 Pro Max",
+    "brand": "Xiaomi",
+    "line": "Xiaomi",
+    "folder": "assets/images/products/Xiaomi/Xiaomi/Xiaomi 18 Pro Max",
+    "colors": [
+      "Đỏ Velvet",
+      "Xanh Thiên Hà",
+      "Đen",
+      "Trắng"
+    ]
+  },
+  "xiaomi-18-pro": {
+    "name": "Xiaomi 18 Pro",
+    "brand": "Xiaomi",
+    "line": "Xiaomi",
+    "folder": "assets/images/products/Xiaomi/Xiaomi/Xiaomi 18 Pro",
+    "colors": [
+      "Đỏ Velvet",
+      "Xanh Thiên Hà",
+      "Đen",
+      "Trắng"
+    ]
+  },
+  "xiaomi-17t-pro-5g": {
+    "name": "Xiaomi 17T Pro 5G",
+    "brand": "Xiaomi",
+    "line": "Xiaomi",
+    "folder": "assets/images/products/Xiaomi/Xiaomi/Xiaomi 17T Pro 5G",
+    "colors": [
+      "Đen",
+      "Xanh Dương"
+    ]
+  },
+  "xiaomi-17t-5g": {
+    "name": "Xiaomi 17T 5G",
+    "brand": "Xiaomi",
+    "line": "Xiaomi",
+    "folder": "assets/images/products/Xiaomi/Xiaomi/Xiaomi 17T 5G",
+    "colors": [
+      "Tím",
+      "Đen",
+      "Xanh Dương"
+    ]
+  },
+  "xiaomi-redmi-17-5g": {
+    "name": "Xiaomi Redmi 17 5G",
+    "brand": "Xiaomi",
+    "line": "REDMI",
+    "folder": "assets/images/products/Xiaomi/REDMI/Xiaomi Redmi 17 5G",
+    "colors": [
+      "Đen",
+      "Xanh Lá",
+      "Bạc"
+    ]
+  },
+  "xiaomi-redmi-17": {
+    "name": "Xiaomi Redmi 17",
+    "brand": "Xiaomi",
+    "line": "REDMI",
+    "folder": "assets/images/products/Xiaomi/REDMI/Xiaomi Redmi 17",
+    "colors": [
+      "Xanh Lá",
+      "Đen",
+      "Xanh Dương"
+    ]
+  },
+  "xiaomi-redmi-15-5g": {
+    "name": "Xiaomi Redmi 15 5G",
+    "brand": "Xiaomi",
+    "line": "REDMI",
+    "folder": "assets/images/products/Xiaomi/REDMI/Xiaomi Redmi 15 5G",
+    "colors": [
+      "Đen",
+      "Xanh Dương",
+      "Tím"
+    ]
+  },
+  "xiaomi-redmi-a7-pro": {
+    "name": "Xiaomi Redmi A7 Pro",
+    "brand": "Xiaomi",
+    "line": "REDMI",
+    "folder": "assets/images/products/Xiaomi/REDMI/Xiaomi Redmi A7 Pro",
+    "colors": [
+      "Đen",
+      "Xanh Dương",
+      "Xanh Lá"
+    ]
+  },
+  "xiaomi-redmi-a7": {
+    "name": "Xiaomi Redmi A7",
+    "brand": "Xiaomi",
+    "line": "REDMI",
+    "folder": "assets/images/products/Xiaomi/REDMI/Xiaomi Redmi A7",
+    "colors": [
+      "Đen",
+      "Xanh Lá"
+    ]
+  },
+  "xiaomi-redmi-note-17-pro-max": {
+    "name": "Xiaomi Redmi Note 17 Pro Max",
+    "brand": "Xiaomi",
+    "line": "REDMI Note",
+    "folder": "assets/images/products/Xiaomi/REDMI Note/Xiaomi Redmi Note 17 Pro Max",
+    "colors": [
+      "Đen",
+      "Trắng Vân Mây",
+      "Tím"
+    ]
+  },
+  "xiaomi-redmi-note-17-pro-5g": {
+    "name": "Xiaomi Redmi Note 17 Pro 5G",
+    "brand": "Xiaomi",
+    "line": "REDMI Note",
+    "folder": "assets/images/products/Xiaomi/REDMI Note/Xiaomi Redmi Note 17 Pro 5G",
+    "colors": [
+      "Tím",
+      "Đen",
+      "Xanh Ngọc"
+    ]
+  },
+  "xiaomi-redmi-note-17-5g": {
+    "name": "Xiaomi Redmi Note 17 5G",
+    "brand": "Xiaomi",
+    "line": "REDMI Note",
+    "folder": "assets/images/products/Xiaomi/REDMI Note/Xiaomi Redmi Note 17 5G",
+    "colors": [
+      "Đen",
+      "Xanh Dương",
+      "Trắng"
+    ]
+  },
+  "xiaomi-redmi-note-17-4g": {
+    "name": "Xiaomi Redmi Note 17 4G",
+    "brand": "Xiaomi",
+    "line": "REDMI Note",
+    "folder": "assets/images/products/Xiaomi/REDMI Note/Xiaomi Redmi Note 17 4G",
+    "colors": [
+      "Đen",
+      "Xanh Lá",
+      "Tím"
+    ]
+  },
+  "xiaomi-redmi-note-15-pro-5g": {
+    "name": "Xiaomi Redmi Note 15 Pro+ 5G",
+    "brand": "Xiaomi",
+    "line": "REDMI Note",
+    "folder": "assets/images/products/Xiaomi/REDMI Note/Xiaomi Redmi Note 15 Pro+ 5G",
+    "colors": [
+      "Đen",
+      "Xanh Băng",
+      "Tím"
+    ]
+  },
+  "xiaomi-redmi-note-15-pro": {
+    "name": "Xiaomi Redmi Note 15 Pro",
+    "brand": "Xiaomi",
+    "line": "REDMI Note",
+    "folder": "assets/images/products/Xiaomi/REDMI Note/Xiaomi Redmi Note 15 Pro",
+    "colors": [
+      "Đen",
+      "Xanh Dương",
+      "Tím"
+    ]
+  },
+  "xiaomi-poco-f9-ultra-5g": {
+    "name": "Xiaomi POCO F9 Ultra 5G",
+    "brand": "Xiaomi",
+    "line": "POCO",
+    "folder": "assets/images/products/Xiaomi/POCO/Xiaomi POCO F9 Ultra 5G",
+    "colors": [
+      "Đỏ",
+      "Đen",
+      "Vàng"
+    ]
+  },
+  "xiaomi-poco-x8-pro-5g": {
+    "name": "Xiaomi POCO X8 Pro 5G",
+    "brand": "Xiaomi",
+    "line": "POCO",
+    "folder": "assets/images/products/Xiaomi/POCO/Xiaomi POCO X8 Pro 5G",
+    "colors": [
+      "Đen",
+      "Vàng",
+      "Xanh"
+    ]
+  },
+  "xiaomi-poco-x8s-5g": {
+    "name": "Xiaomi POCO X8s 5G",
+    "brand": "Xiaomi",
+    "line": "POCO",
+    "folder": "assets/images/products/Xiaomi/POCO/Xiaomi POCO X8s 5G",
+    "colors": [
+      "Đen",
+      "Bạc",
+      "Xanh"
+    ]
+  },
+  "xiaomi-poco-x7-pro-5g": {
+    "name": "Xiaomi POCO X7 Pro 5G",
+    "brand": "Xiaomi",
+    "line": "POCO",
+    "folder": "assets/images/products/Xiaomi/POCO/Xiaomi POCO X7 Pro 5G",
+    "colors": [
+      "Vàng Đen",
+      "Đen",
+      "Xanh Lá"
+    ]
+  },
+  "xiaomi-poco-m8-5g": {
+    "name": "Xiaomi POCO M8 5G",
+    "brand": "Xiaomi",
+    "line": "POCO",
+    "folder": "assets/images/products/Xiaomi/POCO/Xiaomi POCO M8 5G",
+    "colors": [
+      "Xanh Dương",
+      "Đen",
+      "Bạc"
+    ]
+  },
+  "xiaomi-poco-c95-pro": {
+    "name": "Xiaomi POCO C95 Pro",
+    "brand": "Xiaomi",
+    "line": "POCO",
+    "folder": "assets/images/products/Xiaomi/POCO/Xiaomi POCO C95 Pro",
+    "colors": [
+      "Xanh Dương",
+      "Đen"
+    ]
+  },
+  "xiaomi-poco-c71": {
+    "name": "Xiaomi POCO C71",
+    "brand": "Xiaomi",
+    "line": "POCO",
+    "folder": "assets/images/products/Xiaomi/POCO/Xiaomi POCO C71",
+    "colors": [
+      "Đen",
+      "Xanh Dương",
+      "Vàng"
+    ]
+  },
+  "oppo-find-n6": {
+    "name": "OPPO Find N6",
+    "brand": "OPPO",
+    "line": "OPPO Find N",
+    "folder": "assets/images/products/OPPO/OPPO Find N/OPPO Find N6",
+    "colors": [
+      "Xám Titan",
+      "Trắng"
+    ]
+  },
+  "oppo-find-n3-flip": {
+    "name": "OPPO Find N3 Flip",
+    "brand": "OPPO",
+    "line": "OPPO Find N",
+    "folder": "assets/images/products/OPPO/OPPO Find N/OPPO Find N3 Flip",
+    "colors": [
+      "Đen",
+      "Vàng",
+      "Hồng"
+    ]
+  },
+  "oppo-find-x10-pro-max": {
+    "name": "OPPO Find X10 Pro Max",
+    "brand": "OPPO",
+    "line": "OPPO Find X",
+    "folder": "assets/images/products/OPPO/OPPO Find X/OPPO Find X10 Pro Max",
+    "colors": [
+      "Trắng",
+      "Xám Titan"
+    ]
+  },
+  "oppo-find-x10": {
+    "name": "OPPO Find X10",
+    "brand": "OPPO",
+    "line": "OPPO Find X",
+    "folder": "assets/images/products/OPPO/OPPO Find X/OPPO Find X10",
+    "colors": [
+      "Xám Titan",
+      "Xanh Nhạt",
+      "Cam Nhạt"
+    ]
+  },
+  "oppo-find-x9-ultra": {
+    "name": "OPPO Find X9 Ultra",
+    "brand": "OPPO",
+    "line": "OPPO Find X",
+    "folder": "assets/images/products/OPPO/OPPO Find X/OPPO Find X9 Ultra",
+    "colors": [
+      "Cam Sa Mạc",
+      "Đen",
+      "Trắng"
+    ]
+  },
+  "oppo-find-x9s": {
+    "name": "OPPO Find X9s",
+    "brand": "OPPO",
+    "line": "OPPO Find X",
+    "folder": "assets/images/products/OPPO/OPPO Find X/OPPO Find X9s",
+    "colors": [
+      "Xám",
+      "Đen",
+      "Xanh"
+    ]
+  },
+  "oppo-reno16-pro-5g": {
+    "name": "OPPO Reno16 Pro 5G",
+    "brand": "OPPO",
+    "line": "OPPO Reno",
+    "folder": "assets/images/products/OPPO/OPPO Reno/OPPO Reno16 Pro 5G",
+    "colors": [
+      "Đen",
+      "Tím",
+      "Trắng"
+    ]
+  },
+  "oppo-reno16-5g": {
+    "name": "OPPO Reno16 5G",
+    "brand": "OPPO",
+    "line": "OPPO Reno",
+    "folder": "assets/images/products/OPPO/OPPO Reno/OPPO Reno16 5G",
+    "colors": [
+      "Tím Nhạt",
+      "Trắng"
+    ]
+  },
+  "oppo-reno16-f-5g": {
+    "name": "OPPO Reno16 F 5G",
+    "brand": "OPPO",
+    "line": "OPPO Reno",
+    "folder": "assets/images/products/OPPO/OPPO Reno/OPPO Reno16 F 5G",
+    "colors": [
+      "Trắng",
+      "Xanh",
+      "Tím"
+    ]
+  },
+  "oppo-reno15-pro-5g": {
+    "name": "OPPO Reno15 Pro 5G",
+    "brand": "OPPO",
+    "line": "OPPO Reno",
+    "folder": "assets/images/products/OPPO/OPPO Reno/OPPO Reno15 Pro 5G",
+    "colors": [
+      "Xanh Dương",
+      "Đen",
+      "Trắng"
+    ]
+  },
+  "oppo-reno15-5g": {
+    "name": "OPPO Reno15 5G",
+    "brand": "OPPO",
+    "line": "OPPO Reno",
+    "folder": "assets/images/products/OPPO/OPPO Reno/OPPO Reno15 5G",
+    "colors": [
+      "Trắng",
+      "Xanh",
+      "Đen"
+    ]
+  },
+  "oppo-reno13-5g": {
+    "name": "OPPO Reno13 5G",
+    "brand": "OPPO",
+    "line": "OPPO Reno",
+    "folder": "assets/images/products/OPPO/OPPO Reno/OPPO Reno13 5G",
+    "colors": [
+      "Xanh Dương",
+      "Trắng"
+    ]
+  },
+  "oppo-a7-pro-5g": {
+    "name": "OPPO A7 Pro 5G",
+    "brand": "OPPO",
+    "line": "OPPO A",
+    "folder": "assets/images/products/OPPO/OPPO A/OPPO A7 Pro 5G",
+    "colors": [
+      "Xanh",
+      "Đen",
+      "Tím"
+    ]
+  },
+  "oppo-a6-pro-5g": {
+    "name": "OPPO A6 Pro 5G",
+    "brand": "OPPO",
+    "line": "OPPO A",
+    "folder": "assets/images/products/OPPO/OPPO A/OPPO A6 Pro 5G",
+    "colors": [
+      "Hồng",
+      "Titan",
+      "Xanh"
+    ]
+  },
+  "oppo-a6-pro": {
+    "name": "OPPO A6 Pro",
+    "brand": "OPPO",
+    "line": "OPPO A",
+    "folder": "assets/images/products/OPPO/OPPO A/OPPO A6 Pro",
+    "colors": [
+      "Titan",
+      "Xanh",
+      "Hồng"
+    ]
+  },
+  "oppo-a6": {
+    "name": "OPPO A6",
+    "brand": "OPPO",
+    "line": "OPPO A",
+    "folder": "assets/images/products/OPPO/OPPO A/OPPO A6",
+    "colors": [
+      "Xanh Lá",
+      "Đen"
+    ]
+  },
+  "oppo-a6t-pro": {
+    "name": "OPPO A6t Pro",
+    "brand": "OPPO",
+    "line": "OPPO A",
+    "folder": "assets/images/products/OPPO/OPPO A/OPPO A6t Pro",
+    "colors": [
+      "Tím",
+      "Xanh"
+    ]
+  },
+  "oppo-a6t": {
+    "name": "OPPO A6t",
+    "brand": "OPPO",
+    "line": "OPPO A",
+    "folder": "assets/images/products/OPPO/OPPO A/OPPO A6t",
+    "colors": [
+      "Tím",
+      "Đen"
+    ]
+  },
+  "oppo-a6c": {
+    "name": "OPPO A6c",
+    "brand": "OPPO",
+    "line": "OPPO A",
+    "folder": "assets/images/products/OPPO/OPPO A/OPPO A6c",
+    "colors": [
+      "Tím",
+      "Xanh"
+    ]
+  },
+  "oppo-a6x": {
+    "name": "OPPO A6x",
+    "brand": "OPPO",
+    "line": "OPPO A",
+    "folder": "assets/images/products/OPPO/OPPO A/OPPO A6x",
+    "colors": [
+      "Tím Titan",
+      "Xanh"
+    ]
+  },
+  "vivo-x500-pro-max-5g": {
+    "name": "Vivo X500 Pro Max 5G",
+    "brand": "Vivo",
+    "line": "Vivo X",
+    "folder": "assets/images/products/Vivo/Vivo X/Vivo X500 Pro Max 5G",
+    "colors": [
+      "Cam",
+      "Xám",
+      "Trắng",
+      "Đen"
+    ]
+  },
+  "vivo-x500-5g": {
+    "name": "Vivo X500 5G",
+    "brand": "Vivo",
+    "line": "Vivo X",
+    "folder": "assets/images/products/Vivo/Vivo X/Vivo X500 5G",
+    "colors": [
+      "Trắng",
+      "Xám",
+      "Đen"
+    ]
+  },
+  "vivo-x300-ultra": {
+    "name": "Vivo X300 Ultra",
+    "brand": "Vivo",
+    "line": "Vivo X",
+    "folder": "assets/images/products/Vivo/Vivo X/Vivo X300 Ultra",
+    "colors": [
+      "Đen",
+      "Bạc"
+    ]
+  },
+  "vivo-x300-pro-5g": {
+    "name": "Vivo X300 Pro 5G",
+    "brand": "Vivo",
+    "line": "Vivo X",
+    "folder": "assets/images/products/Vivo/Vivo X/Vivo X300 Pro 5G",
+    "colors": [
+      "Nâu",
+      "Đen",
+      "Xanh"
+    ]
+  },
+  "vivo-v80-5g": {
+    "name": "Vivo V80 5G",
+    "brand": "Vivo",
+    "line": "Vivo V",
+    "folder": "assets/images/products/Vivo/Vivo V/Vivo V80 5G",
+    "colors": [
+      "Xanh Tím",
+      "Đen",
+      "Trắng"
+    ]
+  },
+  "vivo-v80-fe": {
+    "name": "Vivo V80 FE",
+    "brand": "Vivo",
+    "line": "Vivo V",
+    "folder": "assets/images/products/Vivo/Vivo V/Vivo V80 FE",
+    "colors": [
+      "Vàng Hồng",
+      "Đỏ",
+      "Xanh"
+    ]
+  },
+  "vivo-v80-lite-5g": {
+    "name": "Vivo V80 Lite 5G",
+    "brand": "Vivo",
+    "line": "Vivo V",
+    "folder": "assets/images/products/Vivo/Vivo V/Vivo V80 Lite 5G",
+    "colors": [
+      "Đen",
+      "Tím"
+    ]
+  },
+  "vivo-v70-5g": {
+    "name": "Vivo V70 5G",
+    "brand": "Vivo",
+    "line": "Vivo V",
+    "folder": "assets/images/products/Vivo/Vivo V/Vivo V70 5G",
+    "colors": [
+      "Vàng",
+      "Đen"
+    ]
+  },
+  "vivo-v70-fe-5g": {
+    "name": "Vivo V70 FE 5G",
+    "brand": "Vivo",
+    "line": "Vivo V",
+    "folder": "assets/images/products/Vivo/Vivo V/Vivo V70 FE 5G",
+    "colors": [
+      "Bạc",
+      "Xanh"
+    ]
+  },
+  "vivo-v60-5g": {
+    "name": "Vivo V60 5G",
+    "brand": "Vivo",
+    "line": "Vivo V",
+    "folder": "assets/images/products/Vivo/Vivo V/Vivo V60 5G",
+    "colors": [
+      "Tím",
+      "Xanh"
+    ]
+  },
+  "vivo-v60-lite-5g": {
+    "name": "Vivo V60 Lite 5G",
+    "brand": "Vivo",
+    "line": "Vivo V",
+    "folder": "assets/images/products/Vivo/Vivo V/Vivo V60 Lite 5G",
+    "colors": [
+      "Hồng",
+      "Đen"
+    ]
+  },
+  "vivo-y39-5g": {
+    "name": "Vivo Y39 5G",
+    "brand": "Vivo",
+    "line": "Vivo Y",
+    "folder": "assets/images/products/Vivo/Vivo Y/Vivo Y39 5G",
+    "colors": [
+      "Xanh",
+      "Tím"
+    ]
+  },
+  "vivo-y32-5g": {
+    "name": "Vivo Y32 5G",
+    "brand": "Vivo",
+    "line": "Vivo Y",
+    "folder": "assets/images/products/Vivo/Vivo Y/Vivo Y32 5G",
+    "colors": [
+      "Đen",
+      "Vàng"
+    ]
+  },
+  "vivo-y32": {
+    "name": "Vivo Y32",
+    "brand": "Vivo",
+    "line": "Vivo Y",
+    "folder": "assets/images/products/Vivo/Vivo Y/Vivo Y32",
+    "colors": [
+      "Đỏ",
+      "Vàng"
+    ]
+  },
+  "vivo-y11d": {
+    "name": "Vivo Y11d",
+    "brand": "Vivo",
+    "line": "Vivo Y",
+    "folder": "assets/images/products/Vivo/Vivo Y/Vivo Y11d",
+    "colors": [
+      "Đen",
+      "Xanh"
+    ]
+  },
+  "vivo-y05": {
+    "name": "Vivo Y05",
+    "brand": "Vivo",
+    "line": "Vivo Y",
+    "folder": "assets/images/products/Vivo/Vivo Y/Vivo Y05",
+    "colors": [
+      "Xanh Đen",
+      "Bạc"
+    ]
+  },
+  "vivo-y05e": {
+    "name": "Vivo Y05e",
+    "brand": "Vivo",
+    "line": "Vivo Y",
+    "folder": "assets/images/products/Vivo/Vivo Y/Vivo Y05e",
+    "colors": [
+      "Đen",
+      "Xanh"
+    ]
+  },
+  "google-pixel-11-pro-fold": {
+    "name": "Google Pixel 11 Pro Fold",
+    "brand": "Google",
+    "line": "Pixel 11 Series",
+    "folder": "assets/images/products/Google/Pixel 11 Series/Google Pixel 11 Pro Fold",
+    "colors": [
+      "Xanh Olive",
+      "Đen Obsidian",
+      "Trắng sứ"
+    ]
+  },
+  "google-pixel-11-pro-xl": {
+    "name": "Google Pixel 11 Pro XL",
+    "brand": "Google",
+    "line": "Pixel 11 Series",
+    "folder": "assets/images/products/Google/Pixel 11 Series/Google Pixel 11 Pro XL",
+    "colors": [
+      "Xanh nhạt Fog",
+      "Cam Canyon",
+      "Đen Obsidian",
+      "Trắng sứ"
+    ]
+  },
+  "google-pixel-11-pro": {
+    "name": "Google Pixel 11 Pro",
+    "brand": "Google",
+    "line": "Pixel 11 Series",
+    "folder": "assets/images/products/Google/Pixel 11 Series/Google Pixel 11 Pro",
+    "colors": [
+      "Cam Canyon",
+      "Xanh nhạt Fog",
+      "Đen Obsidian",
+      "Trắng sứ"
+    ]
+  },
+  "google-pixel-11": {
+    "name": "Google Pixel 11",
+    "brand": "Google",
+    "line": "Pixel 11 Series",
+    "folder": "assets/images/products/Google/Pixel 11 Series/Google Pixel 11",
+    "colors": [
+      "Xanh Pistachio",
+      "Đen Obsidian",
+      "Xanh Băng Sương",
+      "Hồng"
+    ]
+  },
+  "google-pixel-10-pro-fold": {
+    "name": "Google Pixel 10 Pro Fold",
+    "brand": "Google",
+    "line": "Pixel 10 Series",
+    "folder": "assets/images/products/Google/Pixel 10 Series/Google Pixel 10 Pro Fold",
+    "colors": [
+      "Xám",
+      "Đen Obsidian"
+    ]
+  },
+  "google-pixel-10-pro-xl": {
+    "name": "Google Pixel 10 Pro XL",
+    "brand": "Google",
+    "line": "Pixel 10 Series",
+    "folder": "assets/images/products/Google/Pixel 10 Series/Google Pixel 10 Pro XL",
+    "colors": [
+      "Xám Moonstone",
+      "Đen Obsidian",
+      "Trắng sứ"
+    ]
+  },
+  "google-pixel-10-pro": {
+    "name": "Google Pixel 10 Pro",
+    "brand": "Google",
+    "line": "Pixel 10 Series",
+    "folder": "assets/images/products/Google/Pixel 10 Series/Google Pixel 10 Pro",
+    "colors": [
+      "Xám Moonstone",
+      "Đen Obsidian",
+      "Trắng sứ"
+    ]
+  },
+  "google-pixel-10": {
+    "name": "Google Pixel 10",
+    "brand": "Google",
+    "line": "Pixel 10 Series",
+    "folder": "assets/images/products/Google/Pixel 10 Series/Google Pixel 10",
+    "colors": [
+      "Xanh Dương",
+      "Đen Obsidian",
+      "Xanh Băng Sương"
+    ]
+  },
+  "google-pixel-10a": {
+    "name": "Google Pixel 10a",
+    "brand": "Google",
+    "line": "Pixel 10 Series",
+    "folder": "assets/images/products/Google/Pixel 10 Series/Google Pixel 10a",
+    "colors": [
+      "Tím Oải Hương",
+      "Đen Obsidian",
+      "Xanh nhạt Fog"
+    ]
+  },
+  "google-pixel-9-pro-xl": {
+    "name": "Google Pixel 9 Pro XL",
+    "brand": "Google",
+    "line": "Pixel 9 Series",
+    "folder": "assets/images/products/Google/Pixel 9 Series/Google Pixel 9 Pro XL",
+    "colors": [
+      "Đen",
+      "Ghi",
+      "Trắng sứ"
+    ]
+  },
+  "google-pixel-9-pro": {
+    "name": "Google Pixel 9 Pro",
+    "brand": "Google",
+    "line": "Pixel 9 Series",
+    "folder": "assets/images/products/Google/Pixel 9 Series/Google Pixel 9 Pro",
+    "colors": [
+      "Ghi",
+      "Hồng",
+      "Trắng sứ"
+    ]
+  },
+  "google-pixel-9": {
+    "name": "Google Pixel 9",
+    "brand": "Google",
+    "line": "Pixel 9 Series",
+    "folder": "assets/images/products/Google/Pixel 9 Series/Google Pixel 9",
+    "colors": [
+      "Đen",
+      "Xanh Mint"
+    ]
+  },
+  "google-pixel-9a": {
+    "name": "Google Pixel 9a",
+    "brand": "Google",
+    "line": "Pixel 9 Series",
+    "folder": "assets/images/products/Google/Pixel 9 Series/Google Pixel 9a",
+    "colors": [
+      "Tím Iris",
+      "Đen Obsidian",
+      "Trắng sứ"
+    ]
+  },
+  "oneplus-16": {
+    "name": "OnePlus 16",
+    "brand": "OnePlus",
+    "line": "OnePlus Flagship",
+    "folder": "assets/images/products/OnePlus/OnePlus Flagship/OnePlus 16",
+    "colors": [
+      "Bạc Tinh Vân",
+      "Cam Sao Hỏa",
+      "Xanh Rừng Sâu"
+    ]
+  },
+  "oneplus-15t": {
+    "name": "OnePlus 15T",
+    "brand": "OnePlus",
+    "line": "OnePlus Flagship",
+    "folder": "assets/images/products/OnePlus/OnePlus Flagship/OnePlus 15T",
+    "colors": [
+      "Xám",
+      "Đen",
+      "Hồng Phai"
+    ]
+  },
+  "oneplus-15": {
+    "name": "OnePlus 15",
+    "brand": "OnePlus",
+    "line": "OnePlus Flagship",
+    "folder": "assets/images/products/OnePlus/OnePlus Flagship/OnePlus 15",
+    "colors": [
+      "Đen Nửa Đêm",
+      "Vàng Cát",
+      "Tím"
+    ]
+  },
+  "oneplus-13t": {
+    "name": "OnePlus 13T",
+    "brand": "OnePlus",
+    "line": "OnePlus Flagship",
+    "folder": "assets/images/products/OnePlus/OnePlus Flagship/OnePlus 13T",
+    "colors": [
+      "Xám",
+      "Đen",
+      "Hồng Phai"
+    ]
+  },
+  "oneplus-13": {
+    "name": "OnePlus 13",
+    "brand": "OnePlus",
+    "line": "OnePlus Flagship",
+    "folder": "assets/images/products/OnePlus/OnePlus Flagship/OnePlus 13",
+    "colors": [
+      "Xanh Đại Dương",
+      "Đen Nửa Đêm",
+      "Trắng"
+    ]
+  },
+  "oneplus-ace-7-pro": {
+    "name": "OnePlus Ace 7 Pro",
+    "brand": "OnePlus",
+    "line": "OnePlus Ace",
+    "folder": "assets/images/products/OnePlus/OnePlus Ace/OnePlus Ace 7 Pro",
+    "colors": [
+      "Đen",
+      "Bạc",
+      "Xanh Dương"
+    ]
+  },
+  "oneplus-ace-7": {
+    "name": "OnePlus Ace 7",
+    "brand": "OnePlus",
+    "line": "OnePlus Ace",
+    "folder": "assets/images/products/OnePlus/OnePlus Ace/OnePlus Ace 7",
+    "colors": [
+      "Xám",
+      "Đen",
+      "Trắng"
+    ]
+  },
+  "oneplus-ace-6-ultra": {
+    "name": "OnePlus Ace 6 Ultra",
+    "brand": "OnePlus",
+    "line": "OnePlus Ace",
+    "folder": "assets/images/products/OnePlus/OnePlus Ace/OnePlus Ace 6 Ultra",
+    "colors": [
+      "Đen",
+      "Bạc",
+      "Xanh Dương"
+    ]
+  },
+  "oneplus-ace-6t": {
+    "name": "OnePlus Ace 6T",
+    "brand": "OnePlus",
+    "line": "OnePlus Ace",
+    "folder": "assets/images/products/OnePlus/OnePlus Ace/OnePlus Ace 6T",
+    "colors": [
+      "Xanh Lá",
+      "Đen",
+      "Bạc"
+    ]
+  },
+  "oneplus-ace-6": {
+    "name": "OnePlus Ace 6",
+    "brand": "OnePlus",
+    "line": "OnePlus Ace",
+    "folder": "assets/images/products/OnePlus/OnePlus Ace/OnePlus Ace 6",
+    "colors": [
+      "Bạc",
+      "Đen",
+      "Trắng"
+    ]
+  },
+  "oneplus-ace-5-ultra": {
+    "name": "OnePlus Ace 5 Ultra",
+    "brand": "OnePlus",
+    "line": "OnePlus Ace",
+    "folder": "assets/images/products/OnePlus/OnePlus Ace/OnePlus Ace 5 Ultra",
+    "colors": [
+      "Xanh Dương",
+      "Đen",
+      "Bạc"
+    ]
+  },
+  "oneplus-ace-5-racing-edition": {
+    "name": "OnePlus Ace 5 Racing Edition",
+    "brand": "OnePlus",
+    "line": "OnePlus Ace",
+    "folder": "assets/images/products/OnePlus/OnePlus Ace/OnePlus Ace 5 Racing Edition",
+    "colors": [
+      "Xanh Bạc Hà",
+      "Đen",
+      "Trắng"
+    ]
+  },
+  "oneplus-ace-5": {
+    "name": "OnePlus Ace 5",
+    "brand": "OnePlus",
+    "line": "OnePlus Ace",
+    "folder": "assets/images/products/OnePlus/OnePlus Ace/OnePlus Ace 5",
+    "colors": [
+      "Xanh Ngọc",
+      "Đen",
+      "Xám Titan"
+    ]
+  },
+  "oneplus-nord-5": {
+    "name": "OnePlus Nord 5",
+    "brand": "OnePlus",
+    "line": "OnePlus Nord",
+    "folder": "assets/images/products/OnePlus/OnePlus Nord/OnePlus Nord 5",
+    "colors": [
+      "Xanh Băng",
+      "Xám",
+      "Trắng"
+    ]
+  },
+  "oneplus-nord-ce5": {
+    "name": "OnePlus Nord CE5",
+    "brand": "OnePlus",
+    "line": "OnePlus Nord",
+    "folder": "assets/images/products/OnePlus/OnePlus Nord/OnePlus Nord CE5",
+    "colors": [
+      "Đen",
+      "Trắng Ngọc Trai",
+      "Xanh Băng"
+    ]
+  },
+  "oneplus-turbo-6x-pro": {
+    "name": "OnePlus Turbo 6X Pro",
+    "brand": "OnePlus",
+    "line": "OnePlus Turbo",
+    "folder": "assets/images/products/OnePlus/OnePlus Turbo/OnePlus Turbo 6X Pro",
+    "colors": [
+      "Đen",
+      "Xanh Bạc Hà",
+      "Bạc"
+    ]
+  },
+  "oneplus-turbo-6x": {
+    "name": "OnePlus Turbo 6X",
+    "brand": "OnePlus",
+    "line": "OnePlus Turbo",
+    "folder": "assets/images/products/OnePlus/OnePlus Turbo/OnePlus Turbo 6X",
+    "colors": [
+      "Xanh Dương",
+      "Đen",
+      "Bạc"
+    ]
+  },
+  "oneplus-turbo-6": {
+    "name": "OnePlus Turbo 6",
+    "brand": "OnePlus",
+    "line": "OnePlus Turbo",
+    "folder": "assets/images/products/OnePlus/OnePlus Turbo/OnePlus Turbo 6",
+    "colors": [
+      "Đen",
+      "Bạc",
+      "Xanh Bạc Hà"
+    ]
+  },
+  "oneplus-turbo-6v": {
+    "name": "OnePlus Turbo 6V",
+    "brand": "OnePlus",
+    "line": "OnePlus Turbo",
+    "folder": "assets/images/products/OnePlus/OnePlus Turbo/OnePlus Turbo 6V",
+    "colors": [
+      "Xanh Dương",
+      "Đen",
+      "Trắng"
+    ]
+  },
+  "asus-rog-phone-9-pro": {
+    "name": "Asus ROG Phone 9 Pro",
+    "brand": "ROG Phone",
+    "line": "ROG Phone 9 Series",
+    "folder": "assets/images/products/ROG Phone/ROG Phone 9 Series/Asus ROG Phone 9 Pro",
+    "colors": [
+      "Đen Phantom"
+    ]
+  },
+  "asus-rog-phone-9-5g": {
+    "name": "Asus ROG Phone 9 5G",
+    "brand": "ROG Phone",
+    "line": "ROG Phone 9 Series",
+    "folder": "assets/images/products/ROG Phone/ROG Phone 9 Series/Asus ROG Phone 9 5G",
+    "colors": [
+      "Đen Phantom"
+    ]
+  },
+  "asus-rog-phone-8": {
+    "name": "Asus ROG Phone 8",
+    "brand": "ROG Phone",
+    "line": "ROG Phone 8 Series",
+    "folder": "assets/images/products/ROG Phone/ROG Phone 8 Series/Asus ROG Phone 8",
+    "colors": [
+      "Xám Titan",
+      "Bạc"
+    ]
+  },
+  "asus-rog-phone-6-pro": {
+    "name": "Asus ROG Phone 6 Pro",
+    "brand": "ROG Phone",
+    "line": "ROG Phone 6 Series",
+    "folder": "assets/images/products/ROG Phone/ROG Phone 6 Series/Asus ROG Phone 6 Pro",
+    "colors": [
+      "Trắng Storm"
+    ]
+  },
+  "asus-rog-phone-5-ultimate": {
+    "name": "Asus ROG Phone 5 Ultimate",
+    "brand": "ROG Phone",
+    "line": "ROG Phone 5 Series",
+    "folder": "assets/images/products/ROG Phone/ROG Phone 5 Series/Asus ROG Phone 5 Ultimate",
+    "colors": [
+      "Trắng Mờ"
+    ]
+  },
+  "asus-rog-phone-5": {
+    "name": "Asus ROG Phone 5",
+    "brand": "ROG Phone",
+    "line": "ROG Phone 5 Series",
+    "folder": "assets/images/products/ROG Phone/ROG Phone 5 Series/Asus ROG Phone 5",
+    "colors": [
+      "Đen",
+      "Trắng Storm"
+    ]
+  },
+  "asus-rog-phone-3": {
+    "name": "Asus ROG Phone 3",
+    "brand": "ROG Phone",
+    "line": "ROG Phone 3 Series",
+    "folder": "assets/images/products/ROG Phone/ROG Phone 3 Series/Asus ROG Phone 3",
+    "colors": [
+      "Đen"
+    ]
+  },
+  "realme-gt8-pro-5g": {
+    "name": "Realme GT8 Pro 5G",
+    "brand": "Realme",
+    "line": "GT Series",
+    "folder": "assets/images/products/Realme/GT Series/Realme GT8 Pro 5G",
+    "colors": [
+      "Mặc định"
+    ]
+  },
+  "realme-gt8-5g": {
+    "name": "Realme GT8 5G",
+    "brand": "Realme",
+    "line": "GT Series",
+    "folder": "assets/images/products/Realme/GT Series/Realme GT8 5G",
+    "colors": [
+      "Mặc định"
+    ]
+  },
+  "realme-gt-10-000mah": {
+    "name": "Realme GT 10.000mAh",
+    "brand": "Realme",
+    "line": "GT Series",
+    "folder": "assets/images/products/Realme/GT Series/Realme GT 10.000mAh",
+    "colors": [
+      "Mặc định"
+    ]
+  },
+  "realme-gt7-pro-5g": {
+    "name": "Realme GT7 Pro 5G",
+    "brand": "Realme",
+    "line": "GT Series",
+    "folder": "assets/images/products/Realme/GT Series/Realme GT7 Pro 5G",
+    "colors": [
+      "Cam Mars"
+    ]
+  },
+  "realme-gt7-pro-racing-edition": {
+    "name": "Realme GT7 Pro Racing Edition",
+    "brand": "Realme",
+    "line": "GT Series",
+    "folder": "assets/images/products/Realme/GT Series/Realme GT7 Pro Racing Edition",
+    "colors": [
+      "Mặc định"
+    ]
+  },
+  "realme-gt7-5g": {
+    "name": "Realme GT7 5G",
+    "brand": "Realme",
+    "line": "GT Series",
+    "folder": "assets/images/products/Realme/GT Series/Realme GT7 5G",
+    "colors": [
+      "Mặc định"
+    ]
+  },
+  "realme-gt6-5g": {
+    "name": "Realme GT6 5G",
+    "brand": "Realme",
+    "line": "GT Series",
+    "folder": "assets/images/products/Realme/GT Series/Realme GT6 5G",
+    "colors": [
+      "Mặc định"
+    ]
+  },
+  "realme-gt-6t-5g": {
+    "name": "Realme GT 6T 5G",
+    "brand": "Realme",
+    "line": "GT Series",
+    "folder": "assets/images/products/Realme/GT Series/Realme GT 6T 5G",
+    "colors": [
+      "Mặc định"
+    ]
+  },
+  "realme-gt5-pro-5g": {
+    "name": "Realme GT5 Pro 5G",
+    "brand": "Realme",
+    "line": "GT Series",
+    "folder": "assets/images/products/Realme/GT Series/Realme GT5 Pro 5G",
+    "colors": [
+      "Mặc định"
+    ]
+  },
+  "realme-gt5-5g": {
+    "name": "Realme GT5 5G",
+    "brand": "Realme",
+    "line": "GT Series",
+    "folder": "assets/images/products/Realme/GT Series/Realme GT5 5G",
+    "colors": [
+      "Bạc"
+    ]
+  },
+  "realme-neo8-5g": {
+    "name": "Realme Neo8 5G",
+    "brand": "Realme",
+    "line": "Neo Series",
+    "folder": "assets/images/products/Realme/Neo Series/Realme Neo8 5G",
+    "colors": [
+      "Mặc định"
+    ]
+  },
+  "realme-neo7-turbo": {
+    "name": "Realme Neo7 Turbo",
+    "brand": "Realme",
+    "line": "Neo Series",
+    "folder": "assets/images/products/Realme/Neo Series/Realme Neo7 Turbo",
+    "colors": [
+      "Mặc định"
+    ]
+  },
+  "realme-neo7-5g": {
+    "name": "Realme Neo7 5G",
+    "brand": "Realme",
+    "line": "Neo Series",
+    "folder": "assets/images/products/Realme/Neo Series/Realme Neo7 5G",
+    "colors": [
+      "Mặc định"
+    ]
+  },
+  "realme-neo7-se-5g": {
+    "name": "Realme Neo7 SE 5G",
+    "brand": "Realme",
+    "line": "Neo Series",
+    "folder": "assets/images/products/Realme/Neo Series/Realme Neo7 SE 5G",
+    "colors": [
+      "Mặc định"
+    ]
+  },
+  "realme-neo7x-5g": {
+    "name": "Realme Neo7x 5G",
+    "brand": "Realme",
+    "line": "Neo Series",
+    "folder": "assets/images/products/Realme/Neo Series/Realme Neo7x 5G",
+    "colors": [
+      "Mặc định"
+    ]
+  },
+  "realme-gt-neo-6-se": {
+    "name": "Realme GT Neo 6 SE",
+    "brand": "Realme",
+    "line": "Neo Series",
+    "folder": "assets/images/products/Realme/Neo Series/Realme GT Neo 6 SE",
+    "colors": [
+      "Mặc định"
+    ]
+  },
+  "realme-gt-neo-5-240w": {
+    "name": "Realme GT Neo 5 (240W)",
+    "brand": "Realme",
+    "line": "Neo Series",
+    "folder": "assets/images/products/Realme/Neo Series/Realme GT Neo 5 (240W)",
+    "colors": [
+      "Tím"
+    ]
+  },
+  "realme-gt-neo-5-150w": {
+    "name": "Realme GT Neo 5 (150W)",
+    "brand": "Realme",
+    "line": "Neo Series",
+    "folder": "assets/images/products/Realme/Neo Series/Realme GT Neo 5 (150W)",
+    "colors": [
+      "Trắng"
+    ]
+  },
+  "realme-gt-neo-5-se": {
+    "name": "Realme GT Neo 5 SE",
+    "brand": "Realme",
+    "line": "Neo Series",
+    "folder": "assets/images/products/Realme/Neo Series/Realme GT Neo 5 SE",
+    "colors": [
+      "Mặc định"
+    ]
+  },
+  "realme-15-pro-5g": {
+    "name": "Realme 15 Pro 5G",
+    "brand": "Realme",
+    "line": "Number Series",
+    "folder": "assets/images/products/Realme/Number Series/Realme 15 Pro 5G",
+    "colors": [
+      "Mặc định"
+    ]
+  },
+  "realme-15-5g": {
+    "name": "Realme 15 5G",
+    "brand": "Realme",
+    "line": "Number Series",
+    "folder": "assets/images/products/Realme/Number Series/Realme 15 5G",
+    "colors": [
+      "Mặc định"
+    ]
+  },
+  "realme-14-pro-5g": {
+    "name": "Realme 14 Pro 5G",
+    "brand": "Realme",
+    "line": "Number Series",
+    "folder": "assets/images/products/Realme/Number Series/Realme 14 Pro 5G",
+    "colors": [
+      "Mặc định"
+    ]
+  },
+  "realme-12-pro-plus": {
+    "name": "Realme 12 Pro Plus",
+    "brand": "Realme",
+    "line": "Number Series",
+    "folder": "assets/images/products/Realme/Number Series/Realme 12 Pro Plus",
+    "colors": [
+      "Xanh"
+    ]
+  },
+  "realme-11-pro-plus": {
+    "name": "Realme 11 Pro Plus",
+    "brand": "Realme",
+    "line": "Number Series",
+    "folder": "assets/images/products/Realme/Number Series/Realme 11 Pro Plus",
+    "colors": [
+      "Vàng Be"
+    ]
+  },
+  "realme-q5-pro-5g": {
+    "name": "Realme Q5 Pro 5G",
+    "brand": "Realme",
+    "line": "Q & V Series",
+    "folder": "assets/images/products/Realme/Q & V Series/Realme Q5 Pro 5G",
+    "colors": [
+      "Vàng"
+    ]
+  },
+  "realme-v60-5g": {
+    "name": "Realme V60 5G",
+    "brand": "Realme",
+    "line": "Q & V Series",
+    "folder": "assets/images/products/Realme/Q & V Series/Realme V60 5G",
+    "colors": [
+      "Mặc định"
+    ]
+  },
+  "realme-v50-5g": {
+    "name": "Realme V50 5G",
+    "brand": "Realme",
+    "line": "Q & V Series",
+    "folder": "assets/images/products/Realme/Q & V Series/Realme V50 5G",
+    "colors": [
+      "Mặc định"
+    ]
+  },
+  "realme-v30-5g": {
+    "name": "Realme V30 5G",
+    "brand": "Realme",
+    "line": "Q & V Series",
+    "folder": "assets/images/products/Realme/Q & V Series/Realme V30 5G",
+    "colors": [
+      "Mặc định"
+    ]
+  },
+  "honor-magic-9-pro-max": {
+    "name": "Honor Magic 9 Pro Max",
+    "brand": "Honor",
+    "line": "Magic Series",
+    "folder": "assets/images/products/Honor/Magic Series/Honor Magic 9 Pro Max",
+    "colors": [
+      "Mặc định"
+    ]
+  },
+  "honor-magic-8-pro-air": {
+    "name": "Honor Magic 8 Pro Air",
+    "brand": "Honor",
+    "line": "Magic Series",
+    "folder": "assets/images/products/Honor/Magic Series/Honor Magic 8 Pro Air",
+    "colors": [
+      "Mặc định"
+    ]
+  },
+  "honor-magic-8-pro-5g": {
+    "name": "Honor Magic 8 Pro 5G",
+    "brand": "Honor",
+    "line": "Magic Series",
+    "folder": "assets/images/products/Honor/Magic Series/Honor Magic 8 Pro 5G",
+    "colors": [
+      "Vàng Cát"
+    ]
+  },
+  "honor-magic-8-5g": {
+    "name": "Honor Magic 8 5G",
+    "brand": "Honor",
+    "line": "Magic Series",
+    "folder": "assets/images/products/Honor/Magic Series/Honor Magic 8 5G",
+    "colors": [
+      "Xanh Ngọc"
+    ]
+  },
+  "honor-magic-7-pro": {
+    "name": "Honor Magic 7 Pro",
+    "brand": "Honor",
+    "line": "Magic Series",
+    "folder": "assets/images/products/Honor/Magic Series/Honor Magic 7 Pro",
+    "colors": [
+      "Xám"
+    ]
+  },
+  "honor-magic-7-5g": {
+    "name": "Honor Magic 7 5G",
+    "brand": "Honor",
+    "line": "Magic Series",
+    "folder": "assets/images/products/Honor/Magic Series/Honor Magic 7 5G",
+    "colors": [
+      "Xanh Băng"
+    ]
+  },
+  "honor-magic-v5": {
+    "name": "Honor Magic V5",
+    "brand": "Honor",
+    "line": "Magic Series",
+    "folder": "assets/images/products/Honor/Magic Series/Honor Magic V5",
+    "colors": [
+      "Mặc định"
+    ]
+  },
+  "honor-v-purse": {
+    "name": "Honor V Purse",
+    "brand": "Honor",
+    "line": "Magic Series",
+    "folder": "assets/images/products/Honor/Magic Series/Honor V Purse",
+    "colors": [
+      "Mặc định"
+    ]
+  },
+  "honor-700-pro": {
+    "name": "Honor 700 Pro",
+    "brand": "Honor",
+    "line": "Number Series",
+    "folder": "assets/images/products/Honor/Number Series/Honor 700 Pro",
+    "colors": [
+      "Trắng Sáng"
+    ]
+  },
+  "honor-600-pro-molly": {
+    "name": "Honor 600 Pro Molly",
+    "brand": "Honor",
+    "line": "Number Series",
+    "folder": "assets/images/products/Honor/Number Series/Honor 600 Pro Molly",
+    "colors": [
+      "Molly Limited"
+    ]
+  },
+  "honor-600-pro": {
+    "name": "Honor 600 Pro",
+    "brand": "Honor",
+    "line": "Number Series",
+    "folder": "assets/images/products/Honor/Number Series/Honor 600 Pro",
+    "colors": [
+      "Cam"
+    ]
+  },
+  "honor-600-super": {
+    "name": "Honor 600 Super",
+    "brand": "Honor",
+    "line": "Number Series",
+    "folder": "assets/images/products/Honor/Number Series/Honor 600 Super",
+    "colors": [
+      "Mặc định"
+    ]
+  },
+  "honor-600-5g": {
+    "name": "Honor 600 5G",
+    "brand": "Honor",
+    "line": "Number Series",
+    "folder": "assets/images/products/Honor/Number Series/Honor 600 5G",
+    "colors": [
+      "Trắng"
+    ]
+  },
+  "honor-600-lite": {
+    "name": "Honor 600 Lite",
+    "brand": "Honor",
+    "line": "Number Series",
+    "folder": "assets/images/products/Honor/Number Series/Honor 600 Lite",
+    "colors": [
+      "Đen"
+    ]
+  },
+  "honor-600s-5g": {
+    "name": "Honor 600s 5G",
+    "brand": "Honor",
+    "line": "Number Series",
+    "folder": "assets/images/products/Honor/Number Series/Honor 600s 5G",
+    "colors": [
+      "Vàng"
+    ]
+  },
+  "honor-500-pro": {
+    "name": "Honor 500 Pro",
+    "brand": "Honor",
+    "line": "Number Series",
+    "folder": "assets/images/products/Honor/Number Series/Honor 500 Pro",
+    "colors": [
+      "Mặc định"
+    ]
+  },
+  "honor-500-5g": {
+    "name": "Honor 500 5G",
+    "brand": "Honor",
+    "line": "Number Series",
+    "folder": "assets/images/products/Honor/Number Series/Honor 500 5G",
+    "colors": [
+      "Bạc"
+    ]
+  },
+  "honor-400-5g": {
+    "name": "Honor 400 5G",
+    "brand": "Honor",
+    "line": "Number Series",
+    "folder": "assets/images/products/Honor/Number Series/Honor 400 5G",
+    "colors": [
+      "Đen"
+    ]
+  },
+  "honor-win-5g": {
+    "name": "Honor Win 5G",
+    "brand": "Honor",
+    "line": "Win, GT & Power Series",
+    "folder": "assets/images/products/Honor/Win, GT & Power Series/Honor Win 5G",
+    "colors": [
+      "Bạc Xanh"
+    ]
+  },
+  "honor-win-rt2": {
+    "name": "Honor Win RT2",
+    "brand": "Honor",
+    "line": "Win, GT & Power Series",
+    "folder": "assets/images/products/Honor/Win, GT & Power Series/Honor Win RT2",
+    "colors": [
+      "Đen Gaming"
+    ]
+  },
+  "honor-win-rt": {
+    "name": "Honor Win RT",
+    "brand": "Honor",
+    "line": "Win, GT & Power Series",
+    "folder": "assets/images/products/Honor/Win, GT & Power Series/Honor Win RT",
+    "colors": [
+      "Xanh Đen"
+    ]
+  },
+  "honor-gt-5g": {
+    "name": "Honor GT 5G",
+    "brand": "Honor",
+    "line": "Win, GT & Power Series",
+    "folder": "assets/images/products/Honor/Win, GT & Power Series/Honor GT 5G",
+    "colors": [
+      "Trắng Bạc"
+    ]
+  },
+  "honor-power-3": {
+    "name": "Honor Power 3",
+    "brand": "Honor",
+    "line": "Win, GT & Power Series",
+    "folder": "assets/images/products/Honor/Win, GT & Power Series/Honor Power 3",
+    "colors": [
+      "Xanh"
+    ]
+  },
+  "honor-power-2": {
+    "name": "Honor Power 2",
+    "brand": "Honor",
+    "line": "Win, GT & Power Series",
+    "folder": "assets/images/products/Honor/Win, GT & Power Series/Honor Power 2",
+    "colors": [
+      "Cam"
+    ]
+  },
+  "honor-power": {
+    "name": "Honor Power",
+    "brand": "Honor",
+    "line": "Win, GT & Power Series",
+    "folder": "assets/images/products/Honor/Win, GT & Power Series/Honor Power",
+    "colors": [
+      "Vàng Kem"
+    ]
+  },
+  "honor-x90-pro-max": {
+    "name": "Honor X90 Pro Max",
+    "brand": "Honor",
+    "line": "X Series",
+    "folder": "assets/images/products/Honor/X Series/Honor X90 Pro Max",
+    "colors": [
+      "Đen"
+    ]
+  },
+  "honor-x80-pro-max": {
+    "name": "Honor X80 Pro Max",
+    "brand": "Honor",
+    "line": "X Series",
+    "folder": "assets/images/products/Honor/X Series/Honor X80 Pro Max",
+    "colors": [
+      "Bạc"
+    ]
+  },
+  "honor-x70": {
+    "name": "Honor X70",
+    "brand": "Honor",
+    "line": "X Series",
+    "folder": "assets/images/products/Honor/X Series/Honor X70",
+    "colors": [
+      "Xanh Ngọc"
+    ]
+  },
+  "honor-x9e-pro-5g": {
+    "name": "Honor X9e Pro 5G",
+    "brand": "Honor",
+    "line": "X Series",
+    "folder": "assets/images/products/Honor/X Series/Honor X9e Pro 5G",
+    "colors": [
+      "Nâu Đỏ"
+    ]
+  },
+  "honor-x9e": {
+    "name": "Honor X9e",
+    "brand": "Honor",
+    "line": "X Series",
+    "folder": "assets/images/products/Honor/X Series/Honor X9e",
+    "colors": [
+      "Mặc định"
+    ]
+  },
+  "honor-x9d-5g": {
+    "name": "Honor X9d 5G",
+    "brand": "Honor",
+    "line": "X Series",
+    "folder": "assets/images/products/Honor/X Series/Honor X9d 5G",
+    "colors": [
+      "Đỏ"
+    ]
+  },
+  "honor-x8d": {
+    "name": "Honor X8d",
+    "brand": "Honor",
+    "line": "X Series",
+    "folder": "assets/images/products/Honor/X Series/Honor X8d",
+    "colors": [
+      "Xanh"
+    ]
+  },
+  "honor-x7d-5g": {
+    "name": "Honor X7d 5G",
+    "brand": "Honor",
+    "line": "X Series",
+    "folder": "assets/images/products/Honor/X Series/Honor X7d 5G",
+    "colors": [
+      "Vàng Gold"
+    ]
+  },
+  "honor-x7d-8-128": {
+    "name": "Honor X7d (8/128)",
+    "brand": "Honor",
+    "line": "X Series",
+    "folder": "assets/images/products/Honor/X Series/Honor X7d (8-128)",
+    "colors": [
+      "Đen"
+    ]
+  },
+  "honor-x6e": {
+    "name": "Honor X6e",
+    "brand": "Honor",
+    "line": "X Series",
+    "folder": "assets/images/products/Honor/X Series/Honor X6e",
+    "colors": [
+      "Vàng"
+    ]
+  },
+  "honor-x6c": {
+    "name": "Honor X6c",
+    "brand": "Honor",
+    "line": "X Series",
+    "folder": "assets/images/products/Honor/X Series/Honor X6c",
+    "colors": [
+      "Trắng"
+    ]
+  },
+  "honor-x5c-plus": {
+    "name": "Honor X5c Plus",
+    "brand": "Honor",
+    "line": "X Series",
+    "folder": "assets/images/products/Honor/X Series/Honor X5c Plus",
+    "colors": [
+      "Đen"
+    ]
+  },
+  "honor-play-10": {
+    "name": "Honor Play 10",
+    "brand": "Honor",
+    "line": "Play Series",
+    "folder": "assets/images/products/Honor/Play Series/Honor Play 10",
+    "colors": [
+      "Đen"
+    ]
+  },
+  "honor-play": {
+    "name": "Honor Play",
+    "brand": "Honor",
+    "line": "Play Series",
+    "folder": "assets/images/products/Honor/Play Series/Honor Play",
+    "colors": [
+      "Xanh Mint"
+    ]
+  },
+  "motorola-edge-60-fusion-5g": {
+    "name": "Motorola Edge 60 Fusion 5G",
+    "brand": "Motorola",
+    "line": "Edge",
+    "folder": "assets/images/products/Motorola/Edge/Motorola Edge 60 Fusion 5G",
+    "colors": [
+      "Xám",
+      "Xanh Nước Biển"
+    ]
+  },
+  "motorola-edge-70-fusion": {
+    "name": "Motorola Edge 70 Fusion",
+    "brand": "Motorola",
+    "line": "Edge",
+    "folder": "assets/images/products/Motorola/Edge/Motorola Edge 70 Fusion",
+    "colors": [
+      "Xanh Bạc Hà",
+      "Đen",
+      "Xanh lam"
+    ]
+  },
+  "motorola-edge-70": {
+    "name": "Motorola Edge 70",
+    "brand": "Motorola",
+    "line": "Edge",
+    "folder": "assets/images/products/Motorola/Edge/Motorola Edge 70",
+    "colors": [
+      "Xám",
+      "Xanh ngọc",
+      "Xanh bộ đội"
+    ]
+  },
+  "motorola-g06-power": {
+    "name": "Motorola G06 POWER",
+    "brand": "Motorola",
+    "line": "G Series",
+    "folder": "assets/images/products/Motorola/G Series/Motorola G06 POWER",
+    "colors": [
+      "Nâu",
+      "Xanh Dương"
+    ]
+  },
+  "motorola-g35-5g": {
+    "name": "Motorola G35 5G",
+    "brand": "Motorola",
+    "line": "G Series",
+    "folder": "assets/images/products/Motorola/G Series/Motorola G35 5G",
+    "colors": [
+      "Đen",
+      "Xanh lá"
+    ]
+  },
+  "motorola-moto-g37-5g": {
+    "name": "Motorola Moto G37 5G",
+    "brand": "Motorola",
+    "line": "G Series",
+    "folder": "assets/images/products/Motorola/G Series/Motorola Moto G37 5G",
+    "colors": [
+      "Hồng",
+      "Xám",
+      "Xanh Dương"
+    ]
+  },
+  "motorola-g57-power-5g": {
+    "name": "Motorola G57 Power 5G",
+    "brand": "Motorola",
+    "line": "G Series",
+    "folder": "assets/images/products/Motorola/G Series/Motorola G57 Power 5G",
+    "colors": [
+      "Xanh rêu",
+      "Xanh dương đậm",
+      "Xanh Bạc Hà"
+    ]
+  },
+  "motorola-g86-power-5g": {
+    "name": "Motorola G86 POWER 5G",
+    "brand": "Motorola",
+    "line": "G Series",
+    "folder": "assets/images/products/Motorola/G Series/Motorola G86 POWER 5G",
+    "colors": [
+      "Xanh tím",
+      "Xanh đen"
+    ]
+  },
+  "motorola-razr-60-5g": {
+    "name": "Motorola Razr 60 5G",
+    "brand": "Motorola",
+    "line": "Razr",
+    "folder": "assets/images/products/Motorola/Razr/Motorola Razr 60 5G",
+    "colors": [
+      "Xanh Dương",
+      "Trắng - Kem"
+    ]
+  },
+  "motorola-razr-fold-5g": {
+    "name": "Motorola Razr Fold 5G",
+    "brand": "Motorola",
+    "line": "Razr",
+    "folder": "assets/images/products/Motorola/Razr/Motorola Razr Fold 5G",
+    "colors": [
+      "Trắng",
+      "Xanh đen"
+    ]
+  },
+  "motorola-signature": {
+    "name": "Motorola Signature",
+    "brand": "Motorola",
+    "line": "Signature",
+    "folder": "assets/images/products/Motorola/Signature/Motorola Signature",
+    "colors": [
+      "Ghi đen",
+      "Xanh Oliu"
+    ]
+  },
+  "sony-xperia-1-viii": {
+    "name": "Sony Xperia 1 VIII",
+    "brand": "Sony",
+    "line": "Xperia 1",
+    "folder": "assets/images/products/Sony/Xperia 1/Sony Xperia 1 VIII",
+    "colors": [
+      "Bạc",
+      "Đỏ",
+      "Đen"
+    ]
+  },
+  "sony-xperia-1-vii": {
+    "name": "Sony Xperia 1 VII",
+    "brand": "Sony",
+    "line": "Xperia 1",
+    "folder": "assets/images/products/Sony/Xperia 1/Sony Xperia 1 VII",
+    "colors": [
+      "Tím",
+      "Đen",
+      "Xanh lá"
+    ]
+  },
+  "sony-xperia-10-viii": {
+    "name": "Sony Xperia 10 VIII",
+    "brand": "Sony",
+    "line": "Xperia 10",
+    "folder": "assets/images/products/Sony/Xperia 10/Sony Xperia 10 VIII",
+    "colors": []
+  },
+  "sony-xperia-5-iv": {
+    "name": "Sony Xperia 5 IV",
+    "brand": "Sony",
+    "line": "Xperia 5",
+    "folder": "assets/images/products/Sony/Xperia 5/Sony Xperia 5 IV",
+    "colors": [
+      "Đen",
+      "Xanh lá",
+      "Trắng"
+    ]
+  },
+  "sony-xperia-5-v": {
+    "name": "Sony Xperia 5 V",
+    "brand": "Sony",
+    "line": "Xperia 5",
+    "folder": "assets/images/products/Sony/Xperia 5/Sony Xperia 5 V",
+    "colors": [
+      "Đen",
+      "Bạc",
+      "Xanh dương"
+    ]
+  },
+  "sony-xperia-10-v": {
+    "name": "Sony Xperia 10 V",
+    "brand": "Sony",
+    "line": "Xperia 10",
+    "folder": "assets/images/products/Sony/Xperia 10/Sony Xperia 10 V",
+    "colors": [
+      "Trắng",
+      "Xanh lá",
+      "Tím",
+      "Đen"
+    ]
+  },
+  "sony-xperia-x-compact": {
+    "name": "Sony Xperia X Compact",
+    "brand": "Sony",
+    "line": "Xperia XZ - Z - Khác",
+    "folder": "assets/images/products/Sony/Xperia XZ - Z - Khác/Sony Xperia X Compact",
+    "colors": []
+  },
+  "vivo-iqoo-z11x": {
+    "name": "Vivo iQOO Z11x",
+    "brand": "Vivo",
+    "line": "iQOO",
+    "folder": "assets/images/products/Vivo/iQOO/Vivo iQOO Z11x",
+    "colors": [
+      "Trắng",
+      "Xanh",
+      "Đen"
+    ]
+  },
+  "vivo-iqoo-z11-turbo": {
+    "name": "Vivo iQOO Z11 Turbo",
+    "brand": "Vivo",
+    "line": "iQOO",
+    "folder": "assets/images/products/Vivo/iQOO/Vivo iQOO Z11 Turbo",
+    "colors": [
+      "Xanh",
+      "Hồng",
+      "Trắng",
+      "Đen"
+    ]
+  },
+  "vivo-iqoo-neo-12": {
+    "name": "Vivo iQOO Neo 12",
+    "brand": "Vivo",
+    "line": "iQOO",
+    "folder": "assets/images/products/Vivo/iQOO/Vivo iQOO Neo 12",
+    "colors": [
+      "Xám",
+      "Xanh dương",
+      "Đen"
+    ]
+  },
+  "vivo-iqoo-15": {
+    "name": "Vivo iQOO 15",
+    "brand": "Vivo",
+    "line": "iQOO",
+    "folder": "assets/images/products/Vivo/iQOO/Vivo iQOO 15",
+    "colors": [
+      "Trắng",
+      "Đen",
+      "Đổi màu",
+      "Xanh lá",
+      "Xanh dương"
+    ]
+  },
+  "vivo-iqoo-16": {
+    "name": "Vivo iQOO 16",
+    "brand": "Vivo",
+    "line": "iQOO",
+    "folder": "assets/images/products/Vivo/iQOO/Vivo iQOO 16",
+    "colors": [
+      "Xanh đậm",
+      "Đa sắc",
+      "Bạc"
+    ]
+  },
+  "vivo-y04-chinh-hang": {
+    "name": "Vivo Y04 Chính hãng",
+    "brand": "Vivo",
+    "line": "Y Series",
+    "folder": "assets/images/products/Vivo/Y Series/Vivo Y04 Chính hãng",
+    "colors": [
+      "Vàng titan",
+      "Xanh Phỉ Thúy"
+    ]
+  },
+  "vivo-y19s-pro-chinh-hang": {
+    "name": "Vivo Y19s Pro Chính hãng",
+    "brand": "Vivo",
+    "line": "Y Series",
+    "folder": "assets/images/products/Vivo/Y Series/Vivo Y19s Pro Chính hãng",
+    "colors": [
+      "Xanh Bǎng Giá",
+      "Bạc Cực Quang",
+      "Đen Kim Cương"
+    ]
+  },
+  "vivo-y21d-chinh-hang": {
+    "name": "Vivo Y21d Chính hãng",
+    "brand": "Vivo",
+    "line": "Y Series",
+    "folder": "assets/images/products/Vivo/Y Series/Vivo Y21d Chính hãng",
+    "colors": [
+      "Tím",
+      "Đen"
+    ]
+  },
+  "vivo-iqoo-z10x-5g": {
+    "name": "Vivo iQOO Z10x 5G",
+    "brand": "Vivo",
+    "line": "iQOO",
+    "folder": "assets/images/products/Vivo/iQOO/Vivo iQOO Z10x 5G",
+    "colors": [
+      "Xanh",
+      "Titan",
+      "Đen"
+    ]
+  },
+  "vivo-y78-5g": {
+    "name": "Vivo Y78 5G",
+    "brand": "Vivo",
+    "line": "Y Series",
+    "folder": "assets/images/products/Vivo/Y Series/Vivo Y78 5G",
+    "colors": [
+      "Vàng",
+      "Xanh",
+      "Đen"
+    ]
+  },
+  "vivo-iqoo-z9-turbo-endurance-edition": {
+    "name": "Vivo iQOO Z9 Turbo Endurance Edition",
+    "brand": "Vivo",
+    "line": "iQOO",
+    "folder": "assets/images/products/Vivo/iQOO/Vivo iQOO Z9 Turbo Endurance Edition",
+    "colors": [
+      "Xanh dương",
+      "Trắng",
+      "Đen"
+    ]
+  },
+  "vivo-y31d-chinh-hang": {
+    "name": "Vivo Y31d Chính hãng",
+    "brand": "Vivo",
+    "line": "Y Series",
+    "folder": "assets/images/products/Vivo/Y Series/Vivo Y31d Chính hãng",
+    "colors": [
+      "Trắng",
+      "Đen"
+    ]
+  },
+  "vivo-iqoo-z11": {
+    "name": "Vivo iQOO Z11",
+    "brand": "Vivo",
+    "line": "iQOO",
+    "folder": "assets/images/products/Vivo/iQOO/Vivo iQOO Z11",
+    "colors": [
+      "Trắng",
+      "Xanh",
+      "Đen"
+    ]
+  },
+  "vivo-iqoo-z10-turbo": {
+    "name": "Vivo iQOO Z10 Turbo",
+    "brand": "Vivo",
+    "line": "iQOO",
+    "folder": "assets/images/products/Vivo/iQOO/Vivo iQOO Z10 Turbo",
+    "colors": [
+      "Sa Mạc",
+      "Cam",
+      "Đen",
+      "Trắng"
+    ]
+  },
+  "vivo-iqoo-z10-turbo-plus": {
+    "name": "Vivo iQOO Z10 Turbo Plus",
+    "brand": "Vivo",
+    "line": "iQOO",
+    "folder": "assets/images/products/Vivo/iQOO/Vivo iQOO Z10 Turbo Plus",
+    "colors": [
+      "Xám",
+      "Vàng Sa Mạc",
+      "Trắng"
+    ]
+  },
+  "vivo-x200-5g": {
+    "name": "Vivo X200 5G",
+    "brand": "Vivo",
+    "line": "X Series",
+    "folder": "assets/images/products/Vivo/X Series/Vivo X200 5G",
+    "colors": [
+      "Titan",
+      "Trắng",
+      "Xanh Sapphire",
+      "Đen"
+    ]
+  },
+  "vivo-iqoo-15t": {
+    "name": "Vivo iQOO 15T",
+    "brand": "Vivo",
+    "line": "iQOO",
+    "folder": "assets/images/products/Vivo/iQOO/Vivo iQOO 15T",
+    "colors": [
+      "Đen",
+      "Xanh",
+      "Trắng"
+    ]
+  },
+  "vivo-x200-pro-mini": {
+    "name": "Vivo X200 Pro Mini",
+    "brand": "Vivo",
+    "line": "X Series",
+    "folder": "assets/images/products/Vivo/X Series/Vivo X200 Pro Mini",
+    "colors": [
+      "Xanh lá",
+      "Hồng",
+      "Đen",
+      "Trắng",
+      "Tím"
+    ]
+  },
+  "vivo-x200s-5g": {
+    "name": "Vivo X200s 5G",
+    "brand": "Vivo",
+    "line": "X Series",
+    "folder": "assets/images/products/Vivo/X Series/Vivo X200s 5G",
+    "colors": [
+      "Xanh bạc hà",
+      "Tím",
+      "Trắng",
+      "Đen"
+    ]
+  },
+  "vivo-iqoo-13-5g": {
+    "name": "Vivo iQOO 13 5G",
+    "brand": "Vivo",
+    "line": "iQOO",
+    "folder": "assets/images/products/Vivo/iQOO/Vivo iQOO 13 5G",
+    "colors": [
+      "Trắng",
+      "Đen",
+      "Xanh",
+      "Xám"
+    ]
+  },
+  "vivo-x300-5g": {
+    "name": "Vivo X300 5G",
+    "brand": "Vivo",
+    "line": "X Series",
+    "folder": "assets/images/products/Vivo/X Series/Vivo X300 5G",
+    "colors": [
+      "Vàng hồng",
+      "Xanh",
+      "Đen",
+      "Tím"
+    ]
+  },
+  "vivo-x200-pro-5g": {
+    "name": "Vivo X200 Pro 5G",
+    "brand": "Vivo",
+    "line": "X Series",
+    "folder": "assets/images/products/Vivo/X Series/Vivo X200 Pro 5G",
+    "colors": [
+      "Xanh Sapphire",
+      "Đen",
+      "Trắng",
+      "Titan"
+    ]
+  },
+  "vivo-x200-ultra": {
+    "name": "Vivo X200 Ultra",
+    "brand": "Vivo",
+    "line": "X Series",
+    "folder": "assets/images/products/Vivo/X Series/Vivo X200 Ultra",
+    "colors": [
+      "Trắng",
+      "Đen",
+      "Đỏ"
+    ]
+  },
+  "vivo-iqoo-z10-lite-5g": {
+    "name": "Vivo iQOO Z10 Lite 5G",
+    "brand": "Vivo",
+    "line": "iQOO",
+    "folder": "assets/images/products/Vivo/iQOO/Vivo iQOO Z10 Lite 5G",
+    "colors": [
+      "Xanh dương",
+      "Xanh Lục Bảo"
+    ]
+  },
+  "vivo-y300-5g": {
+    "name": "Vivo Y300 5G",
+    "brand": "Vivo",
+    "line": "Y Series",
+    "folder": "assets/images/products/Vivo/Y Series/Vivo Y300 5G",
+    "colors": [
+      "Xanh",
+      "Trắng",
+      "Đen"
+    ]
+  },
+  "vivo-y300t-5g": {
+    "name": "Vivo Y300t 5G",
+    "brand": "Vivo",
+    "line": "Y Series",
+    "folder": "assets/images/products/Vivo/Y Series/Vivo Y300t 5G",
+    "colors": [
+      "Trắng Vân Đá",
+      "Xanh Dương",
+      "Nâu Cà Phê"
+    ]
+  },
+  "vivo-iqoo-z11-lite-44w-5g": {
+    "name": "Vivo iQOO Z11 Lite 44W 5G",
+    "brand": "Vivo",
+    "line": "iQOO",
+    "folder": "assets/images/products/Vivo/iQOO/Vivo iQOO Z11 Lite 44W 5G",
+    "colors": [
+      "Xanh đậm",
+      "Bạc"
+    ]
+  },
+  "vivo-y500-5g": {
+    "name": "Vivo Y500 5G",
+    "brand": "Vivo",
+    "line": "Y Series",
+    "folder": "assets/images/products/Vivo/Y Series/Vivo Y500 5G",
+    "colors": [
+      "Tím",
+      "Xanh",
+      "Đen"
+    ]
+  },
+  "vivo-y28s-5g-global": {
+    "name": "Vivo Y28s 5G Global",
+    "brand": "Vivo",
+    "line": "Y Series",
+    "folder": "assets/images/products/Vivo/Y Series/Vivo Y28s 5G Global",
+    "colors": [
+      "Tím",
+      "Nâu"
+    ]
+  },
+  "vivo-iqoo-z10r-dgw": {
+    "name": "Vivo iQOO Z10R DGW",
+    "brand": "Vivo",
+    "line": "iQOO",
+    "folder": "assets/images/products/Vivo/iQOO/Vivo iQOO Z10R DGW",
+    "colors": [
+      "Xanh",
+      "Trắng"
+    ]
+  },
+  "vivo-y200-gt-5g": {
+    "name": "Vivo Y200 GT 5G",
+    "brand": "Vivo",
+    "line": "Y Series",
+    "folder": "assets/images/products/Vivo/Y Series/Vivo Y200 GT 5G",
+    "colors": [
+      "Xanh",
+      "Đen"
+    ]
+  },
+  "vivo-y29-chinh-hang": {
+    "name": "Vivo Y29 Chính hãng",
+    "brand": "Vivo",
+    "line": "Y Series",
+    "folder": "assets/images/products/Vivo/Y Series/Vivo Y29 Chính hãng",
+    "colors": [
+      "Trắng",
+      "Nâu"
+    ]
+  },
+  "vivo-v40-lite-chinh-hang": {
+    "name": "Vivo V40 Lite Chính hãng",
+    "brand": "Vivo",
+    "line": "V Series",
+    "folder": "assets/images/products/Vivo/V Series/Vivo V40 Lite Chính hãng",
+    "colors": [
+      "Tím thời không",
+      "Bạc Titan",
+      "Đen vũ trụ"
+    ]
+  },
+  "vivo-t3-5g": {
+    "name": "Vivo T3 5G",
+    "brand": "Vivo",
+    "line": "T Series",
+    "folder": "assets/images/products/Vivo/T Series/Vivo T3 5G",
+    "colors": [
+      "Xanh Pha Lê",
+      "Xanh Vũ Trụ"
+    ]
+  },
+  "vivo-y400-pro-plus": {
+    "name": "Vivo Y400 Pro Plus",
+    "brand": "Vivo",
+    "line": "Y Series",
+    "folder": "assets/images/products/Vivo/Y Series/Vivo Y400 Pro Plus",
+    "colors": []
+  },
+  "vivo-s20-5g": {
+    "name": "Vivo S20 5G",
+    "brand": "Vivo",
+    "line": "S Series",
+    "folder": "assets/images/products/Vivo/S Series/Vivo S20 5G",
+    "colors": [
+      "Vàng nhạt",
+      "Trắng kem",
+      "Đen xám"
+    ]
+  },
+  "vivo-y300-pro-plus": {
+    "name": "Vivo Y300 Pro Plus",
+    "brand": "Vivo",
+    "line": "Y Series",
+    "folder": "assets/images/products/Vivo/Y Series/Vivo Y300 Pro Plus",
+    "colors": [
+      "Bạc",
+      "Đen",
+      "Hồng"
+    ]
+  },
+  "vivo-y37-pro-5g": {
+    "name": "Vivo Y37 Pro 5G",
+    "brand": "Vivo",
+    "line": "Y Series",
+    "folder": "assets/images/products/Vivo/Y Series/Vivo Y37 Pro 5G",
+    "colors": [
+      "Vàng",
+      "Xanh lá",
+      "Đen"
+    ]
+  },
+  "vivo-iqoo-z10-5g": {
+    "name": "Vivo iQOO Z10 5G",
+    "brand": "Vivo",
+    "line": "iQOO",
+    "folder": "assets/images/products/Vivo/iQOO/Vivo iQOO Z10 5G",
+    "colors": []
+  },
+  "vivo-y300-gt": {
+    "name": "Vivo Y300 GT",
+    "brand": "Vivo",
+    "line": "Y Series",
+    "folder": "assets/images/products/Vivo/Y Series/Vivo Y300 GT",
+    "colors": [
+      "Vàng Sa Mạc",
+      "Đen"
+    ]
+  },
+  "vivo-iqoo-neo-9-pro-5g": {
+    "name": "Vivo iQOO Neo 9 Pro 5G",
+    "brand": "Vivo",
+    "line": "iQOO",
+    "folder": "assets/images/products/Vivo/iQOO/Vivo iQOO Neo 9 Pro 5G",
+    "colors": [
+      "Trắng đỏ",
+      "Xanh dương",
+      "Đen"
+    ]
+  },
+  "vivo-y100-chinh-hang": {
+    "name": "Vivo Y100 Chính hãng",
+    "brand": "Vivo",
+    "line": "Y Series",
+    "folder": "assets/images/products/Vivo/Y Series/Vivo Y100 Chính hãng",
+    "colors": [
+      "Kim Cương Xanh",
+      "Pha Lê Đen"
+    ]
+  },
+  "vivo-v40-lite-5g-tich-hop-ai": {
+    "name": "Vivo V40 Lite 5G - Tích hợp AI",
+    "brand": "Vivo",
+    "line": "V Series",
+    "folder": "assets/images/products/Vivo/V Series/Vivo V40 Lite 5G - Tích hợp AI",
+    "colors": [
+      "Bạc Titan",
+      "Tím Than"
+    ]
+  },
+  "vivo-iqoo-neo-10r-5g": {
+    "name": "Vivo iQOO Neo 10R 5G",
+    "brand": "Vivo",
+    "line": "iQOO",
+    "folder": "assets/images/products/Vivo/iQOO/Vivo iQOO Neo 10R 5G",
+    "colors": [
+      "Xanh dương",
+      "Titan ánh trăng"
+    ]
+  },
+  "vivo-iqoo-z11s": {
+    "name": "Vivo iQOO Z11S",
+    "brand": "Vivo",
+    "line": "iQOO",
+    "folder": "assets/images/products/Vivo/iQOO/Vivo iQOO Z11S",
+    "colors": [
+      "Trắng",
+      "Đen",
+      "Xanh"
+    ]
+  },
+  "vivo-y700-pro-max": {
+    "name": "Vivo Y700 Pro Max",
+    "brand": "Vivo",
+    "line": "Y Series",
+    "folder": "assets/images/products/Vivo/Y Series/Vivo Y700 Pro Max",
+    "colors": []
+  },
+  "vivo-y600-pro": {
+    "name": "Vivo Y600 Pro",
+    "brand": "Vivo",
+    "line": "Y Series",
+    "folder": "assets/images/products/Vivo/Y Series/Vivo Y600 Pro",
+    "colors": [
+      "Tím",
+      "Xanh",
+      "Vàng",
+      "Đen"
+    ]
+  },
+  "vivo-iqoo-neo-10s": {
+    "name": "Vivo iQOO Neo 10S",
+    "brand": "Vivo",
+    "line": "iQOO",
+    "folder": "assets/images/products/Vivo/iQOO/Vivo iQOO Neo 10S",
+    "colors": []
+  },
+  "vivo-v40e-5g": {
+    "name": "Vivo V40e 5G",
+    "brand": "Vivo",
+    "line": "V Series",
+    "folder": "assets/images/products/Vivo/V Series/Vivo V40e 5G",
+    "colors": [
+      "Vàng đồng",
+      "Xanh bạc hà"
+    ]
+  },
+  "vivo-v50e-5g": {
+    "name": "Vivo V50e 5G",
+    "brand": "Vivo",
+    "line": "V Series",
+    "folder": "assets/images/products/Vivo/V Series/Vivo V50e 5G",
+    "colors": [
+      "Xanh",
+      "Trắng"
+    ]
+  },
+  "vivo-v60e-5g": {
+    "name": "Vivo V60e 5G",
+    "brand": "Vivo",
+    "line": "V Series",
+    "folder": "assets/images/products/Vivo/V Series/Vivo V60e 5G",
+    "colors": [
+      "Tím",
+      "Vàng"
+    ]
+  },
+  "vivo-iqoo-neo-10s-pro": {
+    "name": "Vivo iQOO Neo 10S Pro",
+    "brand": "Vivo",
+    "line": "iQOO",
+    "folder": "assets/images/products/Vivo/iQOO/Vivo iQOO Neo 10S Pro",
+    "colors": []
+  },
+  "vivo-t3-ultra-5g": {
+    "name": "Vivo T3 Ultra 5G",
+    "brand": "Vivo",
+    "line": "T Series",
+    "folder": "assets/images/products/Vivo/T Series/Vivo T3 Ultra 5G",
+    "colors": [
+      "Xanh",
+      "Xám"
+    ]
+  },
+  "vivo-s30-5g": {
+    "name": "Vivo S30 5G",
+    "brand": "Vivo",
+    "line": "S Series",
+    "folder": "assets/images/products/Vivo/S Series/Vivo S30 5G",
+    "colors": [
+      "Hồng",
+      "Xanh dương",
+      "Đe",
+      "Vàng"
+    ]
+  },
+  "vivo-v50-lite-5g-chinh-hang": {
+    "name": "Vivo V50 Lite 5G Chính hãng",
+    "brand": "Vivo",
+    "line": "V Series",
+    "folder": "assets/images/products/Vivo/V Series/Vivo V50 Lite 5G Chính hãng",
+    "colors": [
+      "Đen Phantom",
+      "Tím Fantasy",
+      "Vàng Titan"
+    ]
+  },
+  "vivo-x300-fe-5g": {
+    "name": "Vivo X300 FE 5G",
+    "brand": "Vivo",
+    "line": "X Series",
+    "folder": "assets/images/products/Vivo/X Series/Vivo X300 FE 5G",
+    "colors": []
+  },
+  "vivo-v40-5g": {
+    "name": "Vivo V40 5G",
+    "brand": "Vivo",
+    "line": "V Series",
+    "folder": "assets/images/products/Vivo/V Series/Vivo V40 5G",
+    "colors": [
+      "Tím",
+      "Xanh",
+      "Xám"
+    ]
+  },
+  "vivo-iqoo-15-mini": {
+    "name": "Vivo iQOO 15 Mini",
+    "brand": "Vivo",
+    "line": "iQOO",
+    "folder": "assets/images/products/Vivo/iQOO/Vivo iQOO 15 Mini",
+    "colors": []
+  },
+  "vivo-s50-5g": {
+    "name": "Vivo S50 5G",
+    "brand": "Vivo",
+    "line": "S Series",
+    "folder": "assets/images/products/Vivo/S Series/Vivo S50 5G",
+    "colors": [
+      "Xanh dương",
+      "Tím",
+      "Đen",
+      "Trắng"
+    ]
+  },
+  "vivo-iqoo-neo-11-pro": {
+    "name": "Vivo iQOO Neo 11 Pro",
+    "brand": "Vivo",
+    "line": "iQOO",
+    "folder": "assets/images/products/Vivo/iQOO/Vivo iQOO Neo 11 Pro",
+    "colors": []
+  },
+  "vivo-s30-pro-mini": {
+    "name": "Vivo S30 Pro Mini",
+    "brand": "Vivo",
+    "line": "S Series",
+    "folder": "assets/images/products/Vivo/S Series/Vivo S30 Pro Mini",
+    "colors": [
+      "Xanh",
+      "Hồng",
+      "Vàng",
+      "Đen"
+    ]
+  },
+  "vivo-iqoo-15r": {
+    "name": "Vivo iQOO 15R",
+    "brand": "Vivo",
+    "line": "iQOO",
+    "folder": "assets/images/products/Vivo/iQOO/Vivo iQOO 15R",
+    "colors": [
+      "Bạc",
+      "Đen"
+    ]
+  },
+  "vivo-v70-lite": {
+    "name": "Vivo V70 Lite",
+    "brand": "Vivo",
+    "line": "V Series",
+    "folder": "assets/images/products/Vivo/V Series/Vivo V70 Lite",
+    "colors": []
+  },
+  "vivo-s70-5g": {
+    "name": "Vivo S70 5G",
+    "brand": "Vivo",
+    "line": "S Series",
+    "folder": "assets/images/products/Vivo/S Series/Vivo S70 5G",
+    "colors": [
+      "Trắng",
+      "Xanh",
+      "Đen"
+    ]
+  },
+  "vivo-iqoo-16s": {
+    "name": "Vivo iQOO 16s",
+    "brand": "Vivo",
+    "line": "iQOO",
+    "folder": "assets/images/products/Vivo/iQOO/Vivo iQOO 16s",
+    "colors": [
+      "Đen Alpha",
+      "Xám Vector"
+    ]
+  },
+  "vivo-s50-pro-mini": {
+    "name": "Vivo S50 Pro Mini",
+    "brand": "Vivo",
+    "line": "S Series",
+    "folder": "assets/images/products/Vivo/S Series/Vivo S50 Pro Mini",
+    "colors": [
+      "Tím",
+      "Trắng",
+      "Đen"
+    ]
+  },
+  "vivo-iqoo-z12-turbo": {
+    "name": "Vivo iQOO Z12 Turbo",
+    "brand": "Vivo",
+    "line": "iQOO",
+    "folder": "assets/images/products/Vivo/iQOO/Vivo iQOO Z12 Turbo",
+    "colors": []
+  },
+  "vivo-iqoo-16r": {
+    "name": "Vivo iQOO 16R",
+    "brand": "Vivo",
+    "line": "iQOO",
+    "folder": "assets/images/products/Vivo/iQOO/Vivo iQOO 16R",
+    "colors": []
+  },
+  "vivo-v40-pro-5g": {
+    "name": "Vivo V40 Pro 5G",
+    "brand": "Vivo",
+    "line": "V Series",
+    "folder": "assets/images/products/Vivo/V Series/Vivo V40 Pro 5G",
+    "colors": [
+      "Xanh",
+      "Xám",
+      "Trắng"
+    ]
+  },
+  "vivo-s70-flagship-edition": {
+    "name": "Vivo S70 Flagship Edition",
+    "brand": "Vivo",
+    "line": "S Series",
+    "folder": "assets/images/products/Vivo/S Series/Vivo S70 Flagship Edition",
+    "colors": [
+      "Trắng",
+      "Xanh",
+      "Đen"
+    ]
+  },
+  "vivo-x300-pro-mini": {
+    "name": "Vivo X300 Pro Mini",
+    "brand": "Vivo",
+    "line": "X Series",
+    "folder": "assets/images/products/Vivo/X Series/Vivo X300 Pro Mini",
+    "colors": []
+  },
+  "vivo-x200-fe": {
+    "name": "Vivo X200 FE",
+    "brand": "Vivo",
+    "line": "X Series",
+    "folder": "assets/images/products/Vivo/X Series/Vivo X200 FE",
+    "colors": [
+      "Vàng",
+      "Xanh dương",
+      "Hồng",
+      "Đen"
+    ]
+  },
+  "vivo-x100s-pro-5g": {
+    "name": "Vivo X100s Pro 5G",
+    "brand": "Vivo",
+    "line": "X Series",
+    "folder": "assets/images/products/Vivo/X Series/Vivo X100s Pro 5G",
+    "colors": [
+      "Xám",
+      "Trắng",
+      "Titanium"
+    ]
+  },
+  "vivo-x300-e": {
+    "name": "Vivo X300 E",
+    "brand": "Vivo",
+    "line": "X Series",
+    "folder": "assets/images/products/Vivo/X Series/Vivo X300 E",
+    "colors": [
+      "Đen",
+      "Trắng",
+      "Cam"
+    ]
+  },
+  "vivo-x300s": {
+    "name": "Vivo X300s",
+    "brand": "Vivo",
+    "line": "X Series",
+    "folder": "assets/images/products/Vivo/X Series/Vivo X300s",
+    "colors": [
+      "Xanh",
+      "Tím",
+      "Bạc",
+      "Titan"
+    ]
+  },
+  "vivo-x100-ultra-5g": {
+    "name": "Vivo X100 Ultra 5G",
+    "brand": "Vivo",
+    "line": "X Series",
+    "folder": "assets/images/products/Vivo/X Series/Vivo X100 Ultra 5G",
+    "colors": [
+      "Titanium",
+      "Trắng",
+      "Xám"
+    ]
+  },
+  "vivo-x500-e-5g": {
+    "name": "Vivo X500 E 5G",
+    "brand": "Vivo",
+    "line": "X Series",
+    "folder": "assets/images/products/Vivo/X Series/Vivo X500 E 5G",
+    "colors": [
+      "Đen",
+      "Xanh"
+    ]
+  },
+  "vivo-iqoo-15-ultra": {
+    "name": "Vivo iQOO 15 Ultra",
+    "brand": "Vivo",
+    "line": "iQOO",
+    "folder": "assets/images/products/Vivo/iQOO/Vivo iQOO 15 Ultra",
+    "colors": [
+      "Đen",
+      "Bạc"
+    ]
+  },
+  "vivo-x500s-5g": {
+    "name": "Vivo X500s 5G",
+    "brand": "Vivo",
+    "line": "X Series",
+    "folder": "assets/images/products/Vivo/X Series/Vivo X500s 5G",
+    "colors": []
+  },
+  "vivo-x500-pro": {
+    "name": "Vivo X500 Pro",
+    "brand": "Vivo",
+    "line": "X Series",
+    "folder": "assets/images/products/Vivo/X Series/Vivo X500 Pro",
+    "colors": [
+      "Xanh bạc",
+      "Đen",
+      "Cam",
+      "Trắng"
+    ]
+  },
+  "vivo-x-fold-5": {
+    "name": "Vivo X Fold 5",
+    "brand": "Vivo",
+    "line": "X Fold",
+    "folder": "assets/images/products/Vivo/X Fold/Vivo X Fold 5",
+    "colors": [
+      "Xanh lá",
+      "Đen",
+      "Trắng"
+    ]
+  },
+  "vivo-x500-ultra": {
+    "name": "Vivo X500 Ultra",
+    "brand": "Vivo",
+    "line": "X Series",
+    "folder": "assets/images/products/Vivo/X Series/Vivo X500 Ultra",
+    "colors": []
+  },
+  "vivo-x-fold-6-5g": {
+    "name": "Vivo X Fold 6 5G",
+    "brand": "Vivo",
+    "line": "X Fold",
+    "folder": "assets/images/products/Vivo/X Fold/Vivo X Fold 6 5G",
+    "colors": [
+      "Xanh",
+      "Đen",
+      "Trắng",
+      "Đen vàng"
+    ]
+  },
+  "vivo-x-fold-3-pro-5g": {
+    "name": "Vivo X Fold 3 Pro 5G",
+    "brand": "Vivo",
+    "line": "X Fold",
+    "folder": "assets/images/products/Vivo/X Fold/Vivo X Fold 3 Pro 5G",
+    "colors": [
+      "Đen",
+      "Trắng"
+    ]
+  },
+  "vivo-iqoo-13-pro-5g": {
+    "name": "Vivo iQOO 13 Pro 5G",
+    "brand": "Vivo",
+    "line": "iQOO",
+    "folder": "assets/images/products/Vivo/iQOO/Vivo iQOO 13 Pro 5G",
+    "colors": []
+  },
+  "vivo-iqoo-neo-9-racing-edition-5g": {
+    "name": "Vivo iQOO Neo 9 Racing Edition 5G",
+    "brand": "Vivo",
+    "line": "iQOO",
+    "folder": "assets/images/products/Vivo/iQOO/Vivo iQOO Neo 9 Racing Edition 5G",
+    "colors": []
+  },
+  "vivo-y19s-chinh-hang": {
+    "name": "Vivo Y19s Chính hãng",
+    "brand": "Vivo",
+    "line": "Y Series",
+    "folder": "assets/images/products/Vivo/Y Series/Vivo Y19s Chính hãng",
+    "colors": [
+      "Bạc",
+      "Xanh",
+      "Đen"
+    ]
+  },
+  "vivo-iqoo-z9x-5g": {
+    "name": "Vivo iQOO Z9x 5G",
+    "brand": "Vivo",
+    "line": "iQOO",
+    "folder": "assets/images/products/Vivo/iQOO/Vivo iQOO Z9x 5G",
+    "colors": [
+      "Xanh",
+      "Trắng",
+      "Đen"
+    ]
+  },
+  "vivo-iqoo-neo-9-5g": {
+    "name": "Vivo iQOO Neo 9 5G",
+    "brand": "Vivo",
+    "line": "iQOO",
+    "folder": "assets/images/products/Vivo/iQOO/Vivo iQOO Neo 9 5G",
+    "colors": [
+      "Xanh dương",
+      "Đen",
+      "Đỏ trắng",
+      "Trắng"
+    ]
+  },
+  "vivo-iqoo-neo-9s-pro-5g": {
+    "name": "Vivo iQOO Neo 9S Pro 5G",
+    "brand": "Vivo",
+    "line": "iQOO",
+    "folder": "assets/images/products/Vivo/iQOO/Vivo iQOO Neo 9S Pro 5G",
+    "colors": [
+      "Trắng",
+      "Đen",
+      "Đỏ+trắng (da)"
+    ]
+  },
+  "vivo-iqoo-neo-9s-pro-plus-5g": {
+    "name": "Vivo iQOO Neo 9S Pro Plus 5G",
+    "brand": "Vivo",
+    "line": "iQOO",
+    "folder": "assets/images/products/Vivo/iQOO/Vivo iQOO Neo 9S Pro Plus 5G",
+    "colors": [
+      "Xanh-Trắng",
+      "Trắng",
+      "Đen"
+    ]
+  },
+  "vivo-iqoo-neo-10-pro": {
+    "name": "Vivo iQOO Neo 10 Pro",
+    "brand": "Vivo",
+    "line": "iQOO",
+    "folder": "assets/images/products/Vivo/iQOO/Vivo iQOO Neo 10 Pro",
+    "colors": [
+      "Đen",
+      "Cam",
+      "Trắng"
+    ]
+  },
+  "vivo-x100s-5g": {
+    "name": "Vivo X100s 5G",
+    "brand": "Vivo",
+    "line": "X Series",
+    "folder": "assets/images/products/Vivo/X Series/Vivo X100s 5G",
+    "colors": [
+      "Xanh",
+      "Xám",
+      "Titanium",
+      "Trắng"
+    ]
+  },
+  "vivo-iqoo-neo-11-5g": {
+    "name": "Vivo iQOO Neo 11 5G",
+    "brand": "Vivo",
+    "line": "iQOO",
+    "folder": "assets/images/products/Vivo/iQOO/Vivo iQOO Neo 11 5G",
+    "colors": [
+      "Cam",
+      "Xanh dương",
+      "Trắng",
+      "Đen"
+    ]
+  },
+  "vivo-iqoo-z9-turbo-5g": {
+    "name": "Vivo iQOO Z9 Turbo 5G",
+    "brand": "Vivo",
+    "line": "iQOO",
+    "folder": "assets/images/products/Vivo/iQOO/Vivo iQOO Z9 Turbo 5G",
+    "colors": [
+      "Xanh",
+      "Trắng",
+      "Đen"
+    ]
+  },
+  "vivo-iqoo-z9-5g": {
+    "name": "Vivo iQOO Z9 5G",
+    "brand": "Vivo",
+    "line": "iQOO",
+    "folder": "assets/images/products/Vivo/iQOO/Vivo iQOO Z9 5G",
+    "colors": [
+      "Đen",
+      "Xanh",
+      "Trắng"
+    ]
+  },
+  "vivo-iqoo-z9-turbo-plus": {
+    "name": "Vivo iQOO Z9 Turbo Plus",
+    "brand": "Vivo",
+    "line": "iQOO",
+    "folder": "assets/images/products/Vivo/iQOO/Vivo iQOO Z9 Turbo Plus",
+    "colors": [
+      "Trắng",
+      "Titan",
+      "Đen"
+    ]
+  },
+  "vivo-iqoo-neo-10": {
+    "name": "Vivo iQOO Neo 10",
+    "brand": "Vivo",
+    "line": "iQOO",
+    "folder": "assets/images/products/Vivo/iQOO/Vivo iQOO Neo 10",
+    "colors": [
+      "Cam",
+      "Trắng",
+      "Đen"
+    ]
+  },
+  "vivo-iqoo-z10-turbo-pro": {
+    "name": "Vivo iQOO Z10 Turbo Pro",
+    "brand": "Vivo",
+    "line": "iQOO",
+    "folder": "assets/images/products/Vivo/iQOO/Vivo iQOO Z10 Turbo Pro",
+    "colors": [
+      "Cam",
+      "Sa Mạc",
+      "Đen",
+      "Trắng"
+    ]
+  },
+  "vivo-iqoo-neo-10-pro-plus": {
+    "name": "Vivo iQOO Neo 10 Pro Plus",
+    "brand": "Vivo",
+    "line": "iQOO",
+    "folder": "assets/images/products/Vivo/iQOO/Vivo iQOO Neo 10 Pro Plus",
+    "colors": [
+      "Xanh dương",
+      "Trắng",
+      "Đen"
+    ]
+  },
+  "vivo-y17-chinh-hang": {
+    "name": "Vivo Y17 Chính hãng",
+    "brand": "Vivo",
+    "line": "Y Series",
+    "folder": "assets/images/products/Vivo/Y Series/Vivo Y17 Chính hãng",
+    "colors": [
+      "Xanh Dương",
+      "Tím"
+    ]
+  },
+  "vivo-iqoo-z9-lite-5g": {
+    "name": "Vivo iQOO Z9 Lite 5G",
+    "brand": "Vivo",
+    "line": "iQOO",
+    "folder": "assets/images/products/Vivo/iQOO/Vivo iQOO Z9 Lite 5G",
+    "colors": [
+      "Nâu",
+      "Xanh"
+    ]
+  },
+  "vivo-y03-chinh-hang": {
+    "name": "Vivo Y03 Chính hãng",
+    "brand": "Vivo",
+    "line": "Y Series",
+    "folder": "assets/images/products/Vivo/Y Series/Vivo Y03 Chính hãng",
+    "colors": [
+      "Xanh Biển Ngọc",
+      "Đen Tinh Vân"
+    ]
+  },
+  "vivo-iqoo-z7i-5g": {
+    "name": "Vivo iQOO Z7i 5G",
+    "brand": "Vivo",
+    "line": "iQOO",
+    "folder": "assets/images/products/Vivo/iQOO/Vivo iQOO Z7i 5G",
+    "colors": [
+      "Xanh",
+      "Đen"
+    ]
+  },
+  "vivo-iqoo-z8x-5g": {
+    "name": "Vivo iQOO Z8x 5G",
+    "brand": "Vivo",
+    "line": "iQOO",
+    "folder": "assets/images/products/Vivo/iQOO/Vivo iQOO Z8x 5G",
+    "colors": [
+      "Trắng",
+      "Đen",
+      "Xanh"
+    ]
+  },
+  "vivo-y200t-5g": {
+    "name": "Vivo Y200t 5G",
+    "brand": "Vivo",
+    "line": "Y Series",
+    "folder": "assets/images/products/Vivo/Y Series/Vivo Y200t 5G",
+    "colors": [
+      "Xanh Ngọc Bích",
+      "Xanh dương"
+    ]
+  },
+  "vivo-y17s": {
+    "name": "Vivo Y17s",
+    "brand": "Vivo",
+    "line": "Y Series",
+    "folder": "assets/images/products/Vivo/Y Series/Vivo Y17s",
+    "colors": [
+      "Tím",
+      "Xanh"
+    ]
+  },
+  "vivo-y27s": {
+    "name": "Vivo Y27s",
+    "brand": "Vivo",
+    "line": "Y Series",
+    "folder": "assets/images/products/Vivo/Y Series/Vivo Y27s",
+    "colors": [
+      "Đen đỏ tía",
+      "Xanh lá"
+    ]
+  },
+  "vivo-y78t-5g": {
+    "name": "Vivo Y78t 5G",
+    "brand": "Vivo",
+    "line": "Y Series",
+    "folder": "assets/images/products/Vivo/Y Series/Vivo Y78t 5G",
+    "colors": [
+      "Bạc",
+      "Đen",
+      "Xanh"
+    ]
+  },
+  "vivo-iqoo-z7x-5g": {
+    "name": "Vivo iQOO Z7x 5G",
+    "brand": "Vivo",
+    "line": "iQOO",
+    "folder": "assets/images/products/Vivo/iQOO/Vivo iQOO Z7x 5G",
+    "colors": [
+      "Xanh",
+      "Đen",
+      "Cam"
+    ]
+  },
+  "vivo-y77t-5g": {
+    "name": "Vivo Y77t 5G",
+    "brand": "Vivo",
+    "line": "Y Series",
+    "folder": "assets/images/products/Vivo/Y Series/Vivo Y77t 5G",
+    "colors": [
+      "Vàng phượng hoàng",
+      "Xanh ngọc sứ",
+      "Đen bóng đêm"
+    ]
+  },
+  "vivo-v19-chinh-hang": {
+    "name": "Vivo V19 Chính hãng",
+    "brand": "Vivo",
+    "line": "V Series",
+    "folder": "assets/images/products/Vivo/V Series/Vivo V19 Chính hãng",
+    "colors": [
+      "Đen",
+      "Trắng bạc"
+    ]
+  },
+  "vivo-iqoo-z7": {
+    "name": "Vivo iQOO Z7",
+    "brand": "Vivo",
+    "line": "iQOO",
+    "folder": "assets/images/products/Vivo/iQOO/Vivo iQOO Z7",
+    "colors": [
+      "Cam",
+      "Xanh",
+      "Đen"
+    ]
+  },
+  "vivo-y300-pro-5g": {
+    "name": "Vivo Y300 Pro 5G",
+    "brand": "Vivo",
+    "line": "Y Series",
+    "folder": "assets/images/products/Vivo/Y Series/Vivo Y300 Pro 5G",
+    "colors": [
+      "Titan",
+      "Đen",
+      "Xanh",
+      "Trắng"
+    ]
+  },
+  "vivo-y100i-5g": {
+    "name": "Vivo Y100i 5G",
+    "brand": "Vivo",
+    "line": "Y Series",
+    "folder": "assets/images/products/Vivo/Y Series/Vivo Y100i 5G",
+    "colors": [
+      "Hồng",
+      "Xanh"
+    ]
+  },
+  "vivo-y35m-plus-5g": {
+    "name": "Vivo Y35m Plus 5G",
+    "brand": "Vivo",
+    "line": "Y Series",
+    "folder": "assets/images/products/Vivo/Y Series/Vivo Y35m Plus 5G",
+    "colors": [
+      "Xanh",
+      "Đen"
+    ]
+  },
+  "vivo-iqoo-z9s-5g": {
+    "name": "Vivo iQOO Z9s 5G",
+    "brand": "Vivo",
+    "line": "iQOO",
+    "folder": "assets/images/products/Vivo/iQOO/Vivo iQOO Z9s 5G",
+    "colors": [
+      "Xanh",
+      "Xám"
+    ]
+  },
+  "vivo-y35-plus-5g": {
+    "name": "Vivo Y35 Plus 5G",
+    "brand": "Vivo",
+    "line": "Y Series",
+    "folder": "assets/images/products/Vivo/Y Series/Vivo Y35 Plus 5G",
+    "colors": [
+      "Tím tinh vân",
+      "Xanh hồ muối",
+      "Đen ngôi sao"
+    ]
+  },
+  "vivo-y28-chinh-hang": {
+    "name": "Vivo Y28 Chính hãng",
+    "brand": "Vivo",
+    "line": "Y Series",
+    "folder": "assets/images/products/Vivo/Y Series/Vivo Y28 Chính hãng",
+    "colors": [
+      "Vàng",
+      "Xanh"
+    ]
+  },
+  "vivo-iqoo-neo-8-5g": {
+    "name": "Vivo iQOO Neo 8 5G",
+    "brand": "Vivo",
+    "line": "iQOO",
+    "folder": "assets/images/products/Vivo/iQOO/Vivo iQOO Neo 8 5G",
+    "colors": [
+      "Đỏ",
+      "Xanh",
+      "Đen"
+    ]
+  },
+  "vivo-iqoo-z8-5g": {
+    "name": "Vivo iQOO Z8 5G",
+    "brand": "Vivo",
+    "line": "iQOO",
+    "folder": "assets/images/products/Vivo/iQOO/Vivo iQOO Z8 5G",
+    "colors": [
+      "Xanh",
+      "Đen",
+      "Trắng"
+    ]
+  },
+  "vivo-y200-5g": {
+    "name": "Vivo Y200 5G",
+    "brand": "Vivo",
+    "line": "Y Series",
+    "folder": "assets/images/products/Vivo/Y Series/Vivo Y200 5G",
+    "colors": [
+      "Vàng Sa Mạc",
+      "Xanh Rừng Sâu"
+    ]
+  },
+  "vivo-s17e-5g": {
+    "name": "Vivo S17e 5G",
+    "brand": "Vivo",
+    "line": "S Series",
+    "folder": "assets/images/products/Vivo/S Series/Vivo S17e 5G",
+    "colors": [
+      "Vàng",
+      "Xanh",
+      "Đen"
+    ]
+  },
+  "vivo-s15e": {
+    "name": "Vivo S15e",
+    "brand": "Vivo",
+    "line": "S Series",
+    "folder": "assets/images/products/Vivo/S Series/Vivo S15e",
+    "colors": [
+      "Đen",
+      "Xanh",
+      "Vàng hồng"
+    ]
+  },
+  "vivo-iqoo-z7-pro-5g": {
+    "name": "Vivo iQOO Z7 Pro 5G",
+    "brand": "Vivo",
+    "line": "iQOO",
+    "folder": "assets/images/products/Vivo/iQOO/Vivo iQOO Z7 Pro 5G",
+    "colors": [
+      "Xanh",
+      "Đen"
+    ]
+  },
+  "vivo-t2-pro-5g": {
+    "name": "Vivo T2 Pro 5G",
+    "brand": "Vivo",
+    "line": "T Series",
+    "folder": "assets/images/products/Vivo/T Series/Vivo T2 Pro 5G",
+    "colors": [
+      "Vàng",
+      "Đen"
+    ]
+  },
+  "vivo-y78m-5g": {
+    "name": "Vivo Y78m 5G",
+    "brand": "Vivo",
+    "line": "Y Series",
+    "folder": "assets/images/products/Vivo/Y Series/Vivo Y78m 5G",
+    "colors": [
+      "Xanh",
+      "Đen"
+    ]
+  },
+  "vivo-s18e-5g": {
+    "name": "Vivo S18e 5G",
+    "brand": "Vivo",
+    "line": "S Series",
+    "folder": "assets/images/products/Vivo/S Series/Vivo S18e 5G",
+    "colors": [
+      "Tím",
+      "Trắng",
+      "Đen"
+    ]
+  },
+  "vivo-t2-4g": {
+    "name": "Vivo T2 4G",
+    "brand": "Vivo",
+    "line": "T Series",
+    "folder": "assets/images/products/Vivo/T Series/Vivo T2 4G",
+    "colors": [
+      "Tím",
+      "Xanh",
+      "Đen"
+    ]
+  },
+  "vivo-t3-pro-5g-global": {
+    "name": "Vivo T3 Pro 5G Global",
+    "brand": "Vivo",
+    "line": "T Series",
+    "folder": "assets/images/products/Vivo/T Series/Vivo T3 Pro 5G Global",
+    "colors": [
+      "Cam",
+      "Xanh"
+    ]
+  },
+  "huawei-mate-90-rs-ultimate": {
+    "name": "Huawei Mate 90 RS Ultimate",
+    "brand": "Huawei",
+    "line": "RS - Ultimate",
+    "folder": "assets/images/products/Huawei/RS - Ultimate/Huawei Mate 90 RS Ultimate",
+    "colors": [
+      "Trắng",
+      "Đen",
+      "Đỏ"
+    ]
+  },
+  "huawei-mate-90-pro-max-collector-s-edition": {
+    "name": "Huawei Mate 90 Pro Max Collector's Edition",
+    "brand": "Huawei",
+    "line": "Mate",
+    "folder": "assets/images/products/Huawei/Mate/Huawei Mate 90 Pro Max Collector's Edition",
+    "colors": [
+      "Xanh Lá Cây",
+      "Vàng đồng",
+      "Trắng",
+      "Đen"
+    ]
+  },
+  "huawei-mate-90-pro-max": {
+    "name": "Huawei Mate 90 Pro Max",
+    "brand": "Huawei",
+    "line": "Mate",
+    "folder": "assets/images/products/Huawei/Mate/Huawei Mate 90 Pro Max",
+    "colors": [
+      "Đen",
+      "Xanh Lá Cây",
+      "Trắng",
+      "Vàng đồng"
+    ]
+  },
+  "huawei-mate-90-pro": {
+    "name": "Huawei Mate 90 Pro",
+    "brand": "Huawei",
+    "line": "Mate",
+    "folder": "assets/images/products/Huawei/Mate/Huawei Mate 90 Pro",
+    "colors": [
+      "Đen",
+      "Xanh Lá Cây",
+      "Trắng",
+      "Cam"
+    ]
+  },
+  "huawei-mate-90": {
+    "name": "Huawei Mate 90",
+    "brand": "Huawei",
+    "line": "Mate",
+    "folder": "assets/images/products/Huawei/Mate/Huawei Mate 90",
+    "colors": [
+      "Đen",
+      "Xanh Lá Cây",
+      "Trắng",
+      "Hồng"
+    ]
+  },
+  "huawei-mate-80": {
+    "name": "Huawei Mate 80",
+    "brand": "Huawei",
+    "line": "Mate",
+    "folder": "assets/images/products/Huawei/Mate/Huawei Mate 80",
+    "colors": [
+      "Vàng",
+      "Xanh Lá Cây",
+      "Trắng",
+      "Đen"
+    ]
+  },
+  "huawei-mate-80-pro-max-wind": {
+    "name": "Huawei Mate 80 Pro Max Wind",
+    "brand": "Huawei",
+    "line": "Mate",
+    "folder": "assets/images/products/Huawei/Mate/Huawei Mate 80 Pro Max Wind",
+    "colors": [
+      "Vàng",
+      "Đen"
+    ]
+  },
+  "huawei-mate-80-pro-max": {
+    "name": "Huawei Mate 80 Pro Max",
+    "brand": "Huawei",
+    "line": "Mate",
+    "folder": "assets/images/products/Huawei/Mate/Huawei Mate 80 Pro Max",
+    "colors": [
+      "Vàng",
+      "Đen",
+      "Xanh Lam",
+      "Bạc"
+    ]
+  },
+  "huawei-mate-80-pro": {
+    "name": "Huawei Mate 80 Pro",
+    "brand": "Huawei",
+    "line": "Mate",
+    "folder": "assets/images/products/Huawei/Mate/Huawei Mate 80 Pro",
+    "colors": [
+      "Vàng",
+      "Đen",
+      "Xanh Lá Cây",
+      "Trắng"
+    ]
+  },
+  "huawei-mate-70-pro-plus": {
+    "name": "Huawei Mate 70 Pro Plus",
+    "brand": "Huawei",
+    "line": "Mate",
+    "folder": "assets/images/products/Huawei/Mate/Huawei Mate 70 Pro Plus",
+    "colors": [
+      "Trắng",
+      "Xanh Lá Cây",
+      "Đen",
+      "Xám"
+    ]
+  },
+  "huawei-mate-70-pro-premium-edition": {
+    "name": "Huawei Mate 70 Pro Premium Edition",
+    "brand": "Huawei",
+    "line": "Mate",
+    "folder": "assets/images/products/Huawei/Mate/Huawei Mate 70 Pro Premium Edition",
+    "colors": [
+      "Tím",
+      "Xanh Lá Cây",
+      "Trắng",
+      "Đen"
+    ]
+  },
+  "huawei-mate-70-pro": {
+    "name": "Huawei Mate 70 Pro",
+    "brand": "Huawei",
+    "line": "Mate",
+    "folder": "assets/images/products/Huawei/Mate/Huawei Mate 70 Pro",
+    "colors": [
+      "Tím",
+      "Xanh Lá Cây",
+      "Trắng",
+      "Đen"
+    ]
+  },
+  "huawei-mate-70-air": {
+    "name": "Huawei Mate 70 Air",
+    "brand": "Huawei",
+    "line": "Mate",
+    "folder": "assets/images/products/Huawei/Mate/Huawei Mate 70 Air",
+    "colors": [
+      "Bạc",
+      "Đen",
+      "Trắng"
+    ]
+  },
+  "huawei-mate-50-pro": {
+    "name": "Huawei Mate 50 Pro",
+    "brand": "Huawei",
+    "line": "Mate",
+    "folder": "assets/images/products/Huawei/Mate/Huawei Mate 50 Pro",
+    "colors": [
+      "Đen",
+      "Bạc",
+      "Tím",
+      "Cam"
+    ]
+  },
+  "huawei-hi-enjoy-80-plus": {
+    "name": "Huawei Hi Enjoy 80 Plus",
+    "brand": "Huawei",
+    "line": "Enjoy",
+    "folder": "assets/images/products/Huawei/Enjoy/Huawei Hi Enjoy 80 Plus",
+    "colors": [
+      "Xanh Ngọc",
+      "Đen",
+      "Trắng Ngọc Trai"
+    ]
+  },
+  "huawei-pura-90-pro-max": {
+    "name": "Huawei Pura 90 Pro Max",
+    "brand": "Huawei",
+    "line": "Pura",
+    "folder": "assets/images/products/Huawei/Pura/Huawei Pura 90 Pro Max",
+    "colors": [
+      "Xanh lá cây",
+      "Tím",
+      "Đen",
+      "Vàng",
+      "Cam"
+    ]
+  },
+  "huawei-pura-90-pro": {
+    "name": "Huawei Pura 90 Pro",
+    "brand": "Huawei",
+    "line": "Pura",
+    "folder": "assets/images/products/Huawei/Pura/Huawei Pura 90 Pro",
+    "colors": [
+      "Đen",
+      "Cam",
+      "Trắng",
+      "Hồng",
+      "Xanh lá cây"
+    ]
+  },
+  "huawei-pura-90": {
+    "name": "Huawei Pura 90",
+    "brand": "Huawei",
+    "line": "Pura",
+    "folder": "assets/images/products/Huawei/Pura/Huawei Pura 90",
+    "colors": [
+      "Đen",
+      "Tím đậm",
+      "Trắng"
+    ]
+  },
+  "huawei-pura-80-ultra": {
+    "name": "Huawei Pura 80 Ultra",
+    "brand": "Huawei",
+    "line": "Pura",
+    "folder": "assets/images/products/Huawei/Pura/Huawei Pura 80 Ultra",
+    "colors": [
+      "Vàng cao cấp",
+      "Đen vàng"
+    ]
+  },
+  "huawei-pura-80-pro-plus": {
+    "name": "Huawei Pura 80 Pro Plus",
+    "brand": "Huawei",
+    "line": "Pura",
+    "folder": "assets/images/products/Huawei/Pura/Huawei Pura 80 Pro Plus",
+    "colors": [
+      "Xanh lá cây",
+      "Trắng",
+      "Đỏ",
+      "Đen"
+    ]
+  },
+  "huawei-pura-80-pro": {
+    "name": "Huawei Pura 80 Pro",
+    "brand": "Huawei",
+    "line": "Pura",
+    "folder": "assets/images/products/Huawei/Pura/Huawei Pura 80 Pro",
+    "colors": [
+      "Đen tráng men",
+      "Trắng tráng men",
+      "Đỏ tráng men",
+      "Vàng"
+    ]
+  },
+  "huawei-pura-80": {
+    "name": "Huawei Pura 80",
+    "brand": "Huawei",
+    "line": "Pura",
+    "folder": "assets/images/products/Huawei/Pura/Huawei Pura 80",
+    "colors": [
+      "Đen mờ",
+      "Vàng mờ",
+      "Trắng",
+      "Xanh lá cây"
+    ]
+  },
+  "huawei-pura-x-collector-s-edition": {
+    "name": "Huawei Pura X Collector's Edition",
+    "brand": "Huawei",
+    "line": "Pura X",
+    "folder": "assets/images/products/Huawei/Pura X/Huawei Pura X Collector's Edition",
+    "colors": [
+      "Đen",
+      "Xám",
+      "Trắng",
+      "Đỏ",
+      "Xanh lá cây"
+    ]
+  },
+  "huawei-pura-x": {
+    "name": "Huawei Pura X",
+    "brand": "Huawei",
+    "line": "Pura X",
+    "folder": "assets/images/products/Huawei/Pura X/Huawei Pura X",
+    "colors": [
+      "Đen",
+      "Xám",
+      "Trắng"
+    ]
+  },
+  "huawei-pura-x-view": {
+    "name": "Huawei Pura X View",
+    "brand": "Huawei",
+    "line": "Pura X",
+    "folder": "assets/images/products/Huawei/Pura X/Huawei Pura X View",
+    "colors": [
+      "Đỏ",
+      "Trắng",
+      "Xám",
+      "Đen"
+    ]
+  },
+  "huawei-pura-x-max-collector-s-edition": {
+    "name": "Huawei Pura X Max Collector's Edition",
+    "brand": "Huawei",
+    "line": "Pura X",
+    "folder": "assets/images/products/Huawei/Pura X/Huawei Pura X Max Collector's Edition",
+    "colors": [
+      "Cam",
+      "Trắng",
+      "Xanh dương",
+      "Đen",
+      "Xanh ô liu"
+    ]
+  },
+  "huawei-pura-x-max": {
+    "name": "Huawei Pura X Max",
+    "brand": "Huawei",
+    "line": "Pura X",
+    "folder": "assets/images/products/Huawei/Pura X/Huawei Pura X Max",
+    "colors": [
+      "Cam",
+      "Trắng",
+      "Xanh dương",
+      "Đen",
+      "Xanh ô liu"
+    ]
+  },
+  "huawei-mate-xt-2-ultimate-design": {
+    "name": "Huawei Mate XT 2 Ultimate Design",
+    "brand": "Huawei",
+    "line": "Mate X",
+    "folder": "assets/images/products/Huawei/Mate X/Huawei Mate XT 2 Ultimate Design",
+    "colors": [
+      "Trắng",
+      "Đen",
+      "Đen Tím"
+    ]
+  },
+  "huawei-mate-x6-collector-s-edition": {
+    "name": "Huawei Mate X6 Collector's Edition",
+    "brand": "Huawei",
+    "line": "Mate X",
+    "folder": "assets/images/products/Huawei/Mate X/Huawei Mate X6 Collector's Edition",
+    "colors": [
+      "Xám",
+      "Đen",
+      "Đỏ",
+      "Xanh dương",
+      "Trắng"
+    ]
+  },
+  "huawei-mate-x6": {
+    "name": "Huawei Mate X6",
+    "brand": "Huawei",
+    "line": "Mate X",
+    "folder": "assets/images/products/Huawei/Mate X/Huawei Mate X6",
+    "colors": [
+      "Xám",
+      "Đen",
+      "Đỏ",
+      "Xanh dương",
+      "Trắng"
+    ]
+  },
+  "huawei-mate-x7-collector-s-edition": {
+    "name": "Huawei Mate X7 Collector's Edition",
+    "brand": "Huawei",
+    "line": "Mate X",
+    "folder": "assets/images/products/Huawei/Mate X/Huawei Mate X7 Collector's Edition",
+    "colors": [
+      "Trắng gấm",
+      "Đen",
+      "Đỏ tinh vân",
+      "Xanh lam",
+      "Tím"
+    ]
+  },
+  "huawei-mate-x7": {
+    "name": "Huawei Mate X7",
+    "brand": "Huawei",
+    "line": "Mate X",
+    "folder": "assets/images/products/Huawei/Mate X/Huawei Mate X7",
+    "colors": [
+      "Trắng gấm",
+      "Đen",
+      "Đỏ tinh vân",
+      "Xanh lam"
+    ]
+  },
+  "huawei-mate-x8-collector-s-edition": {
+    "name": "Huawei Mate X8 Collector's Edition",
+    "brand": "Huawei",
+    "line": "Mate X",
+    "folder": "assets/images/products/Huawei/Mate X/Huawei Mate X8 Collector's Edition",
+    "colors": [
+      "Trắng",
+      "Đen",
+      "Tím",
+      "Đỏ",
+      "Xanh lá"
+    ]
+  },
+  "huawei-mate-x8": {
+    "name": "Huawei Mate X8",
+    "brand": "Huawei",
+    "line": "Mate X",
+    "folder": "assets/images/products/Huawei/Mate X/Huawei Mate X8",
+    "colors": [
+      "Trắng",
+      "Đen",
+      "Tím",
+      "Đỏ",
+      "Xanh lá"
+    ]
+  },
+  "huawei-mate-xts-ultimate-design": {
+    "name": "Huawei Mate XTs Ultimate Design",
+    "brand": "Huawei",
+    "line": "Mate X",
+    "folder": "assets/images/products/Huawei/Mate X/Huawei Mate XTs Ultimate Design",
+    "colors": [
+      "Trắng",
+      "Đen",
+      "Tím",
+      "Đỏ"
+    ]
+  },
+  "huawei-mate-xt-2-ultimate-design-lingdun-anti-spy-screen": {
+    "name": "Huawei Mate XT 2 Ultimate Design Lingdun Anti-Spy Screen",
+    "brand": "Huawei",
+    "line": "Mate X",
+    "folder": "assets/images/products/Huawei/Mate X/Huawei Mate XT 2 Ultimate Design Lingdun Anti-Spy Screen",
+    "colors": [
+      "Trắng",
+      "Đen",
+      "Đen Tím"
+    ]
+  },
+  "huawei-mate-xt-ultimate-design": {
+    "name": "Huawei Mate XT Ultimate Design",
+    "brand": "Huawei",
+    "line": "Mate X",
+    "folder": "assets/images/products/Huawei/Mate X/Huawei Mate XT Ultimate Design",
+    "colors": [
+      "Đen",
+      "Đỏ"
+    ]
+  },
+  "huawei-enjoy-50z": {
+    "name": "Huawei Enjoy 50z",
+    "brand": "Huawei",
+    "line": "Enjoy",
+    "folder": "assets/images/products/Huawei/Enjoy/Huawei Enjoy 50z",
+    "colors": [
+      "Xanh dương",
+      "Xanh lá",
+      "Đen"
+    ]
+  },
+  "huawei-enjoy-50-pro": {
+    "name": "Huawei Enjoy 50 Pro",
+    "brand": "Huawei",
+    "line": "Enjoy",
+    "folder": "assets/images/products/Huawei/Enjoy/Huawei Enjoy 50 Pro",
+    "colors": [
+      "Xanh dương",
+      "Xanh lá",
+      "Trắng",
+      "Đen"
+    ]
+  },
+  "huawei-enjoy-60-pro": {
+    "name": "Huawei Enjoy 60 Pro",
+    "brand": "Huawei",
+    "line": "Enjoy",
+    "folder": "assets/images/products/Huawei/Enjoy/Huawei Enjoy 60 Pro",
+    "colors": [
+      "Xanh lá",
+      "Bạc",
+      "Đen"
+    ]
+  },
+  "sony-xperia-1-vi": {
+    "name": "Sony Xperia 1 VI",
+    "brand": "Sony",
+    "line": "Xperia 1",
+    "folder": "assets/images/products/Sony/Xperia 1/Sony Xperia 1 VI",
+    "colors": [
+      "Đỏ",
+      "Đen",
+      "Bạc",
+      "Xanh rêu"
+    ]
+  },
+  "sony-xperia-1-v": {
+    "name": "Sony Xperia 1 V",
+    "brand": "Sony",
+    "line": "Xperia 1",
+    "folder": "assets/images/products/Sony/Xperia 1/Sony Xperia 1 V",
+    "colors": [
+      "Bạc",
+      "Đen",
+      "Xanh rêu"
+    ]
+  },
+  "sony-xperia-1-iv": {
+    "name": "Sony Xperia 1 IV",
+    "brand": "Sony",
+    "line": "Xperia 1",
+    "folder": "assets/images/products/Sony/Xperia 1/Sony Xperia 1 IV",
+    "colors": [
+      "Đen",
+      "Trắng",
+      "Tím"
+    ]
+  },
+  "sony-xperia-1-iii": {
+    "name": "Sony Xperia 1 III",
+    "brand": "Sony",
+    "line": "Xperia 1",
+    "folder": "assets/images/products/Sony/Xperia 1/Sony Xperia 1 III",
+    "colors": [
+      "Tím",
+      "Đen",
+      "Xám"
+    ]
+  },
+  "sony-xperia-1-ii": {
+    "name": "Sony Xperia 1 II",
+    "brand": "Sony",
+    "line": "Xperia 1",
+    "folder": "assets/images/products/Sony/Xperia 1/Sony Xperia 1 II",
+    "colors": [
+      "Tím",
+      "Đen"
+    ]
+  },
+  "sony-xperia-1": {
+    "name": "Sony Xperia 1",
+    "brand": "Sony",
+    "line": "Xperia 1",
+    "folder": "assets/images/products/Sony/Xperia 1/Sony Xperia 1",
+    "colors": [
+      "Đen",
+      "Xám",
+      "Tím",
+      "Trắng"
+    ]
+  },
+  "sony-xperia-5-iii": {
+    "name": "Sony Xperia 5 III",
+    "brand": "Sony",
+    "line": "Xperia 5",
+    "folder": "assets/images/products/Sony/Xperia 5/Sony Xperia 5 III",
+    "colors": [
+      "Đen",
+      "Hồng",
+      "Xanh lá"
+    ]
+  },
+  "sony-xperia-5-ii": {
+    "name": "Sony Xperia 5 II",
+    "brand": "Sony",
+    "line": "Xperia 5",
+    "folder": "assets/images/products/Sony/Xperia 5/Sony Xperia 5 II",
+    "colors": [
+      "Đen",
+      "Hồng",
+      "Xanh dương",
+      "Xám"
+    ]
+  },
+  "sony-xperia-5": {
+    "name": "Sony Xperia 5",
+    "brand": "Sony",
+    "line": "Xperia 5",
+    "folder": "assets/images/products/Sony/Xperia 5/Sony Xperia 5",
+    "colors": [
+      "Đen",
+      "Trắng",
+      "Xanh",
+      "đỏ"
+    ]
+  },
+  "sony-xperia-10-iv": {
+    "name": "Sony Xperia 10 IV",
+    "brand": "Sony",
+    "line": "Xperia 10",
+    "folder": "assets/images/products/Sony/Xperia 10/Sony Xperia 10 IV",
+    "colors": [
+      "Tím",
+      "Trắng",
+      "Đen",
+      "Xanh bạc hà"
+    ]
+  },
+  "sony-xperia-xz2-premium": {
+    "name": "Sony Xperia XZ2 Premium",
+    "brand": "Sony",
+    "line": "Xperia XZ - Z - Khác",
+    "folder": "assets/images/products/Sony/Xperia XZ - Z - Khác/Sony Xperia XZ2 Premium",
+    "colors": [
+      "Bạc",
+      "Đen"
+    ]
+  },
+  "sony-xperia-xz-premium": {
+    "name": "Sony Xperia XZ Premium",
+    "brand": "Sony",
+    "line": "Xperia XZ - Z - Khác",
+    "folder": "assets/images/products/Sony/Xperia XZ - Z - Khác/Sony Xperia XZ Premium",
+    "colors": [
+      "Bạc",
+      "Đỏ"
+    ]
+  },
+  "sony-xperia-z2": {
+    "name": "Sony Xperia Z2",
+    "brand": "Sony",
+    "line": "Xperia XZ - Z - Khác",
+    "folder": "assets/images/products/Sony/Xperia XZ - Z - Khác/Sony Xperia Z2",
+    "colors": [
+      "Trắng",
+      "Tím"
+    ]
+  },
+  "sony-xperia-z1-compact": {
+    "name": "Sony Xperia Z1 Compact",
+    "brand": "Sony",
+    "line": "Xperia XZ - Z - Khác",
+    "folder": "assets/images/products/Sony/Xperia XZ - Z - Khác/Sony Xperia Z1 Compact",
+    "colors": []
+  },
+  "sony-xperia-z": {
+    "name": "Sony Xperia Z",
+    "brand": "Sony",
+    "line": "Xperia XZ - Z - Khác",
+    "folder": "assets/images/products/Sony/Xperia XZ - Z - Khác/Sony Xperia Z",
+    "colors": [
+      "Đen",
+      "Tím"
+    ]
+  },
+  "sony-xperia-c5-ultra": {
+    "name": "Sony Xperia C5 Ultra",
+    "brand": "Sony",
+    "line": "Xperia XZ - Z - Khác",
+    "folder": "assets/images/products/Sony/Xperia XZ - Z - Khác/Sony Xperia C5 Ultra",
+    "colors": [
+      "Trắng",
+      "Đen",
+      "Xanh bạc hà"
+    ]
+  },
+  "sony-xperia-xz3": {
+    "name": "Sony Xperia XZ3",
+    "brand": "Sony",
+    "line": "Xperia XZ - Z - Khác",
+    "folder": "assets/images/products/Sony/Xperia XZ - Z - Khác/Sony Xperia XZ3",
+    "colors": [
+      "Đen",
+      "Xanh lá"
+    ]
+  },
+  "sony-xperia-xz2-compact": {
+    "name": "Sony Xperia XZ2 Compact",
+    "brand": "Sony",
+    "line": "Xperia XZ - Z - Khác",
+    "folder": "assets/images/products/Sony/Xperia XZ - Z - Khác/Sony Xperia XZ2 Compact",
+    "colors": [
+      "Xanh lá",
+      "Hồng",
+      "Bạc",
+      "Đen"
+    ]
+  },
+  "sony-xperia-xz2": {
+    "name": "Sony Xperia XZ2",
+    "brand": "Sony",
+    "line": "Xperia XZ - Z - Khác",
+    "folder": "assets/images/products/Sony/Xperia XZ - Z - Khác/Sony Xperia XZ2",
+    "colors": [
+      "Bạc",
+      "Đen",
+      "Hồng"
+    ]
+  },
+  "sony-xperia-xz1-compact": {
+    "name": "Sony Xperia XZ1 Compact",
+    "brand": "Sony",
+    "line": "Xperia XZ - Z - Khác",
+    "folder": "assets/images/products/Sony/Xperia XZ - Z - Khác/Sony Xperia XZ1 Compact",
+    "colors": [
+      "Đen",
+      "Xanh dương",
+      "Hồng"
+    ]
+  },
+  "sony-xperia-xz1": {
+    "name": "Sony Xperia XZ1",
+    "brand": "Sony",
+    "line": "Xperia XZ - Z - Khác",
+    "folder": "assets/images/products/Sony/Xperia XZ - Z - Khác/Sony Xperia XZ1",
+    "colors": [
+      "Đen",
+      "Hồng",
+      "Đỏ",
+      "Xanh dương"
+    ]
+  },
+  "sony-xperia-xz": {
+    "name": "Sony Xperia XZ",
+    "brand": "Sony",
+    "line": "Xperia XZ - Z - Khác",
+    "folder": "assets/images/products/Sony/Xperia XZ - Z - Khác/Sony Xperia XZ",
+    "colors": [
+      "Bạc",
+      "Xanh dương"
+    ]
+  },
+  "sony-xperia-z5-premium": {
+    "name": "Sony Xperia Z5 Premium",
+    "brand": "Sony",
+    "line": "Xperia XZ - Z - Khác",
+    "folder": "assets/images/products/Sony/Xperia XZ - Z - Khác/Sony Xperia Z5 Premium",
+    "colors": [
+      "Bạc",
+      "Vàng",
+      "Đen"
+    ]
+  },
+  "sony-xperia-xa-ultra": {
+    "name": "Sony Xperia XA Ultra",
+    "brand": "Sony",
+    "line": "Xperia XZ - Z - Khác",
+    "folder": "assets/images/products/Sony/Xperia XZ - Z - Khác/Sony Xperia XA Ultra",
+    "colors": [
+      "Trắng",
+      "Vàng chanh",
+      "Đen"
+    ]
+  },
+  "sony-xperia-zr": {
+    "name": "Sony Xperia ZR",
+    "brand": "Sony",
+    "line": "Xperia XZ - Z - Khác",
+    "folder": "assets/images/products/Sony/Xperia XZ - Z - Khác/Sony Xperia ZR",
+    "colors": [
+      "Đen",
+      "Hồng",
+      "Trắng"
+    ]
+  },
+  "sony-xperia-zl2-z2a": {
+    "name": "Sony Xperia ZL2 (Z2a)",
+    "brand": "Sony",
+    "line": "Xperia XZ - Z - Khác",
+    "folder": "assets/images/products/Sony/Xperia XZ - Z - Khác/Sony Xperia ZL2 (Z2a)",
+    "colors": [
+      "Trắng",
+      "Đen"
+    ]
+  }
+}
