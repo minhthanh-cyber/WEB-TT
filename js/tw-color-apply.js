@@ -32,14 +32,18 @@
   var loadingDb = false;
   var dbCbs = [];
   var activeSlug = "";
-  var activeHero = null;
-  var lastApplied = "";
-  var waitTimer = 0;
+  var syncTimer = 0;
+  var preloadedSlug = "";
+  var lastState = { slug: "", color: "", url: "", reason: "init" };
+
+  function cleanText(str) {
+    return String(str || "").replace(/[\u00a0\u200b-\u200f\ufeff]/g, " ").replace(/\s+/g, " ").trim();
+  }
 
   function stripKeepColon(str) {
-    var s = String(str || "").toLowerCase();
-    try { s = s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d"); } catch (e) {}
-    return s.replace(/\s+/g, " ").trim();
+    var s = cleanText(str).toLowerCase();
+    try { s = s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[đĐ]/g, "d"); } catch (e) {}
+    return s;
   }
 
   function stripAccents(str) {
@@ -48,6 +52,14 @@
 
   function slugify(str) {
     return stripAccents(str).replace(/\s+/g, "-");
+  }
+
+  function toWebPath(u) {
+    var s = String(u || "").trim();
+    if (!s) return "";
+    if (/^(?:https?:|data:|blob:)/i.test(s)) return s;
+    if (window.location.protocol === "file:") return s.charAt(0) === "." ? s : "./" + s.replace(/^\/+/, "");
+    return "/" + s.replace(/^\.?\//, "");
   }
 
   function canonColor(str) {
@@ -71,7 +83,6 @@
     var nodes = [btn];
     var inner = btn.querySelector ? btn.querySelector("span, div, i") : null;
     if (inner) nodes.push(inner);
-    if (btn.firstElementChild && btn.firstElementChild !== inner) nodes.push(btn.firstElementChild);
     for (var i = 0; i < nodes.length; i++) {
       var st = window.getComputedStyle(nodes[i]);
       var rgb = parseRgbString(st.backgroundColor) || parseRgbString(st.backgroundImage);
@@ -92,6 +103,19 @@
       if (lum >= 236) return "trang";
     }
     return "";
+  }
+
+  function isExcluded(node) {
+    return !!(node && node.closest && node.closest("header, footer, nav, #tw-dc-view, #tw-mi-compare-view"));
+  }
+
+  function isVisible(el) {
+    if (!el || !el.getBoundingClientRect) return false;
+    var r = el.getBoundingClientRect();
+    if (!r || r.width < 1 || r.height < 1) return false;
+    var st = window.getComputedStyle ? window.getComputedStyle(el) : null;
+    if (st && (st.display === "none" || st.visibility === "hidden" || parseFloat(st.opacity) < 0.05)) return false;
+    return true;
   }
 
   function getDetailSlug() {
@@ -122,7 +146,7 @@
     if (typeof window.fetch !== "function") { finish({}); return; }
     var meta = document.querySelector('meta[name="tw-build"]');
     var ver = meta && meta.content ? "?v=" + encodeURIComponent(meta.content) : "?t=" + Date.now();
-    window.fetch("./data/product-colors.json" + ver, { cache: "no-cache" })
+    window.fetch(toWebPath("/data/product-colors.json") + ver, { cache: "no-cache" })
       .then(function (r) { return r && r.ok ? r.json() : {}; })
       .then(finish)
       .catch(function () { finish({}); });
@@ -139,16 +163,50 @@
     return null;
   }
 
+  function isOwnUrl(entry, src) {
+    if (!entry || !src) return false;
+    var norm = toWebPath(src);
+    var keys = Object.keys(entry);
+    for (var i = 0; i < keys.length; i++) {
+      var u = toWebPath(entry[keys[i]]);
+      if (norm === u || src === entry[keys[i]] || src.indexOf(u) !== -1) return true;
+    }
+    return false;
+  }
+
+  function preloadEntry(slug, entry) {
+    if (!entry || preloadedSlug === slug) return;
+    preloadedSlug = slug;
+    var keys = Object.keys(entry);
+    for (var i = 0; i < keys.length; i++) {
+      try {
+        var pre = new Image();
+        pre.src = toWebPath(entry[keys[i]]);
+      } catch (e) {}
+    }
+  }
+
   function matchKeyByCanon(entry, c) {
     if (!c) return "";
     var keys = Object.keys(entry);
     for (var i = 0; i < keys.length; i++) {
-      if (canonColor(keys[i]) === c) return entry[keys[i]];
+      if (canonColor(keys[i]) === c) return toWebPath(entry[keys[i]]);
     }
     return "";
   }
 
-  function findColorUrl(entry, colorLabel, fallbackBtn) {
+  function isLikelySwatchBtn(btn, labelEl) {
+    if (!btn || !btn.getBoundingClientRect) return false;
+    if (btn.hasAttribute && (btn.hasAttribute("data-color") || btn.hasAttribute("data-color-index"))) return true;
+    var r = btn.getBoundingClientRect();
+    if (!r || r.width < 14 || r.width > 58 || r.height < 14 || r.height > 58) return false;
+    if (Math.abs(r.width - r.height) > 8) return false;
+    var anc = labelEl && labelEl.parentElement ? labelEl.parentElement.parentElement : null;
+    if (anc && anc.contains(btn)) return true;
+    return false;
+  }
+
+  function findColorUrl(entry, colorLabel, fallbackBtn, labelEl) {
     if (!entry) return "";
     var keys = Object.keys(entry);
     var target = stripAccents(colorLabel);
@@ -156,7 +214,7 @@
 
     if (target) {
       for (i = 0; i < keys.length; i++) {
-        if (stripAccents(keys[i]) === target) return entry[keys[i]];
+        if (stripAccents(keys[i]) === target) return toWebPath(entry[keys[i]]);
       }
       var tc = canonColor(colorLabel);
       var hit = matchKeyByCanon(entry, tc);
@@ -169,7 +227,7 @@
       }
     }
 
-    if (fallbackBtn) {
+    if (fallbackBtn && isLikelySwatchBtn(fallbackBtn, labelEl)) {
       var bt = fallbackBtn.getAttribute("data-color") || fallbackBtn.getAttribute("aria-label") || fallbackBtn.getAttribute("title") || fallbackBtn.textContent || "";
       var bc = canonColor(bt) || classifyBtnRgb(fallbackBtn);
       var bHit = matchKeyByCanon(entry, bc);
@@ -178,107 +236,110 @@
     return "";
   }
 
-  function isExcluded(node) {
-    return !!(node && node.closest && node.closest("header, footer, nav, #tw-dc-view, #tw-mi-compare-view"));
-  }
-
   function extractAfterSep(text) {
     var idx = text.indexOf(":");
     if (idx < 0) idx = text.indexOf("-");
-    return idx >= 0 ? text.slice(idx + 1).trim() : "";
+    return idx >= 0 ? cleanText(text.slice(idx + 1)) : "";
   }
 
   function findColorUI() {
-    var root = document.querySelector("main") || document.body;
-    var els = root.querySelectorAll("div, p, span, label, h3, h4");
-    var lbl = null;
-    for (var i = 0; i < els.length; i++) {
-      var n = els[i];
-      if (isExcluded(n)) continue;
-      var txt = (n.textContent || "").replace(/\s+/g, " ").trim();
-      if (!txt || txt.length > 72) continue;
-      if (!/^mau(?:\s+sac)?\s*[:\-]/i.test(stripKeepColon(txt))) continue;
-      if (!lbl || lbl.contains(n)) lbl = n;
+    var i, lbl = null;
+
+    // Uu tien 1: Tim theo data-i18n="modal.color" / "modal.colorLabel" tren toan trang
+    var i18nNodes = document.body.querySelectorAll('[data-i18n="modal.color"], [data-i18n="modal.colorLabel"]');
+    for (i = 0; i < i18nNodes.length; i++) {
+      if (isExcluded(i18nNodes[i]) || !isVisible(i18nNodes[i])) continue;
+      lbl = i18nNodes[i];
+      break;
     }
+
+    // Uu tien 2: Quet chu "Màu sắc:" tren toan document.body (khong bo sot modal ngoai <main>)
+    if (!lbl) {
+      var els = document.body.querySelectorAll("div, p, span, label, h3, h4, strong, b");
+      for (i = 0; i < els.length; i++) {
+        var n = els[i];
+        if (isExcluded(n) || !isVisible(n)) continue;
+        var txt = cleanText(n.textContent);
+        if (!txt || txt.length > 72) continue;
+        if (!/^mau(?:\s+sac)?\s*[:\-]/i.test(stripKeepColon(txt))) continue;
+        if (!lbl || lbl.contains(n)) lbl = n;
+      }
+    }
+
     if (!lbl) return null;
 
-    var full = (lbl.textContent || "").replace(/\s+/g, " ").trim();
-    var activeName = extractAfterSep(full);
+    var activeName = extractAfterSep(cleanText(lbl.textContent));
+    if (!activeName && lbl.nextElementSibling) {
+      var nextEl = lbl.nextElementSibling;
+      var nextTxt = cleanText(nextEl.textContent);
+      if (nextTxt && nextTxt.length <= 42 && !nextEl.querySelector("button, [role='button'], [role='radio']")) {
+        activeName = nextTxt;
+      }
+    }
     if (!activeName && lbl.parentElement) {
-      var pFull = (lbl.parentElement.textContent || "").replace(/\s+/g, " ").trim();
-      var pName = extractAfterSep(pFull);
-      if (pFull.length <= 72 && pName) {
-        lbl = lbl.parentElement;
-        activeName = pName;
+      var pTxt = cleanText(lbl.parentElement.textContent);
+      var pName = extractAfterSep(pTxt);
+      if (pTxt.length <= 72 && pName) activeName = pName;
+    }
+    if (!activeName && lbl.parentElement && lbl.parentElement.nextElementSibling) {
+      var pnEl = lbl.parentElement.nextElementSibling;
+      var pnTxt = cleanText(pnEl.textContent);
+      if (pnTxt && pnTxt.length <= 42 && !pnEl.querySelector("button, [role='button'], [role='radio']")) {
+        activeName = pnTxt;
       }
     }
 
-    var wrap = null;
-    var cands = [lbl.nextElementSibling];
-    if (lbl.parentElement) {
-      cands.push(lbl.parentElement.nextElementSibling);
-      if (lbl.parentElement.parentElement) cands.push(lbl.parentElement.parentElement.nextElementSibling);
-    }
-    for (var c = 0; c < cands.length; c++) {
-      var cand = cands[c];
-      if (!cand || isExcluded(cand)) continue;
-      var btns = cand.querySelectorAll("button, [role='button'], [role='radio']");
-      if (btns.length >= 1 && btns.length <= 16) { wrap = cand; break; }
-    }
-    if (!wrap) {
-      for (var c2 = 0; c2 < cands.length; c2++) {
-        var cand2 = cands[c2];
-        if (!cand2 || isExcluded(cand2)) continue;
-        if (cand2.children && cand2.children.length >= 2 && cand2.children.length <= 16) {
-          wrap = cand2;
-          break;
-        }
-      }
-    }
-    return { labelEl: lbl, activeName: activeName, swatchWrap: wrap };
+    return { labelEl: lbl, activeName: activeName };
   }
 
-  function findHeroImg(slug) {
-    var root = document.querySelector("main") || document.body;
-    var imgs = root.querySelectorAll("img");
+  function scoreHeroCandidate(img, tokens, vw) {
+    if (isExcluded(img) || !isVisible(img)) return -1;
+    if (img.classList && img.classList.contains("tw-dc-pill-logo-img")) return -1;
+    var r = img.getBoundingClientRect();
+    if (!r || r.width < 110 || r.height < 90) return -1;
+    var score = Math.min(r.width * r.height, 260000) / 1000;
+    if (vw >= 900 && r.left < vw * 0.58) score += 220;
+    var meta = stripAccents((img.getAttribute("alt") || "") + " " + (img.getAttribute("src") || ""));
+    var hits = 0;
+    for (var t = 0; t < tokens.length; t++) {
+      if (meta.indexOf(tokens[t]) !== -1) hits++;
+    }
+    if (hits > 0) score += Math.min(hits, 4) * 90;
+    return score;
+  }
+
+  function findHeroImg(slug, labelEl) {
     var tokens = slugify(slug).split("-").filter(function (t) { return t.length >= 2; });
     var vw = window.innerWidth || 1280;
-    var scrollY = window.scrollY || window.pageYOffset || 0;
+    var vh = window.innerHeight || 800;
     var best = null, bestScore = -1;
+    var i, imgs, sc;
 
-    for (var i = 0; i < imgs.length; i++) {
-      var img = imgs[i];
-      if (isExcluded(img)) continue;
-      if (img.classList && img.classList.contains("tw-dc-pill-logo-img")) continue;
-      var r = img.getBoundingClientRect();
-      var topAbs = r.top + scrollY;
-      if (!r || r.width < 110 || r.height < 90 || topAbs > 1400) continue;
-      var st = window.getComputedStyle ? window.getComputedStyle(img) : null;
-      if (st && (st.display === "none" || st.visibility === "hidden" || st.opacity === "0")) continue;
-
-      var score = Math.min(r.width * r.height, 260000) / 1000;
-      if (vw >= 900 && r.left < vw * 0.55) score += 220;
-      var meta = stripAccents((img.getAttribute("alt") || "") + " " + (img.getAttribute("src") || ""));
-      var hits = 0;
-      for (var t = 0; t < tokens.length; t++) {
-        if (meta.indexOf(tokens[t]) !== -1) hits++;
+    // Uu tien 1: Di nguoc tu nhan "Màu sắc:" len khung san pham gan nhat co chua anh lon
+    if (labelEl) {
+      var anc = labelEl.parentElement;
+      var depth = 0;
+      while (anc && anc !== document.body && depth < 10) {
+        imgs = anc.querySelectorAll("img");
+        for (i = 0; i < imgs.length; i++) {
+          sc = scoreHeroCandidate(imgs[i], tokens, vw);
+          if (sc > bestScore) { bestScore = sc; best = imgs[i]; }
+        }
+        if (best) return best;
+        anc = anc.parentElement;
+        depth++;
       }
-      if (hits > 0) score += Math.min(hits, 4) * 90;
-      if (score > bestScore) { bestScore = score; best = img; }
+    }
+
+    // Uu tien 2: Quet toan trang theo vi tri hien thi trong viewport (khong dung scrollY)
+    imgs = document.body.querySelectorAll("img");
+    for (i = 0; i < imgs.length; i++) {
+      var r = imgs[i].getBoundingClientRect();
+      if (!r || r.bottom < -500 || r.top > vh + 600) continue;
+      sc = scoreHeroCandidate(imgs[i], tokens, vw);
+      if (sc > bestScore) { bestScore = sc; best = imgs[i]; }
     }
     return best;
-  }
-
-  function restorePictureSources(img) {
-    var pic = img && img.closest ? img.closest("picture") : null;
-    if (!pic) return;
-    var sources = pic.querySelectorAll("source");
-    for (var s = 0; s < sources.length; s++) {
-      if (sources[s].dataset.twOrigSrcset) {
-        sources[s].setAttribute("srcset", sources[s].dataset.twOrigSrcset);
-        delete sources[s].dataset.twOrigSrcset;
-      }
-    }
   }
 
   function stripPictureSources(img) {
@@ -293,114 +354,138 @@
     }
   }
 
-  function restoreHero(img) {
-    if (!img) return;
-    try {
-      restorePictureSources(img);
-      if (lastApplied && (img.getAttribute("src") || "") === lastApplied && img.dataset.twOrigSrc) {
-        img.setAttribute("src", img.dataset.twOrigSrc);
-        if (img.dataset.twOrigSrcset) img.setAttribute("srcset", img.dataset.twOrigSrcset);
+  function restorePictureSources(img) {
+    var pic = img && img.closest ? img.closest("picture") : null;
+    if (!pic) return;
+    var sources = pic.querySelectorAll("source");
+    for (var s = 0; s < sources.length; s++) {
+      if (sources[s].dataset.twOrigSrcset) {
+        sources[s].setAttribute("srcset", sources[s].dataset.twOrigSrcset);
+        delete sources[s].dataset.twOrigSrcset;
       }
-      delete img.dataset.twOrigSrc;
-      delete img.dataset.twOrigSrcset;
-      img.removeAttribute("data-tw-color-applied");
-    } catch (e) {}
-    if (activeHero === img) activeHero = null;
-    lastApplied = "";
+    }
   }
 
   function applyNow(fallbackBtn) {
     var slug = getDetailSlug();
-    if (!slug || slug !== activeSlug) return false;
+    if (!slug) {
+      lastState = { slug: "", color: "", url: "", reason: "no-slug" };
+      return false;
+    }
     var entry = getEntryForSlug(slug);
-    if (!entry) return true;
-    var ui = findColorUI();
-    var hero = findHeroImg(slug);
-    if (!hero || !ui) return false;
+    if (!entry) {
+      lastState = { slug: slug, color: "", url: "", reason: "no-entry-in-json" };
+      return true;
+    }
+    preloadEntry(slug, entry);
 
-    var url = findColorUrl(entry, ui.activeName, fallbackBtn);
+    var ui = findColorUI();
+    if (!ui) {
+      lastState = { slug: slug, color: "", url: "", reason: "no-color-ui" };
+      return false;
+    }
+
+    var hero = findHeroImg(slug, ui.labelEl);
+    if (!hero) {
+      lastState = { slug: slug, color: ui.activeName, url: "", reason: "no-hero-img" };
+      return false;
+    }
+
+    var curSrc = hero.getAttribute("src") || "";
+    var url = findColorUrl(entry, ui.activeName, fallbackBtn, ui.labelEl);
+
     if (!url) {
-      if (activeHero === hero) restoreHero(hero);
+      if (hero.dataset.twOrigSrc && isOwnUrl(entry, curSrc)) {
+        restorePictureSources(hero);
+        hero.setAttribute("src", hero.dataset.twOrigSrc);
+        if (hero.dataset.twOrigSrcset) hero.setAttribute("srcset", hero.dataset.twOrigSrcset);
+        hero.removeAttribute("data-tw-color-applied");
+      }
+      lastState = { slug: slug, color: ui.activeName, url: "", reason: "missing-color-image" };
       return true;
     }
 
-    activeHero = hero;
-    if (!hero.dataset.twOrigSrc) {
-      hero.dataset.twOrigSrc = hero.getAttribute("src") || "";
+    if (!hero.dataset.twOrigSrc && !isOwnUrl(entry, curSrc)) {
+      hero.dataset.twOrigSrc = curSrc;
       var ss = hero.getAttribute("srcset");
       if (ss) hero.dataset.twOrigSrcset = ss;
     }
-    stripPictureSources(hero);
-    hero.removeAttribute("srcset");
-    hero.style.objectFit = "contain";
-    if ((hero.getAttribute("src") || "") !== url) {
-      hero.src = url;
+
+    if (curSrc !== url) {
+      stripPictureSources(hero);
+      hero.removeAttribute("srcset");
+      hero.style.objectFit = "contain";
+      hero.setAttribute("src", url);
+      hero.setAttribute("data-tw-color-applied", ui.activeName || "ok");
     }
-    hero.setAttribute("data-tw-color-applied", ui.activeName || "ok");
-    lastApplied = url;
+
+    lastState = { slug: slug, color: ui.activeName, url: url, reason: "applied" };
     return true;
   }
 
-  function scheduleSync() {
-    if (waitTimer) clearInterval(waitTimer);
-    var tries = 0;
-    waitTimer = setInterval(function () {
-      tries++;
-      if (applyNow(null) || tries >= 20) {
-        clearInterval(waitTimer);
-        waitTimer = 0;
-        if (tries < 20) setTimeout(function () { applyNow(null); }, 450);
+  function startSyncLoop() {
+    if (syncTimer) clearInterval(syncTimer);
+    syncTimer = setInterval(function () {
+      var slug = getDetailSlug();
+      if (!slug) {
+        clearInterval(syncTimer);
+        syncTimer = 0;
+        activeSlug = "";
+        return;
       }
-    }, 180);
+      applyNow(null);
+    }, 260);
   }
 
   function onRouteChange() {
     var slug = getDetailSlug();
     if (!slug) {
-      if (waitTimer) { clearInterval(waitTimer); waitTimer = 0; }
-      restoreHero(activeHero);
+      if (syncTimer) { clearInterval(syncTimer); syncTimer = 0; }
       activeSlug = "";
+      preloadedSlug = "";
       return;
     }
     if (slug !== activeSlug) {
-      restoreHero(activeHero);
       activeSlug = slug;
+      preloadedSlug = "";
     }
     loadDb(function () {
       if (getDetailSlug() !== slug) return;
-      if (!getEntryForSlug(slug)) return;
-      if (!applyNow(null)) scheduleSync();
-      else setTimeout(function () { applyNow(null); }, 450);
+      applyNow(null);
+      startSyncLoop();
     });
   }
 
   function onDocClick(ev) {
-    if (!activeSlug || !ev.target) return;
-    var ui = findColorUI();
-    if (!ui || !ui.swatchWrap || !ui.swatchWrap.contains(ev.target)) return;
-    var btn = ev.target.closest ? ev.target.closest("button, [role='button'], [role='radio']") : ev.target;
-    setTimeout(function () { applyNow(btn); }, 30);
-    setTimeout(function () { applyNow(btn); }, 140);
-    setTimeout(function () { applyNow(btn); }, 320);
-    setTimeout(function () { applyNow(btn); }, 700);
+    if (!getDetailSlug() || !ev.target) return;
+    var btn = ev.target.closest ? ev.target.closest("button, [role='button'], [role='radio'], [data-color]") : ev.target;
+    setTimeout(function () { applyNow(btn); }, 25);
+    setTimeout(function () { applyNow(btn); }, 110);
+    setTimeout(function () { applyNow(btn); }, 260);
+    setTimeout(function () { applyNow(btn); }, 550);
   }
 
   window.__TW_COLOR_DEBUG__ = function () {
     var slug = getDetailSlug();
+    var ui = findColorUI();
     return {
       slug: slug,
       dbLoaded: colorDb !== null,
       dbCount: colorDb ? Object.keys(colorDb).length : 0,
       entry: getEntryForSlug(slug),
-      ui: findColorUI(),
-      hero: findHeroImg(slug),
-      lastApplied: lastApplied
+      ui: ui ? { activeName: ui.activeName, tag: ui.labelEl.tagName, cls: ui.labelEl.className } : null,
+      hero: (function () {
+        var h = findHeroImg(slug, ui ? ui.labelEl : null);
+        return h ? { src: h.getAttribute("src"), alt: h.getAttribute("alt"), w: Math.round(h.getBoundingClientRect().width) } : null;
+      })(),
+      lastState: lastState
     };
   };
 
   function boot() {
     onRouteChange();
     window.addEventListener("hashchange", onRouteChange);
+    window.addEventListener("popstate", onRouteChange);
     document.addEventListener("click", onDocClick, true);
   }
 
