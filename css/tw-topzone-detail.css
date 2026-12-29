@@ -1,0 +1,886 @@
+/* TW TopZone-Style Product Detail View (No VIP Pill, No Mirror Shine, 60fps) */
+:root {
+  --tw-tz-header: #101010;
+  --tw-tz-bg: #3e3e3f;
+  --tw-tz-surface: #2f3033;
+  --tw-tz-surface-2: #242528;
+  --tw-tz-panel: #2b2c2f;
+  --tw-tz-line: rgba(255, 255, 255, 0.12);
+  --tw-tz-line-soft: rgba(255, 255, 255, 0.08);
+  --tw-tz-text: #f5f5f7;
+  --tw-tz-muted: #c7c7cc;
+  --tw-tz-subtle: #a1a1a6;
+  --tw-tz-blue: #0071e3;
+  --tw-tz-blue-bright: #2997ff;
+  --tw-tz-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#tw-tz-detail-view {
+  display: none;
+  background: var(--tw-tz-bg);
+  color: var(--tw-tz-text);
+  min-height: calc(100vh - var(--tw-header-h, 64px));
+  padding-bottom: 72px;
+  overflow-x: clip;
+  box-sizing: border-box;
+}
+
+body.tw-tz-detail-active {
+  background: var(--tw-tz-bg);
+}
+
+body.tw-tz-detail-active main > :not(#tw-tz-detail-view) {
+  display: none !important;
+}
+
+body.tw-tz-detail-active #tw-tz-detail-view {
+  display: block;
+}
+
+body.tw-tz-detail-active #tw-lixi-layer {
+  display: none !important;
+}
+
+/* Header chuyen sang den li TopZone (#101010), tuyet doi khong backdrop-filter */
+body.tw-tz-detail-active header {
+  background: var(--tw-tz-header) !important;
+  background-color: var(--tw-tz-header) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+body.tw-tz-detail-active header a,
+body.tw-tz-detail-active header button,
+body.tw-tz-detail-active header nav a {
+  color: #d2d2d7 !important;
+}
+
+body.tw-tz-detail-active header a:hover,
+body.tw-tz-detail-active header button:hover,
+body.tw-tz-detail-active header a.active,
+body.tw-tz-detail-active header a[aria-current="page"],
+body.tw-tz-detail-active header .is-active {
+  color: #ffffff !important;
+}
+
+body.tw-tz-detail-active header button:hover {
+  background: rgba(255, 255, 255, 0.1) !important;
+}
+
+body.tw-tz-detail-active header a[href="#dien-thoai"],
+body.tw-tz-detail-active header a[href="#di-dong"] {
+  color: var(--tw-tz-blue-bright) !important;
+}
+
+body.tw-tz-detail-active header svg {
+  color: #f5f5f7;
+}
+
+body.tw-tz-detail-active header svg [stroke]:not([stroke="none"]) {
+  stroke: #f5f5f7;
+}
+
+body.tw-tz-detail-active header svg [fill]:not([fill="none"]) {
+  fill: #f5f5f7;
+}
+
+/* Khung noi dung chinh */
+.tw-tz-wrap {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 0 28px;
+  box-sizing: border-box;
+}
+
+/* Thanh breadcrumb + sao chep lien ket */
+.tw-tz-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 20px 0 18px;
+}
+
+.tw-tz-bc {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 13.5px;
+  line-height: 1.3;
+  color: var(--tw-tz-muted);
+}
+
+.tw-tz-bc a,
+.tw-tz-bc-link {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  font-family: inherit;
+  font-size: 13.5px;
+  color: var(--tw-tz-muted);
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.16s ease;
+}
+
+.tw-tz-bc a:hover,
+.tw-tz-bc-link:hover {
+  color: #ffffff;
+}
+
+.tw-tz-bc-sep {
+  color: rgba(255, 255, 255, 0.35);
+  user-select: none;
+}
+
+.tw-tz-bc-cur {
+  color: #f5f5f7;
+  font-weight: 500;
+}
+
+.tw-tz-copy-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.06);
+  color: #f5f5f7;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.tw-tz-copy-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.32);
+}
+
+.tw-tz-copy-btn.is-copied {
+  background: rgba(41, 151, 255, 0.2);
+  border-color: rgba(41, 151, 255, 0.55);
+  color: #8ccbff;
+}
+
+.tw-tz-copy-btn svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+/* Khoi Hero 2 cot chuan TopZone */
+.tw-tz-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  column-gap: 56px;
+  row-gap: 28px;
+  align-items: start;
+  padding: 12px 0 44px;
+}
+
+/* Cot trai: Gallery anh san pham */
+.tw-tz-gallery {
+  position: sticky;
+  top: calc(var(--tw-header-h, 64px) + 24px);
+  min-width: 0;
+}
+
+.tw-tz-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  max-height: 560px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  cursor: zoom-in;
+  background: transparent;
+  transition: background-color 0.22s ease;
+}
+
+/* Tu dong dieu chinh nen khung tuy theo anh goc -> khong bao gio lo vien trang tho */
+.tw-tz-stage.is-transparent {
+  background: transparent;
+  padding: 12px;
+}
+
+.tw-tz-stage.is-dark-bg {
+  background: #141416;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.tw-tz-stage.is-light-bg {
+  background: #f5f5f7;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 28px;
+  box-sizing: border-box;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.22);
+}
+
+.tw-tz-main-img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  transition: transform 0.34s var(--tw-tz-ease), opacity 0.22s ease;
+}
+
+.tw-tz-stage.is-dark-bg .tw-tz-main-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tw-tz-stage:hover .tw-tz-main-img {
+    transform: scale(1.025);
+  }
+}
+
+.tw-tz-zoom-btn {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(16, 16, 18, 0.72);
+  color: #f5f5f7;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition: background-color 0.18s ease, transform 0.18s ease;
+}
+
+.tw-tz-zoom-btn:hover {
+  background: rgba(16, 16, 18, 0.92);
+  transform: scale(1.05);
+}
+
+.tw-tz-zoom-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.tw-tz-thumbs {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 16px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 2px 0 6px;
+}
+
+.tw-tz-thumb {
+  appearance: none;
+  flex: 0 0 64px;
+  width: 64px;
+  height: 64px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(255, 255, 255, 0.14);
+  background: #2b2c2f;
+  padding: 5px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.tw-tz-thumb.is-active {
+  border-color: #ffffff;
+  background: #1c1c1e;
+}
+
+.tw-tz-thumb img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+/* Cot phai: Ten, gia, dung luong, mau sac, hanh dong */
+.tw-tz-info {
+  min-width: 0;
+  padding-top: 8px;
+}
+
+.tw-tz-brand-tag {
+  display: inline-block;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--tw-tz-subtle);
+  margin: 0 0 8px;
+}
+
+.tw-tz-title {
+  margin: 0 0 12px;
+  font-size: clamp(26px, 2.8vw, 36px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+}
+
+.tw-tz-source {
+  margin: 0 0 18px;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--tw-tz-muted);
+}
+
+.tw-tz-price-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0 0 10px;
+}
+
+.tw-tz-price-now {
+  font-size: clamp(26px, 2.4vw, 32px);
+  font-weight: 700;
+  line-height: 1.1;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+
+.tw-tz-price-old {
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--tw-tz-subtle);
+  text-decoration: line-through;
+  font-variant-numeric: tabular-nums;
+}
+
+.tw-tz-discount {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.1;
+  color: #f5f5f7;
+  font-variant-numeric: tabular-nums;
+}
+
+.tw-tz-meta-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--tw-tz-muted);
+  margin: 0 0 26px;
+}
+
+.tw-tz-star {
+  color: #fbbf24;
+  font-weight: 600;
+}
+
+.tw-tz-option-block {
+  margin: 0 0 24px;
+}
+
+.tw-tz-option-label {
+  display: block;
+  font-size: 14.5px;
+  font-weight: 500;
+  color: #e5e5ea;
+  margin: 0 0 12px;
+}
+
+.tw-tz-option-label strong {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* Nut chon Dung luong giong TopZone */
+.tw-tz-capacities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.tw-tz-cap-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  min-width: 78px;
+  height: 44px;
+  padding: 0 18px;
+  border-radius: 9px;
+  border: 1px solid #3c3d41;
+  background: var(--tw-tz-surface);
+  color: #e5e5ea;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.16s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tw-tz-cap-btn:hover {
+  background: #28292c;
+  border-color: #5b5c62;
+  color: #ffffff;
+}
+
+.tw-tz-cap-btn.is-active {
+  background: #1c1c1e;
+  border-color: #7c7c82;
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+
+/* Cham chon Mau sac tron + vong trang sac net */
+.tw-tz-colors {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.tw-tz-color-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background: transparent;
+  padding: 3px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.16s ease, transform 0.16s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tw-tz-color-btn:hover {
+  transform: scale(1.06);
+}
+
+.tw-tz-color-btn.is-active {
+  border-color: #ffffff;
+}
+
+.tw-tz-color-dot {
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  display: block;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+}
+
+/* Cum nut hanh dong (thay cho banner/VIP cua TopZone) */
+.tw-tz-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 28px 0 26px;
+}
+
+.tw-tz-btn-primary {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex: 1 1 200px;
+  height: 48px;
+  padding: 0 22px;
+  border-radius: 12px;
+  border: 0;
+  background: var(--tw-tz-blue);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.18s ease, transform 0.18s ease;
+}
+
+.tw-tz-btn-primary:hover {
+  background: #0077ed;
+  transform: translate3d(0, -1px, 0);
+}
+
+.tw-tz-btn-secondary {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex: 1 1 180px;
+  height: 48px;
+  padding: 0 20px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.06);
+  color: #f5f5f7;
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.tw-tz-btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.36);
+}
+
+.tw-tz-btn-primary svg,
+.tw-tz-btn-secondary svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
+/* 4 o tom tat nhanh thong so chinh */
+.tw-tz-highlights {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.tw-tz-hl-item {
+  background: rgba(0, 0, 0, 0.18);
+  border: 1px solid var(--tw-tz-line-soft);
+  border-radius: 12px;
+  padding: 12px 14px;
+  min-width: 0;
+}
+
+.tw-tz-hl-k {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--tw-tz-subtle);
+  margin-bottom: 4px;
+}
+
+.tw-tz-hl-v {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #f5f5f7;
+  line-height: 1.35;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Bang thong so ky thuat ben duoi */
+.tw-tz-specs-section {
+  margin-top: 24px;
+  padding: 32px 34px 36px;
+  border-radius: 22px;
+  background: var(--tw-tz-panel);
+  border: 1px solid var(--tw-tz-line-soft);
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.18);
+}
+
+.tw-tz-specs-heading {
+  margin: 0 0 20px;
+  font-size: clamp(20px, 2vw, 25px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.tw-tz-tabs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 14px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--tw-tz-line);
+  scrollbar-width: none;
+}
+
+.tw-tz-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.tw-tz-tab-btn {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--tw-tz-muted);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 8px 15px;
+  white-space: nowrap;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.tw-tz-tab-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.tw-tz-tab-btn.is-active {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #1d1d1f;
+  font-weight: 600;
+}
+
+.tw-tz-spec-group {
+  scroll-margin-top: calc(var(--tw-header-h, 64px) + 24px);
+  margin-bottom: 30px;
+}
+
+.tw-tz-spec-group:last-child {
+  margin-bottom: 0;
+}
+
+.tw-tz-spec-ghead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 12px;
+  font-size: 17px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.tw-tz-spec-ghead svg {
+  width: 19px;
+  height: 19px;
+  color: var(--tw-tz-blue-bright);
+  flex-shrink: 0;
+}
+
+.tw-tz-spec-ghead::after {
+  content: "";
+  width: 36px;
+  height: 2px;
+  background: var(--tw-tz-blue-bright);
+  border-radius: 2px;
+  opacity: 0.7;
+}
+
+.tw-tz-spec-table {
+  border-top: 1px solid var(--tw-tz-line-soft);
+}
+
+.tw-tz-spec-row {
+  display: grid;
+  grid-template-columns: minmax(160px, 34%) minmax(0, 1fr);
+  column-gap: 24px;
+  padding: 13px 4px;
+  border-bottom: 1px solid var(--tw-tz-line-soft);
+  align-items: baseline;
+}
+
+.tw-tz-spec-k {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--tw-tz-muted);
+  line-height: 1.45;
+}
+
+.tw-tz-spec-v {
+  font-size: 14px;
+  font-weight: 500;
+  color: #f5f5f7;
+  line-height: 1.5;
+  word-break: break-word;
+}
+
+.tw-tz-empty {
+  text-align: center;
+  padding: 72px 20px;
+  color: var(--tw-tz-muted);
+  font-size: 15px;
+}
+
+/* Lightbox phong to anh */
+#tw-tz-lightbox {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1400;
+  background: rgba(12, 12, 14, 0.94);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+  box-sizing: border-box;
+}
+
+#tw-tz-lightbox.is-open {
+  display: flex;
+}
+
+.tw-tz-lb-img {
+  max-width: 92vw;
+  max-height: 86vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+.tw-tz-lb-close {
+  position: absolute;
+  top: 18px;
+  right: 22px;
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tw-tz-lb-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tw-tz-lb-nav.is-prev { left: 20px; }
+.tw-tz-lb-nav.is-next { right: 20px; }
+
+/* Responsive Tablet & Mobile (< 1024px & < 768px) */
+@media (max-width: 1023px) {
+  .tw-tz-hero {
+    grid-template-columns: 1fr;
+    row-gap: 24px;
+  }
+  .tw-tz-gallery {
+    position: static;
+  }
+  .tw-tz-stage {
+    max-height: 420px;
+    margin: 0 auto;
+    max-width: 460px;
+  }
+}
+
+@media (max-width: 767px) {
+  .tw-tz-wrap {
+    padding: 0 16px;
+  }
+  .tw-tz-topbar {
+    padding: 14px 0 12px;
+  }
+  .tw-tz-copy-text {
+    display: none;
+  }
+  .tw-tz-copy-btn {
+    padding: 0 10px;
+  }
+  .tw-tz-stage {
+    max-height: 320px;
+    border-radius: 16px;
+  }
+  .tw-tz-stage.is-light-bg {
+    padding: 16px;
+  }
+  .tw-tz-title {
+    font-size: 25px;
+  }
+  .tw-tz-price-now {
+    font-size: 25px;
+  }
+  .tw-tz-price-old {
+    font-size: 16px;
+  }
+  .tw-tz-capacities {
+    gap: 8px;
+  }
+  .tw-tz-cap-btn {
+    min-width: 68px;
+    height: 40px;
+    padding: 0 13px;
+    font-size: 13px;
+  }
+  .tw-tz-highlights {
+    grid-template-columns: 1fr;
+  }
+  .tw-tz-specs-section {
+    padding: 22px 16px 24px;
+    border-radius: 16px;
+  }
+  .tw-tz-spec-row {
+    grid-template-columns: 1fr;
+    row-gap: 4px;
+    padding: 11px 2px;
+  }
+  .tw-tz-spec-k {
+    font-size: 12.5px;
+    color: var(--tw-tz-subtle);
+  }
+  .tw-tz-spec-v {
+    font-size: 13.5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tw-tz-main-img,
+  .tw-tz-cap-btn,
+  .tw-tz-color-btn,
+  .tw-tz-btn-primary,
+  .tw-tz-btn-secondary {
+    transition: none !important;
+  }
+}
