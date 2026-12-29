@@ -1,10 +1,20 @@
-HUONG DAN THEM HINH ANH MAU SAC SAN PHAM (WEB-TT)
-=================================================
-Cau truc thu muc: Hang \ Dong may \ Ten may \ Mau sac
+HUONG DAN THEM ANH MAU SAC THEO SERIES (WEB-TT)
+==============================================
+Cau truc: D:\WEB-TT\assets\images\products\<Hang>\<Ten Series>\<file-anh>
 
-1. Mo dung Hang -> Dong may -> Ten may.
-2. Neu da co san thu muc mau (vd: Den, Do, Bac, Bang thanh), chi can tha anh mau do vao.
-3. Neu may chua co thu muc mau (hoac co mau moi), ban tu bam Chuot phai -> New Folder, dat dung ten mau (vd: Titan Sa Mac, Xanh la, Trang) roi tha anh vao.
-4. Luu y: Git/Vercel chi day cac thu muc CO ANH ben trong. Thu muc trong van nam tren o D:\ de ban bo sung dan.
-5. Cac anh cu cua iPhone 18 Pro / Pro Max van duoc giu an toan trong D:\WEB-TT-backups\old-gallery-removed-...\old-gallery.
-6. Tra cuu nhanh toan bo dong may & ten mau tai file: _DANH-SACH-MAU-SAC.csv
+1. Anh rieng cho tung may: dat ten theo dang  <ten-may>-<mau>.jpg (.webp/.png/.avif)
+   Vi du trong Google\Pixel 9 Series:
+     - pixel-9-pro-obsidian.webp
+     - pixel-9-pro-xl-porcelain.jpg
+   Vi du trong Apple\iPhone 18 Series:
+     - iphone-18-pro-den.jpg
+     - iphone-18-pro-max-do.jpg
+     - iphone-18-pro-bang-thanh.jpg
+
+2. Anh dung chung cho ca Series: dat chi ten mau (vd: den.jpg hoac series-den.jpg).
+   Neu co anh rieng cho may cu the, anh rieng se luon duoc uu tien.
+
+3. Tra cuu nhanh thu muc & ten file goi y trong file: _DANH-SACH-FILE-MAU.csv
+
+4. Sau khi them anh xong, chay lenh cap nhat va deploy:
+   cd D:\WEB-TT; node scripts/sync-colors.mjs; git add -A; git commit -m "chore(colors): sync series images"; git push origin main; npx vercel --prod --yes
