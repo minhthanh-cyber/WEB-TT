@@ -36,10 +36,14 @@
   var lastApplied = "";
   var waitTimer = 0;
 
-  function stripAccents(str) {
+  function stripKeepColon(str) {
     var s = String(str || "").toLowerCase();
     try { s = s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d"); } catch (e) {}
-    return s.replace(/[^a-z0-9]+/g, " ").replace(/\s+/g, " ").trim();
+    return s.replace(/\s+/g, " ").trim();
+  }
+
+  function stripAccents(str) {
+    return stripKeepColon(str).replace(/[^a-z0-9]+/g, " ").replace(/\s+/g, " ").trim();
   }
 
   function slugify(str) {
@@ -58,7 +62,9 @@
   function classifyBtnRgb(btn) {
     if (!btn || !window.getComputedStyle) return "";
     var nodes = [btn];
-    if (btn.firstElementChild) nodes.push(btn.firstElementChild);
+    var inner = btn.querySelector ? btn.querySelector("span, div, i") : null;
+    if (inner) nodes.push(inner);
+    if (btn.firstElementChild && btn.firstElementChild !== inner) nodes.push(btn.firstElementChild);
     for (var i = 0; i < nodes.length; i++) {
       var bg = window.getComputedStyle(nodes[i]).backgroundColor || "";
       var m = bg.match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)(?:\s*,\s*([\d.]+))?\s*\)/i);
@@ -108,7 +114,9 @@
       }
     }
     if (typeof window.fetch !== "function") { finish({}); return; }
-    window.fetch("./data/product-colors.json", { cache: "no-cache" })
+    var meta = document.querySelector('meta[name="tw-build"]');
+    var ver = meta && meta.content ? "?v=" + encodeURIComponent(meta.content) : "";
+    window.fetch("./data/product-colors.json" + ver, { cache: "no-cache" })
       .then(function (r) { return r && r.ok ? r.json() : {}; })
       .then(finish)
       .catch(function () { finish({}); });
@@ -168,6 +176,12 @@
     return !!(node && node.closest && node.closest("header, footer, nav, #tw-dc-view, #tw-mi-compare-view"));
   }
 
+  function extractAfterSep(text) {
+    var idx = text.indexOf(":");
+    if (idx < 0) idx = text.indexOf("-");
+    return idx >= 0 ? text.slice(idx + 1).trim() : "";
+  }
+
   function findColorUI() {
     var root = document.querySelector("main") || document.body;
     var els = root.querySelectorAll("div, p, span, label, h3, h4");
@@ -176,23 +190,44 @@
       var n = els[i];
       if (isExcluded(n)) continue;
       var txt = (n.textContent || "").replace(/\s+/g, " ").trim();
-      if (!txt || txt.length > 56) continue;
-      if (!/^mau(?:\s+sac)?\s*[:\-]/.test(stripAccents(txt))) continue;
+      if (!txt || txt.length > 64) continue;
+      if (!/^mau(?:\s+sac)?\s*[:\-]/i.test(stripKeepColon(txt))) continue;
       if (!lbl || lbl.contains(n)) lbl = n;
     }
     if (!lbl) return null;
+
     var full = (lbl.textContent || "").replace(/\s+/g, " ").trim();
-    var cIdx = full.indexOf(":");
-    var activeName = cIdx >= 0 ? full.slice(cIdx + 1).trim() : "";
+    var activeName = extractAfterSep(full);
+    if (!activeName && lbl.parentElement) {
+      var pFull = (lbl.parentElement.textContent || "").replace(/\s+/g, " ").trim();
+      var pName = extractAfterSep(pFull);
+      if (pFull.length <= 64 && pName) {
+        lbl = lbl.parentElement;
+        activeName = pName;
+      }
+    }
 
     var wrap = null;
     var cands = [lbl.nextElementSibling];
-    if (lbl.parentElement) cands.push(lbl.parentElement.nextElementSibling);
+    if (lbl.parentElement) {
+      cands.push(lbl.parentElement.nextElementSibling);
+      if (lbl.parentElement.parentElement) cands.push(lbl.parentElement.parentElement.nextElementSibling);
+    }
     for (var c = 0; c < cands.length; c++) {
       var cand = cands[c];
       if (!cand || isExcluded(cand)) continue;
       var btns = cand.querySelectorAll("button, [role='button'], [role='radio']");
       if (btns.length >= 2 && btns.length <= 16) { wrap = cand; break; }
+    }
+    if (!wrap) {
+      for (var c2 = 0; c2 < cands.length; c2++) {
+        var cand2 = cands[c2];
+        if (!cand2 || isExcluded(cand2)) continue;
+        if (cand2.children && cand2.children.length >= 2 && cand2.children.length <= 16) {
+          wrap = cand2;
+          break;
+        }
+      }
     }
     return { labelEl: lbl, activeName: activeName, swatchWrap: wrap };
   }
@@ -236,6 +271,7 @@
       }
       delete img.dataset.twOrigSrc;
       delete img.dataset.twOrigSrcset;
+      img.removeAttribute("data-tw-color-applied");
     } catch (e) {}
     if (activeHero === img) activeHero = null;
     lastApplied = "";
@@ -267,6 +303,7 @@
     if ((hero.getAttribute("src") || "") !== url) {
       hero.src = url;
     }
+    hero.setAttribute("data-tw-color-applied", ui.activeName || "ok");
     lastApplied = url;
     return true;
   }
@@ -305,13 +342,13 @@
   }
 
   function onDocClick(ev) {
-    if (!activeSlug) return;
-    var btn = ev.target && ev.target.closest ? ev.target.closest("button, [role='button'], [role='radio']") : null;
-    if (!btn || isExcluded(btn)) return;
+    if (!activeSlug || !ev.target) return;
     var ui = findColorUI();
-    if (!ui || !ui.swatchWrap || !ui.swatchWrap.contains(btn)) return;
+    if (!ui || !ui.swatchWrap || !ui.swatchWrap.contains(ev.target)) return;
+    var btn = ev.target.closest ? ev.target.closest("button, [role='button'], [role='radio']") : null;
     setTimeout(function () { applyNow(btn); }, 35);
     setTimeout(function () { applyNow(btn); }, 160);
+    setTimeout(function () { applyNow(btn); }, 380);
   }
 
   function boot() {
