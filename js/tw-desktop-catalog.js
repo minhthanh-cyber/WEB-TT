@@ -618,19 +618,202 @@
     }
   }
 
+  
+  /* TW_BRAND_WAVE_START */
+  var REPO_BRAND_LOGOS = {"iPhone":{"src":"./assets/icons/apple-touch-icon.png","mode":"icon"},"Samsung":{"src":"./assets/brands/samsung.png","mode":"wordmark"},"Xiaomi":{"src":"./assets/brands/xiaomi.png","mode":"wordmark"},"OPPO":{"src":"./assets/brands/oppo.png","mode":"wordmark"},"vivo":{"src":"./assets/brands/vivo.png","mode":"wordmark"},"realme":{"src":"./assets/brands/realme.jpg","mode":"wordmark"},"HONOR":{"src":"./assets/brands/honor.png","mode":"wordmark"},"OnePlus":{"src":"./assets/brands/one-plus.jpg","mode":"wordmark"},"Google Pixel":{"src":"./assets/brands/google-pixel.webp","mode":"wordmark"},"REDMAGIC":{"src":"./assets/brands/redmagic.webp","mode":"wordmark"},"Huawei":{"src":"./assets/brands/huawei.png","mode":"wordmark"},"Sony":{"src":"./assets/brands/sony.webp","mode":"wordmark"},"Motorola":{"src":"./assets/brands/motorola.png","mode":"wordmark"}};
+
+  var FALLBACK_BRAND_SVGS = {
+    "ALL": {
+      mode: "icon",
+      svg: '<svg viewBox="0 0 16 16" width="12" height="12" fill="currentColor" aria-hidden="true"><rect x="1.5" y="1.5" width="5.2" height="5.2" rx="1.2"/><rect x="9.3" y="1.5" width="5.2" height="5.2" rx="1.2"/><rect x="1.5" y="9.3" width="5.2" height="5.2" rx="1.2"/><rect x="9.3" y="9.3" width="5.2" height="5.2" rx="1.2"/></svg>'
+    },
+    "iPhone": {
+      mode: "icon",
+      svg: '<svg viewBox="0 0 24 24" width="13" height="13" fill="#1d1d1f" aria-hidden="true"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>'
+    },
+    "Samsung": {
+      mode: "wordmark",
+      svg: '<svg viewBox="0 0 78 16" height="11.5" aria-hidden="true"><text x="39" y="12.5" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="800" font-size="11.5" letter-spacing="1.1" fill="#1428A0">SAMSUNG</text></svg>'
+    },
+    "Xiaomi": {
+      mode: "icon",
+      svg: '<svg viewBox="0 0 18 18" width="14" height="14" aria-hidden="true"><rect width="18" height="18" rx="4.5" fill="#FF6900"/><path d="M4.2 12.6V6.6h3.9c1.2 0 1.9.7 1.9 1.9v4.1H8.4V8.8c0-.45-.25-.7-.7-.7H5.8v4.5H4.2zm2.3 0V9.5h1.2v3.1H6.5zm5.2 0V6.6h1.6v6h-1.6z" fill="#fff"/></svg>'
+    },
+    "OPPO": {
+      mode: "wordmark",
+      svg: '<svg viewBox="0 0 46 16" height="12.5" aria-hidden="true"><text x="23" y="12.2" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="800" font-size="13.5" letter-spacing="0.3" fill="#00834E">oppo</text></svg>'
+    },
+    "vivo": {
+      mode: "wordmark",
+      svg: '<svg viewBox="0 0 38 16" height="12.5" aria-hidden="true"><text x="19" y="12.3" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="800" font-size="14" letter-spacing="-0.2" fill="#415FFF">vivo</text></svg>'
+    },
+    "realme": {
+      mode: "icon",
+      svg: '<svg viewBox="0 0 8 14" width="7" height="12" aria-hidden="true"><rect x="1" y="2" width="5.5" height="10" rx="2.75" fill="#FFC915"/></svg>'
+    },
+    "HONOR": {
+      mode: "wordmark",
+      svg: '<svg viewBox="0 0 56 16" height="11.5" aria-hidden="true"><text x="28" y="12.3" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="800" font-size="11.5" letter-spacing="1.4" fill="#1d1d1f">HONOR</text></svg>'
+    },
+    "OnePlus": {
+      mode: "icon",
+      svg: '<svg viewBox="0 0 18 18" width="14" height="14" aria-hidden="true"><rect x="1" y="3" width="13.5" height="13.5" rx="1.8" fill="none" stroke="#EB0028" stroke-width="1.8"/><text x="7.8" y="13.2" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="8.6" fill="#EB0028">1</text><path d="M14.3 1.5v5.4M11.6 4.2H17" stroke="#EB0028" stroke-width="1.8" stroke-linecap="square"/></svg>'
+    },
+    "Google Pixel": {
+      mode: "icon",
+      svg: '<svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>'
+    },
+    "ROG Phone": {
+      mode: "icon",
+      svg: '<svg viewBox="0 0 28 18" width="18" height="12" aria-hidden="true"><path d="M2 13.5L9.5 4.2l6.2 4.3L26 2.5 21 12.8l-7.2 3.1-3.1-4.3 4.5-1.6-2.6-2-6.5 5.5z" fill="#E60012"/></svg>'
+    },
+    "REDMAGIC": {
+      mode: "icon",
+      svg: '<svg viewBox="0 0 18 18" width="13" height="13" aria-hidden="true"><polygon points="9,1.2 16.5,9 9,16.8 1.5,9" fill="none" stroke="#D71920" stroke-width="2"/><polygon points="9,4.8 13,9 9,13.2 5,9" fill="#D71920"/></svg>'
+    },
+    "Huawei": {
+      mode: "icon",
+      svg: '<svg viewBox="0 0 24 20" width="15" height="12.5" aria-hidden="true"><g fill="#CF0A2C"><ellipse cx="12" cy="8.4" rx="1.9" ry="5.9"/><ellipse cx="7.4" cy="10.2" rx="1.8" ry="5.5" transform="rotate(-28 7.4 10.2)"/><ellipse cx="16.6" cy="10.2" rx="1.8" ry="5.5" transform="rotate(28 16.6 10.2)"/><ellipse cx="4.8" cy="13.4" rx="1.6" ry="4.5" transform="rotate(-56 4.8 13.4)"/><ellipse cx="19.2" cy="13.4" rx="1.6" ry="4.5" transform="rotate(56 19.2 13.4)"/></g></svg>'
+    },
+    "Sony": {
+      mode: "wordmark",
+      svg: '<svg viewBox="0 0 46 16" height="11.5" aria-hidden="true"><text x="23" y="12.3" text-anchor="middle" font-family="Georgia,Times New Roman,serif" font-weight="700" font-size="12.2" letter-spacing="1.6" fill="#1d1d1f">SONY</text></svg>'
+    },
+    "Motorola": {
+      mode: "icon",
+      svg: '<svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><circle cx="10" cy="10" r="9.2" fill="#1d1d1f"/><path d="M5.2 14.4L8.1 5.4 10 10.6 11.9 5.4l2.9 9h-1.6l-1.4-4.7-1.4 3.6h-.8l-1.4-3.6-1.4 4.7z" fill="#fff"/></svg>'
+    }
+  };
+
+  function appendSvgFallback(btn, key, labelText) {
+    var fb = FALLBACK_BRAND_SVGS[key];
+    if (!fb) {
+      btn.appendChild(el("span", "tw-dc-pill-txt", labelText));
+      return;
+    }
+    var iconWrap = el("span", "tw-dc-pill-svg");
+    iconWrap.innerHTML = fb.svg;
+    btn.appendChild(iconWrap);
+    if (fb.mode === "icon") {
+      btn.appendChild(el("span", "tw-dc-pill-txt", labelText));
+    } else {
+      btn.classList.add("is-wordmark-only");
+      btn.setAttribute("aria-label", labelText);
+      btn.title = labelText;
+    }
+  }
+
+  function appendBrandContent(btn, brand) {
+    if (brand === "ALL") {
+      appendSvgFallback(btn, "ALL", "Tất cả");
+      return;
+    }
+    var repo = REPO_BRAND_LOGOS[brand];
+    if (repo && repo.src) {
+      var img = document.createElement("img");
+      img.className = "tw-dc-pill-logo-img";
+      img.src = repo.src;
+      img.alt = brand;
+      img.loading = "eager";
+      img.decoding = "async";
+      img.onerror = function () {
+        this.onerror = null;
+        btn.innerHTML = "";
+        btn.classList.remove("is-wordmark-only");
+        appendSvgFallback(btn, brand, brand);
+      };
+      btn.appendChild(img);
+      if (repo.mode === "icon") {
+        btn.appendChild(el("span", "tw-dc-pill-txt", brand));
+      } else {
+        btn.classList.add("is-wordmark-only");
+        btn.setAttribute("aria-label", brand);
+        btn.title = brand;
+      }
+      return;
+    }
+    appendSvgFallback(btn, brand, brand);
+  }
+
+  function findWavePill(node, root) {
+    var cur = node;
+    while (cur && cur !== root && cur.nodeType === 1) {
+      if (cur.classList && cur.classList.contains("tw-dc-pill")) return cur;
+      cur = cur.parentElement;
+    }
+    return null;
+  }
+
+  function clearWave(container) {
+    if (!container) return;
+    var items = container.querySelectorAll(".tw-dc-pill");
+    for (var i = 0; i < items.length; i++) {
+      items[i].classList.remove("is-wave-0", "is-wave-1", "is-wave-2");
+    }
+  }
+
+  function bindPillWave(container) {
+    if (!container || container.getAttribute("data-tw-wave-bound") === "1") return;
+    container.setAttribute("data-tw-wave-bound", "1");
+    var lastIdx = -1;
+
+    function canHover() {
+      try {
+        return !!(window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches);
+      } catch (e) {
+        return (window.innerWidth || 1024) >= 1024;
+      }
+    }
+
+    container.addEventListener("pointerover", function (ev) {
+      if (!canHover()) return;
+      var target = findWavePill(ev.target, container);
+      if (!target) return;
+      var items = container.querySelectorAll(".tw-dc-pill");
+      var idx = -1;
+      for (var i = 0; i < items.length; i++) {
+        if (items[i] === target) { idx = i; break; }
+      }
+      if (idx === -1 || idx === lastIdx) return;
+      lastIdx = idx;
+
+      var targetTop = target.offsetTop;
+      for (var j = 0; j < items.length; j++) {
+        var elItem = items[j];
+        elItem.classList.remove("is-wave-0", "is-wave-1", "is-wave-2");
+        if (Math.abs(elItem.offsetTop - targetTop) > 10) continue;
+        var dist = Math.abs(j - idx);
+        if (dist === 0) elItem.classList.add("is-wave-0");
+        else if (dist === 1) elItem.classList.add("is-wave-1");
+        else if (dist === 2) elItem.classList.add("is-wave-2");
+      }
+    });
+
+    container.addEventListener("pointerleave", function () {
+      lastIdx = -1;
+      clearWave(container);
+    });
+  }
+  /* TW_BRAND_WAVE_END */
+
   function renderPills() {
     pillsEl.innerHTML = "";
+    bindPillWave(pillsEl);
     if (!state.loaded) return;
 
     if (state.brand === "ALL") {
-      var allBrandBtn = el("button", "tw-dc-pill is-active", "Tất cả");
+      var allBrandBtn = el("button", "tw-dc-pill tw-dc-pill--brand is-active");
       allBrandBtn.type = "button";
+      allBrandBtn.setAttribute("data-brand", "ALL");
+      appendBrandContent(allBrandBtn, "ALL");
       pillsEl.appendChild(allBrandBtn);
 
       for (var i = 0; i < state.brands.length; i++) {
         (function (brand) {
-          var b = el("button", "tw-dc-pill", brand);
+          var b = el("button", "tw-dc-pill tw-dc-pill--brand");
           b.type = "button";
+          b.setAttribute("data-brand", brand);
+          appendBrandContent(b, brand);
           b.addEventListener("click", function () {
             state.brand = brand;
             state.series = "ALL";
@@ -661,7 +844,7 @@
     for (var s = 0; s < seriesList.length; s++) {
       (function (ser) {
         var isAct = state.series === ser;
-        var cls = "tw-dc-pill" + (isAct ? " is-active" : (hasActive ? " is-soft" : ""));
+        var cls = "tw-dc-pill tw-dc-pill--series" + (isAct ? " is-active" : (hasActive ? " is-soft" : ""));
         var sb = el("button", cls, ser);
         sb.type = "button";
         sb.addEventListener("click", function () {
