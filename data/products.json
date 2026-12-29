@@ -180,19 +180,23 @@
     "colors": [
       {
         "name": "Đỏ Burgundy",
-        "hex": "#800020"
+        "hex": "#800020",
+        "image": "assets/images/products/Apple/iphone-18-pro-max-do.png"
       },
       {
         "name": "Băng Thanh",
-        "hex": "#B9DCEB"
+        "hex": "#B9DCEB",
+        "image": "assets/images/products/Apple/iphone-18-pro-max-xanh.png"
       },
       {
         "name": "Bạc",
-        "hex": "#D9DDE2"
+        "hex": "#D9DDE2",
+        "image": "assets/images/products/Apple/iphone-18-pro-max-bac.png"
       },
       {
         "name": "Đen",
-        "hex": "#1C1C1E"
+        "hex": "#1C1C1E",
+        "image": "assets/images/products/Apple/iphone-18-pro-max-den.png"
       }
     ],
     "rating": 4.9,
@@ -294,7 +298,8 @@
     "colors": [
       {
         "name": "Băng Thanh",
-        "hex": "#B9DCEB"
+        "hex": "#B9DCEB",
+        "image": "assets/images/products/Apple/iphone-18-pro-xanh.png"
       },
       {
         "name": "Đỏ Burgundy",
@@ -302,7 +307,8 @@
       },
       {
         "name": "Bạc",
-        "hex": "#D9DDE2"
+        "hex": "#D9DDE2",
+        "image": "assets/images/products/Apple/iphone-18-pro-bac.png"
       },
       {
         "name": "Đen",
@@ -406,11 +412,13 @@
     "colors": [
       {
         "name": "Trắng Tinh Khôi",
-        "hex": "#F8FAFC"
+        "hex": "#F8FAFC",
+        "image": "assets/images/products/Apple/iphone-duo-trang.png"
       },
       {
         "name": "Trời Đêm",
-        "hex": "#18202E"
+        "hex": "#18202E",
+        "image": "assets/images/products/Apple/iphone-duo-den.png"
       }
     ],
     "rating": 4.9,
@@ -508,19 +516,23 @@
     "colors": [
       {
         "name": "Vàng Nhạt",
-        "hex": "#F3E2A8"
+        "hex": "#F3E2A8",
+        "image": "assets/images/products/Apple/iphone-air-vang.png"
       },
       {
         "name": "Xanh Da Trời",
-        "hex": "#9CC9E8"
+        "hex": "#9CC9E8",
+        "image": "assets/images/products/Apple/iphone-air-xanh.png"
       },
       {
         "name": "Trắng Mây",
-        "hex": "#F8FAFC"
+        "hex": "#F8FAFC",
+        "image": "assets/images/products/Apple/iphone-air-trang.png"
       },
       {
         "name": "Đen Không Gian",
-        "hex": "#202124"
+        "hex": "#202124",
+        "image": "assets/images/products/Apple/iphone-air-den.png"
       }
     ],
     "rating": 4.9,
@@ -624,15 +636,18 @@
     "colors": [
       {
         "name": "Cam Vũ Trụ",
-        "hex": "#D96B27"
+        "hex": "#D96B27",
+        "image": "assets/images/products/Apple/iphone-17-pro-max-cam.png"
       },
       {
         "name": "Xanh Đậm",
-        "hex": "#1E3A5F"
+        "hex": "#1E3A5F",
+        "image": "assets/images/products/Apple/iphone-17-pro-max-xanh.png"
       },
       {
         "name": "Bạc",
-        "hex": "#E5E7EB"
+        "hex": "#E5E7EB",
+        "image": "assets/images/products/Apple/iphone-17-pro-max-bac.png"
       }
     ],
     "rating": 4.9,
@@ -732,15 +747,18 @@
     "colors": [
       {
         "name": "Cam Vũ Trụ",
-        "hex": "#D96B27"
+        "hex": "#D96B27",
+        "image": "assets/images/products/Apple/iphone-17-pro-cam.png"
       },
       {
         "name": "Xanh Đậm",
-        "hex": "#1E3A5F"
+        "hex": "#1E3A5F",
+        "image": "assets/images/products/Apple/iphone-17-pro-xanh.png"
       },
       {
         "name": "Bạc",
-        "hex": "#E5E7EB"
+        "hex": "#E5E7EB",
+        "image": "assets/images/products/Apple/iphone-17-pro-bac.png"
       }
     ],
     "rating": 4.9,
@@ -831,23 +849,28 @@
     "colors": [
       {
         "name": "Trắng",
-        "hex": "#F9FAFB"
+        "hex": "#F9FAFB",
+        "image": "assets/images/products/Apple/iphone-17-trang.png"
       },
       {
         "name": "Đen",
-        "hex": "#1F2937"
+        "hex": "#1F2937",
+        "image": "assets/images/products/Apple/iphone-17-den.png"
       },
       {
         "name": "Xanh Lam Khói",
-        "hex": "#7C98B3"
+        "hex": "#7C98B3",
+        "image": "assets/images/products/Apple/iphone-17-xanh.png"
       },
       {
         "name": "Xanh Lá Xô Thơm",
-        "hex": "#9CAF88"
+        "hex": "#9CAF88",
+        "image": "assets/images/products/Apple/iphone-17-xanh-la.png"
       },
       {
         "name": "Tím Oải Hương",
-        "hex": "#C4B5FD"
+        "hex": "#C4B5FD",
+        "image": "assets/images/products/Apple/iphone-17-tim.png"
       }
     ],
     "rating": 4.9,
@@ -939,15 +962,18 @@
     "colors": [
       {
         "name": "Hồng Nhạt",
-        "hex": "#FBCFE8"
+        "hex": "#FBCFE8",
+        "image": "assets/images/products/Apple/iphone-17e-hong.png"
       },
       {
         "name": "Trắng",
-        "hex": "#F9FAFB"
+        "hex": "#F9FAFB",
+        "image": "assets/images/products/Apple/iphone-17e-trang.png"
       },
       {
         "name": "Đen",
-        "hex": "#1F2937"
+        "hex": "#1F2937",
+        "image": "assets/images/products/Apple/iphone-17e-den.png"
       }
     ],
     "rating": 4.9,
@@ -1146,23 +1172,28 @@
     "colors": [
       {
         "name": "Trắng",
-        "hex": "#F9FAFB"
+        "hex": "#F9FAFB",
+        "image": "assets/images/products/Apple/iphone-16-trang.png"
       },
       {
         "name": "Đen",
-        "hex": "#1F2937"
+        "hex": "#1F2937",
+        "image": "assets/images/products/Apple/iphone-16-den.png"
       },
       {
         "name": "Hồng",
-        "hex": "#F4A8B5"
+        "hex": "#F4A8B5",
+        "image": "assets/images/products/Apple/iphone-16-hong.png"
       },
       {
         "name": "Xanh Lưu Ly",
-        "hex": "#5857A6"
+        "hex": "#5857A6",
+        "image": "assets/images/products/Apple/iphone-16-xanh.png"
       },
       {
         "name": "Xanh Mòng Két",
-        "hex": "#74AFA8"
+        "hex": "#74AFA8",
+        "image": "assets/images/products/Apple/iphone-16-xanh-la.png"
       }
     ],
     "specsSource": [
@@ -1254,19 +1285,23 @@
     "colors": [
       {
         "name": "Hồng",
-        "hex": "#F4A8B5"
+        "hex": "#F4A8B5",
+        "image": "assets/images/products/Apple/iphone-15-hong.png"
       },
       {
         "name": "Đen",
-        "hex": "#1F2937"
+        "hex": "#1F2937",
+        "image": "assets/images/products/Apple/iphone-15-den.png"
       },
       {
         "name": "Xanh Dương",
-        "hex": "#7CB0D3"
+        "hex": "#7CB0D3",
+        "image": "assets/images/products/Apple/iphone-15-xanh.png"
       },
       {
         "name": "Xanh Lá",
-        "hex": "#B1C9B6"
+        "hex": "#B1C9B6",
+        "image": "assets/images/products/Apple/iphone-15-xanh-la.png"
       },
       {
         "name": "Vàng",

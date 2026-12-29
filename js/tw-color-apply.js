@@ -10,7 +10,7 @@
     { canon: "xanh la", rx: /xanh[\s\-_]*mong[\s\-_]*ket|mong[\s\-_]*ket|xanh[\s\-_]*la|xanh[\s\-_]*reu|xanh[\s\-_]*ngoc|green|wintergreen|mint|sage|emerald|jade|teal|hazel/i },
     { canon: "xanh duong", rx: /xanh[\s\-_]*luu[\s\-_]*ly|luu[\s\-_]*ly|xanh[\s\-_]*duong|xanh[\s\-_]*lam|xanh[\s\-_]*bien|xanh[\s\-_]*dam|deep[\s\-_]*blue|blue|navy|ultramarine|cobalt|pacific|\bxanh\b/i },
     { canon: "do", rx: /\bdo\b|red|burgundy|wine|ruou|crimson|maroon/i },
-    { canon: "den", rx: /\bden\b|black|obsidian|midnight|graphite|space[\s\-_]*black/i },
+    { canon: "den", rx: /\bden\b|troi[\s\-_]*dem|night[\s\-_]*sky|black|obsidian|midnight|graphite|space[\s\-_]*black/i },
     { canon: "bac", rx: /\bbac\b|silver|sliver|moonstone|chrome|platinum/i },
     { canon: "trang", rx: /\btrang\b|white|cloud[\s\-_]*white|porcelain|starlight|kem|cream|pearl/i },
     { canon: "vang", rx: /\bvang\b|gold|light[\s\-_]*gold|lemongrass|amber|yellow|champagne/i },
@@ -28,13 +28,13 @@
     "titan tu nhien": ["bac", "xam"]
   };
 
+  var BRAND_PREFIX_RX = /^(?:apple|samsung|xiaomi|oppo|vivo|realme|honor|huawei|oneplus|google|sony|motorola|redmagic|rog-phone)-/;
   var colorDb = null;
-  var loadingDb = false;
-  var dbCbs = [];
-  var activeSlug = "";
+  var dbPromise = null;
+  var preloadedKey = "";
+  var rafId = 0;
   var syncTimer = 0;
-  var preloadedSlug = "";
-  var lastState = { slug: "", color: "", url: "", reason: "init" };
+  var activeKey = "";
 
   function cleanText(str) {
     return String(str || "").replace(/[\u00a0\u200b-\u200f\ufeff]/g, " ").replace(/\s+/g, " ").trim();
@@ -54,6 +54,10 @@
     return stripAccents(str).replace(/\s+/g, "-");
   }
 
+  function toRelPath(u) {
+    return String(u || "").trim().replace(/^\.?\//, "");
+  }
+
   function toWebPath(u) {
     var s = String(u || "").trim();
     if (!s) return "";
@@ -71,38 +75,95 @@
     return "";
   }
 
-  function parseRgbString(str) {
-    var m = String(str || "").match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)(?:\s*,\s*([\d.]+))?\s*\)/i);
-    if (!m) return null;
-    if (m[4] !== undefined && parseFloat(m[4]) < 0.25) return null;
-    return [parseInt(m[1], 10), parseInt(m[2], 10), parseInt(m[3], 10)];
+  function loadDbPromise() {
+    if (colorDb !== null) return Promise.resolve(colorDb);
+    if (dbPromise) return dbPromise;
+    if (typeof window.fetch !== "function") {
+      colorDb = {};
+      return Promise.resolve(colorDb);
+    }
+    var meta = document.querySelector('meta[name="tw-build"]');
+    var ver = meta && meta.content ? "?v=" + encodeURIComponent(meta.content) : "?t=" + Date.now();
+    dbPromise = window.fetch(toWebPath("/data/product-colors.json") + ver, { cache: "no-cache" })
+      .then(function (r) { return r && r.ok ? r.json() : {}; })
+      .then(function (data) {
+        colorDb = (data && typeof data === "object") ? data : {};
+        return colorDb;
+      })
+      .catch(function () {
+        colorDb = {};
+        return colorDb;
+      });
+    return dbPromise;
   }
 
-  function classifyBtnRgb(btn) {
-    if (!btn || !window.getComputedStyle) return "";
-    var nodes = [btn];
-    var inner = btn.querySelector ? btn.querySelector("span, div, i") : null;
-    if (inner) nodes.push(inner);
-    for (var i = 0; i < nodes.length; i++) {
-      var st = window.getComputedStyle(nodes[i]);
-      var rgb = parseRgbString(st.backgroundColor) || parseRgbString(st.backgroundImage);
-      if (!rgb) continue;
-      var r = rgb[0], g = rgb[1], b = rgb[2];
-      var max = Math.max(r, g, b), min = Math.min(r, g, b);
-      var lum = 0.299 * r + 0.587 * g + 0.114 * b;
-      var sat = max === 0 ? 0 : (max - min) / max;
-      if (lum < 58 && sat < 0.45) return "den";
-      if (r > 180 && g > 70 && g < 165 && b < 85 && r > g * 1.25) return "cam";
-      if (r > 90 && r > g * 1.35 && r > b * 1.2) return "do";
-      if (r > 170 && b > 140 && g < r * 0.85) return "hong";
-      if (b > 130 && r > 115 && b > g * 1.08 && r < b * 1.06) return "tim";
-      if (b > 105 && b > r * 1.06 && b >= g * 0.9) return lum >= 165 ? "bang thanh" : "xanh duong";
-      if (g > 105 && g > r * 1.08 && g >= b * 0.95) return "xanh la";
-      if (r > 165 && g > 140 && b < 130) return "vang";
-      if (lum >= 170 && lum < 236 && sat < 0.18) return "bac";
-      if (lum >= 236) return "trang";
+  function findEntryBySlug(slug) {
+    if (!colorDb || !slug) return null;
+    if (colorDb[slug]) return { key: slug, entry: colorDb[slug] };
+    var ns = slugify(slug);
+    if (colorDb[ns]) return { key: ns, entry: colorDb[ns] };
+    var stripped = ns.replace(BRAND_PREFIX_RX, "");
+    if (stripped !== ns && colorDb[stripped]) return { key: stripped, entry: colorDb[stripped] };
+    for (var k in colorDb) {
+      if (!Object.prototype.hasOwnProperty.call(colorDb, k)) continue;
+      var nk = slugify(k);
+      if (nk === ns || (stripped !== ns && nk === stripped)) return { key: k, entry: colorDb[k] };
+    }
+    return null;
+  }
+
+  function matchColorPath(entry, label) {
+    if (!entry || !label) return "";
+    var keys = Object.keys(entry);
+    var target = stripAccents(label);
+    var i;
+    for (i = 0; i < keys.length; i++) {
+      if (stripAccents(keys[i]) === target) return toRelPath(entry[keys[i]]);
+    }
+    var tc = canonColor(label);
+    if (tc) {
+      for (i = 0; i < keys.length; i++) {
+        if (canonColor(keys[i]) === tc) return toRelPath(entry[keys[i]]);
+      }
+      var fbs = SAFE_FALLBACKS[tc] || [];
+      for (var f = 0; f < fbs.length; f++) {
+        for (i = 0; i < keys.length; i++) {
+          if (canonColor(keys[i]) === fbs[f]) return toRelPath(entry[keys[i]]);
+        }
+      }
     }
     return "";
+  }
+
+  function hydrateProductsArray(rows) {
+    if (!Array.isArray(rows) || !colorDb) return rows;
+    for (var i = 0; i < rows.length; i++) {
+      var p = rows[i];
+      if (!p || typeof p !== "object" || !Array.isArray(p.colors)) continue;
+      var hit = findEntryBySlug(p.slug) || findEntryBySlug(p.name) || findEntryBySlug(p.title);
+      if (!hit) continue;
+      for (var j = 0; j < p.colors.length; j++) {
+        var c = p.colors[j];
+        if (!c || typeof c !== "object") continue;
+        var label = c.name || c.label || c.title || c.color_name || "";
+        var rel = matchColorPath(hit.entry, label);
+        if (rel && !c.image) c.image = rel;
+      }
+    }
+    return rows;
+  }
+
+  function hookSupabaseLoader() {
+    var sb = window.ThanhWindSupabase;
+    if (!sb || typeof sb.fetchPublishedProducts !== "function" || sb.__twColorWrapped) return;
+    var orig = sb.fetchPublishedProducts.bind(sb);
+    sb.__twColorWrapped = true;
+    sb.fetchPublishedProducts = function () {
+      var args = arguments;
+      return Promise.all([orig.apply(sb, args), loadDbPromise()]).then(function (res) {
+        return hydrateProductsArray(res[0]);
+      });
+    };
   }
 
   function isExcluded(node) {
@@ -129,36 +190,92 @@
     try { return decodeURIComponent(m[1]).trim(); } catch (e) { return m[1].trim(); }
   }
 
-  function loadDb(cb) {
-    if (colorDb !== null) { if (cb) cb(colorDb); return; }
-    if (cb) dbCbs.push(cb);
-    if (loadingDb) return;
-    loadingDb = true;
-    function finish(data) {
-      colorDb = (data && typeof data === "object") ? data : {};
-      loadingDb = false;
-      var queue = dbCbs.slice();
-      dbCbs = [];
-      for (var i = 0; i < queue.length; i++) {
-        try { queue[i](colorDb); } catch (e) {}
+  function getMatchFromDOM() {
+    var nodes = document.querySelectorAll("#tw-pd-summary h1, #tw-pd-summary h2, #modal-product-summary h1, #modal-product-summary h2, .tw-pd-title");
+    for (var i = 0; i < nodes.length; i++) {
+      if (!isVisible(nodes[i])) continue;
+      var txt = cleanText(nodes[i].textContent);
+      if (txt && txt.length <= 60) {
+        var hit = findEntryBySlug(txt);
+        if (hit) return hit;
       }
     }
-    if (typeof window.fetch !== "function") { finish({}); return; }
-    var meta = document.querySelector('meta[name="tw-build"]');
-    var ver = meta && meta.content ? "?v=" + encodeURIComponent(meta.content) : "?t=" + Date.now();
-    window.fetch(toWebPath("/data/product-colors.json") + ver, { cache: "no-cache" })
-      .then(function (r) { return r && r.ok ? r.json() : {}; })
-      .then(finish)
-      .catch(function () { finish({}); });
+    return null;
   }
 
-  function getEntryForSlug(slug) {
-    if (!colorDb || !slug) return null;
-    if (colorDb[slug]) return colorDb[slug];
-    var ns = slugify(slug);
-    if (colorDb[ns]) return colorDb[ns];
-    for (var k in colorDb) {
-      if (Object.prototype.hasOwnProperty.call(colorDb, k) && slugify(k) === ns) return colorDb[k];
+  function findActiveColorInfo() {
+    var sel = document.getElementById("tw-pd-selected-color") || document.getElementById("modal-selected-color");
+    if (sel && isVisible(sel)) {
+      var name = cleanText(sel.textContent);
+      if (name) return { labelEl: sel, activeName: name };
+    }
+
+    var activeBtn = document.querySelector(".tw-pd-color-swatch.is-active, .tw-pd-color-swatch[aria-pressed='true']");
+    if (activeBtn && isVisible(activeBtn)) {
+      var bName = cleanText(activeBtn.getAttribute("aria-label") || activeBtn.getAttribute("title") || "");
+      if (bName) return { labelEl: activeBtn, activeName: bName };
+    }
+
+    var els = document.body.querySelectorAll("div, p, span, label, strong");
+    for (var i = 0; i < els.length; i++) {
+      var n = els[i];
+      if (isExcluded(n) || !isVisible(n)) continue;
+      var txt = cleanText(n.textContent);
+      if (!txt || txt.length > 72) continue;
+      if (!/^mau(?:\s+sac)?\s*[:\-]/i.test(stripKeepColon(txt))) continue;
+      var sep = txt.indexOf(":");
+      if (sep < 0) sep = txt.indexOf("-");
+      if (sep >= 0) return { labelEl: n, activeName: cleanText(txt.slice(sep + 1)) };
+    }
+    return null;
+  }
+
+  function findLargestImg(container, key) {
+    if (!container) return null;
+    var imgs = container.querySelectorAll("img");
+    var tokens = slugify(key).split("-").filter(function (t) { return t.length >= 2; });
+    var vw = window.innerWidth || 1280;
+    var best = null, bestScore = -1;
+    for (var i = 0; i < imgs.length; i++) {
+      var img = imgs[i];
+      if (isExcluded(img) || !isVisible(img)) continue;
+      if (img.classList && img.classList.contains("tw-dc-pill-logo-img")) continue;
+      var r = img.getBoundingClientRect();
+      if (!r || r.width < 110 || r.height < 90) continue;
+      var score = Math.min(r.width * r.height, 260000) / 1000;
+      if (vw >= 900 && r.left < vw * 0.58) score += 180;
+      var meta = stripAccents((img.getAttribute("alt") || "") + " " + (img.getAttribute("src") || ""));
+      var hits = 0;
+      for (var t = 0; t < tokens.length; t++) {
+        if (meta.indexOf(tokens[t]) !== -1) hits++;
+      }
+      if (hits > 0) score += Math.min(hits, 4) * 80;
+      if (score > bestScore) { bestScore = score; best = img; }
+    }
+    return best;
+  }
+
+  function findHeroImg(key, labelEl) {
+    var direct = document.getElementById("tw-pd-hero-img")
+      || document.getElementById("modal-product-img")
+      || document.getElementById("modal-product-image")
+      || document.getElementById("modal-hero-img");
+    if (direct && isVisible(direct)) return direct;
+
+    var glow = document.getElementById("tw-pd-hero-glow") || document.getElementById("modal-product-glow");
+    if (glow && glow.parentElement) {
+      var gImg = findLargestImg(glow.parentElement, key) || (glow.parentElement.parentElement ? findLargestImg(glow.parentElement.parentElement, key) : null);
+      if (gImg) return gImg;
+    }
+
+    var start = document.getElementById("tw-pd-summary") || document.getElementById("modal-product-summary") || labelEl;
+    var anc = start;
+    var depth = 0;
+    while (anc && anc !== document.body && depth < 10) {
+      var found = findLargestImg(anc, key);
+      if (found) return found;
+      anc = anc.parentElement;
+      depth++;
     }
     return null;
   }
@@ -169,14 +286,14 @@
     var keys = Object.keys(entry);
     for (var i = 0; i < keys.length; i++) {
       var u = toWebPath(entry[keys[i]]);
-      if (norm === u || src === entry[keys[i]] || src.indexOf(u) !== -1) return true;
+      if (norm === u || src.indexOf(toRelPath(entry[keys[i]])) !== -1) return true;
     }
     return false;
   }
 
-  function preloadEntry(slug, entry) {
-    if (!entry || preloadedSlug === slug) return;
-    preloadedSlug = slug;
+  function preloadEntry(key, entry) {
+    if (!entry || preloadedKey === key) return;
+    preloadedKey = key;
     var keys = Object.keys(entry);
     for (var i = 0; i < keys.length; i++) {
       try {
@@ -184,162 +301,6 @@
         pre.src = toWebPath(entry[keys[i]]);
       } catch (e) {}
     }
-  }
-
-  function matchKeyByCanon(entry, c) {
-    if (!c) return "";
-    var keys = Object.keys(entry);
-    for (var i = 0; i < keys.length; i++) {
-      if (canonColor(keys[i]) === c) return toWebPath(entry[keys[i]]);
-    }
-    return "";
-  }
-
-  function isLikelySwatchBtn(btn, labelEl) {
-    if (!btn || !btn.getBoundingClientRect) return false;
-    if (btn.hasAttribute && (btn.hasAttribute("data-color") || btn.hasAttribute("data-color-index"))) return true;
-    var r = btn.getBoundingClientRect();
-    if (!r || r.width < 14 || r.width > 58 || r.height < 14 || r.height > 58) return false;
-    if (Math.abs(r.width - r.height) > 8) return false;
-    var anc = labelEl && labelEl.parentElement ? labelEl.parentElement.parentElement : null;
-    if (anc && anc.contains(btn)) return true;
-    return false;
-  }
-
-  function findColorUrl(entry, colorLabel, fallbackBtn, labelEl) {
-    if (!entry) return "";
-    var keys = Object.keys(entry);
-    var target = stripAccents(colorLabel);
-    var i;
-
-    if (target) {
-      for (i = 0; i < keys.length; i++) {
-        if (stripAccents(keys[i]) === target) return toWebPath(entry[keys[i]]);
-      }
-      var tc = canonColor(colorLabel);
-      var hit = matchKeyByCanon(entry, tc);
-      if (hit) return hit;
-
-      var fbs = SAFE_FALLBACKS[tc] || [];
-      for (i = 0; i < fbs.length; i++) {
-        var fHit = matchKeyByCanon(entry, fbs[i]);
-        if (fHit) return fHit;
-      }
-    }
-
-    if (fallbackBtn && isLikelySwatchBtn(fallbackBtn, labelEl)) {
-      var bt = fallbackBtn.getAttribute("data-color") || fallbackBtn.getAttribute("aria-label") || fallbackBtn.getAttribute("title") || fallbackBtn.textContent || "";
-      var bc = canonColor(bt) || classifyBtnRgb(fallbackBtn);
-      var bHit = matchKeyByCanon(entry, bc);
-      if (bHit) return bHit;
-    }
-    return "";
-  }
-
-  function extractAfterSep(text) {
-    var idx = text.indexOf(":");
-    if (idx < 0) idx = text.indexOf("-");
-    return idx >= 0 ? cleanText(text.slice(idx + 1)) : "";
-  }
-
-  function findColorUI() {
-    var i, lbl = null;
-
-    // Uu tien 1: Tim theo data-i18n="modal.color" / "modal.colorLabel" tren toan trang
-    var i18nNodes = document.body.querySelectorAll('[data-i18n="modal.color"], [data-i18n="modal.colorLabel"]');
-    for (i = 0; i < i18nNodes.length; i++) {
-      if (isExcluded(i18nNodes[i]) || !isVisible(i18nNodes[i])) continue;
-      lbl = i18nNodes[i];
-      break;
-    }
-
-    // Uu tien 2: Quet chu "Màu sắc:" tren toan document.body (khong bo sot modal ngoai <main>)
-    if (!lbl) {
-      var els = document.body.querySelectorAll("div, p, span, label, h3, h4, strong, b");
-      for (i = 0; i < els.length; i++) {
-        var n = els[i];
-        if (isExcluded(n) || !isVisible(n)) continue;
-        var txt = cleanText(n.textContent);
-        if (!txt || txt.length > 72) continue;
-        if (!/^mau(?:\s+sac)?\s*[:\-]/i.test(stripKeepColon(txt))) continue;
-        if (!lbl || lbl.contains(n)) lbl = n;
-      }
-    }
-
-    if (!lbl) return null;
-
-    var activeName = extractAfterSep(cleanText(lbl.textContent));
-    if (!activeName && lbl.nextElementSibling) {
-      var nextEl = lbl.nextElementSibling;
-      var nextTxt = cleanText(nextEl.textContent);
-      if (nextTxt && nextTxt.length <= 42 && !nextEl.querySelector("button, [role='button'], [role='radio']")) {
-        activeName = nextTxt;
-      }
-    }
-    if (!activeName && lbl.parentElement) {
-      var pTxt = cleanText(lbl.parentElement.textContent);
-      var pName = extractAfterSep(pTxt);
-      if (pTxt.length <= 72 && pName) activeName = pName;
-    }
-    if (!activeName && lbl.parentElement && lbl.parentElement.nextElementSibling) {
-      var pnEl = lbl.parentElement.nextElementSibling;
-      var pnTxt = cleanText(pnEl.textContent);
-      if (pnTxt && pnTxt.length <= 42 && !pnEl.querySelector("button, [role='button'], [role='radio']")) {
-        activeName = pnTxt;
-      }
-    }
-
-    return { labelEl: lbl, activeName: activeName };
-  }
-
-  function scoreHeroCandidate(img, tokens, vw) {
-    if (isExcluded(img) || !isVisible(img)) return -1;
-    if (img.classList && img.classList.contains("tw-dc-pill-logo-img")) return -1;
-    var r = img.getBoundingClientRect();
-    if (!r || r.width < 110 || r.height < 90) return -1;
-    var score = Math.min(r.width * r.height, 260000) / 1000;
-    if (vw >= 900 && r.left < vw * 0.58) score += 220;
-    var meta = stripAccents((img.getAttribute("alt") || "") + " " + (img.getAttribute("src") || ""));
-    var hits = 0;
-    for (var t = 0; t < tokens.length; t++) {
-      if (meta.indexOf(tokens[t]) !== -1) hits++;
-    }
-    if (hits > 0) score += Math.min(hits, 4) * 90;
-    return score;
-  }
-
-  function findHeroImg(slug, labelEl) {
-    var tokens = slugify(slug).split("-").filter(function (t) { return t.length >= 2; });
-    var vw = window.innerWidth || 1280;
-    var vh = window.innerHeight || 800;
-    var best = null, bestScore = -1;
-    var i, imgs, sc;
-
-    // Uu tien 1: Di nguoc tu nhan "Màu sắc:" len khung san pham gan nhat co chua anh lon
-    if (labelEl) {
-      var anc = labelEl.parentElement;
-      var depth = 0;
-      while (anc && anc !== document.body && depth < 10) {
-        imgs = anc.querySelectorAll("img");
-        for (i = 0; i < imgs.length; i++) {
-          sc = scoreHeroCandidate(imgs[i], tokens, vw);
-          if (sc > bestScore) { bestScore = sc; best = imgs[i]; }
-        }
-        if (best) return best;
-        anc = anc.parentElement;
-        depth++;
-      }
-    }
-
-    // Uu tien 2: Quet toan trang theo vi tri hien thi trong viewport (khong dung scrollY)
-    imgs = document.body.querySelectorAll("img");
-    for (i = 0; i < imgs.length; i++) {
-      var r = imgs[i].getBoundingClientRect();
-      if (!r || r.bottom < -500 || r.top > vh + 600) continue;
-      sc = scoreHeroCandidate(imgs[i], tokens, vw);
-      if (sc > bestScore) { bestScore = sc; best = imgs[i]; }
-    }
-    return best;
   }
 
   function stripPictureSources(img) {
@@ -368,127 +329,119 @@
 
   function applyNow(fallbackBtn) {
     var slug = getDetailSlug();
-    if (!slug) {
-      lastState = { slug: "", color: "", url: "", reason: "no-slug" };
-      return false;
-    }
-    var entry = getEntryForSlug(slug);
-    if (!entry) {
-      lastState = { slug: slug, color: "", url: "", reason: "no-entry-in-json" };
-      return true;
-    }
-    preloadEntry(slug, entry);
+    var colorUi = findActiveColorInfo();
+    if (!slug && !colorUi) return;
+    if (!colorDb) return;
 
-    var ui = findColorUI();
-    if (!ui) {
-      lastState = { slug: slug, color: "", url: "", reason: "no-color-ui" };
-      return false;
-    }
+    var match = (slug ? findEntryBySlug(slug) : null) || getMatchFromDOM();
+    if (!match || !colorUi) return;
 
-    var hero = findHeroImg(slug, ui.labelEl);
-    if (!hero) {
-      lastState = { slug: slug, color: ui.activeName, url: "", reason: "no-hero-img" };
-      return false;
-    }
+    activeKey = match.key;
+    preloadEntry(match.key, match.entry);
+
+    var hero = findHeroImg(match.key, colorUi.labelEl);
+    if (!hero) return;
 
     var curSrc = hero.getAttribute("src") || "";
-    var url = findColorUrl(entry, ui.activeName, fallbackBtn, ui.labelEl);
+    var activeName = colorUi.activeName;
+    if (fallbackBtn && fallbackBtn.classList && fallbackBtn.classList.contains("tw-pd-color-swatch")) {
+      var bt = cleanText(fallbackBtn.getAttribute("aria-label") || fallbackBtn.getAttribute("title") || "");
+      if (bt) activeName = bt;
+    }
+
+    var rel = matchColorPath(match.entry, activeName);
+    var url = rel ? toWebPath(rel) : "";
+
+    if (hero.dataset.twOrigSlug !== match.key) {
+      if (!isOwnUrl(match.entry, curSrc)) {
+        hero.dataset.twOrigSlug = match.key;
+        hero.dataset.twOrigSrc = curSrc;
+        var ss0 = hero.getAttribute("srcset");
+        if (ss0) hero.dataset.twOrigSrcset = ss0;
+        else delete hero.dataset.twOrigSrcset;
+      }
+    }
 
     if (!url) {
-      if (hero.dataset.twOrigSrc && isOwnUrl(entry, curSrc)) {
+      if (hero.dataset.twOrigSlug === match.key && hero.dataset.twOrigSrc && isOwnUrl(match.entry, curSrc)) {
         restorePictureSources(hero);
         hero.setAttribute("src", hero.dataset.twOrigSrc);
         if (hero.dataset.twOrigSrcset) hero.setAttribute("srcset", hero.dataset.twOrigSrcset);
         hero.removeAttribute("data-tw-color-applied");
       }
-      lastState = { slug: slug, color: ui.activeName, url: "", reason: "missing-color-image" };
-      return true;
+      return;
     }
 
-    if (!hero.dataset.twOrigSrc && !isOwnUrl(entry, curSrc)) {
-      hero.dataset.twOrigSrc = curSrc;
-      var ss = hero.getAttribute("srcset");
-      if (ss) hero.dataset.twOrigSrcset = ss;
-    }
-
-    if (curSrc !== url) {
+    if (toWebPath(curSrc) !== url) {
       stripPictureSources(hero);
       hero.removeAttribute("srcset");
       hero.style.objectFit = "contain";
       hero.setAttribute("src", url);
-      hero.setAttribute("data-tw-color-applied", ui.activeName || "ok");
+      hero.setAttribute("data-tw-color-applied", activeName || "ok");
     }
-
-    lastState = { slug: slug, color: ui.activeName, url: url, reason: "applied" };
-    return true;
   }
 
-  function startSyncLoop() {
-    if (syncTimer) clearInterval(syncTimer);
-    syncTimer = setInterval(function () {
-      var slug = getDetailSlug();
-      if (!slug) {
-        clearInterval(syncTimer);
-        syncTimer = 0;
-        activeSlug = "";
-        return;
-      }
+  function scheduleApply() {
+    if (rafId) return;
+    rafId = (window.requestAnimationFrame || function (fn) { return setTimeout(fn, 16); })(function () {
+      rafId = 0;
       applyNow(null);
-    }, 260);
+    });
   }
 
   function onRouteChange() {
     var slug = getDetailSlug();
     if (!slug) {
       if (syncTimer) { clearInterval(syncTimer); syncTimer = 0; }
-      activeSlug = "";
-      preloadedSlug = "";
+      activeKey = "";
       return;
     }
-    if (slug !== activeSlug) {
-      activeSlug = slug;
-      preloadedSlug = "";
-    }
-    loadDb(function () {
-      if (getDetailSlug() !== slug) return;
+    loadDbPromise().then(function () {
       applyNow(null);
-      startSyncLoop();
+      if (syncTimer) clearInterval(syncTimer);
+      var tries = 0;
+      syncTimer = setInterval(function () {
+        tries++;
+        applyNow(null);
+        if (!getDetailSlug() || tries >= 25) {
+          clearInterval(syncTimer);
+          syncTimer = 0;
+        }
+      }, 200);
     });
   }
 
   function onDocClick(ev) {
-    if (!getDetailSlug() || !ev.target) return;
-    var btn = ev.target.closest ? ev.target.closest("button, [role='button'], [role='radio'], [data-color]") : ev.target;
-    setTimeout(function () { applyNow(btn); }, 25);
-    setTimeout(function () { applyNow(btn); }, 110);
-    setTimeout(function () { applyNow(btn); }, 260);
-    setTimeout(function () { applyNow(btn); }, 550);
+    if (!ev.target || !ev.target.closest) return;
+    var swatch = ev.target.closest(".tw-pd-color-swatch, button[data-color-index]");
+    if (!swatch) return;
+    loadDbPromise().then(function () {
+      applyNow(swatch);
+      setTimeout(function () { applyNow(swatch); }, 40);
+      setTimeout(function () { applyNow(swatch); }, 180);
+    });
   }
 
-  window.__TW_COLOR_DEBUG__ = function () {
-    var slug = getDetailSlug();
-    var ui = findColorUI();
-    return {
-      slug: slug,
-      dbLoaded: colorDb !== null,
-      dbCount: colorDb ? Object.keys(colorDb).length : 0,
-      entry: getEntryForSlug(slug),
-      ui: ui ? { activeName: ui.activeName, tag: ui.labelEl.tagName, cls: ui.labelEl.className } : null,
-      hero: (function () {
-        var h = findHeroImg(slug, ui ? ui.labelEl : null);
-        return h ? { src: h.getAttribute("src"), alt: h.getAttribute("alt"), w: Math.round(h.getBoundingClientRect().width) } : null;
-      })(),
-      lastState: lastState
-    };
-  };
-
   function boot() {
-    onRouteChange();
+    hookSupabaseLoader();
+    loadDbPromise().then(function () {
+      onRouteChange();
+      if (typeof MutationObserver === "function" && document.body) {
+        var obs = new MutationObserver(function () {
+          if (getDetailSlug() || document.getElementById("tw-pd-selected-color")) {
+            scheduleApply();
+          }
+        });
+        obs.observe(document.body, { childList: true, subtree: true, characterData: true });
+      }
+    });
     window.addEventListener("hashchange", onRouteChange);
     window.addEventListener("popstate", onRouteChange);
     document.addEventListener("click", onDocClick, true);
   }
 
+  hookSupabaseLoader();
+  loadDbPromise();
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
 })();

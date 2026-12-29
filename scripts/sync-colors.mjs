@@ -23,7 +23,7 @@ const COLOR_DICT = [
   { keys: ["cosmic-orange", "cam-vu-tru", "orange", "cam", "coral", "peach"], canon: "Cam" },
   { keys: ["light-gold", "vang-nhat", "vang-cat", "lemongrass", "champagne", "vang-dong", "vang", "gold", "yellow", "amber", "bronze", "copper"], canon: "Vàng" },
   { keys: ["tim-oai-huong", "oai-huong", "lavender", "violet", "purple", "iris", "indigo", "tim"], canon: "Tím" },
-  { keys: ["den-nham", "den-vu-tru", "obsidian", "midnight", "graphite", "space-black", "jet-black", "phantom-black", "matte-black", "den", "black"], canon: "Đen" },
+  { keys: ["troi-dem", "night-sky", "den-nham", "den-vu-tru", "obsidian", "midnight", "graphite", "space-black", "jet-black", "phantom-black", "matte-black", "den", "black"], canon: "Đen" },
   { keys: ["cloud-white", "porcelain", "starlight", "trang-su", "trang-may", "kem", "cream", "pearl", "ivory", "trang", "white"], canon: "Trắng" },
   { keys: ["bac-anh-sao", "moonstone", "silver", "sliver", "bac", "chrome", "platinum"], canon: "Bạc" },
   { keys: ["xam-khong-gian", "space-gray", "space-grey", "slate", "charcoal", "gray", "grey", "xam", "titan-xam"], canon: "Xám" },
