@@ -1,1 +1,54 @@
-{}
+{
+  "iphone-16": {
+    "Xanh Lưu Ly": "./assets/images/products/Apple/ip16-thumb-1-650x650.png",
+    "Đen": "./assets/images/products/Apple/iphone-16-den-650x650.png",
+    "Hồng": "./assets/images/products/Apple/iphone-16-hong-1-650x650.png",
+    "Trắng": "./assets/images/products/Apple/iphone-16-trang-650x650.png",
+    "Xanh lá": "./assets/images/products/Apple/iphone-16-xanh-la-650x650.png"
+  },
+  "iphone-15": {
+    "Đen": "./assets/images/products/Apple/iphone-15-black-1-2-650x650.png",
+    "Xanh Dương": "./assets/images/products/Apple/iphone-15-blue-1-2-650x650.png",
+    "Xanh Lá": "./assets/images/products/Apple/iphone-15-green-1-2-650x650.png",
+    "Hồng": "./assets/images/products/Apple/iphone-15-pink-1-2-650x650.png"
+  },
+  "iphone-17": {
+    "Xanh Lam Khói": "./assets/images/products/Apple/iphone-17-blue-thumb-650x650.png",
+    "Đen": "./assets/images/products/Apple/iphone-17-den-thumb-650x650.png",
+    "Tím Oải Hương": "./assets/images/products/Apple/iphone-17-tim-thumb-650x650.png",
+    "Trắng": "./assets/images/products/Apple/iphone-17-trang-thumb-650x650.png",
+    "Xanh Lá Xô Thơm": "./assets/images/products/Apple/iphone-17-xanh-la-thumb-650x650.png"
+  },
+  "iphone-17-pro": {
+    "Xanh Đậm": "./assets/images/products/Apple/iphone-17-pro-blue-thumb-650x650.png",
+    "Cam Vũ Trụ": "./assets/images/products/Apple/iphone-17-pro-cam-thumb-650x650.png",
+    "Bạc": "./assets/images/products/Apple/iphone-17-pro-sliver-thumb-650x650.png"
+  },
+  "iphone-17-pro-max": {
+    "Cam Vũ Trụ": "./assets/images/products/Apple/iphone-17-pro-max-cam-thumb-650x650.png",
+    "Bạc": "./assets/images/products/Apple/iphone-17-pro-max-sliver-thumb-650x650.png",
+    "Xanh Đậm": "./assets/images/products/Apple/iphone-17-pro-max-thumb-650x650.png"
+  },
+  "iphone-17e": {
+    "Đen": "./assets/images/products/Apple/iphone-17e-256gb-den-thumb-650x650.png",
+    "Hồng Nhạt": "./assets/images/products/Apple/iphone-17e-256gb-hong-thumb-650x650.png",
+    "Trắng": "./assets/images/products/Apple/iphone-17e-256gb-trang-thumb-650x650.png"
+  },
+  "iphone-18-pro": {
+    "Bạc": "./assets/images/products/Apple/iphone-18-pro-bac-thumb-650x650.png",
+    "Băng Thanh": "./assets/images/products/Apple/iphone-18-pro-bang-thanh-thumb-650x650.png"
+  },
+  "iphone-18-pro-max": {
+    "Đỏ Burgundy": "./assets/images/products/Apple/iphone-18-pro-max-thumb-650x650.png",
+    "Đen": "./assets/images/products/Apple/iphone-18-promax-den-thumb-650x650.png"
+  },
+  "iphone-air": {
+    "Đen Không Gian": "./assets/images/products/Apple/iphone-air-den-thumb_0-650x650.png",
+    "Trắng Mây": "./assets/images/products/Apple/iphone-air-trang-thumb_0-650x650.png",
+    "Vàng Nhạt": "./assets/images/products/Apple/iphone-air-vang-thumb_0-650x650.png",
+    "Xanh Da Trời": "./assets/images/products/Apple/iphone-air-xanh-thumb_0-650x650.png"
+  },
+  "iphone-duo": {
+    "Trắng Tinh Khôi": "./assets/images/products/Apple/iphone-duo-white-thumb-650x650.png"
+  }
+}

@@ -4,19 +4,29 @@
   window.__TW_COLOR_APPLY_INIT__ = true;
 
   var CANON_LIST = [
-    { canon: "bang thanh", rx: /bang[\s\-_]*thanh|glacier|ice[\s\-_]*blue|xanh[\s\-_]*bang|mist[\s\-_]*blue/i },
-    { canon: "xanh la", rx: /xanh[\s\-_]*la|green|wintergreen|mint|sage|emerald|jade|teal|hazel/i },
-    { canon: "xanh duong", rx: /xanh[\s\-_]*duong|xanh[\s\-_]*bien|blue|navy|ultramarine|cobalt|bay|\bxanh\b/i },
+    { canon: "titan sa mac", rx: /titan[\s\-_]*sa[\s\-_]*mac|desert[\s\-_]*titanium|\bsa[\s\-_]*mac\b|desert/i },
+    { canon: "titan tu nhien", rx: /titan[\s\-_]*tu[\s\-_]*nhien|natural[\s\-_]*titanium|\btu[\s\-_]*nhien\b/i },
+    { canon: "bang thanh", rx: /bang[\s\-_]*thanh|glacier|ice[\s\-_]*blue|xanh[\s\-_]*bang|mist[\s\-_]*blue|sky[\s\-_]*blue|xanh[\s\-_]*troi/i },
+    { canon: "xanh la", rx: /xanh[\s\-_]*la|xanh[\s\-_]*reu|xanh[\s\-_]*ngoc|green|wintergreen|mint|sage|emerald|jade|teal|hazel/i },
+    { canon: "xanh duong", rx: /xanh[\s\-_]*duong|xanh[\s\-_]*bien|xanh[\s\-_]*dam|deep[\s\-_]*blue|blue|navy|ultramarine|cobalt|pacific|\bxanh\b/i },
     { canon: "do", rx: /\bdo\b|red|burgundy|wine|ruou|crimson|maroon/i },
-    { canon: "den", rx: /\bden\b|black|obsidian|midnight|graphite/i },
-    { canon: "bac", rx: /\bbac\b|silver|moonstone|tu[\s\-_]*nhien|natural/i },
-    { canon: "trang", rx: /\btrang\b|white|porcelain|starlight|kem|cream|pearl/i },
-    { canon: "vang", rx: /\bvang\b|gold|desert|sa[\s\-_]*mac|lemongrass|amber|yellow/i },
-    { canon: "cam", rx: /\bcam\b|orange|coral|peach/i },
-    { canon: "tim", rx: /\btim\b|purple|violet|lavender|iris/i },
+    { canon: "den", rx: /\bden\b|black|obsidian|midnight|graphite|space[\s\-_]*black/i },
+    { canon: "bac", rx: /\bbac\b|silver|sliver|moonstone|chrome|platinum/i },
+    { canon: "trang", rx: /\btrang\b|white|cloud[\s\-_]*white|porcelain|starlight|kem|cream|pearl/i },
+    { canon: "vang", rx: /\bvang\b|gold|light[\s\-_]*gold|lemongrass|amber|yellow|champagne/i },
+    { canon: "cam", rx: /\bcam\b|cosmic[\s\-_]*orange|orange|coral|peach/i },
+    { canon: "tim", rx: /\btim\b|oai[\s\-_]*huong|purple|violet|lavender|iris|indigo/i },
     { canon: "hong", rx: /\bhong\b|pink|rose|peony|sakura|blush/i },
     { canon: "xam", rx: /\bxam\b|gray|grey|slate|charcoal/i }
   ];
+
+  var SAFE_FALLBACKS = {
+    "bang thanh": ["xanh duong"],
+    "xanh duong": ["bang thanh"],
+    "titan sa mac": ["vang"],
+    "vang": ["titan sa mac"],
+    "titan tu nhien": ["bac", "xam"]
+  };
 
   var colorDb = null;
   var loadingDb = false;
@@ -58,13 +68,16 @@
       var max = Math.max(r, g, b), min = Math.min(r, g, b);
       var lum = 0.299 * r + 0.587 * g + 0.114 * b;
       var sat = max === 0 ? 0 : (max - min) / max;
-      if (lum < 60 && sat < 0.45) return "den";
-      if (r > 90 && r > g * 1.4 && r > b * 1.25) return "do";
-      if (b > 110 && b > r * 1.08 && b >= g * 0.92) return "bang thanh";
-      if (g > 110 && g > r * 1.12 && g > b * 1.05) return "xanh la";
-      if (lum >= 165 && lum < 232 && sat < 0.2) return "bac";
-      if (lum >= 232) return "trang";
-      if (r > 150 && g > 120 && b < 110) return "vang";
+      if (lum < 58 && sat < 0.45) return "den";
+      if (r > 180 && g > 70 && g < 165 && b < 85 && r > g * 1.25) return "cam";
+      if (r > 90 && r > g * 1.35 && r > b * 1.2) return "do";
+      if (r > 170 && b > 140 && g < r * 0.85) return "hong";
+      if (b > 130 && r > 115 && b > g * 1.08 && r < b * 1.06) return "tim";
+      if (b > 105 && b > r * 1.06 && b >= g * 0.9) return lum >= 165 ? "bang thanh" : "xanh duong";
+      if (g > 105 && g > r * 1.08 && g >= b * 0.95) return "xanh la";
+      if (r > 165 && g > 140 && b < 130) return "vang";
+      if (lum >= 170 && lum < 236 && sat < 0.18) return "bac";
+      if (lum >= 236) return "trang";
     }
     return "";
   }
@@ -112,32 +125,41 @@
     return null;
   }
 
+  function matchKeyByCanon(entry, c) {
+    if (!c) return "";
+    var keys = Object.keys(entry);
+    for (var i = 0; i < keys.length; i++) {
+      if (canonColor(keys[i]) === c) return entry[keys[i]];
+    }
+    return "";
+  }
+
   function findColorUrl(entry, colorLabel, fallbackBtn) {
     if (!entry) return "";
-    var target = stripAccents(colorLabel);
     var keys = Object.keys(entry);
+    var target = stripAccents(colorLabel);
     var i;
 
     if (target) {
       for (i = 0; i < keys.length; i++) {
         if (stripAccents(keys[i]) === target) return entry[keys[i]];
       }
-      var targetCanon = canonColor(colorLabel);
-      if (targetCanon) {
-        for (i = 0; i < keys.length; i++) {
-          if (canonColor(keys[i]) === targetCanon) return entry[keys[i]];
-        }
+      var tc = canonColor(colorLabel);
+      var hit = matchKeyByCanon(entry, tc);
+      if (hit) return hit;
+
+      var fbs = SAFE_FALLBACKS[tc] || [];
+      for (i = 0; i < fbs.length; i++) {
+        var fHit = matchKeyByCanon(entry, fbs[i]);
+        if (fHit) return fHit;
       }
     }
 
     if (fallbackBtn) {
-      var btnText = fallbackBtn.getAttribute("aria-label") || fallbackBtn.getAttribute("title") || fallbackBtn.textContent || "";
-      var btCanon = canonColor(btnText) || classifyBtnRgb(fallbackBtn);
-      if (btCanon) {
-        for (i = 0; i < keys.length; i++) {
-          if (canonColor(keys[i]) === btCanon) return entry[keys[i]];
-        }
-      }
+      var bt = fallbackBtn.getAttribute("aria-label") || fallbackBtn.getAttribute("title") || fallbackBtn.textContent || "";
+      var bc = canonColor(bt) || classifyBtnRgb(fallbackBtn);
+      var bHit = matchKeyByCanon(entry, bc);
+      if (bHit) return bHit;
     }
     return "";
   }
@@ -154,7 +176,7 @@
       var n = els[i];
       if (isExcluded(n)) continue;
       var txt = (n.textContent || "").replace(/\s+/g, " ").trim();
-      if (!txt || txt.length > 52) continue;
+      if (!txt || txt.length > 56) continue;
       if (!/^mau(?:\s+sac)?\s*[:\-]/.test(stripAccents(txt))) continue;
       if (!lbl || lbl.contains(n)) lbl = n;
     }
@@ -205,17 +227,17 @@
     return best;
   }
 
-  function restorePrevHero() {
-    if (!activeHero) return;
+  function restoreHero(img) {
+    if (!img) return;
     try {
-      if (lastApplied && (activeHero.getAttribute("src") || "") === lastApplied && activeHero.dataset.twOrigSrc) {
-        activeHero.setAttribute("src", activeHero.dataset.twOrigSrc);
-        if (activeHero.dataset.twOrigSrcset) activeHero.setAttribute("srcset", activeHero.dataset.twOrigSrcset);
+      if (lastApplied && (img.getAttribute("src") || "") === lastApplied && img.dataset.twOrigSrc) {
+        img.setAttribute("src", img.dataset.twOrigSrc);
+        if (img.dataset.twOrigSrcset) img.setAttribute("srcset", img.dataset.twOrigSrcset);
       }
-      delete activeHero.dataset.twOrigSrc;
-      delete activeHero.dataset.twOrigSrcset;
+      delete img.dataset.twOrigSrc;
+      delete img.dataset.twOrigSrcset;
     } catch (e) {}
-    activeHero = null;
+    if (activeHero === img) activeHero = null;
     lastApplied = "";
   }
 
@@ -229,7 +251,10 @@
     if (!hero || !ui) return false;
 
     var url = findColorUrl(entry, ui.activeName, fallbackBtn);
-    if (!url) return true;
+    if (!url) {
+      if (activeHero === hero) restoreHero(hero);
+      return true;
+    }
 
     activeHero = hero;
     if (!hero.dataset.twOrigSrc) {
@@ -251,9 +276,10 @@
     var tries = 0;
     waitTimer = setInterval(function () {
       tries++;
-      if (applyNow(null) || tries >= 10) {
+      if (applyNow(null) || tries >= 18) {
         clearInterval(waitTimer);
         waitTimer = 0;
+        if (tries < 18) setTimeout(function () { applyNow(null); }, 450);
       }
     }, 180);
   }
@@ -262,18 +288,19 @@
     var slug = getDetailSlug();
     if (!slug) {
       if (waitTimer) { clearInterval(waitTimer); waitTimer = 0; }
-      restorePrevHero();
+      restoreHero(activeHero);
       activeSlug = "";
       return;
     }
     if (slug !== activeSlug) {
-      restorePrevHero();
+      restoreHero(activeHero);
       activeSlug = slug;
     }
     loadDb(function () {
       if (getDetailSlug() !== slug) return;
       if (!getEntryForSlug(slug)) return;
       if (!applyNow(null)) scheduleSync();
+      else setTimeout(function () { applyNow(null); }, 450);
     });
   }
 
@@ -283,8 +310,8 @@
     if (!btn || isExcluded(btn)) return;
     var ui = findColorUI();
     if (!ui || !ui.swatchWrap || !ui.swatchWrap.contains(btn)) return;
-    setTimeout(function () { applyNow(btn); }, 30);
-    setTimeout(function () { applyNow(btn); }, 130);
+    setTimeout(function () { applyNow(btn); }, 35);
+    setTimeout(function () { applyNow(btn); }, 160);
   }
 
   function boot() {
