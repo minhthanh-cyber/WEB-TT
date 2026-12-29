@@ -533,6 +533,13 @@
   }
 
   function goToBrandCatalog(brand) {
+    if (typeof window.__TW_OPEN_CATALOG__ === "function" && (window.innerWidth || document.documentElement.clientWidth || 1024) >= 1024) {
+      closeMega(true);
+      closeCompareView(true);
+      window.__TW_OPEN_CATALOG__(brand || "ALL");
+      return;
+    }
+
     closeMega(true);
     closeCompareView(true);
     if (window.location.hash !== "#dien-thoai") {
