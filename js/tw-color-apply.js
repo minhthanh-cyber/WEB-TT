@@ -8,7 +8,7 @@
     { canon: "titan tu nhien", rx: /titan[\s\-_]*tu[\s\-_]*nhien|natural[\s\-_]*titanium|\btu[\s\-_]*nhien\b/i },
     { canon: "bang thanh", rx: /bang[\s\-_]*thanh|glacier|ice[\s\-_]*blue|xanh[\s\-_]*bang|mist[\s\-_]*blue|sky[\s\-_]*blue|xanh[\s\-_]*troi|xanh[\s\-_]*nhat/i },
     { canon: "xanh la", rx: /xanh[\s\-_]*mong[\s\-_]*ket|mong[\s\-_]*ket|xanh[\s\-_]*la|xanh[\s\-_]*reu|xanh[\s\-_]*ngoc|green|wintergreen|mint|sage|emerald|jade|teal|hazel/i },
-    { canon: "xanh duong", rx: /xanh[\s\-_]*luu[\s\-_]*ly|luu[\s\-_]*ly|xanh[\s\-_]*duong|xanh[\s\-_]*bien|xanh[\s\-_]*dam|deep[\s\-_]*blue|blue|navy|ultramarine|cobalt|pacific|\bxanh\b/i },
+    { canon: "xanh duong", rx: /xanh[\s\-_]*luu[\s\-_]*ly|luu[\s\-_]*ly|xanh[\s\-_]*duong|xanh[\s\-_]*lam|xanh[\s\-_]*bien|xanh[\s\-_]*dam|deep[\s\-_]*blue|blue|navy|ultramarine|cobalt|pacific|\bxanh\b/i },
     { canon: "do", rx: /\bdo\b|red|burgundy|wine|ruou|crimson|maroon/i },
     { canon: "den", rx: /\bden\b|black|obsidian|midnight|graphite|space[\s\-_]*black/i },
     { canon: "bac", rx: /\bbac\b|silver|sliver|moonstone|chrome|platinum/i },
@@ -21,6 +21,8 @@
   ];
 
   var SAFE_FALLBACKS = {
+    "bang thanh": ["xanh duong"],
+    "xanh duong": ["bang thanh"],
     "titan sa mac": ["vang"],
     "vang": ["titan sa mac"],
     "titan tu nhien": ["bac", "xam"]
@@ -399,7 +401,6 @@
   function boot() {
     onRouteChange();
     window.addEventListener("hashchange", onRouteChange);
-    // Capture phase de khong bi host stopPropagation chan click
     document.addEventListener("click", onDocClick, true);
   }
 
